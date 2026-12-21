@@ -187,7 +187,7 @@ export const TcpCongestionInteractive: React.FC = () => {
         </div>
 
         {/* Control Buttons */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => {
@@ -195,7 +195,7 @@ export const TcpCongestionInteractive: React.FC = () => {
               setStep((s) => Math.max(1, s - 1));
             }}
             disabled={step <= 1}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             上一步
@@ -207,7 +207,7 @@ export const TcpCongestionInteractive: React.FC = () => {
               setStep((s) => Math.min(5, s + 1));
             }}
             disabled={step >= 5}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
           >
             下一步
             <ChevronRight className="w-3.5 h-3.5" />
@@ -215,10 +215,10 @@ export const TcpCongestionInteractive: React.FC = () => {
           <button
             type="button"
             onClick={handleToggleAuto}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${
               autoPlaying
-                ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
-                : 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                : 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100'
             }`}
           >
             {autoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -228,7 +228,7 @@ export const TcpCongestionInteractive: React.FC = () => {
             type="button"
             onClick={handleReset}
             title="重置至第 1 步"
-            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             重置
@@ -249,26 +249,26 @@ export const TcpCongestionInteractive: React.FC = () => {
                 setAutoPlaying(false);
                 setStep(s.step);
               }}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer border ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer border ${
                 active
-                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                  ? 'bg-indigo-700 text-white border-indigo-700 shadow-xs'
                   : passed
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                  ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
               }`}
             >
               <span
                 className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
                   active
-                    ? 'bg-white/20 text-white'
+                    ? 'bg-white text-indigo-700'
                     : passed
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-slate-100 text-slate-600'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-200 text-slate-700'
                 }`}
               >
                 {s.step}
               </span>
-              {s.shortLabel}
+              <span className={active ? 'text-white' : undefined}>{s.shortLabel}</span>
             </button>
           );
         })}
@@ -517,17 +517,17 @@ export const TcpCongestionInteractive: React.FC = () => {
                   (×2 翻倍)
                 </text>
                 <rect
-                  x={toX(5) - 70}
-                  y={toY(16) - 24}
-                  width="66"
+                  x={toX(5) + 8}
+                  y={toY(16) + 6}
+                  width="68"
                   height="16"
                   rx="4"
                   fill="#fff1f2"
                   stroke="#fda4af"
                 />
                 <text
-                  x={toX(5) - 37}
-                  y={toY(16) - 13}
+                  x={toX(5) + 42}
+                  y={toY(16) + 17}
                   fontSize="9"
                   fontWeight="700"
                   fill="#be123c"
@@ -593,11 +593,20 @@ export const TcpCongestionInteractive: React.FC = () => {
                   strokeWidth="1.5"
                   strokeDasharray="5 3"
                 />
+                <rect
+                  x={toX(14.0)}
+                  y={toY(12) - 18}
+                  width="82"
+                  height="15"
+                  rx="4"
+                  fill="#fff1f2"
+                  stroke="#fda4af"
+                />
                 <text
-                  x={toX(17.5)}
-                  y={toY(12) - 5}
-                  fontSize="9"
-                  fontWeight="600"
+                  x={toX(14.0) + 41}
+                  y={toY(12) - 7.5}
+                  fontSize="8.8"
+                  fontWeight="700"
                   fill="#be123c"
                   textAnchor="middle"
                 >

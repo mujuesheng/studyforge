@@ -94,6 +94,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   );
 
   const totalCount = questions.length;
+  const safeIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, totalCount - 1)));
   const perQuestionScore = totalCount > 0 ? 100 / totalCount : 0;
 
   const stats = useMemo(() => {
@@ -138,6 +139,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   useEffect(() => {
     if (session.finished || totalCount <= 1) return;
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('[data-modal-open="true"]')) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
@@ -145,14 +147,14 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         e.preventDefault();
         onUpdateSession({
           ...session,
-          currentIndex: Math.max(0, session.currentIndex - 1),
+          currentIndex: Math.max(0, safeIndex - 1),
           updatedAt: new Date().toISOString(),
         });
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         onUpdateSession({
           ...session,
-          currentIndex: Math.min(totalCount - 1, session.currentIndex + 1),
+          currentIndex: Math.min(totalCount - 1, safeIndex + 1),
           updatedAt: new Date().toISOString(),
         });
       }
@@ -408,7 +410,6 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   }
 
   // ==================== ACTIVE IMMERSIVE EXAM WORKSPACE ====================
-  const safeIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, totalCount - 1)));
   const q = questions[safeIndex] || questions[0];
   if (!q) {
     return (
@@ -445,7 +446,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   return (
     <div className="max-w-4xl mx-auto space-y-3">
       {/* Sticky Immersive Exam HUD */}
-      <div className="sticky top-16 z-30 bg-slate-900 text-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="sticky top-[88px] lg:top-16 z-30 bg-slate-900 text-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold shrink-0">
             沉浸检验 · {session.orderMode === 'shuffle' ? '打乱' : '顺序'}
@@ -521,7 +522,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
             {questions.map((item, idx) => {
               const st = evaluateQuestionStatus(item, session.answers, session.selfGrades);
-              const cur = idx === session.currentIndex;
+              const cur = idx === safeIndex;
               let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
               if (st === 'mastered') cls = 'bg-emerald-500 text-white border-emerald-500';
               else if (st === 'review') cls = 'bg-rose-500 text-white border-rose-500';
@@ -834,11 +835,11 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
           <button
             type="button"
-            disabled={session.currentIndex <= 0}
+            disabled={safeIndex <= 0}
             onClick={() =>
               onUpdateSession({
                 ...session,
-                currentIndex: Math.max(0, session.currentIndex - 1),
+                currentIndex: Math.max(0, safeIndex - 1),
                 updatedAt: new Date().toISOString(),
               })
             }
@@ -848,13 +849,13 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             上一题
           </button>
 
-          {session.currentIndex < totalCount - 1 ? (
+          {safeIndex < totalCount - 1 ? (
             <button
               type="button"
               onClick={() =>
                 onUpdateSession({
                   ...session,
-                  currentIndex: Math.min(totalCount - 1, session.currentIndex + 1),
+                  currentIndex: Math.min(totalCount - 1, safeIndex + 1),
                   updatedAt: new Date().toISOString(),
                 })
               }
@@ -866,9 +867,15 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           ) : (
             <button
               type="button"
-              onClick={() =>
-                onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() })
-              }
+              onClick={() => {
+                if (
+                  stats.unanswered > 0 &&
+                  !window.confirm(`还有 ${stats.unanswered} 题未作答，确定现在交卷结算百分制得分吗？`)
+                ) {
+                  return;
+                }
+                onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
+              }}
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
             >
               <Flag className="w-4 h-4" />

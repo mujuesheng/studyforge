@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -148,10 +148,15 @@ export function App() {
     return [];
   });
 
+  const toastTimerRef = useRef<number | null>(null);
   const notify = useCallback((msg: string) => {
     setToast(msg);
-    window.setTimeout(() => {
-      setToast((prev) => (prev === msg ? null : prev));
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
     }, 3000);
   }, []);
 
@@ -265,11 +270,13 @@ export function App() {
   const handleSwitchCourse = (id: 'os' | 'cn' | 'se') => {
     setCourseId(id);
     setExamActive(false);
+    setReturnContext(null);
     setActiveGuideDocId(undefined);
     setActiveGuideKeyword(undefined);
     setActiveDeckId(undefined);
     setActiveDeckPage(undefined);
     setVideoChapter('全部');
+    window.scrollTo({ top: 0 });
   };
 
   const handleAddAnnotation = (ann: RegionAnnotation) => {
@@ -500,7 +507,11 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => {
-                      setCourseId(returnContext.courseId);
+                      const targetCourse = returnContext.courseId;
+                      const targetSec: MainSection = returnContext.kind === 'quiz' ? 'quiz' : 'draw';
+                      const targetTopic = returnContext.kind === 'draw' && returnContext.seTopicKey ? returnContext.seTopicKey : seTopicKey;
+                      setCourseId(targetCourse);
+                      setExamActive(false);
                       if (returnContext.kind === 'quiz') {
                         setSection('quiz');
                         notify(`已返回刚才刷的题：${returnContext.label}`);
@@ -508,6 +519,14 @@ export function App() {
                         if (returnContext.seTopicKey) setSeTopicKey(returnContext.seTopicKey);
                         setSection('draw');
                         notify(`已返回刚才的画图专题：${returnContext.label}`);
+                      }
+                      try {
+                        window.localStorage.setItem(
+                          NAV_STORAGE_KEY,
+                          JSON.stringify({ courseId: targetCourse, section: targetSec, materialMode, seTopicKey: targetTopic })
+                        );
+                      } catch {
+                        // ignore
                       }
                       setReturnContext(null);
                     }}
@@ -567,7 +586,7 @@ export function App() {
                     {courseId === 'se'
                       ? '原版课件与提纲（18 份 · 706 页高清原图）'
                       : courseId === 'cn'
-                      ? '原版课件与提纲（7 份 · 1512 页高清原图）'
+                      ? '原版课件与提纲（7 份 · 1508 页高清原图）'
                       : '课件提纲与原版教材（11 份 · 含 400 页电子书）'}
                   </span>
                 </button>
@@ -596,6 +615,8 @@ export function App() {
                 courseName={currentCourse.name}
                 initialDeckId={activeDeckId}
                 initialPage={activeDeckPage}
+                annotations={annotations}
+                onDeleteAnnotation={handleDeleteAnnotation}
                 onJumpToRealGuide={(chapterKw) => {
                   setActiveGuideDocId(undefined);
                   setActiveGuideKeyword(chapterKw || undefined);
@@ -823,6 +844,7 @@ export function App() {
             </div>
           ) : courseId === 'os' ? (
             <div className="space-y-4">
+              <OsInteractiveStudio />
               <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
@@ -844,18 +866,20 @@ export function App() {
                       href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
                     >
-                      <span>{v.tag}</span>
-                      <span className="text-sky-700 font-normal">· {v.title.slice(0, 14)}</span>
+                      <span className="shrink-0">{v.tag}</span>
+                      <span className="text-sky-700 font-normal truncate">· {v.title}</span>
                     </a>
                   ))}
                 </div>
               </div>
-              <OsInteractiveStudio />
             </div>
           ) : (
             <div className="space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+                <TcpCongestionInteractive />
+              </div>
               <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
@@ -877,16 +901,13 @@ export function App() {
                       href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
                     >
-                      <span>{v.tag}</span>
-                      <span className="text-sky-700 font-normal">· {v.title.slice(0, 15)}</span>
+                      <span className="shrink-0">{v.tag}</span>
+                      <span className="text-sky-700 font-normal truncate">· {v.title}</span>
                     </a>
                   ))}
                 </div>
-              </div>
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-                <TcpCongestionInteractive />
               </div>
             </div>
           )
@@ -927,10 +948,15 @@ export function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+        <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toast}</span>
-          <button type="button" onClick={() => setToast(null)} className="text-slate-400 hover:text-white ml-1 cursor-pointer">
+          <span className="leading-snug truncate">{toast}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            className="pointer-events-auto text-slate-400 hover:text-white ml-1 cursor-pointer shrink-0"
+            aria-label="关闭提示"
+          >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>

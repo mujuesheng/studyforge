@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, PlayCircle, Search, Video, X } from 'lucide-react';
 
 export interface VideoTopicItem {
@@ -388,6 +388,9 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
   selectedChapter,
 }) => {
   const [search, setSearch] = useState<string>('');
+  useEffect(() => {
+    setSearch('');
+  }, [courseId]);
   const allItems = COURSE_VIDEO_CATALOG[courseId] || [];
 
   const items = useMemo(() => {

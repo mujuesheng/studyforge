@@ -40,8 +40,9 @@ function isAsciiDiagramOrLongDivLine(rawLine: string): boolean {
   if (!t) return false;
   return (
     /[┌┐└┘├┤┬┴┼│─]{2,}/.test(t) ||
-    /^_{4,}$/.test(t) ||
-    /^[01\s]{5,}(?:<--|←|\(|$)/.test(t) ||
+    /^[_─-]{4,}/.test(t) ||
+    /^[01\s]{5,}(?:<--|←|\(|¦|$)/.test(t) ||
+    (/¦/.test(t) && /[01\s─-]{5,}/.test(t)) ||
     (/^\s{2,}[01]{4,}/.test(rawLine) && !t.startsWith('•'))
   );
 }
@@ -73,6 +74,27 @@ export function renderReadableBlocks(
       continue;
     }
 
+    // Contiguous monospace ASCII diagram / CRC binary long division block (check BEFORE pipe tables!)
+    if (isAsciiDiagramOrLongDivLine(raw)) {
+      const codeLines: string[] = [raw];
+      i += 1;
+      while (
+        i < rawLines.length &&
+        rawLines[i].trim() !== '' &&
+        (isAsciiDiagramOrLongDivLine(rawLines[i]) ||
+          /^(?:\s*[01]{3,}|\s*─+|\s*-{4,}|\s*_+|\s*1101|\s*10011)/.test(rawLines[i]))
+      ) {
+        codeLines.push(rawLines[i]);
+        i += 1;
+      }
+      if (codeLines.length >= 2 || /[┌┐└┘├┤┬┴┼│─]{2,}/.test(codeLines[0])) {
+        blocks.push({ kind: 'code', lines: codeLines });
+        continue;
+      }
+      blocks.push({ kind: 'line', text: line });
+      continue;
+    }
+
     // Markdown pipe table (header + --- separator + body rows)
     if (
       line.includes('|') &&
@@ -94,27 +116,6 @@ export function renderReadableBlocks(
         i += 1;
       }
       blocks.push({ kind: 'table', header, rows });
-      continue;
-    }
-
-    // Contiguous monospace ASCII diagram / CRC binary long division block
-    if (isAsciiDiagramOrLongDivLine(raw)) {
-      const codeLines: string[] = [raw];
-      i += 1;
-      while (
-        i < rawLines.length &&
-        rawLines[i].trim() !== '' &&
-        (isAsciiDiagramOrLongDivLine(rawLines[i]) ||
-          /^(?:\s*[01]{3,}|\s*─+|\s*_+|\s*1101|\s*10011)/.test(rawLines[i]))
-      ) {
-        codeLines.push(rawLines[i]);
-        i += 1;
-      }
-      if (codeLines.length >= 2 || /[┌┐└┘├┤┬┴┼│─]{2,}/.test(codeLines[0])) {
-        blocks.push({ kind: 'code', lines: codeLines });
-        continue;
-      }
-      blocks.push({ kind: 'line', text: line });
       continue;
     }
 

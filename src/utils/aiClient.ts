@@ -18,7 +18,7 @@ const STORAGE_KEY = 'study_quiz_ai_config_v1';
 
 export const DEFAULT_AI_CONFIG: AIConfig = {
   provider: 'none',
-  ollamaBaseUrl: '/api/ollama',
+  ollamaBaseUrl: 'http://127.0.0.1:11434',
   ollamaModel: 'qwen2.5:7b',
   geminiApiKey: '',
   geminiModel: 'gemini-2.5-flash',
@@ -31,7 +31,14 @@ export function loadAIConfig(): AIConfig {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      return { ...DEFAULT_AI_CONFIG, ...JSON.parse(raw) };
+      const parsed = { ...DEFAULT_AI_CONFIG, ...JSON.parse(raw) } as AIConfig;
+      if (parsed.ollamaBaseUrl === '/api/ollama') {
+        parsed.ollamaBaseUrl = 'http://127.0.0.1:11434';
+      }
+      if (parsed.geminiModel === 'gemini-2.0-flash') {
+        parsed.geminiModel = 'gemini-2.5-flash';
+      }
+      return parsed;
     }
   } catch {
     // ignore
@@ -61,7 +68,7 @@ export function getAIStatusLabel(cfg: AIConfig): string {
   return '未接入 AI（点击配置）';
 }
 
-export async function detectOllamaModels(baseUrl = '/api/ollama'): Promise<string[]> {
+export async function detectOllamaModels(baseUrl = 'http://127.0.0.1:11434'): Promise<string[]> {
   const url = `${baseUrl.replace(/\/+$/, '')}/api/tags`;
   const res = await fetch(url, { method: 'GET' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -241,10 +248,10 @@ ${question}`;
   }
 
   // Honest offline fallback: uses the ACTUAL captured snippet from the user's box, no fake claims
-  const cleanSnippet = selectedSnippet.trim();
+  const cleanSnippet = selectedSnippet.replace(/\s+/g, ' ').trim();
   const answer = cleanSnippet
-    ? `【离线原文摘录模式 · 未接入真实 AI】\n已精准捕获你框选的原文片段：\n“${cleanSnippet.slice(0, 240)}${cleanSnippet.length > 240 ? '…' : ''}”\n\n💡 当前未配置本地 Ollama 或 Gemini/DeepSeek API Key，因此仅为你锁定原文位置并保存追问「${question}」。点击页面右上角「⚡ 接入 AI」配置本地 Ollama 或 Gemini Key 后，即可对框选内容进行实时深度大模型问答！`
-    : `【离线批注模式 · 未接入真实 AI】\n已将你的追问「${question}」持久化钉在《${sectionTitle}》原位。点击页面右上角「⚡ 接入 AI」配置本地 Ollama 或 Gemini/DeepSeek API 后，即可启用真实大模型逐字精讲。`;
+    ? `【离线原文摘录模式 · 未接入真实 AI】\n已精准捕获你框选的原文片段：\n“${cleanSnippet.slice(0, 240)}${cleanSnippet.length > 240 ? '…' : ''}”\n\n💡 当前未配置本地 Ollama 或 Gemini/DeepSeek API Key，因此仅为你锁定原文位置并保存追问「${question}」。点击页面右上角「AI 设置」配置本地 Ollama 或 Gemini Key 后，即可对框选内容进行实时深度大模型问答！`
+    : `【离线批注模式 · 未接入真实 AI】\n已将你的追问「${question}」持久化钉在《${sectionTitle}》原位。点击页面右上角「AI 设置」配置本地 Ollama 或 Gemini/DeepSeek API 后，即可启用真实大模型逐字精讲。`;
 
   return {
     answer,

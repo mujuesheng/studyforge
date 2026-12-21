@@ -527,6 +527,15 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   }, [currentKey]);
 
   useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen]);
+
+  useEffect(() => {
     if (!autoPlaying) return;
     const t = window.setInterval(() => {
       setStep((prev) => {
@@ -814,7 +823,8 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
           <ellipse cx="426" cy="208" rx="60" ry="22" fill="#fff1f2" stroke="#e11d48" strokeWidth="2" />
           <text x="426" y="212" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9f1239">补办医疗卡</text>
           <line x1="376" y1="194" x2="278" y2="152" stroke="#e11d48" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#uc-open-rose)" />
-          <text x="344" y="168" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#be123c">«extend» (反向指主!)</text>
+          <rect x="242" y="182" width="114" height="16" rx="4" fill="#fff1f2" stroke="#fda4af" />
+          <text x="299" y="193" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#be123c">«extend» (反向指主!)</text>
           <text x="426" y="244" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#b45309">扩展点：[患者无医疗卡]</text>
         </g>
       )}
@@ -822,7 +832,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   );
 
   const renderClassSvg = () => (
-    <svg viewBox="0 0 660 280" className="w-full h-auto select-none" role="img" aria-label="UML 类图六大关系示范">
+    <svg viewBox="0 0 700 286" className="w-full h-auto select-none" role="img" aria-label="UML 类图六大关系示范">
       <defs>
         <marker id="cls-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
           <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#4338ca" strokeWidth="1.5" />
@@ -833,58 +843,59 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
       </defs>
       {/* Classes */}
       {[
-        { x: 20, y: 18, w: 120, title: '顾客', attr: '- userId: String', op: '+ 下单()' },
-        { x: 20, y: 170, w: 120, title: 'VIP会员', attr: '- level: int', op: '+ 享折扣()' },
-        { x: 230, y: 18, w: 138, title: '订单', attr: '- orderId: String', op: '+ calcTotal()' },
-        { x: 230, y: 170, w: 138, title: '订单明细', attr: '- qty: int', op: '+ subTotal()' },
-        { x: 470, y: 18, w: 158, title: '«interface» 支付接口', attr: '', op: '+ pay(amt): bool' },
-        { x: 470, y: 170, w: 158, title: '微信支付', attr: '- openId: String', op: '+ pay(amt): bool' },
+        { x: 14, y: 18, w: 112, title: '顾客', attr: '- userId: String', op: '+ 下单()' },
+        { x: 14, y: 170, w: 112, title: 'VIP会员', attr: '- level: int', op: '+ 享折扣()' },
+        { x: 186, y: 18, w: 120, title: '订单', attr: '- orderId: String', op: '+ calcTotal()' },
+        { x: 186, y: 170, w: 120, title: '订单明细', attr: '- qty: int', op: '+ subTotal()' },
+        { x: 374, y: 18, w: 122, title: '优惠券计算器', attr: '- rate: double', op: '+ discount()' },
+        { x: 528, y: 18, w: 158, title: '«interface» 支付接口', attr: '', op: '+ pay(amt): bool' },
+        { x: 528, y: 170, w: 158, title: '微信支付', attr: '- openId: String', op: '+ pay(amt): bool' },
       ].map((c) => (
         <g key={c.title}>
           <rect x={c.x} y={c.y} width={c.w} height="80" rx="4" fill="#ffffff" stroke="#334155" strokeWidth="1.5" />
           <rect x={c.x} y={c.y} width={c.w} height="24" rx="4" fill="#eef2ff" stroke="#334155" strokeWidth="1.5" />
-          <text x={c.x + c.w / 2} y={c.y + 16} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#1e293b">{c.title}</text>
+          <text x={c.x + c.w / 2} y={c.y + 16} textAnchor="middle" fontSize="10.2" fontWeight="700" fill="#1e293b">{c.title}</text>
           <line x1={c.x} y1={c.y + 52} x2={c.x + c.w} y2={c.y + 52} stroke="#cbd5e1" strokeWidth="1" />
-          <text x={c.x + 8} y={c.y + 42} fontSize="9.2" fill="#475569">{c.attr || '（无属性）'}</text>
-          <text x={c.x + 8} y={c.y + 69} fontSize="9.2" fill="#334155">{c.op}</text>
+          <text x={c.x + 7} y={c.y + 42} fontSize="9" fill="#475569">{c.attr || '（无属性）'}</text>
+          <text x={c.x + 7} y={c.y + 69} fontSize="9" fill="#334155">{c.op}</text>
         </g>
       ))}
 
       {/* Step 2: Inheritance + Realization */}
       {step >= 2 && (
         <g>
-          <line x1="80" y1="170" x2="80" y2="100" stroke="#4338ca" strokeWidth="1.8" markerEnd="url(#cls-tri)" />
-          <text x="112" y="138" fontSize="9.5" fontWeight="700" fill="#4338ca">继承(实线)</text>
+          <line x1="70" y1="170" x2="70" y2="100" stroke="#4338ca" strokeWidth="1.8" markerEnd="url(#cls-tri)" />
+          <text x="80" y="138" fontSize="9.5" fontWeight="700" fill="#4338ca">继承(实线)</text>
 
-          <line x1="549" y1="170" x2="549" y2="100" stroke="#4338ca" strokeWidth="1.8" strokeDasharray="5 3" markerEnd="url(#cls-tri)" />
-          <text x="586" y="138" fontSize="9.5" fontWeight="700" fill="#4338ca">实现(虚线)</text>
+          <line x1="607" y1="170" x2="607" y2="100" stroke="#4338ca" strokeWidth="1.8" strokeDasharray="5 3" markerEnd="url(#cls-tri)" />
+          <text x="617" y="138" fontSize="9.5" fontWeight="700" fill="#4338ca">实现(虚线)</text>
         </g>
       )}
 
       {/* Step 3: Composition (Filled Diamond) */}
       {step >= 3 && (
         <g>
-          <polygon points="299,98 306,108 299,118 292,108" fill="#1e293b" stroke="#1e293b" strokeWidth="1.2" />
-          <line x1="299" y1="118" x2="299" y2="170" stroke="#1e293b" strokeWidth="1.8" />
-          <text x="288" y="114" textAnchor="end" fontSize="9" fontWeight="700" fill="#0f172a">1</text>
-          <text x="288" y="164" textAnchor="end" fontSize="9" fontWeight="700" fill="#0f172a">1..*</text>
-          <text x="342" y="138" fontSize="9.5" fontWeight="700" fill="#0f172a">组合(同生共死)</text>
+          <polygon points="246,98 253,108 246,118 239,108" fill="#1e293b" stroke="#1e293b" strokeWidth="1.2" />
+          <line x1="246" y1="118" x2="246" y2="170" stroke="#1e293b" strokeWidth="1.8" />
+          <text x="235" y="114" textAnchor="end" fontSize="9" fontWeight="700" fill="#0f172a">1</text>
+          <text x="235" y="164" textAnchor="end" fontSize="9" fontWeight="700" fill="#0f172a">1..*</text>
+          <text x="256" y="138" fontSize="9.5" fontWeight="700" fill="#0f172a">组合(同生共死)</text>
         </g>
       )}
 
-      {/* Step 4: Association + Dependency */}
+      {/* Step 4: Association + Dependency (订单 ┈> 优惠券计算器, matching Step 4 explanation!) */}
       {step >= 4 && (
         <g>
-          <line x1="140" y1="58" x2="230" y2="58" stroke="#059669" strokeWidth="1.8" />
-          <text x="150" y="50" fontSize="9" fontWeight="700" fill="#047857">1</text>
-          <text x="210" y="50" fontSize="9" fontWeight="700" fill="#047857">0..*</text>
-          <text x="185" y="73" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#047857">关联</text>
+          <line x1="126" y1="58" x2="186" y2="58" stroke="#059669" strokeWidth="1.8" />
+          <text x="133" y="50" fontSize="9" fontWeight="700" fill="#047857">1</text>
+          <text x="166" y="50" fontSize="9" fontWeight="700" fill="#047857">0..*</text>
+          <text x="156" y="73" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#047857">关联</text>
 
-          <line x1="368" y1="58" x2="468" y2="58" stroke="#64748b" strokeWidth="1.7" strokeDasharray="5 3" markerEnd="url(#cls-dep)" />
-          <text x="418" y="50" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#475569">依赖(最弱)</text>
+          <line x1="306" y1="58" x2="372" y2="58" stroke="#64748b" strokeWidth="1.7" strokeDasharray="5 3" markerEnd="url(#cls-dep)" />
+          <text x="339" y="50" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#475569">依赖(最弱)</text>
 
-          <rect x="20" y="256" width="608" height="20" rx="4" fill="#fffbeb" stroke="#fcd34d" />
-          <text x="324" y="270" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400e">
+          <rect x="14" y="258" width="672" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d" />
+          <text x="350" y="273" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400e">
             耦合强弱必背：继承 &gt; 实现 &gt; 组合(◆) &gt; 聚合(◇) &gt; 关联(—) &gt; 依赖(┈&gt;) ｜ 1:n 映射：1端主键入n端作外键
           </text>
         </g>
@@ -1113,13 +1124,27 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                   </tr>
                   <tr className="bg-rose-50/30">
                     <td className="px-3 py-1.5 font-bold text-rose-700">T5</td>
+                    <td className="px-3 py-1.5 font-mono text-rose-700">student202699 (13位)</td>
+                    <td className="px-3 py-1.5 font-mono">3 (合法!)</td>
+                    <td className="px-3 py-1.5">仅测 (3)</td>
+                    <td className="px-3 py-1.5 text-rose-700">报错：用户名超长（单一覆盖！）</td>
+                  </tr>
+                  <tr className="bg-rose-50/30">
+                    <td className="px-3 py-1.5 font-bold text-rose-700">T6</td>
+                    <td className="px-3 py-1.5 font-mono text-rose-700">stu@#1 (含非法符)</td>
+                    <td className="px-3 py-1.5 font-mono">3 (合法!)</td>
+                    <td className="px-3 py-1.5">仅测 (4)</td>
+                    <td className="px-3 py-1.5 text-rose-700">报错：含非法字符（单一覆盖！）</td>
+                  </tr>
+                  <tr className="bg-rose-50/30">
+                    <td className="px-3 py-1.5 font-bold text-rose-700">T7</td>
                     <td className="px-3 py-1.5 font-mono">stu2026 (合法!)</td>
                     <td className="px-3 py-1.5 font-mono text-rose-700">0</td>
                     <td className="px-3 py-1.5">仅测 (6)</td>
                     <td className="px-3 py-1.5 text-rose-700">报错：门数低于下界（单一覆盖！）</td>
                   </tr>
                   <tr className="bg-rose-50/30">
-                    <td className="px-3 py-1.5 font-bold text-rose-700">T6</td>
+                    <td className="px-3 py-1.5 font-bold text-rose-700">T8</td>
                     <td className="px-3 py-1.5 font-mono">stu2026 (合法!)</td>
                     <td className="px-3 py-1.5 font-mono text-rose-700">6</td>
                     <td className="px-3 py-1.5">仅测 (7)</td>
@@ -1197,13 +1222,13 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
             const hi = hasNode(nd.id);
             return (
               <g key={nd.id}>
-                <circle
-                  cx={nd.x} cy={nd.y} r="22"
+                <ellipse
+                  cx={nd.x} cy={nd.y} rx="32" ry="19"
                   fill={hi ? '#4f46e5' : nd.cond ? '#eef2ff' : '#ffffff'}
                   stroke={hi ? '#312e81' : nd.cond ? '#4338ca' : '#475569'}
                   strokeWidth={hi ? 2.4 : 1.7}
                 />
-                <text x={nd.x} y={nd.y + 3.5} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={hi ? '#ffffff' : '#0f172a'}>
+                <text x={nd.x} y={nd.y + 3.5} textAnchor="middle" fontSize="9.2" fontWeight="700" fill={hi ? '#ffffff' : '#0f172a'}>
                   {nd.label}
                 </text>
               </g>
@@ -1433,7 +1458,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                     {activeSlide.badge}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-slate-900">
-                    {activeSlide.title}
+                    {renderInlineRichText(activeSlide.title)}
                   </span>
                   <span className="text-[11px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
                     {activeSlide.deckLabel} · P{activeSlide.page}
@@ -1786,7 +1811,8 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
       {/* Fullscreen HD Teacher Slide Lightbox */}
       {lightboxOpen && activeSlide && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-4"
+          data-modal-open="true"
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-4"
           onClick={() => setLightboxOpen(false)}
         >
           <div
@@ -1795,7 +1821,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
           >
             <div className="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
               <div className="text-xs sm:text-sm font-bold truncate">
-                {activeSlide.deckLabel} · P{activeSlide.page} — {activeSlide.title}
+                {activeSlide.deckLabel} · P{activeSlide.page} — {activeSlide.title.replace(/`/g, '')}
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {onJumpToSlide && (

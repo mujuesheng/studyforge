@@ -151,11 +151,13 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const readerRef = useRef<HTMLDivElement | null>(null);
   const annPanelRef = useRef<HTMLDivElement | null>(null);
 
+  // 1. Fetch course JSON once per courseId (cached — never re-fetches on initialDocId/initialKeyword jump!)
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setError(null);
     setBundle(null);
+    setSearchQuery('');
     fetch(assetUrl(`/data/course-${courseId}.json`))
       .then((res) => {
         if (!res.ok) throw new Error(`该课程（${courseName}）暂未导入真实文档包`);
@@ -164,109 +166,6 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       .then((data) => {
         if (cancelled) return;
         setBundle(data);
-        let targetDoc =
-          (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
-        if (targetDoc) {
-          let matchedDoc = targetDoc;
-          let matchedCh = targetDoc.chapters[0];
-          let matchedSec = matchedCh?.sections[0];
-          let matchedToken = '';
-
-          if (initialKeyword && initialKeyword.trim()) {
-            const rawKw = initialKeyword.trim();
-            // Generate prioritized candidate tokens (exact -> normalized without spaces -> numeric/core token)
-            const candidates: string[] = [rawKw];
-            const noSpace = rawKw.replace(/\s+/g, '');
-            if (noSpace && noSpace !== rawKw) candidates.push(noSpace);
-            // Extract core sub-tokens like "1-10", "考点 26", "题 14", "UML类图", "死锁", "例题2"
-            const parts = rawKw
-              .split(/[·•：:、/（）()—\s]+/)
-              .map((s) => s.trim())
-              .filter((s) => s.length >= 2);
-            for (const p of [...parts].reverse()) {
-              if (!candidates.includes(p)) candidates.push(p);
-            }
-            // Also normalize "考点26" <-> "考点 26" / "题14" <-> "题 14"
-            const numPrefix = rawKw.match(/(考点|作业|习题|题|例题|第)\s*(\d+(?:-\d+)?)/);
-            if (numPrefix) {
-              const withSp = `${numPrefix[1]} ${numPrefix[2]}`;
-              const noSp = `${numPrefix[1]}${numPrefix[2]}`;
-              if (!candidates.includes(withSp)) candidates.unshift(withSp);
-              if (!candidates.includes(noSp)) candidates.unshift(noSp);
-              if (numPrefix[2].includes('-') && !candidates.includes(numPrefix[2])) {
-                candidates.push(numPrefix[2]);
-              }
-            }
-
-            const docsToSearch = initialDocId
-              ? [targetDoc, ...data.docs.filter((d) => d.id !== targetDoc.id)]
-              : data.docs;
-
-            const searchDocForToken = (
-              doc: RealDocBundle,
-              token: string
-            ): { ch: RealChapter; sec: RealSection } | null => {
-              const kw = token.toLowerCase();
-              const kwNoSpace = kw.replace(/\s+/g, '');
-              const matchStr = (s?: string) => {
-                if (!s) return false;
-                const low = s.toLowerCase();
-                return low.includes(kw) || (kwNoSpace.length >= 2 && low.replace(/\s+/g, '').includes(kwNoSpace));
-              };
-              // Pass 1: section title or chapter title
-              for (const ch of doc.chapters) {
-                for (const sec of ch.sections) {
-                  if (matchStr(sec.title)) return { ch, sec };
-                }
-                if (matchStr(ch.title) && ch.sections[0]) {
-                  return { ch, sec: ch.sections[0] };
-                }
-              }
-              // Pass 2: section body paragraphs & tables (skips generic TOC/overview if a real section matches)
-              let fallbackOverview: { ch: RealChapter; sec: RealSection } | null = null;
-              for (const ch of doc.chapters) {
-                for (const sec of ch.sections) {
-                  const hit = sec.blocks.some((blk) => {
-                    if (blk.text && matchStr(blk.text)) return true;
-                    if (blk.rows) {
-                      return blk.rows.some((r) => r.some((cell) => matchStr(cell)));
-                    }
-                    return false;
-                  });
-                  if (hit) {
-                    const isOverview = ch.title.includes('总览') || sec.title.includes('总览') || sec.title.includes('导读');
-                    if (!isOverview) return { ch, sec };
-                    if (!fallbackOverview) fallbackOverview = { ch, sec };
-                  }
-                }
-              }
-              return fallbackOverview;
-            };
-
-            outerSearch: for (const doc of docsToSearch) {
-              for (const tok of candidates) {
-                const hit = searchDocForToken(doc, tok);
-                if (hit) {
-                  matchedDoc = doc;
-                  matchedCh = hit.ch;
-                  matchedSec = hit.sec;
-                  matchedToken = tok;
-                  break outerSearch;
-                }
-              }
-            }
-          }
-
-          setActiveDocId(matchedDoc.id);
-          setJumpHighlight(matchedToken);
-          if (matchedCh) {
-            setActiveChapterId(matchedCh.id);
-            setExpandedChapters({ [matchedCh.id]: true });
-            if (matchedSec) {
-              setActiveSectionId(matchedSec.id);
-            }
-          }
-        }
         setLoading(false);
       })
       .catch((err) => {
@@ -277,7 +176,121 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [courseId, courseName, initialDocId, initialKeyword]);
+  }, [courseId, courseName]);
+
+  // 2. Sync initialDocId / initialKeyword navigation against already-loaded bundle (instant, 0 network reload!)
+  useEffect(() => {
+    if (!bundle || bundle.docs.length === 0) return;
+    const data = bundle;
+    const targetDoc =
+      (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
+    if (!targetDoc) return;
+
+    let matchedDoc = targetDoc;
+    let matchedCh = targetDoc.chapters[0];
+    let matchedSec = matchedCh?.sections[0];
+    let matchedToken = '';
+
+    if (initialKeyword && initialKeyword.trim()) {
+      const rawKw = initialKeyword.trim();
+      const candidates: string[] = [rawKw];
+      const noSpace = rawKw.replace(/\s+/g, '');
+      if (noSpace && noSpace !== rawKw) candidates.push(noSpace);
+      const parts = rawKw
+        .split(/[·•：:、/（）()—\s]+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2);
+      for (const p of [...parts].reverse()) {
+        if (!candidates.includes(p)) candidates.push(p);
+      }
+      const numPrefix = rawKw.match(/(考点|作业|习题|题|例题|第)\s*(\d+(?:-\d+)?)/);
+      if (numPrefix) {
+        const withSp = `${numPrefix[1]} ${numPrefix[2]}`;
+        const noSp = `${numPrefix[1]}${numPrefix[2]}`;
+        if (!candidates.includes(withSp)) candidates.unshift(withSp);
+        if (!candidates.includes(noSp)) candidates.unshift(noSp);
+        if (numPrefix[2].includes('-') && !candidates.includes(numPrefix[2])) {
+          candidates.push(numPrefix[2]);
+        }
+      }
+
+      const docsToSearch = initialDocId
+        ? [targetDoc, ...data.docs.filter((d) => d.id !== targetDoc.id)]
+        : data.docs;
+
+      const searchDocForToken = (
+        doc: RealDocBundle,
+        token: string
+      ): { ch: RealChapter; sec: RealSection } | null => {
+        const kw = token.toLowerCase();
+        const kwNoSpace = kw.replace(/\s+/g, '');
+        const matchStr = (s?: string) => {
+          if (!s) return false;
+          const low = s.toLowerCase();
+          return low.includes(kw) || (kwNoSpace.length >= 2 && low.replace(/\s+/g, '').includes(kwNoSpace));
+        };
+        for (const ch of doc.chapters) {
+          for (const sec of ch.sections) {
+            if (matchStr(sec.title)) return { ch, sec };
+          }
+          if (matchStr(ch.title) && ch.sections[0]) {
+            return { ch, sec: ch.sections[0] };
+          }
+        }
+        let fallbackOverview: { ch: RealChapter; sec: RealSection } | null = null;
+        for (const ch of doc.chapters) {
+          for (const sec of ch.sections) {
+            const hit = sec.blocks.some((blk) => {
+              if (blk.text && matchStr(blk.text)) return true;
+              if (blk.rows) {
+                return blk.rows.some((r) => r.some((cell) => matchStr(cell)));
+              }
+              return false;
+            });
+            if (hit) {
+              const isOverview = ch.title.includes('总览') || sec.title.includes('总览') || sec.title.includes('导读');
+              if (!isOverview) return { ch, sec };
+              if (!fallbackOverview) fallbackOverview = { ch, sec };
+            }
+          }
+        }
+        return fallbackOverview;
+      };
+
+      outerSearch: for (const doc of docsToSearch) {
+        for (const tok of candidates) {
+          const hit = searchDocForToken(doc, tok);
+          if (hit) {
+            matchedDoc = doc;
+            matchedCh = hit.ch;
+            matchedSec = hit.sec;
+            matchedToken = tok;
+            break outerSearch;
+          }
+        }
+      }
+    }
+
+    setActiveDocId(matchedDoc.id);
+    setJumpHighlight(matchedToken);
+    if (matchedCh) {
+      setActiveChapterId(matchedCh.id);
+      setExpandedChapters({ [matchedCh.id]: true });
+      if (matchedSec) {
+        setActiveSectionId(matchedSec.id);
+      }
+    }
+  }, [bundle, initialDocId, initialKeyword]);
+
+  // Escape key dismissal for image zoom lightbox
+  useEffect(() => {
+    if (!zoomImg) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomImg(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoomImg]);
 
   const activeDoc = useMemo(
     () => bundle?.docs.find((d) => d.id === activeDocId) || bundle?.docs[0] || null,
@@ -714,7 +727,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               ) : (
                 <div className="space-y-1.5">
                   {activeDoc.chapters.map((ch) => {
-                    const isOpen = !!expandedChapters[ch.id] || ch.id === activeChapter?.id;
+                    const isOpen = expandedChapters[ch.id] ?? (ch.id === activeChapter?.id);
                     return (
                       <div key={`mob-ch-${ch.id}`} className="rounded-xl border border-slate-100 overflow-hidden">
                         <button
@@ -877,7 +890,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           </div>
           <div className="overflow-y-auto p-2 space-y-1.5">
             {activeDoc.chapters.map((ch) => {
-              const isOpen = !!expandedChapters[ch.id] || ch.id === activeChapter?.id;
+              const isOpen = expandedChapters[ch.id] ?? (ch.id === activeChapter?.id);
               return (
                 <div key={ch.id} className="rounded-xl border border-slate-100 overflow-hidden">
                   <button
@@ -1139,13 +1152,14 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     );
                   }
                   if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
+                    const colCount = blk.rows[0]?.length || 0;
                     return (
                       <div
                         key={bIdx}
                         data-block-idx={bIdx}
                         className="overflow-x-auto rounded-xl border border-slate-200 my-2"
                       >
-                        <table className="w-full text-xs border-collapse">
+                        <table className={`w-full text-xs border-collapse ${colCount >= 4 ? 'min-w-[520px]' : ''}`}>
                           <thead>
                             <tr className="bg-slate-800 text-white">
                               {blk.rows[0].map((cell, cIdx) => (
@@ -1153,7 +1167,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                   key={cIdx}
                                   className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
                                 >
-                                  <HighlightText text={cell} query={searchQuery} />
+                                  <HighlightText text={cell} query={searchQuery || jumpHighlight} />
                                 </th>
                               ))}
                             </tr>
@@ -1169,7 +1183,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                     key={cIdx}
                                     className="px-2.5 py-2 text-slate-700 border border-slate-200 align-top whitespace-pre-wrap leading-relaxed"
                                   >
-                                    <HighlightText text={cell} query={searchQuery} />
+                                    <HighlightText text={cell} query={searchQuery || jumpHighlight} />
                                   </td>
                                 ))}
                               </tr>
@@ -1415,6 +1429,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       {/* Image Zoom Lightbox */}
       {zoomImg && (
         <div
+          data-modal-open="true"
           onClick={() => setZoomImg(null)}
           className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
         >

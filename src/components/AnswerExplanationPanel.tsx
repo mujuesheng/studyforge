@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -117,6 +117,19 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 }) => {
   const em = q.examMode;
   const [zoomedImg, setZoomedImg] = useState<QuizImageItem | null>(null);
+
+  useEffect(() => {
+    setZoomedImg(null);
+  }, [q.id]);
+
+  useEffect(() => {
+    if (!zoomedImg) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedImg(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomedImg]);
 
   const duplicateSteps = useMemo(
     () => isStepByStepDuplicate(q.stepByStep, q.analysis),
@@ -347,7 +360,9 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                 onClick={() => onChangeMode('baby')}
                 className="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
               >
-                具体数字怎么代进公式没看懂？切回「👶 宝宝级详解版」看完整代入与表格 →
+                {q.formulaGuide
+                  ? '具体数字怎么代进公式没看懂？切回「👶 宝宝级详解版」看完整代入与表格 →'
+                  : '还是没看懂？切回「👶 宝宝级详解版」看完整深度解析 →'}
               </button>
             </div>
           </div>
@@ -426,24 +441,26 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
       {/* Fullscreen Figure Lightbox */}
       {zoomedImg && (
         <div
+          data-modal-open="true"
           onClick={() => setZoomedImg(null)}
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-5xl w-full max-h-[92vh] bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col"
           >
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200 bg-slate-50">
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 bg-slate-50">
               <span className="text-xs sm:text-sm font-bold text-slate-800 truncate">
                 {zoomedImg.caption || '高清标准答图预览'}
               </span>
               <button
                 type="button"
                 onClick={() => setZoomedImg(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 cursor-pointer"
-                aria-label="关闭预览"
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-slate-200/70 hover:bg-rose-600 hover:text-white text-slate-700 text-xs font-semibold cursor-pointer shrink-0 transition"
+                aria-label="关闭大图"
               >
                 <X className="w-4 h-4" />
+                <span className="hidden sm:inline">关闭大图</span>
               </button>
             </div>
             <div className="overflow-auto p-4 bg-white flex items-center justify-center">

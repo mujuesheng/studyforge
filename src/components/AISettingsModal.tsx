@@ -39,13 +39,17 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
   const [ollamaModels, setOllamaModels] = useState<string[]>([]);
   const [scanningOllama, setScanningOllama] = useState(false);
 
-  // Always reset draft & test status when reopening modal after Cancel
+  // Always reset draft & test status when reopening modal after Cancel; support Escape dismissal
   useEffect(() => {
-    if (open) {
-      setDraft(config);
-      setTestResult(null);
-    }
-  }, [open, config]);
+    if (!open) return;
+    setDraft(config);
+    setTestResult(null);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, config, onClose]);
 
   if (!open) return null;
 
@@ -58,7 +62,7 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
     setScanningOllama(true);
     setTestResult(null);
     try {
-      const models = await detectOllamaModels(draft.ollamaBaseUrl || '/api/ollama');
+      const models = await detectOllamaModels(draft.ollamaBaseUrl || 'http://127.0.0.1:11434');
       setOllamaModels(models);
       if (models.length > 0) {
         setDraft((prev) => ({ ...prev, ollamaModel: models[0] }));
@@ -117,6 +121,7 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
 
   return (
     <div
+      data-modal-open="true"
       onClick={onClose}
       className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
     >
@@ -178,7 +183,7 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
           {draft.provider === 'ollama' && (
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-800">本地 Ollama 服务（已配置 Vite 免跨域代理）</span>
+                <span className="text-xs font-bold text-slate-800">本地 Ollama 服务（直连本机 11434 端口）</span>
                 <button
                   type="button"
                   onClick={handleScanOllama}
@@ -191,7 +196,7 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-600 mb-1">代理地址</label>
+                  <label className="block text-[11px] font-medium text-slate-600 mb-1">Ollama 服务地址</label>
                   <input
                     type="text"
                     value={draft.ollamaBaseUrl}
@@ -229,8 +234,8 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
                 </div>
               )}
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                首次使用本地 AI：安装 <code className="bg-white px-1 rounded border border-slate-200">ollama.com</code> 后在终端执行{' '}
-                <code className="bg-white px-1 rounded border border-slate-200">ollama run qwen2.5:7b</code>，即可在网页里纯离线免费提问。
+                首次在静态网页直连本地 Ollama：安装 <code className="bg-white px-1 rounded border border-slate-200">ollama.com</code> 后在终端以{' '}
+                <code className="bg-white px-1 rounded border border-slate-200">OLLAMA_ORIGINS=* ollama serve</code> 启动并拉取模型，即可在浏览器零费用离线提问。
               </p>
             </div>
           )}
@@ -254,7 +259,7 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
               <div>
                 <label className="block text-[11px] font-medium text-slate-600 mb-1">模型版本</label>
                 <div className="flex flex-wrap gap-1.5">
-                  {['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'].map((m) => (
+                  {['gemini-2.5-flash', 'gemini-2.5-pro'].map((m) => (
                     <button
                       key={m}
                       type="button"

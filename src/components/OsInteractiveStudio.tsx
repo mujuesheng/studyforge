@@ -816,9 +816,9 @@ export const OsInteractiveStudio: React.FC = () => {
 
           {/* Live-Computed Summary Table */}
           <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-xs text-left border-collapse">
+            <table className="w-full min-w-[560px] text-xs text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr className="bg-slate-50 text-slate-600 border-b border-slate-200 whitespace-nowrap">
                   <th className="py-2 px-3 font-semibold">进程</th>
                   <th className="py-2 px-3 font-semibold text-center">到达时间</th>
                   <th className="py-2 px-3 font-semibold text-center">服务时间</th>

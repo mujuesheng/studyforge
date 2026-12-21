@@ -211,6 +211,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [selectedKp, setSelectedKp] = useState<string>(initialViewRef.current.selectedKp);
   const [selectedType, setSelectedType] = useState<'全部' | QuestionType>(initialViewRef.current.selectedType);
   const [onlyWrong, setOnlyWrong] = useState<boolean>(initialViewRef.current.onlyWrong);
+  const [pinnedWrongIds, setPinnedWrongIds] = useState<string[]>([]);
   const [wrongChapterFilter, setWrongChapterFilter] = useState<string>('全部');
   const [wrongSortByCount, setWrongSortByCount] = useState<boolean>(true);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
@@ -304,6 +305,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     evaluateQuestionStatus(q, userAnswers, selfGrades);
 
   const isInWrongBook = (q: ExamQuestion): boolean => {
+    if (onlyWrong && pinnedWrongIds.includes(q.id)) return true;
     const entry = wrongBook[q.id];
     if (entry?.dismissed) return false;
     if (entry && entry.wrongCount > 0) return true;
@@ -432,6 +434,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     wrongChapterFilter,
     wrongSortByCount,
     wrongBook,
+    pinnedWrongIds,
     userAnswers,
     selfGrades,
   ]);
@@ -506,6 +509,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   useEffect(() => {
     if (filteredQuestions.length <= 1) return;
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('[data-modal-open="true"]')) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
@@ -521,7 +525,52 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [filteredQuestions.length]);
 
+  const gradeFillBlankAnswer = (typedRaw: string, referenceRaw: string): boolean => {
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/[（(][^）)]*[）)]/g, '')
+        .replace(/[\s，,、。.;；:："'“”‘’`\-—_]/g, '');
+    const typed = norm(typedRaw);
+    if (!typed) return false;
+    const refLine = (referenceRaw.split('\n')[0] || referenceRaw).replace(/^(?:标准答案|答案|答)[：:]\s*/i, '');
+    const refNorm = norm(refLine);
+    if (!refNorm) return false;
+    if (typed === refNorm || (typed.length >= 2 && refNorm.includes(typed) && typed.length >= refNorm.length * 0.55)) {
+      return true;
+    }
+    // Check multi-blank parts separated by / 、 ； , or spaces
+    const parts = refLine
+      .split(/[；;、，,/／]+/)
+      .map((p) => norm(p))
+      .filter((p) => p.length >= 1);
+    if (parts.length > 1) {
+      const matched = parts.filter((p) => typed.includes(p)).length;
+      if (matched === parts.length) return true;
+    }
+    return false;
+  };
+
+  const handleSubmitFillBlank = (q: ExamQuestion) => {
+    const typed = (draftAnswers[q.id] || '').trim();
+    setRevealedIds((p) => ({ ...p, [q.id]: true }));
+    if (!typed) return;
+    const ok = gradeFillBlankAnswer(typed, q.correctAnswer);
+    if (ok) {
+      setSelfGrades((p) => ({ ...p, [q.id]: 'mastered' }));
+      onMarkMasteredAfterWrong(q.id);
+      onNotify('填空判分：回答正确！已计入通过');
+    } else {
+      setSelfGrades((p) => ({ ...p, [q.id]: 'review' }));
+      onRecordWrong(q.id);
+      onNotify('填空判分：与参考答案不完全一致，已记入错题本（核对后可手动点「已掌握」）');
+    }
+  };
+
   const handleResetQuestion = (q: ExamQuestion) => {
+    if (onlyWrong) {
+      setPinnedWrongIds((prev) => (prev.includes(q.id) ? prev : [...prev, q.id]));
+    }
     setUserAnswers((prev) => {
       const n = { ...prev };
       delete n[q.id];
@@ -603,10 +652,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             onClick={() => {
               const nextOnlyWrong = !onlyWrong;
               setOnlyWrong(nextOnlyWrong);
-              if (nextOnlyWrong) {
+              if (!nextOnlyWrong) {
+                setPinnedWrongIds([]);
+              } else {
                 setSelectedSource('全部');
                 setSelectedKp('全部');
-                setSelectedType('全部');
               }
               setWrongChapterFilter('全部');
               setCurrentIndex(0);
@@ -985,19 +1035,52 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           /* Subjective Workspace: Single-line Enter-to-check for 填空, concise outline box for 简答, multi-line for 综合大题 */
           <div className="space-y-3">
             {q.type === '填空' ? (
-              <input
-                type="text"
-                value={draft}
-                onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    setRevealedIds((p) => ({ ...p, [q.id]: true }));
-                  }
-                }}
-                placeholder="输入你的填空答案（按 Enter 回车立即核对标准答案与口诀）…"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
-              />
+              <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={draft}
+                    onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleSubmitFillBlank(q);
+                      }
+                    }}
+                    placeholder="输入你的填空答案（多空用空格或顿号隔开，按 Enter 立即自动判分）…"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleSubmitFillBlank(q)}
+                    className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-2xs"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    提交判分
+                  </button>
+                </div>
+                {selfGrade && (
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                      selfGrade === 'mastered'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }`}
+                  >
+                    {selfGrade === 'mastered' ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        回答正确！已计入通过
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="w-3.5 h-3.5" />
+                        与参考答案有差异，已记入错题本（若表述等价可点右侧「✓ 已掌握」）
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
             ) : (
               <textarea
                 rows={q.type === '简答' ? 3 : 4}
@@ -1149,6 +1232,39 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             onChangeMode={onChangeAnswerMode}
           />
         )}
+
+        {/* Bottom Prev / Next Bar (avoids scrolling back to top after reading long explanations) */}
+        {filteredQuestions.length > 1 && (
+          <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={currentIndex <= 0}
+              onClick={() => {
+                setCurrentIndex((i) => Math.max(0, i - 1));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              上一题
+            </button>
+            <span className="text-[11px] font-mono text-slate-500">
+              {currentIndex + 1} / {filteredQuestions.length}
+            </span>
+            <button
+              type="button"
+              disabled={currentIndex >= filteredQuestions.length - 1}
+              onClick={() => {
+                setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer whitespace-nowrap shadow-2xs"
+            >
+              下一题
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
     );
   };
@@ -1215,7 +1331,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <button
                 type="button"
                 onClick={onResumePausedExam}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs cursor-pointer whitespace-nowrap shrink-0"
                 title={`继续暂停的检验：${pausedSession.title}`}
               >
                 <Play className="w-3.5 h-3.5" />
@@ -1225,7 +1341,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <button
               type="button"
               onClick={onOpenCustomExam}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-2xs cursor-pointer whitespace-nowrap shrink-0"
             >
               <Rocket className="w-3.5 h-3.5" />
               开始刷题检验
@@ -1233,7 +1349,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <button
               type="button"
               onClick={() => setSheetOpen((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${
                 sheetOpen
                   ? 'bg-indigo-50 text-indigo-700 border-indigo-300'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1242,24 +1358,26 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <Grid className="w-3.5 h-3.5" />
               答题卡
             </button>
-            <button
-              type="button"
-              disabled={currentIndex <= 0}
-              onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-              上一题
-            </button>
-            <button
-              type="button"
-              disabled={currentIndex >= filteredQuestions.length - 1}
-              onClick={() => setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
-              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer"
-            >
-              下一题
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="inline-flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                disabled={currentIndex <= 0}
+                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                上一题
+              </button>
+              <button
+                type="button"
+                disabled={currentIndex >= filteredQuestions.length - 1}
+                onClick={() => setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
+                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+              >
+                下一题
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1269,7 +1387,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <div className="flex items-center justify-between text-xs gap-2">
               <span className="font-bold text-slate-700">快速跳题（支持键盘 ← / → 切换 · 进度自动缓存）</span>
               <div className="flex items-center gap-2">
-                {totalAnsweredCount > 0 && (
+                {(totalAnsweredCount > 0 || courseQuestions.some((cq) => Boolean(draftAnswers[cq.id]?.trim()))) && (
                   <button
                     type="button"
                     onClick={handleClearCourseProgress}

@@ -63,16 +63,27 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   const [limitCount, setLimitCount] = useState<number>(0); // 0 = all matched
 
   useEffect(() => {
-    if (open) {
+    if (!open) return;
+    setSelectedCourses([defaultCourseId]);
+    setOnlyWrongBook(false);
+    setSelectedSources([]);
+    setSelectedChapters([]);
+    setSelectedTypes([]);
+    setOrderMode('shuffle');
+    setLimitCount(0);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, defaultCourseId, onClose]);
+
+  // Keep selectedCourses aligned when switching active course while modal is closed (prevents 1-frame flash on open!)
+  useEffect(() => {
+    if (!open) {
       setSelectedCourses([defaultCourseId]);
-      setOnlyWrongBook(false);
-      setSelectedSources([]);
-      setSelectedChapters([]);
-      setSelectedTypes([]);
-      setOrderMode('shuffle');
-      setLimitCount(0);
     }
-  }, [open, defaultCourseId]);
+  }, [defaultCourseId, open]);
 
   const activeWrongIds = useMemo(() => {
     const s = new Set<string>();
@@ -152,6 +163,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
     });
     setSelectedChapters([]);
     setSelectedSources([]);
+    setSelectedTypes([]);
   };
 
   const toggleSource = (src: ExamQuestion['sourceTag']) => {
@@ -159,6 +171,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
       prev.includes(src) ? prev.filter((x) => x !== src) : [...prev, src]
     );
     setSelectedChapters([]);
+    setSelectedTypes([]);
   };
 
   const toggleChapter = (ch: string) => {
@@ -208,6 +221,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
 
   return (
     <div
+      data-modal-open="true"
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
@@ -286,6 +300,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                   setOnlyWrongBook((v) => !v);
                   setSelectedSources([]);
                   setSelectedChapters([]);
+                  setSelectedTypes([]);
                 }}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                   onlyWrongBook
@@ -345,18 +360,18 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                 <CheckSquare className="w-3.5 h-3.5 text-indigo-600" />
                 3. 自选章节范围（不选默认全部章节，已选 {selectedChapters.length} 个）
               </span>
-              <div className="flex items-center gap-2 text-[11px]">
+              <div className="flex items-center gap-2.5 text-[11px] shrink-0">
                 <button
                   type="button"
                   onClick={() => setSelectedChapters(availableChapters.map((c) => c.name))}
-                  className="text-indigo-600 hover:underline cursor-pointer"
+                  className="text-indigo-600 hover:underline cursor-pointer whitespace-nowrap shrink-0 font-semibold"
                 >
                   全选
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedChapters([])}
-                  className="text-slate-500 hover:underline cursor-pointer"
+                  className="text-slate-500 hover:underline cursor-pointer whitespace-nowrap shrink-0 font-semibold"
                 >
                   清空
                 </button>

@@ -37,6 +37,7 @@ export const MobileLeftDrawer: React.FC<MobileLeftDrawerProps> = ({
 
   return (
     <div
+      data-modal-open={open ? 'true' : undefined}
       className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-200 ${
         open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
@@ -87,29 +88,10 @@ export interface MobileFloatingMenuButtonProps {
 }
 
 /**
- * Always-reachable bottom-left floating button on mobile (< lg) so users can pop open
- * the left index drawer from any scroll depth with one thumb.
+ * Intentionally no-op: MobileSlimTriggerBar is now sticky right below the header,
+ * giving 1-thumb drawer access at any scroll depth with zero content/button occlusion.
  */
-export const MobileFloatingMenuButton: React.FC<MobileFloatingMenuButtonProps> = ({
-  onClick,
-  label = '目录',
-  badge,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="fixed left-3.5 bottom-5 z-30 lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-indigo-600/95 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 ring-2 ring-white/85 backdrop-blur transition cursor-pointer"
-    aria-label={`打开${label}抽屉`}
-  >
-    <Menu className="w-4 h-4 shrink-0" />
-    <span>{label}</span>
-    {badge !== undefined && badge !== '' && (
-      <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono">
-        {badge}
-      </span>
-    )}
-  </button>
-);
+export const MobileFloatingMenuButton: React.FC<MobileFloatingMenuButtonProps> = () => null;
 
 export interface MobileSlimTriggerBarProps {
   currentLabel: string;
@@ -119,8 +101,8 @@ export interface MobileSlimTriggerBarProps {
 }
 
 /**
- * Compact ~40px single-line top breadcrumb + drawer trigger shown ONLY on mobile (< lg),
- * replacing tall stacked sidebars so actual content appears immediately above the fold.
+ * Sticky ~42px single-line top breadcrumb + drawer trigger shown ONLY on mobile (< lg),
+ * replacing tall stacked sidebars AND eliminating bottom-corner floating button occlusion.
  */
 export const MobileSlimTriggerBar: React.FC<MobileSlimTriggerBarProps> = ({
   currentLabel,
@@ -128,12 +110,12 @@ export const MobileSlimTriggerBar: React.FC<MobileSlimTriggerBarProps> = ({
   onOpen,
   extraRight,
 }) => (
-  <div className="lg:hidden flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-2xs">
+  <div className="lg:hidden sticky top-[88px] z-20 flex items-center justify-between gap-2 bg-white/95 backdrop-blur rounded-xl border border-slate-200 px-3 py-2 shadow-sm">
     <div className="flex items-center gap-2 min-w-0 flex-1">
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow-2xs shrink-0 cursor-pointer active:scale-95 transition"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow-2xs shrink-0 whitespace-nowrap cursor-pointer active:scale-95 transition"
       >
         <Menu className="w-3.5 h-3.5" />
         <span>{buttonLabel}</span>
