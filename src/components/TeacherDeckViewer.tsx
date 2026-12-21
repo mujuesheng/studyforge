@@ -1,0 +1,541 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Presentation,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  ExternalLink,
+  BookOpen,
+  Sparkles,
+  Loader2,
+  X,
+  Eye,
+  List,
+} from 'lucide-react';
+import { RegionAnnotation } from '../types/study';
+import { assetUrl } from '../utils/assetUrl';
+
+const IS_LOCAL_DEV = Boolean(import.meta.env.DEV);
+
+export interface TeacherSlideItem {
+  page: number;
+  title: string;
+  lines: string[];
+}
+
+export interface TeacherDeck {
+  id: string;
+  courseId: string;
+  fileName: string;
+  ext: string;
+  chapter: string;
+  pageCount: number;
+  sizeKB: number;
+  modifiedDate: string;
+  webUrl: string;
+  slides: TeacherSlideItem[];
+}
+
+export interface TeacherDeckViewerProps {
+  courseId: string;
+  courseName: string;
+  initialDeckId?: string;
+  initialPage?: number;
+  onJumpToRealGuide: () => void;
+  onAddAnnotation: (ann: RegionAnnotation) => void;
+  onNotify: (msg: string) => void;
+}
+
+export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
+  courseId,
+  courseName,
+  initialDeckId,
+  initialPage,
+  onJumpToRealGuide,
+  onAddAnnotation,
+  onNotify,
+}) => {
+  const [decks, setDecks] = useState<TeacherDeck[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [activeDeckId, setActiveDeckId] = useState<string>(initialDeckId || '');
+  const [currentPage, setCurrentPage] = useState<number>(
+    initialPage && initialPage >= 1 ? initialPage : 1
+  );
+  const [viewMode, setViewMode] = useState<'parsed' | 'pdf'>('parsed');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [quickQuestion, setQuickQuestion] = useState<string>('');
+
+  // Load course decks JSON once per courseId
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fetch(assetUrl(`/data/decks-${courseId}.json`))
+      .then((res) => (res.ok ? res.json() : { decks: [] }))
+      .then((data: { decks: TeacherDeck[] }) => {
+        if (cancelled) return;
+        const list = data.decks || [];
+        setDecks(list);
+        const target =
+          (initialDeckId && list.find((d) => d.id === initialDeckId)) || list[0];
+        if (target) {
+          setActiveDeckId(target.id);
+          const clampedPage =
+            initialPage && initialPage >= 1
+              ? Math.min(initialPage, target.pageCount || initialPage)
+              : 1;
+          setCurrentPage(clampedPage);
+          setViewMode(IS_LOCAL_DEV && target.ext === 'pdf' ? 'pdf' : 'parsed');
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setDecks([]);
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [courseId]);
+
+  // Sync external deck/page jump props immediately without re-fetching JSON
+  useEffect(() => {
+    if (decks.length === 0) return;
+    if (!initialDeckId && !initialPage) return;
+    const target =
+      (initialDeckId && decks.find((d) => d.id === initialDeckId)) ||
+      decks.find((d) => d.id === activeDeckId) ||
+      decks[0];
+    if (!target) return;
+    setActiveDeckId(target.id);
+    const clampedPage =
+      initialPage && initialPage >= 1
+        ? Math.min(initialPage, target.pageCount || initialPage)
+        : 1;
+    setCurrentPage(clampedPage);
+    setViewMode(IS_LOCAL_DEV && target.ext === 'pdf' ? 'pdf' : 'parsed');
+  }, [initialDeckId, initialPage, decks]);
+
+  const activeDeck = useMemo(
+    () => decks.find((d) => d.id === activeDeckId) || decks[0] || null,
+    [decks, activeDeckId]
+  );
+
+  const currentSlide = useMemo(() => {
+    if (!activeDeck) return null;
+    return activeDeck.slides.find((s) => s.page === currentPage) || activeDeck.slides[0] || null;
+  }, [activeDeck, currentPage]);
+
+  const searchHits = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const hits: { deck: TeacherDeck; slide: TeacherSlideItem }[] = [];
+    for (const dk of decks) {
+      for (const sl of dk.slides) {
+        if (
+          sl.title.toLowerCase().includes(q) ||
+          sl.lines.some((l) => l.toLowerCase().includes(q))
+        ) {
+          hits.push({ deck: dk, slide: sl });
+          if (hits.length >= 24) return hits;
+        }
+      }
+    }
+    return hits;
+  }, [searchQuery, decks]);
+
+  const handlePinSlideQuestion = () => {
+    if (!activeDeck || !currentSlide) return;
+    const q = quickQuestion.trim() || `请精讲 ${activeDeck.fileName} 第 ${currentSlide.page} 页「${currentSlide.title}」的核心考点`;
+    onAddAnnotation({
+      id: `deck-ann-${Date.now()}`,
+      slideId: `${activeDeck.id}-p${currentSlide.page}`,
+      courseId,
+      bbox: { x: 0.1, y: 0.2, w: 0.75, h: 0.5 },
+      selectedLabel: `${activeDeck.chapter} P${currentSlide.page} · ${currentSlide.title.slice(0, 18)}`,
+      question: q,
+      answer: `已锚定至原版课件《${activeDeck.fileName}》第 ${currentSlide.page} 页。本页核心要点：${(currentSlide.lines.slice(0, 3).join('；') || currentSlide.title)}。建议点击下方「查看对应章节精讲」结合完整例题与考纲解析巩固！`,
+      miniPractice: {
+        prompt: `围绕《${activeDeck.fileName}》P${currentSlide.page}「${currentSlide.title.slice(0, 18)}」，复习时应优先抓住什么？`,
+        options: ['结合本页核心定义与对应作业原题步骤', '只背页码不理解原理', '跳过图表与边界条件'],
+        correctIndex: 0,
+        explanation: '原版 PPT 页与你的精讲全攻略联动复习效果最佳。',
+      },
+      createdAt: `${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} · 原版课件追问`,
+    });
+    setQuickQuestion('');
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 p-10 flex flex-col items-center justify-center gap-3 text-slate-500">
+        <Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
+        <p className="text-sm">正在加载《{courseName}》原版教师课件索引…</p>
+      </div>
+    );
+  }
+
+  if (decks.length === 0 || !activeDeck) {
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        暂未扫描到《{courseName}》的原版课件。
+      </div>
+    );
+  }
+
+  const totalPages = decks.reduce((sum, d) => sum + d.pageCount, 0);
+  const videoQuery = encodeURIComponent(
+    `${courseName} ${(currentSlide?.title || activeDeck.chapter).slice(0, 22)}`
+  );
+
+  return (
+    <div className="space-y-3">
+      {/* Top Deck Bar + Cross-Deck Full Search */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
+              <Presentation className="w-4 h-4" />
+            </span>
+            <div>
+              <h4 className="text-sm font-bold text-slate-900">
+                《{courseName}》原版教师课件库（共 {decks.length} 份 · {totalPages} 页已全量建索）
+              </h4>
+              <p className="text-[11px] text-slate-500">
+                {IS_LOCAL_DEV ? (
+                  <>
+                    直连 <code className="bg-slate-100 px-1 rounded">本地课件库</code> 原版 {activeDeck.ext.toUpperCase()} 课件，零复制直读
+                  </>
+                ) : (
+                  <>线上静态预览版 · 全量 {totalPages} 页课件结构化提纲已打包，支持跨课件秒搜与精准跳页</>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="relative flex-1 min-w-[220px] max-w-xs">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`跨全套 ${decks.length} 份原版课件秒搜关键字…`}
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Deck Selector Pills */}
+        <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pt-1">
+          {decks.map((dk) => {
+            const active = dk.id === activeDeck.id;
+            return (
+              <button
+                key={dk.id}
+                type="button"
+                onClick={() => {
+                  setActiveDeckId(dk.id);
+                  setCurrentPage(1);
+                  setViewMode(IS_LOCAL_DEV && dk.ext === 'pdf' ? 'pdf' : 'parsed');
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                  active
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300'
+                }`}
+              >
+                <span>{dk.fileName.replace(/\.(pptx|pdf)$/i, '')}</span>
+                <span className={`ml-1.5 text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                  {dk.pageCount}页 · {dk.ext.toUpperCase()}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Cross-Deck Search Hits */}
+        {searchQuery.trim() && (
+          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1.5 max-h-48 overflow-y-auto">
+            <div className="text-xs font-semibold text-amber-900">
+              跨全套原版课件命中 {searchHits.length} 页（点击直达该页）：
+            </div>
+            {searchHits.length === 0 ? (
+              <div className="text-xs text-slate-500">未找到匹配页，可尝试精简关键词。</div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+                {searchHits.map((h, i) => (
+                  <button
+                    key={`${h.deck.id}-${h.slide.page}-${i}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveDeckId(h.deck.id);
+                      setCurrentPage(h.slide.page);
+                    }}
+                    className="text-left p-2 rounded-lg bg-white border border-amber-200 hover:border-indigo-400 transition cursor-pointer"
+                  >
+                    <div className="text-[11px] font-semibold text-indigo-700 truncate">
+                      {h.deck.fileName.replace(/\.(pptx|pdf)$/i, '')} · P{h.slide.page}
+                    </div>
+                    <div className="text-[10.5px] text-slate-600 truncate mt-0.5">{h.slide.title}</div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Active Deck Viewer */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        {/* Viewer Toolbar */}
+        <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
+            <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+              {activeDeck.fileName}
+            </span>
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold shrink-0">
+              P{currentPage} / {activeDeck.pageCount}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {IS_LOCAL_DEV && activeDeck.ext === 'pdf' && (
+              <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('pdf')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
+                    viewMode === 'pdf' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  原版 PDF 画面
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('parsed')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
+                    viewMode === 'parsed' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  逐页提纲文本
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={onJumpToRealGuide}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              对照本课精讲宝典
+            </button>
+            {IS_LOCAL_DEV && (
+              <a
+                href={activeDeck.webUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-indigo-300"
+              >
+                打开原文件
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Viewer Body */}
+        {IS_LOCAL_DEV && activeDeck.ext === 'pdf' && viewMode === 'pdf' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Native PDF Embed */}
+            <div className="lg:col-span-8 bg-slate-800">
+              <iframe
+                key={`${activeDeck.id}-${currentPage}`}
+                src={`${activeDeck.webUrl}#page=${currentPage}`}
+                title={activeDeck.fileName}
+                className="w-full h-[600px] border-0"
+              />
+            </div>
+            {/* Right Page Jump & Quick Q&A Rail */}
+            <div className="lg:col-span-4 border-l border-slate-200 flex flex-col max-h-[600px]">
+              <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
+                逐页索引（点击左侧 PDF 自动跳页）
+              </div>
+              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+                {activeDeck.slides.map((sl) => (
+                  <button
+                    key={sl.page}
+                    type="button"
+                    onClick={() => setCurrentPage(sl.page)}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                      sl.page === currentPage
+                        ? 'bg-indigo-600 text-white font-semibold'
+                        : 'text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="font-mono mr-1.5 opacity-75">P{sl.page}</span>
+                    <span className="line-clamp-1">{sl.title}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="p-3 bg-amber-50/60 border-t border-amber-200 space-y-2">
+                <div className="text-[11px] font-semibold text-amber-900">
+                  对当前页 P{currentPage} 有疑问？一键钉为批注：
+                </div>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={quickQuestion}
+                    onChange={(e) => setQuickQuestion(e.target.value)}
+                    placeholder="输入追问…"
+                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={handlePinSlideQuestion}
+                    className="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    钉批注
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Parsed Slide-by-Slide Viewer (Ideal for .pptx like Computer Networks 7 decks!) */
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Page Strip */}
+            <aside className="lg:col-span-4 border-r border-slate-200 max-h-[560px] overflow-y-auto p-2 space-y-1 bg-slate-50/40">
+              {activeDeck.slides.map((sl) => {
+                const active = sl.page === currentPage;
+                return (
+                  <button
+                    key={sl.page}
+                    type="button"
+                    onClick={() => setCurrentPage(sl.page)}
+                    className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border ${
+                      active
+                        ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-100 hover:border-indigo-200'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                          active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
+                        P{sl.page}
+                      </span>
+                      <span className="truncate">{sl.title}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </aside>
+
+            {/* Right Active Slide Detail */}
+            <div className="lg:col-span-8 p-5 flex flex-col justify-between gap-4">
+              {currentSlide && (
+                <div className="space-y-4">
+                  {/* Slide Canvas Frame */}
+                  <div className="rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-white via-slate-50/50 to-indigo-50/40 p-5 shadow-xs space-y-3 min-h-[260px]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-600 text-white">
+                        {activeDeck.chapter} · 第 {currentSlide.page} 页
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={currentPage <= 1}
+                          onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                          className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={currentPage >= activeDeck.pageCount}
+                          onClick={() => setCurrentPage((p) => Math.min(activeDeck.pageCount, p + 1))}
+                          className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                      {currentSlide.title}
+                    </h3>
+
+                    {currentSlide.lines.length > 0 ? (
+                      <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                        {currentSlide.lines.map((line, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-slate-500 italic">
+                        本页为原版 PPT 纯图示/架构图页，可点击右上角「打开原文件」查看完整矢量图，或点击「对照本课精讲宝典」看已提取的高清配图与详解。
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Quick Pin Question + Bilibili/Douyin Video Bridge */}
+                  <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 space-y-2.5">
+                    <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                      本页没看懂？输入追问沉淀为持久化批注，或直跳对应精讲视频：
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <input
+                        type="text"
+                        value={quickQuestion}
+                        onChange={(e) => setQuickQuestion(e.target.value)}
+                        placeholder={`追问 P${currentSlide.page}「${currentSlide.title.slice(0, 14)}」的考点或例题…`}
+                        className="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={handlePinSlideQuestion}
+                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        存为本页批注
+                      </button>
+                      <a
+                        href={`https://search.bilibili.com/all?keyword=${videoQuery}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => onNotify(`已生成防幻觉 B 站精准搜索：${courseName} ${currentSlide.title.slice(0, 14)}`)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold"
+                      >
+                        去 B 站看本页讲解
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

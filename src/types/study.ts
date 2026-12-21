@@ -1,0 +1,52 @@
+export interface RegionAnnotation {
+  id: string;
+  slideId: string;
+  courseId: string;
+  bbox: { x: number; y: number; w: number; h: number };
+  selectedLabel: string;
+  question: string;
+  answer: string;
+  miniPractice: {
+    prompt: string;
+    options: string[];
+    correctIndex: number;
+    explanation: string;
+  };
+  videoBookmark?: {
+    platform: 'B站' | '抖音';
+    title: string;
+    upName: string;
+    duration: string;
+    searchUrl: string;
+  };
+  createdAt: string;
+}
+
+export type QuestionType = '单选' | '多选' | '填空' | '判断' | '简答' | '综合大题';
+
+export interface ExamQuestion {
+  id: string;
+  courseId: string;
+  chapter: string;
+  knowledgePoint: string;
+  type: QuestionType;
+  sourceTag: '本校原题' | '老师作业原题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
+  schoolBadge: string;
+  stem: string;
+  options?: string[];
+  correctAnswer: string;
+  analysis: string;
+  formulaGuide?: {
+    formula: string;
+    variables: { symbol: string; meaning: string }[];
+  };
+  stepByStep?: string[];
+  sourceRef?: {
+    pptDeckId?: string;
+    pptPage?: number;
+    pptLabel?: string;
+    guideDocId?: string;
+    guideKeyword?: string;
+    guideLabel?: string;
+  };
+}

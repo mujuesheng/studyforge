@@ -1,0 +1,1031 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Search,
+  BookOpen,
+  FileText,
+  Sparkles,
+  Crosshair,
+  ExternalLink,
+  Download,
+  ZoomIn,
+  X,
+  ChevronRight,
+  ChevronDown,
+  Pin,
+  CheckCircle2,
+  XCircle,
+  Loader2,
+  Video,
+  Trash2,
+  Zap,
+} from 'lucide-react';
+import { RegionAnnotation } from '../types/study';
+import { AIConfig, askRegionFollowUp, getAIStatusLabel, isAIConfigured } from '../utils/aiClient';
+import { assetUrl } from '../utils/assetUrl';
+
+export interface RealBlock {
+  type: 'h3' | 'p' | 'table' | 'img';
+  text?: string;
+  rows?: string[][];
+  src?: string;
+}
+
+export interface RealSection {
+  id: string;
+  title: string;
+  blocks: RealBlock[];
+}
+
+export interface RealChapter {
+  id: string;
+  title: string;
+  sections: RealSection[];
+}
+
+export interface RealDocBundle {
+  id: string;
+  fileName: string;
+  shortLabel: string;
+  role: string;
+  resourceType: string;
+  note?: string;
+  sizeKB: number;
+  modifiedDate: string;
+  chapterCount: number;
+  sectionCount: number;
+  chapters: RealChapter[];
+}
+
+export interface RealCourseBundle {
+  courseId: string;
+  courseName: string;
+  docs: RealDocBundle[];
+}
+
+export interface RealStudyReaderProps {
+  courseId: string;
+  courseName: string;
+  initialDocId?: string;
+  initialKeyword?: string;
+  annotations: RegionAnnotation[];
+  aiConfig: AIConfig;
+  onAddAnnotation: (ann: RegionAnnotation) => void;
+  onDeleteAnnotation: (id: string) => void;
+  onOpenAISettings: () => void;
+  onNotify: (msg: string) => void;
+}
+
+function escapeRegExp(str: string) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function HighlightText({ text, query }: { text: string; query: string }) {
+  if (!query.trim()) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${escapeRegExp(query.trim())})`, 'gi'));
+  return (
+    <>
+      {parts.map((p, idx) =>
+        p.toLowerCase() === query.trim().toLowerCase() ? (
+          <mark key={idx} className="bg-amber-200 text-slate-900 rounded px-0.5 font-medium">
+            {p}
+          </mark>
+        ) : (
+          <React.Fragment key={idx}>{p}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
+export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
+  courseId,
+  courseName,
+  initialDocId,
+  initialKeyword,
+  annotations,
+  aiConfig,
+  onAddAnnotation,
+  onDeleteAnnotation,
+  onOpenAISettings,
+  onNotify,
+}) => {
+  const [bundle, setBundle] = useState<RealCourseBundle | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const [activeDocId, setActiveDocId] = useState<string>('');
+  const [activeChapterId, setActiveChapterId] = useState<string>('');
+  const [activeSectionId, setActiveSectionId] = useState<string>('');
+  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [zoomImg, setZoomImg] = useState<string | null>(null);
+
+  // Drag-to-box annotation state with REAL captured text
+  const [boxMode, setBoxMode] = useState<boolean>(false);
+  const [dragging, setDragging] = useState<{
+    startX: number;
+    startY: number;
+    curX: number;
+    curY: number;
+    clientStartX: number;
+    clientStartY: number;
+    clientCurX: number;
+    clientCurY: number;
+  } | null>(null);
+  const [pendingBox, setPendingBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [capturedSnippet, setCapturedSnippet] = useState<string>('');
+  const [askQuestion, setAskQuestion] = useState<string>('');
+  const [submittingAI, setSubmittingAI] = useState<boolean>(false);
+  const [selectedAnnId, setSelectedAnnId] = useState<string | null>(null);
+  const [practiceChoices, setPracticeChoices] = useState<Record<string, number>>({});
+
+  const readerRef = useRef<HTMLDivElement | null>(null);
+  const annPanelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    setBundle(null);
+    fetch(assetUrl(`/data/course-${courseId}.json`))
+      .then((res) => {
+        if (!res.ok) throw new Error(`该课程（${courseName}）暂未导入真实文档包`);
+        return res.json() as Promise<RealCourseBundle>;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setBundle(data);
+        const targetDoc =
+          (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
+        if (targetDoc) {
+          setActiveDocId(targetDoc.id);
+          let matchedCh = targetDoc.chapters[0];
+          let matchedSec = matchedCh?.sections[0];
+          if (initialKeyword && initialKeyword.trim()) {
+            const kw = initialKeyword.trim().toLowerCase();
+            outer: for (const ch of targetDoc.chapters) {
+              if (ch.title.toLowerCase().includes(kw)) {
+                matchedCh = ch;
+                matchedSec = ch.sections[0];
+                break;
+              }
+              for (const sec of ch.sections) {
+                if (sec.title.toLowerCase().includes(kw)) {
+                  matchedCh = ch;
+                  matchedSec = sec;
+                  break outer;
+                }
+              }
+            }
+          }
+          if (matchedCh) {
+            setActiveChapterId(matchedCh.id);
+            setExpandedChapters({ [matchedCh.id]: true });
+            if (matchedSec) {
+              setActiveSectionId(matchedSec.id);
+            }
+          }
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : '加载真实资料失败');
+        setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [courseId, courseName, initialDocId, initialKeyword]);
+
+  const activeDoc = useMemo(
+    () => bundle?.docs.find((d) => d.id === activeDocId) || bundle?.docs[0] || null,
+    [bundle, activeDocId]
+  );
+
+  const handleSelectDoc = (doc: RealDocBundle) => {
+    setActiveDocId(doc.id);
+    const firstCh = doc.chapters[0];
+    if (firstCh) {
+      setActiveChapterId(firstCh.id);
+      setExpandedChapters({ [firstCh.id]: true });
+      if (firstCh.sections[0]) setActiveSectionId(firstCh.sections[0].id);
+    }
+    setPendingBox(null);
+  };
+
+  // Full-text search across active document
+  const searchMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q || !activeDoc) return [];
+    const results: { chapter: RealChapter; section: RealSection; snippet: string }[] = [];
+    for (const ch of activeDoc.chapters) {
+      for (const sec of ch.sections) {
+        if (sec.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)) {
+          results.push({ chapter: ch, section: sec, snippet: sec.title });
+          continue;
+        }
+        let foundSnippet = '';
+        for (const blk of sec.blocks) {
+          if (blk.text && blk.text.toLowerCase().includes(q)) {
+            foundSnippet = blk.text.slice(0, 90);
+            break;
+          }
+          if (blk.rows) {
+            const joined = blk.rows.map((r) => r.join(' ')).join(' ');
+            if (joined.toLowerCase().includes(q)) {
+              const pos = joined.toLowerCase().indexOf(q);
+              foundSnippet = joined.slice(Math.max(0, pos - 20), pos + 70);
+              break;
+            }
+          }
+        }
+        if (foundSnippet) {
+          results.push({ chapter: ch, section: sec, snippet: foundSnippet });
+        }
+      }
+    }
+    return results.slice(0, 30);
+  }, [searchQuery, activeDoc]);
+
+  const activeChapter = useMemo(
+    () => activeDoc?.chapters.find((c) => c.id === activeChapterId) || activeDoc?.chapters[0] || null,
+    [activeDoc, activeChapterId]
+  );
+
+  const activeSection = useMemo(
+    () => activeChapter?.sections.find((s) => s.id === activeSectionId) || activeChapter?.sections[0] || null,
+    [activeChapter, activeSectionId]
+  );
+
+  const sectionAnnotations = useMemo(
+    () => (activeSection ? annotations.filter((a) => a.slideId === activeSection.id) : []),
+    [annotations, activeSection]
+  );
+
+  // Drag handlers for real region box selection (scroll-aware + real DOM text extraction!)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!boxMode || !readerRef.current) return;
+    const container = readerRef.current;
+    const rect = container.getBoundingClientRect();
+    const scrollH = Math.max(container.scrollHeight, rect.height);
+    const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - rect.top + container.scrollTop) / scrollH));
+    setDragging({
+      startX: x,
+      startY: y,
+      curX: x,
+      curY: y,
+      clientStartX: e.clientX,
+      clientStartY: e.clientY,
+      clientCurX: e.clientX,
+      clientCurY: e.clientY,
+    });
+    setPendingBox(null);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging || !readerRef.current) return;
+    const container = readerRef.current;
+    const rect = container.getBoundingClientRect();
+    const scrollH = Math.max(container.scrollHeight, rect.height);
+    const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - rect.top + container.scrollTop) / scrollH));
+    setDragging((prev) =>
+      prev
+        ? { ...prev, curX: x, curY: y, clientCurX: e.clientX, clientCurY: e.clientY }
+        : null
+    );
+  };
+
+  const handlePointerUp = () => {
+    if (!dragging || !readerRef.current) return;
+    const x = Math.min(dragging.startX, dragging.curX);
+    const y = Math.min(dragging.startY, dragging.curY);
+    const w = Math.abs(dragging.curX - dragging.startX);
+    const h = Math.abs(dragging.curY - dragging.startY);
+
+    // Real DOM hit-testing to capture the exact text inside user's drawn rectangle!
+    const selLeft = Math.min(dragging.clientStartX, dragging.clientCurX);
+    const selRight = Math.max(dragging.clientStartX, dragging.clientCurX);
+    const selTop = Math.min(dragging.clientStartY, dragging.clientCurY);
+    const selBottom = Math.max(dragging.clientStartY, dragging.clientCurY);
+
+    const blockNodes = readerRef.current.querySelectorAll<HTMLElement>('[data-block-idx]');
+    const hitTexts: string[] = [];
+    blockNodes.forEach((node) => {
+      const r = node.getBoundingClientRect();
+      const overlaps = !(r.right < selLeft || r.left > selRight || r.bottom < selTop || r.top > selBottom);
+      if (overlaps) {
+        const txt = (node.innerText || '').trim();
+        if (txt) hitTexts.push(txt);
+      }
+    });
+
+    setDragging(null);
+    if (w > 0.03 && h > 0.008) {
+      setPendingBox({ x, y, w, h });
+      setCapturedSnippet(hitTexts.join('\n').slice(0, 600));
+      setAskQuestion('');
+    }
+  };
+
+  const handleSubmitAnnotation = async () => {
+    if (!pendingBox || !activeSection) return;
+    const q = askQuestion.trim() || `帮我用大白话讲透这段内容，并指出期末考试踩分点`;
+    const contextExcerpt = activeSection.blocks
+      .map((b) => (b.text ? b.text : b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''))
+      .filter(Boolean)
+      .join('\n')
+      .slice(0, 1800);
+
+    setSubmittingAI(true);
+    try {
+      const result = await askRegionFollowUp({
+        cfg: aiConfig,
+        courseName,
+        sectionTitle: activeSection.title,
+        selectedSnippet: capturedSnippet,
+        contextExcerpt,
+        question: q,
+      });
+
+      const newAnn: RegionAnnotation = {
+        id: `real-ann-${Date.now()}`,
+        slideId: activeSection.id,
+        courseId,
+        bbox: pendingBox,
+        selectedLabel: (capturedSnippet.split('\n')[0] || activeSection.title).slice(0, 28),
+        question: q,
+        answer: result.answer,
+        miniPractice: result.miniPractice,
+        createdAt: `${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} · ${
+          result.usedLiveAI ? getAIStatusLabel(aiConfig) : '离线摘录批注'
+        }`,
+      };
+      onAddAnnotation(newAnn);
+      setSelectedAnnId(newAnn.id);
+      setPendingBox(null);
+      setCapturedSnippet('');
+      setAskQuestion('');
+      setBoxMode(false);
+      window.setTimeout(() => {
+        annPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    } catch (err) {
+      onNotify(`AI 请求失败：${err instanceof Error ? err.message : '请检查 AI 引擎配置'}`);
+    } finally {
+      setSubmittingAI(false);
+    }
+  };
+
+  const handleExportSectionMarkdown = () => {
+    if (!activeSection || !activeChapter || !activeDoc) return;
+    const lines = [
+      `# ${courseName} · ${activeChapter.title}`,
+      `## ${activeSection.title}`,
+      `> 来源：${activeDoc.fileName}`,
+      '',
+    ];
+    for (const b of activeSection.blocks) {
+      if (b.type === 'h3' && b.text) lines.push(`### ${b.text}\n`);
+      else if (b.type === 'p' && b.text) lines.push(`${b.text}\n`);
+      else if (b.type === 'table' && b.rows && b.rows.length > 0) {
+        const hdr = b.rows[0];
+        lines.push(`| ${hdr.map((c) => c.replace(/\n/g, ' ')).join(' | ')} |`);
+        lines.push(`| ${hdr.map(() => '---').join(' | ')} |`);
+        b.rows.slice(1).forEach((r) => {
+          lines.push(`| ${r.map((c) => c.replace(/\n/g, ' ')).join(' | ')} |`);
+        });
+        lines.push('');
+      }
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${courseName}_${activeSection.title.slice(0, 20).replace(/[\\/:*?"<>|]/g, '_')}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    onNotify(`已导出当前精讲节 Markdown：${activeSection.title.slice(0, 24)}`);
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 p-10 flex flex-col items-center justify-center gap-3 text-slate-500">
+        <Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
+        <p className="text-sm">正在加载《{courseName}》真实导入资料包（含表格与内嵌配图）…</p>
+      </div>
+    );
+  }
+
+  if (error || !bundle || !activeDoc) {
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        {error || '暂无导入资料'}
+      </div>
+    );
+  }
+
+  const videoKeyword = encodeURIComponent(
+    `${courseName} ${(activeSection?.title || activeChapter?.title || '').replace(/[（(].*?[)）]/g, '').slice(0, 24)}`
+  );
+  const aiReady = isAIConfigured(aiConfig);
+
+  return (
+    <div className="space-y-3">
+      {/* Document Source Switcher + Full-Text Instant Search */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto pr-1 flex-1 min-w-[260px]">
+            <span className="text-xs font-semibold text-slate-500 mr-1 flex items-center gap-1">
+              <FileText className="w-3.5 h-3.5 text-indigo-600" />
+              真实导入文档（{bundle.docs.length}份）：
+            </span>
+            {bundle.docs.map((doc) => {
+              const active = doc.id === activeDoc.id;
+              return (
+                <button
+                  key={doc.id}
+                  type="button"
+                  onClick={() => handleSelectDoc(doc)}
+                  className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                    active
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+                  }`}
+                >
+                  {doc.shortLabel}
+                  <span className={`ml-1.5 text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                    {doc.sectionCount}节
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative flex-1 min-w-[210px] max-w-xs">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`全书秒搜（如：${courseId === 'se' ? '用例图 / DFD / 敏捷' : courseId === 'os' ? 'PV / 银行家 / openEuler' : '拥塞 / 子网 / DNS'}）`}
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Instant Search Results Strip */}
+        {searchQuery.trim() && (
+          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1.5 max-h-52 overflow-y-auto">
+            <div className="text-xs font-semibold text-amber-900">
+              全书命中 {searchMatches.length} 处（点击秒跳，考前/开卷极速翻找）：
+            </div>
+            {searchMatches.length === 0 ? (
+              <div className="text-xs text-slate-500">当前文档未命中，试试切换上方另一份文档或换个关键词。</div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+                {searchMatches.map((m) => (
+                  <button
+                    key={m.section.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveChapterId(m.chapter.id);
+                      setExpandedChapters((prev) => ({ ...prev, [m.chapter.id]: true }));
+                      setActiveSectionId(m.section.id);
+                    }}
+                    className="text-left p-2 rounded-lg bg-white border border-amber-200/80 hover:border-indigo-400 transition cursor-pointer"
+                  >
+                    <div className="text-[11px] font-semibold text-indigo-700 truncate">{m.section.title}</div>
+                    <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                      <HighlightText text={m.snippet} query={searchQuery} />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Main Split: Chapter/Section TOC + Rich Content Reader */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* Left TOC */}
+        <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden max-h-[680px] flex flex-col">
+          <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
+              全书目录（{activeDoc.chapterCount} 章 · {activeDoc.sectionCount} 节）
+            </span>
+            <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full font-medium">
+              真实数据
+            </span>
+          </div>
+          <div className="overflow-y-auto p-2 space-y-1.5">
+            {activeDoc.chapters.map((ch) => {
+              const isOpen = !!expandedChapters[ch.id] || ch.id === activeChapter?.id;
+              return (
+                <div key={ch.id} className="rounded-xl border border-slate-100 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedChapters((prev) => ({ ...prev, [ch.id]: !isOpen }))
+                    }
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
+                      ch.id === activeChapter?.id
+                        ? 'bg-indigo-50/80 text-indigo-800'
+                        : 'bg-slate-50/70 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="line-clamp-2">{ch.title}</span>
+                    {isOpen ? (
+                      <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                    ) : (
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="p-1 space-y-0.5 bg-white">
+                      {ch.sections.map((sec) => {
+                        const isSecActive = sec.id === activeSection?.id;
+                        const annCnt = annotations.filter((a) => a.slideId === sec.id).length;
+                        return (
+                          <button
+                            key={sec.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveChapterId(ch.id);
+                              setActiveSectionId(sec.id);
+                              setPendingBox(null);
+                            }}
+                            className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-left text-[11.5px] transition cursor-pointer ${
+                              isSecActive
+                                ? 'bg-indigo-600 text-white font-medium'
+                                : 'text-slate-600 hover:bg-slate-100'
+                            }`}
+                          >
+                            <span className="line-clamp-2">{sec.title}</span>
+                            {annCnt > 0 && (
+                              <span
+                                className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                                  isSecActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'
+                                }`}
+                              >
+                                📌{annCnt}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* Right Full Content Reader with Real Region Box Selection */}
+        <div className="lg:col-span-8 space-y-3">
+          {activeSection && activeChapter && (
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+              {/* Section Toolbar */}
+              <div className="px-4 py-3 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium text-indigo-600 truncate">
+                    {activeChapter.title}
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+                    {activeSection.title}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBoxMode((v) => !v);
+                      setPendingBox(null);
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      boxMode
+                        ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+                        : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+                    }`}
+                  >
+                    <Crosshair className="w-3.5 h-3.5" />
+                    {boxMode ? '拖拽画框中（松手追问）' : '框选追问批注'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onOpenAISettings}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                      aiReady
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                        : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+                    }`}
+                  >
+                    <Zap className="w-3.5 h-3.5" />
+                    {aiReady ? getAIStatusLabel(aiConfig) : '接入真 AI'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportSectionMarkdown}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-indigo-600" />
+                    导出 .md
+                  </button>
+                </div>
+              </div>
+
+              {boxMode && (
+                <div className="px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+                  <span>
+                    ✨ 直接在下方任意段落、表格或配图上按住左键拖拽画框，系统会自动截取框内原文并交由
+                    <strong>{aiReady ? ` ${getAIStatusLabel(aiConfig)} ` : ' AI（点右上角接入真AI） '}</strong>
+                    实时回答！
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setBoxMode(false)}
+                    className="text-amber-700 underline cursor-pointer shrink-0"
+                  >
+                    退出框选
+                  </button>
+                </div>
+              )}
+
+              {/* Content Body with Drag Box Overlay */}
+              <div
+                ref={readerRef}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                className={`relative p-4 sm:p-5 space-y-3.5 max-h-[540px] overflow-y-auto ${
+                  boxMode ? 'cursor-crosshair select-none' : ''
+                }`}
+              >
+                {/* Pinned Annotation Overlays */}
+                {sectionAnnotations.map((ann, idx) => (
+                  <button
+                    key={ann.id}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedAnnId(ann.id);
+                      annPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }}
+                    style={{
+                      left: `${ann.bbox.x * 100}%`,
+                      top: `${ann.bbox.y * 100}%`,
+                      width: `${Math.max(ann.bbox.w * 100, 10)}%`,
+                      height: `${Math.max(ann.bbox.h * 100, 3.5)}%`,
+                    }}
+                    className={`absolute z-10 rounded-lg border-2 transition cursor-pointer ${
+                      selectedAnnId === ann.id
+                        ? 'border-amber-600 bg-amber-300/35 ring-2 ring-amber-400/50'
+                        : 'border-amber-500 bg-amber-300/20 hover:bg-amber-300/35'
+                    }`}
+                  >
+                    <span className="absolute -top-3 -left-1 px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow-xs">
+                      📌 {idx + 1}
+                    </span>
+                  </button>
+                ))}
+
+                {/* Active Drag Preview */}
+                {dragging && (
+                  <div
+                    style={{
+                      left: `${Math.min(dragging.startX, dragging.curX) * 100}%`,
+                      top: `${Math.min(dragging.startY, dragging.curY) * 100}%`,
+                      width: `${Math.abs(dragging.curX - dragging.startX) * 100}%`,
+                      height: `${Math.abs(dragging.curY - dragging.startY) * 100}%`,
+                    }}
+                    className="absolute z-20 rounded-lg border-2 border-dashed border-indigo-600 bg-indigo-400/20 pointer-events-none"
+                  />
+                )}
+
+                {/* Rendered Real DOCX Blocks (tagged with data-block-idx for real text extraction) */}
+                {activeSection.blocks.map((blk, bIdx) => {
+                  if (blk.type === 'h3' && blk.text) {
+                    return (
+                      <h4
+                        key={bIdx}
+                        data-block-idx={bIdx}
+                        className="text-sm font-bold text-indigo-800 pt-2 border-b border-indigo-100 pb-1"
+                      >
+                        <HighlightText text={blk.text} query={searchQuery} />
+                      </h4>
+                    );
+                  }
+                  if (blk.type === 'p' && blk.text) {
+                    return (
+                      <p
+                        key={bIdx}
+                        data-block-idx={bIdx}
+                        className="text-[13px] leading-relaxed text-slate-700 whitespace-pre-wrap"
+                      >
+                        <HighlightText text={blk.text} query={searchQuery} />
+                      </p>
+                    );
+                  }
+                  if (blk.type === 'img' && blk.src) {
+                    const resolvedSrc = assetUrl(blk.src);
+                    return (
+                      <div
+                        key={bIdx}
+                        data-block-idx={bIdx}
+                        className="my-2 rounded-xl border border-slate-200 bg-slate-50/70 p-2 flex flex-col items-center"
+                      >
+                        <img
+                          src={resolvedSrc}
+                          alt={`${activeSection.title} 配图`}
+                          onClick={() => !boxMode && setZoomImg(resolvedSrc)}
+                          className="max-h-80 w-auto rounded-lg object-contain cursor-zoom-in"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setZoomImg(resolvedSrc)}
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-indigo-600 cursor-pointer"
+                        >
+                          <ZoomIn className="w-3 h-3" />
+                          点击高清放大查看原图
+                        </button>
+                      </div>
+                    );
+                  }
+                  if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
+                    return (
+                      <div
+                        key={bIdx}
+                        data-block-idx={bIdx}
+                        className="overflow-x-auto rounded-xl border border-slate-200 my-2"
+                      >
+                        <table className="w-full text-xs border-collapse">
+                          <thead>
+                            <tr className="bg-slate-800 text-white">
+                              {blk.rows[0].map((cell, cIdx) => (
+                                <th
+                                  key={cIdx}
+                                  className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
+                                >
+                                  <HighlightText text={cell} query={searchQuery} />
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {blk.rows.slice(1).map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
+                                className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
+                              >
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className="px-2.5 py-2 text-slate-700 border border-slate-200 align-top whitespace-pre-wrap leading-relaxed"
+                                  >
+                                    <HighlightText text={cell} query={searchQuery} />
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+                  return null;
+                })}
+              </div>
+
+              {/* Pending Annotation Popover */}
+              {pendingBox && (
+                <div className="p-3.5 bg-amber-50 border-t border-amber-200 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                      已框选区域 · {aiReady ? `将调用 ${getAIStatusLabel(aiConfig)} 实时作答` : '未配置真 AI（离线摘录模式）'}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {!aiReady && (
+                        <button
+                          type="button"
+                          onClick={onOpenAISettings}
+                          className="text-[11px] font-semibold text-indigo-700 underline cursor-pointer"
+                        >
+                          点此接入本地 Ollama / Gemini
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPendingBox(null)}
+                        className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                      >
+                        取消
+                      </button>
+                    </div>
+                  </div>
+
+                  {capturedSnippet && (
+                    <div className="px-2.5 py-1.5 rounded-lg bg-white/90 border border-amber-200 text-[11px] text-slate-600 line-clamp-2">
+                      <span className="font-semibold text-amber-800">已截取框内原文：</span>
+                      {capturedSnippet}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {['用大白话讲透这段原理', '这里期末考试最容易怎么挖坑？', '给我出1道针对这里的快问快答'].map(
+                      (preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setAskQuestion(preset)}
+                          className="px-2 py-1 rounded-lg bg-white border border-amber-200 text-[11px] text-amber-900 hover:bg-amber-100 cursor-pointer"
+                        >
+                          {preset}
+                        </button>
+                      )
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={askQuestion}
+                      onChange={(e) => setAskQuestion(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && !submittingAI && handleSubmitAnnotation()}
+                      placeholder="输入你没看懂的点，生成解答并永久钉在此处…"
+                      className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                    />
+                    <button
+                      type="button"
+                      disabled={submittingAI}
+                      onClick={handleSubmitAnnotation}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shrink-0 disabled:opacity-60"
+                    >
+                      {submittingAI && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      {submittingAI ? 'AI 思考中…' : '生成并钉为批注'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Persistent Annotations List (with DELETE button + Interactive Mini-Practice!) */}
+              {sectionAnnotations.length > 0 && (
+                <div ref={annPanelRef} className="p-3.5 bg-amber-50/40 border-t border-amber-200/80 space-y-2.5">
+                  <div className="text-xs font-bold text-amber-900 flex items-center justify-between gap-1.5">
+                    <span className="flex items-center gap-1.5">
+                      <Pin className="w-3.5 h-3.5 text-amber-600" />
+                      本节已沉淀的持久化框选批注（{sectionAnnotations.length} 条 · 可点选微练习或删除）：
+                    </span>
+                  </div>
+                  {sectionAnnotations.map((ann, idx) => {
+                    const chosenIdx = practiceChoices[ann.id];
+                    const answered = chosenIdx !== undefined;
+                    const isRight = chosenIdx === ann.miniPractice.correctIndex;
+                    return (
+                      <div
+                        key={ann.id}
+                        className={`p-3.5 rounded-xl bg-white border transition space-y-2 ${
+                          selectedAnnId === ann.id
+                            ? 'border-amber-500 ring-2 ring-amber-200'
+                            : 'border-amber-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="text-amber-800 font-semibold truncate">
+                            📌 批注 #{idx + 1} · {ann.selectedLabel}
+                          </span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className="text-slate-400">{ann.createdAt}</span>
+                            <button
+                              type="button"
+                              onClick={() => onDeleteAnnotation(ann.id)}
+                              title="删除这条批注"
+                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-medium cursor-pointer"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                              删除
+                            </button>
+                          </div>
+                        </div>
+                        <p className="text-xs font-semibold text-slate-900">问：{ann.question}</p>
+                        <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                          {ann.answer}
+                        </p>
+
+                        {/* Interactive Mini-Practice inside Annotation */}
+                        {ann.miniPractice && ann.miniPractice.options.length > 0 && (
+                          <div className="pt-1 border-t border-slate-100 space-y-1.5">
+                            <p className="text-[11.5px] font-semibold text-indigo-800">
+                              {ann.miniPractice.prompt}
+                            </p>
+                            <div className="space-y-1">
+                              {ann.miniPractice.options.map((opt, oIdx) => {
+                                const isSel = chosenIdx === oIdx;
+                                const isCorr = oIdx === ann.miniPractice.correctIndex;
+                                let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50';
+                                if (answered) {
+                                  if (isCorr) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                                  else if (isSel) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                                  else cls = 'bg-slate-50/50 border-slate-200 text-slate-400';
+                                }
+                                return (
+                                  <button
+                                    key={oIdx}
+                                    type="button"
+                                    onClick={() => setPracticeChoices((p) => ({ ...p, [ann.id]: oIdx }))}
+                                    className={`w-full text-left px-2.5 py-1.5 rounded-lg border text-[11.5px] flex items-center justify-between gap-2 cursor-pointer transition ${cls}`}
+                                  >
+                                    <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
+                                    {answered && isCorr && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                                    {answered && isSel && !isCorr && <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            {answered && (
+                              <p className={`text-[11px] ${isRight ? 'text-emerald-700' : 'text-amber-800'}`}>
+                                {isRight ? '✓ 回答正确！' : '✕ 再巩固一下：'} {ann.miniPractice.explanation}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Dynamic Anti-Hallucination Video Bridge for Current Real Section */}
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                  <Video className="w-4 h-4 text-indigo-600" />
+                  <span>文字看不懂？防幻觉直达本节对应精讲视频：</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`https://search.bilibili.com/all?keyword=${videoKeyword}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition"
+                  >
+                    去 B 站看本节精讲
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href={`https://www.douyin.com/search/${videoKeyword}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition"
+                  >
+                    去抖音搜速懂版
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Image Zoom Lightbox */}
+      {zoomImg && (
+        <div
+          onClick={() => setZoomImg(null)}
+          className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+        >
+          <div className="relative max-w-5xl max-h-[90vh] bg-white rounded-2xl p-3 shadow-2xl">
+            <img src={zoomImg} alt="高清配图预览" className="max-h-[82vh] w-auto object-contain rounded-lg" />
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                提取自你的真实本地复习文档原图
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomImg(null)}
+                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer"
+              >
+                关闭预览
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
