@@ -1,9 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Award,
   BookOpen,
-  BookmarkCheck,
-  Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -12,7 +9,6 @@ import {
   Eye,
   EyeOff,
   Flame,
-  Footprints,
   Grid,
   Loader2,
   MapPin,
@@ -29,6 +25,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
+import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
 import { ExamQuestion, QuestionType } from '../types/study';
 import {
   AIConfig,
@@ -65,6 +62,8 @@ export interface CleanQuizStudioProps {
   examBank: ExamQuestion[];
   aiConfig: AIConfig;
   wrongBook: WrongBookMap;
+  answerMode: AnswerDisplayMode;
+  onChangeAnswerMode: (mode: AnswerDisplayMode) => void;
   pausedSession: ImmersiveExamSession | null;
   onRecordWrong: (questionId: string) => void;
   onMarkMasteredAfterWrong: (questionId: string) => void;
@@ -180,6 +179,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   examBank,
   aiConfig,
   wrongBook,
+  answerMode,
+  onChangeAnswerMode,
   pausedSession,
   onRecordWrong,
   onMarkMasteredAfterWrong,
@@ -1067,67 +1068,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           </a>
         </div>
 
-        {/* Revealed Explanation */}
+        {/* Revealed Explanation (Dual-Mode: 👶 宝宝级详解版 ⇄ ⚡ 考试速通版) */}
         {isRevealed && (
-          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 sm:p-5 space-y-4">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                <BookmarkCheck className="w-4 h-4 text-emerald-600" />
-                参考答案（分问清晰结论）
-              </div>
-              <div className="bg-white rounded-xl border border-emerald-200/80 px-4 py-3 font-medium">
-                {renderReadableBlocks(q.correctAnswer, 'answer')}
-              </div>
-            </div>
-
-            {q.formulaGuide && (
-              <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
-                  <Calculator className="w-4 h-4 text-indigo-600" />
-                  核心公式与审题变量拆解（题目给了啥 → 代入公式里哪个字母）
-                </div>
-                <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
-                  {q.formulaGuide.formula}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {q.formulaGuide.variables.map((v, vi) => (
-                    <div key={vi} className="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs">
-                      <span className="shrink-0 font-mono font-bold text-indigo-700 bg-white border border-indigo-200 px-1.5 py-0.5 rounded">
-                        {v.symbol}
-                      </span>
-                      <span className="text-slate-700 leading-relaxed">{v.meaning}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {q.stepByStep && q.stepByStep.length > 0 && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-4 space-y-2">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                  <Footprints className="w-4 h-4 text-amber-600" />
-                  零基础分步推演（每一步为什么这么做 + 代入计算过程）
-                </div>
-                <ol className="space-y-2">
-                  {q.stepByStep.map((st, si) => (
-                    <li key={si} className="bg-white/95 rounded-xl border border-amber-200/70 px-3.5 py-2.5">
-                      {renderReadableBlocks(st, 'body')}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-
-            <div className="space-y-1.5 pt-3 border-t border-emerald-200/70">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
-                <Award className="w-4 h-4 text-indigo-600" />
-                完整解析、表格核对与避坑提醒
-              </div>
-              <div className="bg-white/80 rounded-xl border border-slate-200/70 px-4 py-3">
-                {renderReadableBlocks(q.analysis, 'body')}
-              </div>
-            </div>
-          </div>
+          <AnswerExplanationPanel
+            question={q}
+            mode={answerMode}
+            onChangeMode={onChangeAnswerMode}
+          />
         )}
       </div>
     );

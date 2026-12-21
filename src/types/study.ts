@@ -24,6 +24,17 @@ export interface RegionAnnotation {
 
 export type QuestionType = '单选' | '多选' | '填空' | '判断' | '简答' | '综合大题';
 
+export interface ExamCramAnswer {
+  kind: 'objective' | 'big';
+  shortAnswer: string;
+  oneLineReason?: string;
+  quickTrick?: string;
+  triggers?: string[];
+  steps?: string[];
+  template?: string;
+  watchout?: string | null;
+}
+
 export interface ExamQuestion {
   id: string;
   courseId: string;
@@ -43,6 +54,7 @@ export interface ExamQuestion {
     variables: { symbol: string; meaning: string }[];
   };
   stepByStep?: string[];
+  examMode?: ExamCramAnswer;
   sourceRef?: {
     pptDeckId?: string;
     pptPage?: number;

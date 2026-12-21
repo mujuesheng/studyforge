@@ -16,6 +16,11 @@ import { CustomExamModal } from './components/CustomExamModal';
 import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
 import { RealStudyReader } from './components/RealStudyReader';
 import {
+  AnswerDisplayMode,
+  loadAnswerMode,
+  saveAnswerMode,
+} from './components/AnswerExplanationPanel';
+import {
   ImmersiveExamSession,
   loadExamSession,
   loadWrongBook,
@@ -120,6 +125,7 @@ export function App() {
   const [examSession, setExamSession] = useState<ImmersiveExamSession | null>(() => loadExamSession());
   const [examActive, setExamActive] = useState<boolean>(false);
   const [examModalOpen, setExamModalOpen] = useState<boolean>(false);
+  const [answerMode, setAnswerMode] = useState<AnswerDisplayMode>(() => loadAnswerMode());
 
   const [annotations, setAnnotations] = useState<RegionAnnotation[]>(() => {
     try {
@@ -199,6 +205,10 @@ export function App() {
   useEffect(() => {
     saveExamSession(examSession);
   }, [examSession]);
+
+  useEffect(() => {
+    saveAnswerMode(answerMode);
+  }, [answerMode]);
 
   const handleRecordWrong = useCallback((questionId: string) => {
     setWrongBook((prev) => {
@@ -366,6 +376,8 @@ export function App() {
               session={examSession}
               examBank={examBank}
               wrongBook={wrongBook}
+              answerMode={answerMode}
+              onChangeAnswerMode={setAnswerMode}
               aiConfig={aiConfig}
               onOpenAISettings={() => setAiModalOpen(true)}
               onUpdateSession={(next) => setExamSession(next)}
@@ -395,6 +407,8 @@ export function App() {
               examBank={examBank}
               aiConfig={aiConfig}
               wrongBook={wrongBook}
+              answerMode={answerMode}
+              onChangeAnswerMode={setAnswerMode}
               pausedSession={examSession}
               onRecordWrong={handleRecordWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
