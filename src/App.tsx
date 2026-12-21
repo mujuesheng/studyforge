@@ -290,7 +290,9 @@ export function App() {
                   }`}
                 >
                   <Presentation className="w-3.5 h-3.5" />
-                  课件逐页提纲（{courseId === 'os' ? '11 份' : courseId === 'cn' ? '7 份' : '18 份'}）
+                  {courseId === 'se'
+                    ? '原版课件与提纲（18 份 · 含 66 页高清原图）'
+                    : `课件逐页提纲（${courseId === 'os' ? '11 份' : '7 份'}）`}
                 </button>
               </div>
               <span className="text-xs text-slate-400">
@@ -404,6 +406,13 @@ export function App() {
                 <SeNineTopicsStudio
                   activeTopic={seTopicKey}
                   onChangeTopic={setSeTopicKey}
+                  onJumpToSlide={(deckId, page, label) => {
+                    setActiveDeckId(deckId);
+                    setActiveDeckPage(page);
+                    setMaterialMode('decks');
+                    setSection('materials');
+                    notify(`已定位至老师原版课件 ${label || `第 ${page} 页`}`);
+                  }}
                   hideTopicTabs
                 />
               </div>

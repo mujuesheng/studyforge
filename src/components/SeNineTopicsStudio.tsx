@@ -4,12 +4,19 @@ import {
   BookOpenCheck,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   FileText,
+  Image as ImageIcon,
   Lightbulb,
   Pause,
+  PenTool,
   Play,
   RotateCcw,
+  X,
+  ZoomIn,
 } from 'lucide-react';
+import { SE_TEACHER_SLIDE_EXAMPLES } from '../data/seTeacherExamples';
+import { assetUrl } from '../utils/assetUrl';
 
 export type SeTopicKey =
   | 'dfd'
@@ -436,12 +443,14 @@ const CFG_PATHS = [
 export interface SeNineTopicsStudioProps {
   activeTopic?: SeTopicKey;
   onChangeTopic?: (key: SeTopicKey) => void;
+  onJumpToSlide?: (deckId: string, page: number, label?: string) => void;
   hideTopicTabs?: boolean;
 }
 
 export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   activeTopic,
   onChangeTopic,
+  onJumpToSlide,
   hideTopicTabs = false,
 }) => {
   const [internalKey, setInternalKey] = useState<SeTopicKey>('sequence');
@@ -451,11 +460,16 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
     else setInternalKey(k);
   };
 
+  const [visualMode, setVisualMode] = useState<'slides' | 'interactive'>('slides');
+  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [step, setStep] = useState<number>(4);
   const [autoPlaying, setAutoPlaying] = useState<boolean>(false);
   const [selectedCfgPath, setSelectedCfgPath] = useState<number>(1);
 
   useEffect(() => {
+    setActiveSlideIdx(0);
+    setLightboxOpen(false);
     setStep(4);
     setAutoPlaying(false);
     setSelectedCfgPath(1);
@@ -477,6 +491,8 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
 
   const topic = SE_NINE_TOPICS.find((t) => t.key === currentKey) || SE_NINE_TOPICS[0];
   const currentStep = topic.steps[step - 1] || topic.steps[0];
+  const teacherSlides = SE_TEACHER_SLIDE_EXAMPLES[topic.key] || [];
+  const activeSlide = teacherSlides[activeSlideIdx] || teacherSlides[0];
 
   /* -------------------- 9 BESPOKE TEACHER-ALIGNED SVG / VISUALS -------------------- */
 
@@ -1281,79 +1297,297 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
       {/* Main Card */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
-          <div>
+        <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50/70">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-bold">
                 {topic.indexLabel}
               </span>
               <h3 className="text-sm sm:text-base font-bold text-slate-900">{topic.fullTitle}</h3>
             </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">对照老师课件：{topic.pptRef}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              老师原版课件：{topic.pptRef}（已提取 {teacherSlides.length} 页原版例题高清图）
+            </p>
           </div>
 
-          {/* Step Controls */}
-          <div className="flex items-center gap-1.5">
+          {/* Primary Mode Toggle: Teacher Original Slides vs Interactive Schematic */}
+          <div className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs shrink-0">
             <button
               type="button"
-              onClick={() => {
-                setAutoPlaying(false);
-                setStep((s) => Math.max(1, s - 1));
-              }}
-              disabled={step <= 1}
-              className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
-              title="上一步"
+              onClick={() => setVisualMode('slides')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                visualMode === 'slides'
+                  ? 'bg-indigo-600 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <span className="text-xs font-bold text-indigo-700 px-2">第 {step} / 4 步</span>
-            <button
-              type="button"
-              onClick={() => {
-                setAutoPlaying(false);
-                setStep((s) => Math.min(4, s + 1));
-              }}
-              disabled={step >= 4}
-              className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
-              title="下一步"
-            >
-              <ChevronRight className="w-4 h-4" />
+              <ImageIcon className="w-3.5 h-3.5" />
+              老师课件原图（{teacherSlides.length}页）
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (autoPlaying) setAutoPlaying(false);
-                else {
-                  if (step >= 4) setStep(1);
-                  setAutoPlaying(true);
-                }
-              }}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+              onClick={() => setVisualMode('interactive')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                visualMode === 'interactive'
+                  ? 'bg-indigo-600 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              {autoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              {autoPlaying ? '暂停' : '分步演示'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAutoPlaying(false);
-                setStep(1);
-              }}
-              className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
-              title="回到第 1 步"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <PenTool className="w-3.5 h-3.5" />
+              分步交互示意
             </button>
           </div>
         </div>
 
         <div className="p-5 space-y-5">
-          {/* 1. Authentic Problem Stem + Requirement-to-Model Breakdown */}
+          {/* PRIMARY MODE: Authentic Teacher PDF Example Slides + 1-Click Jump */}
+          {visualMode === 'slides' && activeSlide && (
+            <div className="rounded-2xl border-2 border-indigo-100 bg-gradient-to-b from-indigo-50/40 via-white to-white p-4 space-y-3.5">
+              {/* Top Slide Title + Jump-to-Deck Action */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap min-w-0">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shrink-0">
+                    {activeSlide.badge}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900">
+                    {activeSlide.title}
+                  </span>
+                  <span className="text-[11px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
+                    {activeSlide.deckLabel} · P{activeSlide.page}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {onJumpToSlide && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onJumpToSlide(
+                          activeSlide.deckId,
+                          activeSlide.page,
+                          `${activeSlide.deckLabel} P${activeSlide.page}`
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition cursor-pointer"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      定位至原课件 P{activeSlide.page}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    disabled={activeSlideIdx <= 0}
+                    onClick={() => setActiveSlideIdx((i) => Math.max(0, i - 1))}
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                    title="上一张课件例题"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-bold text-slate-600 px-1">
+                    {activeSlideIdx + 1}/{teacherSlides.length}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={activeSlideIdx >= teacherSlides.length - 1}
+                    onClick={() =>
+                      setActiveSlideIdx((i) => Math.min(teacherSlides.length - 1, i + 1))
+                    }
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                    title="下一张课件例题"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Teacher Original PDF Slide HD Image */}
+              <div
+                onClick={() => setLightboxOpen(true)}
+                className="group relative rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm cursor-zoom-in"
+              >
+                <img
+                  src={assetUrl(activeSlide.imgUrl)}
+                  alt={`${activeSlide.deckLabel} 第 ${activeSlide.page} 页：${activeSlide.title}`}
+                  className="w-full h-auto block"
+                />
+                <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold group-hover:bg-indigo-600 transition">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  点击全屏放大原图
+                </div>
+              </div>
+
+              {/* Slide Thumbnail / Quick Switcher Strip */}
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {teacherSlides.map((sl, idx) => {
+                  const isSelected = idx === activeSlideIdx;
+                  return (
+                    <button
+                      key={`${sl.deckId}-${sl.page}`}
+                      type="button"
+                      onClick={() => setActiveSlideIdx(idx)}
+                      className={`shrink-0 w-36 text-left rounded-xl border p-1.5 transition cursor-pointer ${
+                        isSelected
+                          ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-200'
+                          : 'bg-white border-slate-200 hover:border-indigo-300'
+                      }`}
+                    >
+                      <div className="relative aspect-video rounded-lg overflow-hidden bg-slate-100 border border-slate-100">
+                        <img
+                          src={assetUrl(sl.imgUrl)}
+                          alt={`P${sl.page}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-1 left-1 px-1.5 py-0.2 rounded bg-slate-900/80 text-white text-[9.5px] font-mono font-bold">
+                          P{sl.page}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[10.5px] font-semibold text-slate-800 line-clamp-1">
+                        {sl.badge}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Plain-Chinese Dissection Anchored to THIS Exact Teacher Slide */}
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2">
+                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                  照着这张原版课件图怎么看 / 怎么画（P{activeSlide.page} 逐点拆解）：
+                </div>
+                <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-800 leading-relaxed">
+                  {activeSlide.walkthrough.map((line, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="text-xs font-semibold text-indigo-800 bg-white/95 border border-amber-200 rounded-lg px-3 py-1.5">
+                  考场必背得分点：{activeSlide.examTip}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SECONDARY MODE: Interactive 4-Step Schematic Canvas */}
+          {visualMode === 'interactive' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-700">
+                  交互式 4 步手绘演示（可点击每步或自动播放）
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoPlaying(false);
+                      setStep((s) => Math.max(1, s - 1));
+                    }}
+                    disabled={step <= 1}
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                    title="上一步"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-bold text-indigo-700 px-2">第 {step} / 4 步</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoPlaying(false);
+                      setStep((s) => Math.min(4, s + 1));
+                    }}
+                    disabled={step >= 4}
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                    title="下一步"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (autoPlaying) setAutoPlaying(false);
+                      else {
+                        if (step >= 4) setStep(1);
+                        setAutoPlaying(true);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+                  >
+                    {autoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    {autoPlaying ? '暂停' : '分步演示'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoPlaying(false);
+                      setStep(1);
+                    }}
+                    className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    title="回到第 1 步"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Step Pills */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {topic.steps.map((st, idx) => {
+                  const n = idx + 1;
+                  const active = n === step;
+                  const done = n < step;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => {
+                        setAutoPlaying(false);
+                        setStep(n);
+                      }}
+                      className={`text-left px-3 py-2 rounded-xl border text-xs transition cursor-pointer ${
+                        active
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                          : done
+                          ? 'bg-indigo-50/70 text-indigo-900 border-indigo-200'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      <div className="font-bold">Step {n}</div>
+                      <div className={`truncate mt-0.5 text-[11px] ${active ? 'text-indigo-100' : 'text-slate-600'}`}>
+                        {st.title}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* SVG / Table */}
+              <div className="rounded-xl border border-slate-100 bg-slate-50/40 p-3 overflow-x-auto">
+                {renderVisual()}
+              </div>
+
+              {/* Active Step Guide */}
+              <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-1.5">
+                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                  第 {step} 步画法详解：{currentStep.title}
+                </div>
+                <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed">{currentStep.detail}</p>
+                <div className="text-xs font-semibold text-indigo-800 bg-white/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
+                  核心规范：{currentStep.keyRule}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 2. Authentic Problem Stem + Requirement-to-Model Breakdown */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
                 <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                题目原文 · {topic.problemTitle}
+                配套文字真题 · {topic.problemTitle}
               </div>
               <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed whitespace-pre-wrap">
                 {topic.problemStem}
@@ -1363,7 +1597,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
             <div className="lg:col-span-6 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
                 <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600" />
-                做题审题拆解（中文需求 → 标准图元映射）
+                通用审题拆解（中文需求 → 标准图元映射）
               </div>
               <div className="space-y-1.5">
                 {topic.analysisBreakdown.map((row, idx) => (
@@ -1372,57 +1606,6 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                     <span className="text-indigo-700"> → {row.mapping}</span>
                   </div>
                 ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 2. Interactive Step-by-Step Diagram Canvas */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-            {/* Step Pills */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {topic.steps.map((st, idx) => {
-                const n = idx + 1;
-                const active = n === step;
-                const done = n < step;
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => {
-                      setAutoPlaying(false);
-                      setStep(n);
-                    }}
-                    className={`text-left px-3 py-2 rounded-xl border text-xs transition cursor-pointer ${
-                      active
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                        : done
-                        ? 'bg-indigo-50/70 text-indigo-900 border-indigo-200'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    <div className="font-bold">Step {n}</div>
-                    <div className={`truncate mt-0.5 text-[11px] ${active ? 'text-indigo-100' : 'text-slate-600'}`}>
-                      {st.title}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* SVG / Table */}
-            <div className="rounded-xl border border-slate-100 bg-slate-50/40 p-3 overflow-x-auto">
-              {renderVisual()}
-            </div>
-
-            {/* Active Step Guide */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-1.5">
-              <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
-                第 {step} 步画法详解：{currentStep.title}
-              </div>
-              <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed">{currentStep.detail}</p>
-              <div className="text-xs font-semibold text-indigo-800 bg-white/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
-                核心规范：{currentStep.keyRule}
               </div>
             </div>
           </div>
@@ -1441,6 +1624,76 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Fullscreen HD Teacher Slide Lightbox */}
+      {lightboxOpen && activeSlide && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-700"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+              <div className="text-xs sm:text-sm font-bold truncate">
+                {activeSlide.deckLabel} · P{activeSlide.page} — {activeSlide.title}
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {onJumpToSlide && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLightboxOpen(false);
+                      onJumpToSlide(
+                        activeSlide.deckId,
+                        activeSlide.page,
+                        `${activeSlide.deckLabel} P${activeSlide.page}`
+                      );
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold cursor-pointer"
+                  >
+                    定位至原课件 P{activeSlide.page}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={activeSlideIdx <= 0}
+                  onClick={() => setActiveSlideIdx((i) => Math.max(0, i - 1))}
+                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
+                >
+                  上一张
+                </button>
+                <button
+                  type="button"
+                  disabled={activeSlideIdx >= teacherSlides.length - 1}
+                  onClick={() =>
+                    setActiveSlideIdx((i) => Math.min(teacherSlides.length - 1, i + 1))
+                  }
+                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
+                >
+                  下一张
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 transition cursor-pointer"
+                  aria-label="关闭大图"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="bg-slate-100 max-h-[82vh] overflow-auto flex items-center justify-center p-2">
+              <img
+                src={assetUrl(activeSlide.imgUrl)}
+                alt={`${activeSlide.deckLabel} 第 ${activeSlide.page} 页`}
+                className="max-w-full max-h-[78vh] object-contain rounded shadow"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -12,6 +12,8 @@ import {
   X,
   Eye,
   List,
+  Image as ImageIcon,
+  ZoomIn,
 } from 'lucide-react';
 import { RegionAnnotation } from '../types/study';
 import { assetUrl } from '../utils/assetUrl';
@@ -22,6 +24,7 @@ export interface TeacherSlideItem {
   page: number;
   title: string;
   lines: string[];
+  imgUrl?: string;
 }
 
 export interface TeacherDeck {
@@ -65,6 +68,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [viewMode, setViewMode] = useState<'parsed' | 'pdf'>('parsed');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [quickQuestion, setQuickQuestion] = useState<string>('');
+  const [onlyWithImages, setOnlyWithImages] = useState<boolean>(false);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
 
   // Load course decks JSON once per courseId
   useEffect(() => {
@@ -115,7 +120,9 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
         ? Math.min(initialPage, target.pageCount || initialPage)
         : 1;
     setCurrentPage(clampedPage);
-    setViewMode(IS_LOCAL_DEV && target.ext === 'pdf' ? 'pdf' : 'parsed');
+    const targetSlide = target.slides.find((s) => s.page === clampedPage);
+    // Prefer rendered HD slide view when imgUrl exists, or native PDF in local dev
+    setViewMode(IS_LOCAL_DEV && target.ext === 'pdf' && !targetSlide?.imgUrl ? 'pdf' : 'parsed');
   }, [initialDeckId, initialPage, decks]);
 
   const activeDeck = useMemo(
@@ -186,6 +193,15 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   }
 
   const totalPages = decks.reduce((sum, d) => sum + d.pageCount, 0);
+  const totalRenderedImages = decks.reduce(
+    (sum, d) => sum + d.slides.filter((s) => Boolean(s.imgUrl)).length,
+    0
+  );
+  const activeDeckImageCount = activeDeck.slides.filter((s) => Boolean(s.imgUrl)).length;
+  const displayedSlides =
+    onlyWithImages && activeDeckImageCount > 0
+      ? activeDeck.slides.filter((s) => Boolean(s.imgUrl))
+      : activeDeck.slides;
   const videoQuery = encodeURIComponent(
     `${courseName} ${(currentSlide?.title || activeDeck.chapter).slice(0, 22)}`
   );
@@ -207,6 +223,10 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                 {IS_LOCAL_DEV ? (
                   <>
                     直连 <code className="bg-slate-100 px-1 rounded">本地课件库</code> 原版 {activeDeck.ext.toUpperCase()} 课件，零复制直读
+                  </>
+                ) : totalRenderedImages > 0 ? (
+                  <>
+                    全量 {totalPages} 页结构化提纲 + <strong className="text-indigo-700">{totalRenderedImages} 页老师原版例题高清图</strong>已打包，支持跨课件秒搜与原图放大
                   </>
                 ) : (
                   <>线上静态预览版 · 全量 {totalPages} 页课件结构化提纲已打包，支持跨课件秒搜与精准跳页</>
@@ -240,6 +260,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
         <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pt-1">
           {decks.map((dk) => {
             const active = dk.id === activeDeck.id;
+            const imgCount = dk.slides.filter((s) => Boolean(s.imgUrl)).length;
             return (
               <button
                 key={dk.id}
@@ -247,7 +268,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                 onClick={() => {
                   setActiveDeckId(dk.id);
                   setCurrentPage(1);
-                  setViewMode(IS_LOCAL_DEV && dk.ext === 'pdf' ? 'pdf' : 'parsed');
+                  setOnlyWithImages(false);
+                  setViewMode(IS_LOCAL_DEV && dk.ext === 'pdf' && imgCount === 0 ? 'pdf' : 'parsed');
                 }}
                 className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
                   active
@@ -257,8 +279,18 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               >
                 <span>{dk.fileName.replace(/\.(pptx|pdf)$/i, '')}</span>
                 <span className={`ml-1.5 text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
-                  {dk.pageCount}页 · {dk.ext.toUpperCase()}
+                  {dk.pageCount}页
                 </span>
+                {imgCount > 0 && (
+                  <span
+                    className={`ml-1 inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full text-[9.5px] font-bold ${
+                      active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    }`}
+                  >
+                    <ImageIcon className="w-2.5 h-2.5" />
+                    {imgCount}图
+                  </span>
+                )}
               </button>
             );
           })}
@@ -418,33 +450,66 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
           /* Parsed Slide-by-Slide Viewer (Ideal for .pptx like Computer Networks 7 decks!) */
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Page Strip */}
-            <aside className="lg:col-span-4 border-r border-slate-200 max-h-[560px] overflow-y-auto p-2 space-y-1 bg-slate-50/40">
-              {activeDeck.slides.map((sl) => {
-                const active = sl.page === currentPage;
-                return (
+            <aside className="lg:col-span-4 border-r border-slate-200 max-h-[640px] flex flex-col bg-slate-50/40">
+              {activeDeckImageCount > 0 && (
+                <div className="px-2.5 py-2 border-b border-slate-200 bg-white flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-slate-600">
+                    本课件含 <strong className="text-emerald-700">{activeDeckImageCount}</strong> 页例题原图
+                  </span>
                   <button
-                    key={sl.page}
                     type="button"
-                    onClick={() => setCurrentPage(sl.page)}
-                    className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border ${
-                      active
-                        ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-xs'
-                        : 'bg-white text-slate-700 border-slate-100 hover:border-indigo-200'
+                    onClick={() => setOnlyWithImages((v) => !v)}
+                    className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+                      onlyWithImages
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                          active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        P{sl.page}
-                      </span>
-                      <span className="truncate">{sl.title}</span>
-                    </div>
+                    {onlyWithImages ? '显示全部页' : '只看原图页'}
                   </button>
-                );
-              })}
+                </div>
+              )}
+              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+                {displayedSlides.map((sl) => {
+                  const active = sl.page === currentPage;
+                  return (
+                    <button
+                      key={sl.page}
+                      type="button"
+                      onClick={() => setCurrentPage(sl.page)}
+                      className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border ${
+                        active
+                          ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-xs'
+                          : 'bg-white text-slate-700 border-slate-100 hover:border-indigo-200'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                              active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                            }`}
+                          >
+                            P{sl.page}
+                          </span>
+                          <span className="truncate">{sl.title}</span>
+                        </div>
+                        {sl.imgUrl && (
+                          <span
+                            className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold shrink-0 ${
+                              active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                            }`}
+                            title="本页含老师原版课件高清图"
+                          >
+                            <ImageIcon className="w-2.5 h-2.5" />
+                            原图
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </aside>
 
             {/* Right Active Slide Detail */}
@@ -454,9 +519,17 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                   {/* Slide Canvas Frame */}
                   <div className="rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-white via-slate-50/50 to-indigo-50/40 p-5 shadow-xs space-y-3 min-h-[260px]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-600 text-white">
-                        {activeDeck.chapter} · 第 {currentSlide.page} 页
-                      </span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-600 text-white">
+                          {activeDeck.chapter} · 第 {currentSlide.page} 页
+                        </span>
+                        {currentSlide.imgUrl && (
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
+                            <ImageIcon className="w-3 h-3" />
+                            老师原版课件高清图
+                          </span>
+                        )}
+                      </div>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
@@ -481,20 +554,47 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       {currentSlide.title}
                     </h3>
 
-                    {currentSlide.lines.length > 0 ? (
-                      <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-                        {currentSlide.lines.map((line, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="text-xs text-slate-500 italic">
-                        本页为原版 PPT 纯图示/架构图页，可点击右上角「打开原文件」查看完整矢量图，或点击「对照本课精讲宝典」看已提取的高清配图与详解。
-                      </p>
+                    {/* Original Teacher PDF Slide Image (if rendered) */}
+                    {currentSlide.imgUrl && (
+                      <div className="space-y-1.5">
+                        <div
+                          onClick={() => setLightboxOpen(true)}
+                          className="group relative rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm cursor-zoom-in"
+                        >
+                          <img
+                            src={assetUrl(currentSlide.imgUrl)}
+                            alt={`${activeDeck.fileName} 第 ${currentSlide.page} 页`}
+                            className="w-full h-auto block"
+                          />
+                          <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold group-hover:bg-indigo-600 transition">
+                            <ZoomIn className="w-3.5 h-3.5" />
+                            点击放大全屏看细节
+                          </div>
+                        </div>
+                      </div>
                     )}
+
+                    {currentSlide.lines.length > 0 ? (
+                      <div className={currentSlide.imgUrl ? 'pt-2 border-t border-slate-200/70' : ''}>
+                        {currentSlide.imgUrl && (
+                          <div className="text-[11px] font-bold text-slate-500 mb-1.5">
+                            本页提取文字提纲（方便检索与复制）：
+                          </div>
+                        )}
+                        <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                          {currentSlide.lines.map((line, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : !currentSlide.imgUrl ? (
+                      <p className="text-xs text-slate-500 italic">
+                        本页为纯图示页（当前轻量版仅打包核心例题原图），可点击右上角「对照本课精讲宝典」查看对应考点图文详解。
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* Quick Pin Question + Bilibili/Douyin Video Bridge */}
@@ -536,6 +636,57 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
           </div>
         )}
       </div>
+      {/* Fullscreen HD Slide Lightbox */}
+      {lightboxOpen && currentSlide?.imgUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-700"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+              <div className="text-xs sm:text-sm font-bold truncate">
+                {activeDeck.fileName} · 第 {currentSlide.page} 页 — {currentSlide.title}
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={currentPage <= 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
+                >
+                  上一页
+                </button>
+                <button
+                  type="button"
+                  disabled={currentPage >= activeDeck.pageCount}
+                  onClick={() => setCurrentPage((p) => Math.min(activeDeck.pageCount, p + 1))}
+                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
+                >
+                  下一页
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 transition cursor-pointer"
+                  aria-label="关闭大图"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="bg-slate-100 max-h-[82vh] overflow-auto flex items-center justify-center p-2">
+              <img
+                src={assetUrl(currentSlide.imgUrl)}
+                alt={`${activeDeck.fileName} 第 ${currentSlide.page} 页`}
+                className="max-w-full max-h-[78vh] object-contain rounded shadow"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
