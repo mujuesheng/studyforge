@@ -366,7 +366,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                 当前条件下暂无可选章节（如选择了“仅刷错题本”，请先在刷题中积累错题）
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-44 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
                 {availableChapters.map((ch) => {
                   const checked = selectedChapters.includes(ch.name);
                   return (

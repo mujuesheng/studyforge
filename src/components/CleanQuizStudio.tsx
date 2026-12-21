@@ -271,7 +271,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const isInWrongBook = (q: ExamQuestion): boolean => {
     const entry = wrongBook[q.id];
-    if (entry && entry.wrongCount > 0 && !entry.dismissed) return true;
+    if (entry?.dismissed) return false;
+    if (entry && entry.wrongCount > 0) return true;
     return getQuestionStatus(q) === 'review';
   };
 

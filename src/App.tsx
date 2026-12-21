@@ -26,6 +26,7 @@ import {
   loadWrongBook,
   saveExamSession,
   saveWrongBook,
+  syncWrongBookFromSavedProgress,
   WrongBookMap,
 } from './utils/quizStorage';
 import { TeacherDeckViewer } from './components/TeacherDeckViewer';
@@ -154,7 +155,10 @@ export function App() {
       .then((r) => (r.ok ? r.json() : { questions: [] }))
       .then((data) => {
         if (!cancelled && Array.isArray(data?.questions)) {
-          setExamBank(data.questions as ExamQuestion[]);
+          const loaded = data.questions as ExamQuestion[];
+          setExamBank(loaded);
+          // Immediately backfill wrongBook from any previously cached wrong answers!
+          setWrongBook((prev) => syncWrongBookFromSavedProgress(loaded, prev));
         }
         if (!cancelled) setLoadingBank(false);
       })
@@ -413,7 +417,10 @@ export function App() {
               onRecordWrong={handleRecordWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
               onDismissWrong={handleDismissWrong}
-              onOpenCustomExam={() => setExamModalOpen(true)}
+              onOpenCustomExam={() => {
+                setWrongBook((prev) => syncWrongBookFromSavedProgress(examBank, prev));
+                setExamModalOpen(true);
+              }}
               onResumePausedExam={() => {
                 if (examSession) {
                   setExamActive(true);

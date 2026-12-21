@@ -183,3 +183,56 @@ export function shuffleArray<T>(arr: T[]): T[] {
   }
   return copy;
 }
+
+/**
+ * Backfill / synchronize wrongBook from any previously cached answers in
+ * study_hub_quiz_progress_v1 or study_hub_exam_session_v1 so sidebar count
+ * and CustomExamModal ("仅刷错题本") ALWAYS stay 100% in sync!
+ */
+export function syncWrongBookFromSavedProgress(
+  questions: ExamQuestion[],
+  current: WrongBookMap
+): WrongBookMap {
+  if (!questions || questions.length === 0) return current;
+  let userAnswers: Record<string, string> = {};
+  let selfGrades: Record<string, SelfGradeStatus> = {};
+  try {
+    const raw = window.localStorage.getItem(QUIZ_PROGRESS_STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p?.userAnswers && typeof p.userAnswers === 'object') userAnswers = p.userAnswers;
+      if (p?.selfGrades && typeof p.selfGrades === 'object') selfGrades = p.selfGrades;
+    }
+  } catch {
+    // ignore
+  }
+
+  let changed = false;
+  const next: WrongBookMap = { ...current };
+  const now = new Date().toISOString();
+
+  for (const q of questions) {
+    const status = evaluateQuestionStatus(q, userAnswers, selfGrades);
+    if (status === 'review') {
+      const existing = next[q.id];
+      if (!existing) {
+        next[q.id] = {
+          wrongCount: 1,
+          lastWrongAt: now,
+          masteredAfterWrong: false,
+          dismissed: false,
+        };
+        changed = true;
+      } else if (existing.wrongCount <= 0 && !existing.dismissed) {
+        next[q.id] = {
+          ...existing,
+          wrongCount: 1,
+          lastWrongAt: existing.lastWrongAt || now,
+        };
+        changed = true;
+      }
+    }
+  }
+
+  return changed ? next : current;
+}
