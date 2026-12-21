@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   PenTool,
   Presentation,
+  RefreshCw,
   Target,
   Video,
   X,
@@ -47,6 +48,8 @@ import {
   VideoHubPanel,
 } from './components/VideoHubPanel';
 import { AISettingsModal } from './components/AISettingsModal';
+import { CacheSyncModal } from './components/CacheSyncModal';
+import { StudyCacheSnapshot, summarizeSnapshot } from './utils/cacheSync';
 import {
   AIConfig,
   getAIStatusLabel,
@@ -125,6 +128,8 @@ export function App() {
 
   const [aiConfig, setAiConfig] = useState<AIConfig>(() => loadAIConfig());
   const [aiModalOpen, setAiModalOpen] = useState<boolean>(false);
+  const [syncModalOpen, setSyncModalOpen] = useState<boolean>(false);
+  const [syncVersion, setSyncVersion] = useState<number>(0);
   const [toast, setToast] = useState<string | null>(null);
 
   // Global persistent wrong-question notebook (accumulates wrongCount across normal + immersive exam modes)
@@ -289,6 +294,22 @@ export function App() {
     notify('已删除该条批注');
   };
 
+  const handleCacheSyncApplied = useCallback(
+    (result: StudyCacheSnapshot, mode: 'merge' | 'overwrite') => {
+      setWrongBook(syncWrongBookFromSavedProgress(examBank, result.wrongBook));
+      setExamSession(result.examSession);
+      setAnnotations(result.annotations);
+      setAnswerMode(result.answerMode);
+      setExamActive(false);
+      setSyncVersion((v) => v + 1);
+      const sum = summarizeSnapshot(result);
+      notify(
+        `${mode === 'overwrite' ? '已覆盖恢复' : '已智能合并'}缓存：已刷 ${sum.answeredCount} 题 · 错题本 ${sum.wrongBookCount} 题 · 批注 ${sum.annotationCount} 条`
+      );
+    },
+    [examBank, notify]
+  );
+
   const videoItems = COURSE_VIDEO_CATALOG[courseId] || [];
   const videoChapters = useMemo(() => {
     const map = new Map<string, number>();
@@ -334,20 +355,31 @@ export function App() {
               </nav>
             </div>
 
-            {/* Compact AI button on mobile/tablet (< lg) so it's always reachable */}
-            <button
-              type="button"
-              onClick={() => setAiModalOpen(true)}
-              className={`lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 whitespace-nowrap ${
-                isAIConfigured(aiConfig)
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-              }`}
-              title="AI 设置"
-            >
-              <Zap className="w-3.5 h-3.5 text-indigo-600" />
-              <span>AI</span>
-            </button>
+            {/* Compact Sync + AI buttons on mobile/tablet (< lg) so both are 1-tap reachable */}
+            <div className="lg:hidden inline-flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSyncModalOpen(true)}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title="跨设备备份与同步刷题进度"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-sky-600" />
+                <span>同步</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAiModalOpen(true)}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 whitespace-nowrap ${
+                  isAIConfigured(aiConfig)
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                }`}
+                title="AI 设置"
+              >
+                <Zap className="w-3.5 h-3.5 text-indigo-600" />
+                <span>AI</span>
+              </button>
+            </div>
           </div>
 
           {/* Row 2 (Mobile) / Center (Desktop): 4 Clean Main Sections */}
@@ -386,19 +418,30 @@ export function App() {
             })}
           </nav>
 
-          {/* Right (Desktop): Subtle AI Key Button */}
-          <button
-            type="button"
-            onClick={() => setAiModalOpen(true)}
-            className={`hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
-              isAIConfigured(aiConfig)
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-indigo-600" />
-            <span>{isAIConfigured(aiConfig) ? getAIStatusLabel(aiConfig) : 'AI 设置'}</span>
-          </button>
+          {/* Right (Desktop): Cache Sync + Subtle AI Key Button */}
+          <div className="hidden lg:inline-flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSyncModalOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-sky-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+              title="导出或导入本地刷题缓存，方便跨设备同步"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-sky-600" />
+              <span>备份/同步</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAiModalOpen(true)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
+                isAIConfigured(aiConfig)
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 text-indigo-600" />
+              <span>{isAIConfigured(aiConfig) ? getAIStatusLabel(aiConfig) : 'AI 设置'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -441,7 +484,7 @@ export function App() {
             />
           ) : (
             <CleanQuizStudio
-              key={courseId}
+              key={`${courseId}-${syncVersion}`}
               courseId={courseId}
               courseName={currentCourse.name}
               examBank={examBank}
@@ -934,6 +977,13 @@ export function App() {
           notify(`已开启沉浸式检验（共 ${newSession.questionIds.length} 题 · 满分 100 分）`);
         }}
         onClose={() => setExamModalOpen(false)}
+      />
+
+      <CacheSyncModal
+        open={syncModalOpen}
+        onClose={() => setSyncModalOpen(false)}
+        onApplied={handleCacheSyncApplied}
+        onNotify={notify}
       />
 
       <AISettingsModal
