@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
   CheckCircle2,
   PenTool,
@@ -10,7 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ExamQuestion, RegionAnnotation } from './types/study';
-import { CleanQuizStudio } from './components/CleanQuizStudio';
+import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
 import { RealStudyReader } from './components/RealStudyReader';
 import { TeacherDeckViewer } from './components/TeacherDeckViewer';
 import { TcpCongestionInteractive } from './components/TcpCongestionInteractive';
@@ -37,6 +38,46 @@ import { assetUrl } from './utils/assetUrl';
 type MainSection = 'quiz' | 'materials' | 'videos' | 'draw';
 type MaterialMode = 'guides' | 'decks';
 
+type ReturnContext =
+  | {
+      kind: 'quiz';
+      courseId: 'os' | 'cn' | 'se';
+      label: string;
+    }
+  | {
+      kind: 'draw';
+      courseId: 'os' | 'cn' | 'se';
+      seTopicKey?: SeTopicKey;
+      label: string;
+    };
+
+const NAV_STORAGE_KEY = 'study_hub_nav_v1';
+
+function loadSavedNav(): {
+  courseId: 'os' | 'cn' | 'se';
+  section: MainSection;
+  materialMode: MaterialMode;
+  seTopicKey: SeTopicKey;
+} {
+  try {
+    const raw = window.localStorage.getItem(NAV_STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      const validCourse = p?.courseId === 'os' || p?.courseId === 'cn' || p?.courseId === 'se' ? p.courseId : 'os';
+      const validSection =
+        p?.section === 'quiz' || p?.section === 'materials' || p?.section === 'videos' || p?.section === 'draw'
+          ? p.section
+          : 'quiz';
+      const validMat = p?.materialMode === 'guides' || p?.materialMode === 'decks' ? p.materialMode : 'guides';
+      const validTopic = SE_NINE_TOPICS.some((t) => t.key === p?.seTopicKey) ? p.seTopicKey : 'sequence';
+      return { courseId: validCourse, section: validSection, materialMode: validMat, seTopicKey: validTopic };
+    }
+  } catch {
+    // ignore
+  }
+  return { courseId: 'os', section: 'quiz', materialMode: 'guides', seTopicKey: 'sequence' };
+}
+
 const COURSES: { id: 'os' | 'cn' | 'se'; name: string }[] = [
   { id: 'os', name: '操作系统' },
   { id: 'cn', name: '计算机网络' },
@@ -44,11 +85,13 @@ const COURSES: { id: 'os' | 'cn' | 'se'; name: string }[] = [
 ];
 
 export function App() {
-  const [courseId, setCourseId] = useState<'os' | 'cn' | 'se'>('os');
-  const [section, setSection] = useState<MainSection>('quiz');
-  const [materialMode, setMaterialMode] = useState<MaterialMode>('guides');
-  const [seTopicKey, setSeTopicKey] = useState<SeTopicKey>('sequence');
+  const initialNav = useMemo(() => loadSavedNav(), []);
+  const [courseId, setCourseId] = useState<'os' | 'cn' | 'se'>(initialNav.courseId);
+  const [section, setSection] = useState<MainSection>(initialNav.section);
+  const [materialMode, setMaterialMode] = useState<MaterialMode>(initialNav.materialMode);
+  const [seTopicKey, setSeTopicKey] = useState<SeTopicKey>(initialNav.seTopicKey);
   const [videoChapter, setVideoChapter] = useState<string>('全部');
+  const [returnContext, setReturnContext] = useState<ReturnContext | null>(null);
 
   const [examBank, setExamBank] = useState<ExamQuestion[]>([]);
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
@@ -107,6 +150,17 @@ export function App() {
       // ignore
     }
   }, [annotations]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        NAV_STORAGE_KEY,
+        JSON.stringify({ courseId, section, materialMode, seTopicKey })
+      );
+    } catch {
+      // ignore
+    }
+  }, [courseId, section, materialMode, seTopicKey]);
 
   const currentCourse = useMemo(
     () => COURSES.find((c) => c.id === courseId) || COURSES[0],
@@ -251,19 +305,33 @@ export function App() {
               examBank={examBank}
               aiConfig={aiConfig}
               onOpenAISettings={() => setAiModalOpen(true)}
-              onJumpToPpt={(deckId, page) => {
+              onJumpToPpt={(deckId, page, origin?: QuizJumpOrigin) => {
                 setActiveDeckId(deckId);
                 setActiveDeckPage(page);
                 setMaterialMode('decks');
                 setSection('materials');
-                notify(`已定位至课件提纲第 ${page} 页`);
+                if (origin) {
+                  setReturnContext({
+                    kind: 'quiz',
+                    courseId: origin.courseId,
+                    label: `《${origin.courseName}》${origin.indexLabel} · ${origin.questionLabel}`,
+                  });
+                }
+                notify(`已定位至课件第 ${page} 页（点上方绿色返回键可秒回刚才的题）`);
               }}
-              onJumpToGuide={(docId, keyword) => {
+              onJumpToGuide={(docId, keyword, origin?: QuizJumpOrigin) => {
                 setActiveGuideDocId(docId);
                 setActiveGuideKeyword(keyword);
                 setMaterialMode('guides');
                 setSection('materials');
-                notify(`已定位至精讲宝典「${keyword || '对应章节'}」`);
+                if (origin) {
+                  setReturnContext({
+                    kind: 'quiz',
+                    courseId: origin.courseId,
+                    label: `《${origin.courseName}》${origin.indexLabel} · ${origin.questionLabel}`,
+                  });
+                }
+                notify(`已定位至精讲宝典「${keyword || '对应章节'}」（点上方返回键可秒回刚才的题）`);
               }}
               onNotify={notify}
             />
@@ -273,6 +341,44 @@ export function App() {
         {/* SECTION 2: 资料 (Unified Guides & Slide Outlines with Clean Mode Switch) */}
         {section === 'materials' && (
           <div className="space-y-3">
+            {/* One-Click Return Banner when jumped from Quiz or Draw Studio */}
+            {returnContext && (
+              <div className="sticky top-16 z-30 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-4 py-2.5 shadow-md border border-indigo-500">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCourseId(returnContext.courseId);
+                      if (returnContext.kind === 'quiz') {
+                        setSection('quiz');
+                        notify(`已返回刚才刷的题：${returnContext.label}`);
+                      } else {
+                        if (returnContext.seTopicKey) setSeTopicKey(returnContext.seTopicKey);
+                        setSection('draw');
+                        notify(`已返回刚才的画图专题：${returnContext.label}`);
+                      }
+                      setReturnContext(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer shrink-0"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    {returnContext.kind === 'quiz' ? '返回刚才的刷题界面' : '返回刚才的画图专题'}
+                  </button>
+                  <span className="text-xs text-indigo-100 truncate">
+                    来源：{returnContext.label}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setReturnContext(null)}
+                  className="p-1 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-500/50 cursor-pointer"
+                  title="关闭返回提示"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-2xs">
               <div className="flex items-center gap-1.5">
                 <button
@@ -417,11 +523,18 @@ export function App() {
                   activeTopic={seTopicKey}
                   onChangeTopic={setSeTopicKey}
                   onJumpToSlide={(deckId, page, label) => {
+                    const activeTopicObj = SE_NINE_TOPICS.find((t) => t.key === seTopicKey);
                     setActiveDeckId(deckId);
                     setActiveDeckPage(page);
                     setMaterialMode('decks');
                     setSection('materials');
-                    notify(`已定位至老师原版课件 ${label || `第 ${page} 页`}`);
+                    setReturnContext({
+                      kind: 'draw',
+                      courseId: 'se',
+                      seTopicKey,
+                      label: `${activeTopicObj?.indexLabel || ''} · ${activeTopicObj?.shortTitle || '软工画图专题'}`,
+                    });
+                    notify(`已定位至老师原版课件 ${label || `第 ${page} 页`}（点上方返回键可回到画图专题）`);
                   }}
                   hideTopicTabs
                 />

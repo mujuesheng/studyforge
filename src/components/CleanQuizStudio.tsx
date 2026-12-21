@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -17,8 +17,10 @@ import {
   MapPin,
   Presentation,
   RotateCcw,
+  Save,
   SlidersHorizontal,
   Sparkles,
+  Trash2,
   Video,
   X,
   XCircle,
@@ -32,18 +34,106 @@ import {
   isAIConfigured,
 } from '../utils/aiClient';
 
+export interface QuizJumpOrigin {
+  courseId: 'os' | 'cn' | 'se';
+  courseName: string;
+  questionId: string;
+  questionLabel: string;
+  indexLabel: string;
+}
+
 export interface CleanQuizStudioProps {
   courseId: 'os' | 'cn' | 'se';
   courseName: string;
   examBank: ExamQuestion[];
   aiConfig: AIConfig;
   onOpenAISettings: () => void;
-  onJumpToPpt: (deckId: string, page: number) => void;
-  onJumpToGuide: (docId: string, keyword: string) => void;
+  onJumpToPpt: (deckId: string, page: number, origin?: QuizJumpOrigin) => void;
+  onJumpToGuide: (docId: string, keyword: string, origin?: QuizJumpOrigin) => void;
   onNotify: (msg: string) => void;
 }
 
 type SelfGradeStatus = 'mastered' | 'review';
+
+const QUIZ_PROGRESS_STORAGE_KEY = 'study_hub_quiz_progress_v1';
+const QUIZ_VIEW_STORAGE_KEY = 'study_hub_quiz_view_v1';
+
+interface SavedQuizProgress {
+  userAnswers: Record<string, string>;
+  multiDrafts: Record<string, string[]>;
+  revealedIds: Record<string, boolean>;
+  draftAnswers: Record<string, string>;
+  selfGrades: Record<string, SelfGradeStatus>;
+  aiGrades: Record<string, string>;
+}
+
+interface SavedCourseView {
+  selectedSource: '全部' | ExamQuestion['sourceTag'];
+  selectedKp: string;
+  selectedType: '全部' | QuestionType;
+  onlyWrong: boolean;
+  currentIndex: number;
+  currentQuestionId?: string;
+}
+
+function loadQuizProgress(): SavedQuizProgress {
+  const empty: SavedQuizProgress = {
+    userAnswers: {},
+    multiDrafts: {},
+    revealedIds: {},
+    draftAnswers: {},
+    selfGrades: {},
+    aiGrades: {},
+  };
+  try {
+    const raw = window.localStorage.getItem(QUIZ_PROGRESS_STORAGE_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    return {
+      userAnswers: parsed?.userAnswers && typeof parsed.userAnswers === 'object' ? parsed.userAnswers : {},
+      multiDrafts: parsed?.multiDrafts && typeof parsed.multiDrafts === 'object' ? parsed.multiDrafts : {},
+      revealedIds: parsed?.revealedIds && typeof parsed.revealedIds === 'object' ? parsed.revealedIds : {},
+      draftAnswers: parsed?.draftAnswers && typeof parsed.draftAnswers === 'object' ? parsed.draftAnswers : {},
+      selfGrades: parsed?.selfGrades && typeof parsed.selfGrades === 'object' ? parsed.selfGrades : {},
+      aiGrades: parsed?.aiGrades && typeof parsed.aiGrades === 'object' ? parsed.aiGrades : {},
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function loadAllCourseViews(): Record<string, SavedCourseView> {
+  try {
+    const raw = window.localStorage.getItem(QUIZ_VIEW_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadCourseView(courseId: string): SavedCourseView {
+  const all = loadAllCourseViews();
+  const saved = all[courseId];
+  if (saved && typeof saved === 'object') {
+    return {
+      selectedSource: saved.selectedSource || '全部',
+      selectedKp: saved.selectedKp || '全部',
+      selectedType: saved.selectedType || '全部',
+      onlyWrong: Boolean(saved.onlyWrong),
+      currentIndex: typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 ? saved.currentIndex : 0,
+      currentQuestionId: typeof saved.currentQuestionId === 'string' ? saved.currentQuestionId : undefined,
+    };
+  }
+  return {
+    selectedSource: '全部',
+    selectedKp: '全部',
+    selectedType: '全部',
+    onlyWrong: false,
+    currentIndex: 0,
+  };
+}
 
 function parseMultiAnswerLetters(ans: string): string[] {
   const letters = ans.toUpperCase().match(/[A-E]/g) || [];
@@ -206,11 +296,19 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   onJumpToGuide,
   onNotify,
 }) => {
+  // Restore persisted view & filter state for the current course immediately (0 flicker!)
+  const initialViewRef = useRef<SavedCourseView>(loadCourseView(courseId));
+  const initialProgressRef = useRef<SavedQuizProgress>(loadQuizProgress());
+  const pendingRestoreQidRef = useRef<string | undefined>(initialViewRef.current.currentQuestionId);
+  const prevCourseIdRef = useRef<string>(courseId);
+
   // Structured left-tree selection
-  const [selectedSource, setSelectedSource] = useState<'全部' | ExamQuestion['sourceTag']>('全部');
-  const [selectedKp, setSelectedKp] = useState<string>('全部');
-  const [selectedType, setSelectedType] = useState<'全部' | QuestionType>('全部');
-  const [onlyWrong, setOnlyWrong] = useState<boolean>(false);
+  const [selectedSource, setSelectedSource] = useState<'全部' | ExamQuestion['sourceTag']>(
+    initialViewRef.current.selectedSource
+  );
+  const [selectedKp, setSelectedKp] = useState<string>(initialViewRef.current.selectedKp);
+  const [selectedType, setSelectedType] = useState<'全部' | QuestionType>(initialViewRef.current.selectedType);
+  const [onlyWrong, setOnlyWrong] = useState<boolean>(initialViewRef.current.onlyWrong);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     老师作业原题: true,
     官方考纲母题: true,
@@ -220,17 +318,17 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   });
 
   // Compact UI controls
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [currentIndex, setCurrentIndex] = useState<number>(initialViewRef.current.currentIndex);
   const [sheetOpen, setSheetOpen] = useState<boolean>(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
 
-  // Answering & grading states
-  const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
-  const [multiDrafts, setMultiDrafts] = useState<Record<string, string[]>>({});
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
-  const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>({});
-  const [selfGrades, setSelfGrades] = useState<Record<string, SelfGradeStatus>>({});
-  const [aiGrades, setAiGrades] = useState<Record<string, string>>({});
+  // Answering & grading states (hydrated synchronously from localStorage!)
+  const [userAnswers, setUserAnswers] = useState<Record<string, string>>(initialProgressRef.current.userAnswers);
+  const [multiDrafts, setMultiDrafts] = useState<Record<string, string[]>>(initialProgressRef.current.multiDrafts);
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>(initialProgressRef.current.revealedIds);
+  const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>(initialProgressRef.current.draftAnswers);
+  const [selfGrades, setSelfGrades] = useState<Record<string, SelfGradeStatus>>(initialProgressRef.current.selfGrades);
+  const [aiGrades, setAiGrades] = useState<Record<string, string>>(initialProgressRef.current.aiGrades);
   const [aiGradingIds, setAiGradingIds] = useState<Record<string, boolean>>({});
   const [aiGradeErrors, setAiGradeErrors] = useState<Record<string, string>>({});
 
@@ -239,13 +337,34 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     [examBank, courseId]
   );
 
-  // Reset filters when switching course
+  // Persist all answering progress to localStorage automatically
   useEffect(() => {
-    setSelectedSource('全部');
-    setSelectedKp('全部');
-    setSelectedType('全部');
-    setOnlyWrong(false);
-    setCurrentIndex(0);
+    try {
+      const payload: SavedQuizProgress = {
+        userAnswers,
+        multiDrafts,
+        revealedIds,
+        draftAnswers,
+        selfGrades,
+        aiGrades,
+      };
+      window.localStorage.setItem(QUIZ_PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore quota errors
+    }
+  }, [userAnswers, multiDrafts, revealedIds, draftAnswers, selfGrades, aiGrades]);
+
+  // Restore saved filter & question position whenever switching course
+  useEffect(() => {
+    if (prevCourseIdRef.current === courseId) return;
+    prevCourseIdRef.current = courseId;
+    const saved = loadCourseView(courseId);
+    pendingRestoreQidRef.current = saved.currentQuestionId;
+    setSelectedSource(saved.selectedSource);
+    setSelectedKp(saved.selectedKp);
+    setSelectedType(saved.selectedType);
+    setOnlyWrong(saved.onlyWrong);
+    setCurrentIndex(saved.currentIndex);
     setSheetOpen(false);
   }, [courseId]);
 
@@ -314,6 +433,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     [courseQuestions, userAnswers, selfGrades]
   );
 
+  const totalAnsweredCount = useMemo(
+    () => courseQuestions.filter((q) => getQuestionStatus(q) !== 'unanswered').length,
+    [courseQuestions, userAnswers, selfGrades]
+  );
+
   const filteredQuestions = useMemo(() => {
     return courseQuestions.filter((q) => {
       const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
@@ -324,10 +448,69 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     });
   }, [courseQuestions, selectedSource, selectedKp, selectedType, onlyWrong, userAnswers, selfGrades]);
 
+  // Restore exact questionId when bank finishes loading or course switches
   useEffect(() => {
-    if (filteredQuestions.length === 0) setCurrentIndex(0);
-    else if (currentIndex >= filteredQuestions.length) setCurrentIndex(filteredQuestions.length - 1);
-  }, [filteredQuestions.length, currentIndex]);
+    if (filteredQuestions.length === 0) {
+      if (courseQuestions.length > 0) setCurrentIndex(0);
+      return;
+    }
+    if (pendingRestoreQidRef.current) {
+      const idx = filteredQuestions.findIndex((q) => q.id === pendingRestoreQidRef.current);
+      pendingRestoreQidRef.current = undefined;
+      if (idx >= 0) {
+        setCurrentIndex(idx);
+        return;
+      }
+    }
+    if (currentIndex >= filteredQuestions.length) {
+      setCurrentIndex(filteredQuestions.length - 1);
+    }
+  }, [filteredQuestions, courseQuestions.length, currentIndex]);
+
+  // Persist current course filter & exact question position to localStorage
+  useEffect(() => {
+    if (courseQuestions.length === 0) return;
+    try {
+      const all = loadAllCourseViews();
+      const activeQ = filteredQuestions[currentIndex];
+      all[courseId] = {
+        selectedSource,
+        selectedKp,
+        selectedType,
+        onlyWrong,
+        currentIndex,
+        currentQuestionId: activeQ?.id,
+      };
+      window.localStorage.setItem(QUIZ_VIEW_STORAGE_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, onlyWrong, currentIndex, filteredQuestions]);
+
+  const handleClearCourseProgress = () => {
+    if (totalAnsweredCount === 0 && Object.keys(draftAnswers).length === 0) {
+      onNotify('当前课程还没有做题记录');
+      return;
+    }
+    if (!window.confirm(`确定清空《${courseName}》已保存的 ${totalAnsweredCount} 条做题记录与草稿吗？`)) {
+      return;
+    }
+    const idSet = new Set(courseQuestions.map((q) => q.id));
+    const stripCourse = <T,>(rec: Record<string, T>) => {
+      const next: Record<string, T> = {};
+      Object.entries(rec).forEach(([k, v]) => {
+        if (!idSet.has(k)) next[k] = v;
+      });
+      return next;
+    };
+    setUserAnswers((p) => stripCourse(p));
+    setMultiDrafts((p) => stripCourse(p));
+    setRevealedIds((p) => stripCourse(p));
+    setDraftAnswers((p) => stripCourse(p));
+    setSelfGrades((p) => stripCourse(p));
+    setAiGrades((p) => stripCourse(p));
+    onNotify(`已清空《${courseName}》的本地做题缓存`);
+  };
 
   // Keyboard arrow navigation
   useEffect(() => {
@@ -838,7 +1021,15 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           {q.sourceRef?.pptDeckId && q.sourceRef?.pptLabel && (
             <button
               type="button"
-              onClick={() => onJumpToPpt(q.sourceRef!.pptDeckId!, q.sourceRef!.pptPage || 1)}
+              onClick={() =>
+                onJumpToPpt(q.sourceRef!.pptDeckId!, q.sourceRef!.pptPage || 1, {
+                  courseId,
+                  courseName,
+                  questionId: q.id,
+                  questionLabel: q.knowledgePoint,
+                  indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
+                })
+              }
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold cursor-pointer"
             >
               <Presentation className="w-3 h-3" />
@@ -848,7 +1039,15 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           {q.sourceRef?.guideDocId && q.sourceRef?.guideLabel && (
             <button
               type="button"
-              onClick={() => onJumpToGuide(q.sourceRef!.guideDocId!, q.sourceRef!.guideKeyword || '')}
+              onClick={() =>
+                onJumpToGuide(q.sourceRef!.guideDocId!, q.sourceRef!.guideKeyword || '', {
+                  courseId,
+                  courseName,
+                  questionId: q.id,
+                  questionLabel: q.knowledgePoint,
+                  indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
+                })
+              }
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer"
             >
               <BookOpen className="w-3 h-3" />
@@ -994,6 +1193,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               {selectedSource === '全部' ? `${courseName}全库` : selectedSource}
               {selectedKp !== '全部' ? ` · ${selectedKp}` : ''}
             </span>
+            <span
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-semibold shrink-0"
+              title="所有已作答选项、主观题草稿、错题本与当前题号均自动保存在本地浏览器缓存中，刷新不丢失"
+            >
+              <Save className="w-3 h-3" />
+              已做 {totalAnsweredCount} · 自动缓存
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -1033,11 +1239,23 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         {/* Collapsible Answer Sheet Popover */}
         {sheetOpen && filteredQuestions.length > 0 && (
           <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-700">快速跳题（支持键盘 ← / → 切换）</span>
-              <button type="button" onClick={() => setSheetOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
-                <X className="w-4 h-4" />
-              </button>
+            <div className="flex items-center justify-between text-xs gap-2">
+              <span className="font-bold text-slate-700">快速跳题（支持键盘 ← / → 切换 · 进度自动缓存）</span>
+              <div className="flex items-center gap-2">
+                {totalAnsweredCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleClearCourseProgress}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    清空本课记录
+                  </button>
+                )}
+                <button type="button" onClick={() => setSheetOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
             <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
               {filteredQuestions.map((q, idx) => {
