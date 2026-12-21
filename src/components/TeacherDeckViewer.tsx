@@ -79,6 +79,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [mobileDrawerTab, setMobileDrawerTab] = useState<'pages' | 'decks'>('pages');
   const [pageJumpInput, setPageJumpInput] = useState<string>('');
   const activeSlideBtnRef = useRef<HTMLButtonElement | null>(null);
+  const slideListRef = useRef<HTMLDivElement | null>(null);
 
   const cleanPua = (s: string) => s.replace(/[\uF000-\uF0FF]/g, '').trim();
 
@@ -154,12 +155,37 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
     return best;
   }, [activeDeck, currentPage]);
 
-  // Auto-scroll left slide outline to keep active page visible after jump
+  // Auto-scroll ONLY the left slide outline container (never scroll the outer window!)
   useEffect(() => {
-    if (activeSlideBtnRef.current) {
-      activeSlideBtnRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const container = slideListRef.current;
+    const btn = activeSlideBtnRef.current;
+    if (!container || !btn) return;
+    const cRect = container.getBoundingClientRect();
+    const bRect = btn.getBoundingClientRect();
+    if (bRect.top < cRect.top) {
+      container.scrollTop -= cRect.top - bRect.top + 8;
+    } else if (bRect.bottom > cRect.bottom) {
+      container.scrollTop += bRect.bottom - cRect.bottom + 8;
     }
   }, [activeDeckId, currentPage, onlyWithImages]);
+
+  // Preload adjacent slide WebP images so Prev/Next flips instantaneously without flicker
+  useEffect(() => {
+    if (!activeDeck || !currentSlide) return;
+    const imgCount = activeDeck.slides.filter((s) => Boolean(s.imgUrl)).length;
+    const list =
+      onlyWithImages && imgCount > 0
+        ? activeDeck.slides.filter((s) => Boolean(s.imgUrl))
+        : activeDeck.slides;
+    const idx = list.findIndex((s) => s.page === currentSlide.page);
+    if (idx < 0) return;
+    [list[idx + 1], list[idx - 1]].forEach((sl) => {
+      if (sl?.imgUrl) {
+        const img = new Image();
+        img.src = assetUrl(sl.imgUrl);
+      }
+    });
+  }, [activeDeck, currentSlide, onlyWithImages]);
 
   const searchHits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -236,13 +262,11 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const handlePrevSlide = () => {
     if (canGoPrev) {
       setCurrentPage(displayedSlides[activeSlideIdx - 1].page);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
   const handleNextSlide = () => {
     if (canGoNext) {
       setCurrentPage(displayedSlides[activeSlideIdx + 1].page);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
   const handleJumpPageSubmit = (e: React.FormEvent) => {
@@ -251,7 +275,6 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
     if (!Number.isNaN(num) && num >= 1 && num <= activeDeck.pageCount) {
       setCurrentPage(num);
       setPageJumpInput('');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
   const rawTitle = cleanPua(currentSlide?.title || '');
@@ -676,7 +699,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
                 逐页索引（点击左侧 PDF 自动跳页）
               </div>
-              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+              <div ref={slideListRef} className="flex-1 overflow-y-auto p-2 space-y-1">
                 {activeDeck.slides.map((sl) => (
                   <button
                     key={sl.page}
@@ -739,7 +762,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                   </button>
                 </div>
               )}
-              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+              <div ref={slideListRef} className="flex-1 overflow-y-auto p-2 space-y-1">
                 {displayedSlides.map((sl) => {
                   const active = sl.page === (currentSlide?.page ?? currentPage);
                   const cleanTitle = cleanPua(sl.title) || `${activeDeck.chapter} 第 ${sl.page} 页`;
@@ -785,7 +808,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
             </aside>
 
             {/* Right Active Slide Detail */}
-            <div className="lg:col-span-8 p-5 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-8 p-5 flex flex-col justify-between gap-4 min-h-[640px]">
               {currentSlide && (
                 <div className="space-y-4">
                   {/* Slide Canvas Frame */}
@@ -833,7 +856,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       <div className="space-y-1.5">
                         <div
                           onClick={() => setLightboxOpen(true)}
-                          className="group relative rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm cursor-zoom-in"
+                          className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm cursor-zoom-in min-h-[260px] sm:min-h-[420px] flex items-center justify-center"
                         >
                           <img
                             src={assetUrl(currentSlide.imgUrl)}
