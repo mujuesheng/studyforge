@@ -9,6 +9,7 @@ import {
   Download,
   ZoomIn,
   X,
+  ChevronLeft,
   ChevronRight,
   ChevronDown,
   Pin,
@@ -361,6 +362,39 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     () => activeChapter?.sections.find((s) => s.id === activeSectionId) || activeChapter?.sections[0] || null,
     [activeChapter, activeSectionId]
   );
+
+  // Flattened ordered list of every section across all chapters for seamless cross-chapter Prev/Next
+  const flatSections = useMemo(() => {
+    if (!activeDoc) return [] as { ch: RealChapter; sec: RealSection }[];
+    const list: { ch: RealChapter; sec: RealSection }[] = [];
+    for (const ch of activeDoc.chapters) {
+      for (const sec of ch.sections) {
+        list.push({ ch, sec });
+      }
+    }
+    return list;
+  }, [activeDoc]);
+
+  const activeFlatIdx = useMemo(() => {
+    if (!activeSection) return -1;
+    return flatSections.findIndex((item) => item.sec.id === activeSection.id);
+  }, [flatSections, activeSection]);
+
+  const prevFlatItem = activeFlatIdx > 0 ? flatSections[activeFlatIdx - 1] : null;
+  const nextFlatItem =
+    activeFlatIdx >= 0 && activeFlatIdx < flatSections.length - 1
+      ? flatSections[activeFlatIdx + 1]
+      : null;
+
+  const jumpToFlatSection = (item: { ch: RealChapter; sec: RealSection } | null) => {
+    if (!item) return;
+    setActiveChapterId(item.ch.id);
+    setExpandedChapters((prev) => ({ ...prev, [item.ch.id]: true }));
+    setActiveSectionId(item.sec.id);
+    setPendingBox(null);
+    if (readerRef.current) readerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const sectionAnnotations = useMemo(
     () => (activeSection ? annotations.filter((a) => a.slideId === activeSection.id) : []),
@@ -958,6 +992,35 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                 </div>
               </div>
 
+              {/* Top Prev/Next Quick Navigation Strip */}
+              {flatSections.length > 1 && (
+                <div className="px-4 py-2 bg-slate-50/70 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    disabled={!prevFlatItem}
+                    onClick={() => jumpToFlatSection(prevFlatItem)}
+                    title={prevFlatItem ? `上一节：${prevFlatItem.sec.title}` : '已是第一节'}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:text-indigo-700 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>上一节</span>
+                  </button>
+                  <span className="text-[11px] font-mono text-slate-500 truncate text-center">
+                    第 {activeFlatIdx >= 0 ? activeFlatIdx + 1 : 1} / {flatSections.length} 节
+                  </span>
+                  <button
+                    type="button"
+                    disabled={!nextFlatItem}
+                    onClick={() => jumpToFlatSection(nextFlatItem)}
+                    title={nextFlatItem ? `下一节：${nextFlatItem.sec.title}` : '已是最后一节'}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
+                  >
+                    <span>下一节</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
               {boxMode && (
                 <div className="px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
                   <span>
@@ -1275,6 +1338,45 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       </div>
                     );
                   })}
+                </div>
+              )}
+
+              {/* Bottom Prev/Next Continuous Reading Navigation (cross-chapter!) */}
+              {flatSections.length > 1 && (
+                <div className="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2.5">
+                  <button
+                    type="button"
+                    disabled={!prevFlatItem}
+                    onClick={() => jumpToFlatSection(prevFlatItem)}
+                    className="flex-1 min-w-0 max-w-[46%] flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:border-indigo-300 hover:bg-indigo-50/50 text-left disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                  >
+                    <ChevronLeft className="w-4 h-4 text-slate-500 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[10.5px] font-semibold text-slate-400">上一节</div>
+                      <div className="text-xs font-bold text-slate-800 truncate">
+                        {prevFlatItem ? prevFlatItem.sec.title : '已是第一节'}
+                      </div>
+                    </div>
+                  </button>
+
+                  <span className="hidden sm:inline text-[11px] font-mono text-slate-400 shrink-0">
+                    {activeFlatIdx >= 0 ? activeFlatIdx + 1 : 1} / {flatSections.length}
+                  </span>
+
+                  <button
+                    type="button"
+                    disabled={!nextFlatItem}
+                    onClick={() => jumpToFlatSection(nextFlatItem)}
+                    className="flex-1 min-w-0 max-w-[46%] flex items-center justify-end gap-2 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100/70 text-right disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[10.5px] font-semibold text-indigo-500">下一节</div>
+                      <div className="text-xs font-bold text-indigo-900 truncate">
+                        {nextFlatItem ? nextFlatItem.sec.title : '已是最后一节'}
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-indigo-600 shrink-0" />
+                  </button>
                 </div>
               )}
 

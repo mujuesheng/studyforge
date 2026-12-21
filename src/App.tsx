@@ -557,12 +557,18 @@ export function App() {
                 >
                   <Presentation className="w-3.5 h-3.5 shrink-0" />
                   <span className="sm:hidden">
-                    {courseId === 'se' ? '原版课件 (66图)' : `课件提纲 (${courseId === 'os' ? '11份' : '7份'})`}
+                    {courseId === 'se'
+                      ? '原版课件 (全图)'
+                      : courseId === 'cn'
+                      ? '原版课件 (全图)'
+                      : '课件提纲与教材'}
                   </span>
                   <span className="hidden sm:inline">
                     {courseId === 'se'
-                      ? '原版课件与提纲（18 份 · 含 66 页高清原图）'
-                      : `课件逐页提纲（${courseId === 'os' ? '11 份' : '7 份'}）`}
+                      ? '原版课件与提纲（18 份 · 706 页高清原图）'
+                      : courseId === 'cn'
+                      ? '原版课件与提纲（7 份 · 1512 页高清原图）'
+                      : '课件提纲与原版教材（11 份 · 含 400 页电子书）'}
                   </span>
                 </button>
               </div>

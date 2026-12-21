@@ -77,6 +77,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [mobileDrawerTab, setMobileDrawerTab] = useState<'pages' | 'decks'>('pages');
+  const [pageJumpInput, setPageJumpInput] = useState<string>('');
   const activeSlideBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const cleanPua = (s: string) => s.replace(/[\uF000-\uF0FF]/g, '').trim();
@@ -233,10 +234,25 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const canGoPrev = activeSlideIdx > 0;
   const canGoNext = activeSlideIdx >= 0 && activeSlideIdx < displayedSlides.length - 1;
   const handlePrevSlide = () => {
-    if (canGoPrev) setCurrentPage(displayedSlides[activeSlideIdx - 1].page);
+    if (canGoPrev) {
+      setCurrentPage(displayedSlides[activeSlideIdx - 1].page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
   const handleNextSlide = () => {
-    if (canGoNext) setCurrentPage(displayedSlides[activeSlideIdx + 1].page);
+    if (canGoNext) {
+      setCurrentPage(displayedSlides[activeSlideIdx + 1].page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+  const handleJumpPageSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const num = parseInt(pageJumpInput.trim(), 10);
+    if (!Number.isNaN(num) && num >= 1 && num <= activeDeck.pageCount) {
+      setCurrentPage(num);
+      setPageJumpInput('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
   const rawTitle = cleanPua(currentSlide?.title || '');
   const isGenericTitle =
@@ -791,17 +807,19 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           type="button"
                           disabled={!canGoPrev}
                           onClick={handlePrevSlide}
-                          className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                         >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                          上一页
                         </button>
                         <button
                           type="button"
                           disabled={!canGoNext}
                           onClick={handleNextSlide}
-                          className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                         >
-                          <ChevronRight className="w-4 h-4" />
+                          下一页
+                          <ChevronRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
@@ -848,9 +866,47 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       </div>
                     ) : !currentSlide.imgUrl ? (
                       <p className="text-xs text-slate-500 italic">
-                        本页为纯图示页（当前轻量版仅打包核心例题原图），可点击右上角「对照本课精讲宝典」查看对应考点图文详解。
+                        本页暂无原图（遵循课程课件权限约定仅保留提纲），可点击上方「对照本课精讲宝典」查看对应考点图文详解。
                       </p>
                     ) : null}
+
+                    {/* Bottom Prev/Next + Direct Page Jump Bar */}
+                    <div className="pt-3 mt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        disabled={!canGoPrev}
+                        onClick={handlePrevSlide}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:text-indigo-700 text-xs font-bold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        上一页
+                      </button>
+
+                      <form onSubmit={handleJumpPageSubmit} className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+                        <span className="font-mono font-semibold">
+                          P{currentSlide.page} / {activeDeck.pageCount}
+                        </span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={activeDeck.pageCount}
+                          value={pageJumpInput}
+                          onChange={(e) => setPageJumpInput(e.target.value)}
+                          placeholder="跳页"
+                          className="w-14 px-2 py-1 rounded-lg border border-slate-200 bg-white text-center text-xs font-mono focus:outline-none focus:border-indigo-400"
+                        />
+                      </form>
+
+                      <button
+                        type="button"
+                        disabled={!canGoNext}
+                        onClick={handleNextSlide}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition shadow-2xs"
+                      >
+                        下一页
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Quick Pin Question + Bilibili/Douyin Video Bridge */}
