@@ -26,6 +26,11 @@ import {
   Zap,
 } from 'lucide-react';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
+import {
+  MobileFloatingMenuButton,
+  MobileLeftDrawer,
+  MobileSlimTriggerBar,
+} from './MobileLeftDrawer';
 import { ExamQuestion, QuestionType } from '../types/study';
 import {
   AIConfig,
@@ -1150,36 +1155,34 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      {/* Mobile Sidebar Trigger */}
-      <div className="lg:hidden flex items-center justify-between bg-white rounded-xl border border-slate-200 px-3.5 py-2">
-        <span className="text-xs font-semibold text-slate-700 truncate">
-          分类：{selectedSource === '全部' ? '全部题库' : selectedSource}
-          {selectedKp !== '全部' ? ` / ${selectedKp}` : ''}
-        </span>
-        <button
-          type="button"
-          onClick={() => setMobileFilterOpen(true)}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-200 cursor-pointer"
-        >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          切换分类 ({filteredQuestions.length})
-        </button>
-      </div>
+      {/* Mobile Slim Trigger Bar */}
+      <MobileSlimTriggerBar
+        buttonLabel="题库目录"
+        currentLabel={`${onlyWrong ? '错题本' : selectedSource === '全部' ? '全部题库' : selectedSource}${selectedKp !== '全部' ? ` · ${selectedKp}` : ''}${selectedType !== '全部' ? ` · ${selectedType}` : ''}`}
+        onOpen={() => setMobileFilterOpen(true)}
+        extraRight={
+          <span className="shrink-0 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            {filteredQuestions.length} 题
+          </span>
+        }
+      />
 
-      {/* Mobile Drawer */}
-      {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden bg-slate-900/40 flex" onClick={() => setMobileFilterOpen(false)}>
-          <div className="w-72 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-900">{courseName} · 题库分类</span>
-              <button type="button" onClick={() => setMobileFilterOpen(false)} className="p-1 text-slate-400">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-hidden">{renderSidebarContent()}</div>
-          </div>
-        </div>
-      )}
+      {/* Mobile Floating One-Thumb Drawer Button */}
+      <MobileFloatingMenuButton
+        onClick={() => setMobileFilterOpen(true)}
+        label="题库目录"
+        badge={filteredQuestions.length}
+      />
+
+      {/* Mobile Slide-Out Left Drawer */}
+      <MobileLeftDrawer
+        open={mobileFilterOpen}
+        onClose={() => setMobileFilterOpen(false)}
+        title={`${courseName} · 题库分类目录`}
+        subtitle={`当前筛选：${filteredQuestions.length} 题 · 错题本 ${totalReviewCount} 题`}
+      >
+        {renderSidebarContent()}
+      </MobileLeftDrawer>
 
       {/* Desktop Left Category Tree Sidebar */}
       <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs sticky top-18 max-h-[calc(100vh-5.5rem)] overflow-hidden">

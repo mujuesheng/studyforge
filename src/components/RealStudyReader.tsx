@@ -22,6 +22,11 @@ import {
 import { RegionAnnotation } from '../types/study';
 import { AIConfig, askRegionFollowUp, getAIStatusLabel, isAIConfigured } from '../utils/aiClient';
 import { assetUrl } from '../utils/assetUrl';
+import {
+  MobileFloatingMenuButton,
+  MobileLeftDrawer,
+  MobileSlimTriggerBar,
+} from './MobileLeftDrawer';
 
 export interface RealBlock {
   type: 'h3' | 'p' | 'table' | 'img';
@@ -120,6 +125,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [jumpHighlight, setJumpHighlight] = useState<string>('');
   const [zoomImg, setZoomImg] = useState<string | null>(null);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
+  const [mobileDrawerTab, setMobileDrawerTab] = useState<'toc' | 'docs'>('toc');
 
   // Drag-to-box annotation state with REAL captured text
   const [boxMode, setBoxMode] = useState<boolean>(false);
@@ -533,8 +540,206 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
   return (
     <div className="space-y-3">
-      {/* Document Source Switcher + Full-Text Instant Search */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
+      {/* Mobile Slim Breadcrumb + Drawer Trigger Bar (keeps study content immediately above the fold!) */}
+      <MobileSlimTriggerBar
+        buttonLabel="资料目录"
+        currentLabel={`${activeDoc.shortLabel} · ${activeSection?.title || activeChapter?.title || ''}`}
+        onOpen={() => setMobileDrawerOpen(true)}
+        extraRight={
+          <span className="shrink-0 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            {bundle.docs.length} 份
+          </span>
+        }
+      />
+
+      {/* Mobile Floating One-Thumb Drawer Button */}
+      <MobileFloatingMenuButton
+        onClick={() => setMobileDrawerOpen(true)}
+        label="资料目录"
+        badge={`${bundle.docs.length}份`}
+      />
+
+      {/* Mobile Slide-Out Left Drawer: Cross-Doc Search + Doc Picker + Chapter/Section Tree */}
+      <MobileLeftDrawer
+        open={mobileDrawerOpen}
+        onClose={() => setMobileDrawerOpen(false)}
+        title={`《${courseName}》精讲宝典索引`}
+        subtitle={`当前：${activeDoc.shortLabel}（共 ${bundle.docs.length} 份）`}
+      >
+        <div className="p-3 space-y-3">
+          {/* Cross-Doc Search inside drawer */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`全书秒搜（${bundle.docs.length}份宝典）…`}
+              className="w-full pl-8 pr-7 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {searchQuery.trim() ? (
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-semibold text-amber-800">
+                全书命中 {searchMatches.length} 处（点击秒跳）：
+              </div>
+              {searchMatches.length === 0 ? (
+                <div className="text-xs text-slate-500 py-2">未命中，试试精简关键词。</div>
+              ) : (
+                searchMatches.map((m, idx) => (
+                  <button
+                    key={`mob-${m.doc.id}-${m.section.id}-${idx}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveDocId(m.doc.id);
+                      setActiveChapterId(m.chapter.id);
+                      setExpandedChapters((prev) => ({ ...prev, [m.chapter.id]: true }));
+                      setActiveSectionId(m.section.id);
+                      setMobileDrawerOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full text-left p-2 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-indigo-400 transition cursor-pointer"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.2 rounded bg-white text-indigo-700 border border-indigo-200/70">
+                        {m.doc.shortLabel}
+                      </span>
+                      <span className="text-[11px] font-semibold text-indigo-800 truncate">{m.section.title}</span>
+                    </div>
+                    <div className="text-[10.5px] text-slate-600 truncate mt-0.5">
+                      <HighlightText text={m.snippet} query={searchQuery} />
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          ) : (
+            <>
+              {/* 2-Tab Switcher inside Drawer: Chapter TOC vs Switch Document */}
+              <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerTab('toc')}
+                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    mobileDrawerTab === 'toc'
+                      ? 'bg-white text-indigo-700 shadow-2xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  当前目录 ({activeDoc.sectionCount}节)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerTab('docs')}
+                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    mobileDrawerTab === 'docs'
+                      ? 'bg-white text-indigo-700 shadow-2xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  切换文档 ({bundle.docs.length}份)
+                </button>
+              </div>
+
+              {mobileDrawerTab === 'docs' ? (
+                <div className="space-y-1.5">
+                  {bundle.docs.map((doc) => {
+                    const active = doc.id === activeDoc.id;
+                    return (
+                      <button
+                        key={`mob-doc-${doc.id}`}
+                        type="button"
+                        onClick={() => {
+                          handleSelectDoc(doc);
+                          setMobileDrawerTab('toc');
+                        }}
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-between gap-2 ${
+                          active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
+                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50/50'
+                        }`}
+                      >
+                        <span className="truncate">{doc.shortLabel}</span>
+                        <span className={`shrink-0 text-[10.5px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                          {doc.sectionCount}节
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  {activeDoc.chapters.map((ch) => {
+                    const isOpen = !!expandedChapters[ch.id] || ch.id === activeChapter?.id;
+                    return (
+                      <div key={`mob-ch-${ch.id}`} className="rounded-xl border border-slate-100 overflow-hidden">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedChapters((prev) => ({ ...prev, [ch.id]: !isOpen }))
+                          }
+                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
+                            ch.id === activeChapter?.id
+                              ? 'bg-indigo-50/80 text-indigo-800'
+                              : 'bg-slate-50/70 text-slate-700'
+                          }`}
+                        >
+                          <span className="line-clamp-2">{ch.title}</span>
+                          {isOpen ? (
+                            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                          ) : (
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                          )}
+                        </button>
+                        {isOpen && (
+                          <div className="p-1 space-y-0.5 bg-white">
+                            {ch.sections.map((sec) => {
+                              const isSecActive = sec.id === activeSection?.id;
+                              return (
+                                <button
+                                  key={`mob-sec-${sec.id}`}
+                                  type="button"
+                                  onClick={() => {
+                                    setActiveChapterId(ch.id);
+                                    setActiveSectionId(sec.id);
+                                    setPendingBox(null);
+                                    setMobileDrawerOpen(false);
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                  }}
+                                  className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg text-left text-[11.5px] transition cursor-pointer ${
+                                    isSecActive
+                                      ? 'bg-indigo-600 text-white font-semibold'
+                                      : 'text-slate-600 hover:bg-slate-100'
+                                  }`}
+                                >
+                                  <span className="line-clamp-2">{sec.title}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </MobileLeftDrawer>
+
+      {/* Desktop Document Source Switcher + Full-Text Instant Search */}
+      <div className="hidden lg:block bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 max-h-36 lg:max-h-none overflow-y-auto pr-1 flex-1 min-w-[260px]">
             <span className="text-xs font-semibold text-slate-500 mr-1 flex items-center gap-1">
@@ -623,10 +828,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         )}
       </div>
 
-      {/* Main Split: Chapter/Section TOC + Rich Content Reader */}
+      {/* Main Split: Desktop Left TOC + Rich Content Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* Left TOC */}
-        <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden max-h-[680px] flex flex-col">
+        {/* Desktop Left TOC (mobile uses left slide-out drawer above) */}
+        <aside className="hidden lg:flex lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden max-h-[680px] flex-col">
           <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
@@ -776,7 +981,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                className={`relative p-4 sm:p-5 space-y-3.5 max-h-[540px] overflow-y-auto ${
+                className={`relative p-4 sm:p-5 space-y-3.5 lg:max-h-[540px] lg:overflow-y-auto ${
                   boxMode ? 'cursor-crosshair select-none' : ''
                 }`}
               >

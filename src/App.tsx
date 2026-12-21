@@ -21,6 +21,11 @@ import {
   saveAnswerMode,
 } from './components/AnswerExplanationPanel';
 import {
+  MobileFloatingMenuButton,
+  MobileLeftDrawer,
+  MobileSlimTriggerBar,
+} from './components/MobileLeftDrawer';
+import {
   ImmersiveExamSession,
   loadExamSession,
   loadWrongBook,
@@ -107,6 +112,8 @@ export function App() {
   const [materialMode, setMaterialMode] = useState<MaterialMode>(initialNav.materialMode);
   const [seTopicKey, setSeTopicKey] = useState<SeTopicKey>(initialNav.seTopicKey);
   const [videoChapter, setVideoChapter] = useState<string>('全部');
+  const [mobileVideoDrawerOpen, setMobileVideoDrawerOpen] = useState<boolean>(false);
+  const [mobileSeDrawDrawerOpen, setMobileSeDrawDrawerOpen] = useState<boolean>(false);
   const [returnContext, setReturnContext] = useState<ReturnContext | null>(null);
 
   const [examBank, setExamBank] = useState<ExamQuestion[]>([]);
@@ -524,36 +531,42 @@ export function App() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-2xs">
-              <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xs">
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setMaterialMode('guides')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer whitespace-nowrap ${
                     materialMode === 'guides'
                       ? 'bg-indigo-600 text-white border-indigo-600'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  精讲宝典（{courseId === 'os' ? '15 份' : '8 份'} · 含配图与秒搜）
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">精讲宝典 ({courseId === 'os' ? '15份' : '8份'})</span>
+                  <span className="hidden sm:inline">精讲宝典（{courseId === 'os' ? '15 份' : '8 份'} · 含配图与秒搜）</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setMaterialMode('decks')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer whitespace-nowrap ${
                     materialMode === 'decks'
                       ? 'bg-indigo-600 text-white border-indigo-600'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  <Presentation className="w-3.5 h-3.5" />
-                  {courseId === 'se'
-                    ? '原版课件与提纲（18 份 · 含 66 页高清原图）'
-                    : `课件逐页提纲（${courseId === 'os' ? '11 份' : '7 份'}）`}
+                  <Presentation className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">
+                    {courseId === 'se' ? '原版课件 (66图)' : `课件提纲 (${courseId === 'os' ? '11份' : '7份'})`}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {courseId === 'se'
+                      ? '原版课件与提纲（18 份 · 含 66 页高清原图）'
+                      : `课件逐页提纲（${courseId === 'os' ? '11 份' : '7 份'}）`}
+                  </span>
                 </button>
               </div>
-              <span className="text-xs text-slate-400">
+              <span className="hidden lg:inline text-xs text-slate-400">
                 《{currentCourse.name}》全量结构化讲义与课件索引
               </span>
             </div>
@@ -589,10 +602,67 @@ export function App() {
           </div>
         )}
 
-        {/* SECTION 3: 视频 (Left Chapter Filter + Right Video Cards) */}
+        {/* SECTION 3: 视频 (Left Chapter Filter on Desktop / Left Slide-Out Drawer on Mobile) */}
         {section === 'videos' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1">
+            <MobileSlimTriggerBar
+              buttonLabel="视频章节"
+              currentLabel={videoChapter === '全部' ? `全部专精考点（${videoItems.length} 组）` : videoChapter}
+              onOpen={() => setMobileVideoDrawerOpen(true)}
+            />
+            <MobileFloatingMenuButton
+              onClick={() => setMobileVideoDrawerOpen(true)}
+              label="视频章节"
+              badge={videoChapters.length}
+            />
+            <MobileLeftDrawer
+              open={mobileVideoDrawerOpen}
+              onClose={() => setMobileVideoDrawerOpen(false)}
+              title={`${currentCourse.name} · 视频章节目录`}
+              subtitle={`共 ${videoItems.length} 组单考点专精视频`}
+            >
+              <div className="p-3 space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVideoChapter('全部');
+                    setMobileVideoDrawerOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                    videoChapter === '全部'
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <span>全部专精考点</span>
+                  <span className={`text-[10.5px] ${videoChapter === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
+                    {videoItems.length} 组
+                  </span>
+                </button>
+                {videoChapters.map((ch) => (
+                  <button
+                    key={`mob-vid-${ch.chapter}`}
+                    type="button"
+                    onClick={() => {
+                      setVideoChapter(ch.chapter);
+                      setMobileVideoDrawerOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${
+                      videoChapter === ch.chapter
+                        ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
+                        : 'text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="truncate font-semibold">{ch.chapter}</span>
+                    <span className="text-[10.5px] opacity-75 shrink-0">{ch.count}</span>
+                  </button>
+                ))}
+              </div>
+            </MobileLeftDrawer>
+
+            <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1">
               <div className="px-2.5 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                 {currentCourse.name} · 视频章节
               </div>
@@ -640,7 +710,63 @@ export function App() {
         {section === 'draw' && (
           courseId === 'se' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-              <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1 lg:sticky lg:top-18">
+              {(() => {
+                const curSeTopic = SE_NINE_TOPICS.find((t) => t.key === seTopicKey) || SE_NINE_TOPICS[0];
+                return (
+                  <>
+                    <MobileSlimTriggerBar
+                      buttonLabel="九大专题"
+                      currentLabel={`${curSeTopic.indexLabel} · ${curSeTopic.shortTitle}`}
+                      onOpen={() => setMobileSeDrawDrawerOpen(true)}
+                      extraRight={
+                        <span className="shrink-0 text-[10.5px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                          9 专题
+                        </span>
+                      }
+                    />
+                    <MobileFloatingMenuButton
+                      onClick={() => setMobileSeDrawDrawerOpen(true)}
+                      label="九大专题"
+                      badge="9"
+                    />
+                    <MobileLeftDrawer
+                      open={mobileSeDrawDrawerOpen}
+                      onClose={() => setMobileSeDrawDrawerOpen(false)}
+                      title="软件工程 · 九大应用分析题"
+                      subtitle="点击任意专题查看原版课件例题与分步画法"
+                    >
+                      <div className="p-3 space-y-1.5">
+                        {SE_NINE_TOPICS.map((t) => {
+                          const active = t.key === seTopicKey;
+                          return (
+                            <button
+                              key={`mob-se-${t.key}`}
+                              type="button"
+                              onClick={() => {
+                                setSeTopicKey(t.key);
+                                setMobileSeDrawDrawerOpen(false);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }}
+                              className={`w-full text-left px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${
+                                active
+                                  ? 'bg-indigo-600 text-white font-bold shadow-2xs'
+                                  : 'bg-slate-50 text-slate-700 hover:bg-indigo-50/60 border border-slate-100'
+                              }`}
+                            >
+                              <div className="truncate">{t.indexLabel} · {t.shortTitle}</div>
+                              <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                                {t.pptRef}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </MobileLeftDrawer>
+                  </>
+                );
+              })()}
+
+              <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1 lg:sticky lg:top-18">
                 <div className="px-2.5 py-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   软工九大应用分析题（全覆盖）
                 </div>

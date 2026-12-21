@@ -17,6 +17,11 @@ import {
 } from 'lucide-react';
 import { RegionAnnotation } from '../types/study';
 import { assetUrl } from '../utils/assetUrl';
+import {
+  MobileFloatingMenuButton,
+  MobileLeftDrawer,
+  MobileSlimTriggerBar,
+} from './MobileLeftDrawer';
 
 const IS_LOCAL_DEV = Boolean(import.meta.env.DEV);
 
@@ -70,6 +75,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [quickQuestion, setQuickQuestion] = useState<string>('');
   const [onlyWithImages, setOnlyWithImages] = useState<boolean>(false);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
+  const [mobileDrawerTab, setMobileDrawerTab] = useState<'pages' | 'decks'>('pages');
   const activeSlideBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const cleanPua = (s: string) => s.replace(/[\uF000-\uF0FF]/g, '').trim();
@@ -242,8 +249,221 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
 
   return (
     <div className="space-y-3">
-      {/* Top Deck Bar + Cross-Deck Full Search */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
+      {/* Mobile Slim Breadcrumb + Slide-Out Drawer Trigger (immediate above-the-fold slide!) */}
+      <MobileSlimTriggerBar
+        buttonLabel="课件目录"
+        currentLabel={`${activeDeck.fileName.replace(/\.(pptx|pdf)$/i, '')} · P${currentSlide?.page ?? currentPage}/${activeDeck.pageCount}`}
+        onOpen={() => setMobileDrawerOpen(true)}
+        extraRight={
+          <span className="shrink-0 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            {decks.length} 份
+          </span>
+        }
+      />
+
+      {/* Mobile Floating One-Thumb Drawer Button */}
+      <MobileFloatingMenuButton
+        onClick={() => setMobileDrawerOpen(true)}
+        label="课件目录"
+        badge={`P${currentSlide?.page ?? currentPage}`}
+      />
+
+      {/* Mobile Slide-Out Left Drawer: Cross-Deck Search + Deck Picker + Page Outline */}
+      <MobileLeftDrawer
+        open={mobileDrawerOpen}
+        onClose={() => setMobileDrawerOpen(false)}
+        title={`《${courseName}》原版课件目录`}
+        subtitle={`当前：${activeDeck.fileName.replace(/\.(pptx|pdf)$/i, '')} · P${currentSlide?.page ?? currentPage}/${activeDeck.pageCount}`}
+      >
+        <div className="p-3 space-y-3">
+          {/* Cross-deck search */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`跨全套 ${decks.length} 份课件秒搜…`}
+              className="w-full pl-8 pr-7 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {searchQuery.trim() ? (
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-semibold text-amber-800">
+                跨全套课件命中 {searchHits.length} 页（点击直达）：
+              </div>
+              {searchHits.length === 0 ? (
+                <div className="text-xs text-slate-500 py-2">未命中，试试精简关键词。</div>
+              ) : (
+                searchHits.map((h, i) => (
+                  <button
+                    key={`mob-hit-${h.deck.id}-${h.slide.page}-${i}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveDeckId(h.deck.id);
+                      setCurrentPage(h.slide.page);
+                      setMobileDrawerOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full text-left p-2 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-indigo-400 transition cursor-pointer"
+                  >
+                    <div className="text-[11px] font-semibold text-indigo-700 truncate">
+                      {h.deck.fileName.replace(/\.(pptx|pdf)$/i, '')} · P{h.slide.page}
+                    </div>
+                    <div className="text-[10.5px] text-slate-600 truncate mt-0.5">
+                      {cleanPua(h.slide.title)}
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerTab('pages')}
+                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    mobileDrawerTab === 'pages'
+                      ? 'bg-white text-indigo-700 shadow-2xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  逐页索引 ({displayedSlides.length}页)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerTab('decks')}
+                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    mobileDrawerTab === 'decks'
+                      ? 'bg-white text-indigo-700 shadow-2xs'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  切换课件 ({decks.length}份)
+                </button>
+              </div>
+
+              {mobileDrawerTab === 'decks' ? (
+                <div className="space-y-1.5">
+                  {decks.map((dk) => {
+                    const active = dk.id === activeDeck.id;
+                    const imgCount = dk.slides.filter((s) => Boolean(s.imgUrl)).length;
+                    return (
+                      <button
+                        key={`mob-dk-${dk.id}`}
+                        type="button"
+                        onClick={() => {
+                          setActiveDeckId(dk.id);
+                          setCurrentPage(1);
+                          setOnlyWithImages(false);
+                          setViewMode(IS_LOCAL_DEV && dk.ext === 'pdf' && imgCount === 0 ? 'pdf' : 'parsed');
+                          setMobileDrawerTab('pages');
+                        }}
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-between gap-2 ${
+                          active
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
+                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50/50'
+                        }`}
+                      >
+                        <span className="truncate">{dk.fileName.replace(/\.(pptx|pdf)$/i, '')}</span>
+                        <span className="shrink-0 flex items-center gap-1 text-[10.5px]">
+                          <span className={active ? 'text-indigo-100' : 'text-slate-400'}>{dk.pageCount}页</span>
+                          {imgCount > 0 && (
+                            <span
+                              className={`px-1.5 py-0.2 rounded-full text-[9.5px] font-bold ${
+                                active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                              }`}
+                            >
+                              {imgCount}图
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {activeDeckImageCount > 0 && (
+                    <div className="flex items-center justify-between gap-2 px-1">
+                      <span className="text-[11px] font-semibold text-slate-600">
+                        含 <strong className="text-emerald-700">{activeDeckImageCount}</strong> 页高清原图
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setOnlyWithImages((v) => !v)}
+                        className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                          onlyWithImages
+                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        }`}
+                      >
+                        {onlyWithImages ? '显示全部页' : '只看原图页'}
+                      </button>
+                    </div>
+                  )}
+                  <div className="space-y-1">
+                    {displayedSlides.map((sl) => {
+                      const active = sl.page === (currentSlide?.page ?? currentPage);
+                      const cleanTitle = cleanPua(sl.title) || `${activeDeck.chapter} 第 ${sl.page} 页`;
+                      return (
+                        <button
+                          key={`mob-sl-${sl.page}`}
+                          type="button"
+                          onClick={() => {
+                            setCurrentPage(sl.page);
+                            setMobileDrawerOpen(false);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border flex items-center justify-between gap-1.5 ${
+                            active
+                              ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
+                              : 'bg-white text-slate-700 border-slate-100 hover:border-indigo-200'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`font-mono text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                                active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                              }`}
+                            >
+                              P{sl.page}
+                            </span>
+                            <span className="truncate">{cleanTitle}</span>
+                          </div>
+                          {sl.imgUrl && (
+                            <span
+                              className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold shrink-0 ${
+                                active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                              }`}
+                            >
+                              原图
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </MobileLeftDrawer>
+
+      {/* Desktop Top Deck Bar + Cross-Deck Full Search */}
+      <div className="hidden lg:block bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
@@ -483,8 +703,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
         ) : (
           /* Parsed Slide-by-Slide Viewer (Ideal for .pptx like Computer Networks 7 decks!) */
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Page Strip */}
-            <aside className="lg:col-span-4 border-r border-slate-200 max-h-[640px] flex flex-col bg-slate-50/40">
+            {/* Desktop Left Page Strip (mobile uses left slide-out drawer above) */}
+            <aside className="hidden lg:flex lg:col-span-4 border-r border-slate-200 max-h-[640px] flex-col bg-slate-50/40">
               {activeDeckImageCount > 0 && (
                 <div className="px-2.5 py-2 border-b border-slate-200 bg-white flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-slate-600">
