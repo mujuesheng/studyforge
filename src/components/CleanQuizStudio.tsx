@@ -73,6 +73,129 @@ function stripOptionLetterPrefix(opt: string): string {
   return opt.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim() || opt;
 }
 
+/**
+ * Renders multi-line Chinese exam stems, step-by-step calculations, and answers
+ * with clean paragraph breaks, highlighted sub-question markers (1)/(2),
+ * bullet indentation, and styled HTML tables for pipe-delimited grids.
+ */
+function renderReadableBlocks(text: string, variant: 'stem' | 'answer' | 'body' = 'body'): React.ReactNode {
+  if (!text) return null;
+  const rawLines = text.replace(/\r\n/g, '\n').split('\n');
+  const blocks: Array<{ kind: 'table'; header: string[]; rows: string[][] } | { kind: 'line'; text: string }> = [];
+
+  let i = 0;
+  while (i < rawLines.length) {
+    const line = rawLines[i].trim();
+    if (!line) {
+      i += 1;
+      continue;
+    }
+    // Detect Markdown pipe table (header + --- separator)
+    if (
+      line.includes(' | ') &&
+      i + 1 < rawLines.length &&
+      /^[-|\s:]+$/.test(rawLines[i + 1].trim()) &&
+      rawLines[i + 1].includes('---')
+    ) {
+      const header = line.split('|').map((c) => c.trim());
+      const rows: string[][] = [];
+      i += 2;
+      while (i < rawLines.length && rawLines[i].trim().includes('|')) {
+        rows.push(rawLines[i].trim().split('|').map((c) => c.trim()));
+        i += 1;
+      }
+      blocks.push({ kind: 'table', header, rows });
+      continue;
+    }
+    blocks.push({ kind: 'line', text: line });
+    i += 1;
+  }
+
+  const baseTextClass =
+    variant === 'stem'
+      ? 'text-[14.5px] sm:text-[15.5px] text-slate-900 leading-[1.75]'
+      : variant === 'answer'
+      ? 'text-xs sm:text-[13.5px] text-slate-900 leading-[1.75]'
+      : 'text-xs sm:text-[13px] text-slate-700 leading-[1.75]';
+
+  return (
+    <div className="space-y-2">
+      {blocks.map((blk, idx) => {
+        if (blk.kind === 'table') {
+          return (
+            <div key={idx} className="overflow-x-auto my-2 rounded-xl border border-slate-200 bg-white">
+              <table className="min-w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-100/90 text-slate-800 border-b border-slate-200">
+                    {blk.header.map((h, hi) => (
+                      <th key={hi} className="px-2.5 py-1.5 text-left font-bold whitespace-nowrap border-r last:border-r-0 border-slate-200/70">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {blk.rows.map((row, ri) => (
+                    <tr key={ri} className="border-b last:border-b-0 border-slate-100 even:bg-slate-50/50">
+                      {row.map((cell, ci) => (
+                        <td key={ci} className="px-2.5 py-1.5 text-slate-700 border-r last:border-r-0 border-slate-100">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        const ln = blk.text;
+        // Highlight title tags like 【老师原作业 · 习题 4-15】 or 【官方考纲 · 考点 1】
+        if (ln.startsWith('【') && ln.includes('】') && ln.indexOf('】') < 34) {
+          const closeIdx = ln.indexOf('】');
+          const tag = ln.slice(0, closeIdx + 1);
+          const rest = ln.slice(closeIdx + 1).trim();
+          return (
+            <p key={idx} className={`${baseTextClass} break-words`}>
+              <span className="inline-block font-bold text-indigo-800 bg-indigo-50/90 border border-indigo-200/70 px-1.5 py-0.2 rounded mr-1.5 text-[12.5px]">
+                {tag}
+              </span>
+              {rest && <span className={variant === 'stem' ? 'font-semibold text-slate-900' : ''}>{rest}</span>}
+            </p>
+          );
+        }
+        // Highlight sub-question prefixes like (1) / （1） / ① / 第 1 问
+        const subMatch = ln.match(/^([（(][1-9][）)]|[①②③④⑤⑥⑦⑧]|第\s*[1-9一二三四五]\s*[问步][：:]?)\s*(.*)$/);
+        if (subMatch) {
+          return (
+            <div key={idx} className={`flex items-start gap-2 pl-1 ${baseTextClass}`}>
+              <span className="shrink-0 font-bold text-indigo-700 bg-indigo-50/70 px-1.5 py-0.2 rounded text-[12px] mt-0.5">
+                {subMatch[1]}
+              </span>
+              <span className="break-words flex-1">{subMatch[2]}</span>
+            </div>
+          );
+        }
+        // Bullet lines
+        if (/^[•▪●\-]\s+/.test(ln)) {
+          return (
+            <div key={idx} className={`flex items-start gap-2 pl-2 ${baseTextClass}`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0" />
+              <span className="break-words flex-1">{ln.replace(/^[•▪●\-]\s+/, '')}</span>
+            </div>
+          );
+        }
+        return (
+          <p key={idx} className={`${baseTextClass} break-words ${variant === 'stem' ? 'font-medium' : ''}`}>
+            {ln}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseId,
   courseName,
@@ -89,10 +212,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [selectedType, setSelectedType] = useState<'全部' | QuestionType>('全部');
   const [onlyWrong, setOnlyWrong] = useState<boolean>(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    老师作业原题: true,
+    官方考纲母题: true,
     智慧树习题: true,
     本校原题: false,
     经典教材母题: false,
-    老师作业原题: false,
   });
 
   // Compact UI controls
@@ -148,9 +272,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   // Build structured Source -> KnowledgePoint tree for the left sidebar
   const sourceTree = useMemo(() => {
     const preferredOrder: ExamQuestion['sourceTag'][] = [
+      '老师作业原题',
+      '官方考纲母题',
       '智慧树习题',
       '本校原题',
-      '老师作业原题',
       '经典教材母题',
       'AI同源变式题',
     ];
@@ -358,8 +483,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
         {sourceTree.map((grp) => {
           const isZhs = grp.tag === '智慧树习题';
+          const isHw = grp.tag === '老师作业原题';
+          const isScope = grp.tag === '官方考纲母题';
           const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
           const isExpanded = Boolean(expandedGroups[grp.tag]);
+          const groupIcon = isZhs ? '🌳' : isHw ? '📝' : isScope ? '🎯' : '📘';
           return (
             <div key={grp.tag} className="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
               <div className="flex items-center">
@@ -376,13 +504,21 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     isGroupSelected
                       ? isZhs
                         ? 'bg-teal-600 text-white'
+                        : isHw
+                        ? 'bg-amber-600 text-white'
+                        : isScope
+                        ? 'bg-emerald-600 text-white'
                         : 'bg-indigo-600 text-white'
                       : isZhs
                       ? 'text-teal-800 hover:bg-teal-50'
+                      : isHw
+                      ? 'text-amber-900 hover:bg-amber-50'
+                      : isScope
+                      ? 'text-emerald-900 hover:bg-emerald-50'
                       : 'text-slate-800 hover:bg-slate-100'
                   }`}
                 >
-                  <span className="truncate">{isZhs ? `🌳 ${grp.tag}` : `📘 ${grp.tag}`}</span>
+                  <span className="truncate">{`${groupIcon} ${grp.tag}`}</span>
                   <span className={`text-[11px] ml-1 shrink-0 ${isGroupSelected ? 'text-white/85' : 'text-slate-400'}`}>
                     {grp.count}
                   </span>
@@ -466,6 +602,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                 q.sourceTag === '智慧树习题'
                   ? 'bg-teal-50 text-teal-800 border-teal-200'
+                  : q.sourceTag === '老师作业原题'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200'
+                  : q.sourceTag === '官方考纲母题'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : 'bg-indigo-50 text-indigo-700 border-indigo-200'
               }`}
             >
@@ -478,11 +618,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           <span className="text-xs text-slate-400">{q.schoolBadge}</span>
         </div>
 
-        {/* Full Question Stem */}
-        <div className="rounded-xl bg-slate-50/80 border border-slate-200/70 p-4">
-          <p className="text-[15px] sm:text-base text-slate-900 font-medium leading-relaxed whitespace-pre-wrap break-words">
-            {q.stem}
-          </p>
+        {/* Full Question Stem — Clean Paragraph & Table Formatting */}
+        <div className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5">
+          {renderReadableBlocks(q.stem, 'stem')}
         </div>
 
         {/* Interactive Options (Single / Multi / True-False) */}
@@ -718,51 +856,53 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             </button>
           )}
           <a
-            href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(`${courseName} ${q.knowledgePoint}`)}`}
+            href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(q.videoQuery || `${courseName} ${q.knowledgePoint}`)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 font-semibold"
+            title={`精准检索：${q.videoQuery || `${courseName} ${q.knowledgePoint}`}`}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold"
           >
             <Video className="w-3 h-3" />
-            B站视频
+            B站本考点专精视频
             <ExternalLink className="w-2.5 h-2.5" />
           </a>
           <a
-            href={`https://www.douyin.com/search/${encodeURIComponent(`${courseName} ${q.knowledgePoint}`)}`}
+            href={`https://www.douyin.com/search/${encodeURIComponent(q.douyinQuery || `${courseName} ${q.knowledgePoint}`)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold"
+            title={`抖音精准检索：${q.douyinQuery || `${courseName} ${q.knowledgePoint}`}`}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold"
           >
-            抖音速懂
+            抖音本考点速懂
             <ExternalLink className="w-2.5 h-2.5" />
           </a>
         </div>
 
         {/* Revealed Explanation */}
         {isRevealed && (
-          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 sm:p-5 space-y-3.5">
-            <div className="space-y-1">
+          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 sm:p-5 space-y-4">
+            <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
                 <BookmarkCheck className="w-4 h-4 text-emerald-600" />
-                参考答案
+                参考答案（分问清晰结论）
               </div>
-              <div className="text-xs sm:text-sm text-slate-900 font-semibold bg-white rounded-xl border border-emerald-200/70 px-3.5 py-2 whitespace-pre-wrap">
-                {q.correctAnswer}
+              <div className="bg-white rounded-xl border border-emerald-200/80 px-4 py-3 font-medium">
+                {renderReadableBlocks(q.correctAnswer, 'answer')}
               </div>
             </div>
 
             {q.formulaGuide && (
-              <div className="rounded-xl border border-indigo-200 bg-white p-3.5 space-y-2">
+              <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-2.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
                   <Calculator className="w-4 h-4 text-indigo-600" />
-                  核心公式与变量含义（先看懂字母代表啥）
+                  核心公式与审题变量拆解（题目给了啥 → 代入公式里哪个字母）
                 </div>
-                <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3 py-2 overflow-x-auto">
+                <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
                   {q.formulaGuide.formula}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {q.formulaGuide.variables.map((v, vi) => (
-                    <div key={vi} className="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-2.5 py-1.5 text-xs">
+                    <div key={vi} className="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-3 py-2 text-xs">
                       <span className="shrink-0 font-mono font-bold text-indigo-700 bg-white border border-indigo-200 px-1.5 py-0.5 rounded">
                         {v.symbol}
                       </span>
@@ -774,28 +914,28 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             )}
 
             {q.stepByStep && q.stepByStep.length > 0 && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-3.5 space-y-1.5">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-4 space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Footprints className="w-4 h-4 text-amber-600" />
-                  零基础分步推演（每一步为什么这么做）
+                  零基础分步推演（每一步为什么这么做 + 代入计算过程）
                 </div>
-                <ol className="space-y-1.5">
+                <ol className="space-y-2">
                   {q.stepByStep.map((st, si) => (
-                    <li key={si} className="text-xs sm:text-[13px] text-slate-800 leading-relaxed bg-white/90 rounded-lg border border-amber-200/70 px-3 py-2">
-                      {st}
+                    <li key={si} className="bg-white/95 rounded-xl border border-amber-200/70 px-3.5 py-2.5">
+                      {renderReadableBlocks(st, 'body')}
                     </li>
                   ))}
                 </ol>
               </div>
             )}
 
-            <div className="space-y-1 pt-2 border-t border-emerald-200/70">
+            <div className="space-y-1.5 pt-3 border-t border-emerald-200/70">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
                 <Award className="w-4 h-4 text-indigo-600" />
-                完整解析与逐项排查
+                完整解析、表格核对与避坑提醒
               </div>
-              <div className="text-xs sm:text-[13px] text-slate-700 leading-relaxed whitespace-pre-wrap">
-                {q.analysis}
+              <div className="bg-white/80 rounded-xl border border-slate-200/70 px-4 py-3">
+                {renderReadableBlocks(q.analysis, 'body')}
               </div>
             </div>
           </div>

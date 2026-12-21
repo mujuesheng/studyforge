@@ -141,6 +141,13 @@ export function App() {
   };
 
   const videoItems = COURSE_VIDEO_CATALOG[courseId] || [];
+  const videoChapters = useMemo(() => {
+    const map = new Map<string, number>();
+    videoItems.forEach((it) => {
+      map.set(it.chapter, (map.get(it.chapter) || 0) + 1);
+    });
+    return Array.from(map.entries()).map(([chapter, count]) => ({ chapter, count }));
+  }, [videoItems]);
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
@@ -337,27 +344,30 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setVideoChapter('全部')}
-                className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   videoChapter === '全部'
                     ? 'bg-indigo-600 text-white'
                     : 'text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                全部章节（{videoItems.length} 组）
+                <span>全部专精考点</span>
+                <span className={`text-[10.5px] ${videoChapter === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
+                  {videoItems.length} 组
+                </span>
               </button>
-              {videoItems.map((it) => (
+              {videoChapters.map((ch) => (
                 <button
-                  key={it.chapter + it.title}
+                  key={ch.chapter}
                   type="button"
-                  onClick={() => setVideoChapter(it.chapter)}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
-                    videoChapter === it.chapter
+                  onClick={() => setVideoChapter(ch.chapter)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
+                    videoChapter === ch.chapter
                       ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
                       : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="font-semibold">{it.chapter}</div>
-                  <div className="text-[11px] opacity-80 truncate">{it.title}</div>
+                  <span className="truncate font-semibold">{ch.chapter}</span>
+                  <span className="text-[10.5px] opacity-75 shrink-0">{ch.count}</span>
                 </button>
               ))}
             </aside>
@@ -418,10 +428,72 @@ export function App() {
               </div>
             </div>
           ) : courseId === 'os' ? (
-            <OsInteractiveStudio />
+            <div className="space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
+                    <Video className="w-4 h-4 text-sky-600" />
+                    操作系统高频计算 / 画图单考点专精视频直达（B 站）
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSection('videos')}
+                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                  >
+                    查看全部 {videoItems.length} 组视频 →
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {videoItems.map((v) => (
+                    <a
+                      key={v.tag}
+                      href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                    >
+                      <span>{v.tag}</span>
+                      <span className="text-sky-700 font-normal">· {v.title.slice(0, 14)}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <OsInteractiveStudio />
+            </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-              <TcpCongestionInteractive />
+            <div className="space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
+                    <Video className="w-4 h-4 text-sky-600" />
+                    计算机网络 17 类计算 / 画图单考点专精视频直达（B 站）
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSection('videos')}
+                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                  >
+                    查看完整双平台视频库 →
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {videoItems.map((v) => (
+                    <a
+                      key={v.tag}
+                      href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                    >
+                      <span>{v.tag}</span>
+                      <span className="text-sky-700 font-normal">· {v.title.slice(0, 15)}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <TcpCongestionInteractive />
+              </div>
             </div>
           )
         )}

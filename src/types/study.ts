@@ -30,12 +30,14 @@ export interface ExamQuestion {
   chapter: string;
   knowledgePoint: string;
   type: QuestionType;
-  sourceTag: '本校原题' | '老师作业原题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
+  sourceTag: '本校原题' | '老师作业原题' | '官方考纲母题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
   schoolBadge: string;
   stem: string;
   options?: string[];
   correctAnswer: string;
   analysis: string;
+  videoQuery?: string;
+  douyinQuery?: string;
   formulaGuide?: {
     formula: string;
     variables: { symbol: string; meaning: string }[];

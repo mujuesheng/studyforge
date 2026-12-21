@@ -11,12 +11,62 @@ import {
   Pause,
   PenTool,
   Play,
+  PlayCircle,
   RotateCcw,
+  Video,
   X,
   ZoomIn,
 } from 'lucide-react';
 import { SE_TEACHER_SLIDE_EXAMPLES } from '../data/seTeacherExamples';
 import { assetUrl } from '../utils/assetUrl';
+
+const SE_TOPIC_VIDEO_MAP: Record<SeTopicKey, { label: string; bilibiliQuery: string; douyinQuery: string }> = {
+  dfd: {
+    label: 'DFD 数据流图分层画法与父子图平衡',
+    bilibiliQuery: '软件工程 数据流图 DFD 分层画法 父子图平衡 例题精讲',
+    douyinQuery: '软件工程 DFD数据流图 怎么画 例题',
+  },
+  usecase: {
+    label: 'UML 用例图（include vs extend 箭头方向）',
+    bilibiliQuery: '软件工程 UML用例图 include extend 箭头方向 画法例题',
+    douyinQuery: '软件工程 UML用例图 include extend 区别',
+  },
+  sequence: {
+    label: 'UML 顺序图（边界控制实体类与激活条规范）',
+    bilibiliQuery: '软件工程 UML顺序图 时序图 边界控制实体类 激活条 画法例题',
+    douyinQuery: '软件工程 UML顺序图 激活条 怎么画',
+  },
+  class: {
+    label: 'UML 类图（六大关系与数据库映射）',
+    bilibiliQuery: '软件工程 UML类图 六大关系 聚合组合 继承实现 画法例题',
+    douyinQuery: '软件工程 UML类图 组合 聚合 依赖 区别',
+  },
+  state: {
+    label: 'UML 状态图（复合状态与转移三要素）',
+    bilibiliQuery: '软件工程 UML状态图 复合状态 监护条件 画法例题',
+    douyinQuery: '软件工程 UML状态图 怎么画 例题',
+  },
+  activity: {
+    label: 'UML 活动图（泳道与并行分叉汇合）',
+    bilibiliQuery: '软件工程 UML活动图 泳道 并行分叉汇合 画法例题',
+    douyinQuery: '软件工程 UML活动图 泳道 分叉汇合',
+  },
+  blackbox: {
+    label: '黑盒测试（等价类划分与边界值分析）',
+    bilibiliQuery: '软件工程 黑盒测试 等价类划分 边界值分析 测试用例表 例题',
+    douyinQuery: '软件工程 黑盒测试 等价类 边界值 例题',
+  },
+  whitebox: {
+    label: '白盒测试（复合条件拆点、CFG 控制流图与基本路径）',
+    bilibiliQuery: '软件工程 白盒测试 控制流图 环形复杂度 基本路径测试 例题精讲',
+    douyinQuery: '软件工程 白盒测试 控制流图 环形复杂度 基本路径',
+  },
+  design: {
+    label: '变换型/事务型 DFD→SC 图、高内聚低耦合与设计模式',
+    bilibiliQuery: '软件工程 变换型 事务型 DFD转SC图 高内聚低耦合 设计模式 精讲',
+    douyinQuery: '软件工程 变换型 事务型 SC图 策略模式 观察者模式',
+  },
+};
 
 export type SeTopicKey =
   | 'dfd'
@@ -493,6 +543,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   const currentStep = topic.steps[step - 1] || topic.steps[0];
   const teacherSlides = SE_TEACHER_SLIDE_EXAMPLES[topic.key] || [];
   const activeSlide = teacherSlides[activeSlideIdx] || teacherSlides[0];
+  const topicVideo = SE_TOPIC_VIDEO_MAP[topic.key];
 
   /* -------------------- 9 BESPOKE TEACHER-ALIGNED SVG / VISUALS -------------------- */
 
@@ -1340,6 +1391,36 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
         </div>
 
         <div className="p-5 space-y-5">
+          {/* Dedicated 1-to-1 Video Tutorial Bar for THIS Diagram Type */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sky-50/75 border border-sky-200/80 px-3.5 py-2.5">
+            <div className="flex items-center gap-2 text-xs text-sky-950 min-w-0">
+              <Video className="w-4 h-4 text-sky-600 shrink-0" />
+              <span className="font-bold shrink-0">本类画图专精视频：</span>
+              <span className="truncate text-sky-800">{topicVideo.label}</span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(topicVideo.bilibiliQuery)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition"
+              >
+                <PlayCircle className="w-3.5 h-3.5" />
+                去 B 站看本图画法
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <a
+                href={`https://www.douyin.com/search/${encodeURIComponent(topicVideo.douyinQuery)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition"
+              >
+                抖音速懂
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
           {/* PRIMARY MODE: Authentic Teacher PDF Example Slides + 1-Click Jump */}
           {visualMode === 'slides' && activeSlide && (
             <div className="rounded-2xl border-2 border-indigo-100 bg-gradient-to-b from-indigo-50/40 via-white to-white p-4 space-y-3.5">
