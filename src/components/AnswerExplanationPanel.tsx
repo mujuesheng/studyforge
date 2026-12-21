@@ -96,8 +96,8 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
       {mode === 'exam' && em ? (
         em.kind === 'objective' ? (
           <div className="space-y-3">
-            {/* Direct Answer + One-line Reason */}
-            <div className="rounded-xl bg-white border border-amber-200 p-4 space-y-2.5 shadow-2xs">
+            {/* Direct Answer + Every Option ✓/✗ Breakdown */}
+            <div className="rounded-xl bg-white border border-amber-200 p-4 space-y-3 shadow-2xs">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="inline-flex items-center gap-1.5">
                   <span className="text-xs font-bold text-slate-500">答案：</span>
@@ -107,11 +107,43 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                 </div>
                 {em.oneLineReason && (
                   <div className="text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">
-                    <span className="text-slate-400 font-normal mr-1">一句话理由：</span>
+                    <span className="text-slate-400 font-normal mr-1">核心结论：</span>
                     {em.oneLineReason}
                   </div>
                 )}
               </div>
+
+              {/* Per-Option ✓/✗ Instant Cram Breakdown (EVERY option A/B/C/D/E!) */}
+              {em.optionReasons && em.optionReasons.length > 0 && (
+                <div className="space-y-1.5 pt-1">
+                  <div className="text-[11px] font-bold text-slate-500">
+                    逐项速看（每个选项为什么对 / 为什么错）：
+                  </div>
+                  <div className="space-y-1.5">
+                    {em.optionReasons.map((opt) => (
+                      <div
+                        key={opt.letter}
+                        className={`flex items-start gap-2 rounded-lg border px-3 py-1.5 text-xs sm:text-[13px] leading-relaxed ${
+                          opt.isCorrect
+                            ? 'bg-emerald-50/70 border-emerald-200/80 text-emerald-950'
+                            : 'bg-rose-50/50 border-rose-200/70 text-slate-800'
+                        }`}
+                      >
+                        <span
+                          className={`shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded font-bold text-[11px] mt-0.5 ${
+                            opt.isCorrect
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-rose-500 text-white'
+                          }`}
+                        >
+                          {opt.isCorrect ? `✓ ${opt.letter}` : `✗ ${opt.letter}`}
+                        </span>
+                        <span className="flex-1 break-words">{opt.reason}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {em.quickTrick && (
                 <div className="rounded-lg bg-amber-50 border border-amber-200/80 px-3.5 py-2.5 text-xs sm:text-[13px] text-amber-950 font-semibold leading-relaxed flex items-start gap-2">
@@ -137,7 +169,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                 onClick={() => onChangeMode('baby')}
                 className="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
               >
-                还是没看懂？切回「👶 宝宝级详解版」看逐选项掰碎讲解 →
+                还是没看懂？切回「👶 宝宝级详解版」看完整深度解析 →
               </button>
             </div>
           </div>

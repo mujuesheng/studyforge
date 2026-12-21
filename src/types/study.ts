@@ -24,10 +24,17 @@ export interface RegionAnnotation {
 
 export type QuestionType = '单选' | '多选' | '填空' | '判断' | '简答' | '综合大题';
 
+export interface ExamOptionReason {
+  letter: string;
+  isCorrect: boolean;
+  reason: string;
+}
+
 export interface ExamCramAnswer {
   kind: 'objective' | 'big';
   shortAnswer: string;
   oneLineReason?: string;
+  optionReasons?: ExamOptionReason[];
   quickTrick?: string;
   triggers?: string[];
   steps?: string[];
