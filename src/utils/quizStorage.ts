@@ -1,0 +1,185 @@
+import { ExamQuestion } from '../types/study';
+
+export const QUIZ_PROGRESS_STORAGE_KEY = 'study_hub_quiz_progress_v1';
+export const QUIZ_VIEW_STORAGE_KEY = 'study_hub_quiz_view_v1';
+export const WRONG_BOOK_STORAGE_KEY = 'study_hub_wrongbook_v1';
+export const EXAM_SESSION_STORAGE_KEY = 'study_hub_exam_session_v1';
+
+export type SelfGradeStatus = 'mastered' | 'review';
+
+export interface WrongBookEntry {
+  wrongCount: number;
+  lastWrongAt: string;
+  masteredAfterWrong?: boolean;
+  dismissed?: boolean;
+}
+
+export type WrongBookMap = Record<string, WrongBookEntry>;
+
+export interface ImmersiveExamSession {
+  id: string;
+  title: string;
+  courseIds: ('os' | 'cn' | 'se')[];
+  orderMode: 'sequential' | 'shuffle';
+  questionIds: string[];
+  currentIndex: number;
+  answers: Record<string, string>;
+  multiDrafts: Record<string, string[]>;
+  drafts: Record<string, string>;
+  selfGrades: Record<string, SelfGradeStatus>;
+  revealedIds: Record<string, boolean>;
+  /** Track which questionIds already incremented wrongBook in THIS session so double-clicking doesn't double-count */
+  wrongRecordedIds: Record<string, boolean>;
+  finished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function loadWrongBook(): WrongBookMap {
+  try {
+    const raw = window.localStorage.getItem(WRONG_BOOK_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveWrongBook(wb: WrongBookMap): void {
+  try {
+    window.localStorage.setItem(WRONG_BOOK_STORAGE_KEY, JSON.stringify(wb));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function loadExamSession(): ImmersiveExamSession | null {
+  try {
+    const raw = window.localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.questionIds) && parsed.questionIds.length > 0) {
+      return parsed as ImmersiveExamSession;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+export function saveExamSession(session: ImmersiveExamSession | null): void {
+  try {
+    if (!session) {
+      window.localStorage.removeItem(EXAM_SESSION_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(EXAM_SESSION_STORAGE_KEY, JSON.stringify(session));
+    }
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Normalize raw chapter strings across CN / OS / SE into clean, scannable chapter buckets
+ * for both the Wrong-Question Notebook and the Custom Immersive Exam builder.
+ */
+export function getNormalizedChapter(q: ExamQuestion): string {
+  const ch = q.chapter || '';
+  if (q.courseId === 'cn') {
+    if (/第\s*1\s*章/.test(ch)) return '第1章 概述';
+    if (/第\s*2\s*章/.test(ch)) return '第2章 物理层';
+    if (/第\s*3\s*章/.test(ch)) return '第3章 数据链路层';
+    if (/第\s*4\s*章/.test(ch)) return '第4章 网络层';
+    if (/第\s*5\s*章/.test(ch)) return '第5章 运输层';
+    if (/第\s*6\s*章/.test(ch)) return '第6章 应用层';
+    if (/第\s*9\s*章/.test(ch)) return '第9章 无线局域网 WLAN';
+    if (ch.includes('模拟')) return '全真期末模拟卷';
+    return ch || '计算机网络综合';
+  }
+  if (q.courseId === 'os') {
+    if (q.sourceTag === '智慧树习题') return '智慧树 23 知识点专项';
+    if (/第\s*[12]\s*章/.test(ch) || ch.includes('EulerOS')) return '第1–2章 绪论、内核与 openEuler';
+    if (/第\s*3\s*章/.test(ch)) return '第3章 进程与线程';
+    if (/第\s*4\s*章/.test(ch)) return '第4章 进程同步与 PV';
+    if (/第\s*5\s*章/.test(ch)) return '第5章 死锁与银行家算法';
+    if (/第\s*6\s*章/.test(ch)) return '第6章 处理器调度';
+    if (/第\s*7\s*章/.test(ch)) return '第7章 内存管理与置换';
+    if (/第\s*8\s*章/.test(ch)) return '第8章 文件系统';
+    if (/第\s*9\s*章/.test(ch)) return '第9章 I/O 系统与 DMA';
+    if (/第\s*10\s*章/.test(ch)) return '第10章 大容量存储器与磁盘';
+    if (/第\s*11\s*章/.test(ch)) return '第11章 系统安全';
+    if (ch.includes('押题')) return '期末五大题型综合押题';
+    return ch || '操作系统综合';
+  }
+  // SE
+  if (ch.includes('SE1') || ch.includes('第3章') || ch.includes('SE3.2')) return 'SE1–SE3 概述、过程模型与敏捷/DevOps';
+  if (ch.includes('SE4') || ch.includes('第5章')) return 'SE4–SE5 软件需求获取与用例图';
+  if (ch.includes('SE6') || ch.includes('第6章') || ch.includes('第7章')) return 'SE6–SE7 需求分析与设计基础';
+  if (ch.includes('SE8')) return 'SE8–SE9 体系结构与界面设计';
+  if (ch.includes('第10章') || ch.includes('DFD')) return 'SE10 详细设计与结构化 DFD';
+  if (ch.includes('第13章') || ch.includes('测试')) return 'SE13 软件测试（黑盒/白盒）';
+  if (ch.includes('九大应用')) return '九大应用分析综合大题';
+  return ch || '软件工程综合';
+}
+
+export function parseMultiAnswerLetters(ans: string): string[] {
+  const letters = ans.toUpperCase().match(/[A-E]/g) || [];
+  return Array.from(new Set(letters)).sort();
+}
+
+export function isMultiAnswerMatch(chosenJoined: string, correctAnswer: string): boolean {
+  const a = parseMultiAnswerLetters(chosenJoined);
+  const b = parseMultiAnswerLetters(correctAnswer);
+  return a.length > 0 && a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+export function isOptionMatch(opt: string, optIdx: number, correctAnswer: string): boolean {
+  const cleanOpt = opt.trim();
+  const cleanAns = correctAnswer.trim();
+  if (!cleanOpt || !cleanAns) return false;
+  if (cleanOpt === cleanAns) return true;
+  const letter = String.fromCharCode(65 + optIdx);
+  if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
+  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim();
+  const strippedOpt = stripPrefix(cleanOpt);
+  const strippedAns = stripPrefix(cleanAns);
+  return Boolean(strippedOpt && strippedAns && strippedOpt === strippedAns);
+}
+
+export function stripOptionLetterPrefix(opt: string): string {
+  return opt.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim() || opt;
+}
+
+export function evaluateQuestionStatus(
+  q: ExamQuestion,
+  userAnswers: Record<string, string>,
+  selfGrades: Record<string, SelfGradeStatus>
+): 'mastered' | 'review' | 'unanswered' {
+  const isMcq = Array.isArray(q.options) && q.options.length > 0;
+  if (isMcq && q.options) {
+    const chosen = userAnswers[q.id];
+    if (chosen !== undefined) {
+      if (q.type === '多选') {
+        return isMultiAnswerMatch(chosen, q.correctAnswer) ? 'mastered' : 'review';
+      }
+      const chosenIdx = q.options.indexOf(chosen);
+      const correct = isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer);
+      return correct ? 'mastered' : 'review';
+    }
+    return 'unanswered';
+  }
+  const sg = selfGrades[q.id];
+  if (sg === 'mastered') return 'mastered';
+  if (sg === 'review') return 'review';
+  return 'unanswered';
+}
+
+export function shuffleArray<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}

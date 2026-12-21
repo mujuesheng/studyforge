@@ -12,7 +12,17 @@ import {
 } from 'lucide-react';
 import { ExamQuestion, RegionAnnotation } from './types/study';
 import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
+import { CustomExamModal } from './components/CustomExamModal';
+import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
 import { RealStudyReader } from './components/RealStudyReader';
+import {
+  ImmersiveExamSession,
+  loadExamSession,
+  loadWrongBook,
+  saveExamSession,
+  saveWrongBook,
+  WrongBookMap,
+} from './utils/quizStorage';
 import { TeacherDeckViewer } from './components/TeacherDeckViewer';
 import { TcpCongestionInteractive } from './components/TcpCongestionInteractive';
 import { OsInteractiveStudio } from './components/OsInteractiveStudio';
@@ -104,6 +114,13 @@ export function App() {
   const [aiModalOpen, setAiModalOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Global persistent wrong-question notebook (accumulates wrongCount across normal + immersive exam modes)
+  const [wrongBook, setWrongBook] = useState<WrongBookMap>(() => loadWrongBook());
+  // Dedicated custom immersive exam session (persisted for pause/resume)
+  const [examSession, setExamSession] = useState<ImmersiveExamSession | null>(() => loadExamSession());
+  const [examActive, setExamActive] = useState<boolean>(false);
+  const [examModalOpen, setExamModalOpen] = useState<boolean>(false);
+
   const [annotations, setAnnotations] = useState<RegionAnnotation[]>(() => {
     try {
       const saved = window.localStorage.getItem('study_hub_annotations_v1');
@@ -175,8 +192,54 @@ export function App() {
     return map;
   }, [examBank]);
 
+  useEffect(() => {
+    saveWrongBook(wrongBook);
+  }, [wrongBook]);
+
+  useEffect(() => {
+    saveExamSession(examSession);
+  }, [examSession]);
+
+  const handleRecordWrong = useCallback((questionId: string) => {
+    setWrongBook((prev) => {
+      const cur = prev[questionId];
+      return {
+        ...prev,
+        [questionId]: {
+          wrongCount: (cur?.wrongCount || 0) + 1,
+          lastWrongAt: new Date().toISOString(),
+          masteredAfterWrong: false,
+          dismissed: false,
+        },
+      };
+    });
+  }, []);
+
+  const handleMarkMasteredAfterWrong = useCallback((questionId: string) => {
+    setWrongBook((prev) => {
+      const cur = prev[questionId];
+      if (!cur || cur.wrongCount <= 0) return prev;
+      return {
+        ...prev,
+        [questionId]: { ...cur, masteredAfterWrong: true },
+      };
+    });
+  }, []);
+
+  const handleDismissWrong = useCallback((questionId: string) => {
+    setWrongBook((prev) => {
+      const cur = prev[questionId];
+      if (!cur) return prev;
+      return {
+        ...prev,
+        [questionId]: { ...cur, dismissed: true },
+      };
+    });
+  }, []);
+
   const handleSwitchCourse = (id: 'os' | 'cn' | 'se') => {
     setCourseId(id);
+    setExamActive(false);
     setActiveGuideDocId(undefined);
     setActiveGuideKeyword(undefined);
     setActiveDeckId(undefined);
@@ -292,18 +355,57 @@ export function App() {
 
       {/* Main Focused Workspace — Immediate Above-the-Fold Content! */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4">
-        {/* SECTION 1: 刷题 (Left Category Tree + Right 0-Scroll Question Card) */}
+        {/* SECTION 1: 刷题 (Daily Practice OR Full-Width Immersive Exam Mode) */}
         {section === 'quiz' && (
           loadingBank ? (
             <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
               正在加载《{currentCourse.name}》题库…
             </div>
+          ) : examActive && examSession ? (
+            <ImmersiveExamRunner
+              session={examSession}
+              examBank={examBank}
+              wrongBook={wrongBook}
+              aiConfig={aiConfig}
+              onOpenAISettings={() => setAiModalOpen(true)}
+              onUpdateSession={(next) => setExamSession(next)}
+              onRecordWrong={handleRecordWrong}
+              onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
+              onPauseAndExit={() => {
+                setExamActive(false);
+                notify('已暂停并保存本场检验进度，点「继续检验」随时接着刷！');
+              }}
+              onRestartWrongOnly={(wrongSession) => {
+                setExamSession(wrongSession);
+                setExamActive(true);
+                notify(`已开启本场错题专项复刷（共 ${wrongSession.questionIds.length} 题）`);
+              }}
+              onOpenNewSetup={() => setExamModalOpen(true)}
+              onExitFinished={() => {
+                setExamActive(false);
+                setExamSession(null);
+                notify('已返回日常刷题');
+              }}
+              onNotify={notify}
+            />
           ) : (
             <CleanQuizStudio
               courseId={courseId}
               courseName={currentCourse.name}
               examBank={examBank}
               aiConfig={aiConfig}
+              wrongBook={wrongBook}
+              pausedSession={examSession}
+              onRecordWrong={handleRecordWrong}
+              onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
+              onDismissWrong={handleDismissWrong}
+              onOpenCustomExam={() => setExamModalOpen(true)}
+              onResumePausedExam={() => {
+                if (examSession) {
+                  setExamActive(true);
+                  notify(`已恢复检验：${examSession.title}`);
+                }
+              }}
               onOpenAISettings={() => setAiModalOpen(true)}
               onJumpToPpt={(deckId, page, origin?: QuizJumpOrigin) => {
                 setActiveDeckId(deckId);
@@ -611,6 +713,28 @@ export function App() {
           )
         )}
       </main>
+
+      <CustomExamModal
+        open={examModalOpen}
+        defaultCourseId={courseId}
+        examBank={examBank}
+        wrongBook={wrongBook}
+        pausedSession={examSession}
+        onResumePaused={() => {
+          setExamModalOpen(false);
+          setSection('quiz');
+          setExamActive(true);
+          notify('已继续上次暂停的沉浸式刷题检验');
+        }}
+        onStartSession={(newSession) => {
+          setExamSession(newSession);
+          setExamModalOpen(false);
+          setSection('quiz');
+          setExamActive(true);
+          notify(`已开启沉浸式检验（共 ${newSession.questionIds.length} 题 · 满分 100 分）`);
+        }}
+        onClose={() => setExamModalOpen(false)}
+      />
 
       <AISettingsModal
         open={aiModalOpen}

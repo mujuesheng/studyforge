@@ -11,11 +11,14 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Flame,
   Footprints,
   Grid,
   Loader2,
   MapPin,
+  Play,
   Presentation,
+  Rocket,
   RotateCcw,
   Save,
   SlidersHorizontal,
@@ -33,6 +36,20 @@ import {
   gradeSubjectiveAnswer,
   isAIConfigured,
 } from '../utils/aiClient';
+import {
+  evaluateQuestionStatus,
+  getNormalizedChapter,
+  ImmersiveExamSession,
+  isMultiAnswerMatch,
+  isOptionMatch,
+  parseMultiAnswerLetters,
+  QUIZ_PROGRESS_STORAGE_KEY,
+  QUIZ_VIEW_STORAGE_KEY,
+  SelfGradeStatus,
+  stripOptionLetterPrefix,
+  WrongBookMap,
+} from '../utils/quizStorage';
+import { renderReadableBlocks } from '../utils/readableText';
 
 export interface QuizJumpOrigin {
   courseId: 'os' | 'cn' | 'se';
@@ -47,16 +64,38 @@ export interface CleanQuizStudioProps {
   courseName: string;
   examBank: ExamQuestion[];
   aiConfig: AIConfig;
+  wrongBook: WrongBookMap;
+  pausedSession: ImmersiveExamSession | null;
+  onRecordWrong: (questionId: string) => void;
+  onMarkMasteredAfterWrong: (questionId: string) => void;
+  onDismissWrong: (questionId: string) => void;
+  onOpenCustomExam: () => void;
+  onResumePausedExam: () => void;
   onOpenAISettings: () => void;
   onJumpToPpt: (deckId: string, page: number, origin?: QuizJumpOrigin) => void;
   onJumpToGuide: (docId: string, keyword: string, origin?: QuizJumpOrigin) => void;
   onNotify: (msg: string) => void;
 }
 
-type SelfGradeStatus = 'mastered' | 'review';
-
-const QUIZ_PROGRESS_STORAGE_KEY = 'study_hub_quiz_progress_v1';
-const QUIZ_VIEW_STORAGE_KEY = 'study_hub_quiz_view_v1';
+const TriCount: React.FC<{ pass: number; fail: number; total: number; onDark?: boolean }> = ({
+  pass,
+  fail,
+  total,
+  onDark = false,
+}) => (
+  <span
+    className={`font-mono text-[10.5px] font-bold shrink-0 inline-flex items-center ${
+      onDark ? 'bg-white/95 px-1.5 py-0.2 rounded-md shadow-2xs' : ''
+    }`}
+    title={`通过 ${pass} / 错误 ${fail} / 总计 ${total}`}
+  >
+    <span className="text-emerald-600">{pass}</span>
+    <span className="text-slate-300 mx-[1px]">/</span>
+    <span className="text-rose-600">{fail}</span>
+    <span className="text-slate-300 mx-[1px]">/</span>
+    <span className="text-slate-400">{total}</span>
+  </span>
+);
 
 interface SavedQuizProgress {
   userAnswers: Record<string, string>;
@@ -135,162 +174,18 @@ function loadCourseView(courseId: string): SavedCourseView {
   };
 }
 
-function parseMultiAnswerLetters(ans: string): string[] {
-  const letters = ans.toUpperCase().match(/[A-E]/g) || [];
-  return Array.from(new Set(letters)).sort();
-}
-
-function isMultiAnswerMatch(chosenJoined: string, correctAnswer: string): boolean {
-  const a = parseMultiAnswerLetters(chosenJoined);
-  const b = parseMultiAnswerLetters(correctAnswer);
-  return a.length > 0 && a.length === b.length && a.every((v, i) => v === b[i]);
-}
-
-function isOptionMatch(opt: string, optIdx: number, correctAnswer: string): boolean {
-  const cleanOpt = opt.trim();
-  const cleanAns = correctAnswer.trim();
-  if (!cleanOpt || !cleanAns) return false;
-  if (cleanOpt === cleanAns) return true;
-  const letter = String.fromCharCode(65 + optIdx);
-  if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
-  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim();
-  const strippedOpt = stripPrefix(cleanOpt);
-  const strippedAns = stripPrefix(cleanAns);
-  return Boolean(strippedOpt && strippedAns && strippedOpt === strippedAns);
-}
-
-function stripOptionLetterPrefix(opt: string): string {
-  return opt.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim() || opt;
-}
-
-/**
- * Renders multi-line Chinese exam stems, step-by-step calculations, and answers
- * with clean paragraph breaks, highlighted sub-question markers (1)/(2),
- * bullet indentation, and styled HTML tables for pipe-delimited grids.
- */
-function renderReadableBlocks(text: string, variant: 'stem' | 'answer' | 'body' = 'body'): React.ReactNode {
-  if (!text) return null;
-  const rawLines = text.replace(/\r\n/g, '\n').split('\n');
-  const blocks: Array<{ kind: 'table'; header: string[]; rows: string[][] } | { kind: 'line'; text: string }> = [];
-
-  let i = 0;
-  while (i < rawLines.length) {
-    const line = rawLines[i].trim();
-    if (!line) {
-      i += 1;
-      continue;
-    }
-    // Detect Markdown pipe table (header + --- separator)
-    if (
-      line.includes(' | ') &&
-      i + 1 < rawLines.length &&
-      /^[-|\s:]+$/.test(rawLines[i + 1].trim()) &&
-      rawLines[i + 1].includes('---')
-    ) {
-      const header = line.split('|').map((c) => c.trim());
-      const rows: string[][] = [];
-      i += 2;
-      while (i < rawLines.length && rawLines[i].trim().includes('|')) {
-        rows.push(rawLines[i].trim().split('|').map((c) => c.trim()));
-        i += 1;
-      }
-      blocks.push({ kind: 'table', header, rows });
-      continue;
-    }
-    blocks.push({ kind: 'line', text: line });
-    i += 1;
-  }
-
-  const baseTextClass =
-    variant === 'stem'
-      ? 'text-[14.5px] sm:text-[15.5px] text-slate-900 leading-[1.75]'
-      : variant === 'answer'
-      ? 'text-xs sm:text-[13.5px] text-slate-900 leading-[1.75]'
-      : 'text-xs sm:text-[13px] text-slate-700 leading-[1.75]';
-
-  return (
-    <div className="space-y-2">
-      {blocks.map((blk, idx) => {
-        if (blk.kind === 'table') {
-          return (
-            <div key={idx} className="overflow-x-auto my-2 rounded-xl border border-slate-200 bg-white">
-              <table className="min-w-full text-xs border-collapse">
-                <thead>
-                  <tr className="bg-slate-100/90 text-slate-800 border-b border-slate-200">
-                    {blk.header.map((h, hi) => (
-                      <th key={hi} className="px-2.5 py-1.5 text-left font-bold whitespace-nowrap border-r last:border-r-0 border-slate-200/70">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {blk.rows.map((row, ri) => (
-                    <tr key={ri} className="border-b last:border-b-0 border-slate-100 even:bg-slate-50/50">
-                      {row.map((cell, ci) => (
-                        <td key={ci} className="px-2.5 py-1.5 text-slate-700 border-r last:border-r-0 border-slate-100">
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
-        }
-
-        const ln = blk.text;
-        // Highlight title tags like 【老师原作业 · 习题 4-15】 or 【官方考纲 · 考点 1】
-        if (ln.startsWith('【') && ln.includes('】') && ln.indexOf('】') < 34) {
-          const closeIdx = ln.indexOf('】');
-          const tag = ln.slice(0, closeIdx + 1);
-          const rest = ln.slice(closeIdx + 1).trim();
-          return (
-            <p key={idx} className={`${baseTextClass} break-words`}>
-              <span className="inline-block font-bold text-indigo-800 bg-indigo-50/90 border border-indigo-200/70 px-1.5 py-0.2 rounded mr-1.5 text-[12.5px]">
-                {tag}
-              </span>
-              {rest && <span className={variant === 'stem' ? 'font-semibold text-slate-900' : ''}>{rest}</span>}
-            </p>
-          );
-        }
-        // Highlight sub-question prefixes like (1) / （1） / ① / 第 1 问
-        const subMatch = ln.match(/^([（(][1-9][）)]|[①②③④⑤⑥⑦⑧]|第\s*[1-9一二三四五]\s*[问步][：:]?)\s*(.*)$/);
-        if (subMatch) {
-          return (
-            <div key={idx} className={`flex items-start gap-2 pl-1 ${baseTextClass}`}>
-              <span className="shrink-0 font-bold text-indigo-700 bg-indigo-50/70 px-1.5 py-0.2 rounded text-[12px] mt-0.5">
-                {subMatch[1]}
-              </span>
-              <span className="break-words flex-1">{subMatch[2]}</span>
-            </div>
-          );
-        }
-        // Bullet lines
-        if (/^[•▪●\-]\s+/.test(ln)) {
-          return (
-            <div key={idx} className={`flex items-start gap-2 pl-2 ${baseTextClass}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0" />
-              <span className="break-words flex-1">{ln.replace(/^[•▪●\-]\s+/, '')}</span>
-            </div>
-          );
-        }
-        return (
-          <p key={idx} className={`${baseTextClass} break-words ${variant === 'stem' ? 'font-medium' : ''}`}>
-            {ln}
-          </p>
-        );
-      })}
-    </div>
-  );
-}
-
 export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseId,
   courseName,
   examBank,
   aiConfig,
+  wrongBook,
+  pausedSession,
+  onRecordWrong,
+  onMarkMasteredAfterWrong,
+  onDismissWrong,
+  onOpenCustomExam,
+  onResumePausedExam,
   onOpenAISettings,
   onJumpToPpt,
   onJumpToGuide,
@@ -309,6 +204,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [selectedKp, setSelectedKp] = useState<string>(initialViewRef.current.selectedKp);
   const [selectedType, setSelectedType] = useState<'全部' | QuestionType>(initialViewRef.current.selectedType);
   const [onlyWrong, setOnlyWrong] = useState<boolean>(initialViewRef.current.onlyWrong);
+  const [wrongChapterFilter, setWrongChapterFilter] = useState<string>('全部');
+  const [wrongSortByCount, setWrongSortByCount] = useState<boolean>(true);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     老师作业原题: true,
     官方考纲母题: true,
@@ -368,27 +265,28 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setSheetOpen(false);
   }, [courseId]);
 
-  const getQuestionStatus = (q: ExamQuestion): 'mastered' | 'review' | 'unanswered' => {
-    const isMcq = Array.isArray(q.options) && q.options.length > 0;
-    if (isMcq && q.options) {
-      const chosen = userAnswers[q.id];
-      if (chosen !== undefined) {
-        if (q.type === '多选') {
-          return isMultiAnswerMatch(chosen, q.correctAnswer) ? 'mastered' : 'review';
-        }
-        const chosenIdx = q.options.indexOf(chosen);
-        const correct = isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer);
-        return correct ? 'mastered' : 'review';
-      }
-      return 'unanswered';
-    }
-    const sg = selfGrades[q.id];
-    if (sg === 'mastered') return 'mastered';
-    if (sg === 'review') return 'review';
-    return 'unanswered';
+  const getQuestionStatus = (q: ExamQuestion): 'mastered' | 'review' | 'unanswered' =>
+    evaluateQuestionStatus(q, userAnswers, selfGrades);
+
+  const isInWrongBook = (q: ExamQuestion): boolean => {
+    const entry = wrongBook[q.id];
+    if (entry && entry.wrongCount > 0 && !entry.dismissed) return true;
+    return getQuestionStatus(q) === 'review';
   };
 
-  // Build structured Source -> KnowledgePoint tree for the left sidebar
+  // Real-time 3-color stats (pass/fail/total) for whole course, source groups, and KPs
+  const courseStats = useMemo(() => {
+    let pass = 0;
+    let fail = 0;
+    courseQuestions.forEach((q) => {
+      const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
+      if (st === 'mastered') pass += 1;
+      else if (st === 'review') fail += 1;
+    });
+    return { pass, fail, total: courseQuestions.length };
+  }, [courseQuestions, userAnswers, selfGrades]);
+
+  // Build structured Source -> KnowledgePoint tree with real-time pass/fail/total counts
   const sourceTree = useMemo(() => {
     const preferredOrder: ExamQuestion['sourceTag'][] = [
       '老师作业原题',
@@ -398,15 +296,24 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       '经典教材母题',
       'AI同源变式题',
     ];
-    const groupMap = new Map<ExamQuestion['sourceTag'], { count: number; kps: Map<string, number> }>();
+    type Bucket = { pass: number; fail: number; total: number };
+    const groupMap = new Map<ExamQuestion['sourceTag'], Bucket & { kps: Map<string, Bucket> }>();
     courseQuestions.forEach((q) => {
       if (!groupMap.has(q.sourceTag)) {
-        groupMap.set(q.sourceTag, { count: 0, kps: new Map() });
+        groupMap.set(q.sourceTag, { pass: 0, fail: 0, total: 0, kps: new Map() });
       }
       const g = groupMap.get(q.sourceTag)!;
-      g.count += 1;
+      const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
+      g.total += 1;
+      if (st === 'mastered') g.pass += 1;
+      else if (st === 'review') g.fail += 1;
+
       const kp = q.knowledgePoint?.trim() || '综合考点';
-      g.kps.set(kp, (g.kps.get(kp) || 0) + 1);
+      if (!g.kps.has(kp)) g.kps.set(kp, { pass: 0, fail: 0, total: 0 });
+      const kb = g.kps.get(kp)!;
+      kb.total += 1;
+      if (st === 'mastered') kb.pass += 1;
+      else if (st === 'review') kb.fail += 1;
     });
     return preferredOrder
       .filter((tag) => groupMap.has(tag))
@@ -414,11 +321,18 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         const g = groupMap.get(tag)!;
         return {
           tag,
-          count: g.count,
-          kps: Array.from(g.kps.entries()).map(([name, count]) => ({ name, count })),
+          pass: g.pass,
+          fail: g.fail,
+          count: g.total,
+          kps: Array.from(g.kps.entries()).map(([name, b]) => ({
+            name,
+            pass: b.pass,
+            fail: b.fail,
+            count: b.total,
+          })),
         };
       });
-  }, [courseQuestions]);
+  }, [courseQuestions, userAnswers, selfGrades]);
 
   // Available types in current course
   const availableTypes = useMemo(() => {
@@ -428,25 +342,52 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     return ['全部' as const, ...order.filter((t) => set.has(t))];
   }, [courseQuestions]);
 
-  const totalReviewCount = useMemo(
-    () => courseQuestions.filter((q) => getQuestionStatus(q) === 'review').length,
-    [courseQuestions, userAnswers, selfGrades]
+  const wrongQuestionsInCourse = useMemo(
+    () => courseQuestions.filter((q) => isInWrongBook(q)),
+    [courseQuestions, wrongBook, userAnswers, selfGrades]
   );
 
-  const totalAnsweredCount = useMemo(
-    () => courseQuestions.filter((q) => getQuestionStatus(q) !== 'unanswered').length,
-    [courseQuestions, userAnswers, selfGrades]
-  );
+  const wrongChapters = useMemo(() => {
+    const map = new Map<string, number>();
+    wrongQuestionsInCourse.forEach((q) => {
+      const ch = getNormalizedChapter(q);
+      map.set(ch, (map.get(ch) || 0) + 1);
+    });
+    return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
+  }, [wrongQuestionsInCourse]);
+
+  const totalReviewCount = wrongQuestionsInCourse.length;
+
+  const totalAnsweredCount = courseStats.pass + courseStats.fail;
 
   const filteredQuestions = useMemo(() => {
-    return courseQuestions.filter((q) => {
+    const list = courseQuestions.filter((q) => {
       const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
       const kpOk = selectedKp === '全部' || q.knowledgePoint === selectedKp;
       const typeOk = selectedType === '全部' || q.type === selectedType;
-      const wrongOk = !onlyWrong || getQuestionStatus(q) === 'review';
-      return srcOk && kpOk && typeOk && wrongOk;
+      const wrongOk = !onlyWrong || isInWrongBook(q);
+      const wrongChOk =
+        !onlyWrong || wrongChapterFilter === '全部' || getNormalizedChapter(q) === wrongChapterFilter;
+      return srcOk && kpOk && typeOk && wrongOk && wrongChOk;
     });
-  }, [courseQuestions, selectedSource, selectedKp, selectedType, onlyWrong, userAnswers, selfGrades]);
+    if (onlyWrong && wrongSortByCount) {
+      return [...list].sort(
+        (a, b) => (wrongBook[b.id]?.wrongCount || 1) - (wrongBook[a.id]?.wrongCount || 1)
+      );
+    }
+    return list;
+  }, [
+    courseQuestions,
+    selectedSource,
+    selectedKp,
+    selectedType,
+    onlyWrong,
+    wrongChapterFilter,
+    wrongSortByCount,
+    wrongBook,
+    userAnswers,
+    selfGrades,
+  ]);
 
   // Restore exact questionId when bank finishes loading or course switches
   useEffect(() => {
@@ -602,23 +543,27 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full">
-      {/* Compact Type & Wrong-Only Controls */}
+      {/* Compact Type & Wrong-Book Controls */}
       <div className="p-3 border-b border-slate-100 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">题型筛选</span>
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[11px] font-bold text-slate-500">
+            图例：<span className="text-emerald-600">通过</span>/<span className="text-rose-600">错</span>/<span className="text-slate-400">总</span>
+          </span>
           <button
             type="button"
             onClick={() => {
               setOnlyWrong((v) => !v);
+              setWrongChapterFilter('全部');
               setCurrentIndex(0);
             }}
-            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
               onlyWrong
-                ? 'bg-rose-600 text-white border-rose-600'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
+                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
             }`}
           >
-            只看错题 ({totalReviewCount})
+            <Flame className="w-3 h-3" />
+            错题本 ({totalReviewCount})
           </button>
         </div>
         <div className="flex flex-wrap gap-1">
@@ -659,9 +604,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           }`}
         >
           <span>全部题库</span>
-          <span className={`text-[11px] ${selectedSource === '全部' && selectedKp === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
-            {courseQuestions.length}
-          </span>
+          <TriCount
+            pass={courseStats.pass}
+            fail={courseStats.fail}
+            total={courseStats.total}
+            onDark={selectedSource === '全部' && selectedKp === '全部'}
+          />
         </button>
 
         {sourceTree.map((grp) => {
@@ -702,9 +650,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   }`}
                 >
                   <span className="truncate">{`${groupIcon} ${grp.tag}`}</span>
-                  <span className={`text-[11px] ml-1 shrink-0 ${isGroupSelected ? 'text-white/85' : 'text-slate-400'}`}>
-                    {grp.count}
-                  </span>
+                  <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
                 </button>
                 <button
                   type="button"
@@ -739,7 +685,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                         }`}
                       >
                         <span className="truncate">{kp.name}</span>
-                        <span className="text-[10px] text-slate-400 shrink-0">{kp.count}</span>
+                        <TriCount pass={kp.pass} fail={kp.fail} total={kp.count} />
                       </button>
                     );
                   })}
@@ -797,8 +743,33 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
               #{q.knowledgePoint}
             </span>
+            {(wrongBook[q.id]?.wrongCount || 0) > 0 && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">
+                <Flame className="w-3 h-3" />
+                累计错 {wrongBook[q.id].wrongCount} 次
+              </span>
+            )}
+            {wrongBook[q.id]?.masteredAfterWrong && !wrongBook[q.id]?.dismissed && (
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                ✓ 已攻克
+              </span>
+            )}
           </div>
-          <span className="text-xs text-slate-400">{q.schoolBadge}</span>
+          <div className="flex items-center gap-2">
+            {isInWrongBook(q) && (
+              <button
+                type="button"
+                onClick={() => {
+                  onDismissWrong(q.id);
+                  onNotify('已将该题移出错题本（历史错次记录保留）');
+                }}
+                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer"
+              >
+                移出错题本
+              </button>
+            )}
+            <span className="text-xs text-slate-400">{q.schoolBadge}</span>
+          </div>
         </div>
 
         {/* Full Question Stem — Clean Paragraph & Table Formatting */}
@@ -864,8 +835,14 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           return { ...prev, [q.id]: next };
                         });
                       } else {
+                        const alreadyChosen = chosen !== undefined;
                         setUserAnswers((prev) => ({ ...prev, [q.id]: opt }));
                         setRevealedIds((prev) => ({ ...prev, [q.id]: true }));
+                        if (!alreadyChosen) {
+                          const right = isOptionMatch(opt, optIdx, q.correctAnswer);
+                          if (right) onMarkMasteredAfterWrong(q.id);
+                          else onRecordWrong(q.id);
+                        }
                       }
                     }}
                     className={`text-left flex items-start justify-between gap-2.5 px-4 py-3 text-sm rounded-xl border transition cursor-pointer ${cardClass}`}
@@ -923,8 +900,14 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                       disabled={multiDraft.length === 0}
                       onClick={() => {
                         if (multiDraft.length === 0) return;
-                        setUserAnswers((p) => ({ ...p, [q.id]: [...multiDraft].sort().join('') }));
+                        const joined = [...multiDraft].sort().join('');
+                        setUserAnswers((p) => ({ ...p, [q.id]: joined }));
                         setRevealedIds((p) => ({ ...p, [q.id]: true }));
+                        if (isMultiAnswerMatch(joined, q.correctAnswer)) {
+                          onMarkMasteredAfterWrong(q.id);
+                        } else {
+                          onRecordWrong(q.id);
+                        }
                       }}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer"
                     >
@@ -977,7 +960,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setSelfGrades((p) => ({ ...p, [q.id]: 'mastered' }))}
+                  onClick={() => {
+                    setSelfGrades((p) => ({ ...p, [q.id]: 'mastered' }));
+                    onMarkMasteredAfterWrong(q.id);
+                  }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                     selfGrade === 'mastered'
                       ? 'bg-emerald-600 text-white border-emerald-600'
@@ -988,7 +974,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelfGrades((p) => ({ ...p, [q.id]: 'review' }))}
+                  onClick={() => {
+                    const wasReview = selfGrade === 'review';
+                    setSelfGrades((p) => ({ ...p, [q.id]: 'review' }));
+                    if (!wasReview) onRecordWrong(q.id);
+                  }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                     selfGrade === 'review'
                       ? 'bg-rose-600 text-white border-rose-600'
@@ -1202,7 +1192,26 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {pausedSession && !pausedSession.finished && (
+              <button
+                type="button"
+                onClick={onResumePausedExam}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs cursor-pointer"
+                title={`继续暂停的检验：${pausedSession.title}`}
+              >
+                <Play className="w-3.5 h-3.5" />
+                继续检验 ({pausedSession.currentIndex + 1}/{pausedSession.questionIds.length})
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenCustomExam}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-2xs cursor-pointer"
+            >
+              <Rocket className="w-3.5 h-3.5" />
+              开始刷题检验
+            </button>
             <button
               type="button"
               onClick={() => setSheetOpen((v) => !v)}
@@ -1280,6 +1289,78 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* Dedicated Wrong-Book Multi-Dimension Filter Strip */}
+        {onlyWrong && (
+          <div className="bg-rose-50/75 rounded-2xl border border-rose-200 p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-900">
+                <Flame className="w-4 h-4 text-rose-600" />
+                《{courseName}》专属错题本（共 {totalReviewCount} 题 · 支持按章节 / 题型 / 来源 / 知识点交叉筛选）
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setWrongSortByCount((v) => !v)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                    wrongSortByCount
+                      ? 'bg-rose-600 text-white border-rose-600'
+                      : 'bg-white text-rose-700 border-rose-200'
+                  }`}
+                >
+                  {wrongSortByCount ? '排序：错次最多优先' : '排序：按题库原序'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOnlyWrong(false);
+                    setWrongChapterFilter('全部');
+                    setCurrentIndex(0);
+                  }}
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+                >
+                  退出错题本
+                </button>
+              </div>
+            </div>
+            {wrongChapters.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-rose-800 mr-1">按章节筛选：</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWrongChapterFilter('全部');
+                    setCurrentIndex(0);
+                  }}
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                    wrongChapterFilter === '全部'
+                      ? 'bg-rose-600 text-white border-rose-600'
+                      : 'bg-white text-rose-800 border-rose-200 hover:bg-rose-100'
+                  }`}
+                >
+                  全部章节 ({totalReviewCount})
+                </button>
+                {wrongChapters.map((ch) => (
+                  <button
+                    key={ch.name}
+                    type="button"
+                    onClick={() => {
+                      setWrongChapterFilter(ch.name);
+                      setCurrentIndex(0);
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                      wrongChapterFilter === ch.name
+                        ? 'bg-rose-600 text-white border-rose-600'
+                        : 'bg-white text-rose-800 border-rose-200 hover:bg-rose-100'
+                    }`}
+                  >
+                    {ch.name} ({ch.count})
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

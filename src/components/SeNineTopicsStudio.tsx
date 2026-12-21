@@ -17,7 +17,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
-import { SE_TEACHER_SLIDE_EXAMPLES } from '../data/seTeacherExamples';
+import { SE_TEACHER_EXAM_PLAYBOOK, SE_TEACHER_SLIDE_EXAMPLES } from '../data/seTeacherExamples';
 import { assetUrl } from '../utils/assetUrl';
 
 const SE_TOPIC_VIDEO_MAP: Record<SeTopicKey, { label: string; bilibiliQuery: string; douyinQuery: string }> = {
@@ -544,6 +544,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   const teacherSlides = SE_TEACHER_SLIDE_EXAMPLES[topic.key] || [];
   const activeSlide = teacherSlides[activeSlideIdx] || teacherSlides[0];
   const topicVideo = SE_TOPIC_VIDEO_MAP[topic.key];
+  const teacherPlaybook = SE_TEACHER_EXAM_PLAYBOOK[topic.key];
 
   /* -------------------- 9 BESPOKE TEACHER-ALIGNED SVG / VISUALS -------------------- */
 
@@ -1663,46 +1664,119 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
             </div>
           )}
 
-          {/* 2. Authentic Problem Stem + Requirement-to-Model Breakdown */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                配套文字真题 · {topic.problemTitle}
-              </div>
-              <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed whitespace-pre-wrap">
-                {topic.problemStem}
-              </p>
-            </div>
-
-            <div className="lg:col-span-6 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
-                <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600" />
-                通用审题拆解（中文需求 → 标准图元映射）
-              </div>
-              <div className="space-y-1.5">
-                {topic.analysisBreakdown.map((row, idx) => (
-                  <div key={idx} className="text-xs bg-white/90 rounded-lg border border-indigo-100 px-2.5 py-1.5 leading-relaxed">
-                    <span className="font-semibold text-slate-900">「{row.clause}」</span>
-                    <span className="text-indigo-700"> → {row.mapping}</span>
+          {/* MODE-SPECIFIC EXAM GUIDES — Strictly separated so teacher slide cases NEVER mix with our custom practice stems! */}
+          {visualMode === 'slides' && teacherPlaybook ? (
+            <div className="space-y-4">
+              {/* Row 1: 题型识别标志 + 老师原题拆解 */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/80 p-4 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                    <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                    ① 题型识别标志（看到啥关键词就画这图）
                   </div>
-                ))}
+                  <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                    {teacherPlaybook.triggers.map((tr, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                        <span>{tr}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="pt-2 border-t border-slate-200/70 space-y-1">
+                    <div className="text-[11px] font-bold text-indigo-800">③ 必背图符 / 公式模板：</div>
+                    <div className="font-mono text-[11.5px] text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-2.5 py-2 whitespace-pre-wrap leading-relaxed">
+                      {teacherPlaybook.templateBox}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+                    <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600" />
+                    ② 老师课件原题拆解 · {teacherPlaybook.teacherCaseName}
+                  </div>
+                  <div className="space-y-1.5">
+                    {teacherPlaybook.teacherCaseBreakdown.map((row, idx) => (
+                      <div key={idx} className="text-xs bg-white/95 rounded-lg border border-indigo-100 px-3 py-1.5 leading-relaxed">
+                        <span className="font-semibold text-slate-900">「{row.item}」</span>
+                        <span className="text-indigo-700"> → {row.mapTo}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 2: 标准解题/画图步骤（直接给操作，不废话） */}
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/45 p-4 space-y-2">
+                <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-emerald-600" />
+                  ④ 考场标准画图步骤（按顺序一步步操作，直接拿满分）
+                </div>
+                <div className="space-y-1.5">
+                  {teacherPlaybook.standardSteps.map((st, idx) => (
+                    <div key={idx} className="text-xs sm:text-[13px] text-slate-800 bg-white/95 rounded-lg border border-emerald-200/70 px-3 py-2 leading-relaxed">
+                      {st}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Row 3: 【注意】变种躲坑 */}
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/45 p-3.5 space-y-1.5">
+                <div className="text-xs font-bold text-rose-800 flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                  ⑤ 变种躲坑（换场景 / 改数据时最易扣分处）
+                </div>
+                <ul className="space-y-1 text-xs text-slate-800 leading-relaxed">
+                  {teacherPlaybook.watchouts.map((w, i) => (
+                    <li key={i}>{w}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Interactive Mode ONLY: Paired Practice Problem Stem + Breakdown */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                    <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                    本站分步演示配套练手题 · {topic.problemTitle}
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed whitespace-pre-wrap">
+                    {topic.problemStem}
+                  </p>
+                </div>
 
-          {/* 3. Exam Pitfalls */}
-          <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-3.5 space-y-1.5">
-            <div className="text-xs font-bold text-rose-800 flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
-              考场致命红线（严防丢分）
+                <div className="lg:col-span-6 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+                    <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600" />
+                    本练手题审题拆解（对应上方 4 步交互图）
+                  </div>
+                  <div className="space-y-1.5">
+                    {topic.analysisBreakdown.map((row, idx) => (
+                      <div key={idx} className="text-xs bg-white/90 rounded-lg border border-indigo-100 px-2.5 py-1.5 leading-relaxed">
+                        <span className="font-semibold text-slate-900">「{row.clause}」</span>
+                        <span className="text-indigo-700"> → {row.mapping}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-3.5 space-y-1.5">
+                <div className="text-xs font-bold text-rose-800 flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                  考场致命红线（严防丢分）
+                </div>
+                <ul className="space-y-1 text-xs text-slate-700 leading-relaxed">
+                  {topic.pitfalls.map((p, i) => (
+                    <li key={i}>• {p}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <ul className="space-y-1 text-xs text-slate-700 leading-relaxed">
-              {topic.pitfalls.map((p, i) => (
-                <li key={i}>• {p}</li>
-              ))}
-            </ul>
-          </div>
+          )}
         </div>
       </div>
 
