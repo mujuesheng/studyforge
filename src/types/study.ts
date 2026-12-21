@@ -42,6 +42,11 @@ export interface ExamCramAnswer {
   watchout?: string | null;
 }
 
+export interface QuizImageItem {
+  src: string;
+  caption?: string;
+}
+
 export interface ExamQuestion {
   id: string;
   courseId: string;
@@ -51,8 +56,10 @@ export interface ExamQuestion {
   sourceTag: '本校原题' | '老师作业原题' | '官方考纲母题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
   schoolBadge: string;
   stem: string;
+  stemImages?: QuizImageItem[];
   options?: string[];
   correctAnswer: string;
+  answerImages?: QuizImageItem[];
   analysis: string;
   videoQuery?: string;
   douyinQuery?: string;

@@ -43,6 +43,7 @@ import {
   QUIZ_PROGRESS_STORAGE_KEY,
   QUIZ_VIEW_STORAGE_KEY,
   SelfGradeStatus,
+  sortChapterLabels,
   stripOptionLetterPrefix,
   WrongBookMap,
 } from '../utils/quizStorage';
@@ -235,8 +236,15 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     [examBank, courseId]
   );
 
-  // Persist all answering progress to localStorage automatically
+  const isFirstProgressRenderRef = useRef<boolean>(true);
+
+  // Persist answering progress to localStorage ONLY on actual user mutations (never on mount)
+  // so opening another tab never clobbers fresh progress saved elsewhere.
   useEffect(() => {
+    if (isFirstProgressRenderRef.current) {
+      isFirstProgressRenderRef.current = false;
+      return;
+    }
     try {
       const payload: SavedQuizProgress = {
         userAnswers,
@@ -252,6 +260,26 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     }
   }, [userAnswers, multiDrafts, revealedIds, draftAnswers, selfGrades, aiGrades]);
 
+  // Listen for cross-tab localStorage updates so multi-tab sessions stay in sync
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== QUIZ_PROGRESS_STORAGE_KEY || !e.newValue) return;
+      try {
+        const p = JSON.parse(e.newValue);
+        if (p?.userAnswers) setUserAnswers(p.userAnswers);
+        if (p?.multiDrafts) setMultiDrafts(p.multiDrafts);
+        if (p?.revealedIds) setRevealedIds(p.revealedIds);
+        if (p?.draftAnswers) setDraftAnswers(p.draftAnswers);
+        if (p?.selfGrades) setSelfGrades(p.selfGrades);
+        if (p?.aiGrades) setAiGrades(p.aiGrades);
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   // Restore saved filter & question position whenever switching course
   useEffect(() => {
     if (prevCourseIdRef.current === courseId) return;
@@ -262,6 +290,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setSelectedKp(saved.selectedKp);
     setSelectedType(saved.selectedType);
     setOnlyWrong(saved.onlyWrong);
+    setWrongChapterFilter('全部');
     setCurrentIndex(saved.currentIndex);
     setSheetOpen(false);
   }, [courseId]);
@@ -355,17 +384,28 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       const ch = getNormalizedChapter(q);
       map.set(ch, (map.get(ch) || 0) + 1);
     });
-    return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
+    return sortChapterLabels(Array.from(map.entries()).map(([name, count]) => ({ name, count })));
   }, [wrongQuestionsInCourse]);
+
+  // Auto-reset wrongChapterFilter if the last wrong item in that chapter was dismissed
+  useEffect(() => {
+    if (
+      wrongChapterFilter !== '全部' &&
+      !wrongChapters.some((ch) => ch.name === wrongChapterFilter)
+    ) {
+      setWrongChapterFilter('全部');
+    }
+  }, [wrongChapterFilter, wrongChapters]);
 
   const totalReviewCount = wrongQuestionsInCourse.length;
 
   const totalAnsweredCount = courseStats.pass + courseStats.fail;
 
   const filteredQuestions = useMemo(() => {
+    const targetKp = selectedKp.trim();
     const list = courseQuestions.filter((q) => {
       const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
-      const kpOk = selectedKp === '全部' || q.knowledgePoint === selectedKp;
+      const kpOk = targetKp === '全部' || (q.knowledgePoint || '').trim() === targetKp;
       const typeOk = selectedType === '全部' || q.type === selectedType;
       const wrongOk = !onlyWrong || isInWrongBook(q);
       const wrongChOk =
@@ -393,6 +433,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   // Restore exact questionId when bank finishes loading or course switches
   useEffect(() => {
+    if (prevCourseIdRef.current !== courseId) return;
     if (filteredQuestions.length === 0) {
       if (courseQuestions.length > 0) setCurrentIndex(0);
       return;
@@ -408,10 +449,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     if (currentIndex >= filteredQuestions.length) {
       setCurrentIndex(filteredQuestions.length - 1);
     }
-  }, [filteredQuestions, courseQuestions.length, currentIndex]);
+  }, [courseId, filteredQuestions, courseQuestions.length, currentIndex]);
 
   // Persist current course filter & exact question position to localStorage
   useEffect(() => {
+    if (prevCourseIdRef.current !== courseId) return;
     if (courseQuestions.length === 0) return;
     try {
       const all = loadAllCourseViews();
@@ -554,9 +596,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           <button
             type="button"
             onClick={() => {
-              setOnlyWrong((v) => !v);
+              const nextOnlyWrong = !onlyWrong;
+              setOnlyWrong(nextOnlyWrong);
+              if (nextOnlyWrong) {
+                setSelectedSource('全部');
+                setSelectedKp('全部');
+                setSelectedType('全部');
+              }
               setWrongChapterFilter('全部');
               setCurrentIndex(0);
+              setMobileFilterOpen(false);
             }}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
               onlyWrong
@@ -837,14 +886,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           return { ...prev, [q.id]: next };
                         });
                       } else {
-                        const alreadyChosen = chosen !== undefined;
+                        if (chosen !== undefined) return;
                         setUserAnswers((prev) => ({ ...prev, [q.id]: opt }));
                         setRevealedIds((prev) => ({ ...prev, [q.id]: true }));
-                        if (!alreadyChosen) {
-                          const right = isOptionMatch(opt, optIdx, q.correctAnswer);
-                          if (right) onMarkMasteredAfterWrong(q.id);
-                          else onRecordWrong(q.id);
-                        }
+                        const right = isOptionMatch(opt, optIdx, q.correctAnswer);
+                        if (right) onMarkMasteredAfterWrong(q.id);
+                        else onRecordWrong(q.id);
                       }
                     }}
                     className={`text-left flex items-start justify-between gap-2.5 px-4 py-3 text-sm rounded-xl border transition cursor-pointer ${cardClass}`}
@@ -1324,11 +1371,15 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 setSelectedSource('全部');
                 setSelectedKp('全部');
                 setSelectedType('全部');
-                setOnlyWrong(false);
+                setWrongChapterFilter('全部');
+                if (!onlyWrong || totalReviewCount === 0) {
+                  setOnlyWrong(false);
+                }
+                setCurrentIndex(0);
               }}
               className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
             >
-              重置全部筛选
+              {onlyWrong && totalReviewCount > 0 ? '重置错题本筛选（查看全部错题）' : '重置全部筛选'}
             </button>
           </div>
         )}

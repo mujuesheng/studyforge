@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -6,12 +6,16 @@ import {
   BookmarkCheck,
   Calculator,
   Footprints,
+  Image as ImageIcon,
   Lightbulb,
   Target,
+  X,
   Zap,
+  ZoomIn,
 } from 'lucide-react';
-import { ExamQuestion } from '../types/study';
-import { renderReadableBlocks } from '../utils/readableText';
+import { ExamQuestion, QuizImageItem } from '../types/study';
+import { assetUrl } from '../utils/assetUrl';
+import { renderInlineRichText, renderReadableBlocks } from '../utils/readableText';
 
 export type AnswerDisplayMode = 'baby' | 'exam';
 
@@ -41,12 +45,83 @@ export interface AnswerExplanationPanelProps {
   onChangeMode: (mode: AnswerDisplayMode) => void;
 }
 
+/**
+ * Checks whether `stepByStep` is substantially duplicated in `analysis` so we
+ * never print the exact same multi-paragraph explanation twice back-to-back.
+ */
+function isStepByStepDuplicate(stepByStep: string[] | undefined, analysis: string): boolean {
+  if (!stepByStep || stepByStep.length === 0 || !analysis) return false;
+  const norm = (s: string) => s.replace(/[\s•▪●\-—_:：()（）【】\[\]，。；;、]+/g, '');
+  const stepText = norm(stepByStep.join(''));
+  const analText = norm(analysis);
+  if (!stepText || !analText) return false;
+  if (analText.includes(stepText.slice(0, Math.min(80, stepText.length)))) {
+    // If at least 60% of step chunks appear verbatim inside analysis, treat as duplicate
+    let hits = 0;
+    const chunks = stepByStep.map((s) => norm(s)).filter((s) => s.length >= 10);
+    if (chunks.length === 0) return false;
+    for (const c of chunks) {
+      if (analText.includes(c.slice(0, Math.min(40, c.length)))) hits += 1;
+    }
+    return hits / chunks.length >= 0.6;
+  }
+  return false;
+}
+
+const AnswerFiguresStrip: React.FC<{
+  images?: QuizImageItem[];
+  onZoom: (img: QuizImageItem) => void;
+}> = ({ images, onZoom }) => {
+  if (!images || images.length === 0) return null;
+  return (
+    <div className="rounded-xl border border-indigo-200/80 bg-white p-3.5 space-y-2.5">
+      <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
+        <ImageIcon className="w-4 h-4 text-indigo-600" />
+        标准答图 / 教学图解（点击图片可全屏放大核对）
+      </div>
+      <div className="space-y-3">
+        {images.map((img, i) => (
+          <figure key={i} className="space-y-1.5">
+            <button
+              type="button"
+              onClick={() => onZoom(img)}
+              className="group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 hover:border-indigo-400 transition cursor-zoom-in text-left"
+            >
+              <img
+                src={assetUrl(img.src)}
+                alt={img.caption || '标准答图'}
+                loading="lazy"
+                className="w-full max-h-[420px] object-contain mx-auto bg-white p-2"
+              />
+              <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium opacity-85 group-hover:opacity-100 transition">
+                <ZoomIn className="w-3.5 h-3.5" />
+                点击放大
+              </span>
+            </button>
+            {img.caption && (
+              <figcaption className="text-[11.5px] text-slate-600 text-center font-medium">
+                {img.caption}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
   question: q,
   mode,
   onChangeMode,
 }) => {
   const em = q.examMode;
+  const [zoomedImg, setZoomedImg] = useState<QuizImageItem | null>(null);
+
+  const duplicateSteps = useMemo(
+    () => isStepByStepDuplicate(q.stepByStep, q.analysis),
+    [q.stepByStep, q.analysis]
+  );
 
   return (
     <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 sm:p-5 space-y-4">
@@ -56,12 +131,12 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
           {mode === 'exam' ? (
             <>
               <Zap className="w-4 h-4 text-amber-500" />
-              <span>⚡ 考试速通版（极简模板 · 只教怎么做题）</span>
+              <span>考试速通版（极简模板 · 只教怎么做题）</span>
             </>
           ) : (
             <>
               <Baby className="w-4 h-4 text-emerald-600" />
-              <span>👶 宝宝级详解版（零基础保姆懂 · 变量代入全过程）</span>
+              <span>宝宝级详解版（零基础保姆懂 · 变量代入全过程）</span>
             </>
           )}
         </div>
@@ -92,7 +167,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
         </div>
       </div>
 
-      {/* MODE A: ⚡ 考试速通版 (Zero-Fluff Cram Playbook) */}
+      {/* MODE A: 考试速通版 (Zero-Fluff Cram Playbook) */}
       {mode === 'exam' && em ? (
         em.kind === 'objective' ? (
           <div className="space-y-3">
@@ -108,7 +183,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                 {em.oneLineReason && (
                   <div className="text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">
                     <span className="text-slate-400 font-normal mr-1">核心结论：</span>
-                    {em.oneLineReason}
+                    {renderInlineRichText(em.oneLineReason)}
                   </div>
                 )}
               </div>
@@ -120,27 +195,30 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                     逐项速看（每个选项为什么对 / 为什么错）：
                   </div>
                   <div className="space-y-1.5">
-                    {em.optionReasons.map((opt) => (
-                      <div
-                        key={opt.letter}
-                        className={`flex items-start gap-2 rounded-lg border px-3 py-1.5 text-xs sm:text-[13px] leading-relaxed ${
-                          opt.isCorrect
-                            ? 'bg-emerald-50/70 border-emerald-200/80 text-emerald-950'
-                            : 'bg-rose-50/50 border-rose-200/70 text-slate-800'
-                        }`}
-                      >
-                        <span
-                          className={`shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded font-bold text-[11px] mt-0.5 ${
+                    {em.optionReasons.map((opt) => {
+                      const cleanLetter = opt.letter.replace(/^[✓✗✔✘]+\s*/, '').trim() || opt.letter;
+                      return (
+                        <div
+                          key={opt.letter}
+                          className={`flex items-start gap-2 rounded-lg border px-3 py-1.5 text-xs sm:text-[13px] leading-relaxed ${
                             opt.isCorrect
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-rose-500 text-white'
+                              ? 'bg-emerald-50/70 border-emerald-200/80 text-emerald-950'
+                              : 'bg-rose-50/50 border-rose-200/70 text-slate-800'
                           }`}
                         >
-                          {opt.isCorrect ? `✓ ${opt.letter}` : `✗ ${opt.letter}`}
-                        </span>
-                        <span className="flex-1 break-words">{opt.reason}</span>
-                      </div>
-                    ))}
+                          <span
+                            className={`shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded font-bold text-[11px] mt-0.5 ${
+                              opt.isCorrect
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-rose-500 text-white'
+                            }`}
+                          >
+                            {opt.isCorrect ? `✓ ${cleanLetter}` : `✗ ${cleanLetter}`}
+                          </span>
+                          <span className="flex-1 break-words">{renderInlineRichText(opt.reason)}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -150,7 +228,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                   <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-amber-800 font-bold mr-1">速通秘籍：</span>
-                    {em.quickTrick}
+                    {renderInlineRichText(em.quickTrick)}
                   </div>
                 </div>
               )}
@@ -158,10 +236,12 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               {em.watchout && (
                 <div className="rounded-lg bg-rose-50/80 border border-rose-200/80 px-3.5 py-2 text-xs text-rose-900 font-medium leading-relaxed flex items-start gap-2">
                   <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
-                  <span>{em.watchout}</span>
+                  <span>{renderInlineRichText(em.watchout)}</span>
                 </div>
               )}
             </div>
+
+            <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
 
             <div className="flex justify-end">
               <button
@@ -187,7 +267,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                   {em.triggers.map((t, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
-                      <span>{t}</span>
+                      <span>{renderInlineRichText(t)}</span>
                     </li>
                   ))}
                 </ul>
@@ -220,7 +300,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                       key={i}
                       className="text-xs sm:text-[13px] text-slate-800 bg-white/95 rounded-lg border border-amber-200/70 px-3 py-2 leading-relaxed"
                     >
-                      {st}
+                      {renderInlineRichText(st)}
                     </div>
                   ))}
                 </div>
@@ -238,11 +318,14 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             </div>
 
+            {/* Attached Standard Answer Diagrams */}
+            <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
+
             {/* 5. Watchout */}
             {em.watchout && (
               <div className="rounded-xl bg-rose-50/75 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-[13px] text-rose-900 font-semibold leading-relaxed flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <span>{em.watchout}</span>
+                <span>{renderInlineRichText(em.watchout)}</span>
               </div>
             )}
 
@@ -258,7 +341,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
           </div>
         )
       ) : (
-        /* MODE B: 👶 宝宝级详解版 (Full Zero-Foundation Walkthrough) */
+        /* MODE B: 宝宝级详解版 (Full Zero-Foundation Walkthrough) */
         <div className="space-y-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
@@ -269,6 +352,8 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               {renderReadableBlocks(q.correctAnswer, 'answer')}
             </div>
           </div>
+
+          <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
 
           {q.formulaGuide && (
             <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-2.5">
@@ -288,14 +373,14 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                     <span className="shrink-0 font-mono font-bold text-indigo-700 bg-white border border-indigo-200 px-1.5 py-0.5 rounded">
                       {v.symbol}
                     </span>
-                    <span className="text-slate-700 leading-relaxed">{v.meaning}</span>
+                    <span className="text-slate-700 leading-relaxed">{renderInlineRichText(v.meaning)}</span>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {q.stepByStep && q.stepByStep.length > 0 && (
+          {q.stepByStep && q.stepByStep.length > 0 && !duplicateSteps && (
             <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-4 space-y-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
                 <Footprints className="w-4 h-4 text-amber-600" />
@@ -321,6 +406,40 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             </div>
             <div className="bg-white/80 rounded-xl border border-slate-200/70 px-4 py-3">
               {renderReadableBlocks(q.analysis, 'body')}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Fullscreen Figure Lightbox */}
+      {zoomedImg && (
+        <div
+          onClick={() => setZoomedImg(null)}
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full max-h-[92vh] bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+          >
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200 bg-slate-50">
+              <span className="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                {zoomedImg.caption || '高清标准答图预览'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomedImg(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 cursor-pointer"
+                aria-label="关闭预览"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="overflow-auto p-4 bg-white flex items-center justify-center">
+              <img
+                src={assetUrl(zoomedImg.src)}
+                alt={zoomedImg.caption || '高清标准答图'}
+                className="max-w-full max-h-[80vh] object-contain"
+              />
             </div>
           </div>
         </div>

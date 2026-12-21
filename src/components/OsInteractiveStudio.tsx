@@ -374,6 +374,16 @@ export const OsInteractiveStudio: React.FC = () => {
   const [pageStep, setPageStep] = useState<number>(1);
   const [pageAutoPlaying, setPageAutoPlaying] = useState<boolean>(false);
 
+  // Reset to Step 1 whenever switching scheduling or page replacement algorithms
+  useEffect(() => {
+    setCpuStep(1);
+  }, [cpuAlgo]);
+
+  useEffect(() => {
+    setPageAutoPlaying(false);
+    setPageStep(1);
+  }, [pageAlgo]);
+
   const cpuBlocks = CPU_SCHEDULES[cpuAlgo];
   const visibleCpuBlocks = cpuBlocks.slice(0, cpuStep);
   const currentCpuBlock = visibleCpuBlocks[visibleCpuBlocks.length - 1];

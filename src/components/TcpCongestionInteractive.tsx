@@ -278,7 +278,7 @@ export const TcpCongestionInteractive: React.FC = () => {
       <div className="p-3 sm:p-4 bg-white">
         <div className="w-full rounded-xl border border-slate-100 bg-slate-50/50 p-2">
           <svg
-            viewBox="0 0 620 260"
+            viewBox="0 0 620 274"
             className="w-full h-auto select-none"
             role="img"
             aria-label="TCP拥塞控制曲线 cwnd 随 RTT 变化交互图"
@@ -434,7 +434,7 @@ export const TcpCongestionInteractive: React.FC = () => {
             </text>
             <text
               x={620 - PAD_RIGHT}
-              y={252}
+              y={264}
               textAnchor="end"
               fontSize="10.5"
               fontWeight="600"
@@ -517,8 +517,8 @@ export const TcpCongestionInteractive: React.FC = () => {
                   (×2 翻倍)
                 </text>
                 <rect
-                  x={toX(5) + 8}
-                  y={toY(16) - 22}
+                  x={toX(5) - 70}
+                  y={toY(16) - 24}
                   width="66"
                   height="16"
                   rx="4"
@@ -526,8 +526,8 @@ export const TcpCongestionInteractive: React.FC = () => {
                   stroke="#fda4af"
                 />
                 <text
-                  x={toX(5) + 41}
-                  y={toY(16) - 11}
+                  x={toX(5) - 37}
+                  y={toY(16) - 13}
                   fontSize="9"
                   fontWeight="700"
                   fill="#be123c"

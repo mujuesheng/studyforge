@@ -46,7 +46,11 @@ export interface ImmersiveExamRunnerProps {
   onChangeAnswerMode: (mode: AnswerDisplayMode) => void;
   aiConfig: AIConfig;
   onOpenAISettings: () => void;
-  onUpdateSession: (next: ImmersiveExamSession) => void;
+  onUpdateSession: (
+    next:
+      | ImmersiveExamSession
+      | ((prev: ImmersiveExamSession | null) => ImmersiveExamSession | null)
+  ) => void;
   onRecordWrong: (questionId: string) => void;
   onMarkMasteredAfterWrong: (questionId: string) => void;
   onPauseAndExit: () => void;
@@ -201,11 +205,15 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         userAnswer: draft,
       });
       setAiGrades((p) => ({ ...p, [q.id]: fb }));
-      onUpdateSession({
-        ...session,
-        revealedIds: { ...session.revealedIds, [q.id]: true },
-        updatedAt: new Date().toISOString(),
-      });
+      onUpdateSession((prev) =>
+        prev
+          ? {
+              ...prev,
+              revealedIds: { ...prev.revealedIds, [q.id]: true },
+              updatedAt: new Date().toISOString(),
+            }
+          : prev
+      );
     } catch (err) {
       setAiErrors((p) => ({
         ...p,
@@ -400,7 +408,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   }
 
   // ==================== ACTIVE IMMERSIVE EXAM WORKSPACE ====================
-  const q = questions[session.currentIndex] || questions[0];
+  const safeIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, totalCount - 1)));
+  const q = questions[safeIndex] || questions[0];
   if (!q) {
     return (
       <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
@@ -427,7 +436,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
     isMcq && chosen !== undefined
       ? isMulti
         ? isMultiAnswerMatch(chosen, q.correctAnswer)
-        : isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer)
+        : isOptionMatch(chosen, chosenIdx, q.correctAnswer)
       : false;
   const selfGrade = session.selfGrades[q.id];
   const draft = session.drafts[q.id] || '';
@@ -443,7 +452,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           </span>
           <span className="text-xs font-bold truncate max-w-[200px] sm:max-w-xs">{session.title}</span>
           <span className="px-2 py-0.5 rounded-md bg-white/15 text-xs font-mono font-bold shrink-0">
-            {session.currentIndex + 1} / {totalCount}
+            {safeIndex + 1} / {totalCount}
           </span>
         </div>
 

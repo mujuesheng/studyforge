@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Presentation,
   Search,
@@ -45,7 +45,7 @@ export interface TeacherDeckViewerProps {
   courseName: string;
   initialDeckId?: string;
   initialPage?: number;
-  onJumpToRealGuide: () => void;
+  onJumpToRealGuide: (chapterKeyword?: string) => void;
   onAddAnnotation: (ann: RegionAnnotation) => void;
   onNotify: (msg: string) => void;
 }
@@ -70,6 +70,9 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [quickQuestion, setQuickQuestion] = useState<string>('');
   const [onlyWithImages, setOnlyWithImages] = useState<boolean>(false);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const activeSlideBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const cleanPua = (s: string) => s.replace(/[\uF000-\uF0FF]/g, '').trim();
 
   // Load course decks JSON once per courseId
   useEffect(() => {
@@ -132,8 +135,23 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
 
   const currentSlide = useMemo(() => {
     if (!activeDeck) return null;
-    return activeDeck.slides.find((s) => s.page === currentPage) || activeDeck.slides[0] || null;
+    const exact = activeDeck.slides.find((s) => s.page === currentPage);
+    if (exact) return exact;
+    // If sparse deck lacks exact page, pick nearest slide <= currentPage (fallback to first)
+    let best = activeDeck.slides[0] || null;
+    for (const sl of activeDeck.slides) {
+      if (sl.page <= currentPage) best = sl;
+      else break;
+    }
+    return best;
   }, [activeDeck, currentPage]);
+
+  // Auto-scroll left slide outline to keep active page visible after jump
+  useEffect(() => {
+    if (activeSlideBtnRef.current) {
+      activeSlideBtnRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [activeDeckId, currentPage, onlyWithImages]);
 
   const searchHits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -202,9 +220,25 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
     onlyWithImages && activeDeckImageCount > 0
       ? activeDeck.slides.filter((s) => Boolean(s.imgUrl))
       : activeDeck.slides;
-  const videoQuery = encodeURIComponent(
-    `${courseName} ${(currentSlide?.title || activeDeck.chapter).slice(0, 22)}`
-  );
+  const activeSlideIdx = currentSlide
+    ? displayedSlides.findIndex((s) => s.page === currentSlide.page)
+    : -1;
+  const canGoPrev = activeSlideIdx > 0;
+  const canGoNext = activeSlideIdx >= 0 && activeSlideIdx < displayedSlides.length - 1;
+  const handlePrevSlide = () => {
+    if (canGoPrev) setCurrentPage(displayedSlides[activeSlideIdx - 1].page);
+  };
+  const handleNextSlide = () => {
+    if (canGoNext) setCurrentPage(displayedSlides[activeSlideIdx + 1].page);
+  };
+  const rawTitle = cleanPua(currentSlide?.title || '');
+  const isGenericTitle =
+    !rawTitle ||
+    rawTitle.length <= 3 ||
+    /^P\d+$/i.test(rawTitle) ||
+    rawTitle.replace(/[《》\s]/g, '') === courseName;
+  const videoTopic = (isGenericTitle ? activeDeck.chapter : rawTitle).slice(0, 22);
+  const videoQuery = encodeURIComponent(`${courseName} ${videoTopic}`);
 
   return (
     <div className="space-y-3">
@@ -369,7 +403,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
             )}
             <button
               type="button"
-              onClick={onJumpToRealGuide}
+              onClick={() => onJumpToRealGuide(activeDeck.chapter)}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -471,10 +505,12 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               )}
               <div className="flex-1 overflow-y-auto p-2 space-y-1">
                 {displayedSlides.map((sl) => {
-                  const active = sl.page === currentPage;
+                  const active = sl.page === (currentSlide?.page ?? currentPage);
+                  const cleanTitle = cleanPua(sl.title) || `${activeDeck.chapter} 第 ${sl.page} 页`;
                   return (
                     <button
                       key={sl.page}
+                      ref={active ? activeSlideBtnRef : undefined}
                       type="button"
                       onClick={() => setCurrentPage(sl.page)}
                       className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border ${
@@ -492,7 +528,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           >
                             P{sl.page}
                           </span>
-                          <span className="truncate">{sl.title}</span>
+                          <span className="truncate">{cleanTitle}</span>
                         </div>
                         {sl.imgUrl && (
                           <span
@@ -533,16 +569,16 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
-                          disabled={currentPage <= 1}
-                          onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                          disabled={!canGoPrev}
+                          onClick={handlePrevSlide}
                           className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
-                          disabled={currentPage >= activeDeck.pageCount}
-                          onClick={() => setCurrentPage((p) => Math.min(activeDeck.pageCount, p + 1))}
+                          disabled={!canGoNext}
+                          onClick={handleNextSlide}
                           className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -551,7 +587,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     </div>
 
                     <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                      {currentSlide.title}
+                      {cleanPua(currentSlide.title) || `${activeDeck.chapter} 第 ${currentSlide.page} 页`}
                     </h3>
 
                     {/* Original Teacher PDF Slide Image (if rendered) */}
@@ -585,7 +621,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           {currentSlide.lines.map((line, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
-                              <span>{line}</span>
+                              <span>{cleanPua(line)}</span>
                             </li>
                           ))}
                         </ul>
@@ -653,16 +689,16 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  disabled={currentPage <= 1}
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={!canGoPrev}
+                  onClick={handlePrevSlide}
                   className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
                 >
                   上一页
                 </button>
                 <button
                   type="button"
-                  disabled={currentPage >= activeDeck.pageCount}
-                  onClick={() => setCurrentPage((p) => Math.min(activeDeck.pageCount, p + 1))}
+                  disabled={!canGoNext}
+                  onClick={handleNextSlide}
                   className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs disabled:opacity-40 cursor-pointer"
                 >
                   下一页

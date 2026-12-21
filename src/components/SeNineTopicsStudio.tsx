@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { SE_TEACHER_EXAM_PLAYBOOK, SE_TEACHER_SLIDE_EXAMPLES } from '../data/seTeacherExamples';
 import { assetUrl } from '../utils/assetUrl';
+import { renderInlineRichText } from '../utils/readableText';
 
 const SE_TOPIC_VIDEO_MAP: Record<SeTopicKey, { label: string; bilibiliQuery: string; douyinQuery: string }> = {
   dfd: {
@@ -513,14 +514,14 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
   const [visualMode, setVisualMode] = useState<'slides' | 'interactive'>('slides');
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
-  const [step, setStep] = useState<number>(4);
+  const [step, setStep] = useState<number>(1);
   const [autoPlaying, setAutoPlaying] = useState<boolean>(false);
   const [selectedCfgPath, setSelectedCfgPath] = useState<number>(1);
 
   useEffect(() => {
     setActiveSlideIdx(0);
     setLightboxOpen(false);
-    setStep(4);
+    setStep(1);
     setAutoPlaying(false);
     setSelectedCfgPath(1);
   }, [currentKey]);
@@ -1542,12 +1543,12 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                   {activeSlide.walkthrough.map((line, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0" />
-                      <span>{line}</span>
+                      <span>{renderInlineRichText(line)}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="text-xs font-semibold text-indigo-800 bg-white/95 border border-amber-200 rounded-lg px-3 py-1.5">
-                  考场必背得分点：{activeSlide.examTip}
+                  考场必背得分点：{renderInlineRichText(activeSlide.examTip)}
                 </div>
               </div>
             </div>
@@ -1637,7 +1638,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                       }`}
                     >
                       <div className="font-bold">Step {n}</div>
-                      <div className={`truncate mt-0.5 text-[11px] ${active ? 'text-indigo-100' : 'text-slate-600'}`}>
+                      <div className={`line-clamp-2 mt-0.5 text-[11px] leading-snug ${active ? 'text-indigo-100' : 'text-slate-600'}`}>
                         {st.title}
                       </div>
                     </button>
@@ -1656,9 +1657,11 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                   <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                   第 {step} 步画法详解：{currentStep.title}
                 </div>
-                <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed">{currentStep.detail}</p>
+                <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed">
+                  {renderInlineRichText(currentStep.detail)}
+                </p>
                 <div className="text-xs font-semibold text-indigo-800 bg-white/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
-                  核心规范：{currentStep.keyRule}
+                  核心规范：{renderInlineRichText(currentStep.keyRule)}
                 </div>
               </div>
             </div>
@@ -1678,7 +1681,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                     {teacherPlaybook.triggers.map((tr, i) => (
                       <li key={i} className="flex items-start gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
-                        <span>{tr}</span>
+                        <span>{renderInlineRichText(tr)}</span>
                       </li>
                     ))}
                   </ul>
@@ -1698,8 +1701,8 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                   <div className="space-y-1.5">
                     {teacherPlaybook.teacherCaseBreakdown.map((row, idx) => (
                       <div key={idx} className="text-xs bg-white/95 rounded-lg border border-indigo-100 px-3 py-1.5 leading-relaxed">
-                        <span className="font-semibold text-slate-900">「{row.item}」</span>
-                        <span className="text-indigo-700"> → {row.mapTo}</span>
+                        <span className="font-semibold text-slate-900">「{renderInlineRichText(row.item)}」</span>
+                        <span className="text-indigo-700"> → {renderInlineRichText(row.mapTo)}</span>
                       </div>
                     ))}
                   </div>
@@ -1715,7 +1718,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                 <div className="space-y-1.5">
                   {teacherPlaybook.standardSteps.map((st, idx) => (
                     <div key={idx} className="text-xs sm:text-[13px] text-slate-800 bg-white/95 rounded-lg border border-emerald-200/70 px-3 py-2 leading-relaxed">
-                      {st}
+                      {renderInlineRichText(st)}
                     </div>
                   ))}
                 </div>
@@ -1729,7 +1732,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                 </div>
                 <ul className="space-y-1 text-xs text-slate-800 leading-relaxed">
                   {teacherPlaybook.watchouts.map((w, i) => (
-                    <li key={i}>{w}</li>
+                    <li key={i}>{renderInlineRichText(w)}</li>
                   ))}
                 </ul>
               </div>
@@ -1756,8 +1759,8 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                   <div className="space-y-1.5">
                     {topic.analysisBreakdown.map((row, idx) => (
                       <div key={idx} className="text-xs bg-white/90 rounded-lg border border-indigo-100 px-2.5 py-1.5 leading-relaxed">
-                        <span className="font-semibold text-slate-900">「{row.clause}」</span>
-                        <span className="text-indigo-700"> → {row.mapping}</span>
+                        <span className="font-semibold text-slate-900">「{renderInlineRichText(row.clause)}」</span>
+                        <span className="text-indigo-700"> → {renderInlineRichText(row.mapping)}</span>
                       </div>
                     ))}
                   </div>
@@ -1771,7 +1774,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
                 </div>
                 <ul className="space-y-1 text-xs text-slate-700 leading-relaxed">
                   {topic.pitfalls.map((p, i) => (
-                    <li key={i}>• {p}</li>
+                    <li key={i}>• {renderInlineRichText(p)}</li>
                   ))}
                 </ul>
               </div>

@@ -13,6 +13,7 @@ import {
   getNormalizedChapter,
   ImmersiveExamSession,
   shuffleArray,
+  sortChapterLabels,
   WrongBookMap,
 } from '../utils/quizStorage';
 
@@ -107,7 +108,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
       const ch = getNormalizedChapter(q);
       map.set(ch, (map.get(ch) || 0) + 1);
     });
-    return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
+    return sortChapterLabels(Array.from(map.entries()).map(([name, count]) => ({ name, count })));
   }, [sourcePool]);
 
   const availableTypes = useMemo(() => {

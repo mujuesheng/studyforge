@@ -134,21 +134,41 @@ export function isMultiAnswerMatch(chosenJoined: string, correctAnswer: string):
   return a.length > 0 && a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
+export function getChapterSortOrder(ch: string): number {
+  const numMatch = ch.match(/(?:第|SE)\s*(\d+)/i);
+  if (numMatch) return parseInt(numMatch[1], 10);
+  if (ch.includes('九大应用') || ch.includes('押题') || ch.includes('模拟')) return 90;
+  if (ch.includes('智慧树')) return 95;
+  return 99;
+}
+
+export function sortChapterLabels<T extends { name: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => {
+    const oa = getChapterSortOrder(a.name);
+    const ob = getChapterSortOrder(b.name);
+    if (oa !== ob) return oa - ob;
+    return a.name.localeCompare(b.name, 'zh-CN');
+  });
+}
+
 export function isOptionMatch(opt: string, optIdx: number, correctAnswer: string): boolean {
   const cleanOpt = opt.trim();
   const cleanAns = correctAnswer.trim();
   if (!cleanOpt || !cleanAns) return false;
   if (cleanOpt === cleanAns) return true;
-  const letter = String.fromCharCode(65 + optIdx);
-  if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
-  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim();
+  if (optIdx >= 0) {
+    const letter = String.fromCharCode(65 + optIdx);
+    if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
+  }
+  // Require explicit delimiter after A-E so values like "A 类" / "B 类" / "C 类" are never stripped!
+  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、):：]\s*/, '').trim();
   const strippedOpt = stripPrefix(cleanOpt);
   const strippedAns = stripPrefix(cleanAns);
   return Boolean(strippedOpt && strippedAns && strippedOpt === strippedAns);
 }
 
 export function stripOptionLetterPrefix(opt: string): string {
-  return opt.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim() || opt;
+  return opt.replace(/^[A-Ea-e][.、):：]\s*/, '').trim() || opt;
 }
 
 export function evaluateQuestionStatus(
@@ -164,7 +184,7 @@ export function evaluateQuestionStatus(
         return isMultiAnswerMatch(chosen, q.correctAnswer) ? 'mastered' : 'review';
       }
       const chosenIdx = q.options.indexOf(chosen);
-      const correct = isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer);
+      const correct = isOptionMatch(chosen, chosenIdx, q.correctAnswer);
       return correct ? 'mastered' : 'review';
     }
     return 'unanswered';
@@ -196,12 +216,20 @@ export function syncWrongBookFromSavedProgress(
   if (!questions || questions.length === 0) return current;
   let userAnswers: Record<string, string> = {};
   let selfGrades: Record<string, SelfGradeStatus> = {};
+  let examAnswers: Record<string, string> = {};
+  let examSelfGrades: Record<string, SelfGradeStatus> = {};
   try {
     const raw = window.localStorage.getItem(QUIZ_PROGRESS_STORAGE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
       if (p?.userAnswers && typeof p.userAnswers === 'object') userAnswers = p.userAnswers;
       if (p?.selfGrades && typeof p.selfGrades === 'object') selfGrades = p.selfGrades;
+    }
+    const examRaw = window.localStorage.getItem(EXAM_SESSION_STORAGE_KEY);
+    if (examRaw) {
+      const ep = JSON.parse(examRaw);
+      if (ep?.answers && typeof ep.answers === 'object') examAnswers = ep.answers;
+      if (ep?.selfGrades && typeof ep.selfGrades === 'object') examSelfGrades = ep.selfGrades;
     }
   } catch {
     // ignore
@@ -212,8 +240,9 @@ export function syncWrongBookFromSavedProgress(
   const now = new Date().toISOString();
 
   for (const q of questions) {
-    const status = evaluateQuestionStatus(q, userAnswers, selfGrades);
-    if (status === 'review') {
+    const dailyStatus = evaluateQuestionStatus(q, userAnswers, selfGrades);
+    const examStatus = evaluateQuestionStatus(q, examAnswers, examSelfGrades);
+    if (dailyStatus === 'review' || examStatus === 'review') {
       const existing = next[q.id];
       if (!existing) {
         next[q.id] = {

@@ -118,6 +118,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const [activeSectionId, setActiveSectionId] = useState<string>('');
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [jumpHighlight, setJumpHighlight] = useState<string>('');
   const [zoomImg, setZoomImg] = useState<string | null>(null);
 
   // Drag-to-box annotation state with REAL captured text
@@ -155,29 +156,101 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       .then((data) => {
         if (cancelled) return;
         setBundle(data);
-        const targetDoc =
+        let targetDoc =
           (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
         if (targetDoc) {
-          setActiveDocId(targetDoc.id);
+          let matchedDoc = targetDoc;
           let matchedCh = targetDoc.chapters[0];
           let matchedSec = matchedCh?.sections[0];
+          let matchedToken = '';
+
           if (initialKeyword && initialKeyword.trim()) {
-            const kw = initialKeyword.trim().toLowerCase();
-            outer: for (const ch of targetDoc.chapters) {
-              if (ch.title.toLowerCase().includes(kw)) {
-                matchedCh = ch;
-                matchedSec = ch.sections[0];
-                break;
+            const rawKw = initialKeyword.trim();
+            // Generate prioritized candidate tokens (exact -> normalized without spaces -> numeric/core token)
+            const candidates: string[] = [rawKw];
+            const noSpace = rawKw.replace(/\s+/g, '');
+            if (noSpace && noSpace !== rawKw) candidates.push(noSpace);
+            // Extract core sub-tokens like "1-10", "考点 26", "题 14", "UML类图", "死锁", "例题2"
+            const parts = rawKw
+              .split(/[·•：:、/（）()—\s]+/)
+              .map((s) => s.trim())
+              .filter((s) => s.length >= 2);
+            for (const p of [...parts].reverse()) {
+              if (!candidates.includes(p)) candidates.push(p);
+            }
+            // Also normalize "考点26" <-> "考点 26" / "题14" <-> "题 14"
+            const numPrefix = rawKw.match(/(考点|作业|习题|题|例题|第)\s*(\d+(?:-\d+)?)/);
+            if (numPrefix) {
+              const withSp = `${numPrefix[1]} ${numPrefix[2]}`;
+              const noSp = `${numPrefix[1]}${numPrefix[2]}`;
+              if (!candidates.includes(withSp)) candidates.unshift(withSp);
+              if (!candidates.includes(noSp)) candidates.unshift(noSp);
+              if (numPrefix[2].includes('-') && !candidates.includes(numPrefix[2])) {
+                candidates.push(numPrefix[2]);
               }
-              for (const sec of ch.sections) {
-                if (sec.title.toLowerCase().includes(kw)) {
-                  matchedCh = ch;
-                  matchedSec = sec;
-                  break outer;
+            }
+
+            const docsToSearch = initialDocId
+              ? [targetDoc, ...data.docs.filter((d) => d.id !== targetDoc.id)]
+              : data.docs;
+
+            const searchDocForToken = (
+              doc: RealDocBundle,
+              token: string
+            ): { ch: RealChapter; sec: RealSection } | null => {
+              const kw = token.toLowerCase();
+              const kwNoSpace = kw.replace(/\s+/g, '');
+              const matchStr = (s?: string) => {
+                if (!s) return false;
+                const low = s.toLowerCase();
+                return low.includes(kw) || (kwNoSpace.length >= 2 && low.replace(/\s+/g, '').includes(kwNoSpace));
+              };
+              // Pass 1: section title or chapter title
+              for (const ch of doc.chapters) {
+                for (const sec of ch.sections) {
+                  if (matchStr(sec.title)) return { ch, sec };
+                }
+                if (matchStr(ch.title) && ch.sections[0]) {
+                  return { ch, sec: ch.sections[0] };
+                }
+              }
+              // Pass 2: section body paragraphs & tables (skips generic TOC/overview if a real section matches)
+              let fallbackOverview: { ch: RealChapter; sec: RealSection } | null = null;
+              for (const ch of doc.chapters) {
+                for (const sec of ch.sections) {
+                  const hit = sec.blocks.some((blk) => {
+                    if (blk.text && matchStr(blk.text)) return true;
+                    if (blk.rows) {
+                      return blk.rows.some((r) => r.some((cell) => matchStr(cell)));
+                    }
+                    return false;
+                  });
+                  if (hit) {
+                    const isOverview = ch.title.includes('总览') || sec.title.includes('总览') || sec.title.includes('导读');
+                    if (!isOverview) return { ch, sec };
+                    if (!fallbackOverview) fallbackOverview = { ch, sec };
+                  }
+                }
+              }
+              return fallbackOverview;
+            };
+
+            outerSearch: for (const doc of docsToSearch) {
+              for (const tok of candidates) {
+                const hit = searchDocForToken(doc, tok);
+                if (hit) {
+                  matchedDoc = doc;
+                  matchedCh = hit.ch;
+                  matchedSec = hit.sec;
+                  matchedToken = tok;
+                  break outerSearch;
                 }
               }
             }
           }
+
+          setActiveDocId(matchedDoc.id);
+          setJumpHighlight(matchedToken);
           if (matchedCh) {
             setActiveChapterId(matchedCh.id);
             setExpandedChapters({ [matchedCh.id]: true });
@@ -214,39 +287,63 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     setPendingBox(null);
   };
 
-  // Full-text search across active document
+  // Full-text search across ALL imported documents in this course (true 全书秒搜)
   const searchMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q || !activeDoc) return [];
-    const results: { chapter: RealChapter; section: RealSection; snippet: string }[] = [];
-    for (const ch of activeDoc.chapters) {
-      for (const sec of ch.sections) {
-        if (sec.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)) {
-          results.push({ chapter: ch, section: sec, snippet: sec.title });
-          continue;
-        }
-        let foundSnippet = '';
-        for (const blk of sec.blocks) {
-          if (blk.text && blk.text.toLowerCase().includes(q)) {
-            foundSnippet = blk.text.slice(0, 90);
-            break;
+    if (!q || !bundle) return [];
+    const results: { doc: RealDocBundle; chapter: RealChapter; section: RealSection; snippet: string }[] = [];
+    // Prioritize current doc first, then search all sibling docs
+    const orderedDocs = activeDoc
+      ? [activeDoc, ...bundle.docs.filter((d) => d.id !== activeDoc.id)]
+      : bundle.docs;
+    for (const doc of orderedDocs) {
+      for (const ch of doc.chapters) {
+        for (const sec of ch.sections) {
+          if (sec.title.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)) {
+            results.push({ doc, chapter: ch, section: sec, snippet: sec.title });
+            if (results.length >= 30) return results;
+            continue;
           }
-          if (blk.rows) {
-            const joined = blk.rows.map((r) => r.join(' ')).join(' ');
-            if (joined.toLowerCase().includes(q)) {
-              const pos = joined.toLowerCase().indexOf(q);
-              foundSnippet = joined.slice(Math.max(0, pos - 20), pos + 70);
+          let foundSnippet = '';
+          for (const blk of sec.blocks) {
+            if (blk.text && blk.text.toLowerCase().includes(q)) {
+              const pos = blk.text.toLowerCase().indexOf(q);
+              foundSnippet = blk.text.slice(Math.max(0, pos - 20), pos + 70);
               break;
             }
+            if (blk.rows) {
+              const joined = blk.rows.map((r) => r.join(' ')).join(' ');
+              if (joined.toLowerCase().includes(q)) {
+                const pos = joined.toLowerCase().indexOf(q);
+                foundSnippet = joined.slice(Math.max(0, pos - 20), pos + 70);
+                break;
+              }
+            }
           }
-        }
-        if (foundSnippet) {
-          results.push({ chapter: ch, section: sec, snippet: foundSnippet });
+          if (foundSnippet) {
+            results.push({ doc, chapter: ch, section: sec, snippet: foundSnippet });
+            if (results.length >= 30) return results;
+          }
         }
       }
     }
-    return results.slice(0, 30);
-  }, [searchQuery, activeDoc]);
+    return results;
+  }, [searchQuery, bundle, activeDoc]);
+
+  // Auto-scroll reader body to the first matching block whenever jumping via initialKeyword
+  useEffect(() => {
+    const targetQuery = (searchQuery.trim() || jumpHighlight.trim()).toLowerCase();
+    if (!targetQuery || !readerRef.current) return;
+    const timer = window.setTimeout(() => {
+      const container = readerRef.current;
+      if (!container) return;
+      const markEl = container.querySelector('mark');
+      if (markEl) {
+        markEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [activeSectionId, activeDocId, jumpHighlight, searchQuery]);
 
   const activeChapter = useMemo(
     () => activeDoc?.chapters.find((c) => c.id === activeChapterId) || activeDoc?.chapters[0] || null,
@@ -439,7 +536,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       {/* Document Source Switcher + Full-Text Instant Search */}
       <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto pr-1 flex-1 min-w-[260px]">
+          <div className="flex flex-wrap items-center gap-1.5 max-h-36 lg:max-h-none overflow-y-auto pr-1 flex-1 min-w-[260px]">
             <span className="text-xs font-semibold text-slate-500 mr-1 flex items-center gap-1">
               <FileText className="w-3.5 h-3.5 text-indigo-600" />
               真实导入文档（{bundle.docs.length}份）：
@@ -494,21 +591,27 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               全书命中 {searchMatches.length} 处（点击秒跳，考前/开卷极速翻找）：
             </div>
             {searchMatches.length === 0 ? (
-              <div className="text-xs text-slate-500">当前文档未命中，试试切换上方另一份文档或换个关键词。</div>
+              <div className="text-xs text-slate-500">本课程全部 {bundle.docs.length} 份宝典均未命中，试试换个更简短的关键词。</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
-                {searchMatches.map((m) => (
+                {searchMatches.map((m, idx) => (
                   <button
-                    key={m.section.id}
+                    key={`${m.doc.id}-${m.section.id}-${idx}`}
                     type="button"
                     onClick={() => {
+                      setActiveDocId(m.doc.id);
                       setActiveChapterId(m.chapter.id);
                       setExpandedChapters((prev) => ({ ...prev, [m.chapter.id]: true }));
                       setActiveSectionId(m.section.id);
                     }}
                     className="text-left p-2 rounded-lg bg-white border border-amber-200/80 hover:border-indigo-400 transition cursor-pointer"
                   >
-                    <div className="text-[11px] font-semibold text-indigo-700 truncate">{m.section.title}</div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                        {m.doc.shortLabel}
+                      </span>
+                      <span className="text-[11px] font-semibold text-indigo-700 truncate">{m.section.title}</span>
+                    </div>
                     <div className="text-[10px] text-slate-500 truncate mt-0.5">
                       <HighlightText text={m.snippet} query={searchQuery} />
                     </div>
@@ -727,7 +830,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         data-block-idx={bIdx}
                         className="text-sm font-bold text-indigo-800 pt-2 border-b border-indigo-100 pb-1"
                       >
-                        <HighlightText text={blk.text} query={searchQuery} />
+                        <HighlightText text={blk.text} query={searchQuery || jumpHighlight} />
                       </h4>
                     );
                   }
@@ -738,7 +841,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         data-block-idx={bIdx}
                         className="text-[13px] leading-relaxed text-slate-700 whitespace-pre-wrap"
                       >
-                        <HighlightText text={blk.text} query={searchQuery} />
+                        <HighlightText text={blk.text} query={searchQuery || jumpHighlight} />
                       </p>
                     );
                   }

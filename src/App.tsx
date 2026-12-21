@@ -243,10 +243,14 @@ export function App() {
   const handleDismissWrong = useCallback((questionId: string) => {
     setWrongBook((prev) => {
       const cur = prev[questionId];
-      if (!cur) return prev;
       return {
         ...prev,
-        [questionId]: { ...cur, dismissed: true },
+        [questionId]: {
+          wrongCount: cur?.wrongCount || 0,
+          lastWrongAt: cur?.lastWrongAt || new Date().toISOString(),
+          masteredAfterWrong: cur?.masteredAfterWrong || false,
+          dismissed: true,
+        },
       };
     });
   }, []);
@@ -282,46 +286,63 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-      {/* Ultra-Clean Single-Row Top Bar (<= 56px) */}
-      <header className="sticky top-0 z-40 h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-5 flex items-center">
-        <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3">
-          {/* Left: Brand + 3-Course Segmented Switcher */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white inline-flex items-center justify-center shadow-2xs">
-                <BookOpen className="w-4 h-4" />
-              </span>
-              <span className="font-bold text-sm text-slate-900 hidden sm:inline">期末复习站</span>
+      {/* Clean Responsive Top Bar — Single row on desktop, non-overlapping 2-row on mobile/tablet */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-5 py-2 lg:py-0 lg:h-14 flex items-center">
+        <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
+          {/* Row 1 (Mobile) / Left (Desktop): Brand + 3-Course Switcher + Mobile AI Button */}
+          <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white inline-flex items-center justify-center shadow-2xs">
+                  <BookOpen className="w-4 h-4" />
+                </span>
+                <span className="font-bold text-sm text-slate-900 hidden sm:inline whitespace-nowrap">期末复习站</span>
+              </div>
+
+              <nav className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 overflow-x-auto">
+                {COURSES.map((c) => {
+                  const active = c.id === courseId;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => handleSwitchCourse(c.id)}
+                      className={`px-2 sm:px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-white text-indigo-700 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {c.name}
+                    </button>
+                  );
+                })}
+              </nav>
             </div>
 
-            <nav className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200">
-              {COURSES.map((c) => {
-                const active = c.id === courseId;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => handleSwitchCourse(c.id)}
-                    className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
-                      active
-                        ? 'bg-white text-indigo-700 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {c.name}
-                  </button>
-                );
-              })}
-            </nav>
+            {/* Compact AI button on mobile/tablet (< lg) so it's always reachable */}
+            <button
+              type="button"
+              onClick={() => setAiModalOpen(true)}
+              className={`lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 whitespace-nowrap ${
+                isAIConfigured(aiConfig)
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+              }`}
+              title="AI 设置"
+            >
+              <Zap className="w-3.5 h-3.5 text-indigo-600" />
+              <span>AI</span>
+            </button>
           </div>
 
-          {/* Center: 4 Clean Main Sections */}
-          <nav className="flex items-center gap-1">
+          {/* Row 2 (Mobile) / Center (Desktop): 4 Clean Main Sections */}
+          <nav className="grid grid-cols-4 lg:flex lg:items-center gap-1 shrink-0">
             {[
-              { id: 'quiz' as MainSection, label: '刷题', icon: <Target className="w-3.5 h-3.5" />, badge: countByCourse[courseId] },
-              { id: 'materials' as MainSection, label: '资料', icon: <BookOpen className="w-3.5 h-3.5" /> },
-              { id: 'videos' as MainSection, label: '视频', icon: <Video className="w-3.5 h-3.5" /> },
-              { id: 'draw' as MainSection, label: '画图', icon: <PenTool className="w-3.5 h-3.5" /> },
+              { id: 'quiz' as MainSection, label: '刷题', icon: <Target className="w-3.5 h-3.5 shrink-0" />, badge: countByCourse[courseId] },
+              { id: 'materials' as MainSection, label: '资料', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+              { id: 'videos' as MainSection, label: '视频', icon: <Video className="w-3.5 h-3.5 shrink-0" /> },
+              { id: 'draw' as MainSection, label: '画图', icon: <PenTool className="w-3.5 h-3.5 shrink-0" /> },
             ].map((tab) => {
               const active = section === tab.id;
               return (
@@ -329,9 +350,9 @@ export function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSection(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      ? 'bg-indigo-600 !text-white shadow-2xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
@@ -339,7 +360,7 @@ export function App() {
                   <span>{tab.label}</span>
                   {tab.badge !== undefined && tab.badge > 0 && (
                     <span
-                      className={`hidden md:inline px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                      className={`hidden xl:inline px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                         active ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'
                       }`}
                     >
@@ -351,11 +372,11 @@ export function App() {
             })}
           </nav>
 
-          {/* Right: Subtle AI Key Button */}
+          {/* Right (Desktop): Subtle AI Key Button */}
           <button
             type="button"
             onClick={() => setAiModalOpen(true)}
-            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 ${
+            className={`hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
               isAIConfigured(aiConfig)
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -384,7 +405,7 @@ export function App() {
               onChangeAnswerMode={setAnswerMode}
               aiConfig={aiConfig}
               onOpenAISettings={() => setAiModalOpen(true)}
-              onUpdateSession={(next) => setExamSession(next)}
+              onUpdateSession={(updater) => setExamSession((prev) => (typeof updater === 'function' ? updater(prev) : updater))}
               onRecordWrong={handleRecordWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
               onPauseAndExit={() => {
@@ -406,6 +427,7 @@ export function App() {
             />
           ) : (
             <CleanQuizStudio
+              key={courseId}
               courseId={courseId}
               courseName={currentCourse.name}
               examBank={examBank}
@@ -440,7 +462,7 @@ export function App() {
                     label: `《${origin.courseName}》${origin.indexLabel} · ${origin.questionLabel}`,
                   });
                 }
-                notify(`已定位至课件第 ${page} 页（点上方绿色返回键可秒回刚才的题）`);
+                notify(`已定位至课件第 ${page} 页（点上方返回键可秒回刚才的题）`);
               }}
               onJumpToGuide={(docId, keyword, origin?: QuizJumpOrigin) => {
                 setActiveGuideDocId(docId);
@@ -466,8 +488,8 @@ export function App() {
           <div className="space-y-3">
             {/* One-Click Return Banner when jumped from Quiz or Draw Studio */}
             {returnContext && (
-              <div className="sticky top-16 z-30 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-4 py-2.5 shadow-md border border-indigo-500">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div className="sticky top-[88px] lg:top-16 z-30 flex items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-3.5 sm:px-4 py-2.5 shadow-md border border-indigo-500">
+                <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -482,7 +504,7 @@ export function App() {
                       }
                       setReturnContext(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     {returnContext.kind === 'quiz' ? '返回刚才的刷题界面' : '返回刚才的画图专题'}
@@ -494,7 +516,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setReturnContext(null)}
-                  className="p-1 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-500/50 cursor-pointer"
+                  className="p-1 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-500/50 cursor-pointer shrink-0"
                   title="关闭返回提示"
                 >
                   <X className="w-4 h-4" />
@@ -555,7 +577,11 @@ export function App() {
                 courseName={currentCourse.name}
                 initialDeckId={activeDeckId}
                 initialPage={activeDeckPage}
-                onJumpToRealGuide={() => setMaterialMode('guides')}
+                onJumpToRealGuide={(chapterKw) => {
+                  setActiveGuideDocId(undefined);
+                  setActiveGuideKeyword(chapterKw || undefined);
+                  setMaterialMode('guides');
+                }}
                 onAddAnnotation={handleAddAnnotation}
                 onNotify={notify}
               />

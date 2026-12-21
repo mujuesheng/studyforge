@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Sparkles,
   Cpu,
@@ -38,6 +38,14 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
   const [testResult, setTestResult] = useState<{ ok: boolean; msg: string } | null>(null);
   const [ollamaModels, setOllamaModels] = useState<string[]>([]);
   const [scanningOllama, setScanningOllama] = useState(false);
+
+  // Always reset draft & test status when reopening modal after Cancel
+  useEffect(() => {
+    if (open) {
+      setDraft(config);
+      setTestResult(null);
+    }
+  }, [open, config]);
 
   if (!open) return null;
 
