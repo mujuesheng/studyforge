@@ -334,9 +334,52 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
               </div>
             )}
 
-            {/* Live Parsed Import Preview + Mode Selector */}
+            {/* Always-Visible Import Mode Selector: Merge vs Overwrite */}
+            <div className="space-y-1.5">
+              <div className="text-[11.5px] font-bold text-slate-700">
+                导入方式选择（二选一）：
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setImportMode('merge')}
+                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    importMode === 'merge'
+                      ? 'bg-indigo-50/70 border-indigo-500 ring-2 ring-indigo-500/15 text-indigo-950'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold">
+                    <GitMerge className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                    合并（推荐）
+                  </div>
+                  <div className="text-[10.5px] text-slate-500 mt-0.5 leading-relaxed">
+                    合并两端的已刷完题目、错题本与批注，不丢失任何一端记录
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportMode('overwrite')}
+                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    importMode === 'overwrite'
+                      ? 'bg-rose-50/70 border-rose-500 ring-2 ring-rose-500/15 text-rose-950'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold">
+                    <RefreshCw className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                    覆盖
+                  </div>
+                  <div className="text-[10.5px] text-slate-500 mt-0.5 leading-relaxed">
+                    直接用导入备份覆盖本机已刷题目、错题本与批注（适合换新设备）
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* Live Parsed Import Preview */}
             {parsedImport && importSummary && (
-              <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-2.5">
+              <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold text-emerald-900">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -367,44 +410,6 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                       暂停检验：{importSummary.pausedExamLabel}
                     </span>
                   )}
-                </div>
-
-                {/* Merge vs Overwrite Choice */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setImportMode('merge')}
-                    className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                      importMode === 'merge'
-                        ? 'bg-white border-indigo-500 ring-2 ring-indigo-500/15 text-indigo-950'
-                        : 'bg-white/60 border-slate-200 text-slate-600 hover:bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 text-xs font-bold">
-                      <GitMerge className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                      智能合并（推荐）
-                    </div>
-                    <div className="text-[10.5px] text-slate-500 mt-0.5">
-                      保留手机与电脑两边已刷记录，错题与批注自动汇总去重
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setImportMode('overwrite')}
-                    className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                      importMode === 'overwrite'
-                        ? 'bg-white border-rose-500 ring-2 ring-rose-500/15 text-rose-950'
-                        : 'bg-white/60 border-slate-200 text-slate-600 hover:bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5 text-xs font-bold">
-                      <RefreshCw className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                      完全覆盖本机
-                    </div>
-                    <div className="text-[10.5px] text-slate-500 mt-0.5">
-                      用导入备份完全替换本机进度与错题本（适合换新设备）
-                    </div>
-                  </button>
                 </div>
               </div>
             )}
