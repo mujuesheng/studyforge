@@ -369,7 +369,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const availableTypes = useMemo(() => {
     const set = new Set<QuestionType>();
     courseQuestions.forEach((q) => set.add(q.type));
-    const order: QuestionType[] = ['单选', '多选', '判断', '综合大题', '简答', '填空'];
+    const order: QuestionType[] = ['单选', '多选', '判断', '填空', '简答', '综合大题'];
     return ['全部' as const, ...order.filter((t) => set.has(t))];
   }, [courseQuestions]);
 
@@ -977,15 +977,35 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             </div>
           </div>
         ) : (
-          /* Subjective Big Problem Workspace */
+          /* Subjective Workspace: Single-line Enter-to-check for 填空, concise outline box for 简答, multi-line for 综合大题 */
           <div className="space-y-3">
-            <textarea
-              rows={4}
-              value={draft}
-              onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
-              placeholder="在此写下你的解题步骤、公式或要点，写完后可对照下方零基础解析或用 AI 批改…"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
-            />
+            {q.type === '填空' ? (
+              <input
+                type="text"
+                value={draft}
+                onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    setRevealedIds((p) => ({ ...p, [q.id]: true }));
+                  }
+                }}
+                placeholder="输入你的填空答案（按 Enter 回车立即核对标准答案与口诀）…"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+              />
+            ) : (
+              <textarea
+                rows={q.type === '简答' ? 3 : 4}
+                value={draft}
+                onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
+                placeholder={
+                  q.type === '简答'
+                    ? '在此默写关键词提纲或分条要点（也可直接点下方「核对参考答案与详解」速背踩分框架）…'
+                    : '在此写下你的解题步骤、公式或要点，写完后可对照下方零基础解析或用 AI 批改…'
+                }
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+              />
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button

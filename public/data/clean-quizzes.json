@@ -35205,6 +35205,4645 @@
           }
         ]
       }
+    },
+    {
+      "id": "os-fb-01",
+      "courseId": "os",
+      "chapter": "第1章 操作系统概述",
+      "knowledgePoint": "OS 四大基本特征",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "操作系统的四大基本特征是并发性、共享性、虚拟性 和 __________。",
+      "correctAnswer": "异步性",
+      "analysis": "【标准填空答案】异步性\n\n【考点速解】\nOS 四大特征为并发、共享、虚拟、异步，其中并发与共享是最基本特征且互为存在条件。",
+      "videoQuery": "操作系统 OS 四大基本特征",
+      "douyinQuery": "操作系统 OS 四大基本特征",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "异步性",
+        "triggers": [
+          "题干关键词定位：OS 四大基本特征"
+        ],
+        "template": "速记口诀：死记四特征：并、共、虚、异（异步性）。",
+        "steps": [
+          "填空直出：异步性",
+          "一句话理由：OS 四大特征为并发、共享、虚拟、异步，其中并发与共享是最基本特征且互为存在条件。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "OS",
+        "guideLabel": "押题全集 · OS 四大基本特征"
+      }
+    },
+    {
+      "id": "os-fb-02",
+      "courseId": "os",
+      "chapter": "第1章 操作系统概述",
+      "knowledgePoint": "机制与策略分离",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "操作系统设计将“提供什么功能（What）”与“怎样决策实现（How）”解耦，这称为 __________ 与 __________ 分离。",
+      "correctAnswer": "机制；策略",
+      "analysis": "【标准填空答案】机制；策略\n\n【考点速解】\n机制稳定不变（如定时器硬件），策略灵活可调（如时间片长短），解耦后极大提高系统灵活性。",
+      "videoQuery": "操作系统 机制与策略分离",
+      "douyinQuery": "操作系统 机制与策略分离",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "机制；策略",
+        "triggers": [
+          "题干关键词定位：机制与策略分离"
+        ],
+        "template": "速记口诀：死记：What = 机制，How = 策略。",
+        "steps": [
+          "填空直出：机制；策略",
+          "一句话理由：机制稳定不变（如定时器硬件），策略灵活可调（如时间片长短），解耦后极大提高系统灵活性。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "机制与策略分离",
+        "guideLabel": "押题全集 · 机制与策略分离"
+      }
+    },
+    {
+      "id": "os-fb-03",
+      "courseId": "os",
+      "chapter": "第3章 进程与线程",
+      "knowledgePoint": "进程组成与模式位",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "进程由程序段、数据段和 __________ 三部分组成；处理器靠 __________ 中的模式位区分用户态与内核态。",
+      "correctAnswer": "进程控制块（PCB）；程序状态字（PSW）",
+      "analysis": "【标准填空答案】进程控制块（PCB）；程序状态字（PSW）\n\n【考点速解】\nPCB 是进程存在的唯一标志；PSW 模式位 0=内核态（管态）、1=用户态（目态）。",
+      "videoQuery": "操作系统 进程组成与模式位",
+      "douyinQuery": "操作系统 进程组成与模式位",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "进程控制块（PCB）；程序状态字（PSW）",
+        "triggers": [
+          "题干关键词定位：进程组成与模式位"
+        ],
+        "template": "速记口诀：死记：唯一标志 PCB，切换模式看 PSW。",
+        "steps": [
+          "填空直出：进程控制块（PCB）；程序状态字（PSW）",
+          "一句话理由：PCB 是进程存在的唯一标志；PSW 模式位 0=内核态（管态）、1=用户态（目态）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "进程组成与模式位",
+        "guideLabel": "押题全集 · 进程组成与模式位"
+      }
+    },
+    {
+      "id": "os-fb-04",
+      "courseId": "os",
+      "chapter": "第3章 进程与线程",
+      "knowledgePoint": "阻塞唤醒与挂起外存",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "处于阻塞态的进程只能自己阻塞自己，但只能被 __________ 唤醒；处于挂起态的进程其映像存放在 __________ 中。",
+      "correctAnswer": "其他进程或操作系统；磁盘（外存）",
+      "analysis": "【标准填空答案】其他进程或操作系统；磁盘（外存）\n\n【考点速解】\n阻塞态进程无法自行运行故必须由他者唤醒；挂起（Suspend）本质是把进程换出到外存对换区。",
+      "videoQuery": "操作系统 阻塞唤醒与挂起外存",
+      "douyinQuery": "操作系统 阻塞唤醒与挂起外存",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "其他进程或操作系统；磁盘（外存）",
+        "triggers": [
+          "题干关键词定位：阻塞唤醒与挂起外存"
+        ],
+        "template": "速记口诀：死记：自己阻塞、他人唤醒；挂起 = 进外存。",
+        "steps": [
+          "填空直出：其他进程或操作系统；磁盘（外存）",
+          "一句话理由：阻塞态进程无法自行运行故必须由他者唤醒；挂起（Suspend）本质是把进程换出到外存对换区。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "阻塞唤醒与挂起外存",
+        "guideLabel": "押题全集 · 阻塞唤醒与挂起外存"
+      }
+    },
+    {
+      "id": "os-fb-05",
+      "courseId": "os",
+      "chapter": "第4章 进程同步",
+      "knowledgePoint": "管道通信三协调",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "管道（Pipe）通信必须提供三项协调能力：互斥、同步和 __________。",
+      "correctAnswer": "确认对方是否存在",
+      "analysis": "【标准填空答案】确认对方是否存在\n\n【考点速解】\n管道本质是内存固定缓冲区，读空阻塞、写满阻塞，且需确认读写两端进程是否存在。",
+      "videoQuery": "操作系统 管道通信三协调",
+      "douyinQuery": "操作系统 管道通信三协调",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "确认对方是否存在",
+        "triggers": [
+          "题干关键词定位：管道通信三协调"
+        ],
+        "template": "速记口诀：死记管道三能力：互斥、同步、确认对方存在。",
+        "steps": [
+          "填空直出：确认对方是否存在",
+          "一句话理由：管道本质是内存固定缓冲区，读空阻塞、写满阻塞，且需确认读写两端进程是否存在。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "管道通信三协调",
+        "guideLabel": "押题全集 · 管道通信三协调"
+      }
+    },
+    {
+      "id": "os-fb-06",
+      "courseId": "os",
+      "chapter": "第4章 进程同步",
+      "knowledgePoint": "管程三组成",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "管程（Monitor）由三部分组成：共享数据结构、建立在该结构上的一组过程以及 __________。",
+      "correctAnswer": "局部数据初始化语句",
+      "analysis": "【标准填空答案】局部数据初始化语句\n\n【考点速解】\n管程把共享变量和对其操作封装在一起，同一时刻仅允许一个进程在管程内执行。",
+      "videoQuery": "操作系统 管程三组成",
+      "douyinQuery": "操作系统 管程三组成",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "局部数据初始化语句",
+        "triggers": [
+          "题干关键词定位：管程三组成"
+        ],
+        "template": "速记口诀：死记管程三件套：共享数据 + 一组过程 + 初始化语句。",
+        "steps": [
+          "填空直出：局部数据初始化语句",
+          "一句话理由：管程把共享变量和对其操作封装在一起，同一时刻仅允许一个进程在管程内执行。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "管程三组成",
+        "guideLabel": "押题全集 · 管程三组成"
+      }
+    },
+    {
+      "id": "os-fb-07",
+      "courseId": "os",
+      "chapter": "第5章 死锁",
+      "knowledgePoint": "死锁检测时间复杂度",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "死锁检测算法对 m 类资源、n 个进程进行一次检测的时间复杂度为 __________。",
+      "correctAnswer": "O(m × n²)",
+      "analysis": "【标准填空答案】O(m × n²)\n\n【考点速解】\n每轮最多扫描 n 个进程，每个进程比较 m 维向量，最多扫描 n 轮，故为 O(m × n²)。",
+      "videoQuery": "操作系统 死锁检测时间复杂度",
+      "douyinQuery": "操作系统 死锁检测时间复杂度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "O(m × n²)",
+        "triggers": [
+          "题干关键词定位：死锁检测时间复杂度"
+        ],
+        "template": "速记口诀：死记复杂度：银行家安全性/死锁检测都是 O(m × n²)。",
+        "steps": [
+          "填空直出：O(m × n²)",
+          "一句话理由：每轮最多扫描 n 个进程，每个进程比较 m 维向量，最多扫描 n 轮，故为 O(m × n²)。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "死锁检测时间复杂度",
+        "guideLabel": "押题全集 · 死锁检测时间复杂度"
+      }
+    },
+    {
+      "id": "os-fb-08",
+      "courseId": "os",
+      "chapter": "第5章 死锁",
+      "knowledgePoint": "无死锁最少设备数",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "某系统有 3 个进程分别需 3、4、5 台同类设备，保证绝不死锁的最小设备数为 __________ 台。",
+      "correctAnswer": "10",
+      "analysis": "【标准填空答案】10\n\n【考点速解】\n最坏情况每个进程各缺 1 台：(3-1)+(4-1)+(5-1) = 9 台会死锁，再加 1 台即 9+1 = 10 台必有一进程能完成。",
+      "videoQuery": "操作系统 无死锁最少设备数",
+      "douyinQuery": "操作系统 无死锁最少设备数",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "10",
+        "triggers": [
+          "题干关键词定位：无死锁最少设备数"
+        ],
+        "template": "速记口诀：万能公式：Σ(需求_i - 1) + 1 = (2+3+4)+1 = 10。",
+        "steps": [
+          "填空直出：10",
+          "一句话理由：最坏情况每个进程各缺 1 台：(3-1)+(4-1)+(5-1) = 9 台会死锁，再加 1 台即 9+1 = 10 台必有一进程能完成。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "无死锁最少设备数",
+        "guideLabel": "押题全集 · 无死锁最少设备数"
+      }
+    },
+    {
+      "id": "os-fb-09",
+      "courseId": "os",
+      "chapter": "第6章 处理器调度",
+      "knowledgePoint": "三级调度层次",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "进程从创建到执行经历的三级调度分别是长程调度（作业调度）、__________ 和短程调度（进程调度）。",
+      "correctAnswer": "中程调度（交换调度）",
+      "analysis": "【标准填空答案】中程调度（交换调度）\n\n【考点速解】\n长程调外存作业入内存、中程做内存⇄外存对换（挂起/激活）、短程分配 CPU 给就绪进程。",
+      "videoQuery": "操作系统 三级调度层次",
+      "douyinQuery": "操作系统 三级调度层次",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "中程调度（交换调度）",
+        "triggers": [
+          "题干关键词定位：三级调度层次"
+        ],
+        "template": "速记口诀：死记三级调度：长程(作业) → 中程(交换) → 短程(进程)。",
+        "steps": [
+          "填空直出：中程调度（交换调度）",
+          "一句话理由：长程调外存作业入内存、中程做内存⇄外存对换（挂起/激活）、短程分配 CPU 给就绪进程。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "三级调度层次",
+        "guideLabel": "押题全集 · 三级调度层次"
+      }
+    },
+    {
+      "id": "os-fb-10",
+      "courseId": "os",
+      "chapter": "第6章 处理器调度",
+      "knowledgePoint": "HRRN 响应比公式",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "最高响应比优先（HRRN）算法的响应比计算公式为 R = __________。",
+      "correctAnswer": "(W + S) / S（或 1 + W / S）",
+      "analysis": "【标准填空答案】(W + S) / S（或 1 + W / S）\n\n【考点速解】\nW 为等待时间，S 为要求服务时间；兼顾短作业（S 小）与防饥饿（W 增大时 R 升高）。",
+      "videoQuery": "操作系统 HRRN 响应比公式",
+      "douyinQuery": "操作系统 HRRN 响应比公式",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "(W + S) / S（或 1 + W / S）",
+        "triggers": [
+          "题干关键词定位：HRRN 响应比公式"
+        ],
+        "template": "速记口诀：死记：R = (等待 + 服务) / 服务 = 1 + W/S。",
+        "steps": [
+          "填空直出：(W + S) / S（或 1 + W / S）",
+          "一句话理由：W 为等待时间，S 为要求服务时间；兼顾短作业（S 小）与防饥饿（W 增大时 R 升高）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "HRRN",
+        "guideLabel": "押题全集 · HRRN 响应比公式"
+      }
+    },
+    {
+      "id": "os-fb-11",
+      "courseId": "os",
+      "chapter": "第6章 处理器调度",
+      "knowledgePoint": "抢占式 EDF 可调度条件",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "周期实时任务周期为 p_i、最大执行时间为 e_i，抢占式最早截止时间优先（EDF）算法可调度的充要条件是 __________。",
+      "correctAnswer": "Σ(e_i / p_i) ≤ 1",
+      "analysis": "【标准填空答案】Σ(e_i / p_i) ≤ 1\n\n【考点速解】\nCPU 总利用率不超过 100% 时，单处理器抢占式 EDF 一定能找到可行调度方案。",
+      "videoQuery": "操作系统 抢占式 EDF 可调度条件",
+      "douyinQuery": "操作系统 抢占式 EDF 可调度条件",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "Σ(e_i / p_i) ≤ 1",
+        "triggers": [
+          "题干关键词定位：抢占式 EDF 可调度条件"
+        ],
+        "template": "速记口诀：死记 EDF 充要条件：Σ(e_i / p_i) ≤ 1。",
+        "steps": [
+          "填空直出：Σ(e_i / p_i) ≤ 1",
+          "一句话理由：CPU 总利用率不超过 100% 时，单处理器抢占式 EDF 一定能找到可行调度方案。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "抢占式",
+        "guideLabel": "押题全集 · 抢占式 EDF 可调度条件"
+      }
+    },
+    {
+      "id": "os-fb-12",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "多级页表访存次数",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "内存分页系统中，若单级页表无快表且不缺页，访问一次内存数据需要访存 __________ 次；k 级页表无快表需访存 __________ 次。",
+      "correctAnswer": "2；k + 1",
+      "analysis": "【标准填空答案】2；k + 1\n\n【考点速解】\n单级页表 1 次查页表 + 1 次读数据 = 2 次；k 级页表查 k 次页表 + 1 次读数据 = k + 1 次。",
+      "videoQuery": "操作系统 多级页表访存次数",
+      "douyinQuery": "操作系统 多级页表访存次数",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "2；k + 1",
+        "triggers": [
+          "题干关键词定位：多级页表访存次数"
+        ],
+        "template": "速记口诀：口诀：无快表访存次数 = 页表级数 + 1。",
+        "steps": [
+          "填空直出：2；k + 1",
+          "一句话理由：单级页表 1 次查页表 + 1 次读数据 = 2 次；k 级页表查 k 次页表 + 1 次读数据 = k + 1 次。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "多级页表访存次数",
+        "guideLabel": "押题全集 · 多级页表访存次数"
+      }
+    },
+    {
+      "id": "os-fb-13",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "位示图空间计算",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "64MB 物理内存、页面大小 4KB，若采用位示图管理空闲块，则位示图占用内存 __________ KB。",
+      "correctAnswer": "2",
+      "analysis": "【标准填空答案】2\n\n【考点速解】\n总块数 = 64MB / 4KB = 16384 块；每块 1 bit ⇒ 16384 / 8 = 2048 B = 2 KB。",
+      "videoQuery": "操作系统 位示图空间计算",
+      "douyinQuery": "操作系统 位示图空间计算",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "2",
+        "triggers": [
+          "题干关键词定位：位示图空间计算"
+        ],
+        "template": "速记口诀：公式：位示图字节数 = (内存总量 ÷ 块大小) ÷ 8。",
+        "steps": [
+          "填空直出：2",
+          "一句话理由：总块数 = 64MB / 4KB = 16384 块；每块 1 bit ⇒ 16384 / 8 = 2048 B = 2 KB。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "位示图空间计算",
+        "guideLabel": "押题全集 · 位示图空间计算"
+      }
+    },
+    {
+      "id": "os-fb-14",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "二级页表页目录项数",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "二级页表系统中，页大小 2¹⁰ B、页表项 2 B，逻辑地址空间 2¹⁶ 页，则页目录表至少含 __________ 个表项。",
+      "correctAnswer": "128（或 2⁷）",
+      "analysis": "【标准填空答案】128（或 2⁷）\n\n【考点速解】\n每页可放 2¹⁰ / 2 = 2⁹ 个二级页表项，故需 2¹⁶ / 2⁹ = 2⁷ = 128 个二级页表，对应 128 个页目录项。",
+      "videoQuery": "操作系统 二级页表页目录项数",
+      "douyinQuery": "操作系统 二级页表页目录项数",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "128（或 2⁷）",
+        "triggers": [
+          "题干关键词定位：二级页表页目录项数"
+        ],
+        "template": "速记口诀：公式：页目录项数 = 总页数 ÷ (页大小 ÷ 页表项大小)。",
+        "steps": [
+          "填空直出：128（或 2⁷）",
+          "一句话理由：每页可放 2¹⁰ / 2 = 2⁹ 个二级页表项，故需 2¹⁶ / 2⁹ = 2⁷ = 128 个二级页表，对应 128 个页目录项。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "二级页表页目录项数",
+        "guideLabel": "押题全集 · 二级页表页目录项数"
+      }
+    },
+    {
+      "id": "os-fb-15",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "48 位逻辑地址页表级数",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "某页式系统逻辑地址空间 48 位，页大小 4KB，页表项 8B，纯页式存储需采用 __________ 级页表，页内偏移占 __________ 位。",
+      "correctAnswer": "4；12",
+      "analysis": "【标准填空答案】4；12\n\n【考点速解】\n4KB = 2¹² B ⇒ 页内偏移 12 位，剩 36 位页号；每页放 4KB/8B = 512 = 2⁹ 项（9位/级），36/9 = 4 级。",
+      "videoQuery": "操作系统 48 位逻辑地址页表级数",
+      "douyinQuery": "操作系统 48 位逻辑地址页表级数",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "4；12",
+        "triggers": [
+          "题干关键词定位：48 位逻辑地址页表级数"
+        ],
+        "template": "速记口诀：口诀：页内 12 位，每级 9 位，(48-12)/9 = 4 级。",
+        "steps": [
+          "填空直出：4；12",
+          "一句话理由：4KB = 2¹² B ⇒ 页内偏移 12 位，剩 36 位页号；每页放 4KB/8B = 512 = 2⁹ 项（9位/级），36/9 = 4 级。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "48",
+        "guideLabel": "押题全集 · 48 位逻辑地址页表级数"
+      }
+    },
+    {
+      "id": "os-fb-16",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "Belady 异常",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "页面走向 4,3,2,1,4,3,5,4,3,2,1,5 采用 FIFO 置换，分配 3 块缺页 9 次，分配 4 块反而缺页 10 次，这种现象称为 __________。",
+      "correctAnswer": "Belady 异常",
+      "analysis": "【标准填空答案】Belady 异常\n\n【考点速解】\nFIFO 不是栈式算法，增加物理块反而可能导致缺页率升高；OPT 和 LRU 绝不会出现 Belady 异常。",
+      "videoQuery": "操作系统 Belady 异常",
+      "douyinQuery": "操作系统 Belady 异常",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "Belady 异常",
+        "triggers": [
+          "题干关键词定位：Belady 异常"
+        ],
+        "template": "速记口诀：死记：FIFO 独有坑 = Belady 异常。",
+        "steps": [
+          "填空直出：Belady 异常",
+          "一句话理由：FIFO 不是栈式算法，增加物理块反而可能导致缺页率升高；OPT 和 LRU 绝不会出现 Belady 异常。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Belady",
+        "guideLabel": "押题全集 · Belady 异常"
+      }
+    },
+    {
+      "id": "os-fb-17",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "常驻集与工作集",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "进程当前实际驻留内存的页面集合称为 __________；过去一段窗口内实际访问的页面集合称为 __________。",
+      "correctAnswer": "常驻集；工作集",
+      "analysis": "【标准填空答案】常驻集；工作集\n\n【考点速解】\n防抖动核心条件是保证每个运行进程的常驻集 ≥ 工作集。",
+      "videoQuery": "操作系统 常驻集与工作集",
+      "douyinQuery": "操作系统 常驻集与工作集",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "常驻集；工作集",
+        "triggers": [
+          "题干关键词定位：常驻集与工作集"
+        ],
+        "template": "速记口诀：死记：当前在内存=常驻集，近期窗口访问=工作集。",
+        "steps": [
+          "填空直出：常驻集；工作集",
+          "一句话理由：防抖动核心条件是保证每个运行进程的常驻集 ≥ 工作集。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "常驻集与工作集",
+        "guideLabel": "押题全集 · 常驻集与工作集"
+      }
+    },
+    {
+      "id": "os-fb-18",
+      "courseId": "os",
+      "chapter": "第9章 I/O 系统",
+      "knowledgePoint": "单缓冲与双缓冲处理周期",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "单缓冲下处理一块数据（读盘 T、搬运 M、计算 C）的周期为 __________；双缓冲下为 __________。",
+      "correctAnswer": "max(C, T) + M；max(C + M, T)",
+      "analysis": "【标准填空答案】max(C, T) + M；max(C + M, T)\n\n【考点速解】\n单缓冲搬运 M 时输入输出均不可并行，故必须外加 M；双缓冲可在填另一块时并行执行 C+M。",
+      "videoQuery": "操作系统 单缓冲与双缓冲处理周期",
+      "douyinQuery": "操作系统 单缓冲与双缓冲处理周期",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "max(C, T) + M；max(C + M, T)",
+        "triggers": [
+          "题干关键词定位：单缓冲与双缓冲处理周期"
+        ],
+        "template": "速记口诀：死记公式：单缓冲 max(C,T)+M；双缓冲 max(C+M,T)。",
+        "steps": [
+          "填空直出：max(C, T) + M；max(C + M, T)",
+          "一句话理由：单缓冲搬运 M 时输入输出均不可并行，故必须外加 M；双缓冲可在填另一块时并行执行 C+M。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "单缓冲与双缓冲处理周期",
+        "guideLabel": "押题全集 · 单缓冲与双缓冲处理周期"
+      }
+    },
+    {
+      "id": "os-fb-19",
+      "courseId": "os",
+      "chapter": "第9章 I/O 系统",
+      "knowledgePoint": "独占设备分配四张表",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "操作系统分配独占设备时，依次查询的四张表为 __________ → DCT → COCT → CHCT。",
+      "correctAnswer": "SDT（系统设备表）",
+      "analysis": "【标准填空答案】SDT（系统设备表）\n\n【考点速解】\n顺序：系统设备表 SDT → 设备控制表 DCT → 控制器控制表 COCT → 通道控制表 CHCT。",
+      "videoQuery": "操作系统 独占设备分配四张表",
+      "douyinQuery": "操作系统 独占设备分配四张表",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "SDT（系统设备表）",
+        "triggers": [
+          "题干关键词定位：独占设备分配四张表"
+        ],
+        "template": "速记口诀：口诀：系(SDT)→设(DCT)→控(COCT)→通(CHCT)。",
+        "steps": [
+          "填空直出：SDT（系统设备表）",
+          "一句话理由：顺序：系统设备表 SDT → 设备控制表 DCT → 控制器控制表 COCT → 通道控制表 CHCT。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "独占设备分配四张表",
+        "guideLabel": "押题全集 · 独占设备分配四张表"
+      }
+    },
+    {
+      "id": "os-fb-20",
+      "courseId": "os",
+      "chapter": "第10章 大容量存储器",
+      "knowledgePoint": "磁盘读写总时间三组成",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "磁盘一次读写总时间由 __________、__________ 和数据传输时间三部分组成。",
+      "correctAnswer": "寻道时间；旋转延迟时间",
+      "analysis": "【标准填空答案】寻道时间；旋转延迟时间\n\n【考点速解】\n寻道（移磁头到柱面）+ 旋转延迟（转半圈到扇区）+ 数据传输时间，其中寻道时间占比最大。",
+      "videoQuery": "操作系统 磁盘读写总时间三组成",
+      "douyinQuery": "操作系统 磁盘读写总时间三组成",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "寻道时间；旋转延迟时间",
+        "triggers": [
+          "题干关键词定位：磁盘读写总时间三组成"
+        ],
+        "template": "速记口诀：死记磁盘时间三段：寻道 + 旋转延迟 + 传输。",
+        "steps": [
+          "填空直出：寻道时间；旋转延迟时间",
+          "一句话理由：寻道（移磁头到柱面）+ 旋转延迟（转半圈到扇区）+ 数据传输时间，其中寻道时间占比最大。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "磁盘读写总时间三组成",
+        "guideLabel": "押题全集 · 磁盘读写总时间三组成"
+      }
+    },
+    {
+      "id": "os-fb-21",
+      "courseId": "os",
+      "chapter": "第10章 大容量存储器",
+      "knowledgePoint": "Legacy 引导流程顺序",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "传统 Legacy 引导流程的正确顺序是：BIOS(POST) → __________ → DPT → PBR → OS 内核。",
+      "correctAnswer": "MBR（主引导记录）",
+      "analysis": "【标准填空答案】MBR（主引导记录）\n\n【考点速解】\nBIOS 自检后加载磁盘 0 柱面 0 磁头 1 扇区的 MBR，解析分区表 DPT 找活动分区 PBR 再加载内核。",
+      "videoQuery": "操作系统 Legacy 引导流程顺序",
+      "douyinQuery": "操作系统 Legacy 引导流程顺序",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "MBR（主引导记录）",
+        "triggers": [
+          "题干关键词定位：Legacy 引导流程顺序"
+        ],
+        "template": "速记口诀：死记顺序：BIOS → MBR → DPT → PBR → OS 内核。",
+        "steps": [
+          "填空直出：MBR（主引导记录）",
+          "一句话理由：BIOS 自检后加载磁盘 0 柱面 0 磁头 1 扇区的 MBR，解析分区表 DPT 找活动分区 PBR 再加载内核。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Legacy",
+        "guideLabel": "押题全集 · Legacy 引导流程顺序"
+      }
+    },
+    {
+      "id": "os-fb-22",
+      "courseId": "os",
+      "chapter": "第10章 大容量存储器",
+      "knowledgePoint": "NAS 与 SAN 访问粒度",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "网络存储架构中，NAS 基于 TCP/IP 提供 __________ 级访问，SAN 基于光纤通道/SCSI 提供 __________ 级访问。",
+      "correctAnswer": "文件；块",
+      "analysis": "【标准填空答案】文件；块\n\n【考点速解】\nNAS 带文件系统走网络文件共享（NFS/SMB），SAN 直接把裸磁盘块映射给主机。",
+      "videoQuery": "操作系统 NAS 与 SAN 访问粒度",
+      "douyinQuery": "操作系统 NAS 与 SAN 访问粒度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "文件；块",
+        "triggers": [
+          "题干关键词定位：NAS 与 SAN 访问粒度"
+        ],
+        "template": "速记口诀：死记：NAS=文件级，SAN=块级。",
+        "steps": [
+          "填空直出：文件；块",
+          "一句话理由：NAS 带文件系统走网络文件共享（NFS/SMB），SAN 直接把裸磁盘块映射给主机。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "NAS",
+        "guideLabel": "押题全集 · NAS 与 SAN 访问粒度"
+      }
+    },
+    {
+      "id": "os-fb-23",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "openEuler 开源与版本周期",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】EulerOS 于 __________ 开源并命名为 openEuler；其 LTS 版本每 __________ 一版、提供 4 年社区支持，创新版本每 __________ 一版、提供 6 个月支持。",
+      "correctAnswer": "2019 年底；2 年；6 个月",
+      "analysis": "【标准填空答案】2019 年底；2 年；6 个月\n\n【考点速解】\nopenEuler 课件 P5/P10 必背数字：2019 年底开源；LTS 2 年发版/4 年支持；创新版 6 月发版/6 月支持。",
+      "videoQuery": "操作系统 openEuler 开源与版本周期",
+      "douyinQuery": "操作系统 openEuler 开源与版本周期",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "2019 年底；2 年；6 个月",
+        "triggers": [
+          "题干关键词定位：openEuler 开源与版本周期"
+        ],
+        "template": "速记口诀：死记数字：2019年底；LTS 2发4支；创新 6发6支。",
+        "steps": [
+          "填空直出：2019 年底；2 年；6 个月",
+          "一句话理由：openEuler 课件 P5/P10 必背数字：2019 年底开源；LTS 2 年发版/4 年支持；创新版 6 月发版/6 月支持。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "openEuler",
+        "guideLabel": "押题全集 · openEuler 开源与版本周期"
+      }
+    },
+    {
+      "id": "os-fb-24",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "Kunpeng 920 64 核与内存",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】Kunpeng 920 基于 ARMv8-64 指令集，封装 3 个 DIE（2 计算 DIE + 1 IO DIE），总计 __________ 核，通过 __________ 总线互联，最大支持 __________ DDR 内存。",
+      "correctAnswer": "64；AMBA；2TB",
+      "analysis": "【标准填空答案】64；AMBA；2TB\n\n【考点速解】\n每计算 DIE 含 8 Cluster × 4 Core = 32 核，2 计算 DIE 共 64 核；8 组 DDR 通道最大支持 2TB。",
+      "videoQuery": "操作系统 Kunpeng 920 64 核与内存",
+      "douyinQuery": "操作系统 Kunpeng 920 64 核与内存",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "64；AMBA；2TB",
+        "triggers": [
+          "题干关键词定位：Kunpeng 920 64 核与内存"
+        ],
+        "template": "速记口诀：死记鲲鹏 920：3 DIE / 64 核 / AMBA 总线 / 2TB。",
+        "steps": [
+          "填空直出：64；AMBA；2TB",
+          "一句话理由：每计算 DIE 含 8 Cluster × 4 Core = 32 核，2 计算 DIE 共 64 核；8 组 DDR 通道最大支持 2TB。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Kunpeng",
+        "guideLabel": "押题全集 · Kunpeng 920 64 核与内存"
+      }
+    },
+    {
+      "id": "os-fb-25",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "Kunpeng 920 Cache 与 MBIGEN",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】Kunpeng 920 的 L1I/L1D Cache 均为 __________，L2 Cache 为 __________（各核独享），L3 Cache 由所有核共享；中断子系统通过 __________ 将外设线中断转为消息中断。",
+      "correctAnswer": "64KB；512KB；MBIGEN",
+      "analysis": "【标准填空答案】64KB；512KB；MBIGEN\n\n【考点速解】\nL1/L2 核内独享，L3 分为 tag 和 data 全核共享；华为 MBIGEN 技术把线中断转化为消息中断。",
+      "videoQuery": "操作系统 Kunpeng 920 Cache 与 MBIGEN",
+      "douyinQuery": "操作系统 Kunpeng 920 Cache 与 MBIGEN",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "64KB；512KB；MBIGEN",
+        "triggers": [
+          "题干关键词定位：Kunpeng 920 Cache 与 MBIGEN"
+        ],
+        "template": "速记口诀：死记：L1=64KB、L2=512KB 独享；MBIGEN 线转消息中断。",
+        "steps": [
+          "填空直出：64KB；512KB；MBIGEN",
+          "一句话理由：L1/L2 核内独享，L3 分为 tag 和 data 全核共享；华为 MBIGEN 技术把线中断转化为消息中断。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Kunpeng",
+        "guideLabel": "押题全集 · Kunpeng 920 Cache 与 MBIGEN"
+      }
+    },
+    {
+      "id": "os-fb-26",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "鲲鹏三种内存屏障指令",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】鲲鹏处理器的三种内存屏障指令为 __________、__________ 和 __________；openEuler 内核将 wmb() 封装为 dsb(st)。",
+      "correctAnswer": "DMB；DSB；ISB",
+      "analysis": "【标准填空答案】DMB；DSB；ISB\n\n【考点速解】\nDMB 数据内存屏障（最轻）、DSB 数据同步屏障（全指令）、ISB 指令同步屏障（冲刷流水线重取指）。",
+      "videoQuery": "操作系统 鲲鹏三种内存屏障指令",
+      "douyinQuery": "操作系统 鲲鹏三种内存屏障指令",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "DMB；DSB；ISB",
+        "triggers": [
+          "题干关键词定位：鲲鹏三种内存屏障指令"
+        ],
+        "template": "速记口诀：死记三屏障：DMB（数据）< DSB（同步）< ISB（指令重取）。",
+        "steps": [
+          "填空直出：DMB；DSB；ISB",
+          "一句话理由：DMB 数据内存屏障（最轻）、DSB 数据同步屏障（全指令）、ISB 指令同步屏障（冲刷流水线重取指）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "鲲鹏三种内存屏障指令",
+        "guideLabel": "押题全集 · 鲲鹏三种内存屏障指令"
+      }
+    },
+    {
+      "id": "os-fb-27",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "强弱内存模型与 kfifo 写屏障",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】x86 强内存模型仅允许 __________ 乱序，ARM 弱内存模型允许全部 4 种乱序；kfifo 入队在 memcpy 后插入 __________ 防止写指针 in 提前更新。",
+      "correctAnswer": "store-load；smp_wmb()",
+      "analysis": "【标准填空答案】store-load；smp_wmb()\n\n【考点速解】\nARM 弱内存模型存在 store-store 乱序风险，kfifo_copy_in() 必须在写完数据后插 smp_wmb() 再改 in。",
+      "videoQuery": "操作系统 强弱内存模型与 kfifo 写屏障",
+      "douyinQuery": "操作系统 强弱内存模型与 kfifo 写屏障",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "store-load；smp_wmb()",
+        "triggers": [
+          "题干关键词定位：强弱内存模型与 kfifo 写屏障"
+        ],
+        "template": "速记口诀：死记：x86 只乱 store-load；kfifo 写数据后加 smp_wmb()。",
+        "steps": [
+          "填空直出：store-load；smp_wmb()",
+          "一句话理由：ARM 弱内存模型存在 store-store 乱序风险，kfifo_copy_in() 必须在写完数据后插 smp_wmb() 再改 in。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "强弱内存模型与",
+        "guideLabel": "押题全集 · 强弱内存模型与 kfifo 写屏障"
+      }
+    },
+    {
+      "id": "os-fb-28",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "openEuler 四大增强特性",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 专项】openEuler 相对通用 Linux 的四大增强为 NUMA aware 多核调度、__________ 插件、__________ 轻量级容器和 A-Tune 智能优化引擎。",
+      "correctAnswer": "KAE（鲲鹏加速引擎）；iSulad",
+      "analysis": "【标准填空答案】KAE（鲲鹏加速引擎）；iSulad\n\n【考点速解】\nopenEuler 课件 P38 原话四大增强：NUMA aware + KAE + iSulad + A-Tune。",
+      "videoQuery": "操作系统 openEuler 四大增强特性",
+      "douyinQuery": "操作系统 openEuler 四大增强特性",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "KAE（鲲鹏加速引擎）；iSulad",
+        "triggers": [
+          "题干关键词定位：openEuler 四大增强特性"
+        ],
+        "template": "速记口诀：死记四增强：NUMA + KAE + iSulad + A-Tune。",
+        "steps": [
+          "填空直出：KAE（鲲鹏加速引擎）；iSulad",
+          "一句话理由：openEuler 课件 P38 原话四大增强：NUMA aware + KAE + iSulad + A-Tune。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "openEuler",
+        "guideLabel": "押题全集 · openEuler 四大增强特性"
+      }
+    },
+    {
+      "id": "os-fb-29",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "openEuler 包管理器 dnf 与 rpm",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 运维】在 openEuler 系统中，默认连接软件仓并能自动解决软件包依赖关系的包管理工具是 __________，而仅管理本地 .rpm 包不能自动解决依赖的工具是 __________。",
+      "correctAnswer": "dnf；rpm",
+      "analysis": "【标准填空答案】dnf；rpm\n\n【考点速解】\ndnf 基于 rpm 构建，能在线解析软件源依赖树；rpm 只能离线安装单个包。",
+      "videoQuery": "操作系统 openEuler 包管理器 dnf 与 rpm",
+      "douyinQuery": "操作系统 openEuler 包管理器 dnf 与 rpm",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "dnf；rpm",
+        "triggers": [
+          "题干关键词定位：openEuler 包管理器 dnf 与 rpm"
+        ],
+        "template": "速记口诀：死记：自动解依赖用 dnf，裸装本地包用 rpm。",
+        "steps": [
+          "填空直出：dnf；rpm",
+          "一句话理由：dnf 基于 rpm 构建，能在线解析软件源依赖树；rpm 只能离线安装单个包。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "openEuler",
+        "guideLabel": "押题全集 · openEuler 包管理器 dnf 与 rpm"
+      }
+    },
+    {
+      "id": "os-fb-30",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "Linux 密码文件 shadow 与权限",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 运维】Linux/openEuler 系统中保存用户加密密码的文件路径是 __________（仅 root 可读）；权限字符串 rwxr-xr-- 对应的八进制数字是 __________。",
+      "correctAnswer": "/etc/shadow；754",
+      "analysis": "【标准填空答案】/etc/shadow；754\n\n【考点速解】\n/etc/passwd 只存占位符 x；r=4, w=2, x=1 ⇒ rwx=7, r-x=5, r--=4。",
+      "videoQuery": "操作系统 Linux 密码文件 shadow 与权限",
+      "douyinQuery": "操作系统 Linux 密码文件 shadow 与权限",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "/etc/shadow；754",
+        "triggers": [
+          "题干关键词定位：Linux 密码文件 shadow 与权限"
+        ],
+        "template": "速记口诀：死记：真密码在 /etc/shadow；r=4 w=2 x=1 ⇒ 754。",
+        "steps": [
+          "填空直出：/etc/shadow；754",
+          "一句话理由：/etc/passwd 只存占位符 x；r=4, w=2, x=1 ⇒ rwx=7, r-x=5, r--=4。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Linux",
+        "guideLabel": "押题全集 · Linux 密码文件 shadow 与权限"
+      }
+    },
+    {
+      "id": "os-fb-31",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "LVM 逻辑卷三层架构",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "【openEuler 运维】Linux 逻辑卷管理（LVM）自底向上的三层结构依次为物理卷（PV）→ __________ → __________。",
+      "correctAnswer": "卷组（VG）；逻辑卷（LV）",
+      "analysis": "【标准填空答案】卷组（VG）；逻辑卷（LV）\n\n【考点速解】\n多块物理卷 PV 汇聚为卷组 VG（由最小单元 PE 组成），再从 VG 灵活切出逻辑卷 LV 挂载使用。",
+      "videoQuery": "操作系统 LVM 逻辑卷三层架构",
+      "douyinQuery": "操作系统 LVM 逻辑卷三层架构",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "卷组（VG）；逻辑卷（LV）",
+        "triggers": [
+          "题干关键词定位：LVM 逻辑卷三层架构"
+        ],
+        "template": "速记口诀：死记 LVM 顺序：PV → VG → LV。",
+        "steps": [
+          "填空直出：卷组（VG）；逻辑卷（LV）",
+          "一句话理由：多块物理卷 PV 汇聚为卷组 VG（由最小单元 PE 组成），再从 VG 灵活切出逻辑卷 LV 挂载使用。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "LVM",
+        "guideLabel": "押题全集 · LVM 逻辑卷三层架构"
+      }
+    },
+    {
+      "id": "os-fb-32",
+      "courseId": "os",
+      "chapter": "第6章 处理器调度",
+      "knowledgePoint": "周转时间与带权周转时间",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "作业的周转时间 T = 完成时间 - __________；带权周转时间 W = 周转时间 ÷ __________。",
+      "correctAnswer": "到达时间（提交时间）；服务时间（运行时间）",
+      "analysis": "【标准填空答案】到达时间（提交时间）；服务时间（运行时间）\n\n【考点速解】\n周转时间含等待+运行，带权周转时间必 ≥ 1，越接近 1 表示调度体验越好。",
+      "videoQuery": "操作系统 周转时间与带权周转时间",
+      "douyinQuery": "操作系统 周转时间与带权周转时间",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "到达时间（提交时间）；服务时间（运行时间）",
+        "triggers": [
+          "题干关键词定位：周转时间与带权周转时间"
+        ],
+        "template": "速记口诀：公式：T = 完成 - 到达；W = T / 服务时间。",
+        "steps": [
+          "填空直出：到达时间（提交时间）；服务时间（运行时间）",
+          "一句话理由：周转时间含等待+运行，带权周转时间必 ≥ 1，越接近 1 表示调度体验越好。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "周转时间与带权周转时间",
+        "guideLabel": "押题全集 · 周转时间与带权周转时间"
+      }
+    },
+    {
+      "id": "os-fb-33",
+      "courseId": "os",
+      "chapter": "第6章 处理器调度",
+      "knowledgePoint": "时间片轮转 RR 退化规律",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "时间片轮转（RR）调度中，若时间片 q 过大（超过最长作业运行时间），RR 会退化为 __________ 算法；若 q 过小，则 __________ 开销剧增。",
+      "correctAnswer": "FCFS（先来先服务）；进程上下文切换",
+      "analysis": "【标准填空答案】FCFS（先来先服务）；进程上下文切换\n\n【考点速解】\n时间片大小需权衡交互响应速度与上下文切换开销。",
+      "videoQuery": "操作系统 时间片轮转 RR 退化规律",
+      "douyinQuery": "操作系统 时间片轮转 RR 退化规律",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "FCFS（先来先服务）；进程上下文切换",
+        "triggers": [
+          "题干关键词定位：时间片轮转 RR 退化规律"
+        ],
+        "template": "速记口诀：口诀：q 太大变 FCFS，q 太小全耗在切换上。",
+        "steps": [
+          "填空直出：FCFS（先来先服务）；进程上下文切换",
+          "一句话理由：时间片大小需权衡交互响应速度与上下文切换开销。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "时间片轮转",
+        "guideLabel": "押题全集 · 时间片轮转 RR 退化规律"
+      }
+    },
+    {
+      "id": "os-fb-34",
+      "courseId": "os",
+      "chapter": "第8章 文件系统",
+      "knowledgePoint": "硬链接与软链接本质区别",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "Linux 文件系统中，与原文件共享同一个索引节点号（inode）且删除原文件后仍可访问的是 __________ 链接；拥有独立 inode 且存放目标路径字符串的是 __________ 链接。",
+      "correctAnswer": "硬；软（符号）",
+      "analysis": "【标准填空答案】硬；软（符号）\n\n【考点速解】\n硬链接增加 inode 引用计数（不能跨文件系统/不能链目录）；软链接类似快捷方式，原文件删了即失效。",
+      "videoQuery": "操作系统 硬链接与软链接本质区别",
+      "douyinQuery": "操作系统 硬链接与软链接本质区别",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "硬；软（符号）",
+        "triggers": [
+          "题干关键词定位：硬链接与软链接本质区别"
+        ],
+        "template": "速记口诀：死记：同 inode = 硬链接；独立 inode 存路径 = 软链接。",
+        "steps": [
+          "填空直出：硬；软（符号）",
+          "一句话理由：硬链接增加 inode 引用计数（不能跨文件系统/不能链目录）；软链接类似快捷方式，原文件删了即失效。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "硬链接与软链接本质区别",
+        "guideLabel": "押题全集 · 硬链接与软链接本质区别"
+      }
+    },
+    {
+      "id": "os-fb-35",
+      "courseId": "os",
+      "chapter": "第4章 进程同步",
+      "knowledgePoint": "信号量物理含义",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末高频填空",
+      "stem": "在整型/记录型信号量中，当信号量 S > 0 时表示 __________；当 S < 0 时，|S| 表示 __________。",
+      "correctAnswer": "当前可用资源数；阻塞队列中等待该资源的进程数",
+      "analysis": "【标准填空答案】当前可用资源数；阻塞队列中等待该资源的进程数\n\n【考点速解】\nP(S) 使 S 减 1，若 S < 0 则阻塞自己；V(S) 使 S 加 1，若 S ≤ 0 则唤醒一个等待进程。",
+      "videoQuery": "操作系统 信号量物理含义",
+      "douyinQuery": "操作系统 信号量物理含义",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "当前可用资源数；阻塞队列中等待该资源的进程数",
+        "triggers": [
+          "题干关键词定位：信号量物理含义"
+        ],
+        "template": "速记口诀：口诀：正数剩资源，负数排长队（|S| 人在等）。",
+        "steps": [
+          "填空直出：当前可用资源数；阻塞队列中等待该资源的进程数",
+          "一句话理由：P(S) 使 S 减 1，若 S < 0 则阻塞自己；V(S) 使 S 加 1，若 S ≤ 0 则唤醒一个等待进程。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "信号量物理含义",
+        "guideLabel": "押题全集 · 信号量物理含义"
+      }
+    },
+    {
+      "id": "os-sa-01",
+      "courseId": "os",
+      "chapter": "第2章 操作系统结构",
+      "knowledgePoint": "系统调用与 API 的区别联系",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "系统调用函数与 API 函数有什么区别与联系？程序员为何更倾向于使用 API？",
+      "correctAnswer": "1. 联系：API（如 POSIX、Win32）是对底层服务的封装，通常在内部调用一个或多个真正的系统调用。\n2. 区别：① 系统调用运行在内核态且必经模式切换，部分纯计算 API（如 abs()）在用户态即可完成；② 系统调用高度依赖具体硬件/OS，API 屏蔽底层细节。\n3. 选用 API 原因：① 可移植性强（遵循统一 API 的代码可跨平台编译）；② 易用性高（隐藏繁琐底层寄存器与系统调用号细节）。",
+      "analysis": "【满分踩点背诵版】\n1. 联系：API（如 POSIX、Win32）是对底层服务的封装，通常在内部调用一个或多个真正的系统调用。\n2. 区别：① 系统调用运行在内核态且必经模式切换，部分纯计算 API（如 abs()）在用户态即可完成；② 系统调用高度依赖具体硬件/OS，API 屏蔽底层细节。\n3. 选用 API 原因：① 可移植性强（遵循统一 API 的代码可跨平台编译）；② 易用性高（隐藏繁琐底层寄存器与系统调用号细节）。",
+      "videoQuery": "操作系统 系统调用与 API 的区别联系 简答题精讲",
+      "douyinQuery": "操作系统 系统调用与 API 的区别联系",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 联系：API 封装并调用一个或多个底层系统调用\n• 区别：系统调用必入内核态且依赖硬件；部分 API 纯用户态执行\n• 选 API 两大原因：可移植性强（跨平台）+ 易用性高（屏蔽系统调用号细节）",
+        "triggers": [
+          "看到「系统调用与 API 的区别联系」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：联系（封装调用） → 区别（运行态 + 依赖性） → 选用理由（可移植 + 易用）",
+        "steps": [
+          "联系：API 封装并调用一个或多个底层系统调用",
+          "区别：系统调用必入内核态且依赖硬件；部分 API 纯用户态执行",
+          "选 API 两大原因：可移植性强（跨平台）+ 易用性高（屏蔽系统调用号细节）"
+        ],
+        "watchout": "【注意】不是所有 API 都会触发系统调用（如数学计算、字符串处理 API 全程在用户态完成）。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "系统调用与",
+        "guideLabel": "精讲宝典 · 系统调用与 API 的区别联系"
+      }
+    },
+    {
+      "id": "os-sa-02",
+      "courseId": "os",
+      "chapter": "第2章 操作系统结构",
+      "knowledgePoint": "微内核结构及优缺点",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "什么是微内核结构？它有哪些优点和缺点？",
+      "correctAnswer": "1. 定义：仅将最基本的 3 项功能（低级存储管理、进程间通信 IPC、I/O 和中断管理）保留在内核态，将文件服务、网络服务、驱动等移至用户态作为独立服务进程，通过 IPC 通信。\n2. 优点：内核极小、接口清晰、高可靠性与安全性（单个用户态服务崩溃不拖垮内核）、易维护与分布式扩展。\n3. 缺点：服务间交互须经微内核 IPC，频繁在用户态与内核态间切换，性能开销偏大。",
+      "analysis": "【满分踩点背诵版】\n1. 定义：仅将最基本的 3 项功能（低级存储管理、进程间通信 IPC、I/O 和中断管理）保留在内核态，将文件服务、网络服务、驱动等移至用户态作为独立服务进程，通过 IPC 通信。\n2. 优点：内核极小、接口清晰、高可靠性与安全性（单个用户态服务崩溃不拖垮内核）、易维护与分布式扩展。\n3. 缺点：服务间交互须经微内核 IPC，频繁在用户态与内核态间切换，性能开销偏大。",
+      "videoQuery": "操作系统 微内核结构及优缺点 简答题精讲",
+      "douyinQuery": "操作系统 微内核结构及优缺点",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 核心保留3项：低级存储、IPC、I/O与中断管理；文件/网络/驱动全移用户态\n• 优点：高可靠高安全（单服务崩不挂内核）、易扩展与分布式移植\n• 缺点：消息传递频繁 IPC 与态切换，性能开销大",
+        "triggers": [
+          "看到「微内核结构及优缺点」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：定义（内核仅留3项+其余移用户态+IPC） → 优点（安全可靠易扩展） → 缺点（IPC 切换开销大）",
+        "steps": [
+          "核心保留3项：低级存储、IPC、I/O与中断管理；文件/网络/驱动全移用户态",
+          "优点：高可靠高安全（单服务崩不挂内核）、易扩展与分布式移植",
+          "缺点：消息传递频繁 IPC 与态切换，性能开销大"
+        ],
+        "watchout": "【注意】对比宏内核（Linux）：宏内核性能高但耦合重，微内核安全易扩但 IPC 开销大。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "微内核结构及优缺点",
+        "guideLabel": "精讲宝典 · 微内核结构及优缺点"
+      }
+    },
+    {
+      "id": "os-sa-03",
+      "courseId": "os",
+      "chapter": "第3章 进程与线程",
+      "knowledgePoint": "进程与线程核心区别及切换开销",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述进程与线程的核心区别，并说明为何同进程线程切换开销远小于进程切换。",
+      "correctAnswer": "1. 核心区别：① 进程是资源分配的基本单位，线程是 CPU 独立调度的基本单位；② 进程拥有独立地址空间和文件资源，线程仅独享 PC、寄存器和私有栈，共享所属进程资源；③ 进程隔离更安全，线程通信与并发更高效（但单线程崩溃拖垮全进程）。\n2. 切换开销差异原因：同进程线程切换共享同一地址空间，仅需保存/恢复少量寄存器和栈指针；进程切换还必须更换页表基址寄存器（切换地址空间）、刷新 Cache 与快表 TLB，开销大得多。",
+      "analysis": "【满分踩点背诵版】\n1. 核心区别：① 进程是资源分配的基本单位，线程是 CPU 独立调度的基本单位；② 进程拥有独立地址空间和文件资源，线程仅独享 PC、寄存器和私有栈，共享所属进程资源；③ 进程隔离更安全，线程通信与并发更高效（但单线程崩溃拖垮全进程）。\n2. 切换开销差异原因：同进程线程切换共享同一地址空间，仅需保存/恢复少量寄存器和栈指针；进程切换还必须更换页表基址寄存器（切换地址空间）、刷新 Cache 与快表 TLB，开销大得多。",
+      "videoQuery": "操作系统 进程与线程核心区别及切换开销 简答题精讲",
+      "douyinQuery": "操作系统 进程与线程核心区别及切换开销",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 单位区别：进程 = 资源分配基本单位；线程 = CPU 独立调度基本单位\n• 资源区别：进程独立地址空间；线程共享进程空间，仅独享 PC + 寄存器 + 私有栈\n• 切换开销：同进程线程不换页表、不刷 TLB/Cache；进程切换必换页表基址并刷新 TLB",
+        "triggers": [
+          "看到「进程与线程核心区别及切换开销」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：三大区别（基本单位 + 资源独享/共享 + 隔离/通信） → 切换开销原因（地址空间/页表/TLB）",
+        "steps": [
+          "单位区别：进程 = 资源分配基本单位；线程 = CPU 独立调度基本单位",
+          "资源区别：进程独立地址空间；线程共享进程空间，仅独享 PC + 寄存器 + 私有栈",
+          "切换开销：同进程线程不换页表、不刷 TLB/Cache；进程切换必换页表基址并刷新 TLB"
+        ],
+        "watchout": "【注意】答切换开销必须点出「页表切换」和「刷新快表 TLB / Cache」两个踩分词！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "进程与线程核心区别及切换开销",
+        "guideLabel": "精讲宝典 · 进程与线程核心区别及切换开销"
+      }
+    },
+    {
+      "id": "os-sa-04",
+      "courseId": "os",
+      "chapter": "第3章 进程与线程",
+      "knowledgePoint": "用户级线程 ULT 与内核级线程 KLT 对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "比较用户级线程（ULT）与内核级线程（KLT）的优缺点。",
+      "correctAnswer": "1. 用户级线程（ULT）：由用户态线程库管理，内核不可见。\n• 优点：切换不入内核态极快、可自定义调度算法、跨 OS 兼容。\n• 缺点：单线程执行阻塞系统调用会导致整个进程阻塞，且无法调度到多核 CPU 真并行。\n2. 内核级线程（KLT）：由内核维护管理。\n• 优点：单线程阻塞不影响同进程其他线程、支持多核真正并行、多线程进程获更多时间片。\n• 缺点：创建与切换均须陷入内核态，系统开销较大。",
+      "analysis": "【满分踩点背诵版】\n1. 用户级线程（ULT）：由用户态线程库管理，内核不可见。\n• 优点：切换不入内核态极快、可自定义调度算法、跨 OS 兼容。\n• 缺点：单线程执行阻塞系统调用会导致整个进程阻塞，且无法调度到多核 CPU 真并行。\n2. 内核级线程（KLT）：由内核维护管理。\n• 优点：单线程阻塞不影响同进程其他线程、支持多核真正并行、多线程进程获更多时间片。\n• 缺点：创建与切换均须陷入内核态，系统开销较大。",
+      "videoQuery": "操作系统 用户级线程 ULT 与内核级线程 KLT 对比 简答题精讲",
+      "douyinQuery": "操作系统 用户级线程 ULT 与内核级线程 KLT 对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• ULT：用户线程库管、内核不可见；优=切换快/自定义调度/跨OS；缺=一阻塞全阻塞、无法多核并行\n• KLT：内核直接管；优=单阻塞不影响他线程、真多核并行；缺=创建切换均入内核态开销大",
+        "triggers": [
+          "看到「用户级线程 ULT 与内核级线程 KLT 对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：ULT（管理方 + 3优点 + 2缺点） ↔ KLT（管理方 + 3优点 + 1缺点）",
+        "steps": [
+          "ULT：用户线程库管、内核不可见；优=切换快/自定义调度/跨OS；缺=一阻塞全阻塞、无法多核并行",
+          "KLT：内核直接管；优=单阻塞不影响他线程、真多核并行；缺=创建切换均入内核态开销大"
+        ],
+        "watchout": "【注意】记住两者完全互补：ULT 快但怕阻塞、不能多核并行；KLT 支持多核但切换开销大。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "用户级线程",
+        "guideLabel": "精讲宝典 · 用户级线程 ULT 与内核级线程 KLT 对比"
+      }
+    },
+    {
+      "id": "os-sa-05",
+      "courseId": "os",
+      "chapter": "第4章 进程同步",
+      "knowledgePoint": "临界区互斥三条件与禁用中断局限",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "临界区互斥必须满足哪三个条件？为什么“禁用中断”不适用于多处理器系统？",
+      "correctAnswer": "1. 三大条件：① 互斥（忙则等待，同一时刻至多一个进程在临界区）；② 有限等待（防饥饿）；③ 空闲让进（临界区空闲时立即允许请求进程进入）。\n2. 禁用中断局限：① 关中断使单 CPU 丧失中断响应与调度能力，代价极高且不可交由用户态；② 在多处理器系统中，关闭某一颗 CPU 的中断无法阻止另一颗 CPU 上的进程同时进入临界区，互斥失效。",
+      "analysis": "【满分踩点背诵版】\n1. 三大条件：① 互斥（忙则等待，同一时刻至多一个进程在临界区）；② 有限等待（防饥饿）；③ 空闲让进（临界区空闲时立即允许请求进程进入）。\n2. 禁用中断局限：① 关中断使单 CPU 丧失中断响应与调度能力，代价极高且不可交由用户态；② 在多处理器系统中，关闭某一颗 CPU 的中断无法阻止另一颗 CPU 上的进程同时进入临界区，互斥失效。",
+      "videoQuery": "操作系统 临界区互斥三条件与禁用中断局限 简答题精讲",
+      "douyinQuery": "操作系统 临界区互斥三条件与禁用中断局限",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 三大条件：互斥（忙则等待）、空闲让进、有限等待（防饥饿）\n• 关中断局限①：单核下丧失时钟/外设中断响应与调度能力\n• 关中断局限②：多核系统关 CPU0 中断管不住 CPU1，两核仍可同时进临界区",
+        "triggers": [
+          "看到「临界区互斥三条件与禁用中断局限」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：三大原则（互斥 + 空闲让进 + 有限等待） → 关中断 2 大硬伤（单核失响应 + 多核互斥失效）",
+        "steps": [
+          "三大条件：互斥（忙则等待）、空闲让进、有限等待（防饥饿）",
+          "关中断局限①：单核下丧失时钟/外设中断响应与调度能力",
+          "关中断局限②：多核系统关 CPU0 中断管不住 CPU1，两核仍可同时进临界区"
+        ],
+        "watchout": "【注意】补充常考第四条「让权等待」（进不去就释放 CPU，避免忙等）写上更稳！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "临界区互斥三条件与禁用中断局限",
+        "guideLabel": "精讲宝典 · 临界区互斥三条件与禁用中断局限"
+      }
+    },
+    {
+      "id": "os-sa-06",
+      "courseId": "os",
+      "chapter": "第5章 死锁",
+      "knowledgePoint": "死锁四必要条件与三大处理策略",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述产生死锁的四个必要条件，并简述处理死锁的三大类策略。",
+      "correctAnswer": "1. 四个必要条件：① 互斥（资源独占）；② 占有并等待（持旧申新）；③ 不可抢占（非自愿释放）；④ 循环等待（资源等待成环）。\n2. 三大类处理策略：① 死锁预防与避免（预防通过破坏四条件之一实现；避免在分配前用银行家算法确保系统处于安全状态）；② 死锁检测与恢复（允许死锁发生，定期检测后通过撤销进程或剥夺资源解除）；③ 忽略/鸵鸟策略（如通用 Linux/Windows 权衡代价后不专门处理）。",
+      "analysis": "【满分踩点背诵版】\n1. 四个必要条件：① 互斥（资源独占）；② 占有并等待（持旧申新）；③ 不可抢占（非自愿释放）；④ 循环等待（资源等待成环）。\n2. 三大类处理策略：① 死锁预防与避免（预防通过破坏四条件之一实现；避免在分配前用银行家算法确保系统处于安全状态）；② 死锁检测与恢复（允许死锁发生，定期检测后通过撤销进程或剥夺资源解除）；③ 忽略/鸵鸟策略（如通用 Linux/Windows 权衡代价后不专门处理）。",
+      "videoQuery": "操作系统 死锁四必要条件与三大处理策略 简答题精讲",
+      "douyinQuery": "操作系统 死锁四必要条件与三大处理策略",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 四条件口诀「互占不环」：互斥、占有并等待、不可抢占、循环等待\n• 策略① 预防（静态破四条件）与避免（动态银行家算法保安全状态）\n• 策略② 检测与恢复（撤销进程/剥夺资源）；策略③ 鸵鸟策略（忽略）",
+        "triggers": [
+          "看到「死锁四必要条件与三大处理策略」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：四必要条件（互、占、不、环） → 三类策略（预防/避免 + 检测/恢复 + 鸵鸟忽略）",
+        "steps": [
+          "四条件口诀「互占不环」：互斥、占有并等待、不可抢占、循环等待",
+          "策略① 预防（静态破四条件）与避免（动态银行家算法保安全状态）",
+          "策略② 检测与恢复（撤销进程/剥夺资源）；策略③ 鸵鸟策略（忽略）"
+        ],
+        "watchout": "【注意】四条件缺一不可，破坏任意一条即可预防死锁（最常用破坏「循环等待」= 资源有序分配法）。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "死锁四必要条件与三大处理策略",
+        "guideLabel": "精讲宝典 · 死锁四必要条件与三大处理策略"
+      }
+    },
+    {
+      "id": "os-sa-07",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "缺页中断 6 步标准处理过程",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述缺页中断的 6 步标准处理过程。",
+      "correctAnswer": "查页表发现驻留位为 0 引发缺页中断后：\n① 若内存有空闲页帧 f 则直接分配并转第 ④ 步，否则转第 ② 步；\n② 用页面置换算法选出被淘汰页帧 f（对应逻辑页 q），若其修改位 M=1（脏页）须先写回外存；\n③ 修改 q 的页表项，置驻留位为 0；\n④ 从外存将目标页 p 调入物理页帧 f；\n⑤ 修改 p 的页表项，置驻留位为 1、物理帧号为 f；\n⑥ 返回并重新执行被中断的那条指令。",
+      "analysis": "【满分踩点背诵版】\n查页表发现驻留位为 0 引发缺页中断后：\n① 若内存有空闲页帧 f 则直接分配并转第 ④ 步，否则转第 ② 步；\n② 用页面置换算法选出被淘汰页帧 f（对应逻辑页 q），若其修改位 M=1（脏页）须先写回外存；\n③ 修改 q 的页表项，置驻留位为 0；\n④ 从外存将目标页 p 调入物理页帧 f；\n⑤ 修改 p 的页表项，置驻留位为 1、物理帧号为 f；\n⑥ 返回并重新执行被中断的那条指令。",
+      "videoQuery": "操作系统 缺页中断 6 步标准处理过程 简答题精讲",
+      "douyinQuery": "操作系统 缺页中断 6 步标准处理过程",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• ① 找空闲帧（有则跳④）；② 无空闲则按置换算法淘汰页 q，若脏页(M=1)先写回外存\n• ③ 置 q 驻留位=0；④ 从外存读入目标页 p 到帧 f\n• ⑤ 改 p 页表（驻留位=1，帧号=f）；⑥ 中断返回并重新执行原指令",
+        "triggers": [
+          "看到「缺页中断 6 步标准处理过程」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：查空闲帧 → 淘汰脏页写回 → 改旧页表 → 调入新页 → 改新页表 → 重执指令",
+        "steps": [
+          "① 找空闲帧（有则跳④）；② 无空闲则按置换算法淘汰页 q，若脏页(M=1)先写回外存",
+          "③ 置 q 驻留位=0；④ 从外存读入目标页 p 到帧 f",
+          "⑤ 改 p 页表（驻留位=1，帧号=f）；⑥ 中断返回并重新执行原指令"
+        ],
+        "watchout": "【注意】缺页中断属于内中断（异常），一条指令执行期间可能发生多次，且返回后是「重新执行被中断指令」而非下一条！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "缺页中断",
+        "guideLabel": "精讲宝典 · 缺页中断 6 步标准处理过程"
+      }
+    },
+    {
+      "id": "os-sa-08",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "系统抖动原因与解决方法",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "什么是系统抖动（颠簸）？产生原因是什么？有哪些解决方法？",
+      "correctAnswer": "1. 定义：分配给进程的物理页帧太少（常驻集 < 工作集），导致刚换出的页很快又被访问，系统绝大部分时间耗费在频繁缺页换页上，CPU 利用率急剧下降。\n2. 两大原因：① 分配给进程的物理页帧数过少（多道程序度过高）；② 页面置换算法选择不当。\n3. 两大对策：① 工作集策略（当所有进程工作集总和 > 物理总帧数时挂起部分进程降低并发度）；② 缺页率（PFF）策略（缺页率超上限增配页帧，低于下限回收页帧）。",
+      "analysis": "【满分踩点背诵版】\n1. 定义：分配给进程的物理页帧太少（常驻集 < 工作集），导致刚换出的页很快又被访问，系统绝大部分时间耗费在频繁缺页换页上，CPU 利用率急剧下降。\n2. 两大原因：① 分配给进程的物理页帧数过少（多道程序度过高）；② 页面置换算法选择不当。\n3. 两大对策：① 工作集策略（当所有进程工作集总和 > 物理总帧数时挂起部分进程降低并发度）；② 缺页率（PFF）策略（缺页率超上限增配页帧，低于下限回收页帧）。",
+      "videoQuery": "操作系统 系统抖动原因与解决方法 简答题精讲",
+      "douyinQuery": "操作系统 系统抖动原因与解决方法",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 定义：常驻集 < 工作集，页面频繁换入换出，CPU 利用率急剧暴跌\n• 原因：多道程序度过高导致单进程页帧太少；页面置换算法不当\n• 对策：工作集模型（超总帧数则挂起部分进程）+ 缺页率 PFF 动态增减页帧",
+        "triggers": [
+          "看到「系统抖动原因与解决方法」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：定义（频繁换页致 CPU 骤降） → 2 原因（帧少并发高 + 算法差） → 2 对策（工作集 + 缺页率控制）",
+        "steps": [
+          "定义：常驻集 < 工作集，页面频繁换入换出，CPU 利用率急剧暴跌",
+          "原因：多道程序度过高导致单进程页帧太少；页面置换算法不当",
+          "对策：工作集模型（超总帧数则挂起部分进程）+ 缺页率 PFF 动态增减页帧"
+        ],
+        "watchout": "【注意】增加物理块/降低多道并发度能治抖动；换更快的磁盘（对换区）不能根治抖动！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "系统抖动原因与解决方法",
+        "guideLabel": "精讲宝典 · 系统抖动原因与解决方法"
+      }
+    },
+    {
+      "id": "os-sa-09",
+      "courseId": "os",
+      "chapter": "第8章 文件系统",
+      "knowledgePoint": "隐式链接与显式链接 FAT 对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述文件物理结构中隐式链接与显式链接（FAT）的优缺点对比。",
+      "correctAnswer": "1. 隐式链接：每块指针存于物理块尾部。\n• 优点：无外部碎片、文件动态扩充容易。\n• 缺点：不支持随机访问（必须从头顺链读盘）、指针占用盘块空间、单块损坏导致后链全部丢失。\n2. 显式链接（FAT）：将所有块指针集中抽离到常驻内存的 FAT 文件分配表中。\n• 优点：无外部碎片、易扩充，且在内存查 FAT 表 0 读盘即可定位第 i 块，直接支持随机访问。\n• 缺点：整张 FAT 表须常驻内存，大容量磁盘占用内存较多。",
+      "analysis": "【满分踩点背诵版】\n1. 隐式链接：每块指针存于物理块尾部。\n• 优点：无外部碎片、文件动态扩充容易。\n• 缺点：不支持随机访问（必须从头顺链读盘）、指针占用盘块空间、单块损坏导致后链全部丢失。\n2. 显式链接（FAT）：将所有块指针集中抽离到常驻内存的 FAT 文件分配表中。\n• 优点：无外部碎片、易扩充，且在内存查 FAT 表 0 读盘即可定位第 i 块，直接支持随机访问。\n• 缺点：整张 FAT 表须常驻内存，大容量磁盘占用内存较多。",
+      "videoQuery": "操作系统 隐式链接与显式链接 FAT 对比 简答题精讲",
+      "douyinQuery": "操作系统 隐式链接与显式链接 FAT 对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 隐式链接：指针藏盘块尾；优=无外碎片/易扩充；缺=不能随机访问、可靠性差\n• 显式 FAT：指针集中进内存 FAT 表；优=内存查表支持随机访问、无外碎片；缺=大盘 FAT 占内存大",
+        "triggers": [
+          "看到「隐式链接与显式链接 FAT 对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：隐式链接（块尾指针：优/缺） ↔ 显式 FAT（常驻内存表：优/缺）",
+        "steps": [
+          "隐式链接：指针藏盘块尾；优=无外碎片/易扩充；缺=不能随机访问、可靠性差",
+          "显式 FAT：指针集中进内存 FAT 表；优=内存查表支持随机访问、无外碎片；缺=大盘 FAT 占内存大"
+        ],
+        "watchout": "【注意】FAT 常驻内存，所以找文件第 k 块只需在内存顺表跳 k 次，磁盘 I/O 只需 1 次！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "隐式链接与显式链接",
+        "guideLabel": "精讲宝典 · 隐式链接与显式链接 FAT 对比"
+      }
+    },
+    {
+      "id": "os-sa-10",
+      "courseId": "os",
+      "chapter": "第9章 I/O 系统",
+      "knowledgePoint": "SPOOLing 假脱机技术组成与原理",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "什么是 SPOOLing（假脱机）技术？它由哪四部分组成？如何实现独占设备共享？",
+      "correctAnswer": "1. 定义：通过软件在高速磁盘上模拟脱机输入/输出，将物理上的慢速独占设备虚拟成多台逻辑上的共享设备。\n2. 四部分组成：磁盘上的输入井、输出井，内存中的输入缓冲区、输出缓冲区（辅以输入/输出管理进程）。\n3. 共享原理：多进程并发申请打印时，OS 为各自在磁盘输出井建文件并高速写入即返回，进程继续运行；后台输出进程再按队列依次送物理打印机打印，实现以空间换时间。",
+      "analysis": "【满分踩点背诵版】\n1. 定义：通过软件在高速磁盘上模拟脱机输入/输出，将物理上的慢速独占设备虚拟成多台逻辑上的共享设备。\n2. 四部分组成：磁盘上的输入井、输出井，内存中的输入缓冲区、输出缓冲区（辅以输入/输出管理进程）。\n3. 共享原理：多进程并发申请打印时，OS 为各自在磁盘输出井建文件并高速写入即返回，进程继续运行；后台输出进程再按队列依次送物理打印机打印，实现以空间换时间。",
+      "videoQuery": "操作系统 SPOOLing 假脱机技术组成与原理 简答题精讲",
+      "douyinQuery": "操作系统 SPOOLing 假脱机技术组成与原理",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 本质：用高速磁盘模拟脱机，把慢速独占设备改造成逻辑共享设备（空间换时间）\n• 四部分：磁盘输入井/输出井 + 内存输入/输出缓冲区（+ 预输入/缓输出进程）\n• 共享打印：进程写入输出井即返回不阻塞，后台进程排队送打印机",
+        "triggers": [
+          "看到「SPOOLing 假脱机技术组成与原理」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：定义（磁盘模拟脱机、独占变共享） → 四部分（两井两缓） → 共享打印原理（高速写井+后台排队打）",
+        "steps": [
+          "本质：用高速磁盘模拟脱机，把慢速独占设备改造成逻辑共享设备（空间换时间）",
+          "四部分：磁盘输入井/输出井 + 内存输入/输出缓冲区（+ 预输入/缓输出进程）",
+          "共享打印：进程写入输出井即返回不阻塞，后台进程排队送打印机"
+        ],
+        "watchout": "【注意】SPOOLing 必须依赖高速随机外存（磁盘）与多道程序技术支撑。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "SPOOLing",
+        "guideLabel": "精讲宝典 · SPOOLing 假脱机技术组成与原理"
+      }
+    },
+    {
+      "id": "os-sa-11",
+      "courseId": "os",
+      "chapter": "第9章 I/O 系统",
+      "knowledgePoint": "设备独立性及其实现机制",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "什么是设备独立性（设备无关性）？操作系统如何实现它？",
+      "correctAnswer": "1. 定义：应用程序在编程时独立于具体使用的物理设备型号，增强系统可扩展性与适应性。\n2. 实现方法：引入逻辑设备名（用户可见可改）与物理设备名（系统固定），在设备独立性软件层维护逻辑设备表（LUT，含逻辑设备名、物理设备名、驱动入口），运行时由 OS 将逻辑设备名动态映射为具体空闲物理设备及驱动入口。",
+      "analysis": "【满分踩点背诵版】\n1. 定义：应用程序在编程时独立于具体使用的物理设备型号，增强系统可扩展性与适应性。\n2. 实现方法：引入逻辑设备名（用户可见可改）与物理设备名（系统固定），在设备独立性软件层维护逻辑设备表（LUT，含逻辑设备名、物理设备名、驱动入口），运行时由 OS 将逻辑设备名动态映射为具体空闲物理设备及驱动入口。",
+      "videoQuery": "操作系统 设备独立性及其实现机制 简答题精讲",
+      "douyinQuery": "操作系统 设备独立性及其实现机制",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 定义：用户程序只用抽象逻辑设备名，不绑定具体物理设备型号\n• 实现核心：设备独立性软件层维护逻辑设备表 LUT（逻辑名 → 物理名 → 驱动入口）\n• 价值：方便设备替换、I/O 重定向与提升系统扩展性",
+        "triggers": [
+          "看到「设备独立性及其实现机制」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：定义（编程独立于物理设备） → 实现（逻辑名/物理名 + LUT 逻辑设备表动态映射）",
+        "steps": [
+          "定义：用户程序只用抽象逻辑设备名，不绑定具体物理设备型号",
+          "实现核心：设备独立性软件层维护逻辑设备表 LUT（逻辑名 → 物理名 → 驱动入口）",
+          "价值：方便设备替换、I/O 重定向与提升系统扩展性"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "设备独立性及其实现机制",
+        "guideLabel": "精讲宝典 · 设备独立性及其实现机制"
+      }
+    },
+    {
+      "id": "os-sa-12",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "Kunpeng 920 64核、三级Cache与MBIGEN",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "【openEuler 专项】简述 Kunpeng 920 处理器的物理架构层级（如何构成 64 核）、三级 Cache 归属特点及中断子系统的 MBIGEN 技术。",
+      "correctAnswer": "1. 物理层级与 64 核：基于 ARMv8-64 指令集；SoC 封装 3 个 DIE（2 个计算 DIE + 1 个 IO DIE），每个计算 DIE 含 8 个 Cluster，每个 Cluster 含 4 个 Core ⇒ 总核数 = 4 × 8 × 2 = 64 核，片内经 AMBA 总线互联，2 计算 DIE 共 8 组 DDR4 通道最大支持 2TB 内存。\n2. 三级 Cache：L1 指令/数据 Cache 各 64KB、L2 Cache 512KB（不分指令数据），L1 与 L2 由各 Core 独享；L3 Cache 分为 tag 和 data 两部分，由所有 Core 共享。\n3. MBIGEN 技术：中断子系统兼容 ARM GIC，华为通过 MBIGEN（Message Based Interrupt Generator）将外设传统的线中断转化为消息中断，提高多核中断分发效率。",
+      "analysis": "【满分踩点背诵版】\n1. 物理层级与 64 核：基于 ARMv8-64 指令集；SoC 封装 3 个 DIE（2 个计算 DIE + 1 个 IO DIE），每个计算 DIE 含 8 个 Cluster，每个 Cluster 含 4 个 Core ⇒ 总核数 = 4 × 8 × 2 = 64 核，片内经 AMBA 总线互联，2 计算 DIE 共 8 组 DDR4 通道最大支持 2TB 内存。\n2. 三级 Cache：L1 指令/数据 Cache 各 64KB、L2 Cache 512KB（不分指令数据），L1 与 L2 由各 Core 独享；L3 Cache 分为 tag 和 data 两部分，由所有 Core 共享。\n3. MBIGEN 技术：中断子系统兼容 ARM GIC，华为通过 MBIGEN（Message Based Interrupt Generator）将外设传统的线中断转化为消息中断，提高多核中断分发效率。",
+      "videoQuery": "操作系统 Kunpeng 920 64核、三级Cache与MBIGEN 简答题精讲",
+      "douyinQuery": "操作系统 Kunpeng 920 64核、三级Cache与MBIGEN",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 64 核构成：ARMv8-64，3 DIE（2计算+1 IO），2 × 8 Cluster × 4 Core = 64 核，AMBA 互联，2TB 内存\n• 三级 Cache：L1I/L1D 各 64KB、L2 512KB 核独享；L3（tag+data）全核共享\n• MBIGEN：兼容 GIC，将外设传统线中断转化为消息中断",
+        "triggers": [
+          "看到「Kunpeng 920 64核、三级Cache与MBIGEN」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：物理层级（3 DIE / 2×8×4=64核 / AMBA / 2TB） → 三级 Cache（L1/L2独享，L3共享） → MBIGEN（线转消息）",
+        "steps": [
+          "64 核构成：ARMv8-64，3 DIE（2计算+1 IO），2 × 8 Cluster × 4 Core = 64 核，AMBA 互联，2TB 内存",
+          "三级 Cache：L1I/L1D 各 64KB、L2 512KB 核独享；L3（tag+data）全核共享",
+          "MBIGEN：兼容 GIC，将外设传统线中断转化为消息中断"
+        ],
+        "watchout": "【注意】IO DIE 不含计算核！别误算成 3 × 32 = 96 核。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "Kunpeng",
+        "guideLabel": "精讲宝典 · Kunpeng 920 64核、三级Cache与MBIGEN"
+      }
+    },
+    {
+      "id": "os-sa-13",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "鲲鹏 DMB/DSB/ISB 与 x86→ARM 内存屏障",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "【openEuler 专项】比较鲲鹏处理器 DMB、DSB、ISB 三种内存屏障指令的区别，并解释为何 x86 并发代码移植到 ARM 平台常需显式添加内存屏障。",
+      "correctAnswer": "1. 三指令区别：① DMB（数据内存屏障）：仅保证屏障前后内存访问有序，非访存指令仍可乱序，开销最小；② DSB（数据同步屏障）：更严格，保证屏障前所有指令执行完毕才继续，性能开销大于 DMB；③ ISB（指令同步屏障）：保证之前指令完成且之后指令须重新从 Cache/Memory 取指，常用于异常、异常返回及更改系统配置寄存器。\n2. 移植原因：x86 属强内存顺序模型，硬件保证 load-load、store-store、load-store 顺序，仅允许 store-load 乱序；ARM 属弱内存顺序模型，允许全部 4 种访存组合乱序。原 x86 代码隐式依赖硬件有序性未加屏障，移植到 ARM 后易因乱序引发数据错乱（如 kfifo 先更新写指针再写数据），必须显式添加内存屏障。",
+      "analysis": "【满分踩点背诵版】\n1. 三指令区别：① DMB（数据内存屏障）：仅保证屏障前后内存访问有序，非访存指令仍可乱序，开销最小；② DSB（数据同步屏障）：更严格，保证屏障前所有指令执行完毕才继续，性能开销大于 DMB；③ ISB（指令同步屏障）：保证之前指令完成且之后指令须重新从 Cache/Memory 取指，常用于异常、异常返回及更改系统配置寄存器。\n2. 移植原因：x86 属强内存顺序模型，硬件保证 load-load、store-store、load-store 顺序，仅允许 store-load 乱序；ARM 属弱内存顺序模型，允许全部 4 种访存组合乱序。原 x86 代码隐式依赖硬件有序性未加屏障，移植到 ARM 后易因乱序引发数据错乱（如 kfifo 先更新写指针再写数据），必须显式添加内存屏障。",
+      "videoQuery": "操作系统 鲲鹏 DMB/DSB/ISB 与 x86→ARM 内存屏障 简答题精讲",
+      "douyinQuery": "操作系统 鲲鹏 DMB/DSB/ISB 与 x86→ARM 内存屏障",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• DMB 管前后访存（开销最小）；DSB 管前面所有指令；ISB 冲流水线重新取指（异常/改系统寄存器）\n• x86 强模型只乱 store-load；ARM 弱模型 4 种访存全可乱序\n• 移植原因：x86 隐式依赖硬件有序性，移到 ARM 必须显式加 smp_wmb()/smp_rmb() 防乱序",
+        "triggers": [
+          "看到「鲲鹏 DMB/DSB/ISB 与 x86→ARM 内存屏障」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：DMB/DSB/ISB 逐级严格对比 → x86 强模型 vs ARM 弱模型 → 移植不加屏障致乱序脏数据",
+        "steps": [
+          "DMB 管前后访存（开销最小）；DSB 管前面所有指令；ISB 冲流水线重新取指（异常/改系统寄存器）",
+          "x86 强模型只乱 store-load；ARM 弱模型 4 种访存全可乱序",
+          "移植原因：x86 隐式依赖硬件有序性，移到 ARM 必须显式加 smp_wmb()/smp_rmb() 防乱序"
+        ],
+        "watchout": "【注意】举 openEuler kfifo_copy_in() 末尾插 smp_wmb() 为例直接加分！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "鲲鹏",
+        "guideLabel": "精讲宝典 · 鲲鹏 DMB/DSB/ISB 与 x86→ARM 内存屏障"
+      }
+    },
+    {
+      "id": "os-sa-14",
+      "courseId": "os",
+      "chapter": "第1章 openEuler 专项",
+      "knowledgePoint": "openEuler 版本周期与四大增强",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "【openEuler 专项】简述 openEuler 的版本生命周期，以及 openEuler 相对通用 Linux 操作系统的四大增强特性。",
+      "correctAnswer": "1. 版本生命周期：按「年份.月份」命名；LTS 长期支持版每 2 年发布一版、提供 4 年社区支持；创新版每 6 个月发布一版、提供 6 个月社区支持。\n2. 四大增强特性：① 多核调度：提供 NUMA aware 解决方案，提升多核调度性能；② 软硬件协同：提供 KAE（鲲鹏加速引擎）插件，使能硬件加速；③ 轻量级虚拟化：提供 iSulad 轻量级容器全场景方案；④ 智能优化引擎：提供 A-Tune 智能性能调优引擎。",
+      "analysis": "【满分踩点背诵版】\n1. 版本生命周期：按「年份.月份」命名；LTS 长期支持版每 2 年发布一版、提供 4 年社区支持；创新版每 6 个月发布一版、提供 6 个月社区支持。\n2. 四大增强特性：① 多核调度：提供 NUMA aware 解决方案，提升多核调度性能；② 软硬件协同：提供 KAE（鲲鹏加速引擎）插件，使能硬件加速；③ 轻量级虚拟化：提供 iSulad 轻量级容器全场景方案；④ 智能优化引擎：提供 A-Tune 智能性能调优引擎。",
+      "videoQuery": "操作系统 openEuler 版本周期与四大增强 简答题精讲",
+      "douyinQuery": "操作系统 openEuler 版本周期与四大增强",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 生命周期：LTS 2 年一版/4 年支持；创新版 6 个月一版/6 个月支持\n• 四大增强：① NUMA aware 多核调度；② KAE 鲲鹏加速引擎；③ iSulad 轻量容器；④ A-Tune 智能调优",
+        "triggers": [
+          "看到「openEuler 版本周期与四大增强」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：版本周期（LTS 2发4支 + 创新 6发6支） → 四大增强（NUMA / KAE / iSulad / A-Tune）",
+        "steps": [
+          "生命周期：LTS 2 年一版/4 年支持；创新版 6 个月一版/6 个月支持",
+          "四大增强：① NUMA aware 多核调度；② KAE 鲲鹏加速引擎；③ iSulad 轻量容器；④ A-Tune 智能调优"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-openeuler",
+        "guideKeyword": "openEuler",
+        "guideLabel": "精讲宝典 · openEuler 版本周期与四大增强"
+      }
+    },
+    {
+      "id": "os-sa-15",
+      "courseId": "os",
+      "chapter": "第3章 进程与线程",
+      "knowledgePoint": "进程五状态与七状态转换（含挂起）",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述进程五状态（创建/就绪/运行/阻塞/终止）与七状态（引入就绪挂起/阻塞挂起）之间的主要转换触发条件，并指出一条绝对禁止画出的错误连线。",
+      "correctAnswer": "1. 五状态核心转换：① 创建→就绪（资源分配完毕）；② 就绪→运行（短程调度选中）；③ 运行→就绪（时间片用完或高优先级抢占）；④ 运行→阻塞（请求 I/O 或等待事件/P 操作资源不足）；⑤ 阻塞→就绪（等待事件完成/I/O 结束被唤醒）；⑥ 运行→终止（正常结束或异常撤销）。\n2. 七状态挂起扩展：内存紧张或调试需要时，就绪/运行→就绪挂起、阻塞→阻塞挂起（换出外存）；阻塞挂起事件完成后→就绪挂起；内存充裕激活后→就绪/阻塞。\n3. 绝对禁线：严禁画「阻塞态 → 运行态」（阻塞唤醒后必须先回就绪态排队等待调度！）。",
+      "analysis": "【满分踩点背诵版】\n1. 五状态核心转换：① 创建→就绪（资源分配完毕）；② 就绪→运行（短程调度选中）；③ 运行→就绪（时间片用完或高优先级抢占）；④ 运行→阻塞（请求 I/O 或等待事件/P 操作资源不足）；⑤ 阻塞→就绪（等待事件完成/I/O 结束被唤醒）；⑥ 运行→终止（正常结束或异常撤销）。\n2. 七状态挂起扩展：内存紧张或调试需要时，就绪/运行→就绪挂起、阻塞→阻塞挂起（换出外存）；阻塞挂起事件完成后→就绪挂起；内存充裕激活后→就绪/阻塞。\n3. 绝对禁线：严禁画「阻塞态 → 运行态」（阻塞唤醒后必须先回就绪态排队等待调度！）。",
+      "videoQuery": "操作系统 进程五状态与七状态转换（含挂起） 简答题精讲",
+      "douyinQuery": "操作系统 进程五状态与七状态转换（含挂起）",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 运行→就绪：时间片到/抢占；运行→阻塞：等 I/O 或资源；阻塞→就绪：事件完成被唤醒\n• 挂起本质：换出到外存释放内存（就绪挂起/阻塞挂起）；激活=换回内存\n• 致命禁线：绝不存在「阻塞态 → 运行态」，必须经就绪态！",
+        "triggers": [
+          "看到「进程五状态与七状态转换（含挂起）」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：五状态 6 转换 → 七状态挂起/激活（内存⇄外存） → 红线（绝无阻塞→运行）",
+        "steps": [
+          "运行→就绪：时间片到/抢占；运行→阻塞：等 I/O 或资源；阻塞→就绪：事件完成被唤醒",
+          "挂起本质：换出到外存释放内存（就绪挂起/阻塞挂起）；激活=换回内存",
+          "致命禁线：绝不存在「阻塞态 → 运行态」，必须经就绪态！"
+        ],
+        "watchout": "【注意】挂起与阻塞的区别：阻塞在内存等事件，挂起在外存等激活。"
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "进程五状态与七状态转换（含挂起）",
+        "guideLabel": "精讲宝典 · 进程五状态与七状态转换（含挂起）"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/os/f3ba594beb2a.png",
+          "caption": "图 1 进程五状态与七状态（含外存挂起区）标准转换图"
+        }
+      ]
+    },
+    {
+      "id": "os-sa-16",
+      "courseId": "os",
+      "chapter": "第4章 进程同步",
+      "knowledgePoint": "信号量与管程的对比及条件变量特点",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述信号量机制与管程机制在解决同步互斥问题上的优缺点对比，并说明管程中条件变量 wait/signal 与信号量 P/V 的核心区别。",
+      "correctAnswer": "1. 信号量 vs 管程：① 信号量把 P/V 分散写在各个进程代码中，顺序稍写反（如先 P(mutex) 后 P(empty)）极易引发死锁，调试维护困难；② 管程把共享数据结构和访问过程封装成独立模块，编译器自动保证同一时刻至多一个进程进入管程，天然互斥且结构清晰。\n2. 条件变量 vs 信号量：① 信号量自带整型计数器，V 操作即使无等待进程也会让值 +1（记忆效应）；② 管程条件变量不带计数器，c.wait() 必无条件阻塞当前进程并释放管程锁，c.signal() 若当前无等待进程则直接为空操作（不累积）。",
+      "analysis": "【满分踩点背诵版】\n1. 信号量 vs 管程：① 信号量把 P/V 分散写在各个进程代码中，顺序稍写反（如先 P(mutex) 后 P(empty)）极易引发死锁，调试维护困难；② 管程把共享数据结构和访问过程封装成独立模块，编译器自动保证同一时刻至多一个进程进入管程，天然互斥且结构清晰。\n2. 条件变量 vs 信号量：① 信号量自带整型计数器，V 操作即使无等待进程也会让值 +1（记忆效应）；② 管程条件变量不带计数器，c.wait() 必无条件阻塞当前进程并释放管程锁，c.signal() 若当前无等待进程则直接为空操作（不累积）。",
+      "videoQuery": "操作系统 信号量与管程的对比及条件变量特点 简答题精讲",
+      "douyinQuery": "操作系统 信号量与管程的对比及条件变量特点",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 信号量缺点：P/V 分散在各进程，易漏写或顺序写反致死锁\n• 管程优点：封装共享数据+操作过程，编译器保证互斥进入\n• 核心区别：信号量带计数器有记忆；条件变量无计数器，wait 必阻塞，无等待时 signal 为空操作",
+        "triggers": [
+          "看到「信号量与管程的对比及条件变量特点」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：信号量缺点（分散易死锁） ↔ 管程优点（封装自动互斥） → 条件变量 vs 信号量（有无计数器）",
+        "steps": [
+          "信号量缺点：P/V 分散在各进程，易漏写或顺序写反致死锁",
+          "管程优点：封装共享数据+操作过程，编译器保证互斥进入",
+          "核心区别：信号量带计数器有记忆；条件变量无计数器，wait 必阻塞，无等待时 signal 为空操作"
+        ],
+        "watchout": "【注意】管程同一时刻只能有 1 个进程在内部活跃！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "信号量与管程的对比及条件变量特点",
+        "guideLabel": "精讲宝典 · 信号量与管程的对比及条件变量特点"
+      }
+    },
+    {
+      "id": "os-sa-17",
+      "courseId": "os",
+      "chapter": "第5章 死锁",
+      "knowledgePoint": "安全状态、不安全状态与死锁的逻辑关系",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述死锁预防与死锁避免（银行家算法）的区别，并辨析“安全状态、不安全状态与死锁状态”三者的逻辑包含关系。",
+      "correctAnswer": "1. 预防 vs 避免：① 死锁预防是静态保守策略，通过强制约束破坏四个必要条件之一（如资源有序分配破坏循环等待），实现简单但资源利用率低；② 死锁避免是动态策略，系统在每次响应资源请求前用银行家算法试探分配并检查是否存在安全序列，安全才分配，资源利用率更高但需预知各进程最大需求 Max。\n2. 三态逻辑关系：① 安全状态一定不会发生死锁；② 死锁状态一定属于不安全状态（死锁 ⊂ 不安全状态）；③ 但进入不安全状态并不必然发生死锁（只是失去了保证不死锁的承诺，若后续进程提前释放资源仍可安全运行）。",
+      "analysis": "【满分踩点背诵版】\n1. 预防 vs 避免：① 死锁预防是静态保守策略，通过强制约束破坏四个必要条件之一（如资源有序分配破坏循环等待），实现简单但资源利用率低；② 死锁避免是动态策略，系统在每次响应资源请求前用银行家算法试探分配并检查是否存在安全序列，安全才分配，资源利用率更高但需预知各进程最大需求 Max。\n2. 三态逻辑关系：① 安全状态一定不会发生死锁；② 死锁状态一定属于不安全状态（死锁 ⊂ 不安全状态）；③ 但进入不安全状态并不必然发生死锁（只是失去了保证不死锁的承诺，若后续进程提前释放资源仍可安全运行）。",
+      "videoQuery": "操作系统 安全状态、不安全状态与死锁的逻辑关系 简答题精讲",
+      "douyinQuery": "操作系统 安全状态、不安全状态与死锁的逻辑关系",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 预防=静态破四条件之一（利用率低）；避免=动态银行家试探保安全序列（需预知 Max）\n• 关系①：安全状态 ⇒ 绝对无死锁\n• 关系②：死锁是不安全状态的真子集（不安全未必立刻死锁）",
+        "triggers": [
+          "看到「安全状态、不安全状态与死锁的逻辑关系」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：预防（静态破条件） ↔ 避免（动态银行家） → 三态关系（安全无死锁；死锁⊂不安全；不安全≠必死锁）",
+        "steps": [
+          "预防=静态破四条件之一（利用率低）；避免=动态银行家试探保安全序列（需预知 Max）",
+          "关系①：安全状态 ⇒ 绝对无死锁",
+          "关系②：死锁是不安全状态的真子集（不安全未必立刻死锁）"
+        ],
+        "watchout": "【注意】简答/判断最高频坑：「系统处于不安全状态就一定会死锁」—— 错！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "安全状态、不安全状态与死锁的逻辑关系",
+        "guideLabel": "精讲宝典 · 安全状态、不安全状态与死锁的逻辑关系"
+      }
+    },
+    {
+      "id": "os-sa-18",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "分页、分段与段页式存储管理对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "对比分页、分段与段页式三种非连续内存管理方式的核心区别（从逻辑意义、大小、碎片类型与地址维度分析）。",
+      "correctAnswer": "1. 分页存储：面向物理内存管理，页大小固定且由系统决定，对用户透明；地址是一维的（逻辑地址自动拆页号+页内偏移）；无外部碎片，仅最后一页存在内部碎片。\n2. 分段存储：面向用户逻辑模块（主程序/子程序/数据段），段长不固定由程序决定；地址是二维的（段号 s + 段内偏移 d）；无内部碎片，但存在外部碎片，便于按逻辑实现信息共享与保护。\n3. 段页式存储：先按逻辑分段、再把每段分页；兼具分段共享保护与分页消除外碎片的优点，但地址转换需查段表+页表（无快表需访存 3 次）。",
+      "analysis": "【满分踩点背诵版】\n1. 分页存储：面向物理内存管理，页大小固定且由系统决定，对用户透明；地址是一维的（逻辑地址自动拆页号+页内偏移）；无外部碎片，仅最后一页存在内部碎片。\n2. 分段存储：面向用户逻辑模块（主程序/子程序/数据段），段长不固定由程序决定；地址是二维的（段号 s + 段内偏移 d）；无内部碎片，但存在外部碎片，便于按逻辑实现信息共享与保护。\n3. 段页式存储：先按逻辑分段、再把每段分页；兼具分段共享保护与分页消除外碎片的优点，但地址转换需查段表+页表（无快表需访存 3 次）。",
+      "videoQuery": "操作系统 分页、分段与段页式存储管理对比 简答题精讲",
+      "douyinQuery": "操作系统 分页、分段与段页式存储管理对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 分页：物理划分、定长、一维地址、仅内碎片、对用户透明\n• 分段：逻辑划分、变长、二维地址(s,d)、仅外碎片、便于共享与保护\n• 段页式：先分段再分页，兼顾共享与无外碎片，无快表需 3 次访存",
+        "triggers": [
+          "看到「分页、分段与段页式存储管理对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：分页（定长/一维/内碎片） ↔ 分段（变长/二维/外碎片/易共享） ↔ 段页式（优缺点折中）",
+        "steps": [
+          "分页：物理划分、定长、一维地址、仅内碎片、对用户透明",
+          "分段：逻辑划分、变长、二维地址(s,d)、仅外碎片、便于共享与保护",
+          "段页式：先分段再分页，兼顾共享与无外碎片，无快表需 3 次访存"
+        ],
+        "watchout": "【注意】分页产生内部碎片，分段产生外部碎片，千万别记反！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "分页、分段与段页式存储管理对比",
+        "guideLabel": "精讲宝典 · 分页、分段与段页式存储管理对比"
+      }
+    },
+    {
+      "id": "os-sa-19",
+      "courseId": "os",
+      "chapter": "第7章 内存管理",
+      "knowledgePoint": "局部性原理与虚拟存储器三大特征",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述程序访问的局部性原理（时间局部性与空间局部性），以及虚拟存储器的三大基本特征。",
+      "correctAnswer": "1. 局部性原理（虚拟内存可行的理论基石）：① 时间局部性：某条指令或数据被访问后，不久的将来很可能再次被访问（如循环体、累加变量）；② 空间局部性：某内存单元被访问后，其附近地址的单元不久后也很可能被访问（如顺序执行指令、遍历数组）。\n2. 虚拟存储器三大特征：① 多次性（作业无需一次全部装入，可分多次按需调入内存）；② 对换性（作业运行期间允许在内存与外存间动态换入换出）；③ 虚拟性（从逻辑上扩充内存容量，使用户看到的内存远大于物理内存）。",
+      "analysis": "【满分踩点背诵版】\n1. 局部性原理（虚拟内存可行的理论基石）：① 时间局部性：某条指令或数据被访问后，不久的将来很可能再次被访问（如循环体、累加变量）；② 空间局部性：某内存单元被访问后，其附近地址的单元不久后也很可能被访问（如顺序执行指令、遍历数组）。\n2. 虚拟存储器三大特征：① 多次性（作业无需一次全部装入，可分多次按需调入内存）；② 对换性（作业运行期间允许在内存与外存间动态换入换出）；③ 虚拟性（从逻辑上扩充内存容量，使用户看到的内存远大于物理内存）。",
+      "videoQuery": "操作系统 局部性原理与虚拟存储器三大特征 简答题精讲",
+      "douyinQuery": "操作系统 局部性原理与虚拟存储器三大特征",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 时间局部性：刚用过很快再用（循环）；空间局部性：刚用过旁边也要用（数组遍历）\n• 虚存三特征：多次性（分批装入）、对换性（动态换入换出）、虚拟性（逻辑扩容）\n• 实现基础：请求分页/请求分段 + 硬件页表/缺页中断 + 足够外存对换区",
+        "triggers": [
+          "看到「局部性原理与虚拟存储器三大特征」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：局部性两维度（时间+空间+举例） → 虚存三特征（多次性 + 对换性 + 虚拟性）",
+        "steps": [
+          "时间局部性：刚用过很快再用（循环）；空间局部性：刚用过旁边也要用（数组遍历）",
+          "虚存三特征：多次性（分批装入）、对换性（动态换入换出）、虚拟性（逻辑扩容）",
+          "实现基础：请求分页/请求分段 + 硬件页表/缺页中断 + 足够外存对换区"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "局部性原理与虚拟存储器三大特征",
+        "guideLabel": "精讲宝典 · 局部性原理与虚拟存储器三大特征"
+      }
+    },
+    {
+      "id": "os-sa-20",
+      "courseId": "os",
+      "chapter": "第9章 I/O 系统",
+      "knowledgePoint": "程序查询、中断驱动与 DMA 方式对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "期末必背简答",
+      "stem": "简述程序直接控制、中断驱动与 DMA 三种 I/O 控制方式在 CPU 干预频率、数据传输单位和适用设备上的核心区别。",
+      "correctAnswer": "1. 程序直接控制（轮询）：CPU 不断轮询状态寄存器等待就绪，传输单位为字/字节，CPU 与外设串行工作、利用率极低。\n2. 中断驱动方式：外设准备好后发中断通知 CPU，传输单位仍为字/字节，CPU 仅在每字传输时介入，适合键盘、鼠标等低速字符设备。\n3. DMA（直接内存访问）方式：引入 DMA 控制器直接建立外设与内存的高速通路，传输单位为「数据块」，CPU 仅在块传输开始（初始化参数）和结束（块完成中断）时干预，大幅减轻 CPU 负担，适合磁盘、网卡等高速块设备。",
+      "analysis": "【满分踩点背诵版】\n1. 程序直接控制（轮询）：CPU 不断轮询状态寄存器等待就绪，传输单位为字/字节，CPU 与外设串行工作、利用率极低。\n2. 中断驱动方式：外设准备好后发中断通知 CPU，传输单位仍为字/字节，CPU 仅在每字传输时介入，适合键盘、鼠标等低速字符设备。\n3. DMA（直接内存访问）方式：引入 DMA 控制器直接建立外设与内存的高速通路，传输单位为「数据块」，CPU 仅在块传输开始（初始化参数）和结束（块完成中断）时干预，大幅减轻 CPU 负担，适合磁盘、网卡等高速块设备。",
+      "videoQuery": "操作系统 程序查询、中断驱动与 DMA 方式对比 简答题精讲",
+      "douyinQuery": "操作系统 程序查询、中断驱动与 DMA 方式对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 程序轮询：按字传输，CPU 死等外设，利用率极低\n• 中断驱动：按字传输，每字中断一次 CPU，适合低速设备\n• DMA：按「数据块」传输，DMA 控制器直接搬运内存，CPU 仅首尾干预，适合高速块设备",
+        "triggers": [
+          "看到「程序查询、中断驱动与 DMA 方式对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：轮询（字/CPU忙等） → 中断（字/每字中断） → DMA（块/仅首尾干预）",
+        "steps": [
+          "程序轮询：按字传输，CPU 死等外设，利用率极低",
+          "中断驱动：按字传输，每字中断一次 CPU，适合低速设备",
+          "DMA：按「数据块」传输，DMA 控制器直接搬运内存，CPU 仅首尾干预，适合高速块设备"
+        ],
+        "watchout": "【注意】DMA 仍需窃取内存总线周期（周期挪用），但无需 CPU 执行搬运指令！"
+      },
+      "sourceRef": {
+        "guideDocId": "os-full",
+        "guideKeyword": "程序查询、中断驱动与",
+        "guideLabel": "精讲宝典 · 程序查询、中断驱动与 DMA 方式对比"
+      }
+    },
+    {
+      "id": "cn-fb-01",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "协议三要素",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "网络协议主要由三个核心要素组成，分别是语法、语义和 __________。",
+      "correctAnswer": "同步（或时序）",
+      "analysis": "【标准填空答案】同步（或时序）\n\n【考点速解】\n语法定数据格式、语义定控制动作、同步（时序）定事件发生顺序与速度匹配。",
+      "videoQuery": "计算机网络 协议三要素",
+      "douyinQuery": "计算机网络 协议三要素",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "同步（或时序）",
+        "triggers": [
+          "题干关键词定位：协议三要素"
+        ],
+        "template": "速记口诀：死记三要素：语法、语义、同步（时序）。",
+        "steps": [
+          "填空直出：同步（或时序）",
+          "一句话理由：语法定数据格式、语义定控制动作、同步（时序）定事件发生顺序与速度匹配。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "协议三要素",
+        "guideLabel": "考纲全攻略 · 协议三要素"
+      }
+    },
+    {
+      "id": "cn-fb-02",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "物理层四特性",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "物理层规程（协议）通常需要明确规定与传输媒体接口有关的四个特性，即机械特性、电气特性、__________ 和过程特性。",
+      "correctAnswer": "功能特性",
+      "analysis": "【标准填空答案】功能特性\n\n【考点速解】\n口诀“机、电、功、过”：机械形状、电气电压、功能引脚含义、过程事件顺序。",
+      "videoQuery": "计算机网络 物理层四特性",
+      "douyinQuery": "计算机网络 物理层四特性",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "功能特性",
+        "triggers": [
+          "题干关键词定位：物理层四特性"
+        ],
+        "template": "速记口诀：口诀：机、电、功、过。",
+        "steps": [
+          "填空直出：功能特性",
+          "一句话理由：口诀“机、电、功、过”：机械形状、电气电压、功能引脚含义、过程事件顺序。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "物理层四特性",
+        "guideLabel": "考纲全攻略 · 物理层四特性"
+      }
+    },
+    {
+      "id": "cn-fb-03",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "单模光纤特性",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "按光在光纤中的传导模式分类，适合长距离、高速率骨干传输且衰耗更小的是 __________ 光纤。",
+      "correctAnswer": "单模",
+      "analysis": "【标准填空答案】单模\n\n【考点速解】\n单模光纤纤芯极细、光线沿直线无反射传播，衰耗极小适合远距离主干网。",
+      "videoQuery": "计算机网络 单模光纤特性",
+      "douyinQuery": "计算机网络 单模光纤特性",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "单模",
+        "triggers": [
+          "题干关键词定位：单模光纤特性"
+        ],
+        "template": "速记口诀：死记：远距离主干 = 单模光纤；近距离低成本 = 多模。",
+        "steps": [
+          "填空直出：单模",
+          "一句话理由：单模光纤纤芯极细、光线沿直线无反射传播，衰耗极小适合远距离主干网。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "单模光纤特性",
+        "guideLabel": "考纲全攻略 · 单模光纤特性"
+      }
+    },
+    {
+      "id": "cn-fb-04",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "以太网最短有效帧长",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "传统 10 Mbit/s 共享以太网规定争用期（2τ）为 51.2 μs，由此决定的以太网最短有效帧长为 __________ 字节。",
+      "correctAnswer": "64",
+      "analysis": "【标准填空答案】64\n\n【考点速解】\n51.2 μs × 10 Mbit/s = 512 bit = 64 B，小于 64 B 的帧一律视为冲突碎片丢弃。",
+      "videoQuery": "计算机网络 以太网最短有效帧长",
+      "douyinQuery": "计算机网络 以太网最短有效帧长",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "64",
+        "triggers": [
+          "题干关键词定位：以太网最短有效帧长"
+        ],
+        "template": "速记口诀：死记数字：2τ=51.2μs，最短有效帧 = 64 B（512 bit）。",
+        "steps": [
+          "填空直出：64",
+          "一句话理由：51.2 μs × 10 Mbit/s = 512 bit = 64 B，小于 64 B 的帧一律视为冲突碎片丢弃。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "以太网最短有效帧长",
+        "guideLabel": "考纲全攻略 · 以太网最短有效帧长"
+      }
+    },
+    {
+      "id": "cn-fb-05",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "交换机防环 STP",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "为消除以太网交换机互联形成物理环路时引发的“广播风暴”，IEEE 802.1D 制定了 __________ 协议，从逻辑上切断环路。",
+      "correctAnswer": "生成树（或 STP）",
+      "analysis": "【标准填空答案】生成树（或 STP）\n\n【考点速解】\nSTP 自动阻塞冗余逻辑端口构造无环树，主链路故障时自动激活备份端口。",
+      "videoQuery": "计算机网络 交换机防环 STP",
+      "douyinQuery": "计算机网络 交换机防环 STP",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "生成树（或 STP）",
+        "triggers": [
+          "题干关键词定位：交换机防环 STP"
+        ],
+        "template": "速记口诀：死记防环协议：IEEE 802.1D 生成树协议 STP。",
+        "steps": [
+          "填空直出：生成树（或 STP）",
+          "一句话理由：STP 自动阻塞冗余逻辑端口构造无环树，主链路故障时自动激活备份端口。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "交换机防环",
+        "guideLabel": "考纲全攻略 · 交换机防环 STP"
+      }
+    },
+    {
+      "id": "cn-fb-06",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "IPv6 零压缩还原",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "将采用零压缩表示的 IPv6 地址 FF02::1:FF00:2 还原为完整的 8 组冒号十六进制记法，其结果为 __________。",
+      "correctAnswer": "FF02:0000:0000:0000:0000:0001:FF00:0002",
+      "analysis": "【标准填空答案】FF02:0000:0000:0000:0000:0001:FF00:0002\n\n【考点速解】\nIPv6 共 8 组 × 16 位，题中已有 4 组，故 :: 补足中间 4 组全零（0000）。",
+      "videoQuery": "计算机网络 IPv6 零压缩还原",
+      "douyinQuery": "计算机网络 IPv6 零压缩还原",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "FF02:0000:0000:0000:0000:0001:FF00:0002",
+        "triggers": [
+          "题干关键词定位：IPv6 零压缩还原"
+        ],
+        "template": "速记口诀：口诀：总数 8 组减已有组数 = :: 补零组数。",
+        "steps": [
+          "填空直出：FF02:0000:0000:0000:0000:0001:FF00:0002",
+          "一句话理由：IPv6 共 8 组 × 16 位，题中已有 4 组，故 :: 补足中间 4 组全零（0000）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "IPv6",
+        "guideLabel": "考纲全攻略 · IPv6 零压缩还原"
+      }
+    },
+    {
+      "id": "cn-fb-07",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "SDN 架构两平面分离",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "软件定义网络（SDN）的核心思想是将网络设备的控制平面与 __________ 分离，其中控制器与转发设备之间最著名的南向接口协议是 OpenFlow。",
+      "correctAnswer": "数据平面（或转发平面）",
+      "analysis": "【标准填空答案】数据平面（或转发平面）\n\n【考点速解】\nSDN 将控制逻辑集中到 SDN 控制器，底层交换机仅留数据平面按流表广义转发。",
+      "videoQuery": "计算机网络 SDN 架构两平面分离",
+      "douyinQuery": "计算机网络 SDN 架构两平面分离",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "数据平面（或转发平面）",
+        "triggers": [
+          "题干关键词定位：SDN 架构两平面分离"
+        ],
+        "template": "速记口诀：死记 SDN 核心：控制平面与数据平面解耦，南向 OpenFlow。",
+        "steps": [
+          "填空直出：数据平面（或转发平面）",
+          "一句话理由：SDN 将控制逻辑集中到 SDN 控制器，底层交换机仅留数据平面按流表广义转发。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "SDN",
+        "guideLabel": "考纲全攻略 · SDN 架构两平面分离"
+      }
+    },
+    {
+      "id": "cn-fb-08",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "TCP 发送窗口上限公式",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在某 TCP 连接中，接收方通告的接收窗口 rwnd = 4000 B，发送方当前拥塞窗口 cwnd = 6000 B，则发送方当前的发送窗口上限应为 __________ B。",
+      "correctAnswer": "4000",
+      "analysis": "【标准填空答案】4000\n\n【考点速解】\n发送窗口满足 swnd = min(rwnd, cwnd) = min(4000, 6000) = 4000 B。",
+      "videoQuery": "计算机网络 TCP 发送窗口上限公式",
+      "douyinQuery": "计算机网络 TCP 发送窗口上限公式",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "4000",
+        "triggers": [
+          "题干关键词定位：TCP 发送窗口上限公式"
+        ],
+        "template": "速记口诀：公式：swnd = min(rwnd, cwnd) 取较小值！",
+        "steps": [
+          "填空直出：4000",
+          "一句话理由：发送窗口满足 swnd = min(rwnd, cwnd) = min(4000, 6000) = 4000 B。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "TCP",
+        "guideLabel": "考纲全攻略 · TCP 发送窗口上限公式"
+      }
+    },
+    {
+      "id": "cn-fb-09",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "FTP 控制端口与邮件扩充 MIME",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "FTP 专门用于传输控制命令的服务器默认熟知端口号为 __________；为使仅支持 7 位 ASCII 码的电子邮件能够传输中文与图片附件，引入了通用互联网邮件扩充协议 __________。",
+      "correctAnswer": "21；MIME",
+      "analysis": "【标准填空答案】21；MIME\n\n【考点速解】\nFTP 控制连接用 TCP 21（数据连接主动默认 20）；MIME 经 Base64 等将非 ASCII 转为 7 位文本。",
+      "videoQuery": "计算机网络 FTP 控制端口与邮件扩充 MIME",
+      "douyinQuery": "计算机网络 FTP 控制端口与邮件扩充 MIME",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "21；MIME",
+        "triggers": [
+          "题干关键词定位：FTP 控制端口与邮件扩充 MIME"
+        ],
+        "template": "速记口诀：死记：FTP 控制 21 / 数据 20；邮件附件 = MIME。",
+        "steps": [
+          "填空直出：21；MIME",
+          "一句话理由：FTP 控制连接用 TCP 21（数据连接主动默认 20）；MIME 经 Base64 等将非 ASCII 转为 7 位文本。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "FTP",
+        "guideLabel": "考纲全攻略 · FTP 控制端口与邮件扩充 MIME"
+      }
+    },
+    {
+      "id": "cn-fb-10",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "移动自组网络 Ad Hoc",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在没有固定基础设施的无线局域网中，各移动站点直接相互接力转发分组、自组织成网的网络称为移动自组网络，英文简称为 __________。",
+      "correctAnswer": "Ad Hoc（或 MANET）",
+      "analysis": "【标准填空答案】Ad Hoc（或 MANET）\n\n【考点速解】\n无 AP、无固定基础设施，每个移动节点既是主机又是路由器。",
+      "videoQuery": "计算机网络 移动自组网络 Ad Hoc",
+      "douyinQuery": "计算机网络 移动自组网络 Ad Hoc",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "Ad Hoc（或 MANET）",
+        "triggers": [
+          "题干关键词定位：移动自组网络 Ad Hoc"
+        ],
+        "template": "速记口诀：死记：无基础设施无线网 = Ad Hoc。",
+        "steps": [
+          "填空直出：Ad Hoc（或 MANET）",
+          "一句话理由：无 AP、无固定基础设施，每个移动节点既是主机又是路由器。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "移动自组网络",
+        "guideLabel": "考纲全攻略 · 移动自组网络 Ad Hoc"
+      }
+    },
+    {
+      "id": "cn-fb-11",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "网络分类 PAN",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "计算机网络按作用范围通常分为广域网（WAN）、城域网（MAN）、局域网（LAN）以及覆盖个人周围几米范围的个人区域网，其英文简称为 __________。",
+      "correctAnswer": "PAN",
+      "analysis": "【标准填空答案】PAN\n\n【考点速解】\nWAN > MAN > LAN > PAN（个人区域网，如蓝牙耳机/手表互联）。",
+      "videoQuery": "计算机网络 网络分类 PAN",
+      "douyinQuery": "计算机网络 网络分类 PAN",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "PAN",
+        "triggers": [
+          "题干关键词定位：网络分类 PAN"
+        ],
+        "template": "速记口诀：死记四级范围：WAN / MAN / LAN / PAN。",
+        "steps": [
+          "填空直出：PAN",
+          "一句话理由：WAN > MAN > LAN > PAN（个人区域网，如蓝牙耳机/手表互联）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "网络分类",
+        "guideLabel": "考纲全攻略 · 网络分类 PAN"
+      }
+    },
+    {
+      "id": "cn-fb-12",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "同步数字系列 SDH",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "美国制定的同步光纤网标准为 SONET，国际电信联盟在此基础上制定的全球通用同步数字系列标准英文简称为 __________（基础速率 STM-1 为 155.52 Mbit/s）。",
+      "correctAnswer": "SDH",
+      "analysis": "【标准填空答案】SDH\n\n【考点速解】\n北美称 SONET，国际通用标准称 SDH（同步数字系列）。",
+      "videoQuery": "计算机网络 同步数字系列 SDH",
+      "douyinQuery": "计算机网络 同步数字系列 SDH",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "SDH",
+        "triggers": [
+          "题干关键词定位：同步数字系列 SDH"
+        ],
+        "template": "速记口诀：死记：北美 SONET，国际 SDH。",
+        "steps": [
+          "填空直出：SDH",
+          "一句话理由：北美称 SONET，国际通用标准称 SDH（同步数字系列）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "同步数字系列",
+        "guideLabel": "考纲全攻略 · 同步数字系列 SDH"
+      }
+    },
+    {
+      "id": "cn-fb-13",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "PPP 帧定界符 0x7E",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "点对点协议 PPP 采用异步串行传输时使用字节填充实现透明传输，其标志帧开始和帧结束的定界符字段为十六进制 __________。",
+      "correctAnswer": "0x7E（或 7E / 01111110）",
+      "analysis": "【标准填空答案】0x7E（或 7E / 01111110）\n\n【考点速解】\nPPP 帧首尾标志字段固定为 0x7E（二进制 01111110），同步传输用零比特填充（5个1插1个0）。",
+      "videoQuery": "计算机网络 PPP 帧定界符 0x7E",
+      "douyinQuery": "计算机网络 PPP 帧定界符 0x7E",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "0x7E（或 7E / 01111110）",
+        "triggers": [
+          "题干关键词定位：PPP 帧定界符 0x7E"
+        ],
+        "template": "速记口诀：死记 PPP 标志：0x7E（01111110），转义符 0x7D。",
+        "steps": [
+          "填空直出：0x7E（或 7E / 01111110）",
+          "一句话理由：PPP 帧首尾标志字段固定为 0x7E（二进制 01111110），同步传输用零比特填充（5个1插1个0）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "PPP",
+        "guideLabel": "考纲全攻略 · PPP 帧定界符 0x7E"
+      }
+    },
+    {
+      "id": "cn-fb-14",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "MAC 地址长度",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "以太网网卡固化在 ROM 中的硬件地址（MAC 地址）长度为 __________ 位（bit）。",
+      "correctAnswer": "48",
+      "analysis": "【标准填空答案】48\n\n【考点速解】\nMAC 地址占 48 bit（6 字节），前 24 位为厂商 OUI，后 24 位由厂商自行指派。",
+      "videoQuery": "计算机网络 MAC 地址长度",
+      "douyinQuery": "计算机网络 MAC 地址长度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "48",
+        "triggers": [
+          "题干关键词定位：MAC 地址长度"
+        ],
+        "template": "速记口诀：死记：MAC 48位(6B)，IPv4 32位(4B)，IPv6 128位(16B)。",
+        "steps": [
+          "填空直出：48",
+          "一句话理由：MAC 地址占 48 bit（6 字节），前 24 位为厂商 OUI，后 24 位由厂商自行指派。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "MAC",
+        "guideLabel": "考纲全攻略 · MAC 地址长度"
+      }
+    },
+    {
+      "id": "cn-fb-15",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "PING 依托 ICMP 协议",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "用来测试两台主机之间网络层连通性的常用诊断工具 PING，直接利用了网际控制报文协议 __________ 的回送请求与回送回答报文。",
+      "correctAnswer": "ICMP",
+      "analysis": "【标准填空答案】ICMP\n\n【考点速解】\nPING 直接调用网络层 ICMP 回送请求/回答报文，不经 TCP/UDP 运输层！",
+      "videoQuery": "计算机网络 PING 依托 ICMP 协议",
+      "douyinQuery": "计算机网络 PING 依托 ICMP 协议",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "ICMP",
+        "triggers": [
+          "题干关键词定位：PING 依托 ICMP 协议"
+        ],
+        "template": "速记口诀：死记：PING 与 Traceroute 都直接用 ICMP。",
+        "steps": [
+          "填空直出：ICMP",
+          "一句话理由：PING 直接调用网络层 ICMP 回送请求/回答报文，不经 TCP/UDP 运输层！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "PING",
+        "guideLabel": "考纲全攻略 · PING 依托 ICMP 协议"
+      }
+    },
+    {
+      "id": "cn-fb-16",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "路由器两平面",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "现代路由器在逻辑上划分为两个平面：负责执行路由选择协议并维护路由表的是 __________ 平面，负责根据转发表逐跳高速转发分组的是数据平面。",
+      "correctAnswer": "控制",
+      "analysis": "【标准填空答案】控制\n\n【考点速解】\n控制平面算路由表（软件），数据平面查转发表高速转发分组（硬件）。",
+      "videoQuery": "计算机网络 路由器两平面",
+      "douyinQuery": "计算机网络 路由器两平面",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "控制",
+        "triggers": [
+          "题干关键词定位：路由器两平面"
+        ],
+        "template": "速记口诀：死记：算路由=控制平面，转分组=数据平面。",
+        "steps": [
+          "填空直出：控制",
+          "一句话理由：控制平面算路由表（软件），数据平面查转发表高速转发分组（硬件）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "路由器两平面",
+        "guideLabel": "考纲全攻略 · 路由器两平面"
+      }
+    },
+    {
+      "id": "cn-fb-17",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "主动队列管理 RED",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在 TCP 拥塞控制中，为避免队列满时“尾部丢弃”引发多条 TCP 连接同时降速的“全局同步”现象，路由器可采用主动队列管理（AQM）经典算法——随机早期检测，英文简称为 __________。",
+      "correctAnswer": "RED",
+      "analysis": "【标准填空答案】RED\n\n【考点速解】\nRED 在队列平均长度介于最小/最大门限时按概率随机丢包，提前温和通知部分发送方降速。",
+      "videoQuery": "计算机网络 主动队列管理 RED",
+      "douyinQuery": "计算机网络 主动队列管理 RED",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "RED",
+        "triggers": [
+          "题干关键词定位：主动队列管理 RED"
+        ],
+        "template": "速记口诀：死记：防全局同步 = RED（随机早期检测）。",
+        "steps": [
+          "填空直出：RED",
+          "一句话理由：RED 在队列平均长度介于最小/最大门限时按概率随机丢包，提前温和通知部分发送方降速。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "主动队列管理",
+        "guideLabel": "考纲全攻略 · 主动队列管理 RED"
+      }
+    },
+    {
+      "id": "cn-fb-18",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "UDP 首部长度",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "运输层的用户数据报协议 UDP 提供无连接、尽最大努力交付服务，其首部长度固定为 __________ 字节。",
+      "correctAnswer": "8",
+      "analysis": "【标准填空答案】8\n\n【考点速解】\nUDP 首部仅 4 个 2 字节字段（源端口、目的端口、长度、检验和）= 8 B。",
+      "videoQuery": "计算机网络 UDP 首部长度",
+      "douyinQuery": "计算机网络 UDP 首部长度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "8",
+        "triggers": [
+          "题干关键词定位：UDP 首部长度"
+        ],
+        "template": "速记口诀：死记：UDP 首部 8 B，TCP/IPv4 固定首部 20 B，IPv6 40 B。",
+        "steps": [
+          "填空直出：8",
+          "一句话理由：UDP 首部仅 4 个 2 字节字段（源端口、目的端口、长度、检验和）= 8 B。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "UDP",
+        "guideLabel": "考纲全攻略 · UDP 首部长度"
+      }
+    },
+    {
+      "id": "cn-fb-19",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "统一资源定位符 URL",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "万维网（WWW）中用来唯一标识互联网上某一份文档地址的“统一资源定位符”，其英文简称为 __________。",
+      "correctAnswer": "URL",
+      "analysis": "【标准填空答案】URL\n\n【考点速解】\nURL 标准格式：<协议>://<主机>:<端口>/<路径>。",
+      "videoQuery": "计算机网络 统一资源定位符 URL",
+      "douyinQuery": "计算机网络 统一资源定位符 URL",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "URL",
+        "triggers": [
+          "题干关键词定位：统一资源定位符 URL"
+        ],
+        "template": "速记口诀：死记：统一资源定位符 = URL。",
+        "steps": [
+          "填空直出：URL",
+          "一句话理由：URL 标准格式：<协议>://<主机>:<端口>/<路径>。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "统一资源定位符",
+        "guideLabel": "考纲全攻略 · 统一资源定位符 URL"
+      }
+    },
+    {
+      "id": "cn-fb-20",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "802.11 最短帧间间隔 SIFS",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在 IEEE 802.11 无线局域网的 MAC 层中，优先级最高、时长最短、专门用于回复 ACK 确认帧和 CTS 允许发送帧的帧间间隔简称 __________。",
+      "correctAnswer": "SIFS",
+      "analysis": "【标准填空答案】SIFS\n\n【考点速解】\n帧间间隔排序：SIFS < PIFS < DIFS；ACK/CTS 用 SIFS 获最高优先权。",
+      "videoQuery": "计算机网络 802.11 最短帧间间隔 SIFS",
+      "douyinQuery": "计算机网络 802.11 最短帧间间隔 SIFS",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "SIFS",
+        "triggers": [
+          "题干关键词定位：802.11 最短帧间间隔 SIFS"
+        ],
+        "template": "速记口诀：死记排序：SIFS（ACK/CTS）< PIFS < DIFS（数据竞争）。",
+        "steps": [
+          "填空直出：SIFS",
+          "一句话理由：帧间间隔排序：SIFS < PIFS < DIFS；ACK/CTS 用 SIFS 获最高优先权。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "802.11",
+        "guideLabel": "考纲全攻略 · 802.11 最短帧间间隔 SIFS"
+      }
+    },
+    {
+      "id": "cn-fb-21",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "VLAN 802.1Q 标记长度",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在以太网交换机上划分虚拟局域网（VLAN）以隔离广播域时，IEEE 802.1Q 标准在以太网 MAC 帧中插入的 VLAN 标记长度为 __________ 字节。",
+      "correctAnswer": "4",
+      "analysis": "【标准填空答案】4\n\n【考点速解】\n插入 4 字节 802.1Q 标签（含 12 位 VID，最多支持 4094 个可用 VLAN），最大帧长增至 1522 B。",
+      "videoQuery": "计算机网络 VLAN 802.1Q 标记长度",
+      "douyinQuery": "计算机网络 VLAN 802.1Q 标记长度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "4",
+        "triggers": [
+          "题干关键词定位：VLAN 802.1Q 标记长度"
+        ],
+        "template": "速记口诀：死记：VLAN = IEEE 802.1Q，插 4 字节标记。",
+        "steps": [
+          "填空直出：4",
+          "一句话理由：插入 4 字节 802.1Q 标签（含 12 位 VID，最多支持 4094 个可用 VLAN），最大帧长增至 1522 B。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "VLAN",
+        "guideLabel": "考纲全攻略 · VLAN 802.1Q 标记长度"
+      }
+    },
+    {
+      "id": "cn-fb-22",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "RIP 最大跳数与不可达",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "RIP 路由协议以跳数为度量，一条有效路径最多包含 __________ 跳，当距离达到 __________ 跳时表示目的网络不可达。",
+      "correctAnswer": "15；16",
+      "analysis": "【标准填空答案】15；16\n\n【考点速解】\nRIP 只适用于小型自治系统，每 30 秒通过 UDP 520 端口与相邻路由器交换完整路由表。",
+      "videoQuery": "计算机网络 RIP 最大跳数与不可达",
+      "douyinQuery": "计算机网络 RIP 最大跳数与不可达",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "15；16",
+        "triggers": [
+          "题干关键词定位：RIP 最大跳数与不可达"
+        ],
+        "template": "速记口诀：死记 RIP：最多 15 跳，16 = 不可达，UDP 520。",
+        "steps": [
+          "填空直出：15；16",
+          "一句话理由：RIP 只适用于小型自治系统，每 30 秒通过 UDP 520 端口与相邻路由器交换完整路由表。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "RIP",
+        "guideLabel": "考纲全攻略 · RIP 最大跳数与不可达"
+      }
+    },
+    {
+      "id": "cn-fb-23",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "OSPF 与 BGP 封装协议",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "路由协议中，OSPF 直接封装在 IP 数据报中（协议号为 __________）；外部网关协议 BGP 封装在运输层 __________ 协议中（端口号 179）。",
+      "correctAnswer": "89；TCP",
+      "analysis": "【标准填空答案】89；TCP\n\n【考点速解】\nRIP 走 UDP 520，OSPF 走 IP 89，BGP 走 TCP 179（三大协议封装必背！）。",
+      "videoQuery": "计算机网络 OSPF 与 BGP 封装协议",
+      "douyinQuery": "计算机网络 OSPF 与 BGP 封装协议",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "89；TCP",
+        "triggers": [
+          "题干关键词定位：OSPF 与 BGP 封装协议"
+        ],
+        "template": "速记口诀：口诀：RIP-UDP520，OSPF-IP89，BGP-TCP179。",
+        "steps": [
+          "填空直出：89；TCP",
+          "一句话理由：RIP 走 UDP 520，OSPF 走 IP 89，BGP 走 TCP 179（三大协议封装必背！）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "OSPF",
+        "guideLabel": "考纲全攻略 · OSPF 与 BGP 封装协议"
+      }
+    },
+    {
+      "id": "cn-fb-24",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "IPv4 与 IPv6 固定首部长度",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "IPv4 数据报的固定首部长度为 __________ 字节，片偏移字段以 __________ 字节为单位；IPv6 的基本首部长度固定为 __________ 字节。",
+      "correctAnswer": "20；8；40",
+      "analysis": "【标准填空答案】20；8；40\n\n【考点速解】\n必背口诀“总 1 首 4 偏 8”：总长度单位 1B、首部长度单位 4B、片偏移单位 8B！",
+      "videoQuery": "计算机网络 IPv4 与 IPv6 固定首部长度",
+      "douyinQuery": "计算机网络 IPv4 与 IPv6 固定首部长度",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "20；8；40",
+        "triggers": [
+          "题干关键词定位：IPv4 与 IPv6 固定首部长度"
+        ],
+        "template": "速记口诀：口诀：IPv4 20B、IPv6 40B；总 1 首 4 偏 8！",
+        "steps": [
+          "填空直出：20；8；40",
+          "一句话理由：必背口诀“总 1 首 4 偏 8”：总长度单位 1B、首部长度单位 4B、片偏移单位 8B！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "IPv4",
+        "guideLabel": "考纲全攻略 · IPv4 与 IPv6 固定首部长度"
+      }
+    },
+    {
+      "id": "cn-fb-25",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "CIDR 有效主机数公式",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "对于主机号占 h 位的 CIDR 子网（如 /26 主机号占 6 位），去掉全 0 网络地址与全 1 广播地址后，可指派的有效主机数为 __________。",
+      "correctAnswer": "2ʰ - 2",
+      "analysis": "【标准填空答案】2ʰ - 2\n\n【考点速解】\n例：/26 子网 h = 32 - 26 = 6，有效主机数 = 2⁶ - 2 = 62 台。",
+      "videoQuery": "计算机网络 CIDR 有效主机数公式",
+      "douyinQuery": "计算机网络 CIDR 有效主机数公式",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "2ʰ - 2",
+        "triggers": [
+          "题干关键词定位：CIDR 有效主机数公式"
+        ],
+        "template": "速记口诀：公式：有效主机数 = 2ʰ - 2（减全0网络号和全1广播号）。",
+        "steps": [
+          "填空直出：2ʰ - 2",
+          "一句话理由：例：/26 子网 h = 32 - 26 = 6，有效主机数 = 2⁶ - 2 = 62 台。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "CIDR",
+        "guideLabel": "考纲全攻略 · CIDR 有效主机数公式"
+      }
+    },
+    {
+      "id": "cn-fb-26",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "TCP 超时与 3 个重复 ACK 区别",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "TCP 拥塞控制中，遇到超时重传时 ssthresh 设为当前 cwnd 的一半且 cwnd 置为 __________；遇到 3 个重复 ACK 时执行快恢复，cwnd 设为 __________ 并直接进入拥塞避免。",
+      "correctAnswer": "1；新的 ssthresh（原 cwnd 的一半）",
+      "analysis": "【标准填空答案】1；新的 ssthresh（原 cwnd 的一半）\n\n【考点速解】\n超时重传回到慢开始（cwnd=1）；3 个重复 ACK 认为网络轻度拥塞，仅减半不归 1。",
+      "videoQuery": "计算机网络 TCP 超时与 3 个重复 ACK 区别",
+      "douyinQuery": "计算机网络 TCP 超时与 3 个重复 ACK 区别",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "1；新的 ssthresh（原 cwnd 的一半）",
+        "triggers": [
+          "题干关键词定位：TCP 超时与 3 个重复 ACK 区别"
+        ],
+        "template": "速记口诀：口诀：超时归 1 慢开始；3 重 ACK 减半快恢复。",
+        "steps": [
+          "填空直出：1；新的 ssthresh（原 cwnd 的一半）",
+          "一句话理由：超时重传回到慢开始（cwnd=1）；3 个重复 ACK 认为网络轻度拥塞，仅减半不归 1。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "TCP",
+        "guideLabel": "考纲全攻略 · TCP 超时与 3 个重复 ACK 区别"
+      }
+    },
+    {
+      "id": "cn-fb-27",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "DHCP 两次续租时刻",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "DHCP 客户端获取 IP 租用期 T 后，分别在租用期过去 __________ 时单播向原服务器续租，若失败则在过去 __________ 时广播向全网续租。",
+      "correctAnswer": "0.5T（50%）；0.875T（87.5%）",
+      "analysis": "【标准填空答案】0.5T（50%）；0.875T（87.5%）\n\n【考点速解】\nT1 = 0.5T 单播续租，T2 = 0.875T（7/8）广播续租，到期 T 仍失败则停止使用该 IP。",
+      "videoQuery": "计算机网络 DHCP 两次续租时刻",
+      "douyinQuery": "计算机网络 DHCP 两次续租时刻",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "0.5T（50%）；0.875T（87.5%）",
+        "triggers": [
+          "题干关键词定位：DHCP 两次续租时刻"
+        ],
+        "template": "速记口诀：死记两时刻：0.5T 单播，0.875T 广播。",
+        "steps": [
+          "填空直出：0.5T（50%）；0.875T（87.5%）",
+          "一句话理由：T1 = 0.5T 单播续租，T2 = 0.875T（7/8）广播续租，到期 T 仍失败则停止使用该 IP。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "DHCP",
+        "guideLabel": "考纲全攻略 · DHCP 两次续租时刻"
+      }
+    },
+    {
+      "id": "cn-fb-28",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "常见应用层熟知端口号",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "应用层常见协议的默认熟知端口号分别为：DNS 为 __________、HTTP 为 __________、HTTPS 为 443、SMTP 为 __________、POP3 为 110。",
+      "correctAnswer": "53；80；25",
+      "analysis": "【标准填空答案】53；80；25\n\n【考点速解】\nDNS(UDP/TCP 53)、HTTP(TCP 80)、SMTP(TCP 25)、POP3(TCP 110)、TELNET(TCP 23)、TFTP(UDP 69)。",
+      "videoQuery": "计算机网络 常见应用层熟知端口号",
+      "douyinQuery": "计算机网络 常见应用层熟知端口号",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "53；80；25",
+        "triggers": [
+          "题干关键词定位：常见应用层熟知端口号"
+        ],
+        "template": "速记口诀：必背端口：DNS 53 / HTTP 80 / SMTP 25 / POP3 110 / TELNET 23。",
+        "steps": [
+          "填空直出：53；80；25",
+          "一句话理由：DNS(UDP/TCP 53)、HTTP(TCP 80)、SMTP(TCP 25)、POP3(TCP 110)、TELNET(TCP 23)、TFTP(UDP 69)。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "常见应用层熟知端口号",
+        "guideLabel": "考纲全攻略 · 常见应用层熟知端口号"
+      }
+    },
+    {
+      "id": "cn-fb-29",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "2.4GHz 互不重叠信道",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "在 2.4 GHz 频段（信道 1～11）部署多个相邻 802.11 AP 时，最多可同时选出 __________ 个互不重叠的信道，其编号为 __________。",
+      "correctAnswer": "3；1、6、11",
+      "analysis": "【标准填空答案】3；1、6、11\n\n【考点速解】\n每个信道宽 22 MHz、中心频率间隔 5 MHz，需间隔 5 个编号才不重叠，故为 1、6、11。",
+      "videoQuery": "计算机网络 2.4GHz 互不重叠信道",
+      "douyinQuery": "计算机网络 2.4GHz 互不重叠信道",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "3；1、6、11",
+        "triggers": [
+          "题干关键词定位：2.4GHz 互不重叠信道"
+        ],
+        "template": "速记口诀：死记：2.4 GHz 最多 3 个不重叠信道 = 1、6、11。",
+        "steps": [
+          "填空直出：3；1、6、11",
+          "一句话理由：每个信道宽 22 MHz、中心频率间隔 5 MHz，需间隔 5 个编号才不重叠，故为 1、6、11。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "2.4GHz",
+        "guideLabel": "考纲全攻略 · 2.4GHz 互不重叠信道"
+      }
+    },
+    {
+      "id": "cn-fb-30",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "曼彻斯特编码波特率关系",
+      "type": "填空",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网高频填空",
+      "stem": "若数字基带信号采用曼彻斯特编码，且数据传输速率（比特率）为 10 Mbit/s，则该信号在信道中的码元传输速率（波特率）为 __________ MBaud。",
+      "correctAnswer": "20",
+      "analysis": "【标准填空答案】20\n\n【考点速解】\n曼彻斯特编码每个比特中间有一次跳变（1 比特用 2 个电平码元表示），故波特率 = 2 × 比特率。",
+      "videoQuery": "计算机网络 曼彻斯特编码波特率关系",
+      "douyinQuery": "计算机网络 曼彻斯特编码波特率关系",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "20",
+        "triggers": [
+          "题干关键词定位：曼彻斯特编码波特率关系"
+        ],
+        "template": "速记口诀：公式：曼彻斯特编码 波特率 = 2 × 比特率。",
+        "steps": [
+          "填空直出：20",
+          "一句话理由：曼彻斯特编码每个比特中间有一次跳变（1 比特用 2 个电平码元表示），故波特率 = 2 × 比特率。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "曼彻斯特编码波特率关系",
+        "guideLabel": "考纲全攻略 · 曼彻斯特编码波特率关系"
+      }
+    },
+    {
+      "id": "cn-sa-01",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "三种交换方式原理与优缺点对比",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "试简述电路交换、报文交换和分组交换的核心工作原理，并对比三种交换方式的主要优缺点。",
+      "correctAnswer": "1. 电路交换：建立连接→通话→释放连接，全程独占端到端链路。\n• 优点：时延小、有序传输、无冲突、适合实时连续大数据；缺点：建连时间长、线路利用率低、不适应突发数据。\n2. 报文交换：无需建连，整个报文逐跳存储转发。\n• 优点：动态分配信道利用率高；缺点：报文长短不限致缓存要求大、转发时延极长。\n3. 分组交换：拆成带首部的小分组逐跳存储转发、动态分配带宽。\n• 优点：高效、灵活（独立选路绕故障）、迅速（流水线转发）、可靠；缺点：有排队时延、首部开销、可能失序/丢失。",
+      "analysis": "【满分踩点背诵版】\n1. 电路交换：建立连接→通话→释放连接，全程独占端到端链路。\n• 优点：时延小、有序传输、无冲突、适合实时连续大数据；缺点：建连时间长、线路利用率低、不适应突发数据。\n2. 报文交换：无需建连，整个报文逐跳存储转发。\n• 优点：动态分配信道利用率高；缺点：报文长短不限致缓存要求大、转发时延极长。\n3. 分组交换：拆成带首部的小分组逐跳存储转发、动态分配带宽。\n• 优点：高效、灵活（独立选路绕故障）、迅速（流水线转发）、可靠；缺点：有排队时延、首部开销、可能失序/丢失。",
+      "videoQuery": "计算机网络 三种交换方式原理与优缺点对比 简答题精讲",
+      "douyinQuery": "计算机网络 三种交换方式原理与优缺点对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 电路交换：建连-通话-释放独占信道；优=时延小有序，缺=建连慢/利用率低\n• 报文交换：整报文存储转发；优=利用率高，缺=缓存大/时延极长\n• 分组交换：拆分组加首部逐跳存储转发；优=高效灵活迅速可靠，缺=排队时延/首部开销/失序",
+        "triggers": [
+          "看到「三种交换方式原理与优缺点对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：电路（三阶段/独占） ↔ 报文（整包存储转发） ↔ 分组（切片带首部/流水线），各写优缺点",
+        "steps": [
+          "电路交换：建连-通话-释放独占信道；优=时延小有序，缺=建连慢/利用率低",
+          "报文交换：整报文存储转发；优=利用率高，缺=缓存大/时延极长",
+          "分组交换：拆分组加首部逐跳存储转发；优=高效灵活迅速可靠，缺=排队时延/首部开销/失序"
+        ],
+        "watchout": "【注意】分组交换四大优点关键词「高效、灵活、迅速、可靠」必写！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "三种交换方式原理与优缺点对比",
+        "guideLabel": "考纲全攻略 · 三种交换方式原理与优缺点对比"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/8a9b923d4520.png",
+          "caption": "图 1-1 电路交换、报文交换与分组交换时空对比图"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-02",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "四类网络互联设备终极对比",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "请从工作层次、能否隔离冲突域、能否隔离广播域、核心转发依据四个维度，对比集线器（转发器）、以太网交换机（网桥）、路由器和网关的区别。",
+      "correctAnswer": "互联设备 | 工作层次 | 隔离冲突域 | 隔离广播域 | 核心转发依据\n--- | --- | --- | --- | ---\n集线器 / 转发器 | 物理层 | 否（扩大冲突域） | 否 | 比特电信号放大并向所有其他端口广播\n交换机 / 网桥 | 数据链路层 | 是（每口独立） | 否（划分 VLAN 才隔） | 按目的 MAC 地址查自学习转发表精准转发/过滤\n路由器 | 网络层 | 是 | 是 | 按目的 IP 地址查路由表最长前缀匹配跨网段转发\n网关 | 网络层以上（应用层） | 是 | 是 | 异构网络间高层协议转换与格式翻译",
+      "analysis": "【满分踩点背诵版】\n互联设备 | 工作层次 | 隔离冲突域 | 隔离广播域 | 核心转发依据\n--- | --- | --- | --- | ---\n集线器 / 转发器 | 物理层 | 否（扩大冲突域） | 否 | 比特电信号放大并向所有其他端口广播\n交换机 / 网桥 | 数据链路层 | 是（每口独立） | 否（划分 VLAN 才隔） | 按目的 MAC 地址查自学习转发表精准转发/过滤\n路由器 | 网络层 | 是 | 是 | 按目的 IP 地址查路由表最长前缀匹配跨网段转发\n网关 | 网络层以上（应用层） | 是 | 是 | 异构网络间高层协议转换与格式翻译",
+      "videoQuery": "计算机网络 四类网络互联设备终极对比 简答题精讲",
+      "douyinQuery": "计算机网络 四类网络互联设备终极对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 集线器（物理层）：都不隔离，无脑放大广播电信号\n• 交换机（链路层）：隔冲突域不隔广播域（VLAN 才隔），查 MAC 转发表\n• 路由器（网络层）：冲突域广播域全隔离，查 IP 路由表最长前缀匹配\n• 网关（高层/应用层）：全隔离，做异构网络高层协议转换",
+        "triggers": [
+          "看到「四类网络互联设备终极对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：列表 4 设备 × 4 维度（层次 / 冲突域 / 广播域 / 转发依据）",
+        "steps": [
+          "集线器（物理层）：都不隔离，无脑放大广播电信号",
+          "交换机（链路层）：隔冲突域不隔广播域（VLAN 才隔），查 MAC 转发表",
+          "路由器（网络层）：冲突域广播域全隔离，查 IP 路由表最长前缀匹配",
+          "网关（高层/应用层）：全隔离，做异构网络高层协议转换"
+        ],
+        "watchout": "【注意】交换机默认不隔离广播域！只有划分 VLAN（802.1Q）或上路由器才隔离广播域。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "四类网络互联设备终极对比",
+        "guideLabel": "考纲全攻略 · 四类网络互联设备终极对比"
+      }
+    },
+    {
+      "id": "cn-sa-03",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "RIP、OSPF、BGP 三大路由协议对比",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "请简述内部网关协议 RIP、OSPF 与外部网关协议 BGP 的核心工作机制，并从算法、度量标准、交换对象与底层封装四个方面对比。",
+      "correctAnswer": "对比维度 | RIP（IGP） | OSPF（IGP） | BGP（EGP，AS 之间）\n--- | --- | --- | ---\n核心算法 | 距离向量（Bellman-Ford） | 链路状态（Dijkstra 最短路径） | 路径向量（基于商业/安全策略）\n度量标准 | 跳数（最大 15，16 不可达） | 综合代价（带宽/时延等） | AS-PATH 与策略（求“较好”而非最短）\n交换对象/时机 | 仅相邻路由器每 30s 换完整表 | 洪泛法向本 AS 全员发相邻链路状态（变化时发） | 仅 BGP 发言人间交换可达性变化\n底层封装 | UDP 端口 520 | 直接封装在 IP（协议号 89） | TCP 端口 179",
+      "analysis": "【满分踩点背诵版】\n对比维度 | RIP（IGP） | OSPF（IGP） | BGP（EGP，AS 之间）\n--- | --- | --- | ---\n核心算法 | 距离向量（Bellman-Ford） | 链路状态（Dijkstra 最短路径） | 路径向量（基于商业/安全策略）\n度量标准 | 跳数（最大 15，16 不可达） | 综合代价（带宽/时延等） | AS-PATH 与策略（求“较好”而非最短）\n交换对象/时机 | 仅相邻路由器每 30s 换完整表 | 洪泛法向本 AS 全员发相邻链路状态（变化时发） | 仅 BGP 发言人间交换可达性变化\n底层封装 | UDP 端口 520 | 直接封装在 IP（协议号 89） | TCP 端口 179",
+      "videoQuery": "计算机网络 RIP、OSPF、BGP 三大路由协议对比 简答题精讲",
+      "douyinQuery": "计算机网络 RIP、OSPF、BGP 三大路由协议对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• RIP（IGP）：距离向量、跳数(16不可达)、相邻每30s换全表、UDP 520\n• OSPF（IGP）：链路状态+Dijkstra、代价度量、变化时全AS洪泛相邻状态、IP 89\n• BGP（EGP）：路径向量(AS-PATH防环)、策略选路求“较好”、发言人交换、TCP 179",
+        "triggers": [
+          "看到「RIP、OSPF、BGP 三大路由协议对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：先分 IGP(AS内) / EGP(AS间) → 4 维度对比表（算法 + 度量 + 交换 + 封装）",
+        "steps": [
+          "RIP（IGP）：距离向量、跳数(16不可达)、相邻每30s换全表、UDP 520",
+          "OSPF（IGP）：链路状态+Dijkstra、代价度量、变化时全AS洪泛相邻状态、IP 89",
+          "BGP（EGP）：路径向量(AS-PATH防环)、策略选路求“较好”、发言人交换、TCP 179"
+        ],
+        "watchout": "【注意】封装协议最爱挖坑：RIP=UDP 520，OSPF=IP 89（不走UDP/TCP！），BGP=TCP 179。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "RIP、OSPF、BGP",
+        "guideLabel": "考纲全攻略 · RIP、OSPF、BGP 三大路由协议对比"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/12c9e5c31d50.png",
+          "caption": "图 4-4 RIP 距离向量更新规则与 OSPF Dijkstra 最短路径树"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-04",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "IPv6 改进、过渡技术与 NAT/NAPT",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "（1）与 IPv4 相比，IPv6 在地址空间与首部设计上有哪些主要改进？从 IPv4 向 IPv6 过渡的两种主要技术是什么？\n（2）什么是 NAT / NAPT？简述其工作原理及主要局限。",
+      "correctAnswer": "（1）IPv6 改进与过渡：\n• 改进：① 地址由 32 位扩至 128 位；② 固定 40 B 基本首部 + 扩展首部加快转发；③ 取消首部检验和且不允许中间路由器分片；④ 支持无状态自动配置。\n• 两种过渡技术：① 双协议栈（主机同时装 IPv4/IPv6）；② 隧道技术（IPv6 包封装在 IPv4 数据报中穿越 IPv4 网络）。\n（2）NAT / NAPT：\n• 原理：边界路由器将内网私有 IP（10/8、172.16/12、192.168/16）映射为全球公网 IP；NAPT 同时映射源 IP + 端口号，使多台内网主机共享 1 个公网 IP，回包时查 NAT 表逆向还原。\n• 局限：外网主机难以主动向内网发起连接；路由器改写运输层端口号破坏分层独立性与端到端透明原则。",
+      "analysis": "【满分踩点背诵版】\n（1）IPv6 改进与过渡：\n• 改进：① 地址由 32 位扩至 128 位；② 固定 40 B 基本首部 + 扩展首部加快转发；③ 取消首部检验和且不允许中间路由器分片；④ 支持无状态自动配置。\n• 两种过渡技术：① 双协议栈（主机同时装 IPv4/IPv6）；② 隧道技术（IPv6 包封装在 IPv4 数据报中穿越 IPv4 网络）。\n（2）NAT / NAPT：\n• 原理：边界路由器将内网私有 IP（10/8、172.16/12、192.168/16）映射为全球公网 IP；NAPT 同时映射源 IP + 端口号，使多台内网主机共享 1 个公网 IP，回包时查 NAT 表逆向还原。\n• 局限：外网主机难以主动向内网发起连接；路由器改写运输层端口号破坏分层独立性与端到端透明原则。",
+      "videoQuery": "计算机网络 IPv6 改进、过渡技术与 NAT/NAPT 简答题精讲",
+      "douyinQuery": "计算机网络 IPv6 改进、过渡技术与 NAT/NAPT",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• IPv6 改进：128 位地址、固定 40B 首部+扩展首部、去检验和、禁中间分片\n• IPv4→IPv6 过渡：双协议栈 + 隧道技术\n• NAT/NAPT：私网(IP,端口) ⇄ 公网(IP,端口) 查表互译；局限=外网难主动连内网、破坏端到端与分层独立",
+        "triggers": [
+          "看到「IPv6 改进、过渡技术与 NAT/NAPT」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：IPv6（4 改进 + 2 过渡技术） → NAT/NAPT（地址+端口映射原理 + 2 局限）",
+        "steps": [
+          "IPv6 改进：128 位地址、固定 40B 首部+扩展首部、去检验和、禁中间分片",
+          "IPv4→IPv6 过渡：双协议栈 + 隧道技术",
+          "NAT/NAPT：私网(IP,端口) ⇄ 公网(IP,端口) 查表互译；局限=外网难主动连内网、破坏端到端与分层独立"
+        ],
+        "watchout": "【注意】记清三大私网段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "IPv6",
+        "guideLabel": "考纲全攻略 · IPv6 改进、过渡技术与 NAT/NAPT"
+      }
+    },
+    {
+      "id": "cn-sa-05",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "TCP 三次握手与 TIME-WAIT 等待 2MSL",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "（1）为什么 TCP 建立连接必须采用“三报文握手”，而不能简化为“两报文握手”？\n（2）为什么主动关闭方发送完第四次挥手的 ACK 后，必须进入 TIME-WAIT 状态等待 2MSL？",
+      "correctAnswer": "（1）必须三次握手原因：\n核心目的：防止已失效的连接请求报文段（旧 SYN）突然又传送到服务端而产生错误。\n若仅两次握手，网络滞留的旧 SYN 迟到后，服务器发回 SYN+ACK 即误以为建连成功并长期空等消耗资源，而客户端压根不想建连；采用三次握手时，客户端拒发第 3 次 ACK，服务器收不到确认就不建立连接。\n（2）必须等待 2MSL（最长报文段寿命×2）的两大原因：\n① 保证最后一个 ACK 到达对方：若 ACK 丢失，对方会重传 FIN+ACK，主动方在 2MSL 内可收到并重发 ACK，确保双方正常关闭；\n② 使本连接产生的所有旧报文段在网络中全部自然消失，不干扰紧接着建立的新连接。",
+      "analysis": "【满分踩点背诵版】\n（1）必须三次握手原因：\n核心目的：防止已失效的连接请求报文段（旧 SYN）突然又传送到服务端而产生错误。\n若仅两次握手，网络滞留的旧 SYN 迟到后，服务器发回 SYN+ACK 即误以为建连成功并长期空等消耗资源，而客户端压根不想建连；采用三次握手时，客户端拒发第 3 次 ACK，服务器收不到确认就不建立连接。\n（2）必须等待 2MSL（最长报文段寿命×2）的两大原因：\n① 保证最后一个 ACK 到达对方：若 ACK 丢失，对方会重传 FIN+ACK，主动方在 2MSL 内可收到并重发 ACK，确保双方正常关闭；\n② 使本连接产生的所有旧报文段在网络中全部自然消失，不干扰紧接着建立的新连接。",
+      "videoQuery": "计算机网络 TCP 三次握手与 TIME-WAIT 等待 2MSL 简答题精讲",
+      "douyinQuery": "计算机网络 TCP 三次握手与 TIME-WAIT 等待 2MSL",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 三次握手核心：防止已失效的滞留 SYN 突然到达服务器，避免二次握手下服务器单方面建连浪费资源\n• 等 2MSL 原因①：若最后 ACK 丢失，能在 2MSL 内收到对方重传的 FIN 并补发 ACK\n• 等 2MSL 原因②：让本次连接所有滞留报文在网络中彻底消失，不干扰后续新连接",
+        "triggers": [
+          "看到「TCP 三次握手与 TIME-WAIT 等待 2MSL」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：三次握手（防滞留旧 SYN 致服务端白等） → 等 2MSL（①保最后 ACK 到达重传 FIN；②消旧报文不扰新连）",
+        "steps": [
+          "三次握手核心：防止已失效的滞留 SYN 突然到达服务器，避免二次握手下服务器单方面建连浪费资源",
+          "等 2MSL 原因①：若最后 ACK 丢失，能在 2MSL 内收到对方重传的 FIN 并补发 ACK",
+          "等 2MSL 原因②：让本次连接所有滞留报文在网络中彻底消失，不干扰后续新连接"
+        ],
+        "watchout": "【注意】两问都是计网简答头号高频题，关键词「已失效连接请求」「重传 FIN」「旧报文消失」缺一不可！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "TCP",
+        "guideLabel": "考纲全攻略 · TCP 三次握手与 TIME-WAIT 等待 2MSL"
+      }
+    },
+    {
+      "id": "cn-sa-06",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "802.11 为何用 CSMA/CA 及隐蔽站 RTS/CTS",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "（1）为什么 IEEE 802.11 无线局域网不能沿用有线以太网的 CSMA/CD，而必须采用 CSMA/CA？\n（2）什么是“隐蔽站问题”？简述 RTS/CTS 与 NAV 如何解决该问题。",
+      "correctAnswer": "（1）不能用 CSMA/CD 的两大原因：① 无线信号发射功率远大于远方接收信号，硬件难以实现边发边检测碰撞；② 存在隐蔽站问题，发送端本地监听空闲不代表接收端未碰撞，碰撞检测失效。\n（2）隐蔽站与 RTS/CTS + NAV：\n• 隐蔽站：A 和 C 都在 AP/B 覆盖圈内但彼此互听不见，同时向 B 发帧导致在 B 处碰撞。\n• 解决过程：① A 等待 DIFS 后发短控制帧 RTS（带持续期）；② B 收到后等 SIFS 广播回复 CTS（带剩余持续期）；③ 隐蔽站 C 虽听不见 RTS，但能听见 B 广播的 CTS，立即按持续期设置网络分配向量 NAV（虚拟载波监听）保持静默，从而避免碰撞。",
+      "analysis": "【满分踩点背诵版】\n（1）不能用 CSMA/CD 的两大原因：① 无线信号发射功率远大于远方接收信号，硬件难以实现边发边检测碰撞；② 存在隐蔽站问题，发送端本地监听空闲不代表接收端未碰撞，碰撞检测失效。\n（2）隐蔽站与 RTS/CTS + NAV：\n• 隐蔽站：A 和 C 都在 AP/B 覆盖圈内但彼此互听不见，同时向 B 发帧导致在 B 处碰撞。\n• 解决过程：① A 等待 DIFS 后发短控制帧 RTS（带持续期）；② B 收到后等 SIFS 广播回复 CTS（带剩余持续期）；③ 隐蔽站 C 虽听不见 RTS，但能听见 B 广播的 CTS，立即按持续期设置网络分配向量 NAV（虚拟载波监听）保持静默，从而避免碰撞。",
+      "videoQuery": "计算机网络 802.11 为何用 CSMA/CA 及隐蔽站 RTS/CTS 简答题精讲",
+      "douyinQuery": "计算机网络 802.11 为何用 CSMA/CA 及隐蔽站 RTS/CTS",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 不能 CD：① 无线发射功率远大于接收信号难边发边听；② 隐蔽站导致本地碰撞检测失效\n• 隐蔽站：A、C 互听不见却同时向中间 AP/B 发帧致碰撞\n• RTS/CTS+NAV：A 发 RTS → B 等 SIFS 广播 CTS → 隐蔽站 C 听到 CTS 设置 NAV 虚拟载波监听静默",
+        "triggers": [
+          "看到「802.11 为何用 CSMA/CA 及隐蔽站 RTS/CTS」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：不能用 CD 两原因（硬件发强收弱 + 隐蔽站） → 隐蔽站定义 → RTS/CTS + NAV 三步静默",
+        "steps": [
+          "不能 CD：① 无线发射功率远大于接收信号难边发边听；② 隐蔽站导致本地碰撞检测失效",
+          "隐蔽站：A、C 互听不见却同时向中间 AP/B 发帧致碰撞",
+          "RTS/CTS+NAV：A 发 RTS → B 等 SIFS 广播 CTS → 隐蔽站 C 听到 CTS 设置 NAV 虚拟载波监听静默"
+        ],
+        "watchout": "【注意】务必写出「SIFS」「DIFS」「虚拟载波监听 NAV」三个专业词！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "802.11",
+        "guideLabel": "考纲全攻略 · 802.11 为何用 CSMA/CA 及隐蔽站 RTS/CTS"
+      }
+    },
+    {
+      "id": "cn-sa-07",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "曼彻斯特/差分曼彻斯特编码与 CDMA 解码",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述曼彻斯特编码与差分曼彻斯特编码的跳变规则区别，以及 CDMA 码分多址接收端如何通过规格化内积判断各站发送的是 1、0 还是未发送。",
+      "correctAnswer": "1. 编码规则区别（两者每个比特正中间都必须有一次跳变，自带时钟同步）：\n• 曼彻斯特编码（802.3）：高→低跳变表 0，低→高跳变表 1（由中间跳变方向直接定比特）。\n• 差分曼彻斯特编码：中间恒跳变仅作时钟，比特值由「位开始边界有无跳变」决定——边界有跳变表 0，无跳变表 1。\n2. CDMA 规格化内积解码：设站 X 的 m 位码片为 S_X，收到叠加向量 S，计算规格化内积 (S · S_X) / m：\n• 结果为 +1 ⇒ X 站发送比特 1；\n• 结果为 -1 ⇒ X 站发送比特 0；\n• 结果为 0 ⇒ X 站未发送（静默）。",
+      "analysis": "【满分踩点背诵版】\n1. 编码规则区别（两者每个比特正中间都必须有一次跳变，自带时钟同步）：\n• 曼彻斯特编码（802.3）：高→低跳变表 0，低→高跳变表 1（由中间跳变方向直接定比特）。\n• 差分曼彻斯特编码：中间恒跳变仅作时钟，比特值由「位开始边界有无跳变」决定——边界有跳变表 0，无跳变表 1。\n2. CDMA 规格化内积解码：设站 X 的 m 位码片为 S_X，收到叠加向量 S，计算规格化内积 (S · S_X) / m：\n• 结果为 +1 ⇒ X 站发送比特 1；\n• 结果为 -1 ⇒ X 站发送比特 0；\n• 结果为 0 ⇒ X 站未发送（静默）。",
+      "videoQuery": "计算机网络 曼彻斯特/差分曼彻斯特编码与 CDMA 解码 简答题精讲",
+      "douyinQuery": "计算机网络 曼彻斯特/差分曼彻斯特编码与 CDMA 解码",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 曼彻斯特：每比特中间必跳变（802.3：高→低=0，低→高=1）\n• 差分曼彻斯特：中间仅同步，位开始边界有跳变=0、无跳变=1\n• CDMA 解码：内积 (S·S_X)/m，得 +1 发 1，得 -1 发 0，得 0 未发送",
+        "triggers": [
+          "看到「曼彻斯特/差分曼彻斯特编码与 CDMA 解码」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：曼彻斯特（中间方向定0/1） ↔ 差分（边界跳变定0/1） → CDMA 内积公式 (+1/0/-1)",
+        "steps": [
+          "曼彻斯特：每比特中间必跳变（802.3：高→低=0，低→高=1）",
+          "差分曼彻斯特：中间仅同步，位开始边界有跳变=0、无跳变=1",
+          "CDMA 解码：内积 (S·S_X)/m，得 +1 发 1，得 -1 发 0，得 0 未发送"
+        ],
+        "watchout": "【注意】两个站码片必须互相正交（内积=0），且自身内积=+1、反码内积=-1。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "曼彻斯特/差分曼彻斯特编码与",
+        "guideLabel": "考纲全攻略 · 曼彻斯特/差分曼彻斯特编码与 CDMA 解码"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/cf7e4e68b355.png",
+          "caption": "图 2-1 曼彻斯特编码与差分曼彻斯特编码手绘教学"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-08",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "CRC 模 2 除法规则与无比特差错边界",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述 CRC 循环冗余检验的发送端/接收端计算步骤，并说明“无比特差错接收”为何不等同于“可靠传输”。",
+      "correctAnswer": "1. CRC 计算步骤：\n• 发送端：由生成多项式 G(x)（最高次幂 r）写出 r+1 位除数 P；在待发数据 M 后补 r 个 0；用模 2 除法（按位异或 XOR，不借位）除以 P 得 r 位余数 FCS（高位为 0 须补齐 r 位），拼成 M+FCS 发送。\n• 接收端：将收到的帧除以同一个 P，余数 R = 0 则无差错接受；R ≠ 0 则判定出错并直接丢弃。\n2. 为何不等同于可靠传输：\n• CRC 仅保证收下的帧大概率“无比特差错”（错帧直接丢弃）；\n• 可靠传输要求“发什么就按序完整收到什么”，还必须无帧丢失、无帧重复、无帧失序——单纯 CRC 丢弃错帧反而造成帧丢失，必须结合编号、确认与重传机制才能实现可靠传输。",
+      "analysis": "【满分踩点背诵版】\n1. CRC 计算步骤：\n• 发送端：由生成多项式 G(x)（最高次幂 r）写出 r+1 位除数 P；在待发数据 M 后补 r 个 0；用模 2 除法（按位异或 XOR，不借位）除以 P 得 r 位余数 FCS（高位为 0 须补齐 r 位），拼成 M+FCS 发送。\n• 接收端：将收到的帧除以同一个 P，余数 R = 0 则无差错接受；R ≠ 0 则判定出错并直接丢弃。\n2. 为何不等同于可靠传输：\n• CRC 仅保证收下的帧大概率“无比特差错”（错帧直接丢弃）；\n• 可靠传输要求“发什么就按序完整收到什么”，还必须无帧丢失、无帧重复、无帧失序——单纯 CRC 丢弃错帧反而造成帧丢失，必须结合编号、确认与重传机制才能实现可靠传输。",
+      "videoQuery": "计算机网络 CRC 模 2 除法规则与无比特差错边界 简答题精讲",
+      "douyinQuery": "计算机网络 CRC 模 2 除法规则与无比特差错边界",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• CRC 步骤：最高次幂 r ⇒ 补 r 个 0，按位异或模 2 除 P 得 r 位 FCS；收端除 P 余 0 接收否则丢弃\n• 结论：无比特差错 ≠ 可靠传输\n• 理由：CRC 不能防帧丢失、帧重复、帧失序，需确认重传机制才可靠",
+        "triggers": [
+          "看到「CRC 模 2 除法规则与无比特差错边界」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：CRC 发送/接收步骤（补r个0/XOR/查余数） → 辨析（无比特差错 ≠ 解决丢/重/失序）",
+        "steps": [
+          "CRC 步骤：最高次幂 r ⇒ 补 r 个 0，按位异或模 2 除 P 得 r 位 FCS；收端除 P 余 0 接收否则丢弃",
+          "结论：无比特差错 ≠ 可靠传输",
+          "理由：CRC 不能防帧丢失、帧重复、帧失序，需确认重传机制才可靠"
+        ],
+        "watchout": "【注意】生成多项式缺项必须补 0（如 x⁴+x+1 对应 10011，不是 111！）。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "CRC",
+        "guideLabel": "考纲全攻略 · CRC 模 2 除法规则与无比特差错边界"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/8079f90b98ef.png",
+          "caption": "图 3-1 CRC 循环冗余检验模 2 除法竖式步步拆解"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-09",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "DNS 迭代查询流程与 HTTP 三种连接耗时",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "（1）简述本地域名服务器缓存未命中时，采用迭代查询解析 www.b.com 的完整步骤。\n（2）获取 1 个 HTML 文档 + N 个内嵌对象时，对比 HTTP 非持续连接、持续非流水线、持续流水线三种模式的 RTT 耗时公式。",
+      "correctAnswer": "（1）DNS 迭代查询步骤：\n① 主机向本地域名服务器发递归查询；\n② 本地 DNS 查缓存未命中，向根域名服务器发迭代查询，根返回 .com 顶级域名服务器 IP；\n③ 本地 DNS 向 .com 顶级域名服务器查询，返回 b.com 权限域名服务器 IP；\n④ 本地 DNS 向 b.com 权限服务器查询获得最终 IP，写入本地高速缓存后返回给主机。\n（2）HTTP 三模式总耗时（1 HTML + N 对象，共 N+1 对象）：\n• 非持续连接（HTTP/1.0 串行）：每对象 1 RTT 建连 + 1 RTT 传输 ⇒ 2(N + 1) × RTT；\n• 持续连接（非流水线）：1 RTT 建连 + 1 RTT HTML + N RTT 逐个请求 ⇒ (N + 2) × RTT；\n• 持续连接（流水线）：1 RTT 建连 + 1 RTT HTML + 1 RTT 并行请求全部对象 ⇒ 3 × RTT。",
+      "analysis": "【满分踩点背诵版】\n（1）DNS 迭代查询步骤：\n① 主机向本地域名服务器发递归查询；\n② 本地 DNS 查缓存未命中，向根域名服务器发迭代查询，根返回 .com 顶级域名服务器 IP；\n③ 本地 DNS 向 .com 顶级域名服务器查询，返回 b.com 权限域名服务器 IP；\n④ 本地 DNS 向 b.com 权限服务器查询获得最终 IP，写入本地高速缓存后返回给主机。\n（2）HTTP 三模式总耗时（1 HTML + N 对象，共 N+1 对象）：\n• 非持续连接（HTTP/1.0 串行）：每对象 1 RTT 建连 + 1 RTT 传输 ⇒ 2(N + 1) × RTT；\n• 持续连接（非流水线）：1 RTT 建连 + 1 RTT HTML + N RTT 逐个请求 ⇒ (N + 2) × RTT；\n• 持续连接（流水线）：1 RTT 建连 + 1 RTT HTML + 1 RTT 并行请求全部对象 ⇒ 3 × RTT。",
+      "videoQuery": "计算机网络 DNS 迭代查询流程与 HTTP 三种连接耗时 简答题精讲",
+      "douyinQuery": "计算机网络 DNS 迭代查询流程与 HTTP 三种连接耗时",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• DNS 迭代：主机递归查本地 DNS → 本地依次迭代问根 DNS、顶级 DNS、权限 DNS → 缓存并返回 IP\n• HTTP 非持续串行 = 2(N+1) RTT；持续非流水线 = (N+2) RTT；持续流水线 = 3 RTT",
+        "triggers": [
+          "看到「DNS 迭代查询流程与 HTTP 三种连接耗时」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：DNS（主机→本地→根→顶级→权限→缓存返回） → HTTP 三公式（2(N+1) / N+2 / 3 RTT）",
+        "steps": [
+          "DNS 迭代：主机递归查本地 DNS → 本地依次迭代问根 DNS、顶级 DNS、权限 DNS → 缓存并返回 IP",
+          "HTTP 非持续串行 = 2(N+1) RTT；持续非流水线 = (N+2) RTT；持续流水线 = 3 RTT"
+        ],
+        "watchout": "【注意】递归查询是“替你查到底”，迭代查询是“告诉你下一个该问谁”，主机→本地通常递归、本地→外部通常迭代。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "DNS",
+        "guideLabel": "考纲全攻略 · DNS 迭代查询流程与 HTTP 三种连接耗时"
+      }
+    },
+    {
+      "id": "cn-sa-10",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "802.11 四地址字段填写铁律",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述 IEEE 802.11 数据帧首部中「去往 DS」「来自 DS」与地址 1、地址 2、地址 3 在上行（移动站→AP）与下行（AP→移动站）两种必考场景下的取值规则。",
+      "correctAnswer": "万能口诀：“1 收 2 发，看 DS 定 3”，绝不能填 SSID！\n通信场景 | 去往 DS | 来自 DS | 地址 1 (无线接收 RA) | 地址 2 (无线发送 TA) | 地址 3 | 地址 4\n--- | --- | --- | --- | --- | --- | ---\n自组网（站→站） | 0 | 0 | 目的站 DA | 源站 SA | BSSID | 无\n上行（移动站→AP） | 1 | 0 | AP 的 BSSID | 移动站源 SA | 最终目的 DA | 无\n下行（AP→移动站） | 0 | 1 | 移动站目的 DA | AP 的 BSSID | 最初源 SA | 无\n无线网桥（AP→AP） | 1 | 1 | 接收 AP (RA) | 发送 AP (TA) | 最终目的 DA | 最初源 SA",
+      "analysis": "【满分踩点背诵版】\n万能口诀：“1 收 2 发，看 DS 定 3”，绝不能填 SSID！\n通信场景 | 去往 DS | 来自 DS | 地址 1 (无线接收 RA) | 地址 2 (无线发送 TA) | 地址 3 | 地址 4\n--- | --- | --- | --- | --- | --- | ---\n自组网（站→站） | 0 | 0 | 目的站 DA | 源站 SA | BSSID | 无\n上行（移动站→AP） | 1 | 0 | AP 的 BSSID | 移动站源 SA | 最终目的 DA | 无\n下行（AP→移动站） | 0 | 1 | 移动站目的 DA | AP 的 BSSID | 最初源 SA | 无\n无线网桥（AP→AP） | 1 | 1 | 接收 AP (RA) | 发送 AP (TA) | 最终目的 DA | 最初源 SA",
+      "videoQuery": "计算机网络 802.11 四地址字段填写铁律 简答题精讲",
+      "douyinQuery": "计算机网络 802.11 四地址字段填写铁律",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 地址 1 永远是无线这一跳的接收者 RA；地址 2 永远是无线这一跳的发送者 TA\n• 上行(站→AP)：去往DS=1, 来自DS=0 ⇒ 地址1=BSSID, 地址2=SA, 地址3=DA\n• 下行(AP→站)：去往DS=0, 来自DS=1 ⇒ 地址1=DA, 地址2=BSSID, 地址3=SA",
+        "triggers": [
+          "看到「802.11 四地址字段填写铁律」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：口诀「1收2发，看DS定3」 → 四行对照表（重点背 1/0 上行 与 0/1 下行）",
+        "steps": [
+          "地址 1 永远是无线这一跳的接收者 RA；地址 2 永远是无线这一跳的发送者 TA",
+          "上行(站→AP)：去往DS=1, 来自DS=0 ⇒ 地址1=BSSID, 地址2=SA, 地址3=DA",
+          "下行(AP→站)：去往DS=0, 来自DS=1 ⇒ 地址1=DA, 地址2=BSSID, 地址3=SA"
+        ],
+        "watchout": "【注意】所有地址字段填的都是 48 位 MAC 地址（BSSID 是 AP 的 MAC），严禁把 Wi-Fi 名 SSID 填进去！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "802.11",
+        "guideLabel": "考纲全攻略 · 802.11 四地址字段填写铁律"
+      }
+    },
+    {
+      "id": "cn-sa-11",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "五层体系结构 PDU 及协议与服务辨析",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "请自底向上依次写出五层协议体系结构各层的名称及其对应的传输数据单元（PDU）名称；并简述协议（Protocol）与服务（Service）的区别与联系。",
+      "correctAnswer": "1. 五层名称与 PDU（自底向上）：\n① 物理层：比特（bit）；② 数据链路层：帧（Frame）；③ 网络层：分组 / IP 数据报；④ 运输层：TCP 报文段 / UDP 用户数据报；⑤ 应用层：报文（Message）。\n2. 协议与服务的区别与联系：\n• 方向不同：协议是水平的（控制对等层实体通信规则）；服务是垂直的（下层经接口 SAP 向上层提供）；\n• 可见性不同：下层协议对上层透明不可见，上层只能看见下层提供的服务；\n• 因果联系：本层实体在协议控制下，借助下层提供的服务，实现向上层提供更高级的本层服务。",
+      "analysis": "【满分踩点背诵版】\n1. 五层名称与 PDU（自底向上）：\n① 物理层：比特（bit）；② 数据链路层：帧（Frame）；③ 网络层：分组 / IP 数据报；④ 运输层：TCP 报文段 / UDP 用户数据报；⑤ 应用层：报文（Message）。\n2. 协议与服务的区别与联系：\n• 方向不同：协议是水平的（控制对等层实体通信规则）；服务是垂直的（下层经接口 SAP 向上层提供）；\n• 可见性不同：下层协议对上层透明不可见，上层只能看见下层提供的服务；\n• 因果联系：本层实体在协议控制下，借助下层提供的服务，实现向上层提供更高级的本层服务。",
+      "videoQuery": "计算机网络 五层体系结构 PDU 及协议与服务辨析 简答题精讲",
+      "douyinQuery": "计算机网络 五层体系结构 PDU 及协议与服务辨析",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 五层 PDU：物理(比特) → 链路(帧) → 网络(分组/数据报) → 运输(报文段/用户数据报) → 应用(报文)\n• 方向：协议水平（对等层），服务垂直（下供上）\n• 联系：下层协议对上透明，本层用本层协议 + 下层服务 → 向上提供本层服务",
+        "triggers": [
+          "看到「五层体系结构 PDU 及协议与服务辨析」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：自底向上 5 层+PDU → 协议 vs 服务（水平/垂直 + 透明性 + 因果联系）",
+        "steps": [
+          "五层 PDU：物理(比特) → 链路(帧) → 网络(分组/数据报) → 运输(报文段/用户数据报) → 应用(报文)",
+          "方向：协议水平（对等层），服务垂直（下供上）",
+          "联系：下层协议对上透明，本层用本层协议 + 下层服务 → 向上提供本层服务"
+        ],
+        "watchout": "【注意】别把方向说反！「协议是水平的、服务是垂直的」是必考送分句。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "五层体系结构",
+        "guideLabel": "考纲全攻略 · 五层体系结构 PDU 及协议与服务辨析"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/464985095e9f.png",
+          "caption": "图 1-2 五层协议体系结构与数据封装/解封装全过程"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-12",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "CSMA/CD 流程与 64B 最短帧长推导",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述传统以太网 CSMA/CD 协议的核心工作流程，并推导 10 Mbit/s 以太网最短有效帧长 64 B 的由来；若升级为 100 Mbit/s 半双工且保持 64 B 不变，争用期与最大电缆长度如何调整？",
+      "correctAnswer": "1. CSMA/CD 四步口诀：① 先听后说（载波监听，空闲才发）；② 边听边说（发送同时碰撞检测）；③ 冲突停发（立即停发并补发人为干扰信号）；④ 随机退避（截断二进制指数退避，16 次失败丢弃）。\n2. 最短有效帧长推导：发送方须保证帧发完前能检测到最坏情况碰撞（往返争用期 2τ），即 L_min / R ≥ 2τ。代入 R = 10 Mbit/s、2τ = 51.2 μs 得 L_min = 512 bit = 64 B。\n3. 升级 100 Mbit/s 半双工调整：保持 L_min = 64 B 不变、速率扩大 10 倍 ⇒ 争用期 2τ 缩短为 1/10（5.12 μs），最大网段电缆长度也相应缩短为 1/10（100 m）。",
+      "analysis": "【满分踩点背诵版】\n1. CSMA/CD 四步口诀：① 先听后说（载波监听，空闲才发）；② 边听边说（发送同时碰撞检测）；③ 冲突停发（立即停发并补发人为干扰信号）；④ 随机退避（截断二进制指数退避，16 次失败丢弃）。\n2. 最短有效帧长推导：发送方须保证帧发完前能检测到最坏情况碰撞（往返争用期 2τ），即 L_min / R ≥ 2τ。代入 R = 10 Mbit/s、2τ = 51.2 μs 得 L_min = 512 bit = 64 B。\n3. 升级 100 Mbit/s 半双工调整：保持 L_min = 64 B 不变、速率扩大 10 倍 ⇒ 争用期 2τ 缩短为 1/10（5.12 μs），最大网段电缆长度也相应缩短为 1/10（100 m）。",
+      "videoQuery": "计算机网络 CSMA/CD 流程与 64B 最短帧长推导 简答题精讲",
+      "douyinQuery": "计算机网络 CSMA/CD 流程与 64B 最短帧长推导",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 四步口诀：先听后说、边听边说、冲突停发（干扰信号）、随机退避（截断二进制指数）\n• 推导：发送时延 ≥ 争用期 2τ ⇒ L_min = 10M × 51.2μs = 512 bit = 64 B\n• 100M 保持 64B：争用期缩至 5.12 μs（1/10），最大缆长缩至 100 m（1/10）",
+        "triggers": [
+          "看到「CSMA/CD 流程与 64B 最短帧长推导」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：四句口诀 → 推导 L_min = 2τ×R = 64B → 100M 升级（2τ 与最大缆长均缩至 1/10）",
+        "steps": [
+          "四步口诀：先听后说、边听边说、冲突停发（干扰信号）、随机退避（截断二进制指数）",
+          "推导：发送时延 ≥ 争用期 2τ ⇒ L_min = 10M × 51.2μs = 512 bit = 64 B",
+          "100M 保持 64B：争用期缩至 5.12 μs（1/10），最大缆长缩至 100 m（1/10）"
+        ],
+        "watchout": "【注意】记得写出截断二进制指数退避上限 k = min(重传次数, 10) 与最大重传 16 次！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "CSMA/CD",
+        "guideLabel": "考纲全攻略 · CSMA/CD 流程与 64B 最短帧长推导"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/29227fc42644.png",
+          "caption": "图 3-2 CSMA/CD 碰撞检测极限情况时空图"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-13",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "UDP vs TCP 区别及流量/拥塞控制与零窗口死锁",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "（1）从连接性、可靠性、面向数据方式、首部开销四个方面简述 UDP 与 TCP 的核心区别。\n（2）简述 TCP 流量控制与拥塞控制的本质区别，并说明接收方通告零窗口（rwnd=0）时如何避免死锁。",
+      "correctAnswer": "（1）UDP vs TCP 四大区别：\n① 连接性：UDP 无连接；TCP 面向连接（三次握手/四次挥手）。\n② 可靠性：UDP 尽最大努力不可靠；TCP 可靠交付（无差错、不丢失、不重复、按序）。\n③ 面向数据：UDP 面向报文（保留应用报文边界）；TCP 面向字节流（无结构可拆并）。\n④ 首部开销：UDP 固定 8 B；TCP 固定 20 B（可扩展至 60 B）。\n（2）流量控制 vs 拥塞控制 + 零窗口防死锁：\n• 区别：流量控制是端到端问题，依接收方缓存（rwnd）防“撑爆接收方”；拥塞控制是全局网络问题，依拥塞窗口（cwnd）防“撑爆全网路由器”。\n• 零窗口防死锁：收到 rwnd=0 后发送方停止发送并启动「持续计时器」；超时后发送 1 字节零窗口探测报文段，迫使接收方回复最新窗口值打破死锁。",
+      "analysis": "【满分踩点背诵版】\n（1）UDP vs TCP 四大区别：\n① 连接性：UDP 无连接；TCP 面向连接（三次握手/四次挥手）。\n② 可靠性：UDP 尽最大努力不可靠；TCP 可靠交付（无差错、不丢失、不重复、按序）。\n③ 面向数据：UDP 面向报文（保留应用报文边界）；TCP 面向字节流（无结构可拆并）。\n④ 首部开销：UDP 固定 8 B；TCP 固定 20 B（可扩展至 60 B）。\n（2）流量控制 vs 拥塞控制 + 零窗口防死锁：\n• 区别：流量控制是端到端问题，依接收方缓存（rwnd）防“撑爆接收方”；拥塞控制是全局网络问题，依拥塞窗口（cwnd）防“撑爆全网路由器”。\n• 零窗口防死锁：收到 rwnd=0 后发送方停止发送并启动「持续计时器」；超时后发送 1 字节零窗口探测报文段，迫使接收方回复最新窗口值打破死锁。",
+      "videoQuery": "计算机网络 UDP vs TCP 区别及流量/拥塞控制与零窗口死锁 简答题精讲",
+      "douyinQuery": "计算机网络 UDP vs TCP 区别及流量/拥塞控制与零窗口死锁",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• UDP：无连接、不可靠、面向报文、首部 8B；TCP：面向连接、可靠、面向字节流、首部 20B\n• 流量控制=端到端(rwnd 防撑爆收端)；拥塞控制=全局网络(cwnd 防全网过载)\n• 防零窗口死锁：启动「持续计时器」，超时发 1 字节零窗口探测报文",
+        "triggers": [
+          "看到「UDP vs TCP 区别及流量/拥塞控制与零窗口死锁」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：UDP vs TCP（连/可/面/首 4 维度） → 流控(端对端rwnd) vs 拥控(全局cwnd) → 持续计时器+零窗口探测",
+        "steps": [
+          "UDP：无连接、不可靠、面向报文、首部 8B；TCP：面向连接、可靠、面向字节流、首部 20B",
+          "流量控制=端到端(rwnd 防撑爆收端)；拥塞控制=全局网络(cwnd 防全网过载)",
+          "防零窗口死锁：启动「持续计时器」，超时发 1 字节零窗口探测报文"
+        ],
+        "watchout": "【注意】防零窗口死锁用的叫「持续计时器」，不是重传计时器！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "UDP",
+        "guideLabel": "考纲全攻略 · UDP vs TCP 区别及流量/拥塞控制与零窗口死锁"
+      }
+    },
+    {
+      "id": "cn-sa-14",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "DHCP 四步交互、续租与中继代理",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述 DHCP 为新主机分配 IP 的四步交互报文名称及作用，写出租用期 T 内的两个续租时刻及通信方式，并说明 DHCP 中继代理的作用。",
+      "correctAnswer": "1. 四步交互报文（UDP 68 ⇄ 67）：\n① DHCP DISCOVER（发现）：客户端广播寻找 DHCP 服务器；\n② DHCP OFFER（提供）：服务器回复可用 IP 与配置参数；\n③ DHCP REQUEST（请求）：客户端广播确认选定服务器并通知未中选者释放预留；\n④ DHCP ACK（确认）：服务器正式授权并启动租用期 T。\n2. 两个续租时刻：① 0.5T（50%）向原服务器单播发 REQUEST；② 若未响应，0.875T（87.5%）广播向全网发 REQUEST。\n3. DHCP 中继代理：因路由器默认不转发广播，在本地路由器配置中继代理（存远端 DHCP 服务器 IP），截获本地广播 DISCOVER 转为单播跨网段转发给远端服务器，免去每个子网都部署服务器的成本。",
+      "analysis": "【满分踩点背诵版】\n1. 四步交互报文（UDP 68 ⇄ 67）：\n① DHCP DISCOVER（发现）：客户端广播寻找 DHCP 服务器；\n② DHCP OFFER（提供）：服务器回复可用 IP 与配置参数；\n③ DHCP REQUEST（请求）：客户端广播确认选定服务器并通知未中选者释放预留；\n④ DHCP ACK（确认）：服务器正式授权并启动租用期 T。\n2. 两个续租时刻：① 0.5T（50%）向原服务器单播发 REQUEST；② 若未响应，0.875T（87.5%）广播向全网发 REQUEST。\n3. DHCP 中继代理：因路由器默认不转发广播，在本地路由器配置中继代理（存远端 DHCP 服务器 IP），截获本地广播 DISCOVER 转为单播跨网段转发给远端服务器，免去每个子网都部署服务器的成本。",
+      "videoQuery": "计算机网络 DHCP 四步交互、续租与中继代理 简答题精讲",
+      "douyinQuery": "计算机网络 DHCP 四步交互、续租与中继代理",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 四步口诀 DORA：DISCOVER(广播找) → OFFER(提供) → REQUEST(广播选) → ACK(确认)\n• 两续租时刻：0.5T 单播原服务器；0.875T 广播全网\n• 中继代理：路由器不转广播，中继把本地广播封装成单播跨网段转给远端 DHCP 服务器",
+        "triggers": [
+          "看到「DHCP 四步交互、续租与中继代理」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：四报文（DORA：Discover/Offer/Request/Ack） → 两续租（0.5T单播 / 0.875T广播） → 中继代理（广播转单播）",
+        "steps": [
+          "四步口诀 DORA：DISCOVER(广播找) → OFFER(提供) → REQUEST(广播选) → ACK(确认)",
+          "两续租时刻：0.5T 单播原服务器；0.875T 广播全网",
+          "中继代理：路由器不转广播，中继把本地广播封装成单播跨网段转给远端 DHCP 服务器"
+        ],
+        "watchout": "【注意】DHCP DISCOVER 和 REQUEST 都是广播发送的！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "DHCP",
+        "guideLabel": "考纲全攻略 · DHCP 四步交互、续租与中继代理"
+      }
+    },
+    {
+      "id": "cn-sa-15",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "RIP 坏消息传播慢原因与 CIDR 路由聚合",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述 RIP 协议更新路由表的三条核心规则，解释为何 RIP 存在“坏消息传播得慢（计数到无穷大）”的固有缺陷，并简述 CIDR 路由聚合（构成超网）的原理。",
+      "correctAnswer": "1. RIP 更新三规则（收到邻居 X 通告 (N, d)，先改为 (N, d+1, X)）：\n① 原表无 N ⇒ 直接新增；② 原表有 N 且下一跳就是 X ⇒ 无论变大变小无条件更新；③ 原表有 N 但下一跳不是 X ⇒ 仅当 d+1 < 原距离时才更新。\n2. 坏消息传播得慢原因：RIP 路由器只知下一跳距离、不知全局拓扑。当直连网络故障（跳数 16 不可达）时，未及时获悉的邻居会把旧的较短路径（实际经由本路由器绕路）反通告回来，导致两路由器互相误信对方有路、跳数轮流 +1 递增直至缓慢累加到 16 才收敛。\n3. CIDR 路由聚合：将多个连续子网地址展开为二进制取「最长公共前缀」合并为一条更短前缀的超网路由，大幅缩减核心路由器路由表规模。",
+      "analysis": "【满分踩点背诵版】\n1. RIP 更新三规则（收到邻居 X 通告 (N, d)，先改为 (N, d+1, X)）：\n① 原表无 N ⇒ 直接新增；② 原表有 N 且下一跳就是 X ⇒ 无论变大变小无条件更新；③ 原表有 N 但下一跳不是 X ⇒ 仅当 d+1 < 原距离时才更新。\n2. 坏消息传播得慢原因：RIP 路由器只知下一跳距离、不知全局拓扑。当直连网络故障（跳数 16 不可达）时，未及时获悉的邻居会把旧的较短路径（实际经由本路由器绕路）反通告回来，导致两路由器互相误信对方有路、跳数轮流 +1 递增直至缓慢累加到 16 才收敛。\n3. CIDR 路由聚合：将多个连续子网地址展开为二进制取「最长公共前缀」合并为一条更短前缀的超网路由，大幅缩减核心路由器路由表规模。",
+      "videoQuery": "计算机网络 RIP 坏消息传播慢原因与 CIDR 路由聚合 简答题精讲",
+      "douyinQuery": "计算机网络 RIP 坏消息传播慢原因与 CIDR 路由聚合",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• RIP 更新：无则加；同下一跳无条件改；异下一跳仅更短才改\n• 坏消息慢：看不到全局拓扑，邻居把经自己的旧路径反报回来，跳数轮流 +1 直到 16 才收敛\n• CIDR 聚合：找多个连续子网的最长二进制公共前缀，合并路由表项",
+        "triggers": [
+          "看到「RIP 坏消息传播慢原因与 CIDR 路由聚合」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：更新三铁律 → 坏消息慢（无全局视野+邻居旧路回环+累加至16） → CIDR 聚合（二进制公共前缀缩表）",
+        "steps": [
+          "RIP 更新：无则加；同下一跳无条件改；异下一跳仅更短才改",
+          "坏消息慢：看不到全局拓扑，邻居把经自己的旧路径反报回来，跳数轮流 +1 直到 16 才收敛",
+          "CIDR 聚合：找多个连续子网的最长二进制公共前缀，合并路由表项"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "RIP",
+        "guideLabel": "考纲全攻略 · RIP 坏消息传播慢原因与 CIDR 路由聚合"
+      }
+    },
+    {
+      "id": "cn-sa-16",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "Web 代理缓存收益与 HTTP Cookie 状态维护",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述校园网部署 Web 代理服务器（高速缓存）为何能显著降低平均访问时延，并简述无状态的 HTTP 如何借助 Cookie 维护用户登录状态。",
+      "correctAnswer": "1. Web 缓存降时延双收益：① 命中本地缓存的请求（比例 p）无需经慢速外网与出口链路，直接局域网极速返回；② 出口链路业务流量降为原来的 (1 - p)，大幅降低出口链路利用率 ρ，从而依据 D = D₀ / (1 - ρ) 使未命中请求的排队拥堵时延也呈非线性骤降。\n2. Cookie 工作 4 步：① 浏览器首次发普通 HTTP 请求；② 服务器生成唯一识别码存入后台数据库，并在响应首部加 `Set-Cookie: 识别码` 返回；③ 浏览器将其存入本地 Cookie 文件；④ 后续请求浏览器自动在请求首部附带 `Cookie: 识别码`，服务器查库识别老用户并恢复会话。",
+      "analysis": "【满分踩点背诵版】\n1. Web 缓存降时延双收益：① 命中本地缓存的请求（比例 p）无需经慢速外网与出口链路，直接局域网极速返回；② 出口链路业务流量降为原来的 (1 - p)，大幅降低出口链路利用率 ρ，从而依据 D = D₀ / (1 - ρ) 使未命中请求的排队拥堵时延也呈非线性骤降。\n2. Cookie 工作 4 步：① 浏览器首次发普通 HTTP 请求；② 服务器生成唯一识别码存入后台数据库，并在响应首部加 `Set-Cookie: 识别码` 返回；③ 浏览器将其存入本地 Cookie 文件；④ 后续请求浏览器自动在请求首部附带 `Cookie: 识别码`，服务器查库识别老用户并恢复会话。",
+      "videoQuery": "计算机网络 Web 代理缓存收益与 HTTP Cookie 状态维护 简答题精讲",
+      "douyinQuery": "计算机网络 Web 代理缓存收益与 HTTP Cookie 状态维护",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• Web 缓存双收益：命中请求免外网直返 + 未命中流量减少使出口利用率 ρ 下降、排队时延骤降\n• Cookie 4 步：首访 → 服务端回 Set-Cookie 并入库 → 浏览器本地保存 → 后续请求自动带 Cookie 首部",
+        "triggers": [
+          "看到「Web 代理缓存收益与 HTTP Cookie 状态维护」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：Web 缓存双收益（命中直返 + 降利用率减排队） → Cookie 4 步（请求→Set-Cookie→存本地→带Cookie再访）",
+        "steps": [
+          "Web 缓存双收益：命中请求免外网直返 + 未命中流量减少使出口利用率 ρ 下降、排队时延骤降",
+          "Cookie 4 步：首访 → 服务端回 Set-Cookie 并入库 → 浏览器本地保存 → 后续请求自动带 Cookie 首部"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "Web",
+        "guideLabel": "考纲全攻略 · Web 代理缓存收益与 HTTP Cookie 状态维护"
+      }
+    },
+    {
+      "id": "cn-sa-17",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "虚电路服务与数据报服务对比",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "从连接建立、目的地址、路由选择、可靠性与顺序、结点故障影响五个维度，对比网络层的虚电路服务与数据报服务。",
+      "correctAnswer": "对比维度 | 虚电路服务（面向连接） | 数据报服务（无连接，互联网 IP 采用）\n--- | --- | ---\n连接建立 | 通信前必须建立逻辑虚电路 | 无需建立连接，随时发送\n分组携带地址 | 仅携简短虚电路号（建连时用完整地址） | 每个分组必须携带完整源/目的 IP 地址\n路由选择 | 同一虚电路所有分组沿固定相同路径 | 每个分组独立选路，路径可不同\n可靠性与顺序 | 由网络保证按序可靠交付 | 尽最大努力，不保证可靠与按序（交由端系统 TCP）\n结点故障影响 | 路径上任一结点故障则整条虚电路中断 | 其他分组可动态绕开故障结点继续转发",
+      "analysis": "【满分踩点背诵版】\n对比维度 | 虚电路服务（面向连接） | 数据报服务（无连接，互联网 IP 采用）\n--- | --- | ---\n连接建立 | 通信前必须建立逻辑虚电路 | 无需建立连接，随时发送\n分组携带地址 | 仅携简短虚电路号（建连时用完整地址） | 每个分组必须携带完整源/目的 IP 地址\n路由选择 | 同一虚电路所有分组沿固定相同路径 | 每个分组独立选路，路径可不同\n可靠性与顺序 | 由网络保证按序可靠交付 | 尽最大努力，不保证可靠与按序（交由端系统 TCP）\n结点故障影响 | 路径上任一结点故障则整条虚电路中断 | 其他分组可动态绕开故障结点继续转发",
+      "videoQuery": "计算机网络 虚电路服务与数据报服务对比 简答题精讲",
+      "douyinQuery": "计算机网络 虚电路服务与数据报服务对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 虚电路：需建连、携虚电路号、固定路径、网络保可靠按序、结点坏全断\n• 数据报（IP）：无连接、带完整地址、每包独立选路、端系统(TCP)保可靠、可绕故障",
+        "triggers": [
+          "看到「虚电路服务与数据报服务对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：5 维度对比表（建连 / 地址 / 选路 / 可靠归属 / 故障容错）",
+        "steps": [
+          "虚电路：需建连、携虚电路号、固定路径、网络保可靠按序、结点坏全断",
+          "数据报（IP）：无连接、带完整地址、每包独立选路、端系统(TCP)保可靠、可绕故障"
+        ],
+        "watchout": "【注意】互联网设计哲学：网络层（IP）极简提供无连接数据报服务，把复杂可靠传输交给边缘主机（TCP）！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "虚电路服务与数据报服务对比",
+        "guideLabel": "考纲全攻略 · 虚电路服务与数据报服务对比"
+      }
+    },
+    {
+      "id": "cn-sa-18",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "ARP 地址解析协议与跨网段转发规律",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述主机 A 向不同子网的主机 B 发送 IP 数据报时，ARP 协议的工作过程，以及沿途分组首部中「源/目的 IP 地址」与「源/目的 MAC 地址」的变化规律。",
+      "correctAnswer": "1. 跨网段 ARP 工作过程：① A 将目的 IP_B 与自身子网掩码相与，发现不在本子网，决定发给默认网关路由器 R1；② A 查本地 ARP 缓存若无 R1 的 MAC，则在本局域网内「广播」ARP 请求分组（询问 R1 的 MAC）；③ R1 收到后以「单播」回复 ARP 响应分组告知 MAC_R1；④ A 封装帧发给 R1，后续每一跳路由器均按同理查路由表并用 ARP 解析下一跳 MAC。\n2. 地址变化铁律（必背！）：\n• 源 IP 与目的 IP：全程始终保持不变（除非经 NAT）；\n• 源 MAC 与目的 MAC：每经过一台路由器（每一跳链路）都必须重新封装改写为当前跳发送口 MAC 与下一跳接收口 MAC。",
+      "analysis": "【满分踩点背诵版】\n1. 跨网段 ARP 工作过程：① A 将目的 IP_B 与自身子网掩码相与，发现不在本子网，决定发给默认网关路由器 R1；② A 查本地 ARP 缓存若无 R1 的 MAC，则在本局域网内「广播」ARP 请求分组（询问 R1 的 MAC）；③ R1 收到后以「单播」回复 ARP 响应分组告知 MAC_R1；④ A 封装帧发给 R1，后续每一跳路由器均按同理查路由表并用 ARP 解析下一跳 MAC。\n2. 地址变化铁律（必背！）：\n• 源 IP 与目的 IP：全程始终保持不变（除非经 NAT）；\n• 源 MAC 与目的 MAC：每经过一台路由器（每一跳链路）都必须重新封装改写为当前跳发送口 MAC 与下一跳接收口 MAC。",
+      "videoQuery": "计算机网络 ARP 地址解析协议与跨网段转发规律 简答题精讲",
+      "douyinQuery": "计算机网络 ARP 地址解析协议与跨网段转发规律",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 跨网段 ARP 解析的是「默认网关/下一跳路由器」的 MAC，不是远端主机 B 的 MAC！\n• ARP 请求=链路层广播；ARP 响应=链路层单播（仅在本局域网有效，绝不跨路由器）\n• 变化铁律：源/目的 IP 全程不变；源/目的 MAC 逐跳重写",
+        "triggers": [
+          "看到「ARP 地址解析协议与跨网段转发规律」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：判不同网段找网关 → ARP 广播请求+单播响应 → 地址变化铁律（IP 全程不变，MAC 逐跳改变）",
+        "steps": [
+          "跨网段 ARP 解析的是「默认网关/下一跳路由器」的 MAC，不是远端主机 B 的 MAC！",
+          "ARP 请求=链路层广播；ARP 响应=链路层单播（仅在本局域网有效，绝不跨路由器）",
+          "变化铁律：源/目的 IP 全程不变；源/目的 MAC 逐跳重写"
+        ],
+        "watchout": "【注意】高频陷阱：主机 A 绝不会广播 ARP 去问跨网段主机 B 的 MAC！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "ARP",
+        "guideLabel": "考纲全攻略 · ARP 地址解析协议与跨网段转发规律"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/cn/4776b22cb95d.png",
+          "caption": "图 4-3 跨网段通信全过程：ARP 解析与路由器转发"
+        }
+      ]
+    },
+    {
+      "id": "cn-sa-19",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "端口复用分用与 UDP 伪首部检验和",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述运输层端口号的三类划分及复用/分用作用，并说明 UDP 计算检验和时为何要引入 12 字节“伪首部”。",
+      "correctAnswer": "1. 复用与分用：发送端多个应用进程共用同一运输层协议（复用）；接收端运输层剥去首部后依据目的端口号精确交付给对应应用进程（分用）。\n2. 端口三类划分（16 位 0～65535）：① 熟知端口（0～1023，固定分配给常用服务器如 HTTP 80）；② 登记端口（1024～49151）；③ 短暂/客户端端口（49152～65535，临时动态分配）。\n3. UDP 伪首部（12 B：源 IP 4B + 目的 IP 4B + 0 1B + 协议号 17 1B + UDP 长度 2B）：仅在计算检验和时临时拼接在 UDP 前面、绝不真正下发传输；作用是把网络层源/目的 IP 一并纳入校验，防止 IP 路由错发或交付给错误主机而未被察觉。",
+      "analysis": "【满分踩点背诵版】\n1. 复用与分用：发送端多个应用进程共用同一运输层协议（复用）；接收端运输层剥去首部后依据目的端口号精确交付给对应应用进程（分用）。\n2. 端口三类划分（16 位 0～65535）：① 熟知端口（0～1023，固定分配给常用服务器如 HTTP 80）；② 登记端口（1024～49151）；③ 短暂/客户端端口（49152～65535，临时动态分配）。\n3. UDP 伪首部（12 B：源 IP 4B + 目的 IP 4B + 0 1B + 协议号 17 1B + UDP 长度 2B）：仅在计算检验和时临时拼接在 UDP 前面、绝不真正下发传输；作用是把网络层源/目的 IP 一并纳入校验，防止 IP 路由错发或交付给错误主机而未被察觉。",
+      "videoQuery": "计算机网络 端口复用分用与 UDP 伪首部检验和 简答题精讲",
+      "douyinQuery": "计算机网络 端口复用分用与 UDP 伪首部检验和",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 复用=多应用共走运输层；分用=按目的端口精准分发到应用进程\n• 三类端口：熟知 0~1023、登记 1024~49151、短暂 49152~65535\n• UDP 伪首部 12B：仅算检验和时临时拼接不实际传输，把源/目的 IP 也纳入防错校验",
+        "triggers": [
+          "看到「端口复用分用与 UDP 伪首部检验和」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：复用/分用定义 → 端口三区间（0-1023 / 1024-49151 / 49152-65535） → 伪首部（临时不传+顺带校验 IP）",
+        "steps": [
+          "复用=多应用共走运输层；分用=按目的端口精准分发到应用进程",
+          "三类端口：熟知 0~1023、登记 1024~49151、短暂 49152~65535",
+          "UDP 伪首部 12B：仅算检验和时临时拼接不实际传输，把源/目的 IP 也纳入防错校验"
+        ],
+        "watchout": "【注意】UDP 检验和是可选的（不用填全 0），且同时校验伪首部 + UDP 首部 + 数据部分（对比 IP 首部检验和只校验首部！）。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "端口复用分用与",
+        "guideLabel": "考纲全攻略 · 端口复用分用与 UDP 伪首部检验和"
+      }
+    },
+    {
+      "id": "cn-sa-20",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "电子邮件协议栈 SMTP/POP3/IMAP/MIME 协同",
+      "type": "简答",
+      "sourceTag": "官方考纲母题",
+      "schoolBadge": "计网40分必背简答",
+      "stem": "简述用户甲向用户乙发送一封带中文与图片附件的电子邮件时，SMTP、MIME、POP3 与 IMAP 各自承担的作用与区别。",
+      "correctAnswer": "1. 发件与邮件服务器间推送（SMTP，TCP 25）：采用“推（Push）”方式，负责将邮件从甲的客户端发往甲的发送服务器，以及从甲的服务器转发至乙的接收邮件服务器。\n2. 附件编码扩充（MIME）：因传统 SMTP 仅支持 7 位 ASCII 文本，MIME 在首部声明 Content-Type 并通过 Base64 等编码把中文、图片转为 ASCII 文本传输，收端还原。\n3. 收件拉取（POP3 vs IMAP）：\n• POP3（TCP 110）：采用“拉（Pull）”方式，结构简单，默认把邮件下载到本地后从服务器删除，不支持多终端同步；\n• IMAP（TCP 143）：在服务器端维护文件夹层次，支持只先读标题、在线管理与手机/电脑多终端实时同步。",
+      "analysis": "【满分踩点背诵版】\n1. 发件与邮件服务器间推送（SMTP，TCP 25）：采用“推（Push）”方式，负责将邮件从甲的客户端发往甲的发送服务器，以及从甲的服务器转发至乙的接收邮件服务器。\n2. 附件编码扩充（MIME）：因传统 SMTP 仅支持 7 位 ASCII 文本，MIME 在首部声明 Content-Type 并通过 Base64 等编码把中文、图片转为 ASCII 文本传输，收端还原。\n3. 收件拉取（POP3 vs IMAP）：\n• POP3（TCP 110）：采用“拉（Pull）”方式，结构简单，默认把邮件下载到本地后从服务器删除，不支持多终端同步；\n• IMAP（TCP 143）：在服务器端维护文件夹层次，支持只先读标题、在线管理与手机/电脑多终端实时同步。",
+      "videoQuery": "计算机网络 电子邮件协议栈 SMTP/POP3/IMAP/MIME 协同 简答题精讲",
+      "douyinQuery": "计算机网络 电子邮件协议栈 SMTP/POP3/IMAP/MIME 协同",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• SMTP（TCP 25，推）：客户端→发件服务器、发件服务器→收件服务器\n• MIME：让仅支持 7 位 ASCII 的邮件能传中文与图片附件\n• POP3（TCP 110，拉）：简单下载到本地；IMAP（TCP 143，拉）：服务端建目录支持多端同步",
+        "triggers": [
+          "看到「电子邮件协议栈 SMTP/POP3/IMAP/MIME 协同」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：发件推 SMTP(25) → 非ASCII编码 MIME → 收件拉 POP3(110 简单下载) vs IMAP(143 多端同步)",
+        "steps": [
+          "SMTP（TCP 25，推）：客户端→发件服务器、发件服务器→收件服务器",
+          "MIME：让仅支持 7 位 ASCII 的邮件能传中文与图片附件",
+          "POP3（TCP 110，拉）：简单下载到本地；IMAP（TCP 143，拉）：服务端建目录支持多端同步"
+        ],
+        "watchout": "【注意】发件人到发件服务器、发件服务器到收件服务器都用 SMTP；只有收件人从自己收件服务器取信才用 POP3/IMAP！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-syllabus",
+        "guideKeyword": "电子邮件协议栈",
+        "guideLabel": "考纲全攻略 · 电子邮件协议栈 SMTP/POP3/IMAP/MIME 协同"
+      }
+    },
+    {
+      "id": "se-fb-01",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "软件工程三要素",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "克服软件危机、实施软件工程的三大核心要素分别是过程、__________ 和 __________。",
+      "correctAnswer": "方法学（方法）；工具",
+      "analysis": "【标准填空答案】方法学（方法）；工具\n\n【考点速解】\n过程定阶段与管理，方法学定如何建模设计测试，工具（CASE）提供自动化支撑。",
+      "videoQuery": "软件工程 软件工程三要素",
+      "douyinQuery": "软件工程 软件工程三要素",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "方法学（方法）；工具",
+        "triggers": [
+          "题干关键词定位：软件工程三要素"
+        ],
+        "template": "速记口诀：死记三要素：过程 + 方法学 + 工具。",
+        "steps": [
+          "填空直出：方法学（方法）；工具",
+          "一句话理由：过程定阶段与管理，方法学定如何建模设计测试，工具（CASE）提供自动化支撑。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "软件工程三要素",
+        "guideLabel": "开卷精讲 · 软件工程三要素"
+      }
+    },
+    {
+      "id": "se-fb-02",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "软件五大特点",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "软件作为逻辑产品而非物理硬件，不会发生物理磨损和老化，其五大典型特点为逻辑性、设计开发、易变性、__________ 和缺陷的隐蔽性。",
+      "correctAnswer": "复杂性",
+      "analysis": "【标准填空答案】复杂性\n\n【考点速解】\n软件不会像硬件一样按浴盆曲线磨损老化，但会因频繁变更而退化。",
+      "videoQuery": "软件工程 软件五大特点",
+      "douyinQuery": "软件工程 软件五大特点",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "复杂性",
+        "triggers": [
+          "题干关键词定位：软件五大特点"
+        ],
+        "template": "速记口诀：口诀：逻、设、易、复、隐（不磨损老化）。",
+        "steps": [
+          "填空直出：复杂性",
+          "一句话理由：软件不会像硬件一样按浴盆曲线磨损老化，但会因频繁变更而退化。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "软件五大特点",
+        "guideLabel": "开卷精讲 · 软件五大特点"
+      }
+    },
+    {
+      "id": "se-fb-03",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "瀑布模型与螺旋模型",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "以文档驱动、严格按阶段顺序执行且适合需求明确稳定项目的过程模型是 __________ 模型；将原型迭代与系统化风险分析结合的过程模型是 __________ 模型。",
+      "correctAnswer": "瀑布；螺旋",
+      "analysis": "【标准填空答案】瀑布；螺旋\n\n【考点速解】\n螺旋模型每转一圈包含目标设定、风险分析、开发验证、评审计划四象限，特别适合高风险大型项目。",
+      "videoQuery": "软件工程 瀑布模型与螺旋模型",
+      "douyinQuery": "软件工程 瀑布模型与螺旋模型",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "瀑布；螺旋",
+        "triggers": [
+          "题干关键词定位：瀑布模型与螺旋模型"
+        ],
+        "template": "速记口诀：死记：文档线性=瀑布；风险驱动=螺旋。",
+        "steps": [
+          "填空直出：瀑布；螺旋",
+          "一句话理由：螺旋模型每转一圈包含目标设定、风险分析、开发验证、评审计划四象限，特别适合高风险大型项目。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "瀑布模型与螺旋模型",
+        "guideLabel": "开卷精讲 · 瀑布模型与螺旋模型"
+      }
+    },
+    {
+      "id": "se-fb-04",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "Scrum 敏捷迭代周期",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在 Scrum 敏捷开发框架中，每个固定长度（通常 1～4 周）的短周期迭代称为 __________，核心角色包括产品负责人（PO）、Scrum Master 和 __________。",
+      "correctAnswer": "Sprint（冲刺）；开发团队",
+      "analysis": "【标准填空答案】Sprint（冲刺）；开发团队\n\n【考点速解】\nScrum 3 角色（PO/SM/团队）+ 3 工件（产品待办/冲刺待办/增量）+ 5 活动。",
+      "videoQuery": "软件工程 Scrum 敏捷迭代周期",
+      "douyinQuery": "软件工程 Scrum 敏捷迭代周期",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "Sprint（冲刺）；开发团队",
+        "triggers": [
+          "题干关键词定位：Scrum 敏捷迭代周期"
+        ],
+        "template": "速记口诀：死记：短迭代=Sprint，三角色 PO/SM/开发团队。",
+        "steps": [
+          "填空直出：Sprint（冲刺）；开发团队",
+          "一句话理由：Scrum 3 角色（PO/SM/团队）+ 3 工件（产品待办/冲刺待办/增量）+ 5 活动。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "Scrum",
+        "guideLabel": "开卷精讲 · Scrum 敏捷迭代周期"
+      }
+    },
+    {
+      "id": "se-fb-05",
+      "courseId": "se",
+      "chapter": "SE4–SE5 软件需求工程",
+      "knowledgePoint": "需求确认与需求验证",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "需求评审中，检查“是否做了正确的事（Doing the right thing）”称为需求 __________；检查“是否把事做对了（Doing the thing right）”称为需求 __________。",
+      "correctAnswer": "确认（Validation）；验证（Verification）",
+      "analysis": "【标准填空答案】确认（Validation）；验证（Verification）\n\n【考点速解】\n确认面向用户核对业务意图是否准确；验证面向技术规范核对文档是否完整一致无二义。",
+      "videoQuery": "软件工程 需求确认与需求验证",
+      "douyinQuery": "软件工程 需求确认与需求验证",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "确认（Validation）；验证（Verification）",
+        "triggers": [
+          "题干关键词定位：需求确认与需求验证"
+        ],
+        "template": "速记口诀：口诀：做对的事=确认(Validation)；把事做对=验证(Verification)。",
+        "steps": [
+          "填空直出：确认（Validation）；验证（Verification）",
+          "一句话理由：确认面向用户核对业务意图是否准确；验证面向技术规范核对文档是否完整一致无二义。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "需求确认与需求验证",
+        "guideLabel": "开卷精讲 · 需求确认与需求验证"
+      }
+    },
+    {
+      "id": "se-fb-06",
+      "courseId": "se",
+      "chapter": "SE4–SE5 软件需求工程",
+      "knowledgePoint": "UML 用例图包含与扩展箭头",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在 UML 用例图中，必经子步骤使用 __________ 关系（箭头由基础用例指向子用例）；可选条件/异常补丁使用 __________ 关系（箭头由扩展用例反向指向基础用例）。",
+      "correctAnswer": "<<include>>（包含）；<<extend>>（扩展）",
+      "analysis": "【标准填空答案】<<include>>（包含）；<<extend>>（扩展）\n\n【考点速解】\n用例图最高频考坑：<<include>> 主→子，<<extend>> 补丁反向→主！",
+      "videoQuery": "软件工程 UML 用例图包含与扩展箭头",
+      "douyinQuery": "软件工程 UML 用例图包含与扩展箭头",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "<<include>>（包含）；<<extend>>（扩展）",
+        "triggers": [
+          "题干关键词定位：UML 用例图包含与扩展箭头"
+        ],
+        "template": "速记口诀：死记铁律：include 主→子；extend 补丁反向→主！",
+        "steps": [
+          "填空直出：<<include>>（包含）；<<extend>>（扩展）",
+          "一句话理由：用例图最高频考坑：<<include>> 主→子，<<extend>> 补丁反向→主！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "UML",
+        "guideLabel": "开卷精讲 · UML 用例图包含与扩展箭头"
+      }
+    },
+    {
+      "id": "se-fb-07",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "UML 类图聚合与组合",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在 UML 类图中，表示“整体与部分可分离、部分可独立存在”的是 __________（空心菱形）；表示“整体与部分同生共死”的是 __________（实心菱形），且菱形端始终画在 __________ 一侧。",
+      "correctAnswer": "聚合；组合；整体",
+      "analysis": "【标准填空答案】聚合；组合；整体\n\n【考点速解】\n聚合空心菱形可分离，组合实心菱形同生共死，菱形永远紧贴“整体”类框！",
+      "videoQuery": "软件工程 UML 类图聚合与组合",
+      "douyinQuery": "软件工程 UML 类图聚合与组合",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "聚合；组合；整体",
+        "triggers": [
+          "题干关键词定位：UML 类图聚合与组合"
+        ],
+        "template": "速记口诀：口诀：空心聚合可分离，实心组合共生死，菱形贴整体。",
+        "steps": [
+          "填空直出：聚合；组合；整体",
+          "一句话理由：聚合空心菱形可分离，组合实心菱形同生共死，菱形永远紧贴“整体”类框！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "UML",
+        "guideLabel": "开卷精讲 · UML 类图聚合与组合"
+      }
+    },
+    {
+      "id": "se-fb-08",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "UML 类图六大关系耦合强弱",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "UML 类图六大关系按耦合度由强到弱的排序为：泛化/实现 > __________ > 聚合 > 关联 > __________。",
+      "correctAnswer": "组合；依赖",
+      "analysis": "【标准填空答案】组合；依赖\n\n【考点速解】\n泛化（继承）耦合最强，依赖（临时使用）耦合最弱。",
+      "videoQuery": "软件工程 UML 类图六大关系耦合强弱",
+      "douyinQuery": "软件工程 UML 类图六大关系耦合强弱",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "组合；依赖",
+        "triggers": [
+          "题干关键词定位：UML 类图六大关系耦合强弱"
+        ],
+        "template": "速记口诀：死记强到弱：泛化/实现 > 组合 > 聚合 > 关联 > 依赖。",
+        "steps": [
+          "填空直出：组合；依赖",
+          "一句话理由：泛化（继承）耦合最强，依赖（临时使用）耦合最弱。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "UML",
+        "guideLabel": "开卷精讲 · UML 类图六大关系耦合强弱"
+      }
+    },
+    {
+      "id": "se-fb-09",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "高内聚 7 级排序",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "软件模块化设计中，内聚度从低到高分为偶然、逻辑、时间、过程、通信、__________ 和 __________（最优）。",
+      "correctAnswer": "顺序内聚；功能内聚",
+      "analysis": "【标准填空答案】顺序内聚；功能内聚\n\n【考点速解】\n功能内聚最高（模块只完成单一完整功能），偶然内聚最差。",
+      "videoQuery": "软件工程 高内聚 7 级排序",
+      "douyinQuery": "软件工程 高内聚 7 级排序",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "顺序内聚；功能内聚",
+        "triggers": [
+          "题干关键词定位：高内聚 7 级排序"
+        ],
+        "template": "速记口诀：背 7 字口诀（低→高）：偶、逻、时、过、通、顺、功！",
+        "steps": [
+          "填空直出：顺序内聚；功能内聚",
+          "一句话理由：功能内聚最高（模块只完成单一完整功能），偶然内聚最差。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "高内聚",
+        "guideLabel": "开卷精讲 · 高内聚 7 级排序"
+      }
+    },
+    {
+      "id": "se-fb-10",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "低耦合 7 级排序",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "软件模块化设计中，耦合度从低（最优）到高（最差）依次为非直接耦合、__________、标记耦合、控制耦合、外部耦合、公共耦合和 __________。",
+      "correctAnswer": "数据耦合；内容耦合",
+      "analysis": "【标准填空答案】数据耦合；内容耦合\n\n【考点速解】\n数据耦合仅传递简单数据参数（最提倡），内容耦合直接改写另一模块内部代码/数据（严禁）。",
+      "videoQuery": "软件工程 低耦合 7 级排序",
+      "douyinQuery": "软件工程 低耦合 7 级排序",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "数据耦合；内容耦合",
+        "triggers": [
+          "题干关键词定位：低耦合 7 级排序"
+        ],
+        "template": "速记口诀：背 7 字口诀（好→差）：非、数、特(标)、控、外、公、内！",
+        "steps": [
+          "填空直出：数据耦合；内容耦合",
+          "一句话理由：数据耦合仅传递简单数据参数（最提倡），内容耦合直接改写另一模块内部代码/数据（严禁）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "低耦合",
+        "guideLabel": "开卷精讲 · 低耦合 7 级排序"
+      }
+    },
+    {
+      "id": "se-fb-11",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "信息隐藏原则",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "把模块中容易发生变化的设计决策和内部数据结构封装隐藏起来，仅对外暴露稳定接口的设计原则称为 __________ 原则（由 Parnas 提出）。",
+      "correctAnswer": "信息隐藏",
+      "analysis": "【标准填空答案】信息隐藏\n\n【考点速解】\n信息隐藏是实现高内聚、低耦合的关键手段，能把需求变更影响锁在模块内部。",
+      "videoQuery": "软件工程 信息隐藏原则",
+      "douyinQuery": "软件工程 信息隐藏原则",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "信息隐藏",
+        "triggers": [
+          "题干关键词定位：信息隐藏原则"
+        ],
+        "template": "速记口诀：死记：藏易变细节、露稳定接口 = 信息隐藏。",
+        "steps": [
+          "填空直出：信息隐藏",
+          "一句话理由：信息隐藏是实现高内聚、低耦合的关键手段，能把需求变更影响锁在模块内部。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "信息隐藏原则",
+        "guideLabel": "开卷精讲 · 信息隐藏原则"
+      }
+    },
+    {
+      "id": "se-fb-12",
+      "courseId": "se",
+      "chapter": "SE8–SE9 体系结构与界面设计",
+      "knowledgePoint": "MVC 架构三组件",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "MVC 软件体系结构风格将交互应用解耦为三个核心部分：负责数据与业务逻辑的 __________、负责界面展示的 View（视图）和负责调度输入的 __________。",
+      "correctAnswer": "Model（模型）；Controller（控制器）",
+      "analysis": "【标准填空答案】Model（模型）；Controller（控制器）\n\n【考点速解】\nMVC 实现了数据与展示分离，支持同一模型对应多个不同视图。",
+      "videoQuery": "软件工程 MVC 架构三组件",
+      "douyinQuery": "软件工程 MVC 架构三组件",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "Model（模型）；Controller（控制器）",
+        "triggers": [
+          "题干关键词定位：MVC 架构三组件"
+        ],
+        "template": "速记口诀：死记：M=模型(业务数据)，V=视图(展示)，C=控制器(协调)。",
+        "steps": [
+          "填空直出：Model（模型）；Controller（控制器）",
+          "一句话理由：MVC 实现了数据与展示分离，支持同一模型对应多个不同视图。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "MVC",
+        "guideLabel": "开卷精讲 · MVC 架构三组件"
+      }
+    },
+    {
+      "id": "se-fb-13",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "SOLID 原则核心开闭与单一职责",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "面向对象 SOLID 五大原则中，规定“一个类只有一个引起它变化的原因”的是 __________ 原则（SRP）；规定“对扩展开放、对修改关闭”的是 __________ 原则（OCP）。",
+      "correctAnswer": "单一职责；开闭",
+      "analysis": "【标准填空答案】单一职责；开闭\n\n【考点速解】\nSOLID：S 单一职责、O 开闭、L 里氏替换、I 接口隔离、D 依赖倒置。",
+      "videoQuery": "软件工程 SOLID 原则核心开闭与单一职责",
+      "douyinQuery": "软件工程 SOLID 原则核心开闭与单一职责",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "单一职责；开闭",
+        "triggers": [
+          "题干关键词定位：SOLID 原则核心开闭与单一职责"
+        ],
+        "template": "速记口诀：死记：SRP=单一职责；OCP=对扩展开放、对修改关闭。",
+        "steps": [
+          "填空直出：单一职责；开闭",
+          "一句话理由：SOLID：S 单一职责、O 开闭、L 里氏替换、I 接口隔离、D 依赖倒置。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "SOLID",
+        "guideLabel": "开卷精讲 · SOLID 原则核心开闭与单一职责"
+      }
+    },
+    {
+      "id": "se-fb-14",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "DFD 加工黑洞与奇迹禁区",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在数据流图（DFD）建模规范中，只有输入没有输出的加工称为 __________，只有输出没有输入的加工称为 __________，二者均违反数据守恒原则。",
+      "correctAnswer": "黑洞；奇迹",
+      "analysis": "【标准填空答案】黑洞；奇迹\n\n【考点速解】\nDFD 中每个加工必须既有输入又有输出，且外部实体严禁直接连外部实体或数据存储。",
+      "videoQuery": "软件工程 DFD 加工黑洞与奇迹禁区",
+      "douyinQuery": "软件工程 DFD 加工黑洞与奇迹禁区",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "黑洞；奇迹",
+        "triggers": [
+          "题干关键词定位：DFD 加工黑洞与奇迹禁区"
+        ],
+        "template": "速记口诀：死记 DFD 两禁区：只进不出=黑洞，只出不进=奇迹。",
+        "steps": [
+          "填空直出：黑洞；奇迹",
+          "一句话理由：DFD 中每个加工必须既有输入又有输出，且外部实体严禁直接连外部实体或数据存储。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "DFD",
+        "guideLabel": "开卷精讲 · DFD 加工黑洞与奇迹禁区"
+      }
+    },
+    {
+      "id": "se-fb-15",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "DFD 转 SC 图两大类型",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在结构化设计中，将数据流图（DFD）映射为系统结构图（SC）时，主要分为 __________ 型（输入→变换中心→输出）和 __________ 型（单输入触发多分支调度）两类分析方法。",
+      "correctAnswer": "变换；事务",
+      "analysis": "【标准填空答案】变换；事务\n\n【考点速解】\n变换型按“入逆出顺”展开，事务型以事务中心为核心分派各动作分支。",
+      "videoQuery": "软件工程 DFD 转 SC 图两大类型",
+      "douyinQuery": "软件工程 DFD 转 SC 图两大类型",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "变换；事务",
+        "triggers": [
+          "题干关键词定位：DFD 转 SC 图两大类型"
+        ],
+        "template": "速记口诀：死记：DFD→SC 两大流派 = 变换型 & 事务型。",
+        "steps": [
+          "填空直出：变换；事务",
+          "一句话理由：变换型按“入逆出顺”展开，事务型以事务中心为核心分派各动作分支。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "DFD",
+        "guideLabel": "开卷精讲 · DFD 转 SC 图两大类型"
+      }
+    },
+    {
+      "id": "se-fb-16",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "黑盒测试等价类覆盖铁律",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "设计黑盒等价类测试用例时，对有效等价类应尽量 __________ 覆盖以减少用例数；对每个无效等价类必须 __________ 覆盖（其余输入均合法），以防错误屏蔽。",
+      "correctAnswer": "合并；单一（单独）",
+      "analysis": "【标准填空答案】合并；单一（单独）\n\n【考点速解】\n若把两个无效输入塞进同一条用例，先触发的报错会屏蔽第二个缺陷！",
+      "videoQuery": "软件工程 黑盒测试等价类覆盖铁律",
+      "douyinQuery": "软件工程 黑盒测试等价类覆盖铁律",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "合并；单一（单独）",
+        "triggers": [
+          "题干关键词定位：黑盒测试等价类覆盖铁律"
+        ],
+        "template": "速记口诀：死记铁律：有效尽量合并，无效严格单一！",
+        "steps": [
+          "填空直出：合并；单一（单独）",
+          "一句话理由：若把两个无效输入塞进同一条用例，先触发的报错会屏蔽第二个缺陷！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "黑盒测试等价类覆盖铁律",
+        "guideLabel": "开卷精讲 · 黑盒测试等价类覆盖铁律"
+      }
+    },
+    {
+      "id": "se-fb-17",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "白盒环路复杂度公式",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "白盒基本路径测试中，控制流图（CFG）有 E 条边、N 个节点、P 个单条件判定节点时，环路复杂度 V(G) = __________ = __________ = 平面区域数。",
+      "correctAnswer": "E - N + 2；P + 1",
+      "analysis": "【标准填空答案】E - N + 2；P + 1\n\n【考点速解】\n遇到复合条件 A && B 或 A || B 时，必须先拆成两个独立的单条件判定节点再算 P+1！",
+      "videoQuery": "软件工程 白盒环路复杂度公式",
+      "douyinQuery": "软件工程 白盒环路复杂度公式",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "E - N + 2；P + 1",
+        "triggers": [
+          "题干关键词定位：白盒环路复杂度公式"
+        ],
+        "template": "速记口诀：必背公式：V(G) = E - N + 2 = P + 1 = 区域数。",
+        "steps": [
+          "填空直出：E - N + 2；P + 1",
+          "一句话理由：遇到复合条件 A && B 或 A || B 时，必须先拆成两个独立的单条件判定节点再算 P+1！"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "白盒环路复杂度公式",
+        "guideLabel": "开卷精讲 · 白盒环路复杂度公式"
+      }
+    },
+    {
+      "id": "se-fb-18",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "单元测试桩模块与驱动模块",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "在软件单元测试与集成测试中，用于模拟被测模块所调用的下层未实现模块称为 __________；用于模拟调用被测模块的上级主调程序称为 __________。",
+      "correctAnswer": "桩模块（Stub）；驱动模块（Driver）",
+      "analysis": "【标准填空答案】桩模块（Stub）；驱动模块（Driver）\n\n【考点速解】\n自顶向下集成需大量桩模块，自底向上集成需大量驱动模块。",
+      "videoQuery": "软件工程 单元测试桩模块与驱动模块",
+      "douyinQuery": "软件工程 单元测试桩模块与驱动模块",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "桩模块（Stub）；驱动模块（Driver）",
+        "triggers": [
+          "题干关键词定位：单元测试桩模块与驱动模块"
+        ],
+        "template": "速记口诀：口诀：上调下用驱动(Driver)，下被调模拟用桩(Stub)。",
+        "steps": [
+          "填空直出：桩模块（Stub）；驱动模块（Driver）",
+          "一句话理由：自顶向下集成需大量桩模块，自底向上集成需大量驱动模块。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "单元测试桩模块与驱动模块",
+        "guideLabel": "开卷精讲 · 单元测试桩模块与驱动模块"
+      }
+    },
+    {
+      "id": "se-fb-19",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "确认测试 α 测试与 β 测试",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "软件确认测试中，由用户在开发者受控环境下现场进行的测试称为 __________ 测试；由最终用户在真实生产环境、开发者不在场条件下进行的测试称为 __________ 测试。",
+      "correctAnswer": "α（Alpha）；β（Beta）",
+      "analysis": "【标准填空答案】α（Alpha）；β（Beta）\n\n【考点速解】\nα 测试在开发方受控场所，β 测试在用户真实场所（公测）。",
+      "videoQuery": "软件工程 确认测试 α 测试与 β 测试",
+      "douyinQuery": "软件工程 确认测试 α 测试与 β 测试",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "α（Alpha）；β（Beta）",
+        "triggers": [
+          "题干关键词定位：确认测试 α 测试与 β 测试"
+        ],
+        "template": "速记口诀：死记：α 开发者在场受控，β 用户真实环境公测。",
+        "steps": [
+          "填空直出：α（Alpha）；β（Beta）",
+          "一句话理由：α 测试在开发方受控场所，β 测试在用户真实场所（公测）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "确认测试",
+        "guideLabel": "开卷精讲 · 确认测试 α 测试与 β 测试"
+      }
+    },
+    {
+      "id": "se-fb-20",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "软件维护四大类型",
+      "type": "填空",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工高频填空",
+      "stem": "软件交付运行后的维护分为四类：修复潜伏错误称为改正性维护，适应新环境称为适应性维护，响应用户新功能/性能需求称为 __________ 维护，为未来更易维护而重构称为 __________ 维护。",
+      "correctAnswer": "完善性；预防性",
+      "analysis": "【标准填空答案】完善性；预防性\n\n【考点速解】\n统计表明完善性维护（扩充新功能与改进性能）在软件维护总成本中占比最高（约 50% 以上）。",
+      "videoQuery": "软件工程 软件维护四大类型",
+      "douyinQuery": "软件工程 软件维护四大类型",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "完善性；预防性",
+        "triggers": [
+          "题干关键词定位：软件维护四大类型"
+        ],
+        "template": "速记口诀：死记四维护：改正(修bug)、适应(换环境)、完善(加功能，占比最大)、预防(重构)。",
+        "steps": [
+          "填空直出：完善性；预防性",
+          "一句话理由：统计表明完善性维护（扩充新功能与改进性能）在软件维护总成本中占比最高（约 50% 以上）。"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "软件维护四大类型",
+        "guideLabel": "开卷精讲 · 软件维护四大类型"
+      }
+    },
+    {
+      "id": "se-sa-01",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "软件危机表现、根源与三要素",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述软件危机的五大主要表现、产生根源以及解决途径（软件工程三要素）。",
+      "correctAnswer": "1. 五大主要表现：① 开发成本高；② 进度难以控制（频繁延期）；③ 质量难以保证；④ 软件维护困难；⑤ 项目失败风险大。\n2. 产生根源：一方面源于软件本身的逻辑复杂性与特殊性；另一方面源于长期停留在个体作坊式开发、忽视科学管理与工程方法。\n3. 解决途径——软件工程：将系统的、规范的、可量化的工程化方法应用于开发、运行和维护（技术与管理并重）。\n4. 软件工程三要素：① 过程（规定开发阶段与管理规范）；② 方法学（提供需求/设计/测试技术手段）；③ 工具（提供自动/半自动 CASE 环境支撑）。",
+      "analysis": "【满分踩点背诵版】\n1. 五大主要表现：① 开发成本高；② 进度难以控制（频繁延期）；③ 质量难以保证；④ 软件维护困难；⑤ 项目失败风险大。\n2. 产生根源：一方面源于软件本身的逻辑复杂性与特殊性；另一方面源于长期停留在个体作坊式开发、忽视科学管理与工程方法。\n3. 解决途径——软件工程：将系统的、规范的、可量化的工程化方法应用于开发、运行和维护（技术与管理并重）。\n4. 软件工程三要素：① 过程（规定开发阶段与管理规范）；② 方法学（提供需求/设计/测试技术手段）；③ 工具（提供自动/半自动 CASE 环境支撑）。",
+      "videoQuery": "软件工程 软件危机表现、根源与三要素 简答题精讲",
+      "douyinQuery": "软件工程 软件危机表现、根源与三要素",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 五大表现：成本高、进度难控、质量难保、维护困难、失败风险大\n• 根源：软件逻辑复杂性 + 缺乏规范工程管理（个体作坊式）\n• 软件工程三要素：过程（怎么管）、方法学（怎么做）、工具（用啥辅助）",
+        "triggers": [
+          "看到「软件危机表现、根源与三要素」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：5 表现（贵/慢/差/难维/易败） → 2 根源（软件复杂 + 作坊开发） → 解决途径 + 三要素（过程/方法/工具）",
+        "steps": [
+          "五大表现：成本高、进度难控、质量难保、维护困难、失败风险大",
+          "根源：软件逻辑复杂性 + 缺乏规范工程管理（个体作坊式）",
+          "软件工程三要素：过程（怎么管）、方法学（怎么做）、工具（用啥辅助）"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-3",
+        "pptPage": 5,
+        "pptLabel": "SE1 软件及其特点.pdf · P5",
+        "guideDocId": "se-full",
+        "guideKeyword": "软件危机表现、根源与三要素",
+        "guideLabel": "精讲宝典 · 软件危机表现、根源与三要素"
+      }
+    },
+    {
+      "id": "se-sa-02",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "瀑布、增量、迭代与敏捷模型对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "比较瀑布模型、增量模型、迭代模型与敏捷开发方法的核心思想差异及各自适用场景。",
+      "correctAnswer": "1. 瀑布模型：线性顺序（需求→设计→编码→测试→维护）、文档驱动；适用于需求明确稳定、对文档与安全要求极高的项目（如军工/航天）。\n2. 增量模型：先搭框架，按功能模块分批累加交付，每次新增一块完整功能；适用于需求整体清晰但希望核心功能尽早上线抢市场的项目。\n3. 迭代模型：先做粗糙整体框架，经多轮完整循环反复打磨精化；适用于早期需求不完整、需在用户反馈中逐步求精的项目。\n4. 敏捷开发：轻量级、以人为核心、短周期结合迭代与增量、响应变化；适用于需求频繁变更的创新互联网项目。\n5. 增量 vs 迭代本质：增量是“拼图式一块块加新功能”，迭代是“画画式从草图反复精修”。",
+      "analysis": "【满分踩点背诵版】\n1. 瀑布模型：线性顺序（需求→设计→编码→测试→维护）、文档驱动；适用于需求明确稳定、对文档与安全要求极高的项目（如军工/航天）。\n2. 增量模型：先搭框架，按功能模块分批累加交付，每次新增一块完整功能；适用于需求整体清晰但希望核心功能尽早上线抢市场的项目。\n3. 迭代模型：先做粗糙整体框架，经多轮完整循环反复打磨精化；适用于早期需求不完整、需在用户反馈中逐步求精的项目。\n4. 敏捷开发：轻量级、以人为核心、短周期结合迭代与增量、响应变化；适用于需求频繁变更的创新互联网项目。\n5. 增量 vs 迭代本质：增量是“拼图式一块块加新功能”，迭代是“画画式从草图反复精修”。",
+      "videoQuery": "软件工程 瀑布、增量、迭代与敏捷模型对比 简答题精讲",
+      "douyinQuery": "软件工程 瀑布、增量、迭代与敏捷模型对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 瀑布：线性文档驱动（适合需求稳定如军工）\n• 增量：拼图式分批交付新功能模块（适合急需核心先上线）\n• 迭代：画画式多轮精化同一系统（适合需求逐步清晰）\n• 敏捷：轻量以人为本、迭代+增量小步快跑（适合需求频变互联网）",
+        "triggers": [
+          "看到「瀑布、增量、迭代与敏捷模型对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：4 模型（核心思想 + 适用场景） → 1 句点睛对比（增量=拼图 vs 迭代=精修）",
+        "steps": [
+          "瀑布：线性文档驱动（适合需求稳定如军工）",
+          "增量：拼图式分批交付新功能模块（适合急需核心先上线）",
+          "迭代：画画式多轮精化同一系统（适合需求逐步清晰）",
+          "敏捷：轻量以人为本、迭代+增量小步快跑（适合需求频变互联网）"
+        ],
+        "watchout": "【注意】务必写出增量（加新块）与迭代（反复精修）的本质区别，单独占 1 分！"
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-5",
+        "pptPage": 9,
+        "pptLabel": "SE3.1 软件过程模型.pdf · P9",
+        "guideDocId": "se-full",
+        "guideKeyword": "瀑布、增量、迭代与敏捷模型对比",
+        "guideLabel": "精讲宝典 · 瀑布、增量、迭代与敏捷模型对比"
+      }
+    },
+    {
+      "id": "se-sa-03",
+      "courseId": "se",
+      "chapter": "SE4–SE5 软件需求工程",
+      "knowledgePoint": "软件需求三类与确认 vs 验证",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "什么是软件需求？完整的软件需求分为哪三类？需求确认（Validation）与需求验证（Verification）有何区别？",
+      "correctAnswer": "1. 软件需求定义：用户为解决特定问题或达成目标提出的期望与条件，也是系统必须具备的能力或必须满足的合同/规约。\n2. 完整需求三类：① 功能性需求（系统“做什么”，具体业务输入输出与行为）；② 非功能性需求（系统“做得多好”，性能/安全/可靠性/易用性等质量属性）；③ 软件开发约束（预算、工期、硬件平台、法规标准等限制）。\n3. 需求确认 vs 需求验证：\n• 需求确认（Validation）：检查“是否做了正确的事（Doing the right thing）”，由用户与利益相关方核对是否真实反映业务意图；\n• 需求验证（Verification）：检查“是否把事做对了（Doing the thing right）”，由技术专家评审文档是否完整、一致、无二义、可验证。",
+      "analysis": "【满分踩点背诵版】\n1. 软件需求定义：用户为解决特定问题或达成目标提出的期望与条件，也是系统必须具备的能力或必须满足的合同/规约。\n2. 完整需求三类：① 功能性需求（系统“做什么”，具体业务输入输出与行为）；② 非功能性需求（系统“做得多好”，性能/安全/可靠性/易用性等质量属性）；③ 软件开发约束（预算、工期、硬件平台、法规标准等限制）。\n3. 需求确认 vs 需求验证：\n• 需求确认（Validation）：检查“是否做了正确的事（Doing the right thing）”，由用户与利益相关方核对是否真实反映业务意图；\n• 需求验证（Verification）：检查“是否把事做对了（Doing the thing right）”，由技术专家评审文档是否完整、一致、无二义、可验证。",
+      "videoQuery": "软件工程 软件需求三类与确认 vs 验证 简答题精讲",
+      "douyinQuery": "软件工程 软件需求三类与确认 vs 验证",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 三类需求：功能性（做什么）、非功能性（做得多好/质量属性）、开发约束（工期预算平台法规）\n• 确认 Validation：是否做了正确的事（用户核对业务意图）\n• 验证 Verification：是否把事做对了（专家查完整/一致/无二义/可验证）",
+        "triggers": [
+          "看到「软件需求三类与确认 vs 验证」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：定义 → 三分类（功能 / 非功能 / 约束） → 确认(对的事) vs 验证(把事做对)",
+        "steps": [
+          "三类需求：功能性（做什么）、非功能性（做得多好/质量属性）、开发约束（工期预算平台法规）",
+          "确认 Validation：是否做了正确的事（用户核对业务意图）",
+          "验证 Verification：是否把事做对了（专家查完整/一致/无二义/可验证）"
+        ],
+        "watchout": "【注意】英文 Validation=确认（对的事）、Verification=验证（做对了），绝不能写反！"
+      },
+      "sourceRef": {
+        "guideDocId": "se-full",
+        "guideKeyword": "软件需求三类与确认",
+        "guideLabel": "精讲宝典 · 软件需求三类与确认 vs 验证"
+      }
+    },
+    {
+      "id": "se-sa-04",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "高内聚低耦合、信息隐藏与模块成本",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述软件设计中的“高内聚、低耦合”原则与“信息隐藏”原则，并说明模块划分数量与开发成本的关系。",
+      "correctAnswer": "1. 高内聚：衡量模块内部元素联系紧密程度，要求每个模块只专注单一明确职责，便于理解、测试和复用。\n2. 低耦合：衡量不同模块间依赖紧密程度，要求模块间仅通过极简公共接口通信，避免直接访问内部数据，把变更影响锁在局部。\n3. 信息隐藏：将易变设计决策与内部实现细节（数据结构、算法）封装在模块内部，仅对外暴露稳定抽象接口；它是实现高内聚低耦合的关键手段。\n4. 模块数与开发成本关系：并非模块越多越好。随模块数增加，单模块开发成本下降，但模块间接口与集成成本急剧上升，总成本呈 U 型曲线，应控制在最小成本区域（适度分解）。",
+      "analysis": "【满分踩点背诵版】\n1. 高内聚：衡量模块内部元素联系紧密程度，要求每个模块只专注单一明确职责，便于理解、测试和复用。\n2. 低耦合：衡量不同模块间依赖紧密程度，要求模块间仅通过极简公共接口通信，避免直接访问内部数据，把变更影响锁在局部。\n3. 信息隐藏：将易变设计决策与内部实现细节（数据结构、算法）封装在模块内部，仅对外暴露稳定抽象接口；它是实现高内聚低耦合的关键手段。\n4. 模块数与开发成本关系：并非模块越多越好。随模块数增加，单模块开发成本下降，但模块间接口与集成成本急剧上升，总成本呈 U 型曲线，应控制在最小成本区域（适度分解）。",
+      "videoQuery": "软件工程 高内聚低耦合、信息隐藏与模块成本 简答题精讲",
+      "douyinQuery": "软件工程 高内聚低耦合、信息隐藏与模块成本",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 高内聚=模块内职责单一紧密；低耦合=模块间依赖极简、接口清晰\n• 信息隐藏=封装易变内部细节只露稳定接口（实现高内聚低耦合的手段）\n• 模块数成本呈 U 型曲线：分太粗单块太难，分太细接口集成成本暴涨，须适度分解",
+        "triggers": [
+          "看到「高内聚低耦合、信息隐藏与模块成本」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：高内聚 + 低耦合 + 信息隐藏（定义+关系） → 模块数与总成本 U 型曲线",
+        "steps": [
+          "高内聚=模块内职责单一紧密；低耦合=模块间依赖极简、接口清晰",
+          "信息隐藏=封装易变内部细节只露稳定接口（实现高内聚低耦合的手段）",
+          "模块数成本呈 U 型曲线：分太粗单块太难，分太细接口集成成本暴涨，须适度分解"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-full",
+        "guideKeyword": "高内聚低耦合、信息隐藏与模块成本",
+        "guideLabel": "精讲宝典 · 高内聚低耦合、信息隐藏与模块成本"
+      }
+    },
+    {
+      "id": "se-sa-05",
+      "courseId": "se",
+      "chapter": "SE8–SE9 体系结构与界面设计",
+      "knowledgePoint": "六大常用软件体系结构风格",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述六大常用软件体系结构风格的核心思想及其典型适用场景。",
+      "correctAnswer": "1. 分层风格：自上而下分层，每层仅调用紧邻下层接口；适用企业信息系统、TCP/IP 协议栈、OS。\n2. 管道与过滤器风格：各过滤器无状态独立变换数据、管道顺传数据流；适用编译器、音视频处理、数据清洗 ETL。\n3. 黑板风格：围绕共享中心黑板，多知识源在控制器调度下协同求解；适用语音识别、AI 诊断等无确定解问题。\n4. MVC 风格：横切为 Model（数据业务）、View（展示）、Controller（输入协调）；适用多视图 Web/App 交互系统。\n5. 消息总线（事件驱动）：借消息中间件（Kafka/RabbitMQ）异步发布订阅、解耦削峰；适用高并发电商异步业务。\n6. SOA（面向服务）：封装松耦合标准化服务经注册中心发现调用；适用跨组织分布式企业集成。",
+      "analysis": "【满分踩点背诵版】\n1. 分层风格：自上而下分层，每层仅调用紧邻下层接口；适用企业信息系统、TCP/IP 协议栈、OS。\n2. 管道与过滤器风格：各过滤器无状态独立变换数据、管道顺传数据流；适用编译器、音视频处理、数据清洗 ETL。\n3. 黑板风格：围绕共享中心黑板，多知识源在控制器调度下协同求解；适用语音识别、AI 诊断等无确定解问题。\n4. MVC 风格：横切为 Model（数据业务）、View（展示）、Controller（输入协调）；适用多视图 Web/App 交互系统。\n5. 消息总线（事件驱动）：借消息中间件（Kafka/RabbitMQ）异步发布订阅、解耦削峰；适用高并发电商异步业务。\n6. SOA（面向服务）：封装松耦合标准化服务经注册中心发现调用；适用跨组织分布式企业集成。",
+      "videoQuery": "软件工程 六大常用软件体系结构风格 简答题精讲",
+      "douyinQuery": "软件工程 六大常用软件体系结构风格",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 分层（逐层调用：OS/TCP-IP/企业系统）；管道过滤器（无状态流变换：编译器/ETL）\n• 黑板（中心共享协同推理：语音识别/AI诊断）；MVC（数据/展示/控制解耦：Web应用）\n• 消息总线（异步发布订阅削峰：电商下单）；SOA（注册中心松耦合服务集成）",
+        "triggers": [
+          "看到「六大常用软件体系结构风格」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：逐条列出 6 风格（名称 + 核心机制 + 1 个经典适用场景）",
+        "steps": [
+          "分层（逐层调用：OS/TCP-IP/企业系统）；管道过滤器（无状态流变换：编译器/ETL）",
+          "黑板（中心共享协同推理：语音识别/AI诊断）；MVC（数据/展示/控制解耦：Web应用）",
+          "消息总线（异步发布订阅削峰：电商下单）；SOA（注册中心松耦合服务集成）"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-full",
+        "guideKeyword": "六大常用软件体系结构风格",
+        "guideLabel": "精讲宝典 · 六大常用软件体系结构风格"
+      }
+    },
+    {
+      "id": "se-sa-06",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "面向对象设计五大 SOLID 原则",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述面向对象设计的五大 SOLID 原则的核心含义及其共同目标。",
+      "correctAnswer": "1. 单一职责原则（SRP）：一个类只有一个引起它变化的原因，只负责单一职责，避免“上帝类”。\n2. 开闭原则（OCP）：对扩展开放、对修改关闭，通过抽象与多态新增子类来扩展功能而非修改稳定旧代码。\n3. 里氏替换原则（LSP）：所有引用基类的地方必须能透明替换为子类对象而不破坏原语义契约。\n4. 接口隔离原则（ISP）：不强迫客户端依赖不需要的接口，把臃肿“胖接口”拆成细粒度小接口。\n5. 依赖倒置原则（DIP）：高层与低层模块都应依赖抽象接口而非具体实现。\n• 共同目标：实现高内聚、低耦合，提升软件可维护性与可扩展性。",
+      "analysis": "【满分踩点背诵版】\n1. 单一职责原则（SRP）：一个类只有一个引起它变化的原因，只负责单一职责，避免“上帝类”。\n2. 开闭原则（OCP）：对扩展开放、对修改关闭，通过抽象与多态新增子类来扩展功能而非修改稳定旧代码。\n3. 里氏替换原则（LSP）：所有引用基类的地方必须能透明替换为子类对象而不破坏原语义契约。\n4. 接口隔离原则（ISP）：不强迫客户端依赖不需要的接口，把臃肿“胖接口”拆成细粒度小接口。\n5. 依赖倒置原则（DIP）：高层与低层模块都应依赖抽象接口而非具体实现。\n• 共同目标：实现高内聚、低耦合，提升软件可维护性与可扩展性。",
+      "videoQuery": "软件工程 面向对象设计五大 SOLID 原则 简答题精讲",
+      "douyinQuery": "软件工程 面向对象设计五大 SOLID 原则",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• S 单一职责：一类一职责（只有一个变化原因）；O 开闭：对扩展开放、对修改关闭\n• L 里氏替换：子类可透明替换父类不破契约；I 接口隔离：拆胖接口不强迫无用依赖\n• D 依赖倒置：高层低层均依赖抽象不依赖具体；共同目标=高内聚低耦合易扩展",
+        "triggers": [
+          "看到「面向对象设计五大 SOLID 原则」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：按 S-O-L-I-D 字母顺背 5 条核心句 + 1 句共同目标",
+        "steps": [
+          "S 单一职责：一类一职责（只有一个变化原因）；O 开闭：对扩展开放、对修改关闭",
+          "L 里氏替换：子类可透明替换父类不破契约；I 接口隔离：拆胖接口不强迫无用依赖",
+          "D 依赖倒置：高层低层均依赖抽象不依赖具体；共同目标=高内聚低耦合易扩展"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-full",
+        "guideKeyword": "面向对象设计五大",
+        "guideLabel": "精讲宝典 · 面向对象设计五大 SOLID 原则"
+      }
+    },
+    {
+      "id": "se-sa-07",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "DFD 四元素、禁区规范与父子图平衡",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述数据流图（DFD）的四大基本元素、建模约束规范以及“父图与子图平衡”的具体要求。",
+      "correctAnswer": "1. 四大基本元素：① 外部实体（数据源/宿，矩形）；② 加工（数据变换，编号圆角矩形）；③ 数据流（带名词箭头）；④ 数据存储（静态文件/表，双横线/开口框）。\n2. 分解与合法连接约束：从顶层图自顶向下逐层分解（加工唯一编号）；严禁外部实体↔外部实体、外部实体↔数据存储、数据存储↔数据存储直连（必须经加工）。\n3. 数据守恒约束：杜绝“黑洞”（只进不出）和“奇迹”（只出不进）。\n4. 父图与子图平衡：父图中某加工的全部输入和输出数据流，必须与其分解子图边界上的外部输入/输出数据流在数量、方向和内容上完全一致（组合流拆分须在数据字典定义）。",
+      "analysis": "【满分踩点背诵版】\n1. 四大基本元素：① 外部实体（数据源/宿，矩形）；② 加工（数据变换，编号圆角矩形）；③ 数据流（带名词箭头）；④ 数据存储（静态文件/表，双横线/开口框）。\n2. 分解与合法连接约束：从顶层图自顶向下逐层分解（加工唯一编号）；严禁外部实体↔外部实体、外部实体↔数据存储、数据存储↔数据存储直连（必须经加工）。\n3. 数据守恒约束：杜绝“黑洞”（只进不出）和“奇迹”（只出不进）。\n4. 父图与子图平衡：父图中某加工的全部输入和输出数据流，必须与其分解子图边界上的外部输入/输出数据流在数量、方向和内容上完全一致（组合流拆分须在数据字典定义）。",
+      "videoQuery": "软件工程 DFD 四元素、禁区规范与父子图平衡 简答题精讲",
+      "douyinQuery": "软件工程 DFD 四元素、禁区规范与父子图平衡",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 四元素：外部实体、加工（动宾）、数据流（名词）、数据存储\n• 三大禁连：外部↔外部、外部↔存储、存储↔存储全违法；且禁黑洞/奇迹\n• 父子图平衡：父图加工进出流与子图边界进出流数量、方向、内容严格一致",
+        "triggers": [
+          "看到「DFD 四元素、禁区规范与父子图平衡」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：四元素 → 合法连接禁区 + 数据守恒（禁黑洞/奇迹） → 父子图平衡铁律",
+        "steps": [
+          "四元素：外部实体、加工（动宾）、数据流（名词）、数据存储",
+          "三大禁连：外部↔外部、外部↔存储、存储↔存储全违法；且禁黑洞/奇迹",
+          "父子图平衡：父图加工进出流与子图边界进出流数量、方向、内容严格一致"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-14",
+        "pptPage": 4,
+        "pptLabel": "SE10 补充--结构化分析与设计方法.pdf · P4",
+        "guideDocId": "se-full",
+        "guideKeyword": "DFD",
+        "guideLabel": "精讲宝典 · DFD 四元素、禁区规范与父子图平衡"
+      }
+    },
+    {
+      "id": "se-sa-08",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "分析类与设计类区别及精化三方式",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "分析类与设计类有何区别？在详细设计中将分析类精化为设计类有哪三种常见方式？",
+      "correctAnswer": "1. 分析类 vs 设计类：\n• 分析类：需求分析阶段产生，面向问题域，用于对齐需求，仅提炼边界/控制/实体类及粗粒度职责，不涉及编程语言与框架细节。\n• 设计类：详细设计阶段产生，面向解决方案域与编程实现，需结合具体框架（如 Controller/Service/DAO），明确可见性（+/-/#）、精确属性类型与完整方法签名。\n2. 精化三方式：① 一对一映射（简单职责直接映射为设计类单方法）；② 一职责拆多操作（复杂职责拆为单个设计类的多项协作方法）；③ 一类裂变多类（单类难承担或适配框架时拆成多个设计类，如 Order 拆为 Controller/Service/DAO/Entity）。",
+      "analysis": "【满分踩点背诵版】\n1. 分析类 vs 设计类：\n• 分析类：需求分析阶段产生，面向问题域，用于对齐需求，仅提炼边界/控制/实体类及粗粒度职责，不涉及编程语言与框架细节。\n• 设计类：详细设计阶段产生，面向解决方案域与编程实现，需结合具体框架（如 Controller/Service/DAO），明确可见性（+/-/#）、精确属性类型与完整方法签名。\n2. 精化三方式：① 一对一映射（简单职责直接映射为设计类单方法）；② 一职责拆多操作（复杂职责拆为单个设计类的多项协作方法）；③ 一类裂变多类（单类难承担或适配框架时拆成多个设计类，如 Order 拆为 Controller/Service/DAO/Entity）。",
+      "videoQuery": "软件工程 分析类与设计类区别及精化三方式 简答题精讲",
+      "douyinQuery": "软件工程 分析类与设计类区别及精化三方式",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 分析类=需求阶段/问题域/粗职责；设计类=设计阶段/实现域/含可见性、精确类型与方法签名\n• 精化三方式：① 1对1直接映射；② 1职责拆单类多方法；③ 1分析类裂变多设计类(如MVC分层)",
+        "triggers": [
+          "看到「分析类与设计类区别及精化三方式」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：分析类（问题域/粗粒度） ↔ 设计类（实现域/精签名） → 三种精化方式（1对1 / 1拆多方法 / 1裂多类）",
+        "steps": [
+          "分析类=需求阶段/问题域/粗职责；设计类=设计阶段/实现域/含可见性、精确类型与方法签名",
+          "精化三方式：① 1对1直接映射；② 1职责拆单类多方法；③ 1分析类裂变多设计类(如MVC分层)"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-15",
+        "pptPage": 16,
+        "pptLabel": "SE10 软件详细设计.pdf · P16",
+        "guideDocId": "se-full",
+        "guideKeyword": "分析类与设计类区别及精化三方式",
+        "guideLabel": "精讲宝典 · 分析类与设计类区别及精化三方式"
+      }
+    },
+    {
+      "id": "se-sa-09",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "测试原则、四阶段与集成测试对比",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述软件测试的基本原则、四大测试阶段，并对比自顶向下与自底向上集成测试的优缺点。",
+      "correctAnswer": "1. 核心原则（任答 4 点）：尽早介入贯穿全程；有计划；兼含有效与无效用例；程序员避免自测；只能证有错不能证无错；缺陷群集效应（80/20）；修改后须回归测试。\n2. 四大测试阶段：单元测试（最小模块）→ 集成测试（模块接口组装）→ 确认测试（按需求验证，含 α/β 测试）→ 系统测试（真实环境测功能/性能/压力/安全）。\n3. 两种集成测试对比：\n• 自顶向下：从主控向下集成，需大量桩模块（Stub）；优=尽早验证高层框架，缺=底层公用模块测得晚。\n• 自底向上：从底层原子模块向上组装，需大量驱动模块（Driver）；优=底层测试充分无需桩，缺=顶层核心控制与界面最后才测。",
+      "analysis": "【满分踩点背诵版】\n1. 核心原则（任答 4 点）：尽早介入贯穿全程；有计划；兼含有效与无效用例；程序员避免自测；只能证有错不能证无错；缺陷群集效应（80/20）；修改后须回归测试。\n2. 四大测试阶段：单元测试（最小模块）→ 集成测试（模块接口组装）→ 确认测试（按需求验证，含 α/β 测试）→ 系统测试（真实环境测功能/性能/压力/安全）。\n3. 两种集成测试对比：\n• 自顶向下：从主控向下集成，需大量桩模块（Stub）；优=尽早验证高层框架，缺=底层公用模块测得晚。\n• 自底向上：从底层原子模块向上组装，需大量驱动模块（Driver）；优=底层测试充分无需桩，缺=顶层核心控制与界面最后才测。",
+      "videoQuery": "软件工程 测试原则、四阶段与集成测试对比 简答题精讲",
+      "douyinQuery": "软件工程 测试原则、四阶段与集成测试对比",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 测试原则：尽早介入、含非法输入、避免自测、只证有错不证无错、群集效应、回归测试\n• 四阶段：单元 → 集成 → 确认(α/β) → 系统\n• 自顶向下：用桩模块(Stub)，早验框架但底层晚；自底向上：用驱动(Driver)，底层充分但顶层晚",
+        "triggers": [
+          "看到「测试原则、四阶段与集成测试对比」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：核心原则(4-5点) → 四阶段(单→集→确→系) → 自顶向下(桩) vs 自底向上(驱动)",
+        "steps": [
+          "测试原则：尽早介入、含非法输入、避免自测、只证有错不证无错、群集效应、回归测试",
+          "四阶段：单元 → 集成 → 确认(α/β) → 系统",
+          "自顶向下：用桩模块(Stub)，早验框架但底层晚；自底向上：用驱动(Driver)，底层充分但顶层晚"
+        ],
+        "watchout": "【注意】自顶向下要写「桩模块 Stub」，自底向上要写「驱动模块 Driver」，别搞混！"
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-18",
+        "pptPage": 26,
+        "pptLabel": "SE13.2 软件测试.pdf · P26",
+        "guideDocId": "se-full",
+        "guideKeyword": "测试原则、四阶段与集成测试对比",
+        "guideLabel": "精讲宝典 · 测试原则、四阶段与集成测试对比"
+      }
+    },
+    {
+      "id": "se-sa-10",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "黑盒测试与白盒测试区别与协同",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述黑盒测试与白盒测试的本质区别（核心思想、常用方法与适用场景），并说明两者如何协同使用。",
+      "correctAnswer": "1. 黑盒测试（功能/数据驱动）：不看源码，仅按需求规格外部输入输出设计用例；常用等价类划分、边界值分析；擅长发现功能遗漏、界面错误、数据结构/接口错误与性能错误。\n2. 白盒测试（结构/逻辑驱动）：审视内部源代码与逻辑控制结构；常用逻辑覆盖（语句/判定/条件）与基本路径测试（CFG + V(G)）；擅长发现内部逻辑分支错、死代码、循环边界与隐藏路径缺陷。\n3. 协同互补：白盒测不出“需求本身漏实现的功能”，黑盒难以穷尽隐蔽代码分支；实践中早期单元测试以白盒为主，集成/确认/系统测试以黑盒为主，二者相辅相成。",
+      "analysis": "【满分踩点背诵版】\n1. 黑盒测试（功能/数据驱动）：不看源码，仅按需求规格外部输入输出设计用例；常用等价类划分、边界值分析；擅长发现功能遗漏、界面错误、数据结构/接口错误与性能错误。\n2. 白盒测试（结构/逻辑驱动）：审视内部源代码与逻辑控制结构；常用逻辑覆盖（语句/判定/条件）与基本路径测试（CFG + V(G)）；擅长发现内部逻辑分支错、死代码、循环边界与隐藏路径缺陷。\n3. 协同互补：白盒测不出“需求本身漏实现的功能”，黑盒难以穷尽隐蔽代码分支；实践中早期单元测试以白盒为主，集成/确认/系统测试以黑盒为主，二者相辅相成。",
+      "videoQuery": "软件工程 黑盒测试与白盒测试区别与协同 简答题精讲",
+      "douyinQuery": "软件工程 黑盒测试与白盒测试区别与协同",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 黑盒=不看源码按规格，用等价类/边界值，查功能遗漏与接口错\n• 白盒=看源码测逻辑，用逻辑覆盖/基本路径(CFG)，查分支错与死代码\n• 协同：白盒查不出漏需求，黑盒难覆盖隐蔽分支；单测主白盒，集成/系统主黑盒",
+        "triggers": [
+          "看到「黑盒测试与白盒测试区别与协同」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：黑盒（思想+方法+缺陷） ↔ 白盒（思想+方法+缺陷） → 协同互补（单测白盒、系统黑盒）",
+        "steps": [
+          "黑盒=不看源码按规格，用等价类/边界值，查功能遗漏与接口错",
+          "白盒=看源码测逻辑，用逻辑覆盖/基本路径(CFG)，查分支错与死代码",
+          "协同：白盒查不出漏需求，黑盒难覆盖隐蔽分支；单测主白盒，集成/系统主黑盒"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-18",
+        "pptPage": 48,
+        "pptLabel": "SE13.2 软件测试.pdf · P48",
+        "guideDocId": "se-full",
+        "guideKeyword": "黑盒测试与白盒测试区别与协同",
+        "guideLabel": "精讲宝典 · 黑盒测试与白盒测试区别与协同"
+      }
+    },
+    {
+      "id": "se-sa-11",
+      "courseId": "se",
+      "chapter": "SE1–SE3 软件概述与过程模型",
+      "knowledgePoint": "Scrum 核心要素与 DevOps 理念",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述敏捷开发 Scrum 框架的核心角色、工件与活动，并简述 DevOps 的核心思想与价值。",
+      "correctAnswer": "1. Scrum 核心组成：\n• 3 大角色：产品负责人（PO，管需求优先级）、Scrum Master（保障敏捷流程扫障碍）、自组织跨职能开发团队。\n• 3 大工件：产品待办列表（Product Backlog）、冲刺待办列表（Sprint Backlog）、可交付产品增量。\n• 5 大活动：Sprint 冲刺本身、冲刺计划会、每日站会（15 分钟同步进展与障碍）、冲刺评审会（演示增量）、冲刺回顾会（改进过程）。\n2. DevOps 核心思想：打通开发（Dev）与运维（Ops）部门壁垒，借助自动化工具链实现持续集成（CI）、持续交付/部署（CD）与自动化监控，大幅缩短发布周期并提高线上稳定性。",
+      "analysis": "【满分踩点背诵版】\n1. Scrum 核心组成：\n• 3 大角色：产品负责人（PO，管需求优先级）、Scrum Master（保障敏捷流程扫障碍）、自组织跨职能开发团队。\n• 3 大工件：产品待办列表（Product Backlog）、冲刺待办列表（Sprint Backlog）、可交付产品增量。\n• 5 大活动：Sprint 冲刺本身、冲刺计划会、每日站会（15 分钟同步进展与障碍）、冲刺评审会（演示增量）、冲刺回顾会（改进过程）。\n2. DevOps 核心思想：打通开发（Dev）与运维（Ops）部门壁垒，借助自动化工具链实现持续集成（CI）、持续交付/部署（CD）与自动化监控，大幅缩短发布周期并提高线上稳定性。",
+      "videoQuery": "软件工程 Scrum 核心要素与 DevOps 理念 简答题精讲",
+      "douyinQuery": "软件工程 Scrum 核心要素与 DevOps 理念",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• Scrum 3 角色：PO、Scrum Master、开发团队；3 工件：产品待办、冲刺待办、增量\n• Scrum 5 活动：Sprint、计划会、每日站会、评审会(看产品)、回顾会(改流程)\n• DevOps：打破开发与运维壁垒，通过 CI/CD 自动化高频高质量交付",
+        "triggers": [
+          "看到「Scrum 核心要素与 DevOps 理念」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：Scrum（3角色 + 3工件 + 5活动） → DevOps（打通开发运维 + CI/CD 自动化价值）",
+        "steps": [
+          "Scrum 3 角色：PO、Scrum Master、开发团队；3 工件：产品待办、冲刺待办、增量",
+          "Scrum 5 活动：Sprint、计划会、每日站会、评审会(看产品)、回顾会(改流程)",
+          "DevOps：打破开发与运维壁垒，通过 CI/CD 自动化高频高质量交付"
+        ],
+        "watchout": "【注意】评审会（Review）检验「产品增量」，回顾会（Retrospective）反思改进「团队流程」！"
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "Scrum",
+        "guideLabel": "精讲宝典 · Scrum 核心要素与 DevOps 理念"
+      }
+    },
+    {
+      "id": "se-sa-12",
+      "courseId": "se",
+      "chapter": "SE6–SE7 需求分析与设计基础",
+      "knowledgePoint": "UML 顺序图、状态图与活动图适用区别",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述 UML 顺序图、状态图与活动图三种动态行为图的核心关注点与适用建模场景区别。",
+      "correctAnswer": "1. 顺序图（时序图）：强调「多个对象之间」按时间先后顺序发送的消息交互（含生命线、激活条与边界/控制/实体类），适用于细化单个用例的内部协作流程。\n2. 状态图（状态机图）：聚焦「单个复杂对象」在其整个生命周期内经历的状态集合及外部事件驱动的状态跃迁（事件[监护条件]/动作），适用于订单、病历、审批单等状态流转建模。\n3. 活动图：刻画「业务工作流或算法操作步骤」的控制流转，支持泳道区分职责部门与粗黑条表示并发分叉/汇合，适用于跨角色端到端业务流程建模。",
+      "analysis": "【满分踩点背诵版】\n1. 顺序图（时序图）：强调「多个对象之间」按时间先后顺序发送的消息交互（含生命线、激活条与边界/控制/实体类），适用于细化单个用例的内部协作流程。\n2. 状态图（状态机图）：聚焦「单个复杂对象」在其整个生命周期内经历的状态集合及外部事件驱动的状态跃迁（事件[监护条件]/动作），适用于订单、病历、审批单等状态流转建模。\n3. 活动图：刻画「业务工作流或算法操作步骤」的控制流转，支持泳道区分职责部门与粗黑条表示并发分叉/汇合，适用于跨角色端到端业务流程建模。",
+      "videoQuery": "软件工程 UML 顺序图、状态图与活动图适用区别 简答题精讲",
+      "douyinQuery": "软件工程 UML 顺序图、状态图与活动图适用区别",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 顺序图：多对象间按时间顺序的消息交互（细化单个用例）\n• 状态图：单个对象生命周期内的状态跃迁（事件[监护]/动作，如订单状态）\n• 活动图：带泳道与并发分叉/汇合的业务工作流（类似增强流程图）",
+        "triggers": [
+          "看到「UML 顺序图、状态图与活动图适用区别」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：顺序图（多对象按时间发消息） ↔ 状态图（单对象生命周期状态跃迁） ↔ 活动图（泳道+并发业务流）",
+        "steps": [
+          "顺序图：多对象间按时间顺序的消息交互（细化单个用例）",
+          "状态图：单个对象生命周期内的状态跃迁（事件[监护]/动作，如订单状态）",
+          "活动图：带泳道与并发分叉/汇合的业务工作流（类似增强流程图）"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-10",
+        "pptPage": 37,
+        "pptLabel": "SE6 分析软件需求.pdf · P37",
+        "guideDocId": "se-openbook",
+        "guideKeyword": "UML",
+        "guideLabel": "精讲宝典 · UML 顺序图、状态图与活动图适用区别"
+      }
+    },
+    {
+      "id": "se-sa-13",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "类图到关系数据库表的映射规则",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述面向对象设计类图映射为关系数据库表时，1:1、1:N、M:N 关联以及继承关系的经典映射规则。",
+      "correctAnswer": "1. 类与属性映射：每个持久实体类映射为一张关系表，属性映射为列，确定主键（PK）。\n2. 关联关系映射：\n• 1:1 关联：可在任意一方表中加入对方主键作外键（FK），或在严格共生命周期时合并为一表；\n• 1:N 关联：必须在「多（N）」的一方表中加入「一（1）」方主键作外键（FK）；\n• M:N 关联：必须单独新建一张中间关联表，包含双方主键作联合主键与外键（若有关系属性也放中间表）。\n3. 继承关系三种映射策略：① 每个类建一表（父类子表共用主键，规范但查子类需连接）；② 仅每个具体子类建表（含父类全部属性，查询快但改父类麻烦）；③ 整棵继承树合一宽表（加类型判别列，易产生大量 NULL 冗余）。",
+      "analysis": "【满分踩点背诵版】\n1. 类与属性映射：每个持久实体类映射为一张关系表，属性映射为列，确定主键（PK）。\n2. 关联关系映射：\n• 1:1 关联：可在任意一方表中加入对方主键作外键（FK），或在严格共生命周期时合并为一表；\n• 1:N 关联：必须在「多（N）」的一方表中加入「一（1）」方主键作外键（FK）；\n• M:N 关联：必须单独新建一张中间关联表，包含双方主键作联合主键与外键（若有关系属性也放中间表）。\n3. 继承关系三种映射策略：① 每个类建一表（父类子表共用主键，规范但查子类需连接）；② 仅每个具体子类建表（含父类全部属性，查询快但改父类麻烦）；③ 整棵继承树合一宽表（加类型判别列，易产生大量 NULL 冗余）。",
+      "videoQuery": "软件工程 类图到关系数据库表的映射规则 简答题精讲",
+      "douyinQuery": "软件工程 类图到关系数据库表的映射规则",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 1:1 任一方加外键；1:N 必须在「多方」加「一方」主键作外键；M:N 必须新建中间关联表\n• 继承三映射：每类一表（规范需联表）、仅子类建表（查询快）、合一大表（带类型列有 NULL）",
+        "triggers": [
+          "看到「类图到关系数据库表的映射规则」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：关联三规则（1:1任一加FK / 1:N多方加FK / M:N建中间表） → 继承三策略（每类一表/仅子类/合宽表）",
+        "steps": [
+          "1:1 任一方加外键；1:N 必须在「多方」加「一方」主键作外键；M:N 必须新建中间关联表",
+          "继承三映射：每类一表（规范需联表）、仅子类建表（查询快）、合一大表（带类型列有 NULL）"
+        ],
+        "watchout": "【注意】1:N 关联绝不能在「1」方塞多个外键，必须放「N」方！"
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-se-15",
+        "pptPage": 52,
+        "pptLabel": "SE10 软件详细设计.pdf · P52",
+        "guideDocId": "se-openbook",
+        "guideKeyword": "类图到关系数据库表的映射规则",
+        "guideLabel": "精讲宝典 · 类图到关系数据库表的映射规则"
+      },
+      "answerImages": [
+        {
+          "src": "/study-assets/se/08fb560b89cb.png",
+          "caption": "图 4-13 面向对象类图到关系数据库表核心映射规则"
+        }
+      ]
+    },
+    {
+      "id": "se-sa-14",
+      "courseId": "se",
+      "chapter": "SE10 详细设计与结构化 DFD",
+      "knowledgePoint": "变换型与事务型 DFD 转 SC 图步骤",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述结构化设计中，将变换型 DFD 转化为系统结构图（SC）的四个核心步骤及第二级细化口诀。",
+      "correctAnswer": "1. 识别三大边界：在 DFD 中划分出传入分支（逻辑输入边界）、变换中心（核心加工）和传出分支（逻辑输出边界）。\n2. 第一级分解（顶层架构）：设立顶层主控模块，其下直挂三个一线模块——总输入模块（取得逻辑输入）、总变换模块（核心处理）、总输出模块（输出逻辑结果）。\n3. 第二级分解（入逆出顺）：\n• 传入分支按「逆着数据流方向」逐级展开底层获取/校验模块；\n• 传出分支按「顺着数据流方向」逐级展开底层格式化/打印输出模块；\n• 变换中心按内部加工拆分为具体子处理模块。\n4. 精化优化：按高内聚、低耦合原则调整扇入扇出（适中 3～5），合并过细模块、消除冗余中间层。",
+      "analysis": "【满分踩点背诵版】\n1. 识别三大边界：在 DFD 中划分出传入分支（逻辑输入边界）、变换中心（核心加工）和传出分支（逻辑输出边界）。\n2. 第一级分解（顶层架构）：设立顶层主控模块，其下直挂三个一线模块——总输入模块（取得逻辑输入）、总变换模块（核心处理）、总输出模块（输出逻辑结果）。\n3. 第二级分解（入逆出顺）：\n• 传入分支按「逆着数据流方向」逐级展开底层获取/校验模块；\n• 传出分支按「顺着数据流方向」逐级展开底层格式化/打印输出模块；\n• 变换中心按内部加工拆分为具体子处理模块。\n4. 精化优化：按高内聚、低耦合原则调整扇入扇出（适中 3～5），合并过细模块、消除冗余中间层。",
+      "videoQuery": "软件工程 变换型与事务型 DFD 转 SC 图步骤 简答题精讲",
+      "douyinQuery": "软件工程 变换型与事务型 DFD 转 SC 图步骤",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• ① 划分传入、变换中心、传出三部分；② 顶层主控下挂总输入/总变换/总输出\n• ③ 二级细化口诀「入逆出顺」：输入分支逆着 DFD 展开，输出分支顺着 DFD 展开\n• ④ 精化：控制扇出 3~5，按高内聚低耦合微调合并",
+        "triggers": [
+          "看到「变换型与事务型 DFD 转 SC 图步骤」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：划三区（入/变/出） → 1级分解（主控挂三模块） → 2级分解（入逆出顺） → 内聚耦合精化",
+        "steps": [
+          "① 划分传入、变换中心、传出三部分；② 顶层主控下挂总输入/总变换/总输出",
+          "③ 二级细化口诀「入逆出顺」：输入分支逆着 DFD 展开，输出分支顺着 DFD 展开",
+          "④ 精化：控制扇出 3~5，按高内聚低耦合微调合并"
+        ],
+        "watchout": "【注意】事务型 DFD 则是找「事务中心」——顶层主控下挂接收分支 + 事务调度分发中心，按事务类型调用不同动作模块。"
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "变换型与事务型",
+        "guideLabel": "精讲宝典 · 变换型与事务型 DFD 转 SC 图步骤"
+      }
+    },
+    {
+      "id": "se-sa-15",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "软件质量保证 SQA 与代码审查/走查区别",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述软件质量保证（SQA）的主要活动，以及静态测试中“正式代码审查（Inspection）”与“代码走查（Walkthrough）”的核心区别。",
+      "correctAnswer": "1. SQA 主要活动：制定并监督执行开发规范与标准、组织技术评审（需求/设计/代码评审）、跟踪缺陷度量与变更控制、执行配置管理与质量审计，确保过程规范从而保障产品质量。\n2. 代码审查 vs 代码走查：\n• 代码审查（Inspection）：高度正式、有明确角色分工（主持人/作者/检查员/记录员）、对照标准缺陷检查清单（Checklist）逐行找错并统计度量数据，检错率最高；\n• 代码走查（Walkthrough）：较非正式，通常由作者本人主导，带领小组成员沿模拟测试数据“走一遍”代码逻辑，侧重知识共享、培训与发现明显逻辑问题。",
+      "analysis": "【满分踩点背诵版】\n1. SQA 主要活动：制定并监督执行开发规范与标准、组织技术评审（需求/设计/代码评审）、跟踪缺陷度量与变更控制、执行配置管理与质量审计，确保过程规范从而保障产品质量。\n2. 代码审查 vs 代码走查：\n• 代码审查（Inspection）：高度正式、有明确角色分工（主持人/作者/检查员/记录员）、对照标准缺陷检查清单（Checklist）逐行找错并统计度量数据，检错率最高；\n• 代码走查（Walkthrough）：较非正式，通常由作者本人主导，带领小组成员沿模拟测试数据“走一遍”代码逻辑，侧重知识共享、培训与发现明显逻辑问题。",
+      "videoQuery": "软件工程 软件质量保证 SQA 与代码审查/走查区别 简答题精讲",
+      "douyinQuery": "软件工程 软件质量保证 SQA 与代码审查/走查区别",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• SQA 活动：制标监督、技术评审、配置管理、缺陷度量与质量审计\n• 审查 Inspection：正式规范、独立主持人+检查清单、记录度量、检错率最高\n• 走查 Walkthrough：非正式、作者主导演练测试用例、重交流与培训",
+        "triggers": [
+          "看到「软件质量保证 SQA 与代码审查/走查区别」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：SQA（标准+评审+度量+审计） → 审查(正式/清单/主持人/高检错) vs 走查(非正式/作者主导/重交流)",
+        "steps": [
+          "SQA 活动：制标监督、技术评审、配置管理、缺陷度量与质量审计",
+          "审查 Inspection：正式规范、独立主持人+检查清单、记录度量、检错率最高",
+          "走查 Walkthrough：非正式、作者主导演练测试用例、重交流与培训"
+        ],
+        "watchout": null
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "软件质量保证",
+        "guideLabel": "精讲宝典 · 软件质量保证 SQA 与代码审查/走查区别"
+      }
+    },
+    {
+      "id": "se-sa-16",
+      "courseId": "se",
+      "chapter": "SE13 软件测试（黑盒/白盒）",
+      "knowledgePoint": "软件维护四大类型与回归测试意义",
+      "type": "简答",
+      "sourceTag": "本校原题",
+      "schoolBadge": "软工必背简答",
+      "stem": "简述软件维护的四大类型及成本占比最高的类型，并说明修改软件缺陷或新增功能后为何必须执行回归测试。",
+      "correctAnswer": "1. 软件维护四大类型：\n① 改正性维护：诊断并修复运行中暴露的潜伏 Bug；\n② 适应性维护：修改软件以适应新操作系统、硬件、数据库或法规环境变化；\n③ 完善性维护：响应用户提出的新功能扩充与性能改善需求（在维护总成本中占比最高，通常超过 50%！）；\n④ 预防性维护：为提高未来可维护性与可靠性而主动进行代码重构或文档更新。\n2. 回归测试意义：修改代码极易产生“副作用”（修好 A 却意外破坏原本正常的 B）；回归测试重新运行已有核心测试用例集，确保新改动没有引入新缺陷或破坏既有正确功能。",
+      "analysis": "【满分踩点背诵版】\n1. 软件维护四大类型：\n① 改正性维护：诊断并修复运行中暴露的潜伏 Bug；\n② 适应性维护：修改软件以适应新操作系统、硬件、数据库或法规环境变化；\n③ 完善性维护：响应用户提出的新功能扩充与性能改善需求（在维护总成本中占比最高，通常超过 50%！）；\n④ 预防性维护：为提高未来可维护性与可靠性而主动进行代码重构或文档更新。\n2. 回归测试意义：修改代码极易产生“副作用”（修好 A 却意外破坏原本正常的 B）；回归测试重新运行已有核心测试用例集，确保新改动没有引入新缺陷或破坏既有正确功能。",
+      "videoQuery": "软件工程 软件维护四大类型与回归测试意义 简答题精讲",
+      "douyinQuery": "软件工程 软件维护四大类型与回归测试意义",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "• 四类维护：改正性(修错)、适应性(适环境)、完善性(扩功能，成本占比最高>50%)、预防性(重构)\n• 回归测试：验证修改或新增代码未破坏原有正常功能、未引入新副作用",
+        "triggers": [
+          "看到「软件维护四大类型与回归测试意义」直接套下方踩分框架作答"
+        ],
+        "template": "答题框架：四大维护（改/适/完/预 + 完善占比最高） → 回归测试（防修改副作用破坏原有功能）",
+        "steps": [
+          "四类维护：改正性(修错)、适应性(适环境)、完善性(扩功能，成本占比最高>50%)、预防性(重构)",
+          "回归测试：验证修改或新增代码未破坏原有正常功能、未引入新副作用"
+        ],
+        "watchout": "【注意】「成本占比最高的维护类型」常考单选/填空/简答，答案一定是「完善性维护」！"
+      },
+      "sourceRef": {
+        "guideDocId": "se-openbook",
+        "guideKeyword": "软件维护四大类型与回归测试意义",
+        "guideLabel": "精讲宝典 · 软件维护四大类型与回归测试意义"
+      }
     }
   ],
   "totalCount": 535

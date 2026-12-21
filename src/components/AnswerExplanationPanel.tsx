@@ -274,12 +274,16 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             )}
 
-            {/* 2. Formula / Pseudocode Template */}
+            {/* 2. Formula / Pseudocode / Short-Answer Framework Template */}
             {em.template && (
               <div className="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
                   <Calculator className="w-3.5 h-3.5 text-indigo-600" />
-                  ② 必背公式 / 默写模板（直接套用）
+                  {q.type === '简答'
+                    ? '② 答题框架（先背骨架，按顺序展开不漏点）'
+                    : q.type === '填空'
+                    ? '② 速记口诀（考场直接秒出）'
+                    : '② 必背公式 / 默写模板（直接套用）'}
                 </div>
                 <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
                   {em.template}
@@ -287,12 +291,16 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             )}
 
-            {/* 3. Standard Actionable Steps */}
+            {/* 3. Standard Actionable Steps / Keywords Outline */}
             {em.steps && em.steps.length > 0 && (
               <div className="rounded-xl bg-amber-50/60 border border-amber-200 p-3.5 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Footprints className="w-3.5 h-3.5 text-amber-600" />
-                  ③ 标准解题步骤（按顺序一步步操作，零废话）
+                  {q.type === '简答'
+                    ? '③ 必背关键词提纲（踩中即拿满分，零废话）'
+                    : q.type === '填空'
+                    ? '③ 填空速记要点'
+                    : '③ 标准解题步骤（按顺序一步步操作，零废话）'}
                 </div>
                 <div className="space-y-1.5">
                   {em.steps.map((st, i) => (
@@ -311,7 +319,11 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             <div className="rounded-xl bg-white border border-emerald-200 p-3.5 space-y-1.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
                 <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600" />
-                ④ 本题速记答案结论
+                {q.type === '简答'
+                  ? '④ 速背采分点总览'
+                  : q.type === '填空'
+                  ? '④ 标准填空答案'
+                  : '④ 本题速记答案结论'}
               </div>
               <div className="text-xs sm:text-[13px] text-slate-900 font-medium leading-relaxed">
                 {renderReadableBlocks(em.shortAnswer, 'answer')}

@@ -31,7 +31,7 @@ const SOURCE_OPTIONS: ExamQuestion['sourceTag'][] = [
   '经典教材母题',
 ];
 
-const TYPE_OPTIONS: QuestionType[] = ['单选', '多选', '判断', '综合大题'];
+const TYPE_OPTIONS: QuestionType[] = ['单选', '多选', '判断', '填空', '简答', '综合大题'];
 
 export interface CustomExamModalProps {
   open: boolean;

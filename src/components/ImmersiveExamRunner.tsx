@@ -698,19 +698,49 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           </div>
         ) : (
           <div className="space-y-3">
-            <textarea
-              rows={4}
-              value={draft}
-              onChange={(e) =>
-                onUpdateSession({
-                  ...session,
-                  drafts: { ...session.drafts, [q.id]: e.target.value },
-                  updatedAt: new Date().toISOString(),
-                })
-              }
-              placeholder="在此写下你的解题步骤与结论，核对解析后点击右侧「已掌握（计分）」或「没掌握（入错题本）」…"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
-            />
+            {q.type === '填空' ? (
+              <input
+                type="text"
+                value={draft}
+                onChange={(e) =>
+                  onUpdateSession({
+                    ...session,
+                    drafts: { ...session.drafts, [q.id]: e.target.value },
+                    updatedAt: new Date().toISOString(),
+                  })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    onUpdateSession({
+                      ...session,
+                      revealedIds: { ...session.revealedIds, [q.id]: true },
+                      updatedAt: new Date().toISOString(),
+                    });
+                  }
+                }}
+                placeholder="输入你的填空答案（回车核对答案后，点击右侧「已掌握（计分）」或「没掌握（入错题本）」）…"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+              />
+            ) : (
+              <textarea
+                rows={q.type === '简答' ? 3 : 4}
+                value={draft}
+                onChange={(e) =>
+                  onUpdateSession({
+                    ...session,
+                    drafts: { ...session.drafts, [q.id]: e.target.value },
+                    updatedAt: new Date().toISOString(),
+                  })
+                }
+                placeholder={
+                  q.type === '简答'
+                    ? '在此默写核心关键词提纲，核对踩分框架后点击右侧「已掌握（计分）」或「没掌握（入错题本）」…'
+                    : '在此写下你的解题步骤与结论，核对解析后点击右侧「已掌握（计分）」或「没掌握（入错题本）」…'
+                }
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+              />
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
