@@ -1,0 +1,951 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Award,
+  BookOpen,
+  BookmarkCheck,
+  Calculator,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Footprints,
+  Grid,
+  Loader2,
+  MapPin,
+  Presentation,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Video,
+  X,
+  XCircle,
+  Zap,
+} from 'lucide-react';
+import { ExamQuestion, QuestionType } from '../types/study';
+import {
+  AIConfig,
+  getAIStatusLabel,
+  gradeSubjectiveAnswer,
+  isAIConfigured,
+} from '../utils/aiClient';
+
+export interface CleanQuizStudioProps {
+  courseId: 'os' | 'cn' | 'se';
+  courseName: string;
+  examBank: ExamQuestion[];
+  aiConfig: AIConfig;
+  onOpenAISettings: () => void;
+  onJumpToPpt: (deckId: string, page: number) => void;
+  onJumpToGuide: (docId: string, keyword: string) => void;
+  onNotify: (msg: string) => void;
+}
+
+type SelfGradeStatus = 'mastered' | 'review';
+
+function parseMultiAnswerLetters(ans: string): string[] {
+  const letters = ans.toUpperCase().match(/[A-E]/g) || [];
+  return Array.from(new Set(letters)).sort();
+}
+
+function isMultiAnswerMatch(chosenJoined: string, correctAnswer: string): boolean {
+  const a = parseMultiAnswerLetters(chosenJoined);
+  const b = parseMultiAnswerLetters(correctAnswer);
+  return a.length > 0 && a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function isOptionMatch(opt: string, optIdx: number, correctAnswer: string): boolean {
+  const cleanOpt = opt.trim();
+  const cleanAns = correctAnswer.trim();
+  if (!cleanOpt || !cleanAns) return false;
+  if (cleanOpt === cleanAns) return true;
+  const letter = String.fromCharCode(65 + optIdx);
+  if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
+  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim();
+  const strippedOpt = stripPrefix(cleanOpt);
+  const strippedAns = stripPrefix(cleanAns);
+  return Boolean(strippedOpt && strippedAns && strippedOpt === strippedAns);
+}
+
+function stripOptionLetterPrefix(opt: string): string {
+  return opt.replace(/^[A-Ea-e][.、)\s:：]+/, '').trim() || opt;
+}
+
+export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
+  courseId,
+  courseName,
+  examBank,
+  aiConfig,
+  onOpenAISettings,
+  onJumpToPpt,
+  onJumpToGuide,
+  onNotify,
+}) => {
+  // Structured left-tree selection
+  const [selectedSource, setSelectedSource] = useState<'全部' | ExamQuestion['sourceTag']>('全部');
+  const [selectedKp, setSelectedKp] = useState<string>('全部');
+  const [selectedType, setSelectedType] = useState<'全部' | QuestionType>('全部');
+  const [onlyWrong, setOnlyWrong] = useState<boolean>(false);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    智慧树习题: true,
+    本校原题: false,
+    经典教材母题: false,
+    老师作业原题: false,
+  });
+
+  // Compact UI controls
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [sheetOpen, setSheetOpen] = useState<boolean>(false);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
+
+  // Answering & grading states
+  const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
+  const [multiDrafts, setMultiDrafts] = useState<Record<string, string[]>>({});
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>({});
+  const [selfGrades, setSelfGrades] = useState<Record<string, SelfGradeStatus>>({});
+  const [aiGrades, setAiGrades] = useState<Record<string, string>>({});
+  const [aiGradingIds, setAiGradingIds] = useState<Record<string, boolean>>({});
+  const [aiGradeErrors, setAiGradeErrors] = useState<Record<string, string>>({});
+
+  const courseQuestions = useMemo(
+    () => examBank.filter((q) => q.courseId === courseId),
+    [examBank, courseId]
+  );
+
+  // Reset filters when switching course
+  useEffect(() => {
+    setSelectedSource('全部');
+    setSelectedKp('全部');
+    setSelectedType('全部');
+    setOnlyWrong(false);
+    setCurrentIndex(0);
+    setSheetOpen(false);
+  }, [courseId]);
+
+  const getQuestionStatus = (q: ExamQuestion): 'mastered' | 'review' | 'unanswered' => {
+    const isMcq = Array.isArray(q.options) && q.options.length > 0;
+    if (isMcq && q.options) {
+      const chosen = userAnswers[q.id];
+      if (chosen !== undefined) {
+        if (q.type === '多选') {
+          return isMultiAnswerMatch(chosen, q.correctAnswer) ? 'mastered' : 'review';
+        }
+        const chosenIdx = q.options.indexOf(chosen);
+        const correct = isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer);
+        return correct ? 'mastered' : 'review';
+      }
+      return 'unanswered';
+    }
+    const sg = selfGrades[q.id];
+    if (sg === 'mastered') return 'mastered';
+    if (sg === 'review') return 'review';
+    return 'unanswered';
+  };
+
+  // Build structured Source -> KnowledgePoint tree for the left sidebar
+  const sourceTree = useMemo(() => {
+    const preferredOrder: ExamQuestion['sourceTag'][] = [
+      '智慧树习题',
+      '本校原题',
+      '老师作业原题',
+      '经典教材母题',
+      'AI同源变式题',
+    ];
+    const groupMap = new Map<ExamQuestion['sourceTag'], { count: number; kps: Map<string, number> }>();
+    courseQuestions.forEach((q) => {
+      if (!groupMap.has(q.sourceTag)) {
+        groupMap.set(q.sourceTag, { count: 0, kps: new Map() });
+      }
+      const g = groupMap.get(q.sourceTag)!;
+      g.count += 1;
+      const kp = q.knowledgePoint?.trim() || '综合考点';
+      g.kps.set(kp, (g.kps.get(kp) || 0) + 1);
+    });
+    return preferredOrder
+      .filter((tag) => groupMap.has(tag))
+      .map((tag) => {
+        const g = groupMap.get(tag)!;
+        return {
+          tag,
+          count: g.count,
+          kps: Array.from(g.kps.entries()).map(([name, count]) => ({ name, count })),
+        };
+      });
+  }, [courseQuestions]);
+
+  // Available types in current course
+  const availableTypes = useMemo(() => {
+    const set = new Set<QuestionType>();
+    courseQuestions.forEach((q) => set.add(q.type));
+    const order: QuestionType[] = ['单选', '多选', '判断', '综合大题', '简答', '填空'];
+    return ['全部' as const, ...order.filter((t) => set.has(t))];
+  }, [courseQuestions]);
+
+  const totalReviewCount = useMemo(
+    () => courseQuestions.filter((q) => getQuestionStatus(q) === 'review').length,
+    [courseQuestions, userAnswers, selfGrades]
+  );
+
+  const filteredQuestions = useMemo(() => {
+    return courseQuestions.filter((q) => {
+      const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
+      const kpOk = selectedKp === '全部' || q.knowledgePoint === selectedKp;
+      const typeOk = selectedType === '全部' || q.type === selectedType;
+      const wrongOk = !onlyWrong || getQuestionStatus(q) === 'review';
+      return srcOk && kpOk && typeOk && wrongOk;
+    });
+  }, [courseQuestions, selectedSource, selectedKp, selectedType, onlyWrong, userAnswers, selfGrades]);
+
+  useEffect(() => {
+    if (filteredQuestions.length === 0) setCurrentIndex(0);
+    else if (currentIndex >= filteredQuestions.length) setCurrentIndex(filteredQuestions.length - 1);
+  }, [filteredQuestions.length, currentIndex]);
+
+  // Keyboard arrow navigation
+  useEffect(() => {
+    if (filteredQuestions.length <= 1) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setCurrentIndex((i) => Math.max(0, i - 1));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [filteredQuestions.length]);
+
+  const handleResetQuestion = (q: ExamQuestion) => {
+    setUserAnswers((prev) => {
+      const n = { ...prev };
+      delete n[q.id];
+      return n;
+    });
+    setMultiDrafts((prev) => {
+      const n = { ...prev };
+      delete n[q.id];
+      return n;
+    });
+    setRevealedIds((prev) => ({ ...prev, [q.id]: false }));
+    setSelfGrades((prev) => {
+      const n = { ...prev };
+      delete n[q.id];
+      return n;
+    });
+    setAiGrades((prev) => {
+      const n = { ...prev };
+      delete n[q.id];
+      return n;
+    });
+    setAiGradeErrors((prev) => {
+      const n = { ...prev };
+      delete n[q.id];
+      return n;
+    });
+  };
+
+  const handleGradeWithAI = async (q: ExamQuestion) => {
+    const draft = (draftAnswers[q.id] || '').trim();
+    if (!draft) {
+      onNotify('请先在作答区写下你的解题思路或答案，再点击 AI 批改');
+      return;
+    }
+    if (!isAIConfigured(aiConfig)) {
+      onNotify('请先点击右上角接入你的个人 Gemini / DeepSeek API Key');
+      onOpenAISettings();
+      return;
+    }
+    setAiGradingIds((p) => ({ ...p, [q.id]: true }));
+    setAiGradeErrors((p) => {
+      const n = { ...p };
+      delete n[q.id];
+      return n;
+    });
+    try {
+      const fb = await gradeSubjectiveAnswer({
+        cfg: aiConfig,
+        courseName,
+        stem: q.stem,
+        referenceAnswer: q.correctAnswer,
+        referenceAnalysis: q.analysis,
+        userAnswer: draft,
+      });
+      setAiGrades((p) => ({ ...p, [q.id]: fb }));
+      setRevealedIds((p) => ({ ...p, [q.id]: true }));
+    } catch (err) {
+      setAiGradeErrors((p) => ({
+        ...p,
+        [q.id]: err instanceof Error ? err.message : 'AI 批改失败',
+      }));
+    } finally {
+      setAiGradingIds((p) => ({ ...p, [q.id]: false }));
+    }
+  };
+
+  const currentQuestion = filteredQuestions[currentIndex];
+
+  const renderSidebarContent = () => (
+    <div className="flex flex-col h-full">
+      {/* Compact Type & Wrong-Only Controls */}
+      <div className="p-3 border-b border-slate-100 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">题型筛选</span>
+          <button
+            type="button"
+            onClick={() => {
+              setOnlyWrong((v) => !v);
+              setCurrentIndex(0);
+            }}
+            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+              onlyWrong
+                ? 'bg-rose-600 text-white border-rose-600'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            只看错题 ({totalReviewCount})
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {availableTypes.map((tp) => (
+            <button
+              key={tp}
+              type="button"
+              onClick={() => {
+                setSelectedType(tp);
+                setCurrentIndex(0);
+              }}
+              className={`px-2 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+                selectedType === tp
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              {tp}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Structured Category Tree */}
+      <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedSource('全部');
+            setSelectedKp('全部');
+            setCurrentIndex(0);
+            setMobileFilterOpen(false);
+          }}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            selectedSource === '全部' && selectedKp === '全部'
+              ? 'bg-indigo-600 text-white shadow-2xs'
+              : 'text-slate-700 hover:bg-slate-100'
+          }`}
+        >
+          <span>全部题库</span>
+          <span className={`text-[11px] ${selectedSource === '全部' && selectedKp === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
+            {courseQuestions.length}
+          </span>
+        </button>
+
+        {sourceTree.map((grp) => {
+          const isZhs = grp.tag === '智慧树习题';
+          const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
+          const isExpanded = Boolean(expandedGroups[grp.tag]);
+          return (
+            <div key={grp.tag} className="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
+              <div className="flex items-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSource(grp.tag);
+                    setSelectedKp('全部');
+                    setCurrentIndex(0);
+                    setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
+                    setMobileFilterOpen(false);
+                  }}
+                  className={`flex-1 flex items-center justify-between px-3 py-2 text-left text-xs font-bold transition cursor-pointer ${
+                    isGroupSelected
+                      ? isZhs
+                        ? 'bg-teal-600 text-white'
+                        : 'bg-indigo-600 text-white'
+                      : isZhs
+                      ? 'text-teal-800 hover:bg-teal-50'
+                      : 'text-slate-800 hover:bg-slate-100'
+                  }`}
+                >
+                  <span className="truncate">{isZhs ? `🌳 ${grp.tag}` : `📘 ${grp.tag}`}</span>
+                  <span className={`text-[11px] ml-1 shrink-0 ${isGroupSelected ? 'text-white/85' : 'text-slate-400'}`}>
+                    {grp.count}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
+                  className="px-2 py-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label="展开或收起知识点"
+                >
+                  {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+
+              {isExpanded && (
+                <div className="p-1.5 bg-white border-t border-slate-100 space-y-0.5 max-h-72 overflow-y-auto">
+                  {grp.kps.map((kp) => {
+                    const active = selectedSource === grp.tag && selectedKp === kp.name;
+                    return (
+                      <button
+                        key={kp.name}
+                        type="button"
+                        onClick={() => {
+                          setSelectedSource(grp.tag);
+                          setSelectedKp(kp.name);
+                          setCurrentIndex(0);
+                          setMobileFilterOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition cursor-pointer ${
+                          active
+                            ? isZhs
+                              ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
+                              : 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
+                            : 'text-slate-600 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="truncate">{kp.name}</span>
+                        <span className="text-[10px] text-slate-400 shrink-0">{kp.count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  // Render active question body
+  const renderActiveQuestion = (q: ExamQuestion) => {
+    const isMcq = Array.isArray(q.options) && q.options.length > 0;
+    const isMulti = isMcq && q.type === '多选';
+    const chosen = userAnswers[q.id];
+    const multiDraft = multiDrafts[q.id] || [];
+    const correctMultiLetters = isMulti ? parseMultiAnswerLetters(q.correctAnswer) : [];
+    const isRevealed = Boolean(revealedIds[q.id]) || (isMcq && chosen !== undefined);
+    const chosenIdx = !isMulti && isMcq && q.options && chosen !== undefined ? q.options.indexOf(chosen) : -1;
+    const isMcqCorrect =
+      isMcq && chosen !== undefined
+        ? isMulti
+          ? isMultiAnswerMatch(chosen, q.correctAnswer)
+          : isOptionMatch(chosen, chosenIdx >= 0 ? chosenIdx : 0, q.correctAnswer)
+        : false;
+    const selfGrade = selfGrades[q.id];
+    const draft = draftAnswers[q.id] || '';
+    const isGradingAI = Boolean(aiGradingIds[q.id]);
+    const aiFeedback = aiGrades[q.id];
+    const aiError = aiGradeErrors[q.id];
+
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+        {/* Crisp Question Meta Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">
+              {q.type}
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
+                q.sourceTag === '智慧树习题'
+                  ? 'bg-teal-50 text-teal-800 border-teal-200'
+                  : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+              }`}
+            >
+              {q.sourceTag}
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
+              #{q.knowledgePoint}
+            </span>
+          </div>
+          <span className="text-xs text-slate-400">{q.schoolBadge}</span>
+        </div>
+
+        {/* Full Question Stem */}
+        <div className="rounded-xl bg-slate-50/80 border border-slate-200/70 p-4">
+          <p className="text-[15px] sm:text-base text-slate-900 font-medium leading-relaxed whitespace-pre-wrap break-words">
+            {q.stem}
+          </p>
+        </div>
+
+        {/* Interactive Options (Single / Multi / True-False) */}
+        {isMcq && q.options ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {q.options.map((opt, optIdx) => {
+                const letter = String.fromCharCode(65 + optIdx);
+                const chosenMultiLetters = isMulti && chosen !== undefined ? parseMultiAnswerLetters(chosen) : [];
+                const isSelected = isMulti
+                  ? chosen !== undefined
+                    ? chosenMultiLetters.includes(letter)
+                    : multiDraft.includes(letter)
+                  : chosen === opt;
+                const isRightOption = isMulti
+                  ? correctMultiLetters.includes(letter)
+                  : isOptionMatch(opt, optIdx, q.correctAnswer);
+                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '✓' : '✗';
+                const displayText = q.options && q.options.length > 2 ? stripOptionLetterPrefix(opt) : opt;
+
+                let cardClass = 'border-slate-200 bg-white text-slate-800 hover:bg-indigo-50/60 hover:border-indigo-300';
+                let badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (chosen !== undefined) {
+                  if (isRightOption && isSelected) {
+                    cardClass = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
+                    badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (isRightOption && !isSelected) {
+                    cardClass = isMulti
+                      ? 'border-amber-400 bg-amber-50/80 text-amber-950 font-semibold ring-1 ring-amber-200'
+                      : 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
+                    badgeClass = isMulti
+                      ? 'bg-amber-500 text-white border-amber-500'
+                      : 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (isSelected) {
+                    cardClass = 'border-rose-400 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-200';
+                    badgeClass = 'bg-rose-500 text-white border-rose-500';
+                  } else {
+                    cardClass = 'border-slate-200/70 bg-slate-50/40 text-slate-400';
+                    badgeClass = 'bg-slate-100 text-slate-400 border-slate-200';
+                  }
+                } else if (isMulti && isSelected) {
+                  cardClass = 'border-indigo-500 bg-indigo-50/90 text-indigo-950 font-semibold ring-1 ring-indigo-300';
+                  badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+                }
+
+                return (
+                  <button
+                    key={optIdx}
+                    type="button"
+                    onClick={() => {
+                      if (isMulti) {
+                        if (chosen !== undefined) return;
+                        setMultiDrafts((prev) => {
+                          const cur = prev[q.id] || [];
+                          const next = cur.includes(letter)
+                            ? cur.filter((x) => x !== letter)
+                            : [...cur, letter].sort();
+                          return { ...prev, [q.id]: next };
+                        });
+                      } else {
+                        setUserAnswers((prev) => ({ ...prev, [q.id]: opt }));
+                        setRevealedIds((prev) => ({ ...prev, [q.id]: true }));
+                      }
+                    }}
+                    className={`text-left flex items-start justify-between gap-2.5 px-4 py-3 text-sm rounded-xl border transition cursor-pointer ${cardClass}`}
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-bold mt-0.5 ${badgeClass}`}>
+                        {letterLabel}
+                      </span>
+                      <span className="leading-relaxed whitespace-pre-wrap break-words">{displayText}</span>
+                    </div>
+                    {chosen !== undefined && isRightOption && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
+                    {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Action / Feedback Bar */}
+            <div className="flex flex-wrap items-center gap-2">
+              {chosen !== undefined ? (
+                <>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                      isMcqCorrect
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }`}
+                  >
+                    {isMcqCorrect ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        回答正确！
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="w-3.5 h-3.5" />
+                        {isMulti ? `已选 ${chosen}，正确答案 ${q.correctAnswer}（黄框为漏选）` : '回答有误，已记入错题本'}
+                      </>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleResetQuestion(q)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    重做
+                  </button>
+                </>
+              ) : (
+                <>
+                  {isMulti && (
+                    <button
+                      type="button"
+                      disabled={multiDraft.length === 0}
+                      onClick={() => {
+                        if (multiDraft.length === 0) return;
+                        setUserAnswers((p) => ({ ...p, [q.id]: [...multiDraft].sort().join('') }));
+                        setRevealedIds((p) => ({ ...p, [q.id]: true }));
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      确认提交多选（已选 {multiDraft.length > 0 ? multiDraft.join('') : '0 项'}）
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  >
+                    {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    {isRevealed ? '收起解析' : '直接看答案与解析'}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        ) : (
+          /* Subjective Big Problem Workspace */
+          <div className="space-y-3">
+            <textarea
+              rows={4}
+              value={draft}
+              onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
+              placeholder="在此写下你的解题步骤、公式或要点，写完后可对照下方零基础解析或用 AI 批改…"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                >
+                  {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  {isRevealed ? '收起参考答案' : '核对参考答案与详解'}
+                </button>
+                <button
+                  type="button"
+                  disabled={isGradingAI}
+                  onClick={() => handleGradeWithAI(q)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                >
+                  {isGradingAI ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}
+                  {isGradingAI ? 'AI 批改中…' : 'AI 批改作答'}
+                </button>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelfGrades((p) => ({ ...p, [q.id]: 'mastered' }))}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    selfGrade === 'mastered'
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50'
+                  }`}
+                >
+                  ✓ 已掌握
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelfGrades((p) => ({ ...p, [q.id]: 'review' }))}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    selfGrade === 'review'
+                      ? 'bg-rose-600 text-white border-rose-600'
+                      : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'
+                  }`}
+                >
+                  ✗ 加错题本
+                </button>
+              </div>
+            </div>
+            {aiError && <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{aiError}</div>}
+            {aiFeedback && (
+              <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-1.5">
+                <div className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  AI 批改反馈（{getAIStatusLabel(aiConfig)}）
+                </div>
+                <div className="text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">{aiFeedback}</div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Source Location & Video Links Strip */}
+        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px]">
+          <span className="inline-flex items-center gap-1 font-bold text-slate-600">
+            <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+            定位与视频：
+          </span>
+          {q.sourceRef?.pptDeckId && q.sourceRef?.pptLabel && (
+            <button
+              type="button"
+              onClick={() => onJumpToPpt(q.sourceRef!.pptDeckId!, q.sourceRef!.pptPage || 1)}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold cursor-pointer"
+            >
+              <Presentation className="w-3 h-3" />
+              课件：{q.sourceRef.pptLabel}
+            </button>
+          )}
+          {q.sourceRef?.guideDocId && q.sourceRef?.guideLabel && (
+            <button
+              type="button"
+              onClick={() => onJumpToGuide(q.sourceRef!.guideDocId!, q.sourceRef!.guideKeyword || '')}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer"
+            >
+              <BookOpen className="w-3 h-3" />
+              宝典：{q.sourceRef.guideLabel}
+            </button>
+          )}
+          <a
+            href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(`${courseName} ${q.knowledgePoint}`)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 font-semibold"
+          >
+            <Video className="w-3 h-3" />
+            B站视频
+            <ExternalLink className="w-2.5 h-2.5" />
+          </a>
+          <a
+            href={`https://www.douyin.com/search/${encodeURIComponent(`${courseName} ${q.knowledgePoint}`)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold"
+          >
+            抖音速懂
+            <ExternalLink className="w-2.5 h-2.5" />
+          </a>
+        </div>
+
+        {/* Revealed Explanation */}
+        {isRevealed && (
+          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 sm:p-5 space-y-3.5">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                <BookmarkCheck className="w-4 h-4 text-emerald-600" />
+                参考答案
+              </div>
+              <div className="text-xs sm:text-sm text-slate-900 font-semibold bg-white rounded-xl border border-emerald-200/70 px-3.5 py-2 whitespace-pre-wrap">
+                {q.correctAnswer}
+              </div>
+            </div>
+
+            {q.formulaGuide && (
+              <div className="rounded-xl border border-indigo-200 bg-white p-3.5 space-y-2">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
+                  <Calculator className="w-4 h-4 text-indigo-600" />
+                  核心公式与变量含义（先看懂字母代表啥）
+                </div>
+                <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3 py-2 overflow-x-auto">
+                  {q.formulaGuide.formula}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {q.formulaGuide.variables.map((v, vi) => (
+                    <div key={vi} className="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-2.5 py-1.5 text-xs">
+                      <span className="shrink-0 font-mono font-bold text-indigo-700 bg-white border border-indigo-200 px-1.5 py-0.5 rounded">
+                        {v.symbol}
+                      </span>
+                      <span className="text-slate-700 leading-relaxed">{v.meaning}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {q.stepByStep && q.stepByStep.length > 0 && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-3.5 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
+                  <Footprints className="w-4 h-4 text-amber-600" />
+                  零基础分步推演（每一步为什么这么做）
+                </div>
+                <ol className="space-y-1.5">
+                  {q.stepByStep.map((st, si) => (
+                    <li key={si} className="text-xs sm:text-[13px] text-slate-800 leading-relaxed bg-white/90 rounded-lg border border-amber-200/70 px-3 py-2">
+                      {st}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            <div className="space-y-1 pt-2 border-t border-emerald-200/70">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800">
+                <Award className="w-4 h-4 text-indigo-600" />
+                完整解析与逐项排查
+              </div>
+              <div className="text-xs sm:text-[13px] text-slate-700 leading-relaxed whitespace-pre-wrap">
+                {q.analysis}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      {/* Mobile Sidebar Trigger */}
+      <div className="lg:hidden flex items-center justify-between bg-white rounded-xl border border-slate-200 px-3.5 py-2">
+        <span className="text-xs font-semibold text-slate-700 truncate">
+          分类：{selectedSource === '全部' ? '全部题库' : selectedSource}
+          {selectedKp !== '全部' ? ` / ${selectedKp}` : ''}
+        </span>
+        <button
+          type="button"
+          onClick={() => setMobileFilterOpen(true)}
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-200 cursor-pointer"
+        >
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          切换分类 ({filteredQuestions.length})
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileFilterOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden bg-slate-900/40 flex" onClick={() => setMobileFilterOpen(false)}>
+          <div className="w-72 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <span className="text-sm font-bold text-slate-900">{courseName} · 题库分类</span>
+              <button type="button" onClick={() => setMobileFilterOpen(false)} className="p-1 text-slate-400">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-hidden">{renderSidebarContent()}</div>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Left Category Tree Sidebar */}
+      <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs sticky top-18 max-h-[calc(100vh-5.5rem)] overflow-hidden">
+        {renderSidebarContent()}
+      </aside>
+
+      {/* Right Focused Question Workspace (0 Scroll Above-the-Fold!) */}
+      <section className="lg:col-span-9 space-y-3">
+        {/* Slim Progress & Answer-Sheet Toggle Bar */}
+        <div className="bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shrink-0">
+              {filteredQuestions.length > 0 ? `第 ${currentIndex + 1} / ${filteredQuestions.length} 题` : '0 题'}
+            </span>
+            <span className="text-xs text-slate-600 truncate">
+              {selectedSource === '全部' ? `${courseName}全库` : selectedSource}
+              {selectedKp !== '全部' ? ` · ${selectedKp}` : ''}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSheetOpen((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                sheetOpen
+                  ? 'bg-indigo-50 text-indigo-700 border-indigo-300'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              <Grid className="w-3.5 h-3.5" />
+              答题卡
+            </button>
+            <button
+              type="button"
+              disabled={currentIndex <= 0}
+              onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              上一题
+            </button>
+            <button
+              type="button"
+              disabled={currentIndex >= filteredQuestions.length - 1}
+              onClick={() => setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
+              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer"
+            >
+              下一题
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Collapsible Answer Sheet Popover */}
+        {sheetOpen && filteredQuestions.length > 0 && (
+          <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-slate-700">快速跳题（支持键盘 ← / → 切换）</span>
+              <button type="button" onClick={() => setSheetOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
+              {filteredQuestions.map((q, idx) => {
+                const status = getQuestionStatus(q);
+                const cur = idx === currentIndex;
+                let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+                if (status === 'mastered') cls = 'bg-emerald-500 text-white border-emerald-500';
+                else if (status === 'review') cls = 'bg-rose-500 text-white border-rose-500';
+                if (cur) cls += ' ring-2 ring-indigo-500 ring-offset-1';
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setSheetOpen(false);
+                    }}
+                    className={`min-w-[32px] h-7 px-1.5 rounded-md border text-[11px] font-bold cursor-pointer ${cls}`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Active Question */}
+        {currentQuestion ? (
+          renderActiveQuestion(currentQuestion)
+        ) : (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p className="text-sm font-semibold text-slate-700">当前筛选条件下暂无题目</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedSource('全部');
+                setSelectedKp('全部');
+                setSelectedType('全部');
+                setOnlyWrong(false);
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
+            >
+              重置全部筛选
+            </button>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};
