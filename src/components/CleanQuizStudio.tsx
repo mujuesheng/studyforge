@@ -161,8 +161,9 @@ function loadCourseView(courseId: string): SavedCourseView {
   const all = loadAllCourseViews();
   const saved = all[courseId];
   if (saved && typeof saved === 'object') {
+    const rawSource = saved.selectedSource === ('本校原题' as string) ? '考点模拟练习' : saved.selectedSource;
     return {
-      selectedSource: saved.selectedSource || '全部',
+      selectedSource: (rawSource || '全部') as '全部' | ExamQuestion['sourceTag'],
       selectedKp: saved.selectedKp || '全部',
       selectedType: saved.selectedType || '全部',
       onlyWrong: Boolean(saved.onlyWrong),
@@ -218,7 +219,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     老师作业原题: true,
     官方考纲母题: true,
     智慧树习题: true,
-    本校原题: false,
+    考点模拟练习: false,
     经典教材母题: false,
   });
 
@@ -330,7 +331,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       '老师作业原题',
       '官方考纲母题',
       '智慧树习题',
-      '本校原题',
+      '考点模拟练习',
       '经典教材母题',
       'AI同源变式题',
     ];

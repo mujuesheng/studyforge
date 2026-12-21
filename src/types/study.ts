@@ -53,7 +53,7 @@ export interface ExamQuestion {
   chapter: string;
   knowledgePoint: string;
   type: QuestionType;
-  sourceTag: '本校原题' | '老师作业原题' | '官方考纲母题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
+  sourceTag: '考点模拟练习' | '老师作业原题' | '官方考纲母题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
   schoolBadge: string;
   stem: string;
   stemImages?: QuizImageItem[];

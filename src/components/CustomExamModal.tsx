@@ -27,7 +27,7 @@ const SOURCE_OPTIONS: ExamQuestion['sourceTag'][] = [
   '老师作业原题',
   '官方考纲母题',
   '智慧树习题',
-  '本校原题',
+  '考点模拟练习',
   '经典教材母题',
 ];
 
