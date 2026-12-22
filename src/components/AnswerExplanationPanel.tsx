@@ -260,7 +260,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                 <BookmarkCheck className="w-3.5 h-3.5 text-emerald-700" />
                 {q.type === '简答'
-                  ? '参考答案（采分点总览）'
+                  ? '标准简练满分答案（直接背诵默写）'
                   : q.type === '填空'
                   ? '标准答案'
                   : '标准答案结论'}
