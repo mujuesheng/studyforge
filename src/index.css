@@ -1,18 +1,42 @@
 @import "tailwindcss";
 
+:root {
+  --paper-ground: #F7F6F2;
+  --paper-surface: #FFFFFF;
+  --paper-inset: #FAF9F6;
+  --paper-border: #E7E5E0;
+  --ink-primary: #1C1917;
+  --ink-secondary: #57534E;
+  --ink-muted: #78716C;
+}
+
 @layer base {
+  html {
+    background-color: var(--paper-ground);
+    color: var(--ink-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background-color: var(--paper-ground);
+    color: var(--ink-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-/* Subtle dot grid for notebook handwriting canvas simulation */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle warm dot grid for study canvas */
 .bg-dot-grid {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(#d6d3cd 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
-/* Custom sleek scrollbars */
+/* Restrained warm scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -21,9 +45,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d6d3cd;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a8a29e;
 }

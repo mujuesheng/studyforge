@@ -466,35 +466,35 @@ export const OsInteractiveStudio: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-200/80 bg-white shadow-sm overflow-hidden">
+    <div className="rounded-xl border border-stone-200/90 bg-white overflow-hidden">
       {/* Top Studio Header + 2-Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 bg-gradient-to-r from-indigo-50/85 via-white to-slate-50 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200/90">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs shrink-0">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white shrink-0">
             <Sparkles className="w-4 h-4" />
           </span>
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900">
-              操作系统 · 两大必考画图与填表交互演练工坊
+            <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">
+              操作系统 · 交互画图与填表演练
             </h3>
-            <p className="text-xs text-slate-500">
-              手把手拆解期末计算大题：CPU 调度甘特图 + 内存页面置换填表
+            <p className="text-xs text-stone-500">
+              CPU 调度甘特图与内存页面置换填表分步演示
             </p>
           </div>
         </div>
 
         {/* 2-Mode Switcher */}
-        <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+        <div className="inline-flex rounded-lg bg-stone-100 p-0.5 border border-stone-200/70">
           <button
             type="button"
             onClick={() => {
               setMode('cpu');
               setPageAutoPlaying(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
               mode === 'cpu'
-                ? 'bg-white text-indigo-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                : 'text-stone-500 hover:text-stone-900'
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
@@ -503,10 +503,10 @@ export const OsInteractiveStudio: React.FC = () => {
           <button
             type="button"
             onClick={() => setMode('page')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
               mode === 'page'
-                ? 'bg-white text-indigo-700 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                : 'text-stone-500 hover:text-stone-900'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />

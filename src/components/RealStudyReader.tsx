@@ -789,14 +789,14 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           ) : (
             <>
               {/* 2-Tab Switcher inside Drawer: Chapter TOC vs Switch Document */}
-              <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+              <div className="grid grid-cols-2 gap-1 bg-stone-100 p-0.5 rounded-lg border border-stone-200/70">
                 <button
                   type="button"
                   onClick={() => setMobileDrawerTab('toc')}
-                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  className={`py-1.5 rounded-md text-xs font-medium transition cursor-pointer tabular-nums ${
                     mobileDrawerTab === 'toc'
-                      ? 'bg-white text-indigo-700 shadow-2xs'
-                      : 'text-slate-600'
+                      ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                      : 'text-stone-500'
                   }`}
                 >
                   当前目录 ({activeDoc.sectionCount}节)
@@ -804,10 +804,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileDrawerTab('docs')}
-                  className={`py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  className={`py-1.5 rounded-md text-xs font-medium transition cursor-pointer tabular-nums ${
                     mobileDrawerTab === 'docs'
-                      ? 'bg-white text-indigo-700 shadow-2xs'
-                      : 'text-slate-600'
+                      ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                      : 'text-stone-500'
                   }`}
                 >
                   切换文档 ({bundle.docs.length}份)
@@ -826,14 +826,14 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                           handleSelectDoc(doc);
                           setMobileDrawerTab('toc');
                         }}
-                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-between gap-2 ${
+                        className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition cursor-pointer flex items-center justify-between gap-2 ${
                           active
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50/50'
+                            ? 'bg-stone-900 text-white border-stone-900'
+                            : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
                         }`}
                       >
                         <span className="truncate">{doc.shortLabel}</span>
-                        <span className={`shrink-0 text-[10.5px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                        <span className={`shrink-0 text-[10.5px] tabular-nums ${active ? 'text-stone-300' : 'text-stone-400'}`}>
                           {doc.sectionCount}节
                         </span>
                       </button>
@@ -845,23 +845,23 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   {activeDoc.chapters.map((ch) => {
                     const isOpen = expandedChapters[ch.id] ?? (ch.id === activeChapter?.id);
                     return (
-                      <div key={`mob-ch-${ch.id}`} className="rounded-xl border border-slate-100 overflow-hidden">
+                      <div key={`mob-ch-${ch.id}`} className="rounded-lg border border-stone-200/75 overflow-hidden">
                         <button
                           type="button"
                           onClick={() =>
                             setExpandedChapters((prev) => ({ ...prev, [ch.id]: !isOpen }))
                           }
-                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer ${
                             ch.id === activeChapter?.id
-                              ? 'bg-indigo-50/80 text-indigo-800'
-                              : 'bg-slate-50/70 text-slate-700'
+                              ? 'bg-stone-100 text-stone-900'
+                              : 'bg-[#FAF9F6] text-stone-700'
                           }`}
                         >
                           <span className="line-clamp-2">{ch.title}</span>
                           {isOpen ? (
-                            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                           ) : (
-                            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                           )}
                         </button>
                         {isOpen && (
@@ -879,10 +879,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                     setMobileDrawerOpen(false);
                                     window.scrollTo({ top: 0, behavior: 'smooth' });
                                   }}
-                                  className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg text-left text-[11.5px] transition cursor-pointer ${
+                                  className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-md text-left text-[11.5px] transition cursor-pointer ${
                                     isSecActive
-                                      ? 'bg-indigo-600 text-white font-semibold'
-                                      : 'text-slate-600 hover:bg-slate-100'
+                                      ? 'bg-stone-900 text-white font-medium'
+                                      : 'text-stone-600 hover:bg-stone-100'
                                   }`}
                                 >
                                   <span className="line-clamp-2">{sec.title}</span>
@@ -902,12 +902,12 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       </MobileLeftDrawer>
 
       {/* Desktop Document Source Switcher + Full-Text Instant Search */}
-      <div className="hidden lg:block bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
+      <div className="hidden lg:block bg-white rounded-xl border border-stone-200/90 p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 max-h-36 lg:max-h-none overflow-y-auto pr-1 flex-1 min-w-[260px]">
-            <span className="text-xs font-semibold text-slate-500 mr-1 flex items-center gap-1">
-              <FileText className="w-3.5 h-3.5 text-indigo-600" />
-              真实导入文档（{bundle.docs.length}份）：
+            <span className="text-xs font-medium text-stone-400 mr-1 flex items-center gap-1 tabular-nums">
+              <FileText className="w-3.5 h-3.5 text-stone-400" />
+              讲义 ({bundle.docs.length})
             </span>
             {bundle.docs.map((doc) => {
               const active = doc.id === activeDoc.id;
@@ -916,14 +916,14 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   key={doc.id}
                   type="button"
                   onClick={() => handleSelectDoc(doc)}
-                  className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                     active
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-[#FAF9F6] text-stone-700 border-stone-200/80 hover:border-stone-400 hover:bg-stone-100/70'
                   }`}
                 >
                   {doc.shortLabel}
-                  <span className={`ml-1.5 text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                  <span className={`ml-1.5 text-[10.5px] tabular-nums ${active ? 'text-stone-300' : 'text-stone-400'}`}>
                     {doc.sectionCount}节
                   </span>
                 </button>
@@ -932,19 +932,19 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           </div>
 
           <div className="relative flex-1 min-w-[210px] max-w-xs">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`全书秒搜（如：${courseId === 'se' ? '用例图 / DFD / 敏捷' : courseId === 'os' ? 'PV / 银行家 / openEuler' : '拥塞 / 子网 / DNS'}）`}
-              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+              placeholder={`搜索讲义（如 ${courseId === 'se' ? '用例图 / DFD / 敏捷' : courseId === 'os' ? 'PV / 银行家 / openEuler' : '拥塞 / 子网 / DNS'}）`}
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-[#FAF9F6] border border-stone-200 rounded-lg focus:outline-none focus:border-stone-500 focus:bg-white transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -954,12 +954,12 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
         {/* Instant Search Results Strip */}
         {searchQuery.trim() && (
-          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1.5 max-h-52 overflow-y-auto">
-            <div className="text-xs font-semibold text-amber-900">
-              全书命中 {searchMatches.length} 处（点击秒跳，考前/开卷极速翻找）：
+          <div className="bg-amber-50/60 border border-amber-200/80 rounded-lg p-2.5 space-y-1.5 max-h-52 overflow-y-auto">
+            <div className="text-xs font-medium text-amber-950 tabular-nums">
+              全书命中 {searchMatches.length} 处
             </div>
             {searchMatches.length === 0 ? (
-              <div className="text-xs text-slate-500">本课程全部 {bundle.docs.length} 份宝典均未命中，试试换个更简短的关键词。</div>
+              <div className="text-xs text-stone-500">未找到匹配内容，请尝试更简短的关键词。</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                 {searchMatches.map((m, idx) => (
@@ -972,15 +972,15 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       setExpandedChapters((prev) => ({ ...prev, [m.chapter.id]: true }));
                       setActiveSectionId(m.section.id);
                     }}
-                    className="text-left p-2 rounded-lg bg-white border border-amber-200/80 hover:border-indigo-400 transition cursor-pointer"
+                    className="text-left p-2 rounded-lg bg-white border border-stone-200 hover:border-stone-500 transition cursor-pointer"
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                      <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.2 rounded bg-stone-100 text-stone-600">
                         {m.doc.shortLabel}
                       </span>
-                      <span className="text-[11px] font-semibold text-indigo-700 truncate">{m.section.title}</span>
+                      <span className="text-[11px] font-semibold text-stone-900 truncate">{m.section.title}</span>
                     </div>
-                    <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                    <div className="text-[10.5px] text-stone-500 truncate mt-0.5">
                       <HighlightText text={m.snippet} query={searchQuery} />
                     </div>
                   </button>
@@ -993,38 +993,35 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
       {/* Main Split: Desktop Left TOC + Rich Content Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* Desktop Left TOC (mobile uses left slide-out drawer above) */}
-        <aside className="hidden lg:flex lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden max-h-[680px] flex-col">
-          <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
-              全书目录（{activeDoc.chapterCount} 章 · {activeDoc.sectionCount} 节）
-            </span>
-            <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full font-medium">
-              真实数据
+        {/* Desktop Left TOC */}
+        <aside className="hidden lg:flex lg:col-span-4 bg-white rounded-xl border border-stone-200/90 overflow-hidden max-h-[680px] flex-col">
+          <div className="px-3.5 py-2.5 bg-[#FAF9F6] border-b border-stone-200/90 flex items-center justify-between">
+            <span className="text-xs font-semibold text-stone-800 flex items-center gap-1.5 tabular-nums">
+              <BookOpen className="w-3.5 h-3.5 text-stone-500" />
+              目录（{activeDoc.chapterCount} 章 · {activeDoc.sectionCount} 节）
             </span>
           </div>
           <div className="overflow-y-auto p-2 space-y-1.5">
             {activeDoc.chapters.map((ch) => {
               const isOpen = expandedChapters[ch.id] ?? (ch.id === activeChapter?.id);
               return (
-                <div key={ch.id} className="rounded-xl border border-slate-100 overflow-hidden">
+                <div key={ch.id} className="rounded-lg border border-stone-200/70 overflow-hidden">
                   <button
                     type="button"
                     onClick={() =>
                       setExpandedChapters((prev) => ({ ...prev, [ch.id]: !isOpen }))
                     }
-                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer ${
                       ch.id === activeChapter?.id
-                        ? 'bg-indigo-50/80 text-indigo-800'
-                        : 'bg-slate-50/70 text-slate-700 hover:bg-slate-100'
+                        ? 'bg-stone-100 text-stone-900'
+                        : 'bg-[#FAF9F6] text-stone-700 hover:bg-stone-100/80'
                     }`}
                   >
                     <span className="line-clamp-2">{ch.title}</span>
                     {isOpen ? (
-                      <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                      <ChevronDown className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                     )}
                   </button>
                   {isOpen && (
@@ -1041,20 +1038,20 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                               setActiveSectionId(sec.id);
                               setPendingBox(null);
                             }}
-                            className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-left text-[11.5px] transition cursor-pointer ${
+                            className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-md text-left text-[11.5px] transition cursor-pointer ${
                               isSecActive
-                                ? 'bg-indigo-600 text-white font-medium'
-                                : 'text-slate-600 hover:bg-slate-100'
+                                ? 'bg-stone-900 text-white font-medium'
+                                : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
                             }`}
                           >
                             <span className="line-clamp-2">{sec.title}</span>
                             {annCnt > 0 && (
                               <span
-                                className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                                  isSecActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'
+                                className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium tabular-nums ${
+                                  isSecActive ? 'bg-amber-300 text-stone-950' : 'bg-amber-100 text-amber-900'
                                 }`}
                               >
-                                📌{annCnt}
+                                {annCnt}注
                               </span>
                             )}
                           </button>
@@ -1071,14 +1068,14 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         {/* Right Full Content Reader with Real Region Box Selection */}
         <div className="lg:col-span-8 space-y-3">
           {activeSection && activeChapter && (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              {/* Section Toolbar */}
-              <div className="px-4 py-3 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
+              {/* Section Toolbar — Zero Gradient */}
+              <div className="px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-indigo-600 truncate">
+                  <div className="text-[11px] font-medium text-stone-500 truncate">
                     {activeChapter.title}
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+                  <h3 className="text-sm sm:text-base font-semibold text-stone-900 mt-0.5">
                     {activeSection.title}
                   </h3>
                 </div>
@@ -1089,33 +1086,33 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       setBoxMode((v) => !v);
                       setPendingBox(null);
                     }}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                       boxMode
-                        ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
-                        : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+                        ? 'bg-amber-500 text-stone-950 border-amber-500'
+                        : 'bg-white text-stone-700 border-stone-200 hover:bg-amber-50/70 hover:border-amber-300'
                     }`}
                   >
                     <Crosshair className="w-3.5 h-3.5" />
-                    {boxMode ? '拖拽画框中（松手追问）' : '框选追问批注'}
+                    {boxMode ? '框选模式中' : '框选批注'}
                   </button>
                   <button
                     type="button"
                     onClick={onOpenAISettings}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                       aiReady
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                        : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+                        ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
+                        : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5" />
-                    {aiReady ? getAIStatusLabel(aiConfig) : '接入真 AI'}
+                    {aiReady ? getAIStatusLabel(aiConfig) : 'AI 设置'}
                   </button>
                   <button
                     type="button"
                     onClick={handleExportSectionMarkdown}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5 text-indigo-600" />
+                    <Download className="w-3.5 h-3.5 text-stone-500" />
                     导出 .md
                   </button>
                 </div>
@@ -1123,26 +1120,26 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
               {/* Top Prev/Next Quick Navigation Strip */}
               {flatSections.length > 1 && (
-                <div className="px-4 py-2 bg-slate-50/70 border-b border-slate-200/80 flex items-center justify-between gap-2">
+                <div className="px-4 sm:px-5 py-2 bg-white border-b border-stone-100 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     disabled={!prevFlatItem}
                     onClick={() => jumpToFlatSection(prevFlatItem)}
                     title={prevFlatItem ? `上一节：${prevFlatItem.sec.title}` : '已是第一节'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:text-indigo-700 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     <span>上一节</span>
                   </button>
-                  <span className="text-[11px] font-mono text-slate-500 truncate text-center">
-                    第 {activeFlatIdx >= 0 ? activeFlatIdx + 1 : 1} / {flatSections.length} 节
+                  <span className="text-[11px] font-mono text-stone-400 truncate text-center tabular-nums">
+                    {activeFlatIdx >= 0 ? activeFlatIdx + 1 : 1} / {flatSections.length} 节
                   </span>
                   <button
                     type="button"
                     disabled={!nextFlatItem}
                     onClick={() => jumpToFlatSection(nextFlatItem)}
                     title={nextFlatItem ? `下一节：${nextFlatItem.sec.title}` : '已是最后一节'}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-xs font-medium text-stone-800 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer shrink-0 transition"
                   >
                     <span>下一节</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -1151,16 +1148,16 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               )}
 
               {boxMode && (
-                <div className="px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
+                <div className="px-4 sm:px-5 py-2 bg-amber-50/70 border-b border-amber-200/80 text-xs text-amber-950 flex items-center justify-between gap-2">
                   <span>
-                    ✨ 直接在下方任意段落、表格或配图上按住左键拖拽画框，系统会自动截取框内原文并交由
-                    <strong>{aiReady ? ` ${getAIStatusLabel(aiConfig)} ` : ' AI（点右上角接入真AI） '}</strong>
-                    实时回答！
+                    在下方任意段落、表格或配图上按住左键拖拽画框，系统将自动截取框内原文并交由
+                    <strong>{aiReady ? ` ${getAIStatusLabel(aiConfig)} ` : ' AI '}</strong>
+                    作答。
                   </span>
                   <button
                     type="button"
                     onClick={() => setBoxMode(false)}
-                    className="text-amber-700 underline cursor-pointer shrink-0"
+                    className="text-amber-800 underline cursor-pointer shrink-0"
                   >
                     退出框选
                   </button>
@@ -1173,7 +1170,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                className={`relative p-4 sm:p-5 space-y-3.5 lg:max-h-[540px] lg:overflow-y-auto ${
+                className={`relative p-5 sm:p-6 space-y-3.5 lg:max-h-[560px] lg:overflow-y-auto ${
                   boxMode ? 'cursor-crosshair select-none' : ''
                 }`}
               >
@@ -1199,8 +1196,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         : 'border-amber-500 bg-amber-300/20 hover:bg-amber-300/35'
                     }`}
                   >
-                    <span className="absolute -top-3 -left-1 px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow-xs">
-                      📌 {idx + 1}
+                    <span className="absolute -top-3 -left-1 px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-semibold tabular-nums">
+                      #{idx + 1}
                     </span>
                   </button>
                 ))}
@@ -1214,11 +1211,11 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       width: `${Math.abs(dragging.curX - dragging.startX) * 100}%`,
                       height: `${Math.abs(dragging.curY - dragging.startY) * 100}%`,
                     }}
-                    className="absolute z-20 rounded-lg border-2 border-dashed border-indigo-600 bg-indigo-400/20 pointer-events-none"
+                    className="absolute z-20 rounded-lg border-2 border-dashed border-stone-800 bg-stone-400/15 pointer-events-none"
                   />
                 )}
 
-                {/* Rendered Real DOCX Blocks — grouping spotlighted blocks in a soft-amber callout box */}
+                {/* Rendered Real DOCX Blocks — preserving soft-amber spotlight boxes */}
                 {(() => {
                   const activeSpot =
                     spotlight &&
@@ -1238,10 +1235,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         <h4
                           key={bIdx}
                           data-block-idx={bIdx}
-                          className={`text-sm font-bold pt-1 pb-1 border-b ${
+                          className={`text-sm font-semibold pt-1.5 pb-1 border-b ${
                             inSpot
                               ? 'text-amber-950 border-amber-300/70'
-                              : 'text-indigo-800 pt-2 border-indigo-100'
+                              : 'text-stone-900 pt-2 border-stone-200/80'
                           }`}
                         >
                           <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
@@ -1253,8 +1250,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         <p
                           key={bIdx}
                           data-block-idx={bIdx}
-                          className={`text-[13px] leading-relaxed whitespace-pre-wrap ${
-                            inSpot ? 'text-slate-900 font-medium' : 'text-slate-700'
+                          className={`text-[13.5px] leading-[1.8] whitespace-pre-wrap ${
+                            inSpot ? 'text-stone-950 font-medium' : 'text-stone-700'
                           }`}
                         >
                           <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
@@ -1267,26 +1264,44 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         <div
                           key={bIdx}
                           data-block-idx={bIdx}
-                          className="my-2 rounded-xl border border-slate-200 bg-slate-50/70 p-2 flex flex-col items-center"
+                          className="my-2 rounded-lg border border-stone-200 bg-[#FAF9F6] p-2.5 flex flex-col items-center"
                         >
                           <img
                             src={resolvedSrc}
                             alt={`${activeSection.title} 配图`}
                             onClick={() => !boxMode && setZoomImg(resolvedSrc)}
-                            className="max-h-80 w-auto rounded-lg object-contain cursor-zoom-in"
+                            className="max-h-80 w-auto rounded object-contain cursor-zoom-in"
                           />
                           <button
                             type="button"
                             onClick={() => setZoomImg(resolvedSrc)}
-                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-indigo-600 cursor-pointer"
+                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-stone-500 hover:text-stone-900 cursor-pointer"
                           >
                             <ZoomIn className="w-3 h-3" />
-                            点击高清放大查看原图
+                            放大原图
                           </button>
                         </div>
                       );
                     }
                     if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
+                      // Single-row DOCX callout box (e.g., "零基础大白话理解") -> Editorial warm callout instead of pitch-black header!
+                      if (blk.rows.length === 1) {
+                        const calloutText = blk.rows[0].filter(Boolean).join('\n');
+                        return (
+                          <div
+                            key={bIdx}
+                            data-block-idx={bIdx}
+                            className={`my-2 border-l-2 rounded-r-lg px-4 py-3 text-[13px] leading-[1.75] whitespace-pre-wrap ${
+                              inSpot
+                                ? 'border-amber-500 bg-amber-50/70 text-stone-950'
+                                : 'border-stone-400 bg-[#FAF9F6] text-stone-700'
+                            }`}
+                          >
+                            <HighlightText text={calloutText} query={hlQuery} terms={hlTerms} />
+                          </div>
+                        );
+                      }
+
                       const colCount = blk.rows[0]?.length || 0;
                       const dataRowCount = Math.max(0, blk.rows.length - 1);
                       const rowSpotSet =
@@ -1303,17 +1318,17 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         <div
                           key={bIdx}
                           data-block-idx={bIdx}
-                          className={`overflow-x-auto rounded-xl border my-2 ${
-                            inSpot ? 'border-amber-300 bg-white' : 'border-slate-200'
+                          className={`overflow-x-auto rounded-lg border my-2.5 ${
+                            inSpot ? 'border-amber-300 bg-white' : 'border-stone-200 bg-white'
                           }`}
                         >
-                          <table className={`w-full text-xs border-collapse ${colCount >= 4 ? 'min-w-[520px]' : ''}`}>
+                          <table className={`w-full text-xs border-collapse tabular-nums ${colCount >= 4 ? 'min-w-[520px]' : ''}`}>
                             <thead>
-                              <tr className="bg-slate-800 text-white">
+                              <tr className="bg-[#FAF9F6] text-stone-900 border-b-2 border-stone-300/90">
                                 {blk.rows[0].map((cell, cIdx) => (
                                   <th
                                     key={cIdx}
-                                    className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
+                                    className="px-3 py-2 text-left font-semibold border-r last:border-r-0 border-stone-200/70 whitespace-pre-wrap"
                                   >
                                     <HighlightText text={cell} query={hlQuery} terms={rowSpotSet ? undefined : hlTerms} />
                                   </th>
@@ -1322,7 +1337,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                             </thead>
                             <tbody>
                               {blk.rows.slice(1).map((row, rIdx) => {
-                                const dataRowIdx = rIdx + 1; // 1-based index into blk.rows
+                                const dataRowIdx = rIdx + 1;
                                 const isTargetRow = rowSpotSet ? rowSpotSet.has(dataRowIdx) : false;
                                 return (
                                   <tr
@@ -1332,22 +1347,22 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                       isTargetRow
                                         ? 'bg-amber-100/95 ring-2 ring-inset ring-amber-400'
                                         : rIdx % 2 === 0
-                                        ? 'bg-white'
-                                        : 'bg-slate-50/70'
+                                        ? 'bg-white border-b border-stone-100'
+                                        : 'bg-[#FAF9F6]/60 border-b border-stone-100'
                                     }
                                   >
                                     {row.map((cell, cIdx) => (
                                       <td
                                         key={cIdx}
-                                        className={`px-2.5 py-2 border align-top whitespace-pre-wrap leading-relaxed ${
+                                        className={`px-3 py-2 border-r last:border-r-0 align-top whitespace-pre-wrap leading-relaxed ${
                                           isTargetRow
-                                            ? 'border-amber-300 text-slate-950 font-semibold'
-                                            : 'border-slate-200 text-slate-700'
+                                            ? 'border-amber-300 text-stone-950 font-medium'
+                                            : 'border-stone-100 text-stone-700'
                                         }`}
                                       >
                                         {isTargetRow && cIdx === 0 && (
-                                          <span className="inline-block mr-1.5 mb-0.5 px-1.5 py-0.5 rounded bg-amber-300 text-amber-950 text-[10px] font-black align-middle">
-                                            🎯 本行对应
+                                          <span className="inline-block mr-1.5 mb-0.5 px-1.5 py-0.5 rounded bg-amber-300 text-amber-950 text-[10px] font-semibold align-middle">
+                                            本行对应
                                           </span>
                                         )}
                                         <HighlightText
@@ -1380,7 +1395,6 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       }
                       const isPrimaryBox = !firstSpotRendered;
                       firstSpotRendered = true;
-                      // If this group is a single multi-row table using exact row-level spotlight, keep the wrapper light so ONLY the target row(s) glow amber!
                       const isRowFocusedTable =
                         group.length === 1 &&
                         activeSection.blocks[group[0]]?.type === 'table' &&
@@ -1392,18 +1406,18 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                           data-spotlight-box={isPrimaryBox && !isRowFocusedTable ? 'true' : undefined}
                           className={
                             isRowFocusedTable
-                              ? 'rounded-2xl border border-amber-300 bg-amber-50/40 px-3 py-2.5 space-y-2 my-2.5'
-                              : 'rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3.5 shadow-sm ring-2 ring-amber-200/60 space-y-2.5 my-2.5'
+                              ? 'rounded-xl border border-amber-300 bg-amber-50/40 px-3 py-2.5 space-y-2 my-2.5'
+                              : 'rounded-xl border-2 border-amber-300 bg-amber-50/85 px-4 py-3.5 ring-2 ring-amber-200/50 space-y-2.5 my-2.5'
                           }
                         >
                           {isPrimaryBox && (
                             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-200/80">
                               <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                                <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
-                                  {isRowFocusedTable ? '🎯 表格对应行已淡黄标注' : '🎯 题目对应知识点原文'}
+                                <span className="px-2 py-0.5 rounded bg-amber-300/90 text-amber-950 text-[10.5px] font-semibold shrink-0">
+                                  {isRowFocusedTable ? '表格对应行已淡黄标注' : '题目对应知识点原文'}
                                 </span>
                                 {activeSpot?.questionLabel && (
-                                  <span className="text-[11px] font-semibold text-amber-900 truncate">
+                                  <span className="text-[11px] font-medium text-amber-900 truncate">
                                     {activeSpot.questionLabel}
                                   </span>
                                 )}
@@ -1411,9 +1425,9 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setSpotlight(null)}
-                                className="text-[10.5px] font-semibold text-amber-800 hover:text-amber-950 underline shrink-0 cursor-pointer"
+                                className="text-[10.5px] font-medium text-amber-800 hover:text-amber-950 underline shrink-0 cursor-pointer"
                               >
-                                关闭标注框
+                                关闭标注
                               </button>
                             </div>
                           )}
@@ -1431,26 +1445,26 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
               {/* Pending Annotation Popover */}
               {pendingBox && (
-                <div className="p-3.5 bg-amber-50 border-t border-amber-200 space-y-2.5">
+                <div className="p-3.5 bg-amber-50/70 border-t border-amber-200 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-amber-950 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      已框选区域 · {aiReady ? `将调用 ${getAIStatusLabel(aiConfig)} 实时作答` : '未配置真 AI（离线摘录模式）'}
+                      已框选区域 · {aiReady ? `将调用 ${getAIStatusLabel(aiConfig)}` : '离线摘录模式'}
                     </span>
                     <div className="flex items-center gap-2">
                       {!aiReady && (
                         <button
                           type="button"
                           onClick={onOpenAISettings}
-                          className="text-[11px] font-semibold text-indigo-700 underline cursor-pointer"
+                          className="text-[11px] font-medium text-stone-700 underline cursor-pointer"
                         >
-                          点此接入本地 Ollama / Gemini
+                          配置 AI 模型
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setPendingBox(null)}
-                        className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                        className="text-xs text-stone-500 hover:text-stone-900 cursor-pointer"
                       >
                         取消
                       </button>
@@ -1458,8 +1472,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   </div>
 
                   {capturedSnippet && (
-                    <div className="px-2.5 py-1.5 rounded-lg bg-white/90 border border-amber-200 text-[11px] text-slate-600 line-clamp-2">
-                      <span className="font-semibold text-amber-800">已截取框内原文：</span>
+                    <div className="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200/80 text-[11px] text-stone-600 line-clamp-2">
+                      <span className="font-medium text-amber-900">已截取原文：</span>
                       {capturedSnippet}
                     </div>
                   )}
@@ -1471,7 +1485,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                           key={preset}
                           type="button"
                           onClick={() => setAskQuestion(preset)}
-                          className="px-2 py-1 rounded-lg bg-white border border-amber-200 text-[11px] text-amber-900 hover:bg-amber-100 cursor-pointer"
+                          className="px-2 py-1 rounded-md bg-white border border-amber-200 text-[11px] text-stone-700 hover:bg-amber-100/70 cursor-pointer"
                         >
                           {preset}
                         </button>
@@ -1484,30 +1498,28 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       value={askQuestion}
                       onChange={(e) => setAskQuestion(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && !submittingAI && handleSubmitAnnotation()}
-                      placeholder="输入你没看懂的点，生成解答并永久钉在此处…"
-                      className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                      placeholder="输入疑问，生成解答并保存为本处批注…"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs focus:outline-none focus:border-stone-500"
                     />
                     <button
                       type="button"
                       disabled={submittingAI}
                       onClick={handleSubmitAnnotation}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shrink-0 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer shrink-0 disabled:opacity-60"
                     >
                       {submittingAI && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                      {submittingAI ? 'AI 思考中…' : '生成并钉为批注'}
+                      {submittingAI ? '思考中…' : '保存批注'}
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Persistent Annotations List (with DELETE button + Interactive Mini-Practice!) */}
+              {/* Persistent Annotations List */}
               {sectionAnnotations.length > 0 && (
-                <div ref={annPanelRef} className="p-3.5 bg-amber-50/40 border-t border-amber-200/80 space-y-2.5">
-                  <div className="text-xs font-bold text-amber-900 flex items-center justify-between gap-1.5">
-                    <span className="flex items-center gap-1.5">
-                      <Pin className="w-3.5 h-3.5 text-amber-600" />
-                      本节已沉淀的持久化框选批注（{sectionAnnotations.length} 条 · 可点选微练习或删除）：
-                    </span>
+                <div ref={annPanelRef} className="p-4 bg-[#FAF9F6] border-t border-stone-200/80 space-y-2.5">
+                  <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5 tabular-nums">
+                    <Pin className="w-3.5 h-3.5 text-amber-600" />
+                    本节批注（{sectionAnnotations.length} 条）
                   </div>
                   {sectionAnnotations.map((ann, idx) => {
                     const chosenIdx = practiceChoices[ann.id];
@@ -1516,67 +1528,66 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     return (
                       <div
                         key={ann.id}
-                        className={`p-3.5 rounded-xl bg-white border transition space-y-2 ${
+                        className={`p-3.5 rounded-lg bg-white border transition space-y-2 ${
                           selectedAnnId === ann.id
-                            ? 'border-amber-500 ring-2 ring-amber-200'
-                            : 'border-amber-200'
+                            ? 'border-amber-500 ring-1 ring-amber-300'
+                            : 'border-stone-200'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="text-amber-800 font-semibold truncate">
-                            📌 批注 #{idx + 1} · {ann.selectedLabel}
+                          <span className="text-amber-900 font-medium truncate">
+                            批注 #{idx + 1} · {ann.selectedLabel}
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-slate-400">{ann.createdAt}</span>
+                            <span className="text-stone-400 tabular-nums">{ann.createdAt}</span>
                             <button
                               type="button"
                               onClick={() => onDeleteAnnotation(ann.id)}
                               title="删除这条批注"
-                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-medium cursor-pointer"
+                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-rose-700 bg-rose-50/70 hover:bg-rose-100 border border-rose-200/80 font-medium cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                               删除
                             </button>
                           </div>
                         </div>
-                        <p className="text-xs font-semibold text-slate-900">问：{ann.question}</p>
-                        <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                        <p className="text-xs font-semibold text-stone-900">问：{ann.question}</p>
+                        <p className="text-xs text-stone-700 leading-relaxed whitespace-pre-wrap bg-[#FAF9F6] rounded-md p-2.5 border border-stone-200/70">
                           {ann.answer}
                         </p>
 
-                        {/* Interactive Mini-Practice inside Annotation */}
                         {ann.miniPractice && ann.miniPractice.options.length > 0 && (
-                          <div className="pt-1 border-t border-slate-100 space-y-1.5">
-                            <p className="text-[11.5px] font-semibold text-indigo-800">
+                          <div className="pt-1.5 border-t border-stone-100 space-y-1.5">
+                            <p className="text-[11.5px] font-medium text-stone-800">
                               {ann.miniPractice.prompt}
                             </p>
                             <div className="space-y-1">
                               {ann.miniPractice.options.map((opt, oIdx) => {
                                 const isSel = chosenIdx === oIdx;
                                 const isCorr = oIdx === ann.miniPractice.correctIndex;
-                                let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50';
+                                let cls = 'bg-[#FAF9F6] border-stone-200 text-stone-700 hover:bg-stone-100';
                                 if (answered) {
-                                  if (isCorr) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
-                                  else if (isSel) cls = 'bg-rose-50 border-rose-400 text-rose-900';
-                                  else cls = 'bg-slate-50/50 border-slate-200 text-slate-400';
+                                  if (isCorr) cls = 'bg-emerald-50/70 border-emerald-400 text-emerald-950 font-medium';
+                                  else if (isSel) cls = 'bg-rose-50/70 border-rose-400 text-rose-950';
+                                  else cls = 'bg-[#FAF9F6]/50 border-stone-200 text-stone-400';
                                 }
                                 return (
                                   <button
                                     key={oIdx}
                                     type="button"
                                     onClick={() => setPracticeChoices((p) => ({ ...p, [ann.id]: oIdx }))}
-                                    className={`w-full text-left px-2.5 py-1.5 rounded-lg border text-[11.5px] flex items-center justify-between gap-2 cursor-pointer transition ${cls}`}
+                                    className={`w-full text-left px-2.5 py-1.5 rounded-md border text-[11.5px] flex items-center justify-between gap-2 cursor-pointer transition ${cls}`}
                                   >
                                     <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
-                                    {answered && isCorr && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
-                                    {answered && isSel && !isCorr && <XCircle className="w-3.5 h-3.5 text-rose-500 shrink-0" />}
+                                    {answered && isCorr && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />}
+                                    {answered && isSel && !isCorr && <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />}
                                   </button>
                                 );
                               })}
                             </div>
                             {answered && (
-                              <p className={`text-[11px] ${isRight ? 'text-emerald-700' : 'text-amber-800'}`}>
-                                {isRight ? '✓ 回答正确！' : '✕ 再巩固一下：'} {ann.miniPractice.explanation}
+                              <p className={`text-[11px] ${isRight ? 'text-emerald-800' : 'text-amber-900'}`}>
+                                {isRight ? '回答正确：' : '提示：'} {ann.miniPractice.explanation}
                               </p>
                             )}
                           </div>
@@ -1587,25 +1598,25 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                 </div>
               )}
 
-              {/* Bottom Prev/Next Continuous Reading Navigation (cross-chapter!) */}
+              {/* Bottom Prev/Next Continuous Reading Navigation */}
               {flatSections.length > 1 && (
-                <div className="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2.5">
+                <div className="px-4 sm:px-5 py-3 bg-white border-t border-stone-200/80 flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     disabled={!prevFlatItem}
                     onClick={() => jumpToFlatSection(prevFlatItem)}
-                    className="flex-1 min-w-0 max-w-[46%] flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:border-indigo-300 hover:bg-indigo-50/50 text-left disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                    className="flex-1 min-w-0 max-w-[46%] flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-left disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition"
                   >
-                    <ChevronLeft className="w-4 h-4 text-slate-500 shrink-0" />
+                    <ChevronLeft className="w-4 h-4 text-stone-400 shrink-0" />
                     <div className="min-w-0">
-                      <div className="text-[10.5px] font-semibold text-slate-400">上一节</div>
-                      <div className="text-xs font-bold text-slate-800 truncate">
+                      <div className="text-[10.5px] text-stone-400">上一节</div>
+                      <div className="text-xs font-medium text-stone-800 truncate">
                         {prevFlatItem ? prevFlatItem.sec.title : '已是第一节'}
                       </div>
                     </div>
                   </button>
 
-                  <span className="hidden sm:inline text-[11px] font-mono text-slate-400 shrink-0">
+                  <span className="hidden sm:inline text-[11px] font-mono text-stone-400 shrink-0 tabular-nums">
                     {activeFlatIdx >= 0 ? activeFlatIdx + 1 : 1} / {flatSections.length}
                   </span>
 
@@ -1613,43 +1624,43 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     type="button"
                     disabled={!nextFlatItem}
                     onClick={() => jumpToFlatSection(nextFlatItem)}
-                    className="flex-1 min-w-0 max-w-[46%] flex items-center justify-end gap-2 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100/70 text-right disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                    className="flex-1 min-w-0 max-w-[46%] flex items-center justify-end gap-2 px-3 py-2 rounded-lg border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-right disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition"
                   >
                     <div className="min-w-0">
-                      <div className="text-[10.5px] font-semibold text-indigo-500">下一节</div>
-                      <div className="text-xs font-bold text-indigo-900 truncate">
+                      <div className="text-[10.5px] text-stone-400">下一节</div>
+                      <div className="text-xs font-medium text-stone-900 truncate">
                         {nextFlatItem ? nextFlatItem.sec.title : '已是最后一节'}
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-stone-500 shrink-0" />
                   </button>
                 </div>
               )}
 
-              {/* Dynamic Anti-Hallucination Video Bridge for Current Real Section */}
-              <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs text-slate-600">
-                  <Video className="w-4 h-4 text-indigo-600" />
-                  <span>文字看不懂？防幻觉直达本节对应精讲视频：</span>
+              {/* Video Bridge for Current Section */}
+              <div className="px-4 sm:px-5 py-2.5 bg-[#FAF9F6] border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs text-stone-500">
+                  <Video className="w-3.5 h-3.5 text-stone-400" />
+                  <span>本节配套精讲视频</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <a
                     href={`https://search.bilibili.com/all?keyword=${videoKeyword}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 text-xs font-medium transition"
                   >
-                    去 B 站看本节精讲
-                    <ExternalLink className="w-3 h-3" />
+                    B 站搜索
+                    <ExternalLink className="w-3 h-3 text-stone-400" />
                   </a>
                   <a
                     href={`https://www.douyin.com/search/${videoKeyword}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 text-xs font-medium transition"
                   >
-                    去抖音搜速懂版
-                    <ExternalLink className="w-3 h-3" />
+                    抖音搜索
+                    <ExternalLink className="w-3 h-3 text-stone-400" />
                   </a>
                 </div>
               </div>
@@ -1663,11 +1674,11 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         <div
           data-modal-open="true"
           onClick={() => setZoomImg(null)}
-          className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
         >
-          <div className="relative max-w-5xl max-h-[90vh] bg-white rounded-2xl p-3 shadow-2xl">
-            <img src={zoomImg} alt="高清配图预览" className="max-h-[82vh] w-auto object-contain rounded-lg" />
-            <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+          <div className="relative max-w-5xl max-h-[90vh] bg-white rounded-xl p-3 shadow-2xl border border-stone-200">
+            <img src={zoomImg} alt="高清配图预览" className="max-h-[82vh] w-auto object-contain rounded" />
+            <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
               <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 提取自你的真实本地复习文档原图

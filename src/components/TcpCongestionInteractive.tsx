@@ -169,19 +169,19 @@ export const TcpCongestionInteractive: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-200/80 bg-white shadow-sm overflow-hidden">
+    <div className="rounded-xl border border-stone-200/90 bg-white overflow-hidden">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gradient-to-r from-indigo-50/80 via-white to-slate-50 border-b border-slate-200">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
-            <Sparkles className="w-4 h-4" />
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-stone-200/90">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-stone-900 text-white shrink-0">
+            <Sparkles className="w-3.5 h-3.5" />
           </span>
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">
-              交互式分步绘图演示：TCP 拥塞控制曲线（cwnd vs RTT）
+            <h4 className="text-sm font-semibold text-stone-900">
+              TCP 拥塞控制曲线分步绘图（cwnd vs RTT）
             </h4>
-            <p className="text-xs text-slate-500">
-              5 步手把手拆解期末 12 分必考画图大题，拒绝拐点越界与快恢复误归 1
+            <p className="text-xs text-stone-500">
+              慢开始、拥塞避免、超时与快恢复 5 步拆解
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export const TcpCongestionInteractive: React.FC = () => {
               setStep((s) => Math.max(1, s - 1));
             }}
             disabled={step <= 1}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             上一步
@@ -207,7 +207,7 @@ export const TcpCongestionInteractive: React.FC = () => {
               setStep((s) => Math.min(5, s + 1));
             }}
             disabled={step >= 5}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed transition cursor-pointer whitespace-nowrap shrink-0"
           >
             下一步
             <ChevronRight className="w-3.5 h-3.5" />
@@ -215,14 +215,14 @@ export const TcpCongestionInteractive: React.FC = () => {
           <button
             type="button"
             onClick={handleToggleAuto}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer whitespace-nowrap shrink-0 ${
               autoPlaying
-                ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                : 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100'
+                ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-100'
             }`}
           >
             {autoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            {autoPlaying ? '暂停演示' : '自动演示'}
+            {autoPlaying ? '暂停' : '自动演示'}
           </button>
           <button
             type="button"

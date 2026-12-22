@@ -123,26 +123,26 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
     <div
       data-modal-open="true"
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-stone-950/45 backdrop-blur-[2px] flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full max-w-xl bg-white rounded-xl border border-stone-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
       >
-        <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-5 h-5" />
+            <Sparkles className="w-4 h-4 text-stone-700 shrink-0" />
             <div>
-              <h3 className="text-sm sm:text-base font-bold">接入真实 AI 引擎（框选追问 · 大题批改 · 实时出题）</h3>
-              <p className="text-[11px] text-indigo-100">
-                支持本地 Ollama 离线大模型、Google Gemini API 或 DeepSeek / 通义千问等 OpenAI 兼容接口
+              <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">AI 模型设置</h3>
+              <p className="text-[11.5px] text-stone-500">
+                支持本地 Ollama、Gemini API 或 OpenAI 兼容接口（密钥仅存本地）
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
+            className="p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-200/60 cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -152,10 +152,10 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
           {/* Provider Selector */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { id: 'ollama' as AIProviderType, label: '本地 Ollama', sub: '零费用纯离线', icon: <Cpu className="w-4 h-4" /> },
-              { id: 'gemini' as AIProviderType, label: 'Google Gemini', sub: '官方 API Key', icon: <Sparkles className="w-4 h-4" /> },
-              { id: 'openai' as AIProviderType, label: 'DeepSeek / 千问', sub: 'OpenAI 兼容', icon: <Cloud className="w-4 h-4" /> },
-              { id: 'none' as AIProviderType, label: '仅离线模式', sub: '不调用模型', icon: <ShieldCheck className="w-4 h-4" /> },
+              { id: 'ollama' as AIProviderType, label: '本地 Ollama', sub: '离线直连', icon: <Cpu className="w-4 h-4" /> },
+              { id: 'gemini' as AIProviderType, label: 'Gemini', sub: '官方 Key', icon: <Sparkles className="w-4 h-4" /> },
+              { id: 'openai' as AIProviderType, label: 'DeepSeek/千问', sub: 'OpenAI 兼容', icon: <Cloud className="w-4 h-4" /> },
+              { id: 'none' as AIProviderType, label: '离线模式', sub: '不调用模型', icon: <ShieldCheck className="w-4 h-4" /> },
             ].map((item) => {
               const active = draft.provider === item.id;
               return (
@@ -163,17 +163,17 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectProvider(item.id)}
-                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                  className={`p-2.5 rounded-lg border text-left transition cursor-pointer ${
                     active
-                      ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-500/15 text-indigo-900'
-                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#FAF9F6] border-stone-900 text-stone-900'
+                      : 'bg-white border-stone-200 text-stone-600 hover:bg-[#FAF9F6]'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-semibold text-xs">
-                    <span className={active ? 'text-indigo-600' : 'text-slate-500'}>{item.icon}</span>
-                    {item.label}
+                    <span className={active ? 'text-stone-900' : 'text-stone-400'}>{item.icon}</span>
+                    <span className="truncate">{item.label}</span>
                   </div>
-                  <div className="text-[10.5px] text-slate-500 mt-1">{item.sub}</div>
+                  <div className="text-[10.5px] text-stone-500 mt-1">{item.sub}</div>
                 </button>
               );
             })}
@@ -181,37 +181,37 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
 
           {/* Provider Config Body */}
           {draft.provider === 'ollama' && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="p-4 rounded-lg bg-[#FAF9F6] border border-stone-200/90 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-800">本地 Ollama 服务（直连本机 11434 端口）</span>
+                <span className="text-xs font-semibold text-stone-800">本地 Ollama（11434 端口）</span>
                 <button
                   type="button"
                   onClick={handleScanOllama}
                   disabled={scanningOllama}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer disabled:opacity-50 transition"
                 >
                   {scanningOllama ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
-                  一键扫描本机模型
+                  扫描本机模型
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-600 mb-1">Ollama 服务地址</label>
+                  <label className="block text-[11px] font-medium text-stone-600 mb-1">服务地址</label>
                   <input
                     type="text"
                     value={draft.ollamaBaseUrl}
                     onChange={(e) => setDraft((p) => ({ ...p, ollamaBaseUrl: e.target.value }))}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-600 mb-1">本地模型名</label>
+                  <label className="block text-[11px] font-medium text-stone-600 mb-1">本地模型名</label>
                   <input
                     type="text"
                     value={draft.ollamaModel}
                     onChange={(e) => setDraft((p) => ({ ...p, ollamaModel: e.target.value }))}
-                    placeholder="如 qwen2.5:7b 或 qwen2.5:3b"
-                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                    placeholder="如 qwen2.5:7b"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                   />
                 </div>
               </div>
@@ -224,8 +224,8 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
                       onClick={() => setDraft((p) => ({ ...p, ollamaModel: m }))}
                       className={`px-2 py-0.5 rounded-md text-[11px] border cursor-pointer ${
                         draft.ollamaModel === m
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          ? 'bg-stone-900 text-white border-stone-900'
+                          : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
                       }`}
                     >
                       {m}
@@ -233,41 +233,40 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
                   ))}
                 </div>
               )}
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                首次在静态网页直连本地 Ollama：安装 <code className="bg-white px-1 rounded border border-slate-200">ollama.com</code> 后在终端以{' '}
-                <code className="bg-white px-1 rounded border border-slate-200">OLLAMA_ORIGINS=* ollama serve</code> 启动并拉取模型，即可在浏览器零费用离线提问。
+              <p className="text-[11px] text-stone-500 leading-relaxed">
+                终端以 <code className="bg-white px-1 rounded border border-stone-200">OLLAMA_ORIGINS=* ollama serve</code> 启动即可在静态网页直连本地模型。
               </p>
             </div>
           )}
 
           {draft.provider === 'gemini' && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <KeyRound className="w-4 h-4 text-indigo-600" />
-                Google Gemini 官方 API 配置
+            <div className="p-4 rounded-lg bg-[#FAF9F6] border border-stone-200/90 space-y-3">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-800">
+                <KeyRound className="w-3.5 h-3.5 text-stone-500" />
+                Google Gemini API 配置
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">Gemini API Key（仅存本地浏览器）</label>
+                <label className="block text-[11px] font-medium text-stone-600 mb-1">API Key（仅存本地浏览器）</label>
                 <input
                   type="password"
                   value={draft.geminiApiKey}
                   onChange={(e) => setDraft((p) => ({ ...p, geminiApiKey: e.target.value }))}
                   placeholder="AIzaSy..."
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">模型版本</label>
+                <label className="block text-[11px] font-medium text-stone-600 mb-1">模型版本</label>
                 <div className="flex flex-wrap gap-1.5">
                   {['gemini-2.5-flash', 'gemini-2.5-pro'].map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setDraft((p) => ({ ...p, geminiModel: m }))}
-                      className={`px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-xs border cursor-pointer transition ${
                         draft.geminiModel === m
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          ? 'bg-stone-900 text-white border-stone-900'
+                          : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
                       }`}
                     >
                       {m}
@@ -279,9 +278,9 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
           )}
 
           {draft.provider === 'openai' && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="p-4 rounded-lg bg-[#FAF9F6] border border-stone-200/90 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-800">OpenAI 兼容接口（国内直连推荐）</span>
+                <span className="text-xs font-semibold text-stone-800">OpenAI 兼容接口</span>
                 <div className="flex flex-wrap gap-1">
                   {[
                     { label: 'DeepSeek', url: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
@@ -298,62 +297,62 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
                           openaiModel: p.model,
                         }))
                       }
-                      className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-indigo-700 hover:bg-indigo-50 cursor-pointer"
+                      className="px-2 py-0.5 rounded-md bg-white border border-stone-200 text-[11px] text-stone-700 hover:bg-stone-100 cursor-pointer transition"
                     >
-                      填 {p.label}
+                      {p.label}
                     </button>
                   ))}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-600 mb-1">Base URL</label>
+                  <label className="block text-[11px] font-medium text-stone-600 mb-1">Base URL</label>
                   <input
                     type="text"
                     value={draft.openaiBaseUrl}
                     onChange={(e) => setDraft((p) => ({ ...p, openaiBaseUrl: e.target.value }))}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-600 mb-1">模型名</label>
+                  <label className="block text-[11px] font-medium text-stone-600 mb-1">模型名</label>
                   <input
                     type="text"
                     value={draft.openaiModel}
                     onChange={(e) => setDraft((p) => ({ ...p, openaiModel: e.target.value }))}
-                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">API Key（仅存本地浏览器）</label>
+                <label className="block text-[11px] font-medium text-stone-600 mb-1">API Key（仅存本地浏览器）</label>
                 <input
                   type="password"
                   value={draft.openaiApiKey}
                   onChange={(e) => setDraft((p) => ({ ...p, openaiApiKey: e.target.value }))}
                   placeholder="sk-..."
-                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                  className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono focus:outline-none focus:border-stone-500"
                 />
               </div>
             </div>
           )}
 
           {draft.provider === 'none' && (
-            <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-              当前处于纯离线原文摘录模式：框选追问将精准截取你框选的原文片段并保存为持久化批注，不发起任何外部请求。需要真大模型实时回答或 AI 批改大题时，可随时切换上方「本地 Ollama / Gemini / DeepSeek」。
+            <div className="border-l-2 border-amber-500 bg-amber-50/60 rounded-r-lg p-3.5 text-xs text-stone-800 leading-relaxed">
+              当前处于离线原文摘录模式：框选追问将保存原文片段为本地批注，不发起外部请求。需要大模型实时回答或大题批改时，可随时切换上方接口。
             </div>
           )}
 
           {testResult && (
             <div
-              className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+              className={`p-3 rounded-lg border text-xs flex items-start gap-2 ${
                 testResult.ok
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                  : 'bg-rose-50 border-rose-200 text-rose-800'
+                  ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                  : 'bg-rose-50/70 border-rose-200 text-rose-900'
               }`}
             >
               {testResult.ok ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
               ) : (
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
               )}
@@ -362,30 +361,30 @@ export const AISettingsModal: React.FC<AISettingsModalProps> = ({
           )}
         </div>
 
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <div className="px-5 py-3.5 bg-[#FAF9F6] border-t border-stone-200 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleTest}
             disabled={testing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-stone-100 text-xs font-medium text-stone-700 cursor-pointer disabled:opacity-50 transition"
           >
-            {testing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-indigo-600" />}
+            {testing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-stone-500" />}
             测试连接
           </button>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-200/70 cursor-pointer"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-stone-600 hover:bg-stone-200/70 cursor-pointer transition"
             >
               取消
             </button>
             <button
               type="button"
               onClick={handleConfirmSave}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-xs"
+              className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
             >
-              保存并生效
+              保存设置
             </button>
           </div>
         </div>

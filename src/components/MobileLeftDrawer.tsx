@@ -9,11 +9,6 @@ export interface MobileLeftDrawerProps {
   children: React.ReactNode;
 }
 
-/**
- * Unified mobile/tablet (< lg) off-canvas drawer sliding in smoothly from the left.
- * Keeps desktop (>= 1024px) completely untouched while giving mobile users instant
- * multi-level index access without scrolling past tall TOC / doc-picker stacks.
- */
 export const MobileLeftDrawer: React.FC<MobileLeftDrawerProps> = ({
   open,
   onClose,
@@ -43,33 +38,31 @@ export const MobileLeftDrawer: React.FC<MobileLeftDrawerProps> = ({
       }`}
       aria-hidden={!open}
     >
-      {/* Dimmed backdrop */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]"
+        className="absolute inset-0 bg-stone-950/35 backdrop-blur-[1px]"
       />
 
-      {/* Slide-out left panel */}
       <div
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative z-10 w-[86vw] max-w-sm bg-white h-full shadow-2xl flex flex-col transition-transform duration-250 ease-out ${
+        className={`relative z-10 w-[86vw] max-w-sm bg-white h-full shadow-2xl border-r border-stone-200 flex flex-col transition-transform duration-250 ease-out ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/90 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <div className="text-sm font-bold text-slate-900 truncate">{title}</div>
+            <div className="text-sm font-semibold text-stone-900 truncate">{title}</div>
             {subtitle && (
-              <div className="text-[11px] text-slate-500 truncate mt-0.5">{subtitle}</div>
+              <div className="text-[11px] text-stone-500 truncate mt-0.5 tabular-nums">{subtitle}</div>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 cursor-pointer shrink-0 transition"
             aria-label="关闭目录抽屉"
           >
             <X className="w-4 h-4" />
@@ -87,10 +80,6 @@ export interface MobileFloatingMenuButtonProps {
   badge?: string | number;
 }
 
-/**
- * Intentionally no-op: MobileSlimTriggerBar is now sticky right below the header,
- * giving 1-thumb drawer access at any scroll depth with zero content/button occlusion.
- */
 export const MobileFloatingMenuButton: React.FC<MobileFloatingMenuButtonProps> = () => null;
 
 export interface MobileSlimTriggerBarProps {
@@ -100,27 +89,23 @@ export interface MobileSlimTriggerBarProps {
   extraRight?: React.ReactNode;
 }
 
-/**
- * Sticky ~42px single-line top breadcrumb + drawer trigger shown ONLY on mobile (< lg),
- * replacing tall stacked sidebars AND eliminating bottom-corner floating button occlusion.
- */
 export const MobileSlimTriggerBar: React.FC<MobileSlimTriggerBarProps> = ({
   currentLabel,
   buttonLabel,
   onOpen,
   extraRight,
 }) => (
-  <div className="lg:hidden sticky top-[88px] z-20 flex items-center justify-between gap-2 bg-white/95 backdrop-blur rounded-xl border border-slate-200 px-3 py-2 shadow-sm">
+  <div className="lg:hidden sticky top-[88px] z-20 flex items-center justify-between gap-2 bg-white/95 backdrop-blur rounded-xl border border-stone-200/90 px-3 py-2 shadow-[0_1px_2px_rgba(24,24,27,0.04)]">
     <div className="flex items-center gap-2 min-w-0 flex-1">
       <button
         type="button"
         onClick={onOpen}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow-2xs shrink-0 whitespace-nowrap cursor-pointer active:scale-95 transition"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer active:scale-95 transition"
       >
         <Menu className="w-3.5 h-3.5" />
         <span>{buttonLabel}</span>
       </button>
-      <span className="text-xs font-semibold text-slate-700 truncate">{currentLabel}</span>
+      <span className="text-xs font-medium text-stone-700 truncate">{currentLabel}</span>
     </div>
     {extraRight}
   </div>

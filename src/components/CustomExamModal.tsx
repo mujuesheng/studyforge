@@ -223,59 +223,59 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   return (
     <div
       data-modal-open="true"
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-50 bg-stone-950/45 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="px-5 py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Rocket className="w-4 h-4" />
-            <div>
-              <h3 className="text-sm sm:text-base font-bold">自定义沉浸式刷题检验</h3>
-              <p className="text-[11px] text-indigo-100">
-                独立检验不污染日常进度 · 自动折算百分制 · 错题自动入错题本 · 支持刷一半暂停续刷
+        {/* Clean Editorial Header — Zero Gradient */}
+        <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Rocket className="w-4 h-4 text-stone-700 shrink-0" />
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">自定义模拟检验</h3>
+              <p className="text-[11.5px] text-stone-500">
+                独立场次 · 百分制折算 · 支持暂停续刷
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer"
+            className="p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-200/60 cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* Resume Paused Session Shortcut */}
           {pausedSession && !pausedSession.finished && (
-            <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs text-amber-950">
-                <span className="font-bold">检测到未完成的暂停场次：</span>
+            <div className="border-l-2 border-amber-500 bg-amber-50/60 rounded-r-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs text-stone-800">
+                <span className="font-semibold">有未完成场次：</span>
                 <span>{pausedSession.title}</span>
-                <span className="ml-1.5 text-amber-700 font-semibold">
-                  （当前第 {pausedSession.currentIndex + 1} / {pausedSession.questionIds.length} 题）
+                <span className="ml-1.5 text-stone-500 tabular-nums">
+                  ({pausedSession.currentIndex + 1}/{pausedSession.questionIds.length})
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onResumePaused}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
               >
                 <Play className="w-3.5 h-3.5" />
-                直接接着上次刷
+                继续上次检验
               </button>
             </div>
           )}
 
           {/* 1. 学科范围 */}
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">1. 选择学科（可跨学科多选）</div>
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-stone-700">1. 选择学科（可多选）</div>
             <div className="flex flex-wrap gap-2">
               {COURSE_OPTIONS.map((c) => {
                 const active = selectedCourses.includes(c.id);
@@ -284,10 +284,10 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                     key={c.id}
                     type="button"
                     onClick={() => toggleCourse(c.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                       active
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-stone-900 text-white border-stone-900'
+                        : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
                     {c.name}
@@ -303,32 +303,32 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                   setSelectedChapters([]);
                   setSelectedTypes([]);
                 }}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer tabular-nums ${
                   onlyWrongBook
-                    ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                    ? 'bg-rose-700 text-white border-rose-700'
+                    : 'bg-rose-50/70 text-rose-800 border-rose-200/80 hover:bg-rose-100/70'
                 }`}
               >
                 <Flame className="w-3.5 h-3.5" />
-                仅刷错题本（{wrongCountInCourses} 题）
+                仅刷错题本（{wrongCountInCourses}）
               </button>
             </div>
           </div>
 
           {/* 2. 来源范围 */}
           {availableSources.length > 0 && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700">
-                  2. 按题目来源筛选（不选默认全部来源）
+                <span className="text-xs font-semibold text-stone-700">
+                  2. 题目来源（不选默认全部）
                 </span>
                 {selectedSources.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setSelectedSources([])}
-                    className="text-[11px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-[11px] text-stone-500 hover:text-stone-900 cursor-pointer"
                   >
-                    重置全部来源
+                    重置
                   </button>
                 )}
               </div>
@@ -340,13 +340,13 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                       key={s.tag}
                       type="button"
                       onClick={() => toggleSource(s.tag)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer tabular-nums ${
                         active
-                          ? 'bg-indigo-50 text-indigo-800 border-indigo-400 font-bold'
-                          : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'
+                          ? 'bg-stone-900 text-white border-stone-900'
+                          : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                       }`}
                     >
-                      {s.tag} <span className="opacity-70">({s.count})</span>
+                      {s.tag} <span className="opacity-65">({s.count})</span>
                     </button>
                   );
                 })}
@@ -355,35 +355,35 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
           )}
 
           {/* 3. 章节多选 */}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                <CheckSquare className="w-3.5 h-3.5 text-indigo-600" />
-                3. 自选章节范围（不选默认全部章节，已选 {selectedChapters.length} 个）
+              <span className="text-xs font-semibold text-stone-700 flex items-center gap-1.5 tabular-nums">
+                <CheckSquare className="w-3.5 h-3.5 text-stone-400" />
+                3. 章节范围（已选 {selectedChapters.length} 个）
               </span>
               <div className="flex items-center gap-2.5 text-[11px] shrink-0">
                 <button
                   type="button"
                   onClick={() => setSelectedChapters(availableChapters.map((c) => c.name))}
-                  className="text-indigo-600 hover:underline cursor-pointer whitespace-nowrap shrink-0 font-semibold"
+                  className="text-stone-700 hover:text-stone-950 cursor-pointer whitespace-nowrap shrink-0 font-medium"
                 >
                   全选
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedChapters([])}
-                  className="text-slate-500 hover:underline cursor-pointer whitespace-nowrap shrink-0 font-semibold"
+                  className="text-stone-400 hover:text-stone-700 cursor-pointer whitespace-nowrap shrink-0 font-medium"
                 >
                   清空
                 </button>
               </div>
             </div>
             {availableChapters.length === 0 ? (
-              <div className="text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-200 p-3 text-center">
-                当前条件下暂无可选章节（如选择了“仅刷错题本”，请先在刷题中积累错题）
+              <div className="text-xs text-stone-400 bg-[#FAF9F6] rounded-lg border border-stone-200 p-3 text-center">
+                当前条件下暂无可选章节
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto p-2 rounded-lg bg-[#FAF9F6] border border-stone-200/90">
                 {availableChapters.map((ch) => {
                   const checked = selectedChapters.includes(ch.name);
                   return (
@@ -391,14 +391,14 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                       key={ch.name}
                       type="button"
                       onClick={() => toggleChapter(ch.name)}
-                      className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs border text-left transition cursor-pointer ${
+                      className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-xs border text-left transition cursor-pointer ${
                         checked
-                          ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+                          ? 'bg-stone-900 text-white border-stone-900 font-medium'
+                          : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
                       }`}
                     >
                       <span className="truncate">{ch.name}</span>
-                      <span className={`text-[10.5px] shrink-0 ${checked ? 'text-indigo-100' : 'text-slate-400'}`}>
+                      <span className={`text-[10.5px] shrink-0 tabular-nums ${checked ? 'text-stone-300' : 'text-stone-400'}`}>
                         {ch.count}题
                       </span>
                     </button>
@@ -410,8 +410,8 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
 
           {/* 4. 题型 & 排序 & 抽题量 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <div className="text-xs font-bold text-slate-700">4. 题型过滤（不选默认全题型）</div>
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-stone-700">4. 题型过滤</div>
               <div className="flex flex-wrap gap-1.5">
                 {availableTypes.map((t) => {
                   const active = selectedTypes.includes(t.type);
@@ -420,10 +420,10 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                       key={t.type}
                       type="button"
                       onClick={() => toggleType(t.type)}
-                      className={`px-2.5 py-1 rounded-lg text-xs border transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs border transition cursor-pointer tabular-nums ${
                         active
-                          ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
-                          : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'
+                          ? 'bg-stone-900 text-white border-stone-900 font-medium'
+                          : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                       }`}
                     >
                       {t.type} ({t.count})
@@ -433,47 +433,47 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="text-xs font-bold text-slate-700">5. 出题顺序与题量</div>
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-stone-700">5. 顺序与题量</div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setOrderMode('sequential')}
-                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     orderMode === 'sequential'
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'bg-white text-slate-700 border-slate-200'
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   }`}
                 >
                   <ListOrdered className="w-3.5 h-3.5" />
-                  顺序刷题
+                  顺序
                 </button>
                 <button
                   type="button"
                   onClick={() => setOrderMode('shuffle')}
-                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     orderMode === 'shuffle'
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'bg-white text-slate-700 border-slate-200'
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   }`}
                 >
                   <Shuffle className="w-3.5 h-3.5" />
-                  完全打乱
+                  打乱
                 </button>
               </div>
-              <div className="flex flex-wrap gap-1 pt-1">
+              <div className="flex flex-wrap gap-1 pt-0.5">
                 {[0, 10, 20, 30, 50].map((n) => (
                   <button
                     key={n}
                     type="button"
                     onClick={() => setLimitCount(n)}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border cursor-pointer tabular-nums transition ${
                       limitCount === n
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-stone-900 text-white border-stone-900'
+                        : 'bg-[#FAF9F6] text-stone-600 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
-                    {n === 0 ? '全量刷完' : `抽 ${n} 题`}
+                    {n === 0 ? '全部' : `${n} 题`}
                   </button>
                 ))}
               </div>
@@ -482,12 +482,12 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-slate-700">
-            共命中 <strong className="text-indigo-700 text-sm">{finalCount}</strong> 题
+        <div className="px-5 py-3.5 bg-[#FAF9F6] border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-stone-600 tabular-nums">
+            共 <strong className="text-stone-900 text-sm">{finalCount}</strong> 题
             {finalCount > 0 && (
-              <span className="ml-2 text-slate-500">
-                （满分自动折算 <strong>100 分</strong>，每题约 <strong>{perQuestionScore} 分</strong>）
+              <span className="ml-2 text-stone-400">
+                满分 100 分，每题约 {perQuestionScore} 分
               </span>
             )}
           </div>
@@ -495,7 +495,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600 hover:bg-stone-100 cursor-pointer transition"
             >
               取消
             </button>
@@ -503,10 +503,9 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
               type="button"
               disabled={finalCount <= 0}
               onClick={handleLaunch}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-stone-900 hover:bg-stone-800 text-white disabled:opacity-40 cursor-pointer tabular-nums transition"
             >
-              <Rocket className="w-3.5 h-3.5" />
-              开始沉浸式检验（{finalCount} 题）
+              开始检验（{finalCount} 题）
             </button>
           </div>
         </div>

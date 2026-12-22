@@ -679,14 +679,14 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`跨全套 ${decks.length} 份原版课件秒搜关键字…`}
-              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white"
+              placeholder={`跨全套 ${decks.length} 份课件搜索关键字…`}
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-[#FAF9F6] border border-stone-200 rounded-lg focus:outline-none focus:border-stone-500 focus:bg-white transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -709,24 +709,24 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                   setOnlyWithImages(false);
                   setViewMode(IS_LOCAL_DEV && dk.ext === 'pdf' && imgCount === 0 ? 'pdf' : 'parsed');
                 }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                   active
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300'
+                    ? 'bg-stone-900 text-white border-stone-900'
+                    : 'bg-[#FAF9F6] text-stone-700 border-stone-200/80 hover:border-stone-400'
                 }`}
               >
                 <span>{dk.fileName.replace(/\.(pptx|pdf)$/i, '')}</span>
-                <span className={`ml-1.5 text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                <span className={`ml-1.5 text-[10.5px] tabular-nums ${active ? 'text-stone-300' : 'text-stone-400'}`}>
                   {dk.pageCount}页
                 </span>
                 {imgCount > 0 && (
                   <span
-                    className={`ml-1 inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full text-[9.5px] font-bold ${
-                      active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    className={`ml-1 inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[9.5px] font-medium tabular-nums ${
+                      active ? 'bg-white/15 text-stone-200' : 'bg-emerald-50/80 text-emerald-800 border border-emerald-200/70'
                     }`}
                   >
                     <ImageIcon className="w-2.5 h-2.5" />
-                    {imgCount}图
+                    {imgCount}
                   </span>
                 )}
               </button>
@@ -736,12 +736,12 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
 
         {/* Cross-Deck Search Hits */}
         {searchQuery.trim() && (
-          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-1.5 max-h-48 overflow-y-auto">
-            <div className="text-xs font-semibold text-amber-900">
-              跨全套原版课件命中 {searchHits.length} 页（点击直达该页）：
+          <div className="bg-amber-50/60 border border-amber-200/80 rounded-lg p-2.5 space-y-1.5 max-h-48 overflow-y-auto">
+            <div className="text-xs font-medium text-amber-950 tabular-nums">
+              跨课件命中 {searchHits.length} 页
             </div>
             {searchHits.length === 0 ? (
-              <div className="text-xs text-slate-500">未找到匹配页，可尝试精简关键词。</div>
+              <div className="text-xs text-stone-500">未找到匹配页，可尝试精简关键词。</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                 {searchHits.map((h, i) => (
@@ -752,12 +752,12 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       setActiveDeckId(h.deck.id);
                       setCurrentPage(h.slide.page);
                     }}
-                    className="text-left p-2 rounded-lg bg-white border border-amber-200 hover:border-indigo-400 transition cursor-pointer"
+                    className="text-left p-2 rounded-lg bg-white border border-stone-200 hover:border-stone-500 transition cursor-pointer"
                   >
-                    <div className="text-[11px] font-semibold text-indigo-700 truncate">
+                    <div className="text-[11px] font-semibold text-stone-900 truncate tabular-nums">
                       {h.deck.fileName.replace(/\.(pptx|pdf)$/i, '')} · P{h.slide.page}
                     </div>
-                    <div className="text-[10.5px] text-slate-600 truncate mt-0.5">{cleanPua(h.slide.title)}</div>
+                    <div className="text-[10.5px] text-stone-500 truncate mt-0.5">{cleanPua(h.slide.title)}</div>
                   </button>
                 ))}
               </div>
@@ -767,15 +767,15 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
       </div>
 
       {/* Active Deck Viewer */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
         {/* Viewer Toolbar */}
-        <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F6] border-b border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
-            <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+            <FileText className="w-4 h-4 text-stone-500 shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold text-stone-900 truncate">
               {activeDeck.fileName}
             </span>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold shrink-0">
+            <span className="text-[11px] px-2 py-0.5 rounded bg-stone-200/70 text-stone-700 font-mono font-medium shrink-0 tabular-nums">
               P{currentPage} / {activeDeck.pageCount}
             </span>
           </div>
@@ -784,10 +784,10 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
             <button
               type="button"
               onClick={() => onJumpToRealGuide(activeDeck.chapter)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 cursor-pointer transition"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              对照本课精讲宝典
+              <BookOpen className="w-3.5 h-3.5 text-stone-500" />
+              对照精讲宝典
             </button>
           </div>
         </div>
@@ -796,7 +796,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
         {IS_LOCAL_DEV && activeDeck.ext === 'pdf' && viewMode === 'pdf' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Native PDF Embed */}
-            <div className="lg:col-span-8 bg-slate-800">
+            <div className="lg:col-span-8 bg-stone-800">
               <iframe
                 key={`${activeDeck.id}-${currentPage}`}
                 src={`${activeDeck.webUrl}#page=${currentPage}`}
@@ -805,9 +805,9 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
               />
             </div>
             {/* Right Page Jump & Quick Q&A Rail */}
-            <div className="lg:col-span-4 border-l border-slate-200 flex flex-col max-h-[600px]">
-              <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
-                逐页索引（点击左侧 PDF 自动跳页）
+            <div className="lg:col-span-4 border-l border-stone-200 flex flex-col max-h-[600px]">
+              <div className="px-3 py-2 bg-[#FAF9F6] border-b border-stone-200 text-xs font-semibold text-stone-700">
+                逐页索引
               </div>
               <div ref={slideListRef} className="flex-1 overflow-y-auto p-2 space-y-1">
                 {activeDeck.slides.map((sl) => (
@@ -815,20 +815,20 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     key={sl.page}
                     type="button"
                     onClick={() => setCurrentPage(sl.page)}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-md text-xs transition cursor-pointer ${
                       sl.page === currentPage
-                        ? 'bg-indigo-600 text-white font-semibold'
-                        : 'text-slate-600 hover:bg-slate-100'
+                        ? 'bg-stone-900 text-white font-medium'
+                        : 'text-stone-600 hover:bg-stone-100'
                     }`}
                   >
-                    <span className="font-mono mr-1.5 opacity-75">P{sl.page}</span>
+                    <span className="font-mono mr-1.5 opacity-70 tabular-nums">P{sl.page}</span>
                     <span className="line-clamp-1">{sl.title}</span>
                   </button>
                 ))}
               </div>
-              <div className="p-3 bg-amber-50/60 border-t border-amber-200 space-y-2">
-                <div className="text-[11px] font-semibold text-amber-900">
-                  对当前页 P{currentPage} 有疑问？一键钉为批注：
+              <div className="p-3 bg-[#FAF9F6] border-t border-stone-200 space-y-2">
+                <div className="text-[11px] font-medium text-stone-700 tabular-nums">
+                  对 P{currentPage} 记一条批注
                 </div>
                 <div className="flex gap-1.5">
                   <input
@@ -836,36 +836,36 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     value={quickQuestion}
                     onChange={(e) => setQuickQuestion(e.target.value)}
                     placeholder="输入追问…"
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-xs focus:outline-none focus:border-stone-500"
                   />
                   <button
                     type="button"
                     onClick={handlePinSlideQuestion}
-                    className="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold cursor-pointer shrink-0"
+                    className="px-2.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium cursor-pointer shrink-0"
                   >
-                    钉批注
+                    保存
                   </button>
                 </div>
               </div>
             </div>
           </div>
         ) : (
-          /* Parsed Slide-by-Slide Viewer (Ideal for .pptx like Computer Networks 7 decks!) */
+          /* Parsed Slide-by-Slide Viewer */
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Desktop Left Page Strip (mobile uses left slide-out drawer above) */}
-            <aside className="hidden lg:flex lg:col-span-4 border-r border-slate-200 max-h-[640px] flex-col bg-slate-50/40">
+            {/* Desktop Left Page Strip */}
+            <aside className="hidden lg:flex lg:col-span-4 border-r border-stone-200/90 max-h-[640px] flex-col bg-[#FAF9F6]/50">
               {activeDeckImageCount > 0 && (
-                <div className="px-2.5 py-2 border-b border-slate-200 bg-white flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-slate-600">
-                    本课件含 <strong className="text-emerald-700">{activeDeckImageCount}</strong> 页例题原图
+                <div className="px-2.5 py-2 border-b border-stone-200/80 bg-white flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium text-stone-500 tabular-nums">
+                    含 <strong className="text-stone-800">{activeDeckImageCount}</strong> 页原图
                   </span>
                   <button
                     type="button"
                     onClick={() => setOnlyWithImages((v) => !v)}
-                    className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border transition cursor-pointer ${
                       onlyWithImages
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                        ? 'bg-stone-900 text-white border-stone-900'
+                        : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
                     {onlyWithImages ? '显示全部页' : '只看原图页'}
@@ -882,17 +882,17 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       ref={active ? activeSlideBtnRef : undefined}
                       type="button"
                       onClick={() => setCurrentPage(sl.page)}
-                      className={`w-full text-left px-2.5 py-2 rounded-xl text-xs transition cursor-pointer border ${
+                      className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition cursor-pointer border ${
                         active
-                          ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-xs'
-                          : 'bg-white text-slate-700 border-slate-100 hover:border-indigo-200'
+                          ? 'bg-stone-900 text-white border-stone-900 font-medium'
+                          : 'bg-white text-stone-700 border-stone-200/60 hover:border-stone-300'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
-                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
-                              active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded shrink-0 tabular-nums ${
+                              active ? 'bg-white/15 text-stone-200' : 'bg-stone-100 text-stone-500'
                             }`}
                           >
                             P{sl.page}
@@ -901,10 +901,10 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                         </div>
                         {sl.imgUrl && (
                           <span
-                            className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold shrink-0 ${
-                              active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                            className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-medium shrink-0 ${
+                              active ? 'bg-white/15 text-stone-200' : 'bg-emerald-50/80 text-emerald-800'
                             }`}
-                            title="本页含老师原版课件高清图"
+                            title="本页含原版课件高清图"
                           >
                             <ImageIcon className="w-2.5 h-2.5" />
                             原图
@@ -921,17 +921,17 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
             <div className="lg:col-span-8 p-5 flex flex-col justify-between gap-4 min-h-[640px]">
               {currentSlide && (
                 <div className="space-y-4">
-                  {/* Slide Canvas Frame */}
-                  <div className="rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-white via-slate-50/50 to-indigo-50/40 p-5 shadow-xs space-y-3 min-h-[260px]">
+                  {/* Slide Canvas Frame — Clean Paper Frame, Zero Gradient */}
+                  <div className="rounded-xl border border-stone-200/90 bg-white p-5 space-y-3.5 min-h-[260px]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap min-w-0">
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-600 text-white whitespace-nowrap">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-stone-900 text-white whitespace-nowrap tabular-nums">
                           {activeDeck.chapter} · 第 {currentSlide.page} 页
                         </span>
                         {currentSlide.imgUrl && (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1 whitespace-nowrap">
+                          <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50/70 text-emerald-800 border border-emerald-200/80 inline-flex items-center gap-1 whitespace-nowrap">
                             <ImageIcon className="w-3 h-3" />
-                            {isTextbookDeck ? '原版教材高清扫描页' : '老师原版课件高清图'}
+                            {isTextbookDeck ? '原版教材扫描页' : '原版课件高清图'}
                           </span>
                         )}
                       </div>
@@ -940,7 +940,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           type="button"
                           disabled={!canGoPrev}
                           onClick={handlePrevSlide}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs font-medium disabled:opacity-35 cursor-pointer whitespace-nowrap shrink-0 transition"
                         >
                           <ChevronLeft className="w-3.5 h-3.5" />
                           上一页
@@ -949,7 +949,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           type="button"
                           disabled={!canGoNext}
                           onClick={handleNextSlide}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-900 text-white hover:bg-stone-800 text-xs font-medium disabled:opacity-35 cursor-pointer whitespace-nowrap shrink-0 transition"
                         >
                           下一页
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -957,11 +957,11 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       </div>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 break-words [overflow-wrap:anywhere]">
+                    <h3 className="text-base sm:text-lg font-semibold text-stone-900 break-words [overflow-wrap:anywhere]">
                       {cleanPua(currentSlide.title) || `${activeDeck.chapter} 第 ${currentSlide.page} 页`}
                     </h3>
 
-                    {/* Soft-amber spotlight locator banner (includes inline highlighted excerpt above fold on image slides!) */}
+                    {/* Soft-amber spotlight locator banner */}
                     {slideSpotlight &&
                       slideSpotlight.deckId === activeDeck.id &&
                       slideSpotlight.page === currentSlide.page && (() => {
@@ -971,15 +971,15 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                         return (
                           <div
                             data-slide-banner-spotlight="true"
-                            className="rounded-xl border-2 border-amber-300 bg-amber-50/95 px-3.5 py-2.5 space-y-1.5 shadow-2xs ring-2 ring-amber-200/50"
+                            className="rounded-xl border-2 border-amber-300 bg-amber-50/90 px-3.5 py-2.5 space-y-1.5 ring-2 ring-amber-200/50"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                                <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
-                                  🎯 题目定位课件原文
+                                <span className="px-2 py-0.5 rounded bg-amber-300/90 text-amber-950 text-[10.5px] font-semibold shrink-0">
+                                  题目定位课件原文
                                 </span>
                                 {slideSpotlight.questionLabel && (
-                                  <span className="text-xs font-semibold text-amber-900 truncate">
+                                  <span className="text-xs font-medium text-amber-900 truncate">
                                     {slideSpotlight.questionLabel}
                                   </span>
                                 )}
@@ -994,23 +994,22 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                                         block: 'center',
                                       })
                                     }
-                                    className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300/80 px-2 py-0.5 rounded-md cursor-pointer"
+                                    className="text-[11px] font-medium text-amber-950 bg-amber-200/80 hover:bg-amber-300/80 px-2 py-0.5 rounded cursor-pointer"
                                   >
-                                    看下方完整提纲 ↓
+                                    看下方提纲 ↓
                                   </button>
                                 )}
                                 <button
                                   type="button"
                                   onClick={() => setSlideSpotlight(null)}
-                                  className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer"
+                                  className="text-[11px] font-medium text-amber-800 hover:text-amber-950 underline cursor-pointer"
                                 >
                                   关闭标注
                                 </button>
                               </div>
                             </div>
-                            {/* On HD-image slides, show the exact highlighted slide excerpt right here above the fold! */}
                             {currentSlide.imgUrl && matchedSnippets.length > 0 && (
-                              <div className="pt-1 border-t border-amber-200/80 space-y-1 text-xs text-slate-900 font-medium leading-relaxed">
+                              <div className="pt-1 border-t border-amber-200/80 space-y-1 text-xs text-stone-900 font-medium leading-relaxed">
                                 {matchedSnippets.map((txt, si) => (
                                   <div key={si} className="flex items-start gap-1.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
@@ -1025,28 +1024,27 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                         );
                       })()}
 
-                    {/* Original Teacher PDF Slide Image (if rendered) */}
+                    {/* Original Teacher PDF Slide Image */}
                     {currentSlide.imgUrl && (
                       <div className="space-y-1.5">
                         <div
                           onClick={() => setLightboxOpen(true)}
-                          className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm cursor-zoom-in min-h-[260px] sm:min-h-[420px] flex items-center justify-center"
+                          className="group relative rounded-lg overflow-hidden border border-stone-200 bg-[#FAF9F6] cursor-zoom-in min-h-[260px] sm:min-h-[420px] flex items-center justify-center"
                         >
                           <img
                             src={assetUrl(currentSlide.imgUrl)}
                             alt={`${activeDeck.fileName} 第 ${currentSlide.page} 页`}
                             className="w-full h-auto block"
                           />
-                          <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold group-hover:bg-indigo-600 transition">
+                          <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-900/75 text-white text-[11px] font-medium group-hover:bg-stone-900 transition">
                             <ZoomIn className="w-3.5 h-3.5" />
-                            点击放大全屏看细节
+                            点击全屏放大
                           </div>
                         </div>
                       </div>
                     )}
 
                     {(() => {
-                      // Preserve original line index so exact pptLineIndices map 1-to-1 with currentSlide.lines!
                       const indexedLines = currentSlide.lines
                         .map((raw, origIdx) => ({ origIdx, text: cleanPua(raw) }))
                         .filter((item) => Boolean(item.text));
@@ -1083,19 +1081,19 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                                 <div
                                   ref={isPrimary ? slideSpotlightRef : undefined}
                                   data-slide-spotlight={isPrimary ? 'true' : undefined}
-                                  className="rounded-xl border-2 border-amber-300 bg-amber-50/95 px-3.5 py-2.5 shadow-xs ring-2 ring-amber-200/60 space-y-1.5 my-1"
+                                  className="rounded-xl border-2 border-amber-300 bg-amber-50/90 px-3.5 py-2.5 ring-2 ring-amber-200/50 space-y-1.5 my-1"
                                 >
                                   {isPrimary && (
-                                    <div className="text-[10.5px] font-black text-amber-900 flex items-center gap-1.5 pb-1 border-b border-amber-200/80">
+                                    <div className="text-[10.5px] font-semibold text-amber-900 flex items-center gap-1.5 pb-1 border-b border-amber-200/80">
                                       <span className="px-1.5 py-0.5 rounded bg-amber-300/90 text-amber-950">
-                                        🎯 题目对应课件原文要点
+                                        题目对应课件要点
                                       </span>
                                     </div>
                                   )}
                                   {group.map((g) => (
                                     <div
                                       key={g.origIdx}
-                                      className="flex items-start gap-2 text-slate-900 font-medium"
+                                      className="flex items-start gap-2 text-stone-900 font-medium"
                                     >
                                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                                       <span>
@@ -1110,7 +1108,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                             const item = indexedLines[idx];
                             outNodes.push(
                               <li key={item.origIdx} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-stone-400 mt-2 shrink-0" />
                                 <span>{item.text}</span>
                               </li>
                             );
@@ -1118,13 +1116,13 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           }
                         }
                         return (
-                          <div className={currentSlide.imgUrl ? 'pt-2 border-t border-slate-200/70' : ''}>
+                          <div className={currentSlide.imgUrl ? 'pt-2.5 border-t border-stone-200/70' : ''}>
                             {currentSlide.imgUrl && (
-                              <div className="text-[11px] font-bold text-slate-500 mb-1.5">
-                                本页提取文字提纲（方便检索与复制）：
+                              <div className="text-[11px] font-medium text-stone-400 mb-1.5">
+                                本页文字提纲
                               </div>
                             )}
-                            <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                            <ul className="space-y-2 text-[13px] text-stone-700 leading-relaxed">
                               {outNodes}
                             </ul>
                           </div>
@@ -1132,8 +1130,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       }
                       if (!currentSlide.imgUrl) {
                         return (
-                          <p className="text-xs text-slate-500 italic">
-                            本页暂无原图（遵循课程课件权限约定仅保留提纲），可点击上方「对照本课精讲宝典」查看对应考点图文详解。
+                          <p className="text-xs text-stone-500">
+                            本页遵循课件权限约定仅保留提纲，可点击上方「对照精讲宝典」查看图文详解。
                           </p>
                         );
                       }
@@ -1141,19 +1139,19 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     })()}
 
                     {/* Bottom Prev/Next + Direct Page Jump Bar */}
-                    <div className="pt-3 mt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                    <div className="pt-3 mt-2 border-t border-stone-200/80 flex items-center justify-between gap-2">
                       <button
                         type="button"
                         disabled={!canGoPrev}
                         onClick={handlePrevSlide}
-                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 hover:text-indigo-700 text-xs font-bold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition whitespace-nowrap shrink-0"
                       >
                         <ChevronLeft className="w-4 h-4" />
                         上一页
                       </button>
 
-                      <form onSubmit={handleJumpPageSubmit} className="inline-flex items-center gap-1.5 text-xs text-slate-600 shrink-0">
-                        <span className="font-mono font-semibold whitespace-nowrap">
+                      <form onSubmit={handleJumpPageSubmit} className="inline-flex items-center gap-1.5 text-xs text-stone-600 shrink-0 tabular-nums">
+                        <span className="font-mono font-medium whitespace-nowrap">
                           P{currentSlide.page}/{activeDeck.pageCount}
                         </span>
                         <input
@@ -1163,12 +1161,12 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                           value={pageJumpInput}
                           onChange={(e) => setPageJumpInput(e.target.value)}
                           placeholder="页码"
-                          className="w-13 px-1.5 py-1 rounded-lg border border-slate-200 bg-white text-center text-xs font-mono focus:outline-none focus:border-indigo-400"
+                          className="w-13 px-1.5 py-1 rounded-md border border-stone-200 bg-[#FAF9F6] focus:bg-white text-center text-xs font-mono focus:outline-none focus:border-stone-500"
                         />
                         {pageJumpInput.trim() && (
                           <button
                             type="submit"
-                            className="px-2 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                            className="px-2 py-1 rounded-md bg-stone-900 text-white text-[11px] font-medium cursor-pointer whitespace-nowrap"
                           >
                             跳
                           </button>
@@ -1179,7 +1177,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                         type="button"
                         disabled={!canGoNext}
                         onClick={handleNextSlide}
-                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition shadow-2xs whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs font-medium text-white disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition whitespace-nowrap shrink-0"
                       >
                         下一页
                         <ChevronRight className="w-4 h-4" />
@@ -1187,11 +1185,11 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     </div>
                   </div>
 
-                  {/* Quick Pin Question + Bilibili/Douyin Video Bridge */}
-                  <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 space-y-2.5">
-                    <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      本页没看懂？输入追问沉淀为持久化批注，或直跳对应精讲视频：
+                  {/* Quick Pin Question + Video Bridge */}
+                  <div className="rounded-xl bg-[#FAF9F6] border border-stone-200/90 p-3.5 space-y-2.5">
+                    <div className="text-xs font-medium text-stone-700 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-stone-500" />
+                      本页笔记与配套视频
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <input
@@ -1204,46 +1202,45 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                             handlePinSlideQuestion();
                           }
                         }}
-                        placeholder={`对本页（P${currentSlide.page}）记一条追问或复习笔记…`}
-                        className="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs focus:outline-none focus:border-indigo-500"
+                        placeholder={`对第 ${currentSlide.page} 页记一条笔记或追问…`}
+                        className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs focus:outline-none focus:border-stone-500"
                       />
                       <button
                         type="button"
                         onClick={handlePinSlideQuestion}
-                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+                        className="px-3.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer whitespace-nowrap transition"
                       >
-                        存为本页批注
+                        保存批注
                       </button>
                       <a
                         href={`https://search.bilibili.com/all?keyword=${videoQuery}`}
                         target="_blank"
                         rel="noreferrer"
-                        onClick={() => onNotify(`已生成防幻觉 B 站精准搜索：${courseName} ${videoTopic}`)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold whitespace-nowrap"
+                        onClick={() => onNotify(`已生成 B 站精准搜索：${courseName} ${videoTopic}`)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 text-xs font-medium whitespace-nowrap transition"
                       >
-                        去 B 站看本页讲解
-                        <ExternalLink className="w-3 h-3" />
+                        B 站讲解
+                        <ExternalLink className="w-3 h-3 text-stone-400" />
                       </a>
                     </div>
 
-                    {/* Pinned Annotations Saved on This Slide (viewable & deletable!) */}
                     {currentSlideAnnotations.length > 0 && (
-                      <div className="pt-2 border-t border-amber-200/80 space-y-2">
-                        <div className="text-[11px] font-bold text-amber-900">
-                          本页已存批注（{currentSlideAnnotations.length} 条 · 本地自动保存）：
+                      <div className="pt-2 border-t border-stone-200/80 space-y-2">
+                        <div className="text-[11px] font-medium text-stone-500 tabular-nums">
+                          本页批注（{currentSlideAnnotations.length} 条）
                         </div>
                         {currentSlideAnnotations.map((ann) => (
                           <div
                             key={ann.id}
-                            className="rounded-lg bg-white border border-amber-200/90 p-2.5 text-xs space-y-1 shadow-2xs"
+                            className="rounded-lg bg-white border border-stone-200/90 p-2.5 text-xs space-y-1"
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <span className="font-bold text-slate-900 leading-snug">{ann.question}</span>
+                              <span className="font-semibold text-stone-900 leading-snug">{ann.question}</span>
                               {onDeleteAnnotation && (
                                 <button
                                   type="button"
                                   onClick={() => onDeleteAnnotation(ann.id)}
-                                  className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0"
+                                  className="p-1 rounded text-stone-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0"
                                   aria-label="删除本条批注"
                                   title="删除本条批注"
                                 >
@@ -1251,8 +1248,8 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                                 </button>
                               )}
                             </div>
-                            <p className="text-[11.5px] text-slate-600 leading-relaxed">{ann.answer}</p>
-                            <div className="text-[10px] text-slate-400">{ann.createdAt}</div>
+                            <p className="text-[11.5px] text-stone-600 leading-relaxed">{ann.answer}</p>
+                            <div className="text-[10px] text-stone-400 tabular-nums">{ann.createdAt}</div>
                           </div>
                         ))}
                       </div>
@@ -1268,15 +1265,15 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
       {lightboxOpen && currentSlide?.imgUrl && (
         <div
           data-modal-open="true"
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-4"
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-700"
+            className="max-w-6xl w-full bg-white rounded-xl overflow-hidden shadow-2xl border border-stone-800"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-3.5 sm:px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
-              <div className="text-xs sm:text-sm font-bold truncate">
+            <div className="px-3.5 sm:px-4 py-2.5 bg-stone-900 text-stone-100 flex items-center justify-between gap-2">
+              <div className="text-xs sm:text-sm font-medium truncate tabular-nums">
                 {activeDeck.fileName} · 第 {currentSlide.page} 页 — {cleanPua(currentSlide.title)}
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -1286,7 +1283,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                   onClick={() => {
                     if (canLightboxPrev) setCurrentPage(slidesWithImages[lightboxImgIdx - 1].page);
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium disabled:opacity-35 cursor-pointer whitespace-nowrap"
                 >
                   上一页
                 </button>
@@ -1296,21 +1293,21 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                   onClick={() => {
                     if (canLightboxNext) setCurrentPage(slidesWithImages[lightboxImgIdx + 1].page);
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium disabled:opacity-35 cursor-pointer whitespace-nowrap"
                 >
                   下一页
                 </button>
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(false)}
-                  className="p-2.5 rounded-lg bg-slate-800 hover:bg-rose-600 transition cursor-pointer"
+                  className="p-2 rounded-lg bg-stone-800 hover:bg-rose-700 transition cursor-pointer"
                   aria-label="关闭大图"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="bg-slate-100 max-h-[82vh] overflow-auto flex items-center justify-center p-2">
+            <div className="bg-[#F7F6F2] max-h-[82vh] overflow-auto flex items-center justify-center p-2">
               <img
                 src={assetUrl(currentSlide.imgUrl)}
                 alt={`${activeDeck.fileName} 第 ${currentSlide.page} 页`}

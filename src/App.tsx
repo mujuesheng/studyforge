@@ -341,21 +341,25 @@ export function App() {
   }, [videoItems]);
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-      {/* Clean Responsive Top Bar — Single row on desktop, non-overlapping 2-row on mobile/tablet */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-5 py-2 lg:py-0 lg:h-14 flex items-center">
+    <div className="min-h-screen bg-[#F7F6F2] text-stone-900 flex flex-col">
+      {/* Clean Responsive Top Bar — Editorial Warm Paper & Ink */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/90 px-3 sm:px-5 py-2 lg:py-0 lg:h-[54px] flex items-center">
         <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
-          {/* Row 1 (Mobile) / Left (Desktop): Brand + 3-Course Switcher + Mobile AI Button */}
-          <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white inline-flex items-center justify-center shadow-2xs">
-                  <BookOpen className="w-4 h-4" />
+          {/* Row 1 (Mobile) / Left (Desktop): Brand + 3-Course Switcher + Mobile Utilities */}
+          <div className="flex items-center justify-between lg:justify-start gap-1.5 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-7 h-7 rounded-lg bg-stone-900 text-[#F7F6F2] inline-flex items-center justify-center">
+                  <BookOpen className="w-3.5 h-3.5" />
                 </span>
-                <span className="font-bold text-sm text-slate-900 hidden sm:inline whitespace-nowrap">期末复习站</span>
+                <span className="font-semibold text-sm tracking-tight text-stone-900 hidden sm:inline whitespace-nowrap">
+                  期末复习站
+                </span>
               </div>
 
-              <nav className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 overflow-x-auto">
+              <span className="hidden sm:inline-block h-4 w-px bg-stone-200 shrink-0" />
+
+              <nav className="flex items-center bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {COURSES.map((c) => {
                   const active = c.id === courseId;
                   return (
@@ -363,10 +367,10 @@ export function App() {
                       key={c.id}
                       type="button"
                       onClick={() => handleSwitchCourse(c.id)}
-                      className={`px-2 sm:px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`px-2 sm:px-3 py-1 rounded-md text-[11.5px] sm:text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-white text-indigo-700 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                          : 'text-stone-500 hover:text-stone-900'
                       }`}
                     >
                       {c.name}
@@ -376,28 +380,28 @@ export function App() {
               </nav>
             </div>
 
-            {/* Compact Sync + AI buttons on mobile/tablet (< lg) so both are 1-tap reachable */}
+            {/* Compact Sync + AI buttons on mobile/tablet (< lg) */}
             <div className="lg:hidden inline-flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setSyncModalOpen(true)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="跨设备备份与同步刷题进度"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-sky-600" />
+                <RefreshCw className="w-3 h-3 text-stone-500" />
                 <span>同步</span>
               </button>
               <button
                 type="button"
                 onClick={() => setAiModalOpen(true)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer shrink-0 whitespace-nowrap ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
                   isAIConfigured(aiConfig)
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
+                    : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
                 }`}
                 title="AI 设置"
               >
-                <Zap className="w-3.5 h-3.5 text-indigo-600" />
+                <Zap className="w-3 h-3" />
                 <span>AI</span>
               </button>
             </div>
@@ -417,18 +421,18 @@ export function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSection(tab.id)}
-                  className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-indigo-600 !text-white shadow-2xs'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-stone-900 !text-white'
+                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                   }`}
                 >
                   {tab.icon}
                   <span>{tab.label}</span>
                   {tab.badge !== undefined && tab.badge > 0 && (
                     <span
-                      className={`hidden xl:inline px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                        active ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'
+                      className={`hidden xl:inline text-[11px] tabular-nums ${
+                        active ? 'text-stone-300' : 'text-stone-400'
                       }`}
                     >
                       {tab.badge}
@@ -439,39 +443,39 @@ export function App() {
             })}
           </nav>
 
-          {/* Right (Desktop): Cache Sync + Subtle AI Key Button */}
+          {/* Right (Desktop): Subtle Sync & AI Utilities */}
           <div className="hidden lg:inline-flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setSyncModalOpen(true)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-sky-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
               title="导出或导入本地刷题缓存，方便跨设备同步"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-sky-600" />
-              <span>备份/同步</span>
+              <RefreshCw className="w-3.5 h-3.5 text-stone-400" />
+              <span>备份同步</span>
             </button>
             <button
               type="button"
               onClick={() => setAiModalOpen(true)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
                 isAIConfigured(aiConfig)
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900'
               }`}
             >
-              <Zap className="w-3.5 h-3.5 text-indigo-600" />
+              <Zap className={`w-3.5 h-3.5 ${isAIConfigured(aiConfig) ? 'text-emerald-600' : 'text-stone-400'}`} />
               <span>{isAIConfigured(aiConfig) ? getAIStatusLabel(aiConfig) : 'AI 设置'}</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Focused Workspace — Immediate Above-the-Fold Content! */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4">
+      {/* Main Focused Workspace */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
         {/* SECTION 1: 刷题 (Daily Practice OR Full-Width Immersive Exam Mode) */}
         {section === 'quiz' && (
           loadingBank ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            <div className="bg-white rounded-xl border border-stone-200/90 p-10 text-center text-sm text-stone-500">
               正在加载《{currentCourse.name}》题库…
             </div>
           ) : examActive && examSession ? (
@@ -571,8 +575,8 @@ export function App() {
           <div className="space-y-3">
             {/* One-Click Return Banner when jumped from Quiz or Draw Studio */}
             {returnContext && (
-              <div className="lg:sticky lg:top-16 z-30 flex items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-3.5 sm:px-4 py-2.5 shadow-md border border-indigo-500">
-                <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+              <div className="lg:sticky lg:top-16 z-30 flex items-center justify-between gap-2 rounded-xl bg-stone-900 text-stone-100 px-3.5 sm:px-4 py-2 shadow-sm border border-stone-800">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -599,19 +603,19 @@ export function App() {
                       }
                       setReturnContext(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer shrink-0 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-stone-900 hover:bg-stone-100 text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    {returnContext.kind === 'quiz' ? '返回刚才的刷题界面' : '返回刚才的画图专题'}
+                    {returnContext.kind === 'quiz' ? '返回刷题' : '返回画图'}
                   </button>
-                  <span className="text-xs text-indigo-100 truncate">
-                    来源：{returnContext.label}
+                  <span className="text-xs text-stone-300 truncate">
+                    {returnContext.label}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setReturnContext(null)}
-                  className="p-1 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-500/50 cursor-pointer shrink-0"
+                  className="p-1 rounded-md text-stone-400 hover:text-white hover:bg-stone-800 cursor-pointer shrink-0"
                   title="关闭返回提示"
                 >
                   <X className="w-4 h-4" />
@@ -619,49 +623,43 @@ export function App() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xs">
-              <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-stone-200/90 px-3 sm:px-4 py-2">
+              <div className="grid grid-cols-2 sm:inline-flex sm:items-center gap-1 bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/70 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setMaterialMode('guides')}
-                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     materialMode === 'guides'
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                      : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span className="sm:hidden">精讲宝典 ({courseId === 'os' ? '15份' : '8份'})</span>
-                  <span className="hidden sm:inline">精讲宝典（{courseId === 'os' ? '15 份' : '8 份'} · 含配图与秒搜）</span>
+                  <span>精讲宝典</span>
+                  <span className="text-[11px] text-stone-400 tabular-nums">
+                    {courseId === 'os' ? '15份' : '8份'}
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setMaterialMode('decks')}
-                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     materialMode === 'decks'
-                      ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                      : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   <Presentation className="w-3.5 h-3.5 shrink-0" />
-                  <span className="sm:hidden">
-                    {courseId === 'se'
-                      ? '原版课件 (全图)'
-                      : courseId === 'cn'
-                      ? '原版课件 (全图)'
-                      : '课件提纲与教材'}
+                  <span>
+                    {courseId === 'os' ? '课件提纲与教材' : '原版课件'}
                   </span>
-                  <span className="hidden sm:inline">
-                    {courseId === 'se'
-                      ? '原版课件与提纲（18 份 · 706 页高清原图）'
-                      : courseId === 'cn'
-                      ? '原版课件与提纲（7 份 · 1508 页高清原图）'
-                      : '课件提纲与原版教材（11 份 · 含 400 页电子书）'}
+                  <span className="hidden sm:inline text-[11px] text-stone-400 tabular-nums">
+                    {courseId === 'se' ? '706页' : courseId === 'cn' ? '1508页' : '11份'}
                   </span>
                 </button>
               </div>
-              <span className="hidden lg:inline text-xs text-slate-400">
-                《{currentCourse.name}》全量结构化讲义与课件索引
+              <span className="hidden lg:inline text-xs text-stone-400">
+                {currentCourse.name} · 讲义与课件索引
               </span>
             </div>
 
@@ -720,7 +718,7 @@ export function App() {
               title={`${currentCourse.name} · 视频章节目录`}
               subtitle={`共 ${videoItems.length} 组单考点专精视频`}
             >
-              <div className="p-3 space-y-1.5">
+              <div className="p-3 space-y-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -728,15 +726,15 @@ export function App() {
                     setMobileVideoDrawerOpen(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
                     videoChapter === '全部'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-stone-900 text-white'
+                      : 'text-stone-700 hover:bg-stone-100'
                   }`}
                 >
-                  <span>全部专精考点</span>
-                  <span className={`text-[10.5px] ${videoChapter === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
-                    {videoItems.length} 组
+                  <span>全部考点</span>
+                  <span className={`text-[11px] tabular-nums ${videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'}`}>
+                    {videoItems.length}
                   </span>
                 </button>
                 {videoChapters.map((ch) => (
@@ -748,35 +746,35 @@ export function App() {
                       setMobileVideoDrawerOpen(false);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                       videoChapter === ch.chapter
-                        ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
-                        : 'text-slate-600 hover:bg-slate-50'
+                        ? 'bg-stone-100 text-stone-900 font-semibold'
+                        : 'text-stone-600 hover:bg-stone-50'
                     }`}
                   >
-                    <span className="truncate font-semibold">{ch.chapter}</span>
-                    <span className="text-[10.5px] opacity-75 shrink-0">{ch.count}</span>
+                    <span className="truncate">{ch.chapter}</span>
+                    <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">{ch.count}</span>
                   </button>
                 ))}
               </div>
             </MobileLeftDrawer>
 
-            <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1">
-              <div className="px-2.5 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <aside className="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-stone-200/90 p-2.5 space-y-1">
+              <div className="px-2.5 py-1.5 text-[11px] font-medium text-stone-400 tracking-wide">
                 {currentCourse.name} · 视频章节
               </div>
               <button
                 type="button"
                 onClick={() => setVideoChapter('全部')}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
                   videoChapter === '全部'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-700 hover:bg-slate-100'
+                    ? 'bg-stone-900 text-white'
+                    : 'text-stone-700 hover:bg-stone-100'
                 }`}
               >
-                <span>全部专精考点</span>
-                <span className={`text-[10.5px] ${videoChapter === '全部' ? 'text-indigo-100' : 'text-slate-400'}`}>
-                  {videoItems.length} 组
+                <span>全部考点</span>
+                <span className={`text-[11px] tabular-nums ${videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'}`}>
+                  {videoItems.length}
                 </span>
               </button>
               {videoChapters.map((ch) => (
@@ -784,14 +782,14 @@ export function App() {
                   key={ch.chapter}
                   type="button"
                   onClick={() => setVideoChapter(ch.chapter)}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                     videoChapter === ch.chapter
-                      ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
-                      : 'text-slate-600 hover:bg-slate-50'
+                      ? 'bg-stone-100 text-stone-900 font-semibold'
+                      : 'text-stone-600 hover:bg-stone-50'
                   }`}
                 >
-                  <span className="truncate font-semibold">{ch.chapter}</span>
-                  <span className="text-[10.5px] opacity-75 shrink-0">{ch.count}</span>
+                  <span className="truncate">{ch.chapter}</span>
+                  <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">{ch.count}</span>
                 </button>
               ))}
             </aside>
@@ -818,7 +816,7 @@ export function App() {
                       currentLabel={`${curSeTopic.indexLabel} · ${curSeTopic.shortTitle}`}
                       onOpen={() => setMobileSeDrawDrawerOpen(true)}
                       extraRight={
-                        <span className="shrink-0 text-[10.5px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                        <span className="shrink-0 text-[11px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md tabular-nums">
                           9 专题
                         </span>
                       }
@@ -832,9 +830,9 @@ export function App() {
                       open={mobileSeDrawDrawerOpen}
                       onClose={() => setMobileSeDrawDrawerOpen(false)}
                       title="软件工程 · 九大应用分析题"
-                      subtitle="点击任意专题查看原版课件例题与分步画法"
+                      subtitle="原版课件例题与分步画法"
                     >
-                      <div className="p-3 space-y-1.5">
+                      <div className="p-3 space-y-1">
                         {SE_NINE_TOPICS.map((t) => {
                           const active = t.key === seTopicKey;
                           return (
@@ -846,14 +844,14 @@ export function App() {
                                 setMobileSeDrawDrawerOpen(false);
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                               }}
-                              className={`w-full text-left px-3 py-2.5 rounded-xl text-xs transition cursor-pointer ${
+                              className={`w-full text-left px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                                 active
-                                  ? 'bg-indigo-600 text-white font-bold shadow-2xs'
-                                  : 'bg-slate-50 text-slate-700 hover:bg-indigo-50/60 border border-slate-100'
+                                  ? 'bg-stone-900 text-white font-medium'
+                                  : 'text-stone-700 hover:bg-stone-100'
                               }`}
                             >
                               <div className="truncate">{t.indexLabel} · {t.shortTitle}</div>
-                              <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                              <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-stone-300' : 'text-stone-400'}`}>
                                 {t.pptRef}
                               </div>
                             </button>
@@ -865,9 +863,9 @@ export function App() {
                 );
               })()}
 
-              <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-xs space-y-1 lg:sticky lg:top-18">
-                <div className="px-2.5 py-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                  软工九大应用分析题（全覆盖）
+              <aside className="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-stone-200/90 p-2.5 space-y-1 lg:sticky lg:top-18">
+                <div className="px-2.5 py-1.5 text-[11px] font-medium text-stone-400 tracking-wide">
+                  软工九大应用分析题
                 </div>
                 {SE_NINE_TOPICS.map((t) => {
                   const active = t.key === seTopicKey;
@@ -876,16 +874,16 @@ export function App() {
                       key={t.key}
                       type="button"
                       onClick={() => setSeTopicKey(t.key)}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                         active
-                          ? 'bg-indigo-600 text-white font-bold shadow-2xs'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-stone-900 text-white font-medium'
+                          : 'text-stone-700 hover:bg-stone-100'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="truncate">{t.indexLabel} · {t.shortTitle}</span>
                       </div>
-                      <div className={`text-[10px] mt-0.5 truncate ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                      <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-stone-300' : 'text-stone-400'}`}>
                         {t.pptRef}
                       </div>
                     </button>
@@ -917,18 +915,18 @@ export function App() {
           ) : courseId === 'os' ? (
             <div className="space-y-4">
               <OsInteractiveStudio />
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+              <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
-                    <Video className="w-4 h-4 text-sky-600" />
-                    操作系统高频计算 / 画图单考点专精视频直达（B 站）
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
+                    <Video className="w-4 h-4 text-stone-500" />
+                    操作系统高频计算与画图视频（B 站）
                   </div>
                   <button
                     type="button"
                     onClick={() => setSection('videos')}
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                    className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
                   >
-                    查看全部 {videoItems.length} 组视频 →
+                    全部 {videoItems.length} 组 →
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -938,10 +936,10 @@ export function App() {
                       href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
                     >
-                      <span className="shrink-0">{v.tag}</span>
-                      <span className="text-sky-700 font-normal truncate">· {v.title}</span>
+                      <span className="font-medium shrink-0">{v.tag}</span>
+                      <span className="text-stone-500 truncate">· {v.title}</span>
                     </a>
                   ))}
                 </div>
@@ -949,21 +947,21 @@ export function App() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div className="bg-white rounded-xl border border-stone-200/90 p-4 sm:p-5">
                 <TcpCongestionInteractive />
               </div>
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+              <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
-                    <Video className="w-4 h-4 text-sky-600" />
-                    计算机网络 17 类计算 / 画图单考点专精视频直达（B 站）
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
+                    <Video className="w-4 h-4 text-stone-500" />
+                    计算机网络高频计算与画图视频（B 站）
                   </div>
                   <button
                     type="button"
                     onClick={() => setSection('videos')}
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                    className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
                   >
-                    查看完整双平台视频库 →
+                    完整视频库 →
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -973,10 +971,10 @@ export function App() {
                       href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
                     >
-                      <span className="shrink-0">{v.tag}</span>
-                      <span className="text-sky-700 font-normal truncate">· {v.title}</span>
+                      <span className="font-medium shrink-0">{v.tag}</span>
+                      <span className="text-stone-500 truncate">· {v.title}</span>
                     </a>
                   ))}
                 </div>
@@ -1027,13 +1025,13 @@ export function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2">
+        <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-stone-900/95 backdrop-blur text-stone-100 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl shadow-lg border border-stone-800 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span className="leading-snug truncate">{toast}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="pointer-events-auto text-slate-400 hover:text-white ml-1 cursor-pointer shrink-0"
+            className="pointer-events-auto text-stone-400 hover:text-white ml-1 cursor-pointer shrink-0"
             aria-label="关闭提示"
           >
             <X className="w-3.5 h-3.5" />

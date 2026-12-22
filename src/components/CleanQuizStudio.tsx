@@ -8,17 +8,17 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  FileText,
   Flame,
   Grid,
+  Layers,
   Loader2,
   MapPin,
   Play,
   Presentation,
-  Rocket,
   RotateCcw,
-  Save,
-  SlidersHorizontal,
   Sparkles,
+  Target,
   Trash2,
   Video,
   X,
@@ -92,16 +92,16 @@ const TriCount: React.FC<{ pass: number; fail: number; total: number; onDark?: b
   onDark = false,
 }) => (
   <span
-    className={`font-mono text-[10.5px] font-bold shrink-0 inline-flex items-center ${
-      onDark ? 'bg-white/95 px-1.5 py-0.2 rounded-md shadow-2xs' : ''
+    className={`font-mono text-[10.5px] font-medium tabular-nums shrink-0 inline-flex items-center ${
+      onDark ? 'bg-white/12 px-1.5 py-0.5 rounded' : ''
     }`}
     title={`通过 ${pass} / 错误 ${fail} / 总计 ${total}`}
   >
-    <span className="text-emerald-600">{pass}</span>
-    <span className="text-slate-300 mx-[1px]">/</span>
-    <span className="text-rose-600">{fail}</span>
-    <span className="text-slate-300 mx-[1px]">/</span>
-    <span className="text-slate-400">{total}</span>
+    <span className={onDark ? 'text-emerald-300' : 'text-emerald-700'}>{pass}</span>
+    <span className={onDark ? 'text-stone-500 mx-[1.5px]' : 'text-stone-300 mx-[1.5px]'}>/</span>
+    <span className={onDark ? 'text-rose-300' : 'text-rose-600'}>{fail}</span>
+    <span className={onDark ? 'text-stone-500 mx-[1.5px]' : 'text-stone-300 mx-[1.5px]'}>/</span>
+    <span className={onDark ? 'text-stone-300' : 'text-stone-400'}>{total}</span>
   </span>
 );
 
@@ -751,10 +751,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const renderSidebarContent = (mode: 'desktop' | 'mobile') => (
     <div className="flex flex-col h-full min-h-0">
       {/* Compact Type & Wrong-Book Controls */}
-      <div className="p-3 border-b border-slate-100 space-y-2.5">
+      <div className="p-3 border-b border-stone-100 space-y-2.5">
         <div className="flex items-center justify-between gap-1">
-          <span className="text-[11px] font-bold text-slate-500">
-            图例：<span className="text-emerald-600">通过</span>/<span className="text-rose-600">错</span>/<span className="text-slate-400">总</span>
+          <span className="text-[11px] text-stone-400 tabular-nums">
+            <span className="text-emerald-700 font-medium">对</span>/
+            <span className="text-rose-600 font-medium">错</span>/
+            <span>总</span>
           </span>
           <button
             type="button"
@@ -771,10 +773,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               setCurrentIndex(0);
               setMobileFilterOpen(false);
             }}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer tabular-nums ${
               onlyWrong
-                ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                ? 'bg-rose-700 text-white border-rose-700'
+                : 'bg-rose-50/70 text-rose-800 border-rose-200/80 hover:bg-rose-100/70'
             }`}
           >
             <Flame className="w-3 h-3" />
@@ -790,10 +792,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 setSelectedType(tp);
                 setCurrentIndex(0);
               }}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+              className={`px-2 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
                 selectedType === tp
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  ? 'bg-stone-900 text-white'
+                  : 'bg-[#FAF9F6] text-stone-600 border border-stone-200/70 hover:bg-stone-100 hover:text-stone-900'
               }`}
             >
               {tp}
@@ -822,10 +824,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             setCurrentIndex(0);
             setMobileFilterOpen(false);
           }}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
             selectedSource === '全部' && selectedKp === '全部'
-              ? 'bg-indigo-600 text-white shadow-2xs'
-              : 'text-slate-700 hover:bg-slate-100'
+              ? 'bg-stone-900 text-white'
+              : 'text-stone-700 hover:bg-stone-100'
           }`}
         >
           <span>全部题库</span>
@@ -843,9 +845,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           const isScope = grp.tag === '官方考纲母题';
           const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
           const isExpanded = Boolean(expandedGroups[grp.tag]);
-          const groupIcon = isZhs ? '🌳' : isHw ? '📝' : isScope ? '🎯' : '📘';
+          const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
           return (
-            <div key={grp.tag} className="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
+            <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
               <div className="flex items-center">
                 <button
                   type="button"
@@ -856,31 +858,22 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
                     setMobileFilterOpen(false);
                   }}
-                  className={`flex-1 flex items-center justify-between px-3 py-2 text-left text-xs font-bold transition cursor-pointer ${
+                  className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
                     isGroupSelected
-                      ? isZhs
-                        ? 'bg-teal-600 text-white'
-                        : isHw
-                        ? 'bg-amber-600 text-white'
-                        : isScope
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-indigo-600 text-white'
-                      : isZhs
-                      ? 'text-teal-800 hover:bg-teal-50'
-                      : isHw
-                      ? 'text-amber-900 hover:bg-amber-50'
-                      : isScope
-                      ? 'text-emerald-900 hover:bg-emerald-50'
-                      : 'text-slate-800 hover:bg-slate-100'
+                      ? 'bg-stone-900 text-white'
+                      : 'text-stone-800 hover:bg-stone-100/80'
                   }`}
                 >
-                  <span className="truncate">{`${groupIcon} ${grp.tag}`}</span>
+                  <span className="inline-flex items-center gap-1.5 min-w-0">
+                    <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
+                    <span className="truncate">{grp.tag}</span>
+                  </span>
                   <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
                 </button>
                 <button
                   type="button"
                   onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
-                  className="px-2 py-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
                   aria-label="展开或收起知识点"
                 >
                   {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
@@ -904,7 +897,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                         }
                       : undefined
                   }
-                  className="p-1.5 bg-white border-t border-slate-100 space-y-0.5 max-h-72 overflow-y-auto"
+                  className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
                 >
                   {grp.kps.map((kp) => {
                     const active = selectedSource === grp.tag && selectedKp === kp.name;
@@ -919,12 +912,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           setCurrentIndex(0);
                           setMobileFilterOpen(false);
                         }}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition cursor-pointer ${
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
                           active
-                            ? isZhs
-                              ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                              : 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
-                            : 'text-slate-600 hover:bg-slate-50'
+                            ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
+                            : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
                         }`}
                       >
                         <span className="truncate">{kp.name}</span>
@@ -963,47 +954,33 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     const aiError = aiGradeErrors[q.id];
 
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-        {/* Crisp Question Meta Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">
+      <div className="bg-white rounded-xl border border-stone-200/90 shadow-[0_1px_2px_rgba(28,25,23,0.03)] p-5 sm:p-7 space-y-5">
+        {/* Quiet Editorial Metadata Row — Zero Rainbow Pill Soup */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-stone-100">
+          <div className="flex flex-wrap items-center gap-2 text-xs min-w-0">
+            <span className="px-2 py-0.5 rounded bg-stone-900 text-white text-[11px] font-medium shrink-0">
               {q.type}
             </span>
-            <span
-              className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
-                q.sourceTag === '智慧树习题'
-                  ? 'bg-teal-50 text-teal-800 border-teal-200'
-                  : q.sourceTag === '老师作业原题'
-                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                  : q.sourceTag === '官方考纲母题'
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : 'bg-indigo-50 text-indigo-700 border-indigo-200'
-              }`}
-            >
-              {q.sourceTag}
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
-              #{q.knowledgePoint}
-            </span>
+            <span className="text-stone-500 font-medium">{q.sourceTag}</span>
+            <span className="text-stone-300">/</span>
+            <span className="text-stone-700 font-medium truncate">{q.knowledgePoint}</span>
             {(wrongBook[q.id]?.wrongCount || 0) > 0 ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">
-                <Flame className="w-3 h-3" />
-                累计错 {wrongBook[q.id].wrongCount} 次
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium tabular-nums">
+                错 {wrongBook[q.id].wrongCount} 次
               </span>
             ) : wrongBook[q.id]?.manualAdded && !wrongBook[q.id]?.dismissed ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">
-                <Flame className="w-3 h-3" />
-                已主动入错题本
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium">
+                已标错题
               </span>
             ) : null}
             {wrongBook[q.id]?.masteredAfterWrong && !wrongBook[q.id]?.dismissed && (
-              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
-                ✓ 已攻克
+              <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-medium">
+                已攻克
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-2 shrink-0">
             {isInWrongBook(q) ? (
               <button
                 type="button"
@@ -1011,7 +988,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   onDismissWrong(q.id);
                   onNotify('已将该题移出错题本（历史错次记录保留）');
                 }}
-                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer whitespace-nowrap"
+                className="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-500 hover:text-rose-700 bg-stone-50 hover:bg-rose-50/70 border border-stone-200/80 cursor-pointer whitespace-nowrap transition"
               >
                 移出错题本
               </button>
@@ -1022,24 +999,23 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   onAddManualWrong(q.id);
                   onNotify('已主动加入错题本（随时可在错题本集中复刷）');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer whitespace-nowrap transition"
               >
                 <Flame className="w-3 h-3" />
-                + 加入错题本
+                加入错题本
               </button>
             )}
-            <span className="text-xs text-slate-400">{q.schoolBadge}</span>
           </div>
         </div>
 
-        {/* Full Question Stem — Clean Paragraph & Table Formatting */}
-        <div className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5">
+        {/* Full Question Stem — Directly on Crisp Paper, No Nested Box */}
+        <div className="py-1">
           {renderReadableBlocks(q.stem, 'stem')}
         </div>
 
         {/* Interactive Options (Single / Multi / True-False) */}
         {isMcq && q.options ? (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {q.options.map((opt, optIdx) => {
                 const letter = String.fromCharCode(65 + optIdx);
@@ -1052,32 +1028,32 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 const isRightOption = isMulti
                   ? correctMultiLetters.includes(letter)
                   : isOptionMatch(opt, optIdx, q.correctAnswer);
-                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '✓' : '✗';
+                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '对' : '错';
                 const displayText = q.options && q.options.length > 2 ? stripOptionLetterPrefix(opt) : opt;
 
-                let cardClass = 'border-slate-200 bg-white text-slate-800 hover:bg-indigo-50/60 hover:border-indigo-300';
-                let badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+                let cardClass = 'border-stone-200/90 bg-white text-stone-800 hover:bg-[#FAF9F6] hover:border-stone-400';
+                let badgeClass = 'bg-stone-100 text-stone-600 border-stone-200/80';
                 if (chosen !== undefined) {
                   if (isRightOption && isSelected) {
-                    cardClass = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
-                    badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+                    cardClass = 'border-emerald-500/80 bg-emerald-50/50 text-stone-900 font-medium';
+                    badgeClass = 'bg-emerald-700 text-white border-emerald-700';
                   } else if (isRightOption && !isSelected) {
                     cardClass = isMulti
-                      ? 'border-amber-400 bg-amber-50/80 text-amber-950 font-semibold ring-1 ring-amber-200'
-                      : 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
+                      ? 'border-amber-400 bg-amber-50/60 text-stone-900 font-medium'
+                      : 'border-emerald-500/80 bg-emerald-50/50 text-stone-900 font-medium';
                     badgeClass = isMulti
-                      ? 'bg-amber-500 text-white border-amber-500'
-                      : 'bg-emerald-600 text-white border-emerald-600';
+                      ? 'bg-amber-600 text-white border-amber-600'
+                      : 'bg-emerald-700 text-white border-emerald-700';
                   } else if (isSelected) {
-                    cardClass = 'border-rose-400 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-200';
-                    badgeClass = 'bg-rose-500 text-white border-rose-500';
+                    cardClass = 'border-rose-400 bg-rose-50/55 text-stone-900 font-medium';
+                    badgeClass = 'bg-rose-600 text-white border-rose-600';
                   } else {
-                    cardClass = 'border-slate-200/70 bg-slate-50/40 text-slate-400';
-                    badgeClass = 'bg-slate-100 text-slate-400 border-slate-200';
+                    cardClass = 'border-stone-200/60 bg-[#FAF9F6]/50 text-stone-400';
+                    badgeClass = 'bg-stone-100 text-stone-400 border-stone-200/60';
                   }
                 } else if (isMulti && isSelected) {
-                  cardClass = 'border-indigo-500 bg-indigo-50/90 text-indigo-950 font-semibold ring-1 ring-indigo-300';
-                  badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+                  cardClass = 'border-stone-900 bg-stone-50 text-stone-900 font-medium';
+                  badgeClass = 'bg-stone-900 text-white border-stone-900';
                 }
 
                 return (
@@ -1103,16 +1079,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                         else onRecordWrong(q.id);
                       }
                     }}
-                    className={`text-left flex items-start justify-between gap-2.5 px-4 py-3 text-sm rounded-xl border transition cursor-pointer ${cardClass}`}
+                    className={`text-left flex items-start justify-between gap-2.5 px-3.5 py-3 text-[14px] rounded-lg border transition cursor-pointer ${cardClass}`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-bold mt-0.5 ${badgeClass}`}>
+                      <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-semibold mt-0.5 ${badgeClass}`}>
                         {letterLabel}
                       </span>
                       <span className="leading-relaxed whitespace-pre-wrap break-words">{displayText}</span>
                     </div>
-                    {chosen !== undefined && isRightOption && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
-                    {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />}
+                    {chosen !== undefined && isRightOption && <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />}
+                    {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-1" />}
                   </button>
                 );
               })}
@@ -1123,16 +1099,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               {chosen !== undefined ? (
                 <>
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border ${
                       isMcqCorrect
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                        ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200/80'
+                        : 'bg-rose-50/70 text-rose-800 border-rose-200/80'
                     }`}
                   >
                     {isMcqCorrect ? (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        回答正确！
+                        回答正确
                       </>
                     ) : (
                       <>
@@ -1144,7 +1120,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => handleResetQuestion(q)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 cursor-pointer transition"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     重做
@@ -1167,26 +1143,26 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           onRecordWrong(q.id);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      确认提交多选（已选 {multiDraft.length > 0 ? multiDraft.join('') : '0 项'}）
+                      提交多选（{multiDraft.length > 0 ? multiDraft.join('') : '未选'}）
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-700 hover:bg-stone-100 cursor-pointer transition"
                   >
                     {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    {isRevealed ? '收起解析' : '直接看答案与解析'}
+                    {isRevealed ? '收起解析' : '查看解析'}
                   </button>
                 </>
               )}
             </div>
           </div>
         ) : (
-          /* Subjective Workspace: Single-line Enter-to-check for 填空, concise outline box for 简答, multi-line for 综合大题 */
+          /* Subjective Workspace */
           <div className="space-y-3">
             {q.type === '填空' ? (
               <div className="space-y-2">
@@ -1201,13 +1177,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                         handleSubmitFillBlank(q);
                       }
                     }}
-                    placeholder="输入你的填空答案（多空用空格或顿号隔开，按 Enter 立即自动判分）…"
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                    placeholder="输入填空答案（多空用空格隔开，按 Enter 自动判分）"
+                    className="flex-1 rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => handleSubmitFillBlank(q)}
-                    className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-2xs"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     提交判分
@@ -1215,21 +1191,21 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 </div>
                 {selfGrade && (
                   <div
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border ${
                       selfGrade === 'mastered'
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                        ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200/80'
+                        : 'bg-rose-50/70 text-rose-800 border-rose-200/80'
                     }`}
                   >
                     {selfGrade === 'mastered' ? (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        回答正确！已计入通过
+                        回答正确，已计入通过
                       </>
                     ) : (
                       <>
                         <XCircle className="w-3.5 h-3.5" />
-                        与参考答案有差异，已记入错题本（若表述等价可点右侧「✓ 已掌握」）
+                        与参考答案有差异，已记入错题本（表述等价可点右侧「已掌握」）
                       </>
                     )}
                   </div>
@@ -1242,10 +1218,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
                 placeholder={
                   q.type === '简答'
-                    ? '在此默写关键词提纲或分条要点（也可直接点下方「核对参考答案与详解」速背踩分框架）…'
-                    : '在此写下你的解题步骤、公式或要点，写完后可对照下方零基础解析或用 AI 批改…'
+                    ? '在此默写关键词或要点，完成后对照参考答案…'
+                    : '在此写下解题步骤或公式，完成后对照解析或使用 AI 批改…'
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                className="w-full rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
               />
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1253,19 +1229,19 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 <button
                   type="button"
                   onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-800 hover:bg-stone-100 cursor-pointer transition"
                 >
                   {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {isRevealed ? '收起参考答案' : '核对参考答案与详解'}
+                  {isRevealed ? '收起解析' : '核对答案与解析'}
                 </button>
                 <button
                   type="button"
                   disabled={isGradingAI}
                   onClick={() => handleGradeWithAI(q)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-45 cursor-pointer transition"
                 >
                   {isGradingAI ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}
-                  {isGradingAI ? 'AI 批改中…' : 'AI 批改作答'}
+                  {isGradingAI ? '批改中…' : 'AI 批改'}
                 </button>
               </div>
               <div className="flex items-center gap-1.5">
@@ -1275,13 +1251,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     setSelfGrades((p) => ({ ...p, [q.id]: 'mastered' }));
                     onMarkMasteredAfterWrong(q.id);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer transition ${
                     selfGrade === 'mastered'
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-white text-emerald-800 border-stone-200 hover:bg-emerald-50/70 hover:border-emerald-200'
                   }`}
                 >
-                  ✓ 已掌握
+                  已掌握
                 </button>
                 <button
                   type="button"
@@ -1290,34 +1266,34 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     setSelfGrades((p) => ({ ...p, [q.id]: 'review' }));
                     if (!wasReview) onRecordWrong(q.id);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer transition ${
                     selfGrade === 'review'
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'
+                      ? 'bg-rose-700 text-white border-rose-700'
+                      : 'bg-white text-rose-700 border-stone-200 hover:bg-rose-50/70 hover:border-rose-200'
                   }`}
                 >
-                  ✗ 加错题本
+                  记错题
                 </button>
               </div>
             </div>
-            {aiError && <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{aiError}</div>}
+            {aiError && <div className="text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-2">{aiError}</div>}
             {aiFeedback && (
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-1.5">
-                <div className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <div className="border-l-2 border-stone-900 bg-[#FAF9F6] rounded-r-lg p-3.5 space-y-1.5">
+                <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-stone-500" />
                   AI 批改反馈（{getAIStatusLabel(aiConfig)}）
                 </div>
-                <div className="text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">{aiFeedback}</div>
+                <div className="text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed">{aiFeedback}</div>
               </div>
             )}
           </div>
         )}
 
-        {/* Source Location & Video Links Strip */}
-        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px]">
-          <span className="inline-flex items-center gap-1 font-bold text-slate-600">
-            <MapPin className="w-3.5 h-3.5 text-indigo-600" />
-            定位与视频：
+        {/* Quiet Source Location & Video Links Row */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-3.5 border-t border-stone-100 text-[11.5px]">
+          <span className="inline-flex items-center gap-1 text-stone-400 mr-1">
+            <MapPin className="w-3.5 h-3.5" />
+            原文定位
           </span>
           {q.sourceRef?.pptDeckId && q.sourceRef?.pptLabel && (
             <button
@@ -1342,10 +1318,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   }
                 );
               }}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
             >
-              <Presentation className="w-3 h-3" />
-              课件：{q.sourceRef.pptLabel}
+              <Presentation className="w-3 h-3 text-stone-400" />
+              课件 · {q.sourceRef.pptLabel}
             </button>
           )}
           {q.sourceRef?.guideDocId && q.sourceRef?.guideLabel && (
@@ -1374,10 +1350,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   }
                 );
               }}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
             >
-              <BookOpen className="w-3 h-3" />
-              宝典：{q.sourceRef.guideLabel}
+              <BookOpen className="w-3 h-3 text-stone-400" />
+              宝典 · {q.sourceRef.guideLabel}
             </button>
           )}
           <a
@@ -1385,25 +1361,25 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             target="_blank"
             rel="noreferrer"
             title={`精准检索：${q.videoQuery || `${courseName} ${q.knowledgePoint}`}`}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
           >
-            <Video className="w-3 h-3" />
-            B站本考点专精视频
-            <ExternalLink className="w-2.5 h-2.5" />
+            <Video className="w-3 h-3 text-stone-400" />
+            B站
+            <ExternalLink className="w-2.5 h-2.5 text-stone-400" />
           </a>
           <a
             href={`https://www.douyin.com/search/${encodeURIComponent(q.douyinQuery || `${courseName} ${q.knowledgePoint}`)}`}
             target="_blank"
             rel="noreferrer"
             title={`抖音精准检索：${q.douyinQuery || `${courseName} ${q.knowledgePoint}`}`}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
           >
-            抖音本考点速懂
-            <ExternalLink className="w-2.5 h-2.5" />
+            抖音
+            <ExternalLink className="w-2.5 h-2.5 text-stone-400" />
           </a>
         </div>
 
-        {/* Revealed Explanation (Dual-Mode: 👶 宝宝级详解版 ⇄ ⚡ 考试速通版) */}
+        {/* Revealed Explanation */}
         {isRevealed && (
           <AnswerExplanationPanel
             question={q}
@@ -1412,9 +1388,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           />
         )}
 
-        {/* Bottom Prev / Next Bar (avoids scrolling back to top after reading long explanations) */}
+        {/* Bottom Prev / Next Bar */}
         {filteredQuestions.length > 1 && (
-          <div className="pt-3 mt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+          <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
             <button
               type="button"
               disabled={currentIndex <= 0}
@@ -1422,12 +1398,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 setCurrentIndex((i) => Math.max(0, i - 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 disabled:opacity-35 cursor-pointer whitespace-nowrap transition"
             >
               <ChevronLeft className="w-4 h-4" />
               上一题
             </button>
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-xs font-mono text-stone-400 tabular-nums">
               {currentIndex + 1} / {filteredQuestions.length}
             </span>
             <button
@@ -1437,7 +1413,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer whitespace-nowrap shadow-2xs"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-35 cursor-pointer whitespace-nowrap transition"
             >
               下一题
               <ChevronRight className="w-4 h-4" />
@@ -1456,52 +1432,42 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         currentLabel={`${onlyWrong ? '错题本' : selectedSource === '全部' ? '全部题库' : selectedSource}${selectedKp !== '全部' ? ` · ${selectedKp}` : ''}${selectedType !== '全部' ? ` · ${selectedType}` : ''}`}
         onOpen={() => setMobileFilterOpen(true)}
         extraRight={
-          <span className="shrink-0 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+          <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 tabular-nums">
             {filteredQuestions.length} 题
           </span>
         }
       />
 
-      {/* Mobile Floating One-Thumb Drawer Button */}
       <MobileFloatingMenuButton
         onClick={() => setMobileFilterOpen(true)}
         label="题库目录"
         badge={filteredQuestions.length}
       />
 
-      {/* Mobile Slide-Out Left Drawer */}
       <MobileLeftDrawer
         open={mobileFilterOpen}
         onClose={() => setMobileFilterOpen(false)}
-        title={`${courseName} · 题库分类目录`}
-        subtitle={`当前筛选：${filteredQuestions.length} 题 · 错题本 ${totalReviewCount} 题`}
+        title={`${courseName} · 题库目录`}
+        subtitle={`当前 ${filteredQuestions.length} 题 · 错题本 ${totalReviewCount} 题`}
       >
         {renderSidebarContent('mobile')}
       </MobileLeftDrawer>
 
       {/* Desktop Left Category Tree Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs sticky top-18 max-h-[calc(100vh-5.5rem)] overflow-hidden">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-3 bg-white rounded-xl border border-stone-200/90 sticky top-[68px] max-h-[calc(100vh-5.25rem)] overflow-hidden">
         {renderSidebarContent('desktop')}
       </aside>
 
-      {/* Right Focused Question Workspace (0 Scroll Above-the-Fold!) */}
+      {/* Right Focused Question Workspace */}
       <section className="lg:col-span-9 space-y-3">
-        {/* Slim Progress & Answer-Sheet Toggle Bar */}
-        <div className="bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shrink-0">
-              {filteredQuestions.length > 0 ? `第 ${currentIndex + 1} / ${filteredQuestions.length} 题` : '0 题'}
+        {/* Slim Progress & Navigation Bar — No Duplicate Labels, No Rainbow Buttons */}
+        <div className="bg-white rounded-xl border border-stone-200/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="px-2 py-0.5 rounded-md bg-stone-900 text-white text-xs font-medium tabular-nums shrink-0">
+              {filteredQuestions.length > 0 ? `${currentIndex + 1} / ${filteredQuestions.length}` : '0 题'}
             </span>
-            <span className="text-xs text-slate-600 truncate">
-              {selectedSource === '全部' ? `${courseName}全库` : selectedSource}
-              {selectedKp !== '全部' ? ` · ${selectedKp}` : ''}
-            </span>
-            <span
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-semibold shrink-0"
-              title="所有已作答选项、主观题草稿、错题本与当前题号均自动保存在本地浏览器缓存中，刷新不丢失"
-            >
-              <Save className="w-3 h-3" />
-              已做 {totalAnsweredCount} · 自动缓存
+            <span className="hidden sm:inline text-xs text-stone-500 tabular-nums shrink-0">
+              已做 {totalAnsweredCount} 题
             </span>
           </div>
 
@@ -1510,7 +1476,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <button
                 type="button"
                 onClick={onResumePausedExam}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 cursor-pointer whitespace-nowrap shrink-0 tabular-nums transition"
                 title={`继续暂停的检验：${pausedSession.title}`}
               >
                 <Play className="w-3.5 h-3.5" />
@@ -1520,18 +1486,18 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <button
               type="button"
               onClick={onOpenCustomExam}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-2xs cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 cursor-pointer whitespace-nowrap shrink-0 transition"
             >
-              <Rocket className="w-3.5 h-3.5" />
-              开始刷题检验
+              <Target className="w-3.5 h-3.5 text-stone-500" />
+              模拟检验
             </button>
             <button
               type="button"
               onClick={() => setSheetOpen((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer whitespace-nowrap shrink-0 ${
                 sheetOpen
-                  ? 'bg-indigo-50 text-indigo-700 border-indigo-300'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-stone-900 text-white border-stone-900'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900'
               }`}
             >
               <Grid className="w-3.5 h-3.5" />
@@ -1542,7 +1508,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 type="button"
                 disabled={currentIndex <= 0}
                 onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 disabled:opacity-35 cursor-pointer whitespace-nowrap transition"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一题
@@ -1551,7 +1517,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 type="button"
                 disabled={currentIndex >= filteredQuestions.length - 1}
                 onClick={() => setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
-                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-35 cursor-pointer whitespace-nowrap transition"
               >
                 下一题
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1562,33 +1528,33 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
         {/* Collapsible Answer Sheet Popover */}
         {sheetOpen && filteredQuestions.length > 0 && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
+          <div className="bg-white rounded-xl border border-stone-200/90 p-3.5 space-y-2.5">
             <div className="flex items-center justify-between text-xs gap-2">
-              <span className="font-bold text-slate-700">快速跳题（支持键盘 ← / → 切换 · 进度自动缓存）</span>
+              <span className="font-medium text-stone-700">答题卡（支持键盘 ← / → 切换）</span>
               <div className="flex items-center gap-2">
                 {(totalAnsweredCount > 0 || courseQuestions.some((cq) => Boolean(draftAnswers[cq.id]?.trim()))) && (
                   <button
                     type="button"
                     onClick={handleClearCourseProgress}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-rose-700 bg-rose-50/70 hover:bg-rose-100 border border-rose-200/80 cursor-pointer transition"
                   >
                     <Trash2 className="w-3 h-3" />
                     清空本课记录
                   </button>
                 )}
-                <button type="button" onClick={() => setSheetOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+                <button type="button" onClick={() => setSheetOpen(false)} className="text-stone-400 hover:text-stone-700 cursor-pointer">
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
+            <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1 tabular-nums">
               {filteredQuestions.map((q, idx) => {
                 const status = getQuestionStatus(q);
                 const cur = idx === currentIndex;
-                let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
-                if (status === 'mastered') cls = 'bg-emerald-500 text-white border-emerald-500';
-                else if (status === 'review') cls = 'bg-rose-500 text-white border-rose-500';
-                if (cur) cls += ' ring-2 ring-indigo-500 ring-offset-1';
+                let cls = 'bg-[#FAF9F6] text-stone-600 border-stone-200 hover:bg-stone-100';
+                if (status === 'mastered') cls = 'bg-emerald-600 text-white border-emerald-600';
+                else if (status === 'review') cls = 'bg-rose-600 text-white border-rose-600';
+                if (cur) cls += ' ring-2 ring-stone-900 ring-offset-1';
                 return (
                   <button
                     key={q.id}
@@ -1597,7 +1563,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                       setCurrentIndex(idx);
                       setSheetOpen(false);
                     }}
-                    className={`min-w-[32px] h-7 px-1.5 rounded-md border text-[11px] font-bold cursor-pointer ${cls}`}
+                    className={`min-w-[32px] h-7 px-1.5 rounded-md border text-[11px] font-medium cursor-pointer transition ${cls}`}
                   >
                     {idx + 1}
                   </button>
@@ -1609,23 +1575,23 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
         {/* Dedicated Wrong-Book Multi-Dimension Filter Strip */}
         {onlyWrong && (
-          <div className="bg-rose-50/75 rounded-2xl border border-rose-200 p-3.5 space-y-2.5">
+          <div className="bg-white rounded-xl border border-rose-200/80 border-l-2 border-l-rose-600 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-900">
-                <Flame className="w-4 h-4 text-rose-600" />
-                《{courseName}》专属错题本（共 {totalReviewCount} 题 · 支持按章节 / 题型 / 来源 / 知识点交叉筛选）
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-900 tabular-nums">
+                <Flame className="w-3.5 h-3.5 text-rose-600" />
+                {courseName} · 错题本（{totalReviewCount} 题）
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setWrongSortByCount((v) => !v)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition ${
                     wrongSortByCount
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white text-rose-700 border-rose-200'
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
                   }`}
                 >
-                  {wrongSortByCount ? '排序：错次最多优先' : '排序：按题库原序'}
+                  {wrongSortByCount ? '按错次优先' : '按题库顺序'}
                 </button>
                 <button
                   type="button"
@@ -1634,7 +1600,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     setWrongChapterFilter('全部');
                     setCurrentIndex(0);
                   }}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-stone-600 border border-stone-200 hover:bg-stone-50 cursor-pointer transition"
                 >
                   退出错题本
                 </button>
@@ -1642,20 +1608,20 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             </div>
             {wrongChapters.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-rose-800 mr-1">按章节筛选：</span>
+                <span className="text-[11px] text-stone-400 mr-1">章节</span>
                 <button
                   type="button"
                   onClick={() => {
                     setWrongChapterFilter('全部');
                     setCurrentIndex(0);
                   }}
-                  className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-medium border cursor-pointer tabular-nums transition ${
                     wrongChapterFilter === '全部'
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white text-rose-800 border-rose-200 hover:bg-rose-100'
+                      ? 'bg-rose-700 text-white border-rose-700'
+                      : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
                   }`}
                 >
-                  全部章节 ({totalReviewCount})
+                  全部 ({totalReviewCount})
                 </button>
                 {wrongChapters.map((ch) => (
                   <button
@@ -1665,10 +1631,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                       setWrongChapterFilter(ch.name);
                       setCurrentIndex(0);
                     }}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border cursor-pointer tabular-nums transition ${
                       wrongChapterFilter === ch.name
-                        ? 'bg-rose-600 text-white border-rose-600'
-                        : 'bg-white text-rose-800 border-rose-200 hover:bg-rose-100'
+                        ? 'bg-rose-700 text-white border-rose-700'
+                        : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
                     }`}
                   >
                     {ch.name} ({ch.count})
@@ -1683,8 +1649,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         {currentQuestion ? (
           renderActiveQuestion(currentQuestion)
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-            <p className="text-sm font-semibold text-slate-700">当前筛选条件下暂无题目</p>
+          <div className="bg-white rounded-xl border border-stone-200/90 p-10 text-center space-y-2.5">
+            <p className="text-sm font-medium text-stone-600">当前筛选条件下暂无题目</p>
             <button
               type="button"
               onClick={() => {
@@ -1697,9 +1663,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 }
                 setCurrentIndex(0);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium cursor-pointer hover:bg-stone-800 transition"
             >
-              {onlyWrong && totalReviewCount > 0 ? '重置错题本筛选（查看全部错题）' : '重置全部筛选'}
+              {onlyWrong && totalReviewCount > 0 ? '重置错题本筛选' : '重置全部筛选'}
             </button>
           </div>
         )}

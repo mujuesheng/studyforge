@@ -237,64 +237,64 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
     const accuracy = stats.answered > 0 ? Math.round((stats.passed / stats.answered) * 100) : 0;
     return (
       <div className="max-w-4xl mx-auto space-y-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="px-6 py-5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
+          <div className="px-6 py-5 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-full">
-                <Trophy className="w-3.5 h-3.5 text-amber-300" />
-                沉浸式刷题检验结算报告
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
+                <Trophy className="w-3.5 h-3.5 text-amber-600" />
+                模拟检验结算
               </div>
-              <h2 className="text-lg sm:text-xl font-bold">{session.title}</h2>
-              <p className="text-xs text-indigo-100">
-                共 {totalCount} 题 · 每题折算 {perQuestionScore.toFixed(1)} 分 · 所有错题已自动归入全局错题本并累计错次
+              <h2 className="text-lg sm:text-xl font-semibold text-stone-900">{session.title}</h2>
+              <p className="text-xs text-stone-500 tabular-nums">
+                共 {totalCount} 题 · 每题 {perQuestionScore.toFixed(1)} 分 · 错题已自动同步至错题本
               </p>
             </div>
-            <div className="bg-white/15 backdrop-blur rounded-2xl px-5 py-3 text-center border border-white/20">
-              <div className="text-[11px] text-indigo-100 font-semibold">百分制折算得分</div>
-              <div className="text-3xl sm:text-4xl font-black tracking-tight">
+            <div className="bg-white rounded-xl px-5 py-3 text-center border border-stone-200 tabular-nums">
+              <div className="text-[11px] text-stone-500 font-medium">折算得分</div>
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
                 {stats.score}
-                <span className="text-sm font-semibold text-indigo-200 ml-1">/ 100</span>
+                <span className="text-sm font-medium text-stone-400 ml-1">/ 100</span>
               </div>
             </div>
           </div>
 
           <div className="p-6 space-y-5">
             {/* 4 Key Counters */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
-                <div className="text-xs text-emerald-700 font-semibold">通过题数</div>
-                <div className="text-2xl font-black text-emerald-700 mt-0.5">{stats.passed}</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+              <div className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 p-3 text-center">
+                <div className="text-xs text-stone-500 font-medium">通过题数</div>
+                <div className="text-2xl font-bold text-emerald-700 mt-0.5">{stats.passed}</div>
               </div>
-              <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-center">
-                <div className="text-xs text-rose-700 font-semibold">错题数</div>
-                <div className="text-2xl font-black text-rose-600 mt-0.5">{stats.wrong}</div>
+              <div className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 p-3 text-center">
+                <div className="text-xs text-stone-500 font-medium">错题数</div>
+                <div className="text-2xl font-bold text-rose-700 mt-0.5">{stats.wrong}</div>
               </div>
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
-                <div className="text-xs text-slate-600 font-semibold">未作答</div>
-                <div className="text-2xl font-black text-slate-500 mt-0.5">{stats.unanswered}</div>
+              <div className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 p-3 text-center">
+                <div className="text-xs text-stone-500 font-medium">未作答</div>
+                <div className="text-2xl font-bold text-stone-400 mt-0.5">{stats.unanswered}</div>
               </div>
-              <div className="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-center">
-                <div className="text-xs text-indigo-700 font-semibold">已做正确率</div>
-                <div className="text-2xl font-black text-indigo-700 mt-0.5">{accuracy}%</div>
+              <div className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 p-3 text-center">
+                <div className="text-xs text-stone-500 font-medium">已做正确率</div>
+                <div className="text-2xl font-bold text-stone-900 mt-0.5">{accuracy}%</div>
               </div>
             </div>
 
             {/* Per-Chapter Breakdown */}
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">各章节掌握情况</h3>
+              <h3 className="text-xs font-semibold text-stone-600">各章节掌握情况</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {stats.chapters.map((c) => (
                   <div
                     key={c.name}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs"
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#FAF9F6] border border-stone-200/80 text-xs"
                   >
-                    <span className="font-semibold text-slate-800 truncate">{c.name}</span>
-                    <span className="font-mono font-bold shrink-0">
-                      <span className="text-emerald-600">{c.passed}</span>
-                      <span className="text-slate-300 mx-0.5">/</span>
+                    <span className="font-medium text-stone-800 truncate">{c.name}</span>
+                    <span className="font-mono font-medium shrink-0 tabular-nums">
+                      <span className="text-emerald-700">{c.passed}</span>
+                      <span className="text-stone-300 mx-0.5">/</span>
                       <span className="text-rose-600">{c.wrong}</span>
-                      <span className="text-slate-300 mx-0.5">/</span>
-                      <span className="text-slate-500">{c.total}</span>
+                      <span className="text-stone-300 mx-0.5">/</span>
+                      <span className="text-stone-400">{c.total}</span>
                     </span>
                   </div>
                 ))}
@@ -304,9 +304,9 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             {/* Wrong Questions List */}
             {stats.wrongList.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-bold text-rose-700 flex items-center gap-1.5">
-                  <Flame className="w-4 h-4" />
-                  本场错题汇总（{stats.wrongList.length} 题，已自动同步至错题本）
+                <h3 className="text-xs font-semibold text-rose-800 flex items-center gap-1.5 tabular-nums">
+                  <Flame className="w-3.5 h-3.5 text-rose-600" />
+                  本场错题（{stats.wrongList.length} 题）
                 </h3>
                 <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
                   {stats.wrongList.map((wq) => {
@@ -314,18 +314,18 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                     return (
                       <div
                         key={wq.id}
-                        className="rounded-xl border border-rose-200 bg-rose-50/40 p-3 space-y-1.5"
+                        className="border-l-2 border-rose-500 bg-[#FAF9F6] rounded-r-lg p-3 space-y-1.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10.5px] font-bold">
+                          <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                            <span className="px-1.5 py-0.5 rounded bg-stone-900 text-white text-[10.5px] font-medium">
                               {wq.type}
                             </span>
-                            <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10.5px] font-bold">
-                              累计错 {wc} 次
+                            <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10.5px] font-medium tabular-nums">
+                              错 {wc} 次
                             </span>
-                            <span className="text-xs font-semibold text-slate-700">
-                              {getNormalizedChapter(wq)} · #{wq.knowledgePoint}
+                            <span className="font-medium text-stone-700">
+                              {getNormalizedChapter(wq)} · {wq.knowledgePoint}
                             </span>
                           </div>
                           <button
@@ -342,14 +342,14 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                                 });
                               }
                             }}
-                            className="text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
+                            className="text-xs font-medium text-stone-700 hover:text-stone-950 cursor-pointer"
                           >
-                            回看原题详解 →
+                            回看原题 →
                           </button>
                         </div>
-                        <p className="text-xs text-slate-800 line-clamp-2">{wq.stem}</p>
-                        <div className="text-[11.5px] text-emerald-800 bg-white rounded-lg border border-emerald-200 px-2.5 py-1">
-                          <strong>正确答案：</strong>
+                        <p className="text-xs text-stone-800 line-clamp-2">{wq.stem}</p>
+                        <div className="text-[11.5px] text-emerald-800 bg-white rounded border border-stone-200/80 px-2.5 py-1">
+                          <strong className="font-semibold">答案：</strong>
                           {wq.correctAnswer.slice(0, 140)}
                         </div>
                       </div>
@@ -360,7 +360,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             )}
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100">
               <div className="flex flex-wrap items-center gap-2">
                 {stats.wrongList.length > 0 && (
                   <button
@@ -386,25 +386,25 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         updatedAt: now,
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-medium cursor-pointer tabular-nums transition"
                   >
                     <Flame className="w-3.5 h-3.5" />
-                    只重刷本场错题（{stats.wrongList.length} 题）
+                    重刷本场错题（{stats.wrongList.length}）
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={onOpenNewSetup}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  再组一套新卷
+                  再组新卷
                 </button>
               </div>
               <button
                 type="button"
                 onClick={onExitFinished}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-medium cursor-pointer transition"
               >
                 返回日常刷题
               </button>
@@ -419,12 +419,12 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   const q = questions[safeIndex] || questions[0];
   if (!q) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-        <p className="text-sm text-slate-600">当前检验场次题目列表为空。</p>
+      <div className="bg-white rounded-xl border border-stone-200/90 p-10 text-center space-y-3">
+        <p className="text-sm text-stone-600">当前检验场次题目列表为空。</p>
         <button
           type="button"
           onClick={onExitFinished}
-          className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium cursor-pointer"
         >
           返回刷题主页
         </button>
@@ -452,28 +452,28 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   return (
     <div className="max-w-4xl mx-auto space-y-3">
       {/* Sticky Immersive Exam HUD */}
-      <div className="sticky top-[88px] lg:top-16 z-30 bg-slate-900 text-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="sticky top-[88px] lg:top-16 z-30 bg-stone-900 text-stone-100 rounded-xl px-4 py-2.5 shadow-md border border-stone-800 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold shrink-0">
-            沉浸检验 · {session.orderMode === 'shuffle' ? '打乱' : '顺序'}
+          <span className="px-2 py-0.5 rounded bg-white/12 text-stone-200 text-[11px] font-medium shrink-0">
+            {session.orderMode === 'shuffle' ? '打乱检验' : '顺序检验'}
           </span>
-          <span className="text-xs font-bold truncate max-w-[200px] sm:max-w-xs">{session.title}</span>
-          <span className="px-2 py-0.5 rounded-md bg-white/15 text-xs font-mono font-bold shrink-0">
+          <span className="text-xs font-medium truncate max-w-[200px] sm:max-w-xs">{session.title}</span>
+          <span className="px-2 py-0.5 rounded bg-white/12 text-xs font-mono font-medium tabular-nums shrink-0">
             {safeIndex + 1} / {totalCount}
           </span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
-          <div className="hidden md:flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-lg font-mono">
-            <span className="text-emerald-400 font-bold">{stats.passed}</span>
-            <span className="text-slate-400">/</span>
-            <span className="text-rose-400 font-bold">{stats.wrong}</span>
-            <span className="text-slate-400">/</span>
-            <span className="text-slate-300">{totalCount}</span>
+        <div className="flex items-center gap-2.5 text-xs tabular-nums">
+          <div className="hidden md:flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-md font-mono text-[11.5px]">
+            <span className="text-emerald-300 font-medium">{stats.passed}</span>
+            <span className="text-stone-500">/</span>
+            <span className="text-rose-300 font-medium">{stats.wrong}</span>
+            <span className="text-stone-500">/</span>
+            <span className="text-stone-300">{totalCount}</span>
           </div>
-          <div className="bg-amber-400/15 border border-amber-300/30 text-amber-200 px-2.5 py-1 rounded-lg font-bold">
+          <div className="bg-amber-400/15 border border-amber-300/25 text-amber-200 px-2.5 py-1 rounded-md font-medium">
             {stats.score} / 100 分
-            <span className="hidden sm:inline font-normal text-[10.5px] text-amber-100/80 ml-1">
+            <span className="hidden sm:inline text-[10.5px] text-amber-200/75 ml-1">
               ({perQuestionScore.toFixed(1)}分/题)
             </span>
           </div>
@@ -483,7 +483,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           <button
             type="button"
             onClick={() => setSheetOpen((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer transition"
           >
             <Grid className="w-3.5 h-3.5" />
             答题卡
@@ -491,11 +491,11 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           <button
             type="button"
             onClick={onPauseAndExit}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs font-medium cursor-pointer transition"
             title="保存当前进度并返回日常刷题，下次随时接着刷"
           >
             <Pause className="w-3.5 h-3.5" />
-            暂停返回
+            暂停
           </button>
           <button
             type="button"
@@ -508,7 +508,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
               }
               onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer transition"
           >
             <Flag className="w-3.5 h-3.5" />
             交卷
@@ -518,21 +518,21 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
 
       {/* Collapsible Answer Sheet */}
       {sheetOpen && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
+        <div className="bg-white rounded-xl border border-stone-200/90 p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-700">本场检验答题卡（绿=通过 · 红=错题 · 灰=未做）</span>
-            <button type="button" onClick={() => setSheetOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+            <span className="font-medium text-stone-700">本场答题卡（绿=通过 · 红=错题 · 灰=未做）</span>
+            <button type="button" onClick={() => setSheetOpen(false)} className="text-stone-400 hover:text-stone-700 cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
-          <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+          <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto tabular-nums">
             {questions.map((item, idx) => {
               const st = evaluateQuestionStatus(item, session.answers, session.selfGrades);
               const cur = idx === safeIndex;
-              let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
-              if (st === 'mastered') cls = 'bg-emerald-500 text-white border-emerald-500';
-              else if (st === 'review') cls = 'bg-rose-500 text-white border-rose-500';
-              if (cur) cls += ' ring-2 ring-indigo-500 ring-offset-1';
+              let cls = 'bg-[#FAF9F6] text-stone-600 border-stone-200 hover:bg-stone-100';
+              if (st === 'mastered') cls = 'bg-emerald-600 text-white border-emerald-600';
+              else if (st === 'review') cls = 'bg-rose-600 text-white border-rose-600';
+              if (cur) cls += ' ring-2 ring-stone-900 ring-offset-1';
               return (
                 <button
                   key={item.id}
@@ -541,7 +541,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                     onUpdateSession({ ...session, currentIndex: idx, updatedAt: new Date().toISOString() });
                     setSheetOpen(false);
                   }}
-                  className={`min-w-[32px] h-7 px-1.5 rounded-md border text-[11px] font-bold cursor-pointer ${cls}`}
+                  className={`min-w-[32px] h-7 px-1.5 rounded-md border text-[11px] font-medium cursor-pointer transition ${cls}`}
                 >
                   {idx + 1}
                 </button>
@@ -552,25 +552,22 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
       )}
 
       {/* Question Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">{q.type}</span>
-            <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">
-              {q.sourceTag}
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
-              {getNormalizedChapter(q)} · #{q.knowledgePoint}
+      <div className="bg-white rounded-xl border border-stone-200/90 p-5 sm:p-7 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-stone-100">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="px-2 py-0.5 rounded bg-stone-900 text-white text-[11px] font-medium">{q.type}</span>
+            <span className="text-stone-500 font-medium">{q.sourceTag}</span>
+            <span className="text-stone-300">/</span>
+            <span className="text-stone-700 font-medium">
+              {getNormalizedChapter(q)} · {q.knowledgePoint}
             </span>
             {wrongCount > 0 ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">
-                <Flame className="w-3 h-3" />
-                累计错 {wrongCount} 次
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium tabular-nums">
+                错 {wrongCount} 次
               </span>
             ) : isWrongBookEntryActive(wrongBook[q.id]) ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">
-                <Flame className="w-3 h-3" />
-                已主动入错题本
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium">
+                已标错题
               </span>
             ) : null}
           </div>
@@ -583,7 +580,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                     onDismissWrong(q.id);
                     onNotify('已将该题移出错题本');
                   }}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-500 hover:text-rose-700 bg-stone-50 hover:bg-rose-50/70 border border-stone-200/80 cursor-pointer transition"
                 >
                   移出错题本
                 </button>
@@ -596,25 +593,25 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                     onAddManualWrong(q.id);
                     onNotify('已主动加入错题本，随时可在错题本集中复刷');
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer transition"
                 >
                   <Flame className="w-3 h-3" />
-                  + 加入错题本
+                  加入错题本
                 </button>
               )
             )}
-            <span className="text-xs font-semibold text-indigo-600">本题 {perQuestionScore.toFixed(1)} 分</span>
+            <span className="text-xs font-medium text-stone-500 tabular-nums">{perQuestionScore.toFixed(1)} 分</span>
           </div>
         </div>
 
-        {/* Readable Stem */}
-        <div className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5">
+        {/* Readable Stem — Directly on Crisp Paper */}
+        <div className="py-1">
           {renderReadableBlocks(q.stem, 'stem')}
         </div>
 
         {/* MCQ / Subjective Workspace */}
         {isMcq && q.options ? (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {q.options.map((opt, optIdx) => {
                 const letter = String.fromCharCode(65 + optIdx);
@@ -627,32 +624,32 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 const isRightOption = isMulti
                   ? correctMultiLetters.includes(letter)
                   : isOptionMatch(opt, optIdx, q.correctAnswer);
-                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '✓' : '✗';
+                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '对' : '错';
                 const displayText = q.options && q.options.length > 2 ? stripOptionLetterPrefix(opt) : opt;
 
-                let cardClass = 'border-slate-200 bg-white text-slate-800 hover:bg-indigo-50/60 hover:border-indigo-300';
-                let badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+                let cardClass = 'border-stone-200/90 bg-white text-stone-800 hover:bg-[#FAF9F6] hover:border-stone-400';
+                let badgeClass = 'bg-stone-100 text-stone-600 border-stone-200/80';
                 if (chosen !== undefined) {
                   if (isRightOption && isSelected) {
-                    cardClass = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
-                    badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+                    cardClass = 'border-emerald-500/80 bg-emerald-50/50 text-stone-900 font-medium';
+                    badgeClass = 'bg-emerald-700 text-white border-emerald-700';
                   } else if (isRightOption && !isSelected) {
                     cardClass = isMulti
-                      ? 'border-amber-400 bg-amber-50/80 text-amber-950 font-semibold ring-1 ring-amber-200'
-                      : 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-200';
+                      ? 'border-amber-400 bg-amber-50/60 text-stone-900 font-medium'
+                      : 'border-emerald-500/80 bg-emerald-50/50 text-stone-900 font-medium';
                     badgeClass = isMulti
-                      ? 'bg-amber-500 text-white border-amber-500'
-                      : 'bg-emerald-600 text-white border-emerald-600';
+                      ? 'bg-amber-600 text-white border-amber-600'
+                      : 'bg-emerald-700 text-white border-emerald-700';
                   } else if (isSelected) {
-                    cardClass = 'border-rose-400 bg-rose-50 text-rose-950 font-semibold ring-1 ring-rose-200';
-                    badgeClass = 'bg-rose-500 text-white border-rose-500';
+                    cardClass = 'border-rose-400 bg-rose-50/55 text-stone-900 font-medium';
+                    badgeClass = 'bg-rose-600 text-white border-rose-600';
                   } else {
-                    cardClass = 'border-slate-200/70 bg-slate-50/40 text-slate-400';
-                    badgeClass = 'bg-slate-100 text-slate-400 border-slate-200';
+                    cardClass = 'border-stone-200/60 bg-[#FAF9F6]/50 text-stone-400';
+                    badgeClass = 'bg-stone-100 text-stone-400 border-stone-200/60';
                   }
                 } else if (isMulti && isSelected) {
-                  cardClass = 'border-indigo-500 bg-indigo-50/90 text-indigo-950 font-semibold ring-1 ring-indigo-300';
-                  badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+                  cardClass = 'border-stone-900 bg-stone-50 text-stone-900 font-medium';
+                  badgeClass = 'bg-stone-900 text-white border-stone-900';
                 }
 
                 return (
@@ -680,16 +677,16 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         });
                       }
                     }}
-                    className={`text-left flex items-start justify-between gap-2.5 px-4 py-3 text-sm rounded-xl border transition cursor-pointer ${cardClass}`}
+                    className={`text-left flex items-start justify-between gap-2.5 px-3.5 py-3 text-[14px] rounded-lg border transition cursor-pointer ${cardClass}`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-bold mt-0.5 ${badgeClass}`}>
+                      <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-semibold mt-0.5 ${badgeClass}`}>
                         {letterLabel}
                       </span>
                       <span className="leading-relaxed whitespace-pre-wrap break-words">{displayText}</span>
                     </div>
-                    {chosen !== undefined && isRightOption && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
-                    {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />}
+                    {chosen !== undefined && isRightOption && <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />}
+                    {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-1" />}
                   </button>
                 );
               })}
@@ -698,21 +695,21 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               {chosen !== undefined ? (
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border tabular-nums ${
                     isMcqCorrect
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-rose-50 text-rose-700 border-rose-200'
+                      ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200/80'
+                      : 'bg-rose-50/70 text-rose-800 border-rose-200/80'
                   }`}
                 >
                   {isMcqCorrect ? (
                     <>
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      回答正确！+{perQuestionScore.toFixed(1)} 分
+                      回答正确 +{perQuestionScore.toFixed(1)} 分
                     </>
                   ) : (
                     <>
                       <XCircle className="w-3.5 h-3.5" />
-                      回答有误（已自动存入错题本，累计错 {wrongBook[q.id]?.wrongCount || 1} 次）
+                      回答有误（已入错题本，累计错 {wrongBook[q.id]?.wrongCount || 1} 次）
                     </>
                   )}
                 </span>
@@ -730,10 +727,10 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       revealedIds: { ...session.revealedIds, [q.id]: true },
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  确认提交多选（已选 {multiDraft.length > 0 ? multiDraft.join('') : '0 项'}）
+                  提交多选（{multiDraft.length > 0 ? multiDraft.join('') : '未选'}）
                 </button>
               ) : null}
             </div>
@@ -773,8 +770,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         });
                       }
                     }}
-                    placeholder="输入你的填空答案（多空用空格或顿号隔开，按 Enter 自动判分并计分）…"
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                    placeholder="输入填空答案（按 Enter 自动判分）"
+                    className="flex-1 rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
                   />
                   <button
                     type="button"
@@ -795,7 +792,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         selfGrades: { ...session.selfGrades, [q.id]: ok ? 'mastered' : 'review' },
                       });
                     }}
-                    className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-2xs"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     提交判分
@@ -803,21 +800,21 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 </div>
                 {selfGrade && (
                   <div
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border tabular-nums ${
                       selfGrade === 'mastered'
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                        ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200/80'
+                        : 'bg-rose-50/70 text-rose-800 border-rose-200/80'
                     }`}
                   >
                     {selfGrade === 'mastered' ? (
                       <>
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        回答正确！+{perQuestionScore.toFixed(1)} 分
+                        回答正确 +{perQuestionScore.toFixed(1)} 分
                       </>
                     ) : (
                       <>
                         <XCircle className="w-3.5 h-3.5" />
-                        与参考答案有差异，已存入错题本（若表述等价可点下方「✓ 已掌握」）
+                        与参考答案有差异，已存入错题本（表述等价可点下方「已掌握」）
                       </>
                     )}
                   </div>
@@ -836,10 +833,10 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 }
                 placeholder={
                   q.type === '简答'
-                    ? '在此默写核心关键词提纲，核对踩分框架后点击右侧「已掌握（计分）」或「没掌握（入错题本）」…'
-                    : '在此写下你的解题步骤与结论，核对解析后点击右侧「已掌握（计分）」或「没掌握（入错题本）」…'
+                    ? '在此默写关键词要点，核对答案后选择「已掌握」或「没掌握」…'
+                    : '在此写下解题步骤与结论，核对解析后选择「已掌握」或「没掌握」…'
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                className="w-full rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
               />
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -853,22 +850,22 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       updatedAt: new Date().toISOString(),
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-800 hover:bg-stone-100 cursor-pointer transition"
                 >
                   {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {isRevealed ? '收起解析' : '核对参考答案与详解'}
+                  {isRevealed ? '收起解析' : '核对答案与解析'}
                 </button>
                 <button
                   type="button"
                   disabled={Boolean(aiGradingIds[q.id])}
                   onClick={() => handleGradeAI(q)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-45 cursor-pointer transition"
                 >
                   {aiGradingIds[q.id] ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}
                   AI 批改
                 </button>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 tabular-nums">
                 <button
                   type="button"
                   onClick={() =>
@@ -877,13 +874,13 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       selfGrades: { ...session.selfGrades, [q.id]: 'mastered' },
                     })
                   }
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     selfGrade === 'mastered'
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-white text-emerald-800 border-stone-200 hover:bg-emerald-50/70'
                   }`}
                 >
-                  ✓ 已掌握（+{perQuestionScore.toFixed(1)}分）
+                  已掌握 (+{perQuestionScore.toFixed(1)})
                 </button>
                 <button
                   type="button"
@@ -893,28 +890,28 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       selfGrades: { ...session.selfGrades, [q.id]: 'review' },
                     })
                   }
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     selfGrade === 'review'
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'
+                      ? 'bg-rose-700 text-white border-rose-700'
+                      : 'bg-white text-rose-700 border-stone-200 hover:bg-rose-50/70'
                   }`}
                 >
-                  ✗ 没掌握（0分入错题本）
+                  没掌握 (入错题本)
                 </button>
               </div>
             </div>
             {aiErrors[q.id] && (
-              <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+              <div className="text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-2">
                 {aiErrors[q.id]}
               </div>
             )}
             {aiGrades[q.id] && (
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-1.5">
-                <div className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <div className="border-l-2 border-stone-900 bg-[#FAF9F6] rounded-r-lg p-3.5 space-y-1.5">
+                <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-stone-500" />
                   AI 批改反馈（{getAIStatusLabel(aiConfig)}）
                 </div>
-                <div className="text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                <div className="text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed">
                   {aiGrades[q.id]}
                 </div>
               </div>
@@ -922,7 +919,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           </div>
         )}
 
-        {/* Revealed Explanation (Dual-Mode: 👶 宝宝级详解版 ⇄ ⚡ 考试速通版) */}
+        {/* Revealed Explanation */}
         {isRevealed && (
           <AnswerExplanationPanel
             question={q}
@@ -932,7 +929,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         )}
 
         {/* Bottom Prev / Next / Finish Bar */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
           <button
             type="button"
             disabled={safeIndex <= 0}
@@ -943,7 +940,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 updatedAt: new Date().toISOString(),
               })
             }
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 disabled:opacity-35 cursor-pointer transition"
           >
             <ChevronLeft className="w-4 h-4" />
             上一题
@@ -959,7 +956,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                   updatedAt: new Date().toISOString(),
                 })
               }
-              className="inline-flex items-center gap-1 px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+              className="inline-flex items-center gap-1 px-5 py-2 rounded-lg text-xs font-medium bg-stone-900 hover:bg-stone-800 text-white cursor-pointer transition"
             >
               下一题
               <ChevronRight className="w-4 h-4" />
@@ -976,10 +973,10 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 }
                 onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs font-medium bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer transition"
             >
               <Flag className="w-4 h-4" />
-              完成全部并交卷看分
+              交卷看分
             </button>
           )}
         </div>

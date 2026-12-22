@@ -14,7 +14,7 @@ export function renderInlineRichText(text: string): React.ReactNode {
       {tokens.map((tok, i) => {
         if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
           return (
-            <strong key={i} className="font-bold text-slate-900">
+            <strong key={i} className="font-semibold text-stone-900">
               {tok.slice(2, -2)}
             </strong>
           );
@@ -23,7 +23,7 @@ export function renderInlineRichText(text: string): React.ReactNode {
           return (
             <code
               key={i}
-              className="font-mono text-[0.92em] bg-slate-100 text-indigo-800 px-1 py-0.5 rounded border border-slate-200/80"
+              className="font-mono text-[0.9em] bg-stone-100 text-stone-800 px-1.5 py-0.5 rounded border border-stone-200/90"
             >
               {tok.slice(1, -1)}
             </code>
@@ -49,9 +49,8 @@ function isAsciiDiagramOrLongDivLine(rawLine: string): boolean {
 
 /**
  * Renders multi-line Chinese exam stems, step-by-step calculations, and answers
- * with clean paragraph breaks, highlighted sub-question markers (1)/(2),
- * inline bold/code formatting, monospace ASCII diagrams/long-division blocks,
- * bullet indentation, and styled HTML tables for pipe-delimited grids.
+ * with clean editorial paragraph breaks, restrained markers, monospace ASCII blocks,
+ * and three-line style academic tables.
  */
 export function renderReadableBlocks(
   text: string,
@@ -74,7 +73,6 @@ export function renderReadableBlocks(
       continue;
     }
 
-    // Contiguous monospace ASCII diagram / CRC binary long division block (check BEFORE pipe tables!)
     if (isAsciiDiagramOrLongDivLine(raw)) {
       const codeLines: string[] = [raw];
       i += 1;
@@ -95,7 +93,6 @@ export function renderReadableBlocks(
       continue;
     }
 
-    // Markdown pipe table (header + --- separator + body rows)
     if (
       line.includes('|') &&
       i + 1 < rawLines.length &&
@@ -125,19 +122,19 @@ export function renderReadableBlocks(
 
   const baseTextClass =
     variant === 'stem'
-      ? 'text-[14.5px] sm:text-[15.5px] text-slate-900 leading-[1.75]'
+      ? 'text-[15.5px] sm:text-[16.5px] text-stone-900 leading-[1.8]'
       : variant === 'answer'
-      ? 'text-xs sm:text-[13.5px] text-slate-900 leading-[1.75]'
-      : 'text-xs sm:text-[13px] text-slate-700 leading-[1.75]';
+      ? 'text-[13.5px] sm:text-[14px] text-stone-900 leading-[1.75]'
+      : 'text-[13px] sm:text-[13.5px] text-stone-700 leading-[1.75]';
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       {blocks.map((blk, idx) => {
         if (blk.kind === 'code') {
           return (
             <pre
               key={idx}
-              className="overflow-x-auto my-2 rounded-xl border border-slate-200 bg-slate-900 text-emerald-200 font-mono text-[11.5px] sm:text-xs leading-[1.6] px-3.5 py-2.5 whitespace-pre"
+              className="overflow-x-auto my-2 rounded-lg border border-stone-200 bg-[#FAF9F6] text-stone-800 font-mono text-[12px] leading-[1.65] px-3.5 py-2.5 whitespace-pre"
             >
               {blk.lines.join('\n')}
             </pre>
@@ -146,14 +143,14 @@ export function renderReadableBlocks(
 
         if (blk.kind === 'table') {
           return (
-            <div key={idx} className="overflow-x-auto my-2 rounded-xl border border-slate-200 bg-white">
-              <table className="min-w-full text-xs border-collapse">
+            <div key={idx} className="overflow-x-auto my-2.5 rounded-lg border border-stone-200 bg-white">
+              <table className="min-w-full text-xs border-collapse tabular-nums">
                 <thead>
-                  <tr className="bg-slate-100/90 text-slate-800 border-b border-slate-200">
+                  <tr className="bg-[#FAF9F6] text-stone-800 border-b border-stone-200">
                     {blk.header.map((h, hi) => (
                       <th
                         key={hi}
-                        className="px-2.5 py-1.5 text-left font-bold whitespace-nowrap border-r last:border-r-0 border-slate-200/70"
+                        className="px-3 py-2 text-left font-semibold whitespace-nowrap border-r last:border-r-0 border-stone-200/70"
                       >
                         {renderInlineRichText(h)}
                       </th>
@@ -162,11 +159,11 @@ export function renderReadableBlocks(
                 </thead>
                 <tbody>
                   {blk.rows.map((row, ri) => (
-                    <tr key={ri} className="border-b last:border-b-0 border-slate-100 even:bg-slate-50/50">
+                    <tr key={ri} className="border-b last:border-b-0 border-stone-100 even:bg-[#FAF9F6]/60">
                       {row.map((cell, ci) => (
                         <td
                           key={ci}
-                          className="px-2.5 py-1.5 text-slate-700 border-r last:border-r-0 border-slate-100"
+                          className="px-3 py-2 text-stone-700 border-r last:border-r-0 border-stone-100"
                         >
                           {renderInlineRichText(cell)}
                         </td>
@@ -186,11 +183,11 @@ export function renderReadableBlocks(
           const rest = ln.slice(closeIdx + 1).trim();
           return (
             <p key={idx} className={`${baseTextClass} break-words`}>
-              <span className="inline-block font-bold text-indigo-800 bg-indigo-50/90 border border-indigo-200/70 px-1.5 py-0.2 rounded mr-1.5 text-[12.5px]">
+              <span className="inline-block font-semibold text-stone-800 bg-stone-100 border border-stone-200/80 px-1.5 py-0.2 rounded mr-1.5 text-[12px]">
                 {tag}
               </span>
               {rest && (
-                <span className={variant === 'stem' ? 'font-semibold text-slate-900' : ''}>
+                <span className={variant === 'stem' ? 'font-medium text-stone-900' : ''}>
                   {renderInlineRichText(rest)}
                 </span>
               )}
@@ -202,8 +199,8 @@ export function renderReadableBlocks(
         );
         if (subMatch) {
           return (
-            <div key={idx} className={`flex items-start gap-2 pl-1 ${baseTextClass}`}>
-              <span className="shrink-0 font-bold text-indigo-700 bg-indigo-50/70 px-1.5 py-0.2 rounded text-[12px] mt-0.5">
+            <div key={idx} className={`flex items-start gap-2 pl-0.5 ${baseTextClass}`}>
+              <span className="shrink-0 font-semibold text-stone-700 bg-stone-100 px-1.5 py-0.2 rounded text-[12px] mt-0.5 tabular-nums">
                 {subMatch[1]}
               </span>
               <span className="break-words flex-1">{renderInlineRichText(subMatch[2])}</span>
@@ -212,8 +209,8 @@ export function renderReadableBlocks(
         }
         if (/^[•▪●\-]\s+/.test(ln)) {
           return (
-            <div key={idx} className={`flex items-start gap-2 pl-2 ${baseTextClass}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0" />
+            <div key={idx} className={`flex items-start gap-2.5 pl-1.5 ${baseTextClass}`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-stone-400 mt-2.5 shrink-0" />
               <span className="break-words flex-1">
                 {renderInlineRichText(ln.replace(/^[•▪●\-]\s+/, ''))}
               </span>
@@ -221,7 +218,7 @@ export function renderReadableBlocks(
           );
         }
         return (
-          <p key={idx} className={`${baseTextClass} break-words ${variant === 'stem' ? 'font-medium' : ''}`}>
+          <p key={idx} className={`${baseTextClass} break-words ${variant === 'stem' ? 'font-normal' : ''}`}>
             {renderInlineRichText(ln)}
           </p>
         );
