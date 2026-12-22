@@ -1,21 +1,106 @@
 import React from 'react';
 
+export interface HighlightOptions {
+  query?: string;
+  terms?: string[];
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildHighlightMatcher(highlight?: HighlightOptions): {
+  regex: RegExp;
+  lowerSet: Set<string>;
+} | null {
+  if (!highlight) return null;
+  const tokens = Array.from(
+    new Set(
+      [
+        ...(highlight.query?.trim() ? [highlight.query.trim()] : []),
+        ...(highlight.terms || []).map((t) => t.trim()).filter((t) => t.length >= 2),
+      ].sort((a, b) => b.length - a.length)
+    )
+  );
+  if (tokens.length === 0) return null;
+  const parts = tokens.map((t) => {
+    const esc = escapeRegExp(t);
+    if (/^[A-Za-z0-9_./-]+$/.test(t) && t.length <= 5) {
+      return `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`;
+    }
+    return esc;
+  });
+  return {
+    regex: new RegExp(`(${parts.join('|')})`, 'gi'),
+    lowerSet: new Set(tokens.map((t) => t.toLowerCase())),
+  };
+}
+
+function renderHighlightedLeaf(
+  segment: string,
+  matcher: { regex: RegExp; lowerSet: Set<string> } | null,
+  keyPrefix: string
+): React.ReactNode {
+  if (!segment) return null;
+  if (!matcher) return segment;
+  const parts = segment.split(matcher.regex);
+  if (parts.length === 1) return segment;
+  return (
+    <>
+      {parts.map((p, idx) =>
+        matcher.lowerSet.has(p.toLowerCase()) ? (
+          <mark
+            key={`${keyPrefix}-m-${idx}`}
+            className="bg-amber-200/95 text-amber-950 rounded px-0.5 font-semibold"
+          >
+            {p}
+          </mark>
+        ) : (
+          <React.Fragment key={`${keyPrefix}-t-${idx}`}>{p}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
 /**
- * Parses lightweight inline markdown (**bold**, `code`) cleanly so raw markdown
- * syntax never leaks into student-facing stems, explanations, or tables.
+ * Strips paired markdown syntax (**bold**, `code`) for plain preview snippets
+ * such as search dropdowns.
  */
-export function renderInlineRichText(text: string): React.ReactNode {
+export function stripMarkdownForSnippet(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/`([^`\n]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Parses lightweight inline markdown (**bold**, `code`) cleanly AND supports
+ * simultaneous keyword <mark> highlighting so raw markdown syntax never leaks
+ * into student-facing stems, study guides, explanations, or tables.
+ */
+export function renderInlineRichText(
+  text: string,
+  highlight?: HighlightOptions
+): React.ReactNode {
   if (!text) return null;
-  if (!text.includes('**') && !text.includes('`')) return text;
+  const matcher = buildHighlightMatcher(highlight);
+
+  if (!text.includes('**') && !text.includes('`')) {
+    return renderHighlightedLeaf(text, matcher, 'plain');
+  }
 
   const tokens = text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g);
   return (
     <>
       {tokens.map((tok, i) => {
+        if (!tok) return null;
         if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
           return (
             <strong key={i} className="font-semibold text-stone-900">
-              {tok.slice(2, -2)}
+              {renderHighlightedLeaf(tok.slice(2, -2), matcher, `b${i}`)}
             </strong>
           );
         }
@@ -23,13 +108,17 @@ export function renderInlineRichText(text: string): React.ReactNode {
           return (
             <code
               key={i}
-              className="font-mono text-[0.9em] bg-stone-100 text-stone-800 px-1.5 py-0.5 rounded border border-stone-200/90"
+              className="font-mono text-[0.9em] bg-stone-100/90 text-stone-800 px-1.5 py-0.5 rounded border border-stone-200/80"
             >
-              {tok.slice(1, -1)}
+              {renderHighlightedLeaf(tok.slice(1, -1), matcher, `c${i}`)}
             </code>
           );
         }
-        return <React.Fragment key={i}>{tok}</React.Fragment>;
+        return (
+          <React.Fragment key={i}>
+            {renderHighlightedLeaf(tok, matcher, `p${i}`)}
+          </React.Fragment>
+        );
       })}
     </>
   );
@@ -48,9 +137,204 @@ function isAsciiDiagramOrLongDivLine(rawLine: string): boolean {
 }
 
 /**
+ * Breaks dense wall-of-text Chinese paragraphs into clean, scannable lines:
+ * - Separates standalone leading 【...】 section banners from body text
+ * - Forces a line break before inline ①②③④ / （1）（2） / A. B. C. / 注意： items
+ * - Never corrupts decimals (8.5), code/ASCII diagrams, or phrases like 特征① / 情况（1）
+ */
+export function splitReadableLines(rawLine: string): string[] {
+  const trimmed = rawLine.trim();
+  if (!trimmed) return [];
+  if (isAsciiDiagramOrLongDivLine(rawLine)) return [rawLine];
+
+  let s = trimmed;
+
+  // 1. Separate standalone leading 【...】 banner when followed by numbered list or long body
+  const leadTag = s.match(/^(【[^】]{2,42}】)\s*(.+)$/);
+  if (leadTag) {
+    const tag = leadTag[1];
+    const rest = leadTag[2].trim();
+    const isBannerTag =
+      tag.includes('补充考点') ||
+      tag.includes('核心原理') ||
+      tag.includes('易错排除') ||
+      tag.includes('易混辨析') ||
+      tag.includes('智慧树') ||
+      tag.includes('期末') ||
+      tag.includes('题型') ||
+      tag.includes('解题') ||
+      /^[①②③④⑤⑥⑦⑧⑨⑩]|^[（(][1-9][）)]|^[1-9]\.\s|^[A-E]\.\s/.test(rest) ||
+      rest.length >= 65;
+    if (isBannerTag && rest.length > 0) {
+      s = `${tag}\n${rest}`;
+    }
+  }
+
+  // 2. Break before inline circled numerals ①-⑩ when preceded by delimiter punctuation or closing bracket
+  s = s.replace(/([：:；;。！？】\]）)\s])\s*([①②③④⑤⑥⑦⑧⑨⑩])/g, '$1\n$2');
+
+  // 3. Break before inline （1）-(15) or (1)-(15) when preceded by sentence/clause delimiter
+  s = s.replace(/([：:；;。！？】])\s*([（(](?:[1-9]|1[0-5])[）)])/g, '$1\n$2');
+
+  // 4. Break before inline lettered sub-items A. B. C. D. E. after delimiter
+  s = s.replace(/([：:；;。！？])\s*([A-E]\.\s+)/g, '$1\n$2');
+
+  // 5. Break before inline numbered items "1. " "2. " after delimiter (won't split 8.5 or P1.2)
+  s = s.replace(/([：:；;。！？])\s*([1-9]\.\s+(?=[\u4e00-\u9fa5*`A-Za-z]))/g, '$1\n$2');
+
+  // 6. Break before standalone reminder/callout labels after sentence end
+  s = s.replace(
+    /([。！？；;）)])\s*((?:注意|特别注意|易错提醒|口诀|核心结论)[：:]|【(?:注意|易混辨析|智慧树[^】]*|期末[^】]*|易错[^】]*)】|⚠\s*)/g,
+    '$1\n$2'
+  );
+
+  return s
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Renders a single study-guide paragraph or callout cell with automatic line breaks
+ * before numbered items, clean hanging indents, inline rich text (zero raw ** or `),
+ * and full preservation of search/spotlight <mark> highlights.
+ */
+export function renderStudyBlockText(
+  text: string,
+  options?: {
+    query?: string;
+    terms?: string[];
+    inSpot?: boolean;
+    compact?: boolean;
+  }
+): React.ReactNode {
+  if (!text) return null;
+  const highlight: HighlightOptions = {
+    query: options?.query,
+    terms: options?.terms,
+  };
+  const compact = Boolean(options?.compact);
+
+  const rawLines = text.replace(/\r\n/g, '\n').replace(/<br\s*\/?>/gi, '\n').split('\n');
+  const lines: string[] = [];
+  for (const rl of rawLines) {
+    lines.push(...splitReadableLines(rl));
+  }
+  if (lines.length === 0) return null;
+
+  const textTone = options?.inSpot ? 'text-stone-950' : 'text-stone-700';
+  const bodySize = compact ? 'text-xs leading-[1.7]' : 'text-[13.5px] leading-[1.82]';
+
+  // Fast-path for simple single-line plain paragraphs without special prefixes
+  if (
+    lines.length === 1 &&
+    !/^(【[^】]+】|[①②③④⑤⑥⑦⑧⑨⑩]|[（(](?:[1-9]|1[0-5])[）)]|[1-9][.、)）]\s*|[A-E]\.\s+|[•▪●◦]\s*|(?:注意|特别注意|易错提醒)[：:])/.test(
+      lines[0]
+    )
+  ) {
+    return (
+      <span className={`${bodySize} ${textTone} break-words`}>
+        {renderInlineRichText(lines[0], highlight)}
+      </span>
+    );
+  }
+
+  return (
+    <div className={compact ? 'space-y-1.5' : 'space-y-2'}>
+      {lines.map((ln, idx) => {
+        // 1. Standalone 【...】 banner line
+        if (/^【[^】]{2,44}】$/.test(ln)) {
+          return (
+            <div
+              key={idx}
+              className={`${compact ? 'text-xs' : 'text-[13px]'} font-semibold text-stone-900 tracking-tight ${
+                idx > 0 ? 'pt-1' : ''
+              }`}
+            >
+              {renderInlineRichText(ln, highlight)}
+            </div>
+          );
+        }
+
+        // 2. Inline 【tag】 + body
+        if (ln.startsWith('【') && ln.includes('】') && ln.indexOf('】') < 38) {
+          const closeIdx = ln.indexOf('】');
+          const tag = ln.slice(0, closeIdx + 1);
+          const rest = ln.slice(closeIdx + 1).trim();
+          return (
+            <p key={idx} className={`${bodySize} ${textTone} break-words`}>
+              <span className="inline-block font-semibold text-stone-800 bg-stone-100 border border-stone-200/80 px-1.5 py-0.2 rounded mr-1.5 text-[12px]">
+                {renderInlineRichText(tag, highlight)}
+              </span>
+              {rest && renderInlineRichText(rest, highlight)}
+            </p>
+          );
+        }
+
+        // 3. Circled / parenthesized / numbered / lettered hanging-indent item
+        const enumMatch = ln.match(
+          /^([①②③④⑤⑥⑦⑧⑨⑩]|[（(](?:[1-9]|1[0-5])[）)]|[1-9][.、)）]|[A-E]\.)\s*(.+)$/
+        );
+        if (enumMatch) {
+          return (
+            <div
+              key={idx}
+              className={`flex items-start gap-2 ${compact ? '' : 'pl-0.5'} ${bodySize} ${textTone}`}
+            >
+              <span className="shrink-0 font-semibold text-stone-800 tabular-nums select-none min-w-[1.35rem]">
+                {enumMatch[1]}
+              </span>
+              <span className="flex-1 break-words">
+                {renderInlineRichText(enumMatch[2], highlight)}
+              </span>
+            </div>
+          );
+        }
+
+        // 4. Bullet items (• ▪ ● ◦)
+        const bulletMatch = ln.match(/^([•▪●◦])\s*(.+)$/);
+        if (bulletMatch) {
+          return (
+            <div key={idx} className={`flex items-start gap-2 pl-1 ${bodySize} ${textTone}`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-stone-400 mt-2.5 shrink-0" />
+              <span className="flex-1 break-words">
+                {renderInlineRichText(bulletMatch[2], highlight)}
+              </span>
+            </div>
+          );
+        }
+
+        // 5. Reminder / 注意： line
+        const noteMatch = ln.match(/^((?:注意|特别注意|易错提醒|口诀|核心结论)[：:])\s*(.+)$/);
+        if (noteMatch) {
+          return (
+            <p
+              key={idx}
+              className={`${bodySize} ${textTone} break-words ${
+                idx > 0 ? 'pt-1 border-t border-stone-200/60' : ''
+              }`}
+            >
+              <span className="font-semibold text-stone-900 mr-1">{noteMatch[1]}</span>
+              {renderInlineRichText(noteMatch[2], highlight)}
+            </p>
+          );
+        }
+
+        // 6. Standard paragraph line
+        return (
+          <p key={idx} className={`${bodySize} ${textTone} break-words`}>
+            {renderInlineRichText(ln, highlight)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
  * Renders multi-line Chinese exam stems, step-by-step calculations, and answers
- * with clean editorial paragraph breaks, restrained markers, monospace ASCII blocks,
- * and three-line style academic tables.
+ * with clean editorial paragraph breaks, automatic line-breaks before inline
+ * enumerations, restrained markers, monospace ASCII blocks, and three-line tables.
  */
 export function renderReadableBlocks(
   text: string,
@@ -116,7 +400,10 @@ export function renderReadableBlocks(
       continue;
     }
 
-    blocks.push({ kind: 'line', text: line });
+    // Split inline enumerations so answers & analyses never pile into bricks
+    for (const splitLn of splitReadableLines(line)) {
+      blocks.push({ kind: 'line', text: splitLn });
+    }
     i += 1;
   }
 
@@ -124,11 +411,11 @@ export function renderReadableBlocks(
     variant === 'stem'
       ? 'text-[15.5px] sm:text-[16.5px] text-stone-900 leading-[1.8]'
       : variant === 'answer'
-      ? 'text-[13.5px] sm:text-[14px] text-stone-900 leading-[1.75]'
-      : 'text-[13px] sm:text-[13.5px] text-stone-700 leading-[1.75]';
+      ? 'text-[13.5px] sm:text-[14px] text-stone-900 leading-[1.78]'
+      : 'text-[13px] sm:text-[13.5px] text-stone-700 leading-[1.78]';
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {blocks.map((blk, idx) => {
         if (blk.kind === 'code') {
           return (
@@ -177,7 +464,16 @@ export function renderReadableBlocks(
         }
 
         const ln = blk.text;
-        if (ln.startsWith('【') && ln.includes('】') && ln.indexOf('】') < 34) {
+        if (/^【[^】]{2,42}】$/.test(ln)) {
+          return (
+            <div key={idx} className={`pt-1 ${baseTextClass}`}>
+              <span className="inline-block font-semibold text-stone-800 bg-stone-100 border border-stone-200/80 px-2 py-0.5 rounded text-[12px]">
+                {ln}
+              </span>
+            </div>
+          );
+        }
+        if (ln.startsWith('【') && ln.includes('】') && ln.indexOf('】') < 38) {
           const closeIdx = ln.indexOf('】');
           const tag = ln.slice(0, closeIdx + 1);
           const rest = ln.slice(closeIdx + 1).trim();
@@ -195,24 +491,24 @@ export function renderReadableBlocks(
           );
         }
         const subMatch = ln.match(
-          /^([（(][1-9][）)]|[1-9][)）]|[①②③④⑤⑥⑦⑧]|第\s*[1-9一二三四五]\s*[问步][：:]?)\s*(.*)$/
+          /^([（(](?:[1-9]|1[0-5])[）)]|[1-9][.、)）]|[①②③④⑤⑥⑦⑧⑨⑩]|[A-E]\.|第\s*[1-9一二三四五]\s*[问步][：:]?)\s*(.+)$/
         );
         if (subMatch) {
           return (
             <div key={idx} className={`flex items-start gap-2 pl-0.5 ${baseTextClass}`}>
-              <span className="shrink-0 font-semibold text-stone-700 bg-stone-100 px-1.5 py-0.2 rounded text-[12px] mt-0.5 tabular-nums">
+              <span className="shrink-0 font-semibold text-stone-800 bg-stone-100/90 px-1.5 py-0.2 rounded text-[12px] mt-0.5 tabular-nums">
                 {subMatch[1]}
               </span>
               <span className="break-words flex-1">{renderInlineRichText(subMatch[2])}</span>
             </div>
           );
         }
-        if (/^[•▪●\-]\s+/.test(ln)) {
+        if (/^[•▪●◦\-]\s+/.test(ln)) {
           return (
             <div key={idx} className={`flex items-start gap-2.5 pl-1.5 ${baseTextClass}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-stone-400 mt-2.5 shrink-0" />
               <span className="break-words flex-1">
-                {renderInlineRichText(ln.replace(/^[•▪●\-]\s+/, ''))}
+                {renderInlineRichText(ln.replace(/^[•▪●◦\-]\s+/, ''))}
               </span>
             </div>
           );

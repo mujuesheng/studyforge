@@ -41859,7 +41859,7 @@
           {
             "letter": "E",
             "isCorrect": false,
-            "reason": "DMA 传输的**开始前（CPU 初始化参数）**和**结束后（DMA 发中断给 CPU 收尾）"
+            "reason": "DMA 传输的**开始前（CPU 初始化参数）**和**结束后（DMA 发中断给 CPU 收尾）**"
           }
         ]
       }

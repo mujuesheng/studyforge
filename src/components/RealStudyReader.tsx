@@ -24,6 +24,11 @@ import { GuideJumpTarget, RegionAnnotation } from '../types/study';
 import { AIConfig, askRegionFollowUp, getAIStatusLabel, isAIConfigured } from '../utils/aiClient';
 import { assetUrl } from '../utils/assetUrl';
 import {
+  renderInlineRichText,
+  renderStudyBlockText,
+  stripMarkdownForSnippet,
+} from '../utils/readableText';
+import {
   MobileFloatingMenuButton,
   MobileLeftDrawer,
   MobileSlimTriggerBar,
@@ -82,22 +87,6 @@ export interface RealStudyReaderProps {
   onNotify: (msg: string) => void;
 }
 
-function escapeRegExp(str: string) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function buildHighlightRegex(tokens: string[]): RegExp {
-  const parts = tokens.map((t) => {
-    const esc = escapeRegExp(t);
-    // Use ASCII alphanumeric boundary for pure short English/ASCII tokens so "OSI" never matches inside "Composition"!
-    if (/^[A-Za-z0-9_./-]+$/.test(t) && t.length <= 5) {
-      return `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`;
-    }
-    return esc;
-  });
-  return new RegExp(`(${parts.join('|')})`, 'gi');
-}
-
 function HighlightText({
   text,
   query,
@@ -107,31 +96,7 @@ function HighlightText({
   query: string;
   terms?: string[];
 }) {
-  const tokens = Array.from(
-    new Set(
-      [
-        ...(query.trim() ? [query.trim()] : []),
-        ...(terms || []).map((t) => t.trim()).filter((t) => t.length >= 2),
-      ].sort((a, b) => b.length - a.length)
-    )
-  );
-  if (tokens.length === 0) return <>{text}</>;
-  const regex = buildHighlightRegex(tokens);
-  const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
-  const parts = text.split(regex);
-  return (
-    <>
-      {parts.map((p, idx) =>
-        lowerSet.has(p.toLowerCase()) ? (
-          <mark key={idx} className="bg-amber-200/95 text-amber-950 rounded px-0.5 font-semibold">
-            {p}
-          </mark>
-        ) : (
-          <React.Fragment key={idx}>{p}</React.Fragment>
-        )
-      )}
-    </>
-  );
+  return <>{renderInlineRichText(text, { query, terms })}</>;
 }
 
 interface GuideSpotlightState {
@@ -780,7 +745,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       <span className="text-[11px] font-semibold text-indigo-800 truncate">{m.section.title}</span>
                     </div>
                     <div className="text-[10.5px] text-slate-600 truncate mt-0.5">
-                      <HighlightText text={m.snippet} query={searchQuery} />
+                      <HighlightText text={stripMarkdownForSnippet(m.snippet)} query={searchQuery} />
                     </div>
                   </button>
                 ))
@@ -981,7 +946,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       <span className="text-[11px] font-semibold text-stone-900 truncate">{m.section.title}</span>
                     </div>
                     <div className="text-[10.5px] text-stone-500 truncate mt-0.5">
-                      <HighlightText text={m.snippet} query={searchQuery} />
+                      <HighlightText text={stripMarkdownForSnippet(m.snippet)} query={searchQuery} />
                     </div>
                   </button>
                 ))}
@@ -1247,15 +1212,13 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     }
                     if (blk.type === 'p' && blk.text) {
                       return (
-                        <p
-                          key={bIdx}
-                          data-block-idx={bIdx}
-                          className={`text-[13.5px] leading-[1.8] whitespace-pre-wrap ${
-                            inSpot ? 'text-stone-950 font-medium' : 'text-stone-700'
-                          }`}
-                        >
-                          <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
-                        </p>
+                        <div key={bIdx} data-block-idx={bIdx}>
+                          {renderStudyBlockText(blk.text, {
+                            query: hlQuery,
+                            terms: hlTerms,
+                            inSpot,
+                          })}
+                        </div>
                       );
                     }
                     if (blk.type === 'img' && blk.src) {
@@ -1291,13 +1254,17 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                           <div
                             key={bIdx}
                             data-block-idx={bIdx}
-                            className={`my-2 border-l-2 rounded-r-lg px-4 py-3 text-[13px] leading-[1.75] whitespace-pre-wrap ${
+                            className={`my-2 border-l-2 rounded-r-lg px-4 py-3 ${
                               inSpot
-                                ? 'border-amber-500 bg-amber-50/70 text-stone-950'
-                                : 'border-stone-400 bg-[#FAF9F6] text-stone-700'
+                                ? 'border-amber-500 bg-amber-50/70'
+                                : 'border-stone-400 bg-[#FAF9F6]'
                             }`}
                           >
-                            <HighlightText text={calloutText} query={hlQuery} terms={hlTerms} />
+                            {renderStudyBlockText(calloutText, {
+                              query: hlQuery,
+                              terms: hlTerms,
+                              inSpot,
+                            })}
                           </div>
                         );
                       }
@@ -1365,11 +1332,20 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                             本行对应
                                           </span>
                                         )}
-                                        <HighlightText
-                                          text={cell}
-                                          query={hlQuery}
-                                          terms={rowSpotSet ? (isTargetRow ? hlTerms : undefined) : hlTerms}
-                                        />
+                                        {cell.length > 24 || cell.includes('\n') || /[①②③④⑤]/.test(cell) ? (
+                                          renderStudyBlockText(cell, {
+                                            query: hlQuery,
+                                            terms: rowSpotSet ? (isTargetRow ? hlTerms : undefined) : hlTerms,
+                                            inSpot: isTargetRow,
+                                            compact: true,
+                                          })
+                                        ) : (
+                                          <HighlightText
+                                            text={cell}
+                                            query={hlQuery}
+                                            terms={rowSpotSet ? (isTargetRow ? hlTerms : undefined) : hlTerms}
+                                          />
+                                        )}
                                       </td>
                                     ))}
                                   </tr>
