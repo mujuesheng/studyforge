@@ -637,7 +637,7 @@ export function App() {
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span>精讲宝典</span>
                   <span className="text-[11px] text-stone-400 tabular-nums">
-                    {courseId === 'os' ? '15份' : '8份'}
+                    {courseId === 'os' ? '17份' : '8份'}
                   </span>
                 </button>
                 <button

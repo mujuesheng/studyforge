@@ -98,9 +98,25 @@ export function renderInlineRichText(
       {tokens.map((tok, i) => {
         if (!tok) return null;
         if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+          const inner = tok.slice(2, -2);
           return (
             <strong key={i} className="font-semibold text-stone-900">
-              {renderHighlightedLeaf(tok.slice(2, -2), matcher, `b${i}`)}
+              {inner.includes('`')
+                ? inner.split(/(`[^`\n]+`)/g).map((sub, si) =>
+                    sub.startsWith('`') && sub.endsWith('`') && sub.length > 2 ? (
+                      <code
+                        key={`bc-${i}-${si}`}
+                        className="font-mono text-[0.9em] bg-stone-100/90 text-stone-900 px-1 py-0.5 rounded border border-stone-200/80"
+                      >
+                        {renderHighlightedLeaf(sub.slice(1, -1), matcher, `bc${i}-${si}`)}
+                      </code>
+                    ) : (
+                      <React.Fragment key={`bt-${i}-${si}`}>
+                        {renderHighlightedLeaf(sub, matcher, `bt${i}-${si}`)}
+                      </React.Fragment>
+                    )
+                  )
+                : renderHighlightedLeaf(inner, matcher, `b${i}`)}
             </strong>
           );
         }
@@ -216,32 +232,59 @@ export function renderStudyBlockText(
   const compact = Boolean(options?.compact);
 
   const rawLines = text.replace(/\r\n/g, '\n').replace(/<br\s*\/?>/gi, '\n').split('\n');
-  const lines: string[] = [];
-  for (const rl of rawLines) {
-    lines.push(...splitReadableLines(rl));
+  const segments: Array<{ kind: 'code'; lines: string[] } | { kind: 'line'; text: string }> = [];
+  let ri = 0;
+  while (ri < rawLines.length) {
+    if (rawLines[ri].trim().startsWith('```')) {
+      const codeLines: string[] = [];
+      ri += 1;
+      while (ri < rawLines.length && !rawLines[ri].trim().startsWith('```')) {
+        codeLines.push(rawLines[ri]);
+        ri += 1;
+      }
+      if (ri < rawLines.length && rawLines[ri].trim().startsWith('```')) ri += 1;
+      if (codeLines.length > 0) segments.push({ kind: 'code', lines: codeLines });
+      continue;
+    }
+    for (const ln of splitReadableLines(rawLines[ri])) {
+      segments.push({ kind: 'line', text: ln });
+    }
+    ri += 1;
   }
-  if (lines.length === 0) return null;
+  if (segments.length === 0) return null;
 
   const textTone = options?.inSpot ? 'text-stone-950' : 'text-stone-700';
   const bodySize = compact ? 'text-xs leading-[1.7]' : 'text-[13.5px] leading-[1.82]';
 
   // Fast-path for simple single-line plain paragraphs without special prefixes
   if (
-    lines.length === 1 &&
+    segments.length === 1 &&
+    segments[0].kind === 'line' &&
     !/^(【[^】]+】|[①②③④⑤⑥⑦⑧⑨⑩]|[（(](?:[1-9]|1[0-5])[）)]|[1-9][.、)）]\s*|[A-E]\.\s+|[•▪●◦]\s*|(?:注意|特别注意|易错提醒)[：:])/.test(
-      lines[0]
+      segments[0].text
     )
   ) {
     return (
       <span className={`${bodySize} ${textTone} break-words`}>
-        {renderInlineRichText(lines[0], highlight)}
+        {renderInlineRichText(segments[0].text, highlight)}
       </span>
     );
   }
 
   return (
     <div className={compact ? 'space-y-1.5' : 'space-y-2'}>
-      {lines.map((ln, idx) => {
+      {segments.map((seg, idx) => {
+        if (seg.kind === 'code') {
+          return (
+            <pre
+              key={idx}
+              className="overflow-x-auto my-1.5 rounded-lg border border-stone-200 bg-[#FAF9F6] text-stone-800 font-mono text-[12px] leading-[1.65] px-3.5 py-2.5 whitespace-pre"
+            >
+              {seg.lines.join('\n')}
+            </pre>
+          );
+        }
+        const ln = seg.text;
         // 1. Standalone 【...】 banner line
         if (/^【[^】]{2,44}】$/.test(ln)) {
           return (
