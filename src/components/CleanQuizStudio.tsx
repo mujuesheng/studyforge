@@ -150,7 +150,6 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   if (ch.includes('大题专项 · 磁盘')) return '专项7 · 磁盘寻址与调度';
 
   // 2. Exact ID overrides for multi-topic / special big questions
-  if (id === 'os-big-8') return '专项1 · PV 同步互斥与并发';
   if (id === 'os-big-7') return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
   if (id === 'os-big-5') return '专项4 · 内存分页与多级页表';
   if (id === 'os-big-6') return '专项5 · 页面置换与缺页率';

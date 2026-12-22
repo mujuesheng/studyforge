@@ -1,5 +1,5 @@
 // Bumped whenever static /data/*.json bundles change so GitHub Pages 10-min HTTP cache never serves stale JSON.
-const DATA_CACHE_VERSION = '20261223-osbig-notes';
+const DATA_CACHE_VERSION = '20261223-os-eulermcq';
 
 /**
  * Resolve public static asset URLs cleanly across both local dev (`/`),

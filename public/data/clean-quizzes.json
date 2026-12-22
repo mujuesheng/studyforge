@@ -9895,6 +9895,159 @@
       }
     },
     {
+      "id": "os-mcq-35",
+      "courseId": "os",
+      "chapter": "期末五大题型押题 · 单项选择",
+      "knowledgePoint": "openEuler与ARM体系",
+      "type": "单选",
+      "sourceTag": "考点模拟练习",
+      "schoolBadge": "openEuler 内存序高频单选",
+      "stem": "【openEuler 课件 · 内存序模型判定】全局共享变量初值 a = 0, b = 0，双核并发执行 CPU0: a = 1; print(b); 与 CPU1: b = 1; print(a);。在绝对顺序模型、强内存顺序模型（x86）和弱内存顺序模型（ARM）下，可能打印出 (0, 0) 的模型组合是（ ）",
+      "options": [
+        "A. 仅弱内存顺序模型（ARM）",
+        "B. 强内存顺序模型（x86）和弱内存顺序模型（ARM）",
+        "C. 绝对顺序模型、强内存顺序模型和弱内存顺序模型均可能",
+        "D. 三种内存顺序模型均不可能"
+      ],
+      "correctAnswer": "B",
+      "analysis": "【答案结论】选 **B**（x86 强模型和 ARM 弱模型**都有可能**打印出 `(0, 0)`，只有绝对顺序模型不可能）。\n\n【零基础拆解】\n• `a = 1` 是**写操作（Store）**，`print(b)` 是**读操作（Load）**，两者连在一起属于 **Store-Load（写后读）** 组合；\n• **绝对顺序模型**：严格按代码顺序逐条执行，必然先完成 `a=1` 或 `b=1` 之一，绝不可能双双读出 `0`；\n• **强内存顺序模型（x86）**：保证 Load-Load、Store-Store、Load-Store 不乱序，但**唯独允许 Store-Load 乱序**！因此两个核都可能先把 `a=1`/`b=1` 挂在写缓冲里，抢先读出旧值 `0`，打印 `(0, 0)`；\n• **弱内存顺序模型（ARM / 鲲鹏）**：全部 4 种读写组合都允许乱序，自然也可能打印 `(0, 0)`！\n• **极易错陷阱**：很多同学误以为“x86 是强序所以不会出 `(0,0)`”，记住考场口诀：**x86 只放行写后读（Store-Load），这道题刚好就是写后读！**",
+      "videoQuery": "x86 ARM 内存序 Store-Load 乱序 (0,0) 操作系统",
+      "douyinQuery": "内存顺序模型 x86 ARM 内存屏障",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "a=1;print(b) 属写后读（Store-Load），x86 强模型与 ARM 弱模型均允许该组合乱序，故二者均可能输出 (0,0)",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "漏掉了 x86 强模型！x86 虽然保前三种序，但唯独允许 Store-Load（写后读）乱序"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "绝对顺序不可能；x86 允许 Store-Load 乱序、ARM 允许全部 4 种乱序，二者均可能打印 (0,0)"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "绝对顺序模型严格禁止任何乱序，必然先完成至少一个赋值，不可能打印 (0,0)"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "忽略了现代 CPU 写缓冲（Store Buffer）导致的 Store-Load 乱序现象"
+          }
+        ],
+        "quickTrick": "死记：x86 强模型唯一放行的乱序 = Store-Load（写后读）！而 kfifo 移植出错是 Store-Store（写后写），x86 不乱序但 ARM 乱序！",
+        "watchout": "【注意】区分两道易混题：a=1;print(b) 是 Store-Load（x86 和 ARM 都会乱序）；kfifo 写数据+改写指针是 Store-Store（x86 不乱序，ARM 乱序必须加 smp_wmb()）！"
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-os-1",
+        "pptPage": 23,
+        "pptLabel": "第1章 绪论.pdf · P23",
+        "pptLineIndices": [
+          5,
+          6,
+          9
+        ],
+        "pptHighlightTerms": [
+          "x86",
+          "Linux",
+          "架构"
+        ],
+        "guideDocId": "os-openeuler",
+        "guideChapterId": "os-openeuler-ch-2",
+        "guideSectionId": "os-openeuler-ch-2-sec-6",
+        "guideBlockIndices": [
+          5
+        ],
+        "guideHighlightTerms": [
+          "强内存",
+          "x86",
+          "store-load",
+          "弱内存"
+        ],
+        "guideKeyword": "强内存",
+        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障"
+      }
+    },
+    {
+      "id": "os-mcq-36",
+      "courseId": "os",
+      "chapter": "期末五大题型押题 · 单项选择",
+      "knowledgePoint": "openEuler与ARM体系",
+      "type": "单选",
+      "sourceTag": "考点模拟练习",
+      "schoolBadge": "openEuler 内存屏障高频单选",
+      "stem": "【openEuler 课件 · barrier.h 与鲲鹏屏障指令】在 openEuler 内核 /arch/arm64/include/asm/barrier.h 中，关于屏障宏与底层 ARM64 汇编指令对应关系及 dma_rmb() 选型原因，下列说法正确的是（ ）",
+      "options": [
+        "A. mb()/rmb()/wmb() 对应 dmb 指令，dma_rmb() 对应 isb 指令以清空指令流水线",
+        "B. mb()/rmb()/wmb() 对应 dsb(sy/ld/st)，而 dma_rmb() 优先用 dmb(oshld) 因为 dmb 不阻塞后续非访存指令、性能开销更低",
+        "C. dmb 比 dsb 更严格，会强制等待所有内存访问彻底完成并刷新流水线后才执行后续任何指令",
+        "D. 在 ARM64 架构下，由于硬件自动保证 Store-Store 顺序，kfifo 入队时可以省略 smp_wmb()"
+      ],
+      "correctAnswer": "B",
+      "analysis": "【答案结论】选 **B**。\n\n【零基础拆解】\n• **三条鲲鹏屏障指令一眼分清**：\n  1. **`DMB`（数据内存屏障）**：只管内存访问顺序（前后访存不越界），**允许后面的普通非访存算术指令继续乱序执行**，开销较小；\n  2. **`DSB`（数据同步屏障）**：更严格！必须等它前面**所有内存访问彻底完成**后，后面的**任何指令**才能开始执行；\n  3. **`ISB`（指令同步屏障）**：冲刷 CPU 指令流水线，确保后续指令重新从缓存/内存抓取。\n• **openEuler `barrier.h` 精确映射**：\n  - 通用强屏障 `mb()` → `dsb(sy)`、`rmb()` → `dsb(ld)`、`wmb()` → `dsb(st)`；\n  - 高频 DMA 读屏障 `dma_rmb()` → `dmb(oshld)`（只需保证外设/共享域内访存可见顺序，用 `dmb` 不必像 `dsb` 那样卡死后续全部非访存指令，吞吐更高！）。",
+      "videoQuery": "ARM64 DMB DSB ISB 内存屏障 openEuler barrier.h",
+      "douyinQuery": "ARM 内存屏障 DMB DSB ISB 区别",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "openEuler 中 mb/rmb/wmb 封装 dsb(sy/ld/st)，dma_rmb 选用更轻量的 dmb(oshld) 以避免阻塞非访存指令",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "记反了！mb/rmb/wmb 对应 dsb，且 isb 是指令同步屏障（清流水线），不是 DMA 数据读屏障"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "mb/rmb/wmb 对应 dsb(sy/ld/st)；dma_rmb() 仅需保访存顺序，用 dmb(oshld) 不阻塞后续非访存指令，性能更优"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "严格程度说反了！DSB 才比 DMB 更严格（阻塞后续全部指令），清空流水线则是 ISB"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "ARM64 是弱内存序，允许 Store-Store 乱序，kfifo 入队必须插 smp_wmb() 防止先改写指针后写数据"
+          }
+        ],
+        "quickTrick": "口诀：DMB 只卡访存（轻量，DMA 爱用）；DSB 卡死一切后续指令（重量，mb/rmb/wmb 用）；ISB 刷流水线！",
+        "watchout": "【注意】看到「仅保访存顺序、允许非访存指令继续执行」选 DMB；看到「等待之前访存全部完成才执行后续任何指令」选 DSB；看到「冲刷指令流水线」选 ISB！"
+      },
+      "sourceRef": {
+        "pptDeckId": "deck-os-1",
+        "pptPage": 24,
+        "pptLabel": "第1章 绪论.pdf · P24",
+        "pptLineIndices": [
+          2,
+          3,
+          6
+        ],
+        "pptHighlightTerms": [
+          "Linux",
+          "开源"
+        ],
+        "guideDocId": "os-openeuler",
+        "guideChapterId": "os-openeuler-ch-2",
+        "guideSectionId": "os-openeuler-ch-2-sec-6",
+        "guideBlockIndices": [
+          6
+        ],
+        "guideHighlightTerms": [
+          "kfifo",
+          "smp_wmb"
+        ],
+        "guideKeyword": "kfifo",
+        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障"
+      }
+    },
+    {
       "id": "os-big-1",
       "courseId": "os",
       "chapter": "期末五大题型押题 · 综合压轴大题",
@@ -10479,78 +10632,6 @@
         {
           "src": "/study-assets/answer-figs/os_fig_disk_chs_3d.png",
           "caption": "批注思维图：磁盘 3D 同心柱面剖视图 + 「柱 → 磁 → 扇」剥洋葱坐标拆解与位示图联动"
-        }
-      ]
-    },
-    {
-      "id": "os-big-8",
-      "courseId": "os",
-      "chapter": "期末五大题型押题 · 综合压轴大题",
-      "knowledgePoint": "openEuler与ARM体系",
-      "type": "综合大题",
-      "sourceTag": "考点模拟练习",
-      "schoolBadge": "OS期末压轴大题 · 第8题",
-      "stem": "【问答题 8 · openEuler 官方课件综合压轴】ARM 弱内存序 (0,0) 判定、屏障机制与 kfifo 并发分析\n题目：某团队将一套原本运行在 x86 服务器上的无锁环形队列并发程序移植到基于 Kunpeng 920（ARMv8-64）的 openEuler 平台上，压测中偶发“消费者读出未初始化脏数据”的故障。\n(1) 已知全局共享变量初值 a = 0, b = 0，双核并发执行 CPU0: a = 1; print(b); 与 CPU1: b = 1; print(a);。\n请问在绝对顺序模型、强内存顺序模型（x86）和弱内存顺序模型（ARM）下，是否可能打印出 (0, 0)？请分别说明理由；\n(2) 结合 openEuler 内核 kfifo 入队逻辑（先 memcpy 写数据、再 fifo->in += len 更新写指针），解释该程序在 x86 上正常而在 Kunpeng 920 上出错的根本原因，并写出正确的修复代码（含内存屏障）；\n(3) 写出 openEuler /arch/arm64/include/asm/barrier.h 中 mb()、rmb()、wmb()、dma_rmb() 对应的底层鲲鹏汇编屏障指令，并说明为何 DMA 屏障优先使用 dmb 而非 dsb。",
-      "correctAnswer": "【考试标准解答】：\n(1) 打印 (0, 0) 可能性判定与理由：\n• 绝对顺序模型：不可能。所有内存访问严格按程序顺序串行执行，必然先完成 a=1 或 b=1 之一，故至少有一个打印值为 1；",
-      "analysis": "【核心本质（ARM 弱内存序 Store-Load 乱序 + 内存屏障）】\n• **为什么 x86 正常、ARM(Kunpeng) 会出 `(0,0)`？** x86 是 TSO 强序模型，只允许写后读乱序但硬件保序较严；ARMv8 是弱内存序，CPU 写缓冲 + 乱序发射允许 `Store A` 还在缓冲未刷入缓存时就提前执行 `Load B`，导致双核同时读到旧值 `(0,0)`；\n• **解法直觉**：用 `DMB`（数据内存屏障）或 `Release-Acquire` 语义锁死「先写数据、再更新尾指针 / 先读尾指针、再读数据」的可见性顺序！\n\n【核心知识点】：官方课件《openEuler操作系统介绍 V1.5.1》P24–P36 — 乱序执行、三种内存顺序模型、DMB/DSB/ISB、openEuler barrier.h 封装与 kfifo smp_wmb() 实战。\n【考试标准解答】：\n(1) 打印 (0, 0) 可能性判定与理由：\n• 绝对顺序模型：不可能。所有内存访问严格按程序顺序串行执行，必然先完成 a=1 或 b=1 之一，故至少有一个打印值为 1；\n• 强内存顺序模型（x86）：可能。x86 仅保证 load-load、store-store、load-store 顺序，允许 store-load 乱序；a=1（写）与 print(b)（读）属 store-load，两个 CPU 均可能先读出旧值 0 再执行写入，从而打印 (0, 0)；\n• 弱内存顺序模型（ARM）：可能。ARM 允许全部 4 种访存组合乱序执行，同样可能先读后写输出 (0, 0)。\n(2) 移植故障根因与修复：\n• 根因：memcpy（写数据）与 fifo->in += len（更新写指针）均属于写操作（store-store 写-写顺序）。x86 强模型由硬件保证 store-store 不乱序，故不加屏障也能正常；ARM 弱模型允许 store-store 乱序，若 CPU0 先更新 fifo->in 后写缓冲区，CPU1 观察到 in 增大立刻出队，便会读到未写入的脏数据。\n• 修复：在 memcpy 与 fifo->in += len 之间显式插入写内存屏障 smp_wmb()（同理，出队读场景也需插入读屏障 smp_rmb()）。\n(3) openEuler 封装与选型理由：\n• mb() → dsb(sy)（任意）、rmb() → dsb(ld)（读-读/读-写）、wmb() → dsb(st)（写-写）、dma_rmb() → dmb(oshld)（读-读/读-写）。\n• 选型理由：dmb 仅保证屏障前后的内存访问有序，允许非访存指令继续乱序执行；而 dsb 强制等待之前所有指令执行完毕，性能开销大于 dmb。DMA 场景只需保证内存可见性有序，选用 dmb 可显著降低性能损耗。\n\n【完整考试标准代码】\n【问答题 8 修复代码示范（kfifo 写屏障核心片段 · 纯英文代码 + 简洁中文注释）】\nvoid kfifo_enqueue_safe(struct __kfifo *fifo, const void *src, unsigned int len) {\nunsigned int size  = fifo->mask + 1;\nunsigned int off   = fifo->in & fifo->mask;\nunsigned int first = min(len, size - off);\nmemcpy(fifo->data + off, src, first);          // 写操作1：写入队列前半段数据\nmemcpy(fifo->data, src + first, len - first);  // 写操作1：回绕写入后半段数据\nsmp_wmb();                                     // 写内存屏障：确保数据落位后再更新in\nfifo->in += len;                               // 写操作2：安全更新入队写指针in\n}",
-      "stepByStep": [
-        "第 1 步（排雷）：先看清题干里的 IO DIE 不算计算核心，只统计计算 DIE（共 2 个）。",
-        "第 2 步（逐层相乘）：每个 Cluster 有 4 核 → 每个计算 DIE 有 8 × 4 = 32 核 → 2 个计算 DIE 共 2 × 32 = 64 核。"
-      ],
-      "sourceRef": {
-        "pptDeckId": "deck-os-1",
-        "pptPage": 23,
-        "pptLabel": "第1章 绪论.pdf · P23",
-        "pptLineIndices": [
-          9,
-          10,
-          12
-        ],
-        "pptHighlightTerms": [
-          "Linux",
-          "20",
-          "服务",
-          "程序"
-        ],
-        "guideDocId": "os-openeuler",
-        "guideChapterId": "os-openeuler-ch-2",
-        "guideSectionId": "os-openeuler-ch-2-sec-6",
-        "guideBlockIndices": [
-          2,
-          3,
-          5,
-          6,
-          7
-        ],
-        "guideHighlightTerms": [
-          "强内存",
-          "弱内存",
-          "x86",
-          "ARM"
-        ],
-        "guideKeyword": "强内存",
-        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障（课件 P…"
-      },
-      "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
-      "douyinQuery": "openEuler 操作系统 Linux 鲲鹏架构 考点",
-      "examMode": {
-        "kind": "big",
-        "shortAnswer": "【考试标准解答】：\n(1) 打印 (0, 0) 可能性判定与理由：\n• 绝对顺序模型：不可能。所有内存访问严格按程序顺序串行执行，必然先完成 a=1 或 b=1 之一，故至少有一个打印值为 1；",
-        "triggers": [
-          "题干出现「ARMv8 / Kunpeng 920 弱内存序、乱序执行、(0,0) 判定、DMB/DSB/ISB 内存屏障、kfifo smp_wmb()」"
-        ],
-        "steps": [
-          "1. 判 (0,0)：绝对顺序不可能；x86 强内存序允许 Store-Load 重排故可能出现 (0,0)；ARM 弱内存序允许任意无依赖读写重排更易出现 (0,0)。",
-          "2. 析 kfifo 故障：ARM 下写入数据 memcpy 与更新指针 fifo->in += len 无数据依赖会被重排，消费者先看到新指针却读到旧脏数据；必须在二者间加 smp_wmb()。",
-          "3. 默写屏障：mb()→dsb(sy)、rmb()→dsb(ld)、wmb()→dsb(st)、dma_rmb()→dmb(oshld)；DMA 仅需保证访存序可见性，用 dmb 不阻塞流水线后续非访存指令，性能优于 dsb。"
-        ],
-        "template": "DMB（仅保访存序，不阻塞后续非访存指令）｜ DSB（最严格，须等前面所有访存彻底完成）｜ ISB（冲刷指令流水线）\nkfifo 入队：写数据 → smp_wmb() → 更新写指针 in",
-        "watchout": "【注意】x86 不是绝对顺序模型，x86 允许 Store-Load 乱序，因此双核写后读依然可能打印 (0, 0)！"
-      },
-      "answerImages": [
-        {
-          "src": "/study-assets/answer-figs/os_fig_pv_patterns.png",
-          "caption": "批注思维图：PV 同步互斥防死锁铁律（先 P 资源后 P 互斥）+ 六大期末母型速查"
         }
       ]
     },
@@ -56100,5 +56181,5 @@
       }
     }
   ],
-  "totalCount": 676
+  "totalCount": 745
 }
