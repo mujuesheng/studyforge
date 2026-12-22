@@ -1199,6 +1199,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     chapterId: q.sourceRef!.guideChapterId,
                     sectionId: q.sourceRef!.guideSectionId,
                     blockIndices: q.sourceRef!.guideBlockIndices,
+                    tableRowIndices: q.sourceRef!.guideTableRowIndices,
                     highlightTerms: q.sourceRef!.guideHighlightTerms,
                     keyword: q.sourceRef!.guideKeyword || '',
                     questionLabel: q.knowledgePoint,

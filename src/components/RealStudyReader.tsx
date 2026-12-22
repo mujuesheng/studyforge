@@ -86,6 +86,18 @@ function escapeRegExp(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function buildHighlightRegex(tokens: string[]): RegExp {
+  const parts = tokens.map((t) => {
+    const esc = escapeRegExp(t);
+    // Use ASCII alphanumeric boundary for pure short English/ASCII tokens so "OSI" never matches inside "Composition"!
+    if (/^[A-Za-z0-9_./-]+$/.test(t) && t.length <= 5) {
+      return `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`;
+    }
+    return esc;
+  });
+  return new RegExp(`(${parts.join('|')})`, 'gi');
+}
+
 function HighlightText({
   text,
   query,
@@ -104,7 +116,7 @@ function HighlightText({
     )
   );
   if (tokens.length === 0) return <>{text}</>;
-  const regex = new RegExp(`(${tokens.map(escapeRegExp).join('|')})`, 'gi');
+  const regex = buildHighlightRegex(tokens);
   const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
   const parts = text.split(regex);
   return (
@@ -126,6 +138,7 @@ interface GuideSpotlightState {
   docId: string;
   sectionId: string;
   blockIndices: number[];
+  tableRowIndices?: number[];
   highlightTerms: string[];
   questionLabel?: string;
   nonce?: number;
@@ -234,6 +247,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
             docId: exactDoc.id,
             sectionId: exactSec.id,
             blockIndices: validIndices.length > 0 ? validIndices : [0],
+            tableRowIndices: jumpTarget.tableRowIndices,
             highlightTerms: jumpTarget.highlightTerms || [],
             questionLabel: jumpTarget.questionLabel,
             nonce: jumpTarget.nonce,
@@ -413,8 +427,9 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     return results;
   }, [searchQuery, bundle, activeDoc]);
 
-  // Auto-scroll reader body to the exact spotlight box (priority) or first matching <mark>
+  // Reliable 2-pass auto-scroll to exact spotlight box/row (fixes first-mount & tall-section scroll misses!)
   useEffect(() => {
+    if (loading || !bundle) return;
     const hasSpotlight =
       spotlight &&
       spotlight.docId === activeDocId &&
@@ -422,18 +437,50 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       spotlight.blockIndices.length > 0;
     const targetQuery = (searchQuery.trim() || jumpHighlight.trim()).toLowerCase();
     if (!hasSpotlight && !targetQuery) return;
-    const timer = window.setTimeout(() => {
+
+    const doScroll = () => {
       const container = readerRef.current;
       if (!container) return;
-      const targetEl =
+      const targetEl = (
         (hasSpotlight ? container.querySelector('[data-spotlight-box="true"]') : null) ||
-        container.querySelector('mark');
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        container.querySelector('mark')
+      ) as HTMLElement | null;
+      if (!targetEl) return;
+
+      // 1. Synchronously position inner scrollable container so Chromium never cancels nested smooth scrolls
+      const isScrollableInner = container.scrollHeight > container.clientHeight + 8;
+      if (isScrollableInner) {
+        const cRect = container.getBoundingClientRect();
+        const tRect = targetEl.getBoundingClientRect();
+        const desiredTop =
+          container.scrollTop +
+          (tRect.top - cRect.top) -
+          Math.max(24, (container.clientHeight - Math.min(tRect.height, container.clientHeight * 0.65)) / 2);
+        container.scrollTop = Math.max(0, desiredTop);
       }
-    }, 90);
-    return () => window.clearTimeout(timer);
-  }, [activeSectionId, activeDocId, jumpHighlight, searchQuery, spotlight]);
+
+      // 2. Re-measure after synchronous inner scroll and align outer window if needed
+      const rect = targetEl.getBoundingClientRect();
+      const headerOffset = 110;
+      if (rect.top < headerOffset || rect.top > window.innerHeight - 120) {
+        const anchorEl = isScrollableInner ? container : targetEl;
+        const aRect = anchorEl.getBoundingClientRect();
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + aRect.top - headerOffset),
+          behavior: 'auto',
+        });
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(doScroll);
+    const t1 = window.setTimeout(doScroll, 80);
+    const t2 = window.setTimeout(doScroll, 320);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [loading, bundle, activeSectionId, activeDocId, jumpHighlight, searchQuery, spotlight]);
 
   const activeChapter = useMemo(
     () => activeDoc?.chapters.find((c) => c.id === activeChapterId) || activeDoc?.chapters[0] || null,
@@ -1241,6 +1288,17 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     }
                     if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
                       const colCount = blk.rows[0]?.length || 0;
+                      const dataRowCount = Math.max(0, blk.rows.length - 1);
+                      const rowSpotSet =
+                        inSpot &&
+                        activeSpot?.tableRowIndices &&
+                        activeSpot.tableRowIndices.length > 0 &&
+                        dataRowCount >= 3
+                          ? new Set(activeSpot.tableRowIndices)
+                          : null;
+                      const firstSpotRow = rowSpotSet
+                        ? Math.min(...Array.from(rowSpotSet))
+                        : -1;
                       return (
                         <div
                           key={bIdx}
@@ -1257,27 +1315,51 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                     key={cIdx}
                                     className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
                                   >
-                                    <HighlightText text={cell} query={hlQuery} terms={hlTerms} />
+                                    <HighlightText text={cell} query={hlQuery} terms={rowSpotSet ? undefined : hlTerms} />
                                   </th>
                                 ))}
                               </tr>
                             </thead>
                             <tbody>
-                              {blk.rows.slice(1).map((row, rIdx) => (
-                                <tr
-                                  key={rIdx}
-                                  className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
-                                >
-                                  {row.map((cell, cIdx) => (
-                                    <td
-                                      key={cIdx}
-                                      className="px-2.5 py-2 text-slate-700 border border-slate-200 align-top whitespace-pre-wrap leading-relaxed"
-                                    >
-                                      <HighlightText text={cell} query={hlQuery} terms={hlTerms} />
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
+                              {blk.rows.slice(1).map((row, rIdx) => {
+                                const dataRowIdx = rIdx + 1; // 1-based index into blk.rows
+                                const isTargetRow = rowSpotSet ? rowSpotSet.has(dataRowIdx) : false;
+                                return (
+                                  <tr
+                                    key={rIdx}
+                                    data-spotlight-box={isTargetRow && dataRowIdx === firstSpotRow ? 'true' : undefined}
+                                    className={
+                                      isTargetRow
+                                        ? 'bg-amber-100/95 ring-2 ring-inset ring-amber-400'
+                                        : rIdx % 2 === 0
+                                        ? 'bg-white'
+                                        : 'bg-slate-50/70'
+                                    }
+                                  >
+                                    {row.map((cell, cIdx) => (
+                                      <td
+                                        key={cIdx}
+                                        className={`px-2.5 py-2 border align-top whitespace-pre-wrap leading-relaxed ${
+                                          isTargetRow
+                                            ? 'border-amber-300 text-slate-950 font-semibold'
+                                            : 'border-slate-200 text-slate-700'
+                                        }`}
+                                      >
+                                        {isTargetRow && cIdx === 0 && (
+                                          <span className="inline-block mr-1.5 mb-0.5 px-1.5 py-0.5 rounded bg-amber-300 text-amber-950 text-[10px] font-black align-middle">
+                                            🎯 本行对应
+                                          </span>
+                                        )}
+                                        <HighlightText
+                                          text={cell}
+                                          query={hlQuery}
+                                          terms={rowSpotSet ? (isTargetRow ? hlTerms : undefined) : hlTerms}
+                                        />
+                                      </td>
+                                    ))}
+                                  </tr>
+                                );
+                              })}
                             </tbody>
                           </table>
                         </div>
@@ -1298,17 +1380,27 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       }
                       const isPrimaryBox = !firstSpotRendered;
                       firstSpotRendered = true;
+                      // If this group is a single multi-row table using exact row-level spotlight, keep the wrapper light so ONLY the target row(s) glow amber!
+                      const isRowFocusedTable =
+                        group.length === 1 &&
+                        activeSection.blocks[group[0]]?.type === 'table' &&
+                        (activeSection.blocks[group[0]]?.rows?.length || 0) >= 4 &&
+                        Boolean(activeSpot?.tableRowIndices && activeSpot.tableRowIndices.length > 0);
                       out.push(
                         <div
                           key={`spot-${group[0]}`}
-                          data-spotlight-box={isPrimaryBox ? 'true' : undefined}
-                          className="rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3.5 shadow-sm ring-2 ring-amber-200/60 space-y-2.5 my-2.5"
+                          data-spotlight-box={isPrimaryBox && !isRowFocusedTable ? 'true' : undefined}
+                          className={
+                            isRowFocusedTable
+                              ? 'rounded-2xl border border-amber-300 bg-amber-50/40 px-3 py-2.5 space-y-2 my-2.5'
+                              : 'rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3.5 shadow-sm ring-2 ring-amber-200/60 space-y-2.5 my-2.5'
+                          }
                         >
                           {isPrimaryBox && (
                             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-200/80">
                               <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                                 <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
-                                  🎯 题目对应知识点原文
+                                  {isRowFocusedTable ? '🎯 表格对应行已淡黄标注' : '🎯 题目对应知识点原文'}
                                 </span>
                                 {activeSpot?.questionLabel && (
                                   <span className="text-[11px] font-semibold text-amber-900 truncate">

@@ -79,6 +79,7 @@ export interface ExamQuestion {
     guideChapterId?: string;
     guideSectionId?: string;
     guideBlockIndices?: number[];
+    guideTableRowIndices?: number[];
     guideHighlightTerms?: string[];
     guideKeyword?: string;
     guideLabel?: string;
@@ -90,6 +91,7 @@ export interface GuideJumpTarget {
   chapterId?: string;
   sectionId?: string;
   blockIndices?: number[];
+  tableRowIndices?: number[];
   highlightTerms?: string[];
   keyword?: string;
   questionLabel?: string;

@@ -1027,7 +1027,7 @@ export function App() {
       />
 
       {toast && (
-        <div className="fixed top-[92px] lg:top-[60px] left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
+        <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span className="leading-snug truncate">{toast}</span>
           <button

@@ -85,7 +85,18 @@ function SlideHighlightText({ text, terms }: { text: string; terms?: string[] })
     new Set((terms || []).map((t) => t.trim()).filter((t) => t.length >= 2))
   ).sort((a, b) => b.length - a.length);
   if (tokens.length === 0) return <>{text}</>;
-  const regex = new RegExp(`(${tokens.map(escapeRegExpSlide).join('|')})`, 'gi');
+  const regex = new RegExp(
+    `(${tokens
+      .map((t) => {
+        const esc = escapeRegExpSlide(t);
+        if (/^[A-Za-z0-9_./-]+$/.test(t) && t.length <= 5) {
+          return `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`;
+        }
+        return esc;
+      })
+      .join('|')})`,
+    'gi'
+  );
   const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
   const parts = text.split(regex);
   return (
@@ -950,46 +961,69 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       {cleanPua(currentSlide.title) || `${activeDeck.chapter} 第 ${currentSlide.page} 页`}
                     </h3>
 
-                    {/* Soft-amber spotlight locator banner when jumped directly from a quiz question */}
+                    {/* Soft-amber spotlight locator banner (includes inline highlighted excerpt above fold on image slides!) */}
                     {slideSpotlight &&
                       slideSpotlight.deckId === activeDeck.id &&
-                      slideSpotlight.page === currentSlide.page && (
-                        <div className="rounded-xl border-2 border-amber-300 bg-amber-50/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
-                          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                            <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
-                              🎯 题目定位课件原文
-                            </span>
-                            {slideSpotlight.questionLabel && (
-                              <span className="text-xs font-semibold text-amber-900 truncate">
-                                {slideSpotlight.questionLabel}
-                              </span>
+                      slideSpotlight.page === currentSlide.page && (() => {
+                        const matchedSnippets = slideSpotlight.lineIndices
+                          .map((li) => cleanPua(currentSlide.lines[li] || ''))
+                          .filter(Boolean);
+                        return (
+                          <div
+                            data-slide-banner-spotlight="true"
+                            className="rounded-xl border-2 border-amber-300 bg-amber-50/95 px-3.5 py-2.5 space-y-1.5 shadow-2xs ring-2 ring-amber-200/50"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                                <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
+                                  🎯 题目定位课件原文
+                                </span>
+                                {slideSpotlight.questionLabel && (
+                                  <span className="text-xs font-semibold text-amber-900 truncate">
+                                    {slideSpotlight.questionLabel}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                {currentSlide.imgUrl && slideSpotlight.lineIndices.length > 0 && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      slideSpotlightRef.current?.scrollIntoView({
+                                        behavior: 'smooth',
+                                        block: 'center',
+                                      })
+                                    }
+                                    className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300/80 px-2 py-0.5 rounded-md cursor-pointer"
+                                  >
+                                    看下方完整提纲 ↓
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => setSlideSpotlight(null)}
+                                  className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer"
+                                >
+                                  关闭标注
+                                </button>
+                              </div>
+                            </div>
+                            {/* On HD-image slides, show the exact highlighted slide excerpt right here above the fold! */}
+                            {currentSlide.imgUrl && matchedSnippets.length > 0 && (
+                              <div className="pt-1 border-t border-amber-200/80 space-y-1 text-xs text-slate-900 font-medium leading-relaxed">
+                                {matchedSnippets.map((txt, si) => (
+                                  <div key={si} className="flex items-start gap-1.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
+                                    <span>
+                                      <SlideHighlightText text={txt} terms={slideSpotlight.highlightTerms} />
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            {currentSlide.imgUrl && slideSpotlight.lineIndices.length > 0 && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  slideSpotlightRef.current?.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'center',
-                                  })
-                                }
-                                className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300/80 px-2 py-0.5 rounded-md cursor-pointer"
-                              >
-                                直达淡黄标注要点 ↓
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setSlideSpotlight(null)}
-                              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer"
-                            >
-                              关闭标注
-                            </button>
-                          </div>
-                        </div>
-                      )}
+                        );
+                      })()}
 
                     {/* Original Teacher PDF Slide Image (if rendered) */}
                     {currentSlide.imgUrl && (
