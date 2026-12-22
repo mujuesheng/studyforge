@@ -123,10 +123,78 @@ const DEFAULT_EXPANDED_GROUPS: Record<string, boolean> = {
   经典教材母题: false,
 };
 
+const OS_BIG_TOPIC_ORDER = [
+  '专项1 · PV 同步互斥与并发',
+  '专项2 · 死锁与银行家算法',
+  '专项3 · 进程状态与 CPU 调度',
+  '专项4 · 内存分页与多级页表',
+  '专项5 · 页面置换与缺页率',
+  '专项6 · 文件系统(FILE_x/混合索引/FAT)',
+  '专项7 · 磁盘寻址与调度',
+] as const;
+
+type OsBigTopicName = (typeof OS_BIG_TOPIC_ORDER)[number];
+
+function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
+  const id = q.id;
+  const ch = q.chapter || '';
+  const combined = `${ch} ${q.knowledgePoint || ''}`;
+
+  // 1. Exact explicit chapter tags for our 28 practice variants
+  if (ch.includes('大题专项 · PV')) return '专项1 · PV 同步互斥与并发';
+  if (ch.includes('大题专项 · 死锁')) return '专项2 · 死锁与银行家算法';
+  if (ch.includes('大题专项 · CPU 调度')) return '专项3 · 进程状态与 CPU 调度';
+  if (ch.includes('大题专项 · 内存分页')) return '专项4 · 内存分页与多级页表';
+  if (ch.includes('大题专项 · 页面置换')) return '专项5 · 页面置换与缺页率';
+  if (ch.includes('大题专项 · 文件系统')) return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
+  if (ch.includes('大题专项 · 磁盘')) return '专项7 · 磁盘寻址与调度';
+
+  // 2. Exact ID overrides for multi-topic / special big questions
+  if (id === 'os-big-8') return '专项1 · PV 同步互斥与并发';
+  if (id === 'os-big-7') return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
+  if (id === 'os-big-5') return '专项4 · 内存分页与多级页表';
+  if (id === 'os-big-6') return '专项5 · 页面置换与缺页率';
+  if (id === 'os-hw-01' || id === 'os-big-1') return '专项3 · 进程状态与 CPU 调度';
+
+  // 3. Domain-priority matching (disk before file/schedule; TLB/EAT before page-fault)
+  if (/磁盘|大容量存储器|寻道|柱面|磁道|扇区|三维坐标/.test(combined)) {
+    return '专项7 · 磁盘寻址与调度';
+  }
+  if (/PV|进程同步|同步互斥|理发师|独木桥|单行桥|和尚|面包店|自行车|博物馆|货架|前驱图/.test(combined)) {
+    return '专项1 · PV 同步互斥与并发';
+  }
+  if (/死锁|银行家|RAG/.test(combined)) {
+    return '专项2 · 死锁与银行家算法';
+  }
+  if (/调度|甘特图|HRRN|SRTF|SJF|时间片|外设\s*D1/.test(combined)) {
+    return '专项3 · 进程状态与 CPU 调度';
+  }
+  if (/TLB|EAT|快表|多级页表|段式|段页式|动态分区|位示图分配/.test(combined)) {
+    return '专项4 · 内存分页与多级页表';
+  }
+  if (/置换|缺页|Belady|Clock|OPT|FIFO|LRU|按行.*按列|顺序访问.*1~1000/.test(combined)) {
+    return '专项5 · 页面置换与缺页率';
+  }
+  if (/文件|FILE_x|混合索引|FAT|i-node|隐式链接|FCB/.test(combined)) {
+    return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
+  }
+  return '专项4 · 内存分页与多级页表';
+}
+
+function getOsBigShortLabel(q: ExamQuestion): string {
+  const kp = (q.knowledgePoint || '').trim();
+  const stripped = kp
+    .replace(/^第\d+章\s*[^·]+·\s*/, '')
+    .replace(/^习题课\d+\s*·\s*/, '')
+    .replace(/^(?:PV\s*变式|银行家算法变式|死锁综合|死锁检测|CPU\s*调度|多级页表专题\s*\d+|TLB\s*专题|动态分区|页面置换|第8章强化\s*\d+|磁盘调度\s*\d+|磁盘时间|磁盘三维坐标与位示图)\s*·\s*/, '');
+  return stripped || kp || q.id;
+}
+
 interface SavedCourseView {
   selectedSource: '全部' | ExamQuestion['sourceTag'];
   selectedKp: string;
   selectedType: '全部' | QuestionType;
+  selectedOsBigTopic?: string;
   onlyWrong: boolean;
   currentIndex: number;
   currentQuestionId?: string;
@@ -188,6 +256,7 @@ function loadCourseView(courseId: string): SavedCourseView {
       selectedSource: (rawSource || '全部') as '全部' | ExamQuestion['sourceTag'],
       selectedKp: saved.selectedKp || '全部',
       selectedType: saved.selectedType || '全部',
+      selectedOsBigTopic: typeof saved.selectedOsBigTopic === 'string' ? saved.selectedOsBigTopic : '全部',
       onlyWrong: Boolean(saved.onlyWrong),
       currentIndex: typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 ? saved.currentIndex : 0,
       currentQuestionId: typeof saved.currentQuestionId === 'string' ? saved.currentQuestionId : undefined,
@@ -203,6 +272,7 @@ function loadCourseView(courseId: string): SavedCourseView {
     selectedSource: '全部',
     selectedKp: '全部',
     selectedType: '全部',
+    selectedOsBigTopic: '全部',
     onlyWrong: false,
     currentIndex: 0,
     expandedGroups: { ...DEFAULT_EXPANDED_GROUPS },
@@ -241,6 +311,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   );
   const [selectedKp, setSelectedKp] = useState<string>(initialViewRef.current.selectedKp);
   const [selectedType, setSelectedType] = useState<'全部' | QuestionType>(initialViewRef.current.selectedType);
+  const [selectedOsBigTopic, setSelectedOsBigTopic] = useState<string>(
+    initialViewRef.current.selectedOsBigTopic || '全部'
+  );
   const [onlyWrong, setOnlyWrong] = useState<boolean>(initialViewRef.current.onlyWrong);
   const [pinnedWrongIds, setPinnedWrongIds] = useState<string[]>([]);
   const [wrongChapterFilter, setWrongChapterFilter] = useState<string>('全部');
@@ -331,6 +404,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setSelectedSource(saved.selectedSource);
     setSelectedKp(saved.selectedKp);
     setSelectedType(saved.selectedType);
+    setSelectedOsBigTopic(saved.selectedOsBigTopic || '全部');
     setOnlyWrong(saved.onlyWrong);
     setWrongChapterFilter('全部');
     setCurrentIndex(saved.currentIndex);
@@ -448,7 +522,75 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const totalAnsweredCount = courseStats.pass + courseStats.fail;
 
+  const isOsBigTopicMode = courseId === 'os' && selectedType === '综合大题';
+
+  // OS Big-Question 7-Category Tree (merges 老师作业原题 + 押题 + 变式练手题 cleanly)
+  const osBigTopicTree = useMemo(() => {
+    if (courseId !== 'os') return [];
+    const bigs = courseQuestions.filter((q) => q.type === '综合大题');
+    const sourceRank = (q: ExamQuestion) =>
+      q.sourceTag === '老师作业原题' ? 0 : q.id.startsWith('os-big-') ? 1 : 2;
+    const map = new Map<OsBigTopicName, ExamQuestion[]>();
+    OS_BIG_TOPIC_ORDER.forEach((name) => map.set(name, []));
+    bigs.forEach((q) => {
+      const topic = getOsBigTopic(q);
+      map.get(topic)!.push(q);
+    });
+    return OS_BIG_TOPIC_ORDER.map((topic) => {
+      const list = [...(map.get(topic) || [])].sort((a, b) => sourceRank(a) - sourceRank(b));
+      let pass = 0;
+      let fail = 0;
+      let hwCount = 0;
+      list.forEach((q) => {
+        if (q.sourceTag === '老师作业原题') hwCount += 1;
+        const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
+        if (st === 'mastered') pass += 1;
+        else if (st === 'review') fail += 1;
+      });
+      return {
+        topic,
+        pass,
+        fail,
+        count: list.length,
+        hwCount,
+        pracCount: list.length - hwCount,
+        questions: list,
+      };
+    }).filter((t) => t.count > 0);
+  }, [courseId, courseQuestions, userAnswers, selfGrades]);
+
+  const osBigStats = useMemo(() => {
+    let pass = 0;
+    let fail = 0;
+    let total = 0;
+    osBigTopicTree.forEach((t) => {
+      pass += t.pass;
+      fail += t.fail;
+      total += t.count;
+    });
+    return { pass, fail, total };
+  }, [osBigTopicTree]);
+
   const filteredQuestions = useMemo(() => {
+    if (isOsBigTopicMode) {
+      const ordered =
+        selectedOsBigTopic === '全部'
+          ? osBigTopicTree.flatMap((t) => t.questions)
+          : osBigTopicTree.find((t) => t.topic === selectedOsBigTopic)?.questions || [];
+      const list = ordered.filter((q) => {
+        const wrongOk = !onlyWrong || isInWrongBook(q);
+        const wrongChOk =
+          !onlyWrong || wrongChapterFilter === '全部' || getNormalizedChapter(q) === wrongChapterFilter;
+        return wrongOk && wrongChOk;
+      });
+      if (onlyWrong && wrongSortByCount) {
+        return [...list].sort(
+          (a, b) => (wrongBook[b.id]?.wrongCount || 1) - (wrongBook[a.id]?.wrongCount || 1)
+        );
+      }
+      return list;
+    }
+
     const targetKp = selectedKp.trim();
     const list = courseQuestions.filter((q) => {
       const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
@@ -466,6 +608,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     }
     return list;
   }, [
+    isOsBigTopicMode,
+    osBigTopicTree,
+    selectedOsBigTopic,
     courseQuestions,
     selectedSource,
     selectedKp,
@@ -535,6 +680,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         selectedSource,
         selectedKp,
         selectedType,
+        selectedOsBigTopic,
         onlyWrong,
         currentIndex,
         currentQuestionId: activeQ?.id,
@@ -546,7 +692,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     } catch {
       // ignore
     }
-  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, onlyWrong, currentIndex, filteredQuestions, expandedGroups]);
+  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, selectedOsBigTopic, onlyWrong, currentIndex, filteredQuestions, expandedGroups]);
 
   // Also persist latest sidebar scroll offsets right when unmounting (e.g. clicking top 资料 tab or jump buttons)
   useEffect(() => {
@@ -769,6 +915,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               } else {
                 setSelectedSource('全部');
                 setSelectedKp('全部');
+                setSelectedOsBigTopic('全部');
               }
               setWrongChapterFilter('全部');
               setCurrentIndex(0);
@@ -791,6 +938,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               type="button"
               onClick={() => {
                 setSelectedType(tp);
+                if (courseId === 'os' && tp === '综合大题') {
+                  setSelectedSource('全部');
+                  setSelectedKp('全部');
+                } else {
+                  setSelectedOsBigTopic('全部');
+                }
                 setCurrentIndex(0);
               }}
               className={`px-2 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
@@ -817,118 +970,277 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         }
         className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-1.5"
       >
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedSource('全部');
-            setSelectedKp('全部');
-            setCurrentIndex(0);
-            setMobileFilterOpen(false);
-          }}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
-            selectedSource === '全部' && selectedKp === '全部'
-              ? 'bg-stone-900 text-white'
-              : 'text-stone-700 hover:bg-stone-100'
-          }`}
-        >
-          <span>全部题库</span>
-          <TriCount
-            pass={courseStats.pass}
-            fail={courseStats.fail}
-            total={courseStats.total}
-            onDark={selectedSource === '全部' && selectedKp === '全部'}
-          />
-        </button>
-
-        {sourceTree.map((grp) => {
-          const isZhs = grp.tag === '智慧树习题';
-          const isHw = grp.tag === '老师作业原题';
-          const isScope = grp.tag === '官方考纲母题';
-          const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
-          const isExpanded = Boolean(expandedGroups[grp.tag]);
-          const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
-          return (
-            <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
-              <div className="flex items-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedSource(grp.tag);
-                    setSelectedKp('全部');
-                    setCurrentIndex(0);
-                    setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
-                    setMobileFilterOpen(false);
-                  }}
-                  className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
-                    isGroupSelected
-                      ? 'bg-stone-900 text-white'
-                      : 'text-stone-800 hover:bg-stone-100/80'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5 min-w-0">
-                    <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
-                    <span className="truncate">{grp.tag}</span>
-                  </span>
-                  <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
-                  className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
-                  aria-label="展开或收起知识点"
-                >
-                  {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-                </button>
-              </div>
-
-              {isExpanded && (
-                <div
-                  data-group-scroll-list={grp.tag}
-                  ref={
-                    mode === 'desktop'
-                      ? (el) => {
-                          desktopGroupScrollRefs.current[grp.tag] = el;
-                        }
-                      : undefined
-                  }
-                  onScroll={
-                    mode === 'desktop'
-                      ? (e) => {
-                          groupScrollTopsRef.current[grp.tag] = e.currentTarget.scrollTop;
-                        }
-                      : undefined
-                  }
-                  className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
-                >
-                  {grp.kps.map((kp) => {
-                    const active = selectedSource === grp.tag && selectedKp === kp.name;
-                    return (
-                      <button
-                        key={kp.name}
-                        type="button"
-                        data-active-sidebar-item={active ? 'true' : undefined}
-                        onClick={() => {
-                          setSelectedSource(grp.tag);
-                          setSelectedKp(kp.name);
-                          setCurrentIndex(0);
-                          setMobileFilterOpen(false);
-                        }}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
-                          active
-                            ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
-                            : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
-                        }`}
-                      >
-                        <span className="truncate">{kp.name}</span>
-                        <TriCount pass={kp.pass} fail={kp.fail} total={kp.count} />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+        {isOsBigTopicMode ? (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedOsBigTopic('全部');
+                setCurrentIndex(0);
+                setMobileFilterOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
+                selectedOsBigTopic === '全部'
+                  ? 'bg-stone-900 text-white'
+                  : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <span className="truncate">全部 7 大题型专项</span>
+              <TriCount
+                pass={osBigStats.pass}
+                fail={osBigStats.fail}
+                total={osBigStats.total}
+                onDark={selectedOsBigTopic === '全部'}
+              />
+            </button>
+            <div className="px-1.5 pt-0.5 pb-1 text-[10.5px] text-stone-400">
+              已按考点自动合并「作业原题 + 压轴 + 变式练手」
             </div>
-          );
-        })}
+
+            {osBigTopicTree.map((grp) => {
+              const isTopicSelected = selectedOsBigTopic === grp.topic;
+              const isExpanded = Boolean(expandedGroups[grp.topic]);
+              return (
+                <div
+                  key={grp.topic}
+                  className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden"
+                >
+                  <div className="flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedOsBigTopic(grp.topic);
+                        setCurrentIndex(0);
+                        setExpandedGroups((p) => ({ ...p, [grp.topic]: true }));
+                        setMobileFilterOpen(false);
+                      }}
+                      className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
+                        isTopicSelected
+                          ? 'bg-stone-900 text-white'
+                          : 'text-stone-800 hover:bg-stone-100/80'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-1.5 min-w-0">
+                        <Target
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            isTopicSelected ? 'text-stone-300' : 'text-stone-400'
+                          }`}
+                        />
+                        <span className="truncate">{grp.topic}</span>
+                      </span>
+                      <TriCount
+                        pass={grp.pass}
+                        fail={grp.fail}
+                        total={grp.count}
+                        onDark={isTopicSelected}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedGroups((p) => ({ ...p, [grp.topic]: !isExpanded }))
+                      }
+                      className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
+                      aria-label="展开或收起专项题目"
+                    >
+                      {isExpanded ? (
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+
+                  {isExpanded && (
+                    <div
+                      data-group-scroll-list={grp.topic}
+                      ref={
+                        mode === 'desktop'
+                          ? (el) => {
+                              desktopGroupScrollRefs.current[grp.topic] = el;
+                            }
+                          : undefined
+                      }
+                      onScroll={
+                        mode === 'desktop'
+                          ? (e) => {
+                              groupScrollTopsRef.current[grp.topic] = e.currentTarget.scrollTop;
+                            }
+                          : undefined
+                      }
+                      className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
+                    >
+                      {grp.questions.map((bq, qIdx) => {
+                        const active = currentQuestion?.id === bq.id;
+                        const st = getQuestionStatus(bq);
+                        const isHwItem = bq.sourceTag === '老师作业原题';
+                        const isBigItem = bq.id.startsWith('os-big-');
+                        return (
+                          <button
+                            key={bq.id}
+                            type="button"
+                            data-active-sidebar-item={active ? 'true' : undefined}
+                            onClick={() => {
+                              setSelectedOsBigTopic(grp.topic);
+                              setOnlyWrong(false);
+                              setWrongChapterFilter('全部');
+                              setCurrentIndex(qIdx);
+                              setMobileFilterOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
+                              active
+                                ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
+                                : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-1.5 min-w-0">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                  st === 'mastered'
+                                    ? 'bg-emerald-600'
+                                    : st === 'review'
+                                      ? 'bg-rose-500'
+                                      : 'bg-stone-300'
+                                }`}
+                              />
+                              <span className="truncate">{getOsBigShortLabel(bq)}</span>
+                            </span>
+                            <span
+                              className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                                isHwItem
+                                  ? 'bg-stone-100 text-stone-600'
+                                  : isBigItem
+                                    ? 'bg-amber-50 text-amber-800'
+                                    : 'bg-emerald-50/80 text-emerald-700'
+                              }`}
+                            >
+                              {isHwItem ? '原题' : isBigItem ? '压轴' : '练手'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedSource('全部');
+                setSelectedKp('全部');
+                setCurrentIndex(0);
+                setMobileFilterOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
+                selectedSource === '全部' && selectedKp === '全部'
+                  ? 'bg-stone-900 text-white'
+                  : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <span>全部题库</span>
+              <TriCount
+                pass={courseStats.pass}
+                fail={courseStats.fail}
+                total={courseStats.total}
+                onDark={selectedSource === '全部' && selectedKp === '全部'}
+              />
+            </button>
+
+            {sourceTree.map((grp) => {
+              const isZhs = grp.tag === '智慧树习题';
+              const isHw = grp.tag === '老师作业原题';
+              const isScope = grp.tag === '官方考纲母题';
+              const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
+              const isExpanded = Boolean(expandedGroups[grp.tag]);
+              const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
+              return (
+                <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
+                  <div className="flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedSource(grp.tag);
+                        setSelectedKp('全部');
+                        setCurrentIndex(0);
+                        setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
+                        setMobileFilterOpen(false);
+                      }}
+                      className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
+                        isGroupSelected
+                          ? 'bg-stone-900 text-white'
+                          : 'text-stone-800 hover:bg-stone-100/80'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-1.5 min-w-0">
+                        <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
+                        <span className="truncate">{grp.tag}</span>
+                      </span>
+                      <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
+                      className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
+                      aria-label="展开或收起知识点"
+                    >
+                      {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+
+                  {isExpanded && (
+                    <div
+                      data-group-scroll-list={grp.tag}
+                      ref={
+                        mode === 'desktop'
+                          ? (el) => {
+                              desktopGroupScrollRefs.current[grp.tag] = el;
+                            }
+                          : undefined
+                      }
+                      onScroll={
+                        mode === 'desktop'
+                          ? (e) => {
+                              groupScrollTopsRef.current[grp.tag] = e.currentTarget.scrollTop;
+                            }
+                          : undefined
+                      }
+                      className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
+                    >
+                      {grp.kps.map((kp) => {
+                        const active = selectedSource === grp.tag && selectedKp === kp.name;
+                        return (
+                          <button
+                            key={kp.name}
+                            type="button"
+                            data-active-sidebar-item={active ? 'true' : undefined}
+                            onClick={() => {
+                              setSelectedSource(grp.tag);
+                              setSelectedKp(kp.name);
+                              setCurrentIndex(0);
+                              setMobileFilterOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
+                              active
+                                ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
+                                : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
+                            }`}
+                          >
+                            <span className="truncate">{kp.name}</span>
+                            <TriCount pass={kp.pass} fail={kp.fail} total={kp.count} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
   );
@@ -1431,7 +1743,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       {/* Mobile Slim Trigger Bar */}
       <MobileSlimTriggerBar
         buttonLabel="题库目录"
-        currentLabel={`${onlyWrong ? '错题本' : selectedSource === '全部' ? '全部题库' : selectedSource}${selectedKp !== '全部' ? ` · ${selectedKp}` : ''}${selectedType !== '全部' ? ` · ${selectedType}` : ''}`}
+        currentLabel={
+          isOsBigTopicMode
+            ? `综合大题 · ${selectedOsBigTopic === '全部' ? '7 大题型专项' : selectedOsBigTopic}`
+            : `${onlyWrong ? '错题本' : selectedSource === '全部' ? '全部题库' : selectedSource}${selectedKp !== '全部' ? ` · ${selectedKp}` : ''}${selectedType !== '全部' ? ` · ${selectedType}` : ''}`
+        }
         onOpen={() => setMobileFilterOpen(true)}
         extraRight={
           <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 tabular-nums">
@@ -1659,6 +1975,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 setSelectedSource('全部');
                 setSelectedKp('全部');
                 setSelectedType('全部');
+                setSelectedOsBigTopic('全部');
                 setWrongChapterFilter('全部');
                 if (!onlyWrong || totalReviewCount === 0) {
                   setOnlyWrong(false);

@@ -158,6 +158,18 @@ function isAsciiDiagramOrLongDivLine(rawLine: string): boolean {
  * - Forces a line break before inline ①②③④ / （1）（2） / A. B. C. / 注意： items
  * - Never corrupts decimals (8.5), code/ASCII diagrams, or phrases like 特征① / 情况（1）
  */
+function replaceOutsideInlineMarkdown(input: string, regex: RegExp): string {
+  return input.replace(regex, (match, p1: string, p2: string, offset: number, full: string) => {
+    const before = full.slice(0, offset + p1.length);
+    const boldMarks = (before.match(/\*\*/g) || []).length;
+    const codeMarks = (before.match(/`/g) || []).length;
+    if (boldMarks % 2 === 1 || codeMarks % 2 === 1) {
+      return match;
+    }
+    return `${p1}\n${p2}`;
+  });
+}
+
 export function splitReadableLines(rawLine: string): string[] {
   const trimmed = rawLine.trim();
   if (!trimmed) return [];
@@ -186,22 +198,22 @@ export function splitReadableLines(rawLine: string): string[] {
     }
   }
 
-  // 2. Break before inline circled numerals ①-⑩ when preceded by delimiter punctuation or closing bracket
-  s = s.replace(/([：:；;。！？】\]）)\s])\s*([①②③④⑤⑥⑦⑧⑨⑩])/g, '$1\n$2');
+  // 2. Break before inline circled numerals ①-⑩ ONLY after clause punctuation (never inside **bold** or "步骤 ①")
+  s = replaceOutsideInlineMarkdown(s, /([：:；;。！？】\]）)])\s*([①②③④⑤⑥⑦⑧⑨⑩])/g);
 
   // 3. Break before inline （1）-(15) or (1)-(15) when preceded by sentence/clause delimiter
-  s = s.replace(/([：:；;。！？】])\s*([（(](?:[1-9]|1[0-5])[）)])/g, '$1\n$2');
+  s = replaceOutsideInlineMarkdown(s, /([：:；;。！？】])\s*([（(](?:[1-9]|1[0-5])[）)])/g);
 
   // 4. Break before inline lettered sub-items A. B. C. D. E. after delimiter
-  s = s.replace(/([：:；;。！？])\s*([A-E]\.\s+)/g, '$1\n$2');
+  s = replaceOutsideInlineMarkdown(s, /([：:；;。！？])\s*([A-E]\.\s+)/g);
 
   // 5. Break before inline numbered items "1. " "2. " after delimiter (won't split 8.5 or P1.2)
-  s = s.replace(/([：:；;。！？])\s*([1-9]\.\s+(?=[\u4e00-\u9fa5*`A-Za-z]))/g, '$1\n$2');
+  s = replaceOutsideInlineMarkdown(s, /([：:；;。！？])\s*([1-9]\.\s+(?=[\u4e00-\u9fa5*`A-Za-z]))/g);
 
   // 6. Break before standalone reminder/callout labels after sentence end
-  s = s.replace(
-    /([。！？；;）)])\s*((?:注意|特别注意|易错提醒|口诀|核心结论)[：:]|【(?:注意|易混辨析|智慧树[^】]*|期末[^】]*|易错[^】]*)】|⚠\s*)/g,
-    '$1\n$2'
+  s = replaceOutsideInlineMarkdown(
+    s,
+    /([。！？；;）)])\s*((?:注意|特别注意|易错提醒|口诀|核心结论)[：:]|【(?:注意|易混辨析|智慧树[^】]*|期末[^】]*|易错[^】]*)】|⚠\s*)/g
   );
 
   return s
