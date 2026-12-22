@@ -479,11 +479,48 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="inline-flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              disabled={safeIndex <= 0}
+              onClick={() => {
+                onUpdateSession({
+                  ...session,
+                  currentIndex: Math.max(0, safeIndex - 1),
+                  updatedAt: new Date().toISOString(),
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-medium disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap transition"
+              title="上一题（键盘 ←）"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              上一题
+            </button>
+            <button
+              type="button"
+              disabled={safeIndex >= totalCount - 1}
+              onClick={() => {
+                onUpdateSession({
+                  ...session,
+                  currentIndex: Math.min(totalCount - 1, safeIndex + 1),
+                  updatedAt: new Date().toISOString(),
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-900 text-xs font-semibold disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap transition"
+              title="下一题（键盘 →）"
+            >
+              下一题
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <span className="hidden sm:inline-block h-4 w-px bg-stone-700 mx-0.5" />
           <button
             type="button"
             onClick={() => setSheetOpen((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer whitespace-nowrap transition"
           >
             <Grid className="w-3.5 h-3.5" />
             答题卡
@@ -491,7 +528,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           <button
             type="button"
             onClick={onPauseAndExit}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs font-medium cursor-pointer transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs font-medium cursor-pointer whitespace-nowrap transition"
             title="保存当前进度并返回日常刷题，下次随时接着刷"
           >
             <Pause className="w-3.5 h-3.5" />
@@ -508,7 +545,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
               }
               onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer whitespace-nowrap transition"
           >
             <Flag className="w-3.5 h-3.5" />
             交卷
