@@ -114,6 +114,14 @@ interface SavedQuizProgress {
   aiGrades: Record<string, string>;
 }
 
+const DEFAULT_EXPANDED_GROUPS: Record<string, boolean> = {
+  老师作业原题: true,
+  官方考纲母题: true,
+  智慧树习题: true,
+  考点模拟练习: false,
+  经典教材母题: false,
+};
+
 interface SavedCourseView {
   selectedSource: '全部' | ExamQuestion['sourceTag'];
   selectedKp: string;
@@ -121,6 +129,9 @@ interface SavedCourseView {
   onlyWrong: boolean;
   currentIndex: number;
   currentQuestionId?: string;
+  expandedGroups?: Record<string, boolean>;
+  sidebarScrollTop?: number;
+  groupScrollTops?: Record<string, number>;
 }
 
 function loadQuizProgress(): SavedQuizProgress {
@@ -165,6 +176,13 @@ function loadCourseView(courseId: string): SavedCourseView {
   const saved = all[courseId];
   if (saved && typeof saved === 'object') {
     const rawSource = saved.selectedSource === ('本校原题' as string) ? '考点模拟练习' : saved.selectedSource;
+    const savedExpanded =
+      saved.expandedGroups && typeof saved.expandedGroups === 'object'
+        ? { ...DEFAULT_EXPANDED_GROUPS, ...saved.expandedGroups }
+        : { ...DEFAULT_EXPANDED_GROUPS };
+    if (rawSource && rawSource !== '全部') {
+      savedExpanded[rawSource] = true;
+    }
     return {
       selectedSource: (rawSource || '全部') as '全部' | ExamQuestion['sourceTag'],
       selectedKp: saved.selectedKp || '全部',
@@ -172,6 +190,12 @@ function loadCourseView(courseId: string): SavedCourseView {
       onlyWrong: Boolean(saved.onlyWrong),
       currentIndex: typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 ? saved.currentIndex : 0,
       currentQuestionId: typeof saved.currentQuestionId === 'string' ? saved.currentQuestionId : undefined,
+      expandedGroups: savedExpanded,
+      sidebarScrollTop: typeof saved.sidebarScrollTop === 'number' && saved.sidebarScrollTop >= 0 ? saved.sidebarScrollTop : undefined,
+      groupScrollTops:
+        saved.groupScrollTops && typeof saved.groupScrollTops === 'object'
+          ? { ...saved.groupScrollTops }
+          : undefined,
     };
   }
   return {
@@ -180,6 +204,7 @@ function loadCourseView(courseId: string): SavedCourseView {
     selectedType: '全部',
     onlyWrong: false,
     currentIndex: 0,
+    expandedGroups: { ...DEFAULT_EXPANDED_GROUPS },
   };
 }
 
@@ -219,13 +244,18 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [pinnedWrongIds, setPinnedWrongIds] = useState<string[]>([]);
   const [wrongChapterFilter, setWrongChapterFilter] = useState<string>('全部');
   const [wrongSortByCount, setWrongSortByCount] = useState<boolean>(true);
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    老师作业原题: true,
-    官方考纲母题: true,
-    智慧树习题: true,
-    考点模拟练习: false,
-    经典教材母题: false,
-  });
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
+    () => initialViewRef.current.expandedGroups || { ...DEFAULT_EXPANDED_GROUPS }
+  );
+
+  // Preserve exact desktop left-sidebar & inner group scroll positions across jumps to Materials & back!
+  const desktopSidebarScrollRef = useRef<HTMLDivElement | null>(null);
+  const desktopGroupScrollRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const sidebarScrollTopRef = useRef<number>(initialViewRef.current.sidebarScrollTop ?? 0);
+  const groupScrollTopsRef = useRef<Record<string, number>>(
+    initialViewRef.current.groupScrollTops ? { ...initialViewRef.current.groupScrollTops } : {}
+  );
+  const needsSidebarRestoreRef = useRef<boolean>(true);
 
   // Compact UI controls
   const [currentIndex, setCurrentIndex] = useState<number>(initialViewRef.current.currentIndex);
@@ -303,6 +333,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setOnlyWrong(saved.onlyWrong);
     setWrongChapterFilter('全部');
     setCurrentIndex(saved.currentIndex);
+    setExpandedGroups(saved.expandedGroups || { ...DEFAULT_EXPANDED_GROUPS });
+    sidebarScrollTopRef.current = saved.sidebarScrollTop ?? 0;
+    groupScrollTopsRef.current = saved.groupScrollTops ? { ...saved.groupScrollTops } : {};
+    needsSidebarRestoreRef.current = true;
     setSheetOpen(false);
   }, [courseId]);
 
@@ -464,7 +498,32 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     }
   }, [courseId, filteredQuestions, courseQuestions.length, currentIndex]);
 
-  // Persist current course filter & exact question position to localStorage
+  const persistSidebarScrollSnapshot = (targetCourseId: string = courseId) => {
+    try {
+      const outerEl = desktopSidebarScrollRef.current;
+      if (outerEl) {
+        sidebarScrollTopRef.current = outerEl.scrollTop;
+      }
+      Object.entries(desktopGroupScrollRefs.current).forEach(([tag, el]) => {
+        if (el) {
+          groupScrollTopsRef.current[tag] = el.scrollTop;
+        }
+      });
+      const all = loadAllCourseViews();
+      const cur = all[targetCourseId] || loadCourseView(targetCourseId);
+      all[targetCourseId] = {
+        ...cur,
+        expandedGroups,
+        sidebarScrollTop: sidebarScrollTopRef.current,
+        groupScrollTops: { ...groupScrollTopsRef.current },
+      };
+      window.localStorage.setItem(QUIZ_VIEW_STORAGE_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+  };
+
+  // Persist current course filter, expanded groups, scroll offsets & exact question position to localStorage
   useEffect(() => {
     if (prevCourseIdRef.current !== courseId) return;
     if (courseQuestions.length === 0) return;
@@ -478,12 +537,83 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         onlyWrong,
         currentIndex,
         currentQuestionId: activeQ?.id,
+        expandedGroups,
+        sidebarScrollTop: sidebarScrollTopRef.current,
+        groupScrollTops: { ...groupScrollTopsRef.current },
       };
       window.localStorage.setItem(QUIZ_VIEW_STORAGE_KEY, JSON.stringify(all));
     } catch {
       // ignore
     }
-  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, onlyWrong, currentIndex, filteredQuestions]);
+  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, onlyWrong, currentIndex, filteredQuestions, expandedGroups]);
+
+  // Also persist latest sidebar scroll offsets right when unmounting (e.g. clicking top 资料 tab or jump buttons)
+  useEffect(() => {
+    const cid = courseId;
+    return () => {
+      try {
+        const all = loadAllCourseViews();
+        if (all[cid]) {
+          all[cid] = {
+            ...all[cid],
+            sidebarScrollTop: sidebarScrollTopRef.current,
+            groupScrollTops: { ...groupScrollTopsRef.current },
+          };
+          window.localStorage.setItem(QUIZ_VIEW_STORAGE_KEY, JSON.stringify(all));
+        }
+      } catch {
+        // ignore
+      }
+    };
+  }, [courseId]);
+
+  // Restore exact left-sidebar & inner KP scroll positions after mount / returning from Materials (0px drift!)
+  useEffect(() => {
+    if (!needsSidebarRestoreRef.current) return;
+    if (courseQuestions.length === 0) return;
+    const savedOuter = sidebarScrollTopRef.current;
+    const savedGroups = { ...groupScrollTopsRef.current };
+    const restore = () => {
+      const outerEl = desktopSidebarScrollRef.current;
+      if (!outerEl) return;
+      let restoredGroup = false;
+      Object.entries(savedGroups).forEach(([tag, top]) => {
+        const el = desktopGroupScrollRefs.current[tag];
+        if (el && typeof top === 'number' && top > 0) {
+          el.scrollTop = top;
+          restoredGroup = true;
+        }
+      });
+      if (typeof savedOuter === 'number' && savedOuter > 0) {
+        outerEl.scrollTop = savedOuter;
+      } else if (!restoredGroup) {
+        // If no saved scrollTop yet, gently bring active sidebar KP button into view inside the sidebar container ONLY
+        const activeBtn = outerEl.querySelector('[data-active-sidebar-item="true"]') as HTMLElement | null;
+        if (activeBtn) {
+          const innerList = activeBtn.closest('[data-group-scroll-list]') as HTMLElement | null;
+          if (innerList && innerList.scrollHeight > innerList.clientHeight + 4) {
+            const iRect = innerList.getBoundingClientRect();
+            const bRect = activeBtn.getBoundingClientRect();
+            innerList.scrollTop += bRect.top - iRect.top - innerList.clientHeight / 2 + bRect.height / 2;
+          }
+          const oRect = outerEl.getBoundingClientRect();
+          const bRect2 = activeBtn.getBoundingClientRect();
+          if (bRect2.top < oRect.top || bRect2.bottom > oRect.bottom) {
+            outerEl.scrollTop += bRect2.top - oRect.top - outerEl.clientHeight / 2 + bRect2.height / 2;
+          }
+        }
+      }
+    };
+    const raf = window.requestAnimationFrame(() => {
+      restore();
+      needsSidebarRestoreRef.current = false;
+    });
+    const t1 = window.setTimeout(restore, 80);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+    };
+  }, [courseId, courseQuestions.length]);
 
   const handleClearCourseProgress = () => {
     if (totalAnsweredCount === 0 && Object.keys(draftAnswers).length === 0) {
@@ -618,8 +748,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const currentQuestion = filteredQuestions[currentIndex];
 
-  const renderSidebarContent = () => (
-    <div className="flex flex-col h-full">
+  const renderSidebarContent = (mode: 'desktop' | 'mobile') => (
+    <div className="flex flex-col h-full min-h-0">
       {/* Compact Type & Wrong-Book Controls */}
       <div className="p-3 border-b border-slate-100 space-y-2.5">
         <div className="flex items-center justify-between gap-1">
@@ -673,7 +803,17 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       </div>
 
       {/* Structured Category Tree */}
-      <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+      <div
+        ref={mode === 'desktop' ? desktopSidebarScrollRef : undefined}
+        onScroll={
+          mode === 'desktop'
+            ? (e) => {
+                sidebarScrollTopRef.current = e.currentTarget.scrollTop;
+              }
+            : undefined
+        }
+        className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-1.5"
+      >
         <button
           type="button"
           onClick={() => {
@@ -748,13 +888,31 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               </div>
 
               {isExpanded && (
-                <div className="p-1.5 bg-white border-t border-slate-100 space-y-0.5 max-h-72 overflow-y-auto">
+                <div
+                  data-group-scroll-list={grp.tag}
+                  ref={
+                    mode === 'desktop'
+                      ? (el) => {
+                          desktopGroupScrollRefs.current[grp.tag] = el;
+                        }
+                      : undefined
+                  }
+                  onScroll={
+                    mode === 'desktop'
+                      ? (e) => {
+                          groupScrollTopsRef.current[grp.tag] = e.currentTarget.scrollTop;
+                        }
+                      : undefined
+                  }
+                  className="p-1.5 bg-white border-t border-slate-100 space-y-0.5 max-h-72 overflow-y-auto"
+                >
                   {grp.kps.map((kp) => {
                     const active = selectedSource === grp.tag && selectedKp === kp.name;
                     return (
                       <button
                         key={kp.name}
                         type="button"
+                        data-active-sidebar-item={active ? 'true' : undefined}
                         onClick={() => {
                           setSelectedSource(grp.tag);
                           setSelectedKp(kp.name);
@@ -1164,7 +1322,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           {q.sourceRef?.pptDeckId && q.sourceRef?.pptLabel && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                persistSidebarScrollSnapshot();
                 onJumpToPpt(
                   {
                     deckId: q.sourceRef!.pptDeckId!,
@@ -1181,8 +1340,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     questionLabel: q.knowledgePoint,
                     indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
                   }
-                )
-              }
+                );
+              }}
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold cursor-pointer"
             >
               <Presentation className="w-3 h-3" />
@@ -1192,7 +1351,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           {q.sourceRef?.guideDocId && q.sourceRef?.guideLabel && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                persistSidebarScrollSnapshot();
                 onJumpToGuide(
                   {
                     docId: q.sourceRef!.guideDocId!,
@@ -1212,8 +1372,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                     questionLabel: q.knowledgePoint,
                     indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
                   }
-                )
-              }
+                );
+              }}
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer"
             >
               <BookOpen className="w-3 h-3" />
@@ -1316,12 +1476,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         title={`${courseName} · 题库分类目录`}
         subtitle={`当前筛选：${filteredQuestions.length} 题 · 错题本 ${totalReviewCount} 题`}
       >
-        {renderSidebarContent()}
+        {renderSidebarContent('mobile')}
       </MobileLeftDrawer>
 
       {/* Desktop Left Category Tree Sidebar */}
-      <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs sticky top-18 max-h-[calc(100vh-5.5rem)] overflow-hidden">
-        {renderSidebarContent()}
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs sticky top-18 max-h-[calc(100vh-5.5rem)] overflow-hidden">
+        {renderSidebarContent('desktop')}
       </aside>
 
       {/* Right Focused Question Workspace (0 Scroll Above-the-Fold!) */}
