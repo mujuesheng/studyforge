@@ -12,6 +12,13 @@ export interface WrongBookEntry {
   lastWrongAt: string;
   masteredAfterWrong?: boolean;
   dismissed?: boolean;
+  /** True when the user manually bookmarked this question into the wrong-question notebook */
+  manualAdded?: boolean;
+}
+
+export function isWrongBookEntryActive(entry?: WrongBookEntry): boolean {
+  if (!entry || entry.dismissed) return false;
+  return entry.wrongCount > 0 || Boolean(entry.manualAdded);
 }
 
 export type WrongBookMap = Record<string, WrongBookEntry>;

@@ -32,6 +32,7 @@ import {
   ImmersiveExamSession,
   isMultiAnswerMatch,
   isOptionMatch,
+  isWrongBookEntryActive,
   parseMultiAnswerLetters,
   shuffleArray,
   stripOptionLetterPrefix,
@@ -53,6 +54,8 @@ export interface ImmersiveExamRunnerProps {
       | ((prev: ImmersiveExamSession | null) => ImmersiveExamSession | null)
   ) => void;
   onRecordWrong: (questionId: string) => void;
+  onAddManualWrong?: (questionId: string) => void;
+  onDismissWrong?: (questionId: string) => void;
   onMarkMasteredAfterWrong: (questionId: string) => void;
   onPauseAndExit: () => void;
   onRestartWrongOnly: (wrongSession: ImmersiveExamSession) => void;
@@ -71,6 +74,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   onOpenAISettings,
   onUpdateSession,
   onRecordWrong,
+  onAddManualWrong,
+  onDismissWrong,
   onMarkMasteredAfterWrong,
   onPauseAndExit,
   onRestartWrongOnly,
@@ -557,14 +562,49 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
               {getNormalizedChapter(q)} · #{q.knowledgePoint}
             </span>
-            {wrongCount > 0 && (
+            {wrongCount > 0 ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">
                 <Flame className="w-3 h-3" />
                 累计错 {wrongCount} 次
               </span>
-            )}
+            ) : isWrongBookEntryActive(wrongBook[q.id]) ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">
+                <Flame className="w-3 h-3" />
+                已主动入错题本
+              </span>
+            ) : null}
           </div>
-          <span className="text-xs font-semibold text-indigo-600">本题 {perQuestionScore.toFixed(1)} 分</span>
+          <div className="flex items-center gap-2">
+            {isWrongBookEntryActive(wrongBook[q.id]) ? (
+              onDismissWrong && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onDismissWrong(q.id);
+                    onNotify('已将该题移出错题本');
+                  }}
+                  className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer"
+                >
+                  移出错题本
+                </button>
+              )
+            ) : (
+              onAddManualWrong && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onAddManualWrong(q.id);
+                    onNotify('已主动加入错题本，随时可在错题本集中复刷');
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
+                >
+                  <Flame className="w-3 h-3" />
+                  + 加入错题本
+                </button>
+              )
+            )}
+            <span className="text-xs font-semibold text-indigo-600">本题 {perQuestionScore.toFixed(1)} 分</span>
+          </div>
         </div>
 
         {/* Readable Stem */}

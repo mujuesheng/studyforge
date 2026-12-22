@@ -31,7 +31,7 @@ import {
   MobileLeftDrawer,
   MobileSlimTriggerBar,
 } from './MobileLeftDrawer';
-import { ExamQuestion, QuestionType } from '../types/study';
+import { ExamQuestion, GuideJumpTarget, QuestionType, SlideJumpTarget } from '../types/study';
 import {
   AIConfig,
   getAIStatusLabel,
@@ -45,6 +45,7 @@ import {
   ImmersiveExamSession,
   isMultiAnswerMatch,
   isOptionMatch,
+  isWrongBookEntryActive,
   parseMultiAnswerLetters,
   QUIZ_PROGRESS_STORAGE_KEY,
   QUIZ_VIEW_STORAGE_KEY,
@@ -73,13 +74,14 @@ export interface CleanQuizStudioProps {
   onChangeAnswerMode: (mode: AnswerDisplayMode) => void;
   pausedSession: ImmersiveExamSession | null;
   onRecordWrong: (questionId: string) => void;
+  onAddManualWrong: (questionId: string) => void;
   onMarkMasteredAfterWrong: (questionId: string) => void;
   onDismissWrong: (questionId: string) => void;
   onOpenCustomExam: () => void;
   onResumePausedExam: () => void;
   onOpenAISettings: () => void;
-  onJumpToPpt: (deckId: string, page: number, origin?: QuizJumpOrigin) => void;
-  onJumpToGuide: (docId: string, keyword: string, origin?: QuizJumpOrigin) => void;
+  onJumpToPpt: (target: SlideJumpTarget, origin?: QuizJumpOrigin) => void;
+  onJumpToGuide: (target: GuideJumpTarget, origin?: QuizJumpOrigin) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -191,6 +193,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   onChangeAnswerMode,
   pausedSession,
   onRecordWrong,
+  onAddManualWrong,
   onMarkMasteredAfterWrong,
   onDismissWrong,
   onOpenCustomExam,
@@ -310,7 +313,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     if (onlyWrong && pinnedWrongIds.includes(q.id)) return true;
     const entry = wrongBook[q.id];
     if (entry?.dismissed) return false;
-    if (entry && entry.wrongCount > 0) return true;
+    if (isWrongBookEntryActive(entry)) return true;
     return getQuestionStatus(q) === 'review';
   };
 
@@ -825,12 +828,17 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
               #{q.knowledgePoint}
             </span>
-            {(wrongBook[q.id]?.wrongCount || 0) > 0 && (
+            {(wrongBook[q.id]?.wrongCount || 0) > 0 ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">
                 <Flame className="w-3 h-3" />
                 累计错 {wrongBook[q.id].wrongCount} 次
               </span>
-            )}
+            ) : wrongBook[q.id]?.manualAdded && !wrongBook[q.id]?.dismissed ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">
+                <Flame className="w-3 h-3" />
+                已主动入错题本
+              </span>
+            ) : null}
             {wrongBook[q.id]?.masteredAfterWrong && !wrongBook[q.id]?.dismissed && (
               <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
                 ✓ 已攻克
@@ -838,16 +846,28 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             )}
           </div>
           <div className="flex items-center gap-2">
-            {isInWrongBook(q) && (
+            {isInWrongBook(q) ? (
               <button
                 type="button"
                 onClick={() => {
                   onDismissWrong(q.id);
                   onNotify('已将该题移出错题本（历史错次记录保留）');
                 }}
-                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer"
+                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 cursor-pointer whitespace-nowrap"
               >
                 移出错题本
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  onAddManualWrong(q.id);
+                  onNotify('已主动加入错题本（随时可在错题本集中复刷）');
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer whitespace-nowrap"
+              >
+                <Flame className="w-3 h-3" />
+                + 加入错题本
               </button>
             )}
             <span className="text-xs text-slate-400">{q.schoolBadge}</span>
@@ -1145,13 +1165,23 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <button
               type="button"
               onClick={() =>
-                onJumpToPpt(q.sourceRef!.pptDeckId!, q.sourceRef!.pptPage || 1, {
-                  courseId,
-                  courseName,
-                  questionId: q.id,
-                  questionLabel: q.knowledgePoint,
-                  indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
-                })
+                onJumpToPpt(
+                  {
+                    deckId: q.sourceRef!.pptDeckId!,
+                    page: q.sourceRef!.pptPage || 1,
+                    lineIndices: q.sourceRef!.pptLineIndices,
+                    highlightTerms: q.sourceRef!.pptHighlightTerms,
+                    questionLabel: q.knowledgePoint,
+                    nonce: Date.now(),
+                  },
+                  {
+                    courseId,
+                    courseName,
+                    questionId: q.id,
+                    questionLabel: q.knowledgePoint,
+                    indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
+                  }
+                )
               }
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold cursor-pointer"
             >
@@ -1163,13 +1193,25 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <button
               type="button"
               onClick={() =>
-                onJumpToGuide(q.sourceRef!.guideDocId!, q.sourceRef!.guideKeyword || '', {
-                  courseId,
-                  courseName,
-                  questionId: q.id,
-                  questionLabel: q.knowledgePoint,
-                  indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
-                })
+                onJumpToGuide(
+                  {
+                    docId: q.sourceRef!.guideDocId!,
+                    chapterId: q.sourceRef!.guideChapterId,
+                    sectionId: q.sourceRef!.guideSectionId,
+                    blockIndices: q.sourceRef!.guideBlockIndices,
+                    highlightTerms: q.sourceRef!.guideHighlightTerms,
+                    keyword: q.sourceRef!.guideKeyword || '',
+                    questionLabel: q.knowledgePoint,
+                    nonce: Date.now(),
+                  },
+                  {
+                    courseId,
+                    courseName,
+                    questionId: q.id,
+                    questionLabel: q.knowledgePoint,
+                    indexLabel: `第 ${currentIndex + 1} / ${filteredQuestions.length} 题`,
+                  }
+                )
               }
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer"
             >

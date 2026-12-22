@@ -267,14 +267,32 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             </div>
           </div>
         ) : (
-          /* Big / Calculation / PV Code Cram Mode */
+          /* Big / Calculation / PV Code / Fill-Blank / Short-Answer Cram Mode — ALWAYS ANSWER FIRST! */
           <div className="space-y-3">
-            {/* 1. Triggers */}
+            {/* 1. Final Answer Conclusion FIRST */}
+            <div className="rounded-xl bg-white border-2 border-emerald-300 p-3.5 space-y-1.5 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                <BookmarkCheck className="w-4 h-4 text-emerald-600" />
+                {q.type === '简答'
+                  ? '① 参考答案（速背采分点总览）'
+                  : q.type === '填空'
+                  ? '① 标准填空答案'
+                  : '① 本题标准答案结论'}
+              </div>
+              <div className="text-xs sm:text-[13px] text-slate-900 font-medium leading-relaxed">
+                {renderReadableBlocks(em.shortAnswer, 'answer')}
+              </div>
+            </div>
+
+            {/* Attached Standard Answer Diagrams right below answer */}
+            <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
+
+            {/* 2. Triggers */}
             {em.triggers && em.triggers.length > 0 && (
               <div className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
                   <Target className="w-3.5 h-3.5 text-indigo-600" />
-                  ① 题型识别标志（考卷看到啥词就立刻套这招）
+                  ② 题型识别标志（考卷看到啥词就立刻套这招）
                 </div>
                 <ul className="space-y-1 text-xs sm:text-[13px] text-slate-800 leading-relaxed">
                   {em.triggers.map((t, i) => (
@@ -287,16 +305,16 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             )}
 
-            {/* 2. Formula / Pseudocode / Short-Answer Framework Template */}
+            {/* 3. Formula / Pseudocode / Short-Answer Framework Template */}
             {em.template && (
               <div className="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
                   <Calculator className="w-3.5 h-3.5 text-indigo-600" />
                   {q.type === '简答'
-                    ? '② 答题框架（先背骨架，按顺序展开不漏点）'
+                    ? '③ 答题框架（先背骨架，按顺序展开不漏点）'
                     : q.type === '填空'
-                    ? '② 速记口诀（考场直接秒出）'
-                    : '② 必背公式 / 默写模板（直接套用）'}
+                    ? '③ 速记口诀（考场直接秒出）'
+                    : '③ 必背公式 / 默写模板（直接套用）'}
                 </div>
                 <div className="font-mono text-xs sm:text-[13px] font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
                   {em.template}
@@ -304,16 +322,16 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             )}
 
-            {/* 3. Standard Actionable Steps / Keywords Outline */}
+            {/* 4. Standard Actionable Steps / Keywords Outline */}
             {em.steps && em.steps.length > 0 && (
               <div className="rounded-xl bg-amber-50/60 border border-amber-200 p-3.5 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <Footprints className="w-3.5 h-3.5 text-amber-600" />
                   {q.type === '简答'
-                    ? '③ 必背关键词提纲（踩中即拿满分，零废话）'
+                    ? '④ 必背关键词提纲（踩中即拿满分，零废话）'
                     : q.type === '填空'
-                    ? '③ 填空速记要点'
-                    : '③ 标准解题步骤（按顺序一步步操作，零废话）'}
+                    ? '④ 填空速记要点'
+                    : '④ 标准解题步骤（按顺序一步步操作，零废话）'}
                 </div>
                 <div className="space-y-1.5">
                   {em.steps.map((st, i) => (
@@ -327,24 +345,6 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                 </div>
               </div>
             )}
-
-            {/* 4. Final Answer Conclusion */}
-            <div className="rounded-xl bg-white border border-emerald-200 p-3.5 space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600" />
-                {q.type === '简答'
-                  ? '④ 速背采分点总览'
-                  : q.type === '填空'
-                  ? '④ 标准填空答案'
-                  : '④ 本题速记答案结论'}
-              </div>
-              <div className="text-xs sm:text-[13px] text-slate-900 font-medium leading-relaxed">
-                {renderReadableBlocks(em.shortAnswer, 'answer')}
-              </div>
-            </div>
-
-            {/* Attached Standard Answer Diagrams */}
-            <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
 
             {/* 5. Watchout */}
             {em.watchout && (
@@ -368,14 +368,21 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
           </div>
         )
       ) : (
-        /* MODE B: 宝宝级详解版 (Full Zero-Foundation Walkthrough) */
+        /* MODE B: 宝宝级详解版 (Full Zero-Foundation Walkthrough — ALWAYS ANSWER FIRST!) */
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-              <BookmarkCheck className="w-4 h-4 text-emerald-600" />
-              参考答案（分问清晰结论）
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                <BookmarkCheck className="w-4 h-4 text-emerald-600" />
+                参考答案（先看结论）
+              </div>
+              {em?.kind === 'objective' && em.shortAnswer && (
+                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-black tracking-wide">
+                  {em.shortAnswer}
+                </span>
+              )}
             </div>
-            <div className="bg-white rounded-xl border border-emerald-200/80 px-4 py-3 font-medium">
+            <div className="bg-white rounded-xl border-2 border-emerald-300/90 px-4 py-3 font-medium shadow-2xs">
               {renderReadableBlocks(q.correctAnswer, 'answer')}
             </div>
           </div>

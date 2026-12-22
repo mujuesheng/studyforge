@@ -12,6 +12,7 @@ import { ExamQuestion, QuestionType } from '../types/study';
 import {
   getNormalizedChapter,
   ImmersiveExamSession,
+  isWrongBookEntryActive,
   shuffleArray,
   sortChapterLabels,
   WrongBookMap,
@@ -88,7 +89,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   const activeWrongIds = useMemo(() => {
     const s = new Set<string>();
     Object.entries(wrongBook).forEach(([id, entry]) => {
-      if (entry.wrongCount > 0 && !entry.dismissed) s.add(id);
+      if (isWrongBookEntryActive(entry)) s.add(id);
     });
     return s;
   }, [wrongBook]);

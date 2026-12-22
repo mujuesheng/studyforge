@@ -11,7 +11,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { ExamQuestion, RegionAnnotation } from './types/study';
+import { ExamQuestion, GuideJumpTarget, RegionAnnotation, SlideJumpTarget } from './types/study';
 import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
 import { CustomExamModal } from './components/CustomExamModal';
 import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
@@ -123,8 +123,10 @@ export function App() {
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
   const [activeGuideDocId, setActiveGuideDocId] = useState<string | undefined>(undefined);
   const [activeGuideKeyword, setActiveGuideKeyword] = useState<string | undefined>(undefined);
+  const [guideJumpTarget, setGuideJumpTarget] = useState<GuideJumpTarget | undefined>(undefined);
   const [activeDeckId, setActiveDeckId] = useState<string | undefined>(undefined);
   const [activeDeckPage, setActiveDeckPage] = useState<number | undefined>(undefined);
+  const [slideJumpTarget, setSlideJumpTarget] = useState<SlideJumpTarget | undefined>(undefined);
 
   const [aiConfig, setAiConfig] = useState<AIConfig>(() => loadAIConfig());
   const [aiModalOpen, setAiModalOpen] = useState<boolean>(false);
@@ -257,6 +259,22 @@ export function App() {
     });
   }, []);
 
+  const handleAddManualWrong = useCallback((questionId: string) => {
+    setWrongBook((prev) => {
+      const cur = prev[questionId];
+      return {
+        ...prev,
+        [questionId]: {
+          wrongCount: cur?.wrongCount || 0,
+          lastWrongAt: new Date().toISOString(),
+          masteredAfterWrong: false,
+          dismissed: false,
+          manualAdded: true,
+        },
+      };
+    });
+  }, []);
+
   const handleDismissWrong = useCallback((questionId: string) => {
     setWrongBook((prev) => {
       const cur = prev[questionId];
@@ -264,9 +282,10 @@ export function App() {
         ...prev,
         [questionId]: {
           wrongCount: cur?.wrongCount || 0,
-          lastWrongAt: cur?.lastWrongAt || new Date().toISOString(),
+          lastWrongAt: new Date().toISOString(),
           masteredAfterWrong: cur?.masteredAfterWrong || false,
           dismissed: true,
+          manualAdded: false,
         },
       };
     });
@@ -278,8 +297,10 @@ export function App() {
     setReturnContext(null);
     setActiveGuideDocId(undefined);
     setActiveGuideKeyword(undefined);
+    setGuideJumpTarget(undefined);
     setActiveDeckId(undefined);
     setActiveDeckPage(undefined);
+    setSlideJumpTarget(undefined);
     setVideoChapter('全部');
     window.scrollTo({ top: 0 });
   };
@@ -464,6 +485,8 @@ export function App() {
               onOpenAISettings={() => setAiModalOpen(true)}
               onUpdateSession={(updater) => setExamSession((prev) => (typeof updater === 'function' ? updater(prev) : updater))}
               onRecordWrong={handleRecordWrong}
+              onAddManualWrong={handleAddManualWrong}
+              onDismissWrong={handleDismissWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
               onPauseAndExit={() => {
                 setExamActive(false);
@@ -494,6 +517,7 @@ export function App() {
               onChangeAnswerMode={setAnswerMode}
               pausedSession={examSession}
               onRecordWrong={handleRecordWrong}
+              onAddManualWrong={handleAddManualWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
               onDismissWrong={handleDismissWrong}
               onOpenCustomExam={() => {
@@ -507,9 +531,10 @@ export function App() {
                 }
               }}
               onOpenAISettings={() => setAiModalOpen(true)}
-              onJumpToPpt={(deckId, page, origin?: QuizJumpOrigin) => {
-                setActiveDeckId(deckId);
-                setActiveDeckPage(page);
+              onJumpToPpt={(target: SlideJumpTarget, origin?: QuizJumpOrigin) => {
+                setActiveDeckId(target.deckId);
+                setActiveDeckPage(target.page);
+                setSlideJumpTarget(target);
                 setMaterialMode('decks');
                 setSection('materials');
                 if (origin) {
@@ -519,11 +544,12 @@ export function App() {
                     label: `《${origin.courseName}》${origin.indexLabel} · ${origin.questionLabel}`,
                   });
                 }
-                notify(`已定位至课件第 ${page} 页（点上方返回键可秒回刚才的题）`);
+                notify(`已精准定位至课件第 ${target.page} 页并淡黄标注对应要点`);
               }}
-              onJumpToGuide={(docId, keyword, origin?: QuizJumpOrigin) => {
-                setActiveGuideDocId(docId);
-                setActiveGuideKeyword(keyword);
+              onJumpToGuide={(target: GuideJumpTarget, origin?: QuizJumpOrigin) => {
+                setActiveGuideDocId(target.docId);
+                setActiveGuideKeyword(target.keyword);
+                setGuideJumpTarget(target);
                 setMaterialMode('guides');
                 setSection('materials');
                 if (origin) {
@@ -533,7 +559,7 @@ export function App() {
                     label: `《${origin.courseName}》${origin.indexLabel} · ${origin.questionLabel}`,
                   });
                 }
-                notify(`已定位至精讲宝典「${keyword || '对应章节'}」（点上方返回键可秒回刚才的题）`);
+                notify(`已精准定位至资料对应知识点原文并淡黄框标注`);
               }}
               onNotify={notify}
             />
@@ -645,6 +671,7 @@ export function App() {
                 courseName={currentCourse.name}
                 initialDocId={activeGuideDocId}
                 initialKeyword={activeGuideKeyword}
+                jumpTarget={guideJumpTarget}
                 annotations={annotations}
                 aiConfig={aiConfig}
                 onAddAnnotation={handleAddAnnotation}
@@ -658,11 +685,13 @@ export function App() {
                 courseName={currentCourse.name}
                 initialDeckId={activeDeckId}
                 initialPage={activeDeckPage}
+                jumpTarget={slideJumpTarget}
                 annotations={annotations}
                 onDeleteAnnotation={handleDeleteAnnotation}
                 onJumpToRealGuide={(chapterKw) => {
                   setActiveGuideDocId(undefined);
                   setActiveGuideKeyword(chapterKw || undefined);
+                  setGuideJumpTarget(undefined);
                   setMaterialMode('guides');
                 }}
                 onAddAnnotation={handleAddAnnotation}

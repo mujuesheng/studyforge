@@ -6,6 +6,7 @@ import {
 import {
   EXAM_SESSION_STORAGE_KEY,
   ImmersiveExamSession,
+  isWrongBookEntryActive,
   QUIZ_PROGRESS_STORAGE_KEY,
   QUIZ_VIEW_STORAGE_KEY,
   WRONG_BOOK_STORAGE_KEY,
@@ -112,8 +113,8 @@ export function summarizeSnapshot(snap: StudyCacheSnapshot): SnapshotSummary {
   const draftCount = Object.values(snap.progress.draftAnswers || {}).filter(
     (v) => typeof v === 'string' && v.trim().length > 0
   ).length;
-  const wrongBookCount = Object.values(snap.wrongBook || {}).filter(
-    (e) => e && e.wrongCount > 0 && !e.dismissed
+  const wrongBookCount = Object.values(snap.wrongBook || {}).filter((e) =>
+    isWrongBookEntryActive(e)
   ).length;
   const hasPausedExam = Boolean(
     snap.examSession && !snap.examSession.finished && snap.examSession.questionIds.length > 0
@@ -280,6 +281,7 @@ function mergeWrongBook(local: WrongBookMap, incoming: WrongBookMap): WrongBookM
       lastWrongAt: incNewer ? inc.lastWrongAt : cur.lastWrongAt,
       masteredAfterWrong: incNewer ? Boolean(inc.masteredAfterWrong) : Boolean(cur.masteredAfterWrong),
       dismissed: incNewer ? Boolean(inc.dismissed) : Boolean(cur.dismissed),
+      manualAdded: incNewer ? Boolean(inc.manualAdded ?? cur.manualAdded) : Boolean(cur.manualAdded ?? inc.manualAdded),
     };
     out[qid] = merged;
   }

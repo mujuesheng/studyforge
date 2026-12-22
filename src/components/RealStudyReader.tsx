@@ -20,7 +20,7 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
-import { RegionAnnotation } from '../types/study';
+import { GuideJumpTarget, RegionAnnotation } from '../types/study';
 import { AIConfig, askRegionFollowUp, getAIStatusLabel, isAIConfigured } from '../utils/aiClient';
 import { assetUrl } from '../utils/assetUrl';
 import {
@@ -73,6 +73,7 @@ export interface RealStudyReaderProps {
   courseName: string;
   initialDocId?: string;
   initialKeyword?: string;
+  jumpTarget?: GuideJumpTarget;
   annotations: RegionAnnotation[];
   aiConfig: AIConfig;
   onAddAnnotation: (ann: RegionAnnotation) => void;
@@ -85,14 +86,32 @@ function escapeRegExp(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function HighlightText({ text, query }: { text: string; query: string }) {
-  if (!query.trim()) return <>{text}</>;
-  const parts = text.split(new RegExp(`(${escapeRegExp(query.trim())})`, 'gi'));
+function HighlightText({
+  text,
+  query,
+  terms,
+}: {
+  text: string;
+  query: string;
+  terms?: string[];
+}) {
+  const tokens = Array.from(
+    new Set(
+      [
+        ...(query.trim() ? [query.trim()] : []),
+        ...(terms || []).map((t) => t.trim()).filter((t) => t.length >= 2),
+      ].sort((a, b) => b.length - a.length)
+    )
+  );
+  if (tokens.length === 0) return <>{text}</>;
+  const regex = new RegExp(`(${tokens.map(escapeRegExp).join('|')})`, 'gi');
+  const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
+  const parts = text.split(regex);
   return (
     <>
       {parts.map((p, idx) =>
-        p.toLowerCase() === query.trim().toLowerCase() ? (
-          <mark key={idx} className="bg-amber-200 text-slate-900 rounded px-0.5 font-medium">
+        lowerSet.has(p.toLowerCase()) ? (
+          <mark key={idx} className="bg-amber-200/95 text-amber-950 rounded px-0.5 font-semibold">
             {p}
           </mark>
         ) : (
@@ -103,11 +122,21 @@ function HighlightText({ text, query }: { text: string; query: string }) {
   );
 }
 
+interface GuideSpotlightState {
+  docId: string;
+  sectionId: string;
+  blockIndices: number[];
+  highlightTerms: string[];
+  questionLabel?: string;
+  nonce?: number;
+}
+
 export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   courseId,
   courseName,
   initialDocId,
   initialKeyword,
+  jumpTarget,
   annotations,
   aiConfig,
   onAddAnnotation,
@@ -125,6 +154,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [jumpHighlight, setJumpHighlight] = useState<string>('');
+  const [spotlight, setSpotlight] = useState<GuideSpotlightState | null>(null);
   const [zoomImg, setZoomImg] = useState<string | null>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [mobileDrawerTab, setMobileDrawerTab] = useState<'toc' | 'docs'>('toc');
@@ -178,10 +208,41 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     };
   }, [courseId, courseName]);
 
-  // 2. Sync initialDocId / initialKeyword navigation against already-loaded bundle (instant, 0 network reload!)
+  // 2. Sync exact jumpTarget OR legacy initialDocId/initialKeyword against loaded bundle
   useEffect(() => {
     if (!bundle || bundle.docs.length === 0) return;
     const data = bundle;
+
+    // Fast-path: Exact Pre-Computed Deep-Link Anchor (docId + chapterId + sectionId + blockIndices)
+    if (jumpTarget && jumpTarget.docId && jumpTarget.sectionId) {
+      const exactDoc = data.docs.find((d) => d.id === jumpTarget.docId);
+      if (exactDoc) {
+        const exactCh =
+          (jumpTarget.chapterId && exactDoc.chapters.find((c) => c.id === jumpTarget.chapterId)) ||
+          exactDoc.chapters.find((c) => c.sections.some((s) => s.id === jumpTarget.sectionId));
+        const exactSec = exactCh?.sections.find((s) => s.id === jumpTarget.sectionId);
+        if (exactCh && exactSec) {
+          const validIndices = (jumpTarget.blockIndices || [])
+            .filter((idx) => idx >= 0 && idx < exactSec.blocks.length)
+            .sort((a, b) => a - b);
+          setActiveDocId(exactDoc.id);
+          setActiveChapterId(exactCh.id);
+          setExpandedChapters({ [exactCh.id]: true });
+          setActiveSectionId(exactSec.id);
+          setJumpHighlight('');
+          setSpotlight({
+            docId: exactDoc.id,
+            sectionId: exactSec.id,
+            blockIndices: validIndices.length > 0 ? validIndices : [0],
+            highlightTerms: jumpTarget.highlightTerms || [],
+            questionLabel: jumpTarget.questionLabel,
+            nonce: jumpTarget.nonce,
+          });
+          return;
+        }
+      }
+    }
+
     const targetDoc =
       (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
     if (!targetDoc) return;
@@ -273,6 +334,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
     setActiveDocId(matchedDoc.id);
     setJumpHighlight(matchedToken);
+    setSpotlight(null);
     if (matchedCh) {
       setActiveChapterId(matchedCh.id);
       setExpandedChapters({ [matchedCh.id]: true });
@@ -280,7 +342,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         setActiveSectionId(matchedSec.id);
       }
     }
-  }, [bundle, initialDocId, initialKeyword]);
+  }, [bundle, initialDocId, initialKeyword, jumpTarget]);
 
   // Escape key dismissal for image zoom lightbox
   useEffect(() => {
@@ -351,20 +413,27 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     return results;
   }, [searchQuery, bundle, activeDoc]);
 
-  // Auto-scroll reader body to the first matching block whenever jumping via initialKeyword
+  // Auto-scroll reader body to the exact spotlight box (priority) or first matching <mark>
   useEffect(() => {
+    const hasSpotlight =
+      spotlight &&
+      spotlight.docId === activeDocId &&
+      spotlight.sectionId === activeSectionId &&
+      spotlight.blockIndices.length > 0;
     const targetQuery = (searchQuery.trim() || jumpHighlight.trim()).toLowerCase();
-    if (!targetQuery || !readerRef.current) return;
+    if (!hasSpotlight && !targetQuery) return;
     const timer = window.setTimeout(() => {
       const container = readerRef.current;
       if (!container) return;
-      const markEl = container.querySelector('mark');
-      if (markEl) {
-        markEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const targetEl =
+        (hasSpotlight ? container.querySelector('[data-spotlight-box="true"]') : null) ||
+        container.querySelector('mark');
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-    }, 80);
+    }, 90);
     return () => window.clearTimeout(timer);
-  }, [activeSectionId, activeDocId, jumpHighlight, searchQuery]);
+  }, [activeSectionId, activeDocId, jumpHighlight, searchQuery, spotlight]);
 
   const activeChapter = useMemo(
     () => activeDoc?.chapters.find((c) => c.id === activeChapterId) || activeDoc?.chapters[0] || null,
@@ -1102,99 +1171,170 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   />
                 )}
 
-                {/* Rendered Real DOCX Blocks (tagged with data-block-idx for real text extraction) */}
-                {activeSection.blocks.map((blk, bIdx) => {
-                  if (blk.type === 'h3' && blk.text) {
-                    return (
-                      <h4
-                        key={bIdx}
-                        data-block-idx={bIdx}
-                        className="text-sm font-bold text-indigo-800 pt-2 border-b border-indigo-100 pb-1"
-                      >
-                        <HighlightText text={blk.text} query={searchQuery || jumpHighlight} />
-                      </h4>
-                    );
-                  }
-                  if (blk.type === 'p' && blk.text) {
-                    return (
-                      <p
-                        key={bIdx}
-                        data-block-idx={bIdx}
-                        className="text-[13px] leading-relaxed text-slate-700 whitespace-pre-wrap"
-                      >
-                        <HighlightText text={blk.text} query={searchQuery || jumpHighlight} />
-                      </p>
-                    );
-                  }
-                  if (blk.type === 'img' && blk.src) {
-                    const resolvedSrc = assetUrl(blk.src);
-                    return (
-                      <div
-                        key={bIdx}
-                        data-block-idx={bIdx}
-                        className="my-2 rounded-xl border border-slate-200 bg-slate-50/70 p-2 flex flex-col items-center"
-                      >
-                        <img
-                          src={resolvedSrc}
-                          alt={`${activeSection.title} 配图`}
-                          onClick={() => !boxMode && setZoomImg(resolvedSrc)}
-                          className="max-h-80 w-auto rounded-lg object-contain cursor-zoom-in"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setZoomImg(resolvedSrc)}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-indigo-600 cursor-pointer"
+                {/* Rendered Real DOCX Blocks — grouping spotlighted blocks in a soft-amber callout box */}
+                {(() => {
+                  const activeSpot =
+                    spotlight &&
+                    spotlight.docId === activeDoc.id &&
+                    spotlight.sectionId === activeSection.id &&
+                    spotlight.blockIndices.length > 0
+                      ? spotlight
+                      : null;
+                  const spotSet = new Set(activeSpot?.blockIndices || []);
+                  const spotTerms = activeSpot?.highlightTerms || [];
+
+                  const renderBlockNode = (blk: RealBlock, bIdx: number, inSpot: boolean) => {
+                    const hlTerms = inSpot ? spotTerms : undefined;
+                    const hlQuery = searchQuery || jumpHighlight;
+                    if (blk.type === 'h3' && blk.text) {
+                      return (
+                        <h4
+                          key={bIdx}
+                          data-block-idx={bIdx}
+                          className={`text-sm font-bold pt-1 pb-1 border-b ${
+                            inSpot
+                              ? 'text-amber-950 border-amber-300/70'
+                              : 'text-indigo-800 pt-2 border-indigo-100'
+                          }`}
                         >
-                          <ZoomIn className="w-3 h-3" />
-                          点击高清放大查看原图
-                        </button>
-                      </div>
-                    );
-                  }
-                  if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
-                    const colCount = blk.rows[0]?.length || 0;
-                    return (
-                      <div
-                        key={bIdx}
-                        data-block-idx={bIdx}
-                        className="overflow-x-auto rounded-xl border border-slate-200 my-2"
-                      >
-                        <table className={`w-full text-xs border-collapse ${colCount >= 4 ? 'min-w-[520px]' : ''}`}>
-                          <thead>
-                            <tr className="bg-slate-800 text-white">
-                              {blk.rows[0].map((cell, cIdx) => (
-                                <th
-                                  key={cIdx}
-                                  className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
-                                >
-                                  <HighlightText text={cell} query={searchQuery || jumpHighlight} />
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {blk.rows.slice(1).map((row, rIdx) => (
-                              <tr
-                                key={rIdx}
-                                className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
-                              >
-                                {row.map((cell, cIdx) => (
-                                  <td
+                          <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
+                        </h4>
+                      );
+                    }
+                    if (blk.type === 'p' && blk.text) {
+                      return (
+                        <p
+                          key={bIdx}
+                          data-block-idx={bIdx}
+                          className={`text-[13px] leading-relaxed whitespace-pre-wrap ${
+                            inSpot ? 'text-slate-900 font-medium' : 'text-slate-700'
+                          }`}
+                        >
+                          <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
+                        </p>
+                      );
+                    }
+                    if (blk.type === 'img' && blk.src) {
+                      const resolvedSrc = assetUrl(blk.src);
+                      return (
+                        <div
+                          key={bIdx}
+                          data-block-idx={bIdx}
+                          className="my-2 rounded-xl border border-slate-200 bg-slate-50/70 p-2 flex flex-col items-center"
+                        >
+                          <img
+                            src={resolvedSrc}
+                            alt={`${activeSection.title} 配图`}
+                            onClick={() => !boxMode && setZoomImg(resolvedSrc)}
+                            className="max-h-80 w-auto rounded-lg object-contain cursor-zoom-in"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setZoomImg(resolvedSrc)}
+                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-indigo-600 cursor-pointer"
+                          >
+                            <ZoomIn className="w-3 h-3" />
+                            点击高清放大查看原图
+                          </button>
+                        </div>
+                      );
+                    }
+                    if (blk.type === 'table' && blk.rows && blk.rows.length > 0) {
+                      const colCount = blk.rows[0]?.length || 0;
+                      return (
+                        <div
+                          key={bIdx}
+                          data-block-idx={bIdx}
+                          className={`overflow-x-auto rounded-xl border my-2 ${
+                            inSpot ? 'border-amber-300 bg-white' : 'border-slate-200'
+                          }`}
+                        >
+                          <table className={`w-full text-xs border-collapse ${colCount >= 4 ? 'min-w-[520px]' : ''}`}>
+                            <thead>
+                              <tr className="bg-slate-800 text-white">
+                                {blk.rows[0].map((cell, cIdx) => (
+                                  <th
                                     key={cIdx}
-                                    className="px-2.5 py-2 text-slate-700 border border-slate-200 align-top whitespace-pre-wrap leading-relaxed"
+                                    className="px-2.5 py-2 text-left font-semibold border border-slate-700 whitespace-pre-wrap"
                                   >
-                                    <HighlightText text={cell} query={searchQuery || jumpHighlight} />
-                                  </td>
+                                    <HighlightText text={cell} query={hlQuery} terms={hlTerms} />
+                                  </th>
                                 ))}
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    );
+                            </thead>
+                            <tbody>
+                              {blk.rows.slice(1).map((row, rIdx) => (
+                                <tr
+                                  key={rIdx}
+                                  className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
+                                >
+                                  {row.map((cell, cIdx) => (
+                                    <td
+                                      key={cIdx}
+                                      className="px-2.5 py-2 text-slate-700 border border-slate-200 align-top whitespace-pre-wrap leading-relaxed"
+                                    >
+                                      <HighlightText text={cell} query={hlQuery} terms={hlTerms} />
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      );
+                    }
+                    return null;
+                  };
+
+                  const out: React.ReactNode[] = [];
+                  let i = 0;
+                  let firstSpotRendered = false;
+                  while (i < activeSection.blocks.length) {
+                    if (spotSet.has(i)) {
+                      const group: number[] = [];
+                      while (i < activeSection.blocks.length && spotSet.has(i)) {
+                        group.push(i);
+                        i += 1;
+                      }
+                      const isPrimaryBox = !firstSpotRendered;
+                      firstSpotRendered = true;
+                      out.push(
+                        <div
+                          key={`spot-${group[0]}`}
+                          data-spotlight-box={isPrimaryBox ? 'true' : undefined}
+                          className="rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3.5 shadow-sm ring-2 ring-amber-200/60 space-y-2.5 my-2.5"
+                        >
+                          {isPrimaryBox && (
+                            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-200/80">
+                              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                                <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
+                                  🎯 题目对应知识点原文
+                                </span>
+                                {activeSpot?.questionLabel && (
+                                  <span className="text-[11px] font-semibold text-amber-900 truncate">
+                                    {activeSpot.questionLabel}
+                                  </span>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setSpotlight(null)}
+                                className="text-[10.5px] font-semibold text-amber-800 hover:text-amber-950 underline shrink-0 cursor-pointer"
+                              >
+                                关闭标注框
+                              </button>
+                            </div>
+                          )}
+                          {group.map((gIdx) => renderBlockNode(activeSection.blocks[gIdx], gIdx, true))}
+                        </div>
+                      );
+                    } else {
+                      out.push(renderBlockNode(activeSection.blocks[i], i, false));
+                      i += 1;
+                    }
                   }
-                  return null;
-                })}
+                  return out;
+                })()}
               </div>
 
               {/* Pending Annotation Popover */}

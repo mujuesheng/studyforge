@@ -14,7 +14,7 @@ import {
   Image as ImageIcon,
   ZoomIn,
 } from 'lucide-react';
-import { RegionAnnotation } from '../types/study';
+import { RegionAnnotation, SlideJumpTarget } from '../types/study';
 import { assetUrl } from '../utils/assetUrl';
 import {
   MobileFloatingMenuButton,
@@ -68,6 +68,7 @@ export interface TeacherDeckViewerProps {
   courseName: string;
   initialDeckId?: string;
   initialPage?: number;
+  jumpTarget?: SlideJumpTarget;
   annotations?: RegionAnnotation[];
   onDeleteAnnotation?: (id: string) => void;
   onJumpToRealGuide: (chapterKeyword?: string) => void;
@@ -75,11 +76,48 @@ export interface TeacherDeckViewerProps {
   onNotify: (msg: string) => void;
 }
 
+function escapeRegExpSlide(str: string) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function SlideHighlightText({ text, terms }: { text: string; terms?: string[] }) {
+  const tokens = Array.from(
+    new Set((terms || []).map((t) => t.trim()).filter((t) => t.length >= 2))
+  ).sort((a, b) => b.length - a.length);
+  if (tokens.length === 0) return <>{text}</>;
+  const regex = new RegExp(`(${tokens.map(escapeRegExpSlide).join('|')})`, 'gi');
+  const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
+  const parts = text.split(regex);
+  return (
+    <>
+      {parts.map((p, idx) =>
+        lowerSet.has(p.toLowerCase()) ? (
+          <mark key={idx} className="bg-amber-200/95 text-amber-950 rounded px-0.5 font-semibold">
+            {p}
+          </mark>
+        ) : (
+          <React.Fragment key={idx}>{p}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
+interface SlideSpotlightState {
+  deckId: string;
+  page: number;
+  lineIndices: number[];
+  highlightTerms: string[];
+  questionLabel?: string;
+  nonce?: number;
+}
+
 export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   courseId,
   courseName,
   initialDeckId,
   initialPage,
+  jumpTarget,
   annotations = [],
   onDeleteAnnotation,
   onJumpToRealGuide,
@@ -100,8 +138,10 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
   const [mobileDrawerTab, setMobileDrawerTab] = useState<'pages' | 'decks'>('pages');
   const [pageJumpInput, setPageJumpInput] = useState<string>('');
+  const [slideSpotlight, setSlideSpotlight] = useState<SlideSpotlightState | null>(null);
   const activeSlideBtnRef = useRef<HTMLButtonElement | null>(null);
   const slideListRef = useRef<HTMLDivElement | null>(null);
+  const slideSpotlightRef = useRef<HTMLDivElement | null>(null);
 
   const cleanPua = (s: string) =>
     s
@@ -151,22 +191,36 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
   // Sync external deck/page jump props immediately without re-fetching JSON
   useEffect(() => {
     if (decks.length === 0) return;
-    if (!initialDeckId && !initialPage) return;
+    const effDeckId = jumpTarget?.deckId || initialDeckId;
+    const effPage = jumpTarget?.page || initialPage;
+    if (!effDeckId && !effPage) return;
     const target =
-      (initialDeckId && decks.find((d) => d.id === initialDeckId)) ||
+      (effDeckId && decks.find((d) => d.id === effDeckId)) ||
       decks.find((d) => d.id === activeDeckId) ||
       decks[0];
     if (!target) return;
     setActiveDeckId(target.id);
     const clampedPage =
-      initialPage && initialPage >= 1
-        ? Math.min(initialPage, target.pageCount || initialPage)
+      effPage && effPage >= 1
+        ? Math.min(effPage, target.pageCount || effPage)
         : 1;
     setCurrentPage(clampedPage);
     const targetSlide = target.slides.find((s) => s.page === clampedPage);
     // Prefer rendered HD slide view when imgUrl exists, or native PDF in local dev
     setViewMode(IS_LOCAL_DEV && target.ext === 'pdf' && !targetSlide?.imgUrl ? 'pdf' : 'parsed');
-  }, [initialDeckId, initialPage, decks]);
+    if (jumpTarget && jumpTarget.deckId === target.id) {
+      setSlideSpotlight({
+        deckId: target.id,
+        page: clampedPage,
+        lineIndices: jumpTarget.lineIndices || [],
+        highlightTerms: jumpTarget.highlightTerms || [],
+        questionLabel: jumpTarget.questionLabel,
+        nonce: jumpTarget.nonce,
+      });
+    } else {
+      setSlideSpotlight(null);
+    }
+  }, [initialDeckId, initialPage, jumpTarget, decks]);
 
   const activeDeck = useMemo(
     () => decks.find((d) => d.id === activeDeckId) || decks[0] || null,
@@ -896,6 +950,47 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                       {cleanPua(currentSlide.title) || `${activeDeck.chapter} 第 ${currentSlide.page} 页`}
                     </h3>
 
+                    {/* Soft-amber spotlight locator banner when jumped directly from a quiz question */}
+                    {slideSpotlight &&
+                      slideSpotlight.deckId === activeDeck.id &&
+                      slideSpotlight.page === currentSlide.page && (
+                        <div className="rounded-xl border-2 border-amber-300 bg-amber-50/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+                          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                            <span className="px-2 py-0.5 rounded-md bg-amber-300/90 text-amber-950 text-[10.5px] font-black shrink-0">
+                              🎯 题目定位课件原文
+                            </span>
+                            {slideSpotlight.questionLabel && (
+                              <span className="text-xs font-semibold text-amber-900 truncate">
+                                {slideSpotlight.questionLabel}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {currentSlide.imgUrl && slideSpotlight.lineIndices.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  slideSpotlightRef.current?.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'center',
+                                  })
+                                }
+                                className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300/80 px-2 py-0.5 rounded-md cursor-pointer"
+                              >
+                                直达淡黄标注要点 ↓
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => setSlideSpotlight(null)}
+                              className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer"
+                            >
+                              关闭标注
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
                     {/* Original Teacher PDF Slide Image (if rendered) */}
                     {currentSlide.imgUrl && (
                       <div className="space-y-1.5">
@@ -917,8 +1012,77 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                     )}
 
                     {(() => {
-                      const cleanLines = currentSlide.lines.map((l) => cleanPua(l)).filter(Boolean);
-                      if (cleanLines.length > 0) {
+                      // Preserve original line index so exact pptLineIndices map 1-to-1 with currentSlide.lines!
+                      const indexedLines = currentSlide.lines
+                        .map((raw, origIdx) => ({ origIdx, text: cleanPua(raw) }))
+                        .filter((item) => Boolean(item.text));
+                      const activeSpot =
+                        slideSpotlight &&
+                        slideSpotlight.deckId === activeDeck.id &&
+                        slideSpotlight.page === currentSlide.page
+                          ? slideSpotlight
+                          : null;
+                      const spotLineSet = new Set(activeSpot?.lineIndices || []);
+                      const spotTerms = activeSpot?.highlightTerms || [];
+
+                      if (indexedLines.length > 0) {
+                        const outNodes: React.ReactNode[] = [];
+                        let idx = 0;
+                        let firstSpotDone = false;
+                        while (idx < indexedLines.length) {
+                          if (spotLineSet.has(indexedLines[idx].origIdx)) {
+                            const group: { origIdx: number; text: string }[] = [];
+                            while (
+                              idx < indexedLines.length &&
+                              spotLineSet.has(indexedLines[idx].origIdx)
+                            ) {
+                              group.push(indexedLines[idx]);
+                              idx += 1;
+                            }
+                            const isPrimary = !firstSpotDone;
+                            firstSpotDone = true;
+                            outNodes.push(
+                              <li
+                                key={`spot-line-${group[0].origIdx}`}
+                                className="list-none"
+                              >
+                                <div
+                                  ref={isPrimary ? slideSpotlightRef : undefined}
+                                  data-slide-spotlight={isPrimary ? 'true' : undefined}
+                                  className="rounded-xl border-2 border-amber-300 bg-amber-50/95 px-3.5 py-2.5 shadow-xs ring-2 ring-amber-200/60 space-y-1.5 my-1"
+                                >
+                                  {isPrimary && (
+                                    <div className="text-[10.5px] font-black text-amber-900 flex items-center gap-1.5 pb-1 border-b border-amber-200/80">
+                                      <span className="px-1.5 py-0.5 rounded bg-amber-300/90 text-amber-950">
+                                        🎯 题目对应课件原文要点
+                                      </span>
+                                    </div>
+                                  )}
+                                  {group.map((g) => (
+                                    <div
+                                      key={g.origIdx}
+                                      className="flex items-start gap-2 text-slate-900 font-medium"
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
+                                      <span>
+                                        <SlideHighlightText text={g.text} terms={spotTerms} />
+                                      </span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </li>
+                            );
+                          } else {
+                            const item = indexedLines[idx];
+                            outNodes.push(
+                              <li key={item.origIdx} className="flex items-start gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
+                                <span>{item.text}</span>
+                              </li>
+                            );
+                            idx += 1;
+                          }
+                        }
                         return (
                           <div className={currentSlide.imgUrl ? 'pt-2 border-t border-slate-200/70' : ''}>
                             {currentSlide.imgUrl && (
@@ -927,12 +1091,7 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
                               </div>
                             )}
                             <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-                              {cleanLines.map((line, i) => (
-                                <li key={i} className="flex items-start gap-2">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0" />
-                                  <span>{line}</span>
-                                </li>
-                              ))}
+                              {outNodes}
                             </ul>
                           </div>
                         );

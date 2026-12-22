@@ -73,8 +73,34 @@ export interface ExamQuestion {
     pptDeckId?: string;
     pptPage?: number;
     pptLabel?: string;
+    pptLineIndices?: number[];
+    pptHighlightTerms?: string[];
     guideDocId?: string;
+    guideChapterId?: string;
+    guideSectionId?: string;
+    guideBlockIndices?: number[];
+    guideHighlightTerms?: string[];
     guideKeyword?: string;
     guideLabel?: string;
   };
+}
+
+export interface GuideJumpTarget {
+  docId: string;
+  chapterId?: string;
+  sectionId?: string;
+  blockIndices?: number[];
+  highlightTerms?: string[];
+  keyword?: string;
+  questionLabel?: string;
+  nonce?: number;
+}
+
+export interface SlideJumpTarget {
+  deckId: string;
+  page: number;
+  lineIndices?: number[];
+  highlightTerms?: string[];
+  questionLabel?: string;
+  nonce?: number;
 }
