@@ -746,16 +746,15 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-4",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          3,
+          9
         ],
         "guideHighlightTerms": [
           "零比特",
           "5 个连续"
         ],
         "guideKeyword": "零比特",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.3 零比特插入与删除"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.3 零比特插入与删除（课件 P41）"
       },
       "examMode": {
         "kind": "big",
@@ -910,6 +909,14 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-9",
         "guideBlockIndices": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
           23
         ],
         "guideHighlightTerms": [
@@ -917,7 +924,7 @@
           "交换机"
         ],
         "guideKeyword": "3-33",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学…"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学习与 S…"
       },
       "examMode": {
         "kind": "big",
@@ -991,7 +998,8 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-5",
         "guideBlockIndices": [
-          10
+          10,
+          22
         ],
         "guideHighlightTerms": [
           "分片",
@@ -1479,9 +1487,24 @@
         "guideChapterId": "cn-hw5-ch-1",
         "guideSectionId": "cn-hw5-ch-1-sec-2",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
         ],
         "guideHighlightTerms": [
           "窗口",
@@ -1566,9 +1589,23 @@
         "guideChapterId": "cn-hw5-ch-1",
         "guideSectionId": "cn-hw5-ch-1-sec-3",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
         ],
         "guideHighlightTerms": [
           "序号",
@@ -1648,8 +1685,27 @@
         "guideChapterId": "cn-hw5-ch-1",
         "guideSectionId": "cn-hw5-ch-1-sec-4",
         "guideBlockIndices": [
-          0,
-          1
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          26,
+          27,
+          28,
+          29,
+          30
         ],
         "guideHighlightTerms": [
           "RTT"
@@ -1723,22 +1779,22 @@
           "慢开始",
           "法减小"
         ],
-        "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-9",
+        "guideDocId": "cn-hw5",
+        "guideChapterId": "cn-hw5-ch-1",
+        "guideSectionId": "cn-hw5-ch-1-sec-5",
         "guideBlockIndices": [
-          20
+          4,
+          5,
+          6,
+          7,
+          10
         ],
         "guideHighlightTerms": [
           "拥塞避免",
           "cwnd"
         ],
         "guideKeyword": "拥塞避免",
-        "guideLabel": "期末考纲精准精讲与押题 · 5.8 TCP 的拥塞控制：慢开始、拥塞避…",
-        "guideTableRowIndices": [
-          2,
-          4
-        ]
+        "guideLabel": "第5章运输层作业全解 · 习题 5-36"
       },
       "examMode": {
         "kind": "big",
@@ -1820,9 +1876,10 @@
         "guideChapterId": "cn-hw5-ch-1",
         "guideSectionId": "cn-hw5-ch-1-sec-6",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          2,
+          3,
+          37,
+          38
         ],
         "guideHighlightTerms": [
           "可用窗口",
@@ -1885,10 +1942,10 @@
           "本质上"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-2",
-        "guideSectionId": "cn-syllabus-ch-2-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          7
+          3
         ],
         "guideHighlightTerms": [
           "C/S",
@@ -1897,7 +1954,7 @@
           "质上"
         ],
         "guideKeyword": "C/S",
-        "guideLabel": "期末考纲精准精讲与押题 · 1.2 互联网的边缘部分：C/S 与 P2P"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -1962,11 +2019,11 @@
           "报文"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-2",
-        "guideSectionId": "cn-syllabus-ch-2-sec-4",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          32,
-          35
+          7,
+          9
         ],
         "guideHighlightTerms": [
           "电路交换",
@@ -1974,7 +2031,7 @@
           "分组交换"
         ],
         "guideKeyword": "电路交换",
-        "guideLabel": "期末考纲精准精讲与押题 · 1.3 互联网的核心部分：三种交换方式"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2035,11 +2092,11 @@
           "性能指"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-2",
-        "guideSectionId": "cn-syllabus-ch-2-sec-6",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          11,
+          13
         ],
         "guideHighlightTerms": [
           "时延",
@@ -2048,7 +2105,7 @@
           "传播时延"
         ],
         "guideKeyword": "时延",
-        "guideLabel": "期末考纲精准精讲与押题 · 1.5 计算机网络的性能指标"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2099,10 +2156,11 @@
           "比特"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-3",
-        "guideSectionId": "cn-syllabus-ch-3-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          41
+          17,
+          19
         ],
         "guideHighlightTerms": [
           "AM",
@@ -2111,7 +2169,7 @@
           "调频"
         ],
         "guideKeyword": "AM",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2176,10 +2234,10 @@
           "氏准"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-3",
-        "guideSectionId": "cn-syllabus-ch-3-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          69
+          21
         ],
         "guideHighlightTerms": [
           "奈氏准则",
@@ -2187,7 +2245,7 @@
           "信噪比"
         ],
         "guideKeyword": "奈氏准则",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2237,10 +2295,10 @@
           "光纤"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-3",
-        "guideSectionId": "cn-syllabus-ch-3-sec-8",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          8
+          25
         ],
         "guideHighlightTerms": [
           "双绞线",
@@ -2249,7 +2307,7 @@
           "时延"
         ],
         "guideKeyword": "双绞线",
-        "guideLabel": "期末考纲精准精讲与押题 · 第2章 考纲精华速查卡与 4 道作业原题核…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2313,10 +2371,10 @@
           "内积"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-3",
-        "guideSectionId": "cn-syllabus-ch-3-sec-5",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          15
+          29
         ],
         "guideHighlightTerms": [
           "复用",
@@ -2325,7 +2383,7 @@
           "时分复用"
         ],
         "guideKeyword": "复用",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.4 信道复用技术（FDM、TDM、ST…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2385,12 +2443,10 @@
           "错检测"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-2",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          2,
-          3,
-          4
+          34
         ],
         "guideHighlightTerms": [
           "CRC",
@@ -2398,7 +2454,7 @@
           "冗余码"
         ],
         "guideKeyword": "CRC",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.1 循环冗余检验 CRC（课件 P19~P30）"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2448,12 +2504,11 @@
           "零比"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-4",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          38,
+          40
         ],
         "guideHighlightTerms": [
           "PPP",
@@ -2462,7 +2517,7 @@
           "特插入"
         ],
         "guideKeyword": "PPP",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.3 零比特插入与删除"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2523,17 +2578,18 @@
           "发生碰"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-5",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          15
+          42,
+          44
         ],
         "guideHighlightTerms": [
           "争用期",
           "最短"
         ],
         "guideKeyword": "争用期",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2584,10 +2640,11 @@
           "虚拟"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-10",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          2
+          46,
+          48
         ],
         "guideHighlightTerms": [
           "VLAN",
@@ -2596,7 +2653,7 @@
           "虚拟局域网"
         ],
         "guideKeyword": "VLAN",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.9 虚拟局域网 802.1Q VLAN"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2644,11 +2701,10 @@
           "广播域"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-13",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          9,
-          10
+          50
         ],
         "guideHighlightTerms": [
           "集线器",
@@ -2657,7 +2713,7 @@
           "冲突"
         ],
         "guideKeyword": "集线器",
-        "guideLabel": "期末考纲精准精讲与押题 · 本章考前速查清单（10 大考纲必背公式 +…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2716,20 +2772,16 @@
           "路号"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-2",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          19
+          56
         ],
         "guideHighlightTerms": [
           "虚电路"
         ],
         "guideKeyword": "虚电路",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.1 网络层的核心概念与互联设备",
-        "guideTableRowIndices": [
-          2,
-          3
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2786,10 +2838,11 @@
         ],
         "pptHighlightTerms": [],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-5",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          10
+          60,
+          62
         ],
         "guideHighlightTerms": [
           "分片",
@@ -2798,7 +2851,7 @@
           "MF"
         ],
         "guideKeyword": "分片",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.4 IPv4 数据报格式与分片计算"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2859,15 +2912,11 @@
           "分类"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          36,
-          37,
-          50,
-          51,
-          52,
-          57
+          64,
+          66
         ],
         "guideHighlightTerms": [
           "CIDR",
@@ -2876,7 +2925,7 @@
           "前缀"
         ],
         "guideKeyword": "CIDR",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -2926,11 +2975,11 @@
           "长前缀",
           "长前"
         ],
-        "guideDocId": "cn-full",
-        "guideChapterId": "cn-full-ch-5",
-        "guideSectionId": "cn-full-ch-5-sec-3",
+        "guideDocId": "cn-syllabus",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          198
+          68
         ],
         "guideHighlightTerms": [
           "ARP",
@@ -2939,7 +2988,7 @@
           "网段"
         ],
         "guideKeyword": "ARP",
-        "guideLabel": "零基础逐页精讲全攻略 · 4.2 网际协议 IP"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3052,7 +3101,8 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-10",
         "guideBlockIndices": [
-          26
+          26,
+          72
         ],
         "guideHighlightTerms": [
           "RIP",
@@ -3122,10 +3172,10 @@
           "网主机"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-14",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          30
+          80
         ],
         "guideHighlightTerms": [
           "IGMP",
@@ -3133,11 +3183,7 @@
           "NAT"
         ],
         "guideKeyword": "IGMP",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.10 软件定义网络 SDN",
-        "guideTableRowIndices": [
-          6,
-          7
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3186,10 +3232,11 @@
           "端口"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          24
+          85,
+          87
         ],
         "guideHighlightTerms": [
           "总长度",
@@ -3198,7 +3245,7 @@
           "16"
         ],
         "guideKeyword": "总长度",
-        "guideLabel": "期末考纲精准精讲与押题 · 5.2 用户数据报协议 UDP 与伪首部"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3259,16 +3306,16 @@
           "止等待"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-5",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          0
+          89
         ],
         "guideHighlightTerms": [
           "停止等待"
         ],
         "guideKeyword": "停止等待",
-        "guideLabel": "期末考纲精准精讲与押题 · 5.4 可靠传输的工作原理：停止等待、连续…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3329,10 +3376,10 @@
           "RTT"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-11",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          5
+          93
         ],
         "guideHighlightTerms": [
           "RTO",
@@ -3340,7 +3387,7 @@
           "RTTs"
         ],
         "guideKeyword": "RTO",
-        "guideLabel": "期末考纲精准精讲与押题 · 本章 9 大官方考纲考点与 5 道作业速查…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3408,10 +3455,10 @@
           "快恢复"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-9",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          20
+          97
         ],
         "guideHighlightTerms": [
           "慢开始",
@@ -3420,11 +3467,7 @@
           "快恢复"
         ],
         "guideKeyword": "慢开始",
-        "guideLabel": "期末考纲精准精讲与押题 · 5.8 TCP 的拥塞控制：慢开始、拥塞避…",
-        "guideTableRowIndices": [
-          2,
-          4
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3476,17 +3519,18 @@
           "本地域"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-7",
-        "guideSectionId": "cn-syllabus-ch-7-sec-2",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          41
+          102,
+          104
         ],
         "guideHighlightTerms": [
           "递归查询",
           "迭代查询"
         ],
         "guideKeyword": "FTP",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.1 域名系统 DNS"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3534,10 +3578,10 @@
           "持续"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-7",
-        "guideSectionId": "cn-syllabus-ch-7-sec-5",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          31
+          106
         ],
         "guideHighlightTerms": [
           "HTTP",
@@ -3546,7 +3590,7 @@
           "RTT"
         ],
         "guideKeyword": "HTTP",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.4 万维网 WWW、URL、HTTP、…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3597,11 +3641,11 @@
           "无线局",
           "线局域"
         ],
-        "guideDocId": "cn-full",
-        "guideChapterId": "cn-full-ch-8",
-        "guideSectionId": "cn-full-ch-8-sec-6",
+        "guideDocId": "cn-syllabus",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          1
+          111
         ],
         "guideHighlightTerms": [
           "隐蔽站",
@@ -3610,11 +3654,7 @@
           "BSS"
         ],
         "guideKeyword": "隐蔽站",
-        "guideLabel": "零基础逐页精讲全攻略 · 【课件 P168】第 9 章全章核心知识小…",
-        "guideTableRowIndices": [
-          1,
-          2
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "examMode": {
         "kind": "big",
@@ -3665,7 +3705,10 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-2",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "七状态",
@@ -3673,7 +3716,7 @@
           "程序段"
         ],
         "guideKeyword": "七状态",
-        "guideLabel": "课后作业全解 · 题 1（原卷 P1 · 第3章）：进程与程…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 1（原卷 P1 · 第3章）：进程与程序、PC…"
       },
       "examMode": {
         "kind": "big",
@@ -3794,13 +3837,15 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-4",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "信号量"
         ],
         "guideKeyword": "博物馆",
-        "guideLabel": "课后作业全解 · 题 3（原卷 P3 · 第4章）：博物馆 …"
+        "guideLabel": "课后作业全解（45题标准版） · 题 3（原卷 P3 · 第4章）：博物馆 500 …"
       },
       "examMode": {
         "kind": "big",
@@ -3857,14 +3902,16 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-5",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "货架",
           "信号量"
         ],
         "guideKeyword": "货架",
-        "guideLabel": "课后作业全解 · 题 4（原卷 P4 · 第4章）：两生产车…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 4（原卷 P4 · 第4章）：两生产车间与装配…"
       },
       "examMode": {
         "kind": "big",
@@ -3981,7 +4028,9 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-7",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "睡眠理发师",
@@ -3989,7 +4038,7 @@
           "发师"
         ],
         "guideKeyword": "睡眠理发师",
-        "guideLabel": "课后作业全解 · 题 6（原卷 P6–P7 · 第4章）：睡…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 6（原卷 P6–P7 · 第4章）：睡眠理发师…"
       },
       "examMode": {
         "kind": "big",
@@ -4047,13 +4096,15 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-8",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "互斥"
         ],
         "guideKeyword": "单行桥",
-        "guideLabel": "课后作业全解 · 题 7（原卷 P8 · 第4章）：南北单行…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 7（原卷 P8 · 第4章）：南北单行桥交通管…"
       },
       "examMode": {
         "kind": "big",
@@ -4240,7 +4291,9 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-11",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "和尚",
@@ -4248,7 +4301,7 @@
           "小和"
         ],
         "guideKeyword": "和尚",
-        "guideLabel": "课后作业全解 · 题 10（原卷 P11 · 第4章）：寺庙…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 10（原卷 P11 · 第4章）：寺庙小和尚提…"
       },
       "examMode": {
         "kind": "big",
@@ -4304,14 +4357,16 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-12",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "同步",
           "叫号"
         ],
         "guideKeyword": "同步",
-        "guideLabel": "课后作业全解 · 题 11（原卷 P12 · 第4章）：面包…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 11（原卷 P12 · 第4章）：面包店 n …"
       },
       "examMode": {
         "kind": "big",
@@ -4523,7 +4578,8 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-15",
         "guideBlockIndices": [
-          3
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "Need",
@@ -4532,7 +4588,7 @@
           "Alloc"
         ],
         "guideKeyword": "Need",
-        "guideLabel": "课后作业全解 · 题 14（原卷 P15 · 第5章）：表 …"
+        "guideLabel": "课后作业全解（45题标准版） · 题 14（原卷 P15 · 第5章）：表 2-18…"
       },
       "examMode": {
         "kind": "big",
@@ -4588,13 +4644,14 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-16",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "死锁"
         ],
         "guideKeyword": "死锁",
-        "guideLabel": "课后作业全解 · 题 15（原卷 P16 · 第5章）：三进…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 15（原卷 P16 · 第5章）：三进程竞争 …"
       },
       "examMode": {
         "kind": "big",
@@ -4661,14 +4718,15 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-17",
         "guideBlockIndices": [
-          3
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "Need",
           "银行家算法"
         ],
         "guideKeyword": "Need",
-        "guideLabel": "课后作业全解 · 题 16（原卷 P17 · 第5章）：四类…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 16（原卷 P17 · 第5章）：四类资源 (…"
       },
       "examMode": {
         "kind": "big",
@@ -5159,7 +5217,8 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-24",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "页表",
@@ -5168,7 +5227,7 @@
           "有效访问时间"
         ],
         "guideKeyword": "页表",
-        "guideLabel": "课后作业全解 · 题 23（原卷 P24 · 第7章）：多级…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 23（原卷 P24 · 第7章）：多级页表、T…"
       },
       "examMode": {
         "kind": "big",
@@ -5232,7 +5291,10 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-25",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "利用率",
@@ -5240,7 +5302,7 @@
           "周转时间"
         ],
         "guideKeyword": "利用率",
-        "guideLabel": "课后作业全解 · 题 24（原卷 P25 · 第6章）：CP…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 24（原卷 P25 · 第6章）：CPU 与两…"
       },
       "examMode": {
         "kind": "big",
@@ -5307,14 +5369,15 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-26",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "分页",
           "中断"
         ],
         "guideKeyword": "分页",
-        "guideLabel": "课后作业全解 · 题 25（原卷 P26 · 第7章）：表 …"
+        "guideLabel": "课后作业全解（45题标准版） · 题 25（原卷 P26 · 第7章）：表 3-7 …"
       },
       "examMode": {
         "kind": "big",
@@ -5521,14 +5584,15 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-29",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "位示图",
           "磁盘"
         ],
         "guideKeyword": "位示图",
-        "guideLabel": "课后作业全解 · 题 28（原卷 P29 · 第10章）：位…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 28（原卷 P29 · 第10章）：位示图 (…"
       },
       "examMode": {
         "kind": "big",
@@ -5721,7 +5785,8 @@
         "guideChapterId": "os-hw-ch-2",
         "guideSectionId": "os-hw-ch-2-sec-32",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "抖动",
@@ -5729,7 +5794,7 @@
           "空间局部性"
         ],
         "guideKeyword": "500",
-        "guideLabel": "课后作业全解 · 题 31（原卷 P33 · 第7章）：50…"
+        "guideLabel": "课后作业全解（45题标准版） · 题 31（原卷 P33 · 第7章）：5000×5…"
       },
       "examMode": {
         "kind": "big",
@@ -5922,11 +5987,16 @@
           "LRU",
           "FIFO"
         ],
-        "guideDocId": "os-hw",
-        "guideChapterId": "os-hw-ch-2",
-        "guideSectionId": "os-hw-ch-2-sec-35",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-7",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3,
+          4,
+          6,
+          11
         ],
         "guideHighlightTerms": [
           "缺页率",
@@ -5934,7 +6004,7 @@
           "Clock"
         ],
         "guideKeyword": "缺页率",
-        "guideLabel": "课后作业全解 · 题 34（原卷 P36 · 第7章）：页面…"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.6 页面置换算法、Belady 异常与系统抖动…"
       },
       "examMode": {
         "kind": "big",
@@ -5994,7 +6064,9 @@
         "guideChapterId": "os-hw-ch-3",
         "guideSectionId": "os-hw-ch-3-sec-2",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3
         ],
         "guideHighlightTerms": [
           "号机",
@@ -6002,7 +6074,7 @@
           "取号"
         ],
         "guideKeyword": "信号量",
-        "guideLabel": "课后作业全解 · 习题课 3 · 题 1（原卷 P37 · …"
+        "guideLabel": "课后作业全解（45题标准版） · 习题课 3 · 题 1（原卷 P37 · 第4章）…"
       },
       "examMode": {
         "kind": "big",
@@ -6199,14 +6271,15 @@
         "guideChapterId": "os-hw-ch-3",
         "guideSectionId": "os-hw-ch-3-sec-5",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "局部性",
           "数组"
         ],
         "guideKeyword": "20",
-        "guideLabel": "课后作业全解 · 习题课 3 · 题 4（原卷 P39 · …"
+        "guideLabel": "课后作业全解（45题标准版） · 习题课 3 · 题 4（原卷 P39 · 第7章）…"
       },
       "examMode": {
         "kind": "big",
@@ -6269,7 +6342,8 @@
         "guideChapterId": "os-hw-ch-3",
         "guideSectionId": "os-hw-ch-3-sec-6",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "EAT",
@@ -6278,7 +6352,7 @@
           "段页式"
         ],
         "guideKeyword": "EAT",
-        "guideLabel": "课后作业全解 · 习题课 3 · 题 5（原卷 P40 · …"
+        "guideLabel": "课后作业全解（45题标准版） · 习题课 3 · 题 5（原卷 P40 · 第7章）…"
       },
       "examMode": {
         "kind": "big",
@@ -6419,14 +6493,15 @@
         "guideChapterId": "os-hw-ch-3",
         "guideSectionId": "os-hw-ch-3-sec-8",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "FAT",
           "目录"
         ],
         "guideKeyword": "FAT",
-        "guideLabel": "课后作业全解 · 习题课 3 · 题 7（原卷 P41 · …"
+        "guideLabel": "课后作业全解（45题标准版） · 习题课 3 · 题 7（原卷 P41 · 第8章）…"
       },
       "examMode": {
         "kind": "big",
@@ -6689,11 +6764,15 @@
           "Belady",
           "异常"
         ],
-        "guideDocId": "os-hw",
-        "guideChapterId": "os-hw-ch-3",
-        "guideSectionId": "os-hw-ch-3-sec-12",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-7",
         "guideBlockIndices": [
-          1
+          1,
+          2,
+          3,
+          6,
+          11
         ],
         "guideHighlightTerms": [
           "OPT",
@@ -6702,7 +6781,7 @@
           "缺页率"
         ],
         "guideKeyword": "OPT",
-        "guideLabel": "课后作业全解 · 习题课 3 · 题 11（原卷 P43 ·…"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.6 页面置换算法、Belady 异常与系统抖动…"
       },
       "examMode": {
         "kind": "big",
@@ -7496,18 +7575,21 @@
           "队列",
           "等待"
         ],
-        "guideDocId": "os-ch4-baodian",
-        "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-11",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-13",
+        "guideSectionId": "os-full-ch-13-sec-2",
         "guideBlockIndices": [
-          2
+          1
         ],
         "guideHighlightTerms": [
           "信号量",
           "阻塞"
         ],
         "guideKeyword": "信号量",
-        "guideLabel": "分章宝典 · 第4章 进程… · 三、V操作（signal原语）"
+        "guideLabel": "零基础逐页精讲通关手册 · 12.1 全书核心计算公式与字母含义终极汇总表（考…",
+        "guideTableRowIndices": [
+          1
+        ]
       },
       "formulaGuide": {
         "formula": "S ∈ [R - N, R]   ；   当 S < 0 时，阻塞等待进程数 = |S|",
@@ -8257,12 +8339,10 @@
           "快表",
           "内存"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          2,
-          3,
           4
         ],
         "guideHighlightTerms": [
@@ -8271,7 +8351,7 @@
           "有效访问时间"
         ],
         "guideKeyword": "TLB",
-        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       },
       "formulaGuide": {
         "formula": "串行一级页表 EAT = h × (t_TLB + t_mem) + (1 - h) × (t_TLB + 2 × t_mem)",
@@ -8360,9 +8440,10 @@
         ],
         "guideDocId": "os-ch7-baodian",
         "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-23",
+        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
         "guideBlockIndices": [
-          22
+          12,
+          13
         ],
         "guideHighlightTerms": [
           "FIFO",
@@ -8371,7 +8452,7 @@
           "缺页率"
         ],
         "guideKeyword": "FIFO",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.7 页面置换算法（核心重点）"
+        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
       },
       "videoQuery": "王道操作系统 页面置换算法 OPT FIFO LRU Clock 改进型Clock 计算",
       "douyinQuery": "操作系统 页面置换 LRU Clock 缺页率",
@@ -8780,11 +8861,7 @@
           "中断"
         ],
         "guideKeyword": "通道",
-        "guideLabel": "零基础逐页精讲通关手册 · 9.3 四种 I/O 数据传输控制方式",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideLabel": "零基础逐页精讲通关手册 · 9.3 四种 I/O 数据传输控制方式（课件 P1…"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -9014,12 +9091,11 @@
           "Linux",
           "开源"
         ],
-        "guideDocId": "os-ch12-baodian",
-        "guideChapterId": "os-ch12-baodian-ch-4",
-        "guideSectionId": "os-ch12-baodian-ch-4-sec-2",
+        "guideDocId": "os-openeuler",
+        "guideChapterId": "os-openeuler-ch-2",
+        "guideSectionId": "os-openeuler-ch-2-sec-7",
         "guideBlockIndices": [
-          0,
-          3
+          1
         ],
         "guideHighlightTerms": [
           "EulerOS",
@@ -9027,7 +9103,7 @@
           "开源"
         ],
         "guideKeyword": "EulerOS",
-        "guideLabel": "分章宝典 · 第12章 E… · 12.1 EulerOS概述"
+        "guideLabel": "openEuler专项精讲… · 1.6 openEuler 相对通用 Linux …"
       },
       "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
       "douyinQuery": "openEuler 操作系统 Linux 鲲鹏架构 考点",
@@ -9596,6 +9672,14 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
+          2,
+          3,
+          4,
+          10,
+          13,
+          14,
+          25,
+          26,
           27
         ],
         "guideHighlightTerms": [
@@ -9605,7 +9689,7 @@
           "七状"
         ],
         "guideKeyword": "七状态",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换"
+        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -9656,14 +9740,15 @@
         "guideChapterId": "os-full-ch-5",
         "guideSectionId": "os-full-ch-5-sec-4",
         "guideBlockIndices": [
-          4
+          5,
+          24
         ],
         "guideHighlightTerms": [
           "信号量",
           "互斥"
         ],
         "guideKeyword": "信号量",
-        "guideLabel": "零基础逐页精讲通关手册 · 4.3 信号量与 PV 操作"
+        "guideLabel": "零基础逐页精讲通关手册 · 4.3 信号量与 PV 操作（课件 P24–P47…"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -9718,7 +9803,9 @@
         "guideChapterId": "os-full-ch-6",
         "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
+          5,
           6,
+          7,
           8
         ],
         "guideHighlightTerms": [
@@ -9728,7 +9815,7 @@
           "安全序列"
         ],
         "guideKeyword": "银行家算法",
-        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法"
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       },
       "formulaGuide": {
         "formula": "Need[i] = Max[i] - Allocation[i]  ；  安全条件：Need[i] ≤ Work，回收 Work = Work + Allocation[i]",
@@ -9885,6 +9972,7 @@
         "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
           4,
+          7,
           9
         ],
         "guideHighlightTerms": [
@@ -9966,11 +10054,15 @@
           "Clock",
           "CLOCK"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-23",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-7",
         "guideBlockIndices": [
-          22
+          1,
+          2,
+          3,
+          5,
+          6
         ],
         "guideHighlightTerms": [
           "OPT",
@@ -9979,7 +10071,7 @@
           "Clock"
         ],
         "guideKeyword": "OPT",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.7 页面置换算法（核心重点）"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.6 页面置换算法、Belady 异常与系统抖动…"
       },
       "formulaGuide": {
         "formula": "缺页率 = 缺页次数 / 总页面访问次数  ；  改进 Clock 淘汰优先级：(R=0,M=0) > (0,1) > (1,0) > (1,1)",
@@ -10051,15 +10143,18 @@
           2,
           3,
           4,
-          5
+          5,
+          6,
+          9
         ],
         "guideHighlightTerms": [
-          "FCFS",
-          "SSTF",
-          "SCAN",
-          "C-SCAN"
+          "混合索引",
+          "K =",
+          "C-LOOK",
+          "直接块",
+          "三级间接"
         ],
-        "guideKeyword": "FCFS",
+        "guideKeyword": "混合索引",
         "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图（课件 …"
       },
       "formulaGuide": {
@@ -10135,7 +10230,11 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-6",
         "guideBlockIndices": [
-          5
+          2,
+          3,
+          5,
+          6,
+          7
         ],
         "guideHighlightTerms": [
           "强内存",
@@ -10144,7 +10243,7 @@
           "ARM"
         ],
         "guideKeyword": "强内存",
-        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障"
+        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障（课件 P…"
       },
       "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
       "douyinQuery": "openEuler 操作系统 Linux 鲲鹏架构 考点",
@@ -10370,17 +10469,14 @@
         "guideChapterId": "cn-syllabus-ch-3",
         "guideSectionId": "cn-syllabus-ch-3-sec-3",
         "guideBlockIndices": [
-          23
+          23,
+          24
         ],
         "guideHighlightTerms": [
           "曼彻斯特"
         ],
         "guideKeyword": "曼彻斯特",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量"
       },
       "formulaGuide": {
         "formula": "曼彻斯特编码：波特率（码元速率）= 2 × 比特率（数据速率）",
@@ -10470,14 +10566,17 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-5",
         "guideBlockIndices": [
-          23
+          23,
+          24,
+          25,
+          27
         ],
         "guideHighlightTerms": [
           "重传次数",
           "10"
         ],
         "guideKeyword": "退避",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小帧"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小帧长与退…"
       },
       "formulaGuide": {
         "formula": "k = min(重传次数, 10)  ；  随机退避集合 r ∈ {0, 1, 2, ..., 2^k - 1}",
@@ -10911,7 +11010,9 @@
         "guideChapterId": "cn-syllabus-ch-7",
         "guideSectionId": "cn-syllabus-ch-7-sec-4",
         "guideBlockIndices": [
-          0
+          2,
+          6,
+          7
         ],
         "guideHighlightTerms": [
           "TELNET",
@@ -10919,7 +11020,7 @@
           "网络虚拟终端"
         ],
         "guideKeyword": "TELNET",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.3 远程终端协议 TELNET"
+        "guideLabel": "期末考纲精准精讲与押题 · 6.3 远程终端协议 TELNET（课件 P60~…"
       },
       "videoQuery": "计算机网络 第6章 应用层 例题精讲",
       "douyinQuery": "计算机网络 第6章 应用层",
@@ -11342,14 +11443,14 @@
         "guideChapterId": "se-full-ch-15",
         "guideSectionId": "se-full-ch-15-sec-5",
         "guideBlockIndices": [
-          45
+          22
         ],
         "guideHighlightTerms": [
           "V(G)",
           "E - N + 2"
         ],
         "guideKeyword": "V(G)",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.4 白盒测试手把手精讲（P55-…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.4 白盒测试手把手精讲（P55-P66，…"
       },
       "videoQuery": "软件工程 黑盒测试 等价类划分 边界值分析 例题",
       "douyinQuery": "软件工程 黑盒测试 等价类 边界值",
@@ -11413,18 +11514,20 @@
           "CodeArts",
           "华为"
         ],
-        "guideDocId": "se-baodian-2",
-        "guideChapterId": "se-baodian-2-ch-2",
-        "guideSectionId": "se-baodian-2-ch-2-sec-11",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-4",
+        "guideSectionId": "se-full-ch-4-sec-4",
         "guideBlockIndices": [
-          15
+          77,
+          106,
+          107
         ],
         "guideHighlightTerms": [
           "持续集成",
           "CI"
         ],
         "guideKeyword": "持续集成",
-        "guideLabel": "分章宝典2 · SE3.2… · 3.2 DevOps"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 3.3 补充：Scrum 框架与 DevOps 开…"
       },
       "videoQuery": "软件工程 过程模型与敏捷DevOps 例题精讲",
       "douyinQuery": "软件工程 过程模型与敏捷DevOps",
@@ -11484,11 +11587,11 @@
           "数据耦合",
           "控制耦合"
         ],
-        "guideDocId": "se-openbook",
-        "guideChapterId": "se-openbook-ch-6",
-        "guideSectionId": "se-openbook-ch-6-sec-5",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-8",
+        "guideSectionId": "se-full-ch-8-sec-3",
         "guideBlockIndices": [
-          7
+          34
         ],
         "guideHighlightTerms": [
           "耦合",
@@ -11496,7 +11599,7 @@
           "内容耦合"
         ],
         "guideKeyword": "耦合",
-        "guideLabel": "开卷考试易翻找精讲版 · 专题九：软件设计综合——设计原则、体系结构…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 7.2 软件设计原则（SE7 P19-P32）——…"
       },
       "videoQuery": "软件工程 变换型 事务型 DFD转SC图 高内聚低耦合 设计模式",
       "douyinQuery": "软件工程 变换型 事务型 SC图 内聚耦合",
@@ -11562,6 +11665,7 @@
         "guideChapterId": "se-openbook-ch-5",
         "guideSectionId": "se-openbook-ch-5-sec-3",
         "guideBlockIndices": [
+          14,
           16
         ],
         "guideHighlightTerms": [
@@ -11570,7 +11674,7 @@
           "extend"
         ],
         "guideKeyword": "用例图",
-        "guideLabel": "开卷考试易翻找精讲版 · 专题二：UML 用例图与用例规约（对应 P…"
+        "guideLabel": "开卷考试易翻找精讲版 · 专题二：UML 用例图与用例规约（对应 PPT：S…"
       },
       "videoQuery": "软件工程 UML用例图 include extend 箭头方向 画法例题",
       "douyinQuery": "软件工程 UML用例图 include extend",
@@ -12660,14 +12764,16 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-5",
         "guideBlockIndices": [
-          23
+          23,
+          24,
+          27
         ],
         "guideHighlightTerms": [
           "重传次数",
           "10"
         ],
         "guideKeyword": "退避",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小帧"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小帧长与退…"
       },
       "formulaGuide": {
         "formula": "k = min(重传次数, 10)  ；  随机退避整数集合 r ∈ {0, 1, 2, ..., 2^k - 1}",
@@ -13179,9 +13285,15 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-9",
         "guideBlockIndices": [
-          9,
-          10,
-          11
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
         ],
         "guideHighlightTerms": [
           "交换机",
@@ -13190,7 +13302,7 @@
           "交换"
         ],
         "guideKeyword": "交换机",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学…"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学习与 S…"
       },
       "videoQuery": "湖科大教书匠 以太网交换机 自学习算法 转发表 例题",
       "douyinQuery": "计算机网络 交换机自学习 怎么写",
@@ -13510,23 +13622,20 @@
           "纤作为",
           "纤作"
         ],
-        "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-11",
+        "guideDocId": "cn-ch3-baodian",
+        "guideChapterId": "cn-ch3-baodian-ch-3",
+        "guideSectionId": "cn-ch3-baodian-ch-3-sec-6",
         "guideBlockIndices": [
-          24
+          17,
+          19,
+          20
         ],
         "guideHighlightTerms": [
           "光纤",
           "全双工"
         ],
         "guideKeyword": "10GE",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.10 高速以太网：FE、GE 与 10…",
-        "guideTableRowIndices": [
-          3,
-          4,
-          7
-        ]
+        "guideLabel": "分章宝典 · 第3章 数据… · 3.5 高速以太网"
       },
       "videoQuery": "计算机网络 10GE以太网 例题精讲",
       "douyinQuery": "计算机网络 10GE以太网",
@@ -13930,7 +14039,7 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-2",
         "guideBlockIndices": [
-          1
+          58
         ],
         "guideHighlightTerms": [
           "路由器",
@@ -14260,11 +14369,12 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
-          34
+          34,
+          37
         ],
         "guideHighlightTerms": [],
         "guideKeyword": "CIDR",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分…"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       },
       "formulaGuide": {
         "formula": "主机位 h = 32 - n  ；  地址块包含总 IP 数 = 2^h  （可用主机数 = 2^h - 2）",
@@ -14353,14 +14463,16 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
-          17
+          38,
+          40,
+          41
         ],
         "guideHighlightTerms": [
           "网络地址",
           "CIDR"
         ],
         "guideKeyword": "CIDR",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       },
       "formulaGuide": {
         "formula": "网络地址 = IP & 子网掩码  ；  主机位 h = 32 - n  ；  可用主机数 = 2^h - 2",
@@ -14719,7 +14831,7 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-4",
         "guideBlockIndices": [
-          18,
+          15,
           19
         ],
         "guideHighlightTerms": [
@@ -15774,13 +15886,13 @@
         ],
         "guideDocId": "cn-syllabus",
         "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-7",
+        "guideSectionId": "cn-syllabus-ch-5-sec-10",
         "guideBlockIndices": [
           21
         ],
         "guideHighlightTerms": [],
         "guideKeyword": "RIP",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.6 网际控制报文协议 ICMP"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.6 互联网的路由选择协议"
       },
       "videoQuery": "湖科大教书匠 RIP距离向量路由表更新 OSPF Dijkstra 计算例题",
       "douyinQuery": "计算机网络 RIP路由表更新 OSPF计算",
@@ -16347,6 +16459,8 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
+          20,
+          21,
           22
         ],
         "guideHighlightTerms": [
@@ -16355,7 +16469,7 @@
           "172.16"
         ],
         "guideKeyword": "192.168",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分…"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       },
       "videoQuery": "湖科大教书匠 NAT地址转换 IPv6 ICMP SDN 精讲",
       "douyinQuery": "计算机网络 NAT IPv6 ICMP",
@@ -17171,7 +17285,7 @@
         "guideChapterId": "cn-syllabus-ch-6",
         "guideSectionId": "cn-syllabus-ch-6-sec-6",
         "guideBlockIndices": [
-          1
+          7
         ],
         "guideHighlightTerms": [
           "TCP"
@@ -17245,7 +17359,8 @@
         "guideChapterId": "cn-syllabus-ch-6",
         "guideSectionId": "cn-syllabus-ch-6-sec-6",
         "guideBlockIndices": [
-          2
+          25,
+          26
         ],
         "guideHighlightTerms": [
           "4 字节"
@@ -18796,6 +18911,10 @@
         "guideChapterId": "cn-syllabus-ch-6",
         "guideSectionId": "cn-syllabus-ch-6-sec-4",
         "guideBlockIndices": [
+          3,
+          4,
+          5,
+          6,
           7
         ],
         "guideHighlightTerms": [
@@ -20702,6 +20821,7 @@
         "guideChapterId": "se-baodian-2-ch-2",
         "guideSectionId": "se-baodian-2-ch-2-sec-10",
         "guideBlockIndices": [
+          13,
           14
         ],
         "guideHighlightTerms": [
@@ -22033,7 +22153,8 @@
         "guideChapterId": "se-baodian-3-ch-2",
         "guideSectionId": "se-baodian-3-ch-2-sec-21",
         "guideBlockIndices": [
-          15
+          12,
+          13
         ],
         "guideHighlightTerms": [
           "包含",
@@ -22372,7 +22493,7 @@
         "guideSectionId": "se-baodian-3-ch-2-sec-19",
         "guideBlockIndices": [
           0,
-          1
+          2
         ],
         "guideHighlightTerms": [
           "非功",
@@ -22621,11 +22742,12 @@
           "自软",
           "来自软"
         ],
-        "guideDocId": "se-baodian-3",
-        "guideChapterId": "se-baodian-3-ch-2",
-        "guideSectionId": "se-baodian-3-ch-2-sec-11",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-6",
+        "guideSectionId": "se-full-ch-6-sec-2",
         "guideBlockIndices": [
-          0
+          5,
+          6
         ],
         "guideHighlightTerms": [
           "需求来",
@@ -22633,11 +22755,7 @@
           "开源软"
         ],
         "guideKeyword": "需求来",
-        "guideLabel": "分章宝典3 · SE4-S… · 1.1 软件需求的来源",
-        "guideTableRowIndices": [
-          1,
-          4
-        ]
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 5.1 获取软件需求概述"
       },
       "videoQuery": "软件工程 开源软件的需求来源 例题精讲",
       "douyinQuery": "软件工程 开源软件的需求来源",
@@ -23701,17 +23819,18 @@
           "软件需",
           "件需"
         ],
-        "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-7",
-        "guideSectionId": "se-full-ch-7-sec-6",
+        "guideDocId": "se-baodian-4",
+        "guideChapterId": "se-baodian-4-ch-2",
+        "guideSectionId": "se-baodian-4-ch-2-sec-7",
         "guideBlockIndices": [
+          0,
           1
         ],
         "guideHighlightTerms": [
           "输出"
         ],
         "guideKeyword": "输出",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 6.5 需求文档化与需求评审（SE6 P6…"
+        "guideLabel": "分章宝典4 · SE6-S… · 3.1 编写软件需求文档"
       },
       "videoQuery": "软件工程 SE6-SE7 需求分析与设计基础 例题精讲",
       "douyinQuery": "软件工程 SE6-SE7 需求分析与设计基础",
@@ -24044,11 +24163,7 @@
           "数据"
         ],
         "guideKeyword": "设计元素",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 7.1 何为软件设计（SE7 P3-P18）",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 7.1 何为软件设计（SE7 P3-P18）"
       },
       "videoQuery": "软件工程 SE6-SE7 需求分析与设计基础 例题精讲",
       "douyinQuery": "软件工程 SE6-SE7 需求分析与设计基础",
@@ -28145,16 +28260,16 @@
         "guideChapterId": "os-ch3-baodian-ch-4",
         "guideSectionId": "os-ch3-baodian-ch-4-sec-4",
         "guideBlockIndices": [
-          4
+          6
         ],
         "guideHighlightTerms": [
+          "前驱图",
+          "有向路径",
           "并行",
-          "S3",
-          "S2",
-          "程序段"
+          "顺序执行"
         ],
-        "guideKeyword": "并行",
-        "guideLabel": "分章宝典 · 第3章 进程… · 二、前驱图（Precedence Grap…"
+        "guideKeyword": "前驱图",
+        "guideLabel": "分章宝典 · 第3章 进程… · 二、前驱图（Precedence Graph）"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -28309,11 +28424,12 @@
           "线程共",
           "程共享"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-4",
-        "guideSectionId": "os-full-ch-4-sec-4",
+        "guideDocId": "os-ch3-baodian",
+        "guideChapterId": "os-ch3-baodian-ch-4",
+        "guideSectionId": "os-ch3-baodian-ch-4-sec-44",
         "guideBlockIndices": [
-          5
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "线程",
@@ -28322,7 +28438,7 @@
           "栈"
         ],
         "guideKeyword": "线程",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式（课件 …"
+        "guideLabel": "分章宝典 · 第3章 进程… · 二、复习专用总结（考点+例题）"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -28735,7 +28851,8 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-11",
         "guideBlockIndices": [
-          2
+          1,
+          3
         ],
         "guideHighlightTerms": [
           "唤醒",
@@ -29155,9 +29272,9 @@
         ],
         "guideDocId": "os-ch4-baodian",
         "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-11",
+        "guideSectionId": "os-ch4-baodian-ch-4-sec-37",
         "guideBlockIndices": [
-          2
+          19
         ],
         "guideHighlightTerms": [
           "记录型信号量",
@@ -29166,7 +29283,7 @@
           "型信"
         ],
         "guideKeyword": "记录型信号量",
-        "guideLabel": "分章宝典 · 第4章 进程… · 三、V操作（signal原语）"
+        "guideLabel": "分章宝典 · 第4章 进程… · 三、考前5分钟速记卡"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -29237,11 +29354,11 @@
           "信号",
           "量实现"
         ],
-        "guideDocId": "os-ch4-baodian",
-        "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-16",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-5",
+        "guideSectionId": "os-full-ch-5-sec-4",
         "guideBlockIndices": [
-          1
+          17
         ],
         "guideHighlightTerms": [
           "信号量",
@@ -29250,7 +29367,7 @@
           "前驱关"
         ],
         "guideKeyword": "信号量",
-        "guideLabel": "分章宝典 · 第4章 进程… · 二、复杂前驱关系示例"
+        "guideLabel": "零基础逐页精讲通关手册 · 4.3 信号量与 PV 操作（课件 P24–P47…"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -29746,21 +29863,18 @@
         ],
         "guideDocId": "os-ch5-baodian",
         "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-5",
+        "guideSectionId": "os-ch5-baodian-ch-4-sec-12",
         "guideBlockIndices": [
-          0
+          13
         ],
         "guideHighlightTerms": [
           "银行家算法",
-          "行家算",
-          "家算法",
-          "家算"
+          "最大需求",
+          "安全性检查",
+          "不能完全消除"
         ],
         "guideKeyword": "银行家算法",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.3 死锁的处理策略",
-        "guideTableRowIndices": [
-          2
-        ]
+        "guideLabel": "分章宝典 · 第5章 死锁 · 四、资源请求算法"
       },
       "videoQuery": "王道操作系统 银行家算法 安全序列 手把手计算",
       "douyinQuery": "操作系统 银行家算法 安全序列 计算",
@@ -31622,10 +31736,9 @@
         ],
         "guideDocId": "os-ch8-baodian",
         "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-24",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-25",
         "guideBlockIndices": [
-          8,
-          9
+          7
         ],
         "guideHighlightTerms": [
           "SSTF",
@@ -31634,7 +31747,7 @@
           "道优"
         ],
         "guideKeyword": "SSTF",
-        "guideLabel": "分章宝典 · 第8章 文件… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "分章宝典 · 第8章 文件… · 三、考前5分钟速记卡"
       },
       "formulaGuide": {
         "formula": "总寻道距离 = Σ |下一柱面号 - 当前柱面号|（SSTF：每步贪心选距离当前磁头最近的未服务请求）",
@@ -31719,10 +31832,9 @@
         ],
         "guideDocId": "os-ch8-baodian",
         "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-24",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-25",
         "guideBlockIndices": [
-          11,
-          12
+          7
         ],
         "guideHighlightTerms": [
           "SCAN",
@@ -31731,7 +31843,7 @@
           "方向移"
         ],
         "guideKeyword": "SCAN",
-        "guideLabel": "分章宝典 · 第8章 文件… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "分章宝典 · 第8章 文件… · 三、考前5分钟速记卡"
       },
       "formulaGuide": {
         "formula": "总寻道距离 = Σ |下一柱面号 - 当前柱面号|（SCAN 电梯算法：沿当前方向扫到物理端点 199 后掉头）",
@@ -32064,20 +32176,21 @@
           "文件读",
           "件读"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-9",
-        "guideSectionId": "os-full-ch-9-sec-3",
+        "guideDocId": "os-ch8-baodian",
+        "guideChapterId": "os-ch8-baodian-ch-4",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          1,
-          2
+          8
         ],
         "guideHighlightTerms": [
+          "start + i",
+          "i + 1",
           "连续分配",
           "链接分配",
-          "盘块"
+          "磁盘 I/O"
         ],
-        "guideKeyword": "连续分配",
-        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织（课件 P13–P17…"
+        "guideKeyword": "start + i",
+        "guideLabel": "分章宝典 · 第8章 文件… · 8.3 文件的物理结构（分配方式）"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -32152,7 +32265,9 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-5",
         "guideBlockIndices": [
-          18
+          2,
+          14,
+          17
         ],
         "guideHighlightTerms": [
           "文件",
@@ -32235,16 +32350,15 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          12,
-          13
+          17
         ],
         "guideHighlightTerms": [
-          "成组链接",
-          "链接法",
-          "组链接",
-          "组链"
+          "成组链接法",
+          "第一个盘块",
+          "栈式",
+          "第一组"
         ],
-        "guideKeyword": "成组链接",
+        "guideKeyword": "成组链接法",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "王道操作系统 磁盘位示图 柱面磁道扇区换算 逻辑块号 计算",
@@ -32318,10 +32432,10 @@
         ],
         "guideDocId": "os-ch8-baodian",
         "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-24",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-25",
         "guideBlockIndices": [
-          14,
-          15
+          4,
+          18
         ],
         "guideHighlightTerms": [
           "SCAN",
@@ -32330,7 +32444,7 @@
           "各请求"
         ],
         "guideKeyword": "SCAN",
-        "guideLabel": "分章宝典 · 第8章 文件… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "分章宝典 · 第8章 文件… · 三、考前5分钟速记卡"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
       "douyinQuery": "操作系统 CPU调度 甘特图 周转时间",
@@ -32657,19 +32771,19 @@
         ],
         "guideDocId": "os-ch9-baodian",
         "guideChapterId": "os-ch9-baodian-ch-4",
-        "guideSectionId": "os-ch9-baodian-ch-4-sec-20",
+        "guideSectionId": "os-ch9-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          3,
-          4
+          33
         ],
         "guideHighlightTerms": [
           "DMA",
-          "中断",
-          "总线",
-          "CPU"
+          "数据块",
+          "共享主存",
+          "总线冲突",
+          "周期窃取"
         ],
         "guideKeyword": "DMA",
-        "guideLabel": "分章宝典 · 第9章 IO… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "分章宝典 · 第9章 IO… · 9.2 I/O控制方式（核心重点）"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -32744,19 +32858,17 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-8",
         "guideBlockIndices": [
-          25
+          27
         ],
         "guideHighlightTerms": [
-          "双缓冲",
           "单缓冲",
+          "双缓冲",
+          "max(C, T) + M",
+          "max(C + M, T)",
           "并行"
         ],
-        "guideKeyword": "双缓冲",
-        "guideLabel": "分章宝典 · 第9章 IO… · 9.4 缓冲技术（核心重点）",
-        "guideTableRowIndices": [
-          1,
-          2
-        ]
+        "guideKeyword": "单缓冲",
+        "guideLabel": "分章宝典 · 第9章 IO… · 9.4 缓冲技术（核心重点）"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -33253,15 +33365,15 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          11
+          34
         ],
         "guideHighlightTerms": [
-          "中断",
-          "I/O",
-          "断处理",
-          "断处"
+          "强迫性中断",
+          "指令执行完成",
+          "保护现场",
+          "嵌套中断"
         ],
-        "guideKeyword": "中断",
+        "guideKeyword": "强迫性中断",
         "guideLabel": "分章宝典 · 第9章 IO… · 9.2 I/O控制方式（核心重点）"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
@@ -33506,10 +33618,9 @@
         ],
         "guideDocId": "os-ch9-baodian",
         "guideChapterId": "os-ch9-baodian-ch-4",
-        "guideSectionId": "os-ch9-baodian-ch-4-sec-10",
+        "guideSectionId": "os-ch9-baodian-ch-4-sec-12",
         "guideBlockIndices": [
-          2,
-          3
+          5
         ],
         "guideHighlightTerms": [
           "通道",
@@ -33518,7 +33629,7 @@
           "备分"
         ],
         "guideKeyword": "通道",
-        "guideLabel": "分章宝典 · 第9章 IO… · 9.6 设备分配与回收"
+        "guideLabel": "分章宝典 · 第9章 IO… · 二、逻辑设备→物理设备的映射"
       },
       "videoQuery": "操作系统 设备分配数据结构 例题精讲",
       "douyinQuery": "操作系统 设备分配数据结构",
@@ -33589,8 +33700,8 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-4",
         "guideBlockIndices": [
-          16,
-          17
+          22,
+          23
         ],
         "guideHighlightTerms": [
           "RAID",
@@ -33837,7 +33948,8 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-4",
         "guideBlockIndices": [
-          23
+          8,
+          22
         ],
         "guideHighlightTerms": [
           "RAID",
@@ -33917,10 +34029,12 @@
         ],
         "guideDocId": "os-ch11-baodian",
         "guideChapterId": "os-ch11-baodian-ch-4",
-        "guideSectionId": "os-ch11-baodian-ch-4-sec-10",
+        "guideSectionId": "os-ch11-baodian-ch-4-sec-3",
         "guideBlockIndices": [
-          2,
-          3
+          1,
+          6,
+          9,
+          10
         ],
         "guideHighlightTerms": [
           "加密",
@@ -33929,7 +34043,7 @@
           "称加"
         ],
         "guideKeyword": "加密",
-        "guideLabel": "分章宝典 · 第11章 系… · 二、复习专用总结"
+        "guideLabel": "分章宝典 · 第11章 系… · 11.2 加密技术"
       },
       "videoQuery": "操作系统 对称vs非对称加密 例题精讲",
       "douyinQuery": "操作系统 对称vs非对称加密",
@@ -34000,10 +34114,9 @@
         ],
         "guideDocId": "os-ch11-baodian",
         "guideChapterId": "os-ch11-baodian-ch-4",
-        "guideSectionId": "os-ch11-baodian-ch-4-sec-5",
+        "guideSectionId": "os-ch11-baodian-ch-4-sec-11",
         "guideBlockIndices": [
-          4,
-          5
+          4
         ],
         "guideHighlightTerms": [
           "访问控制",
@@ -34012,7 +34125,7 @@
           "问控制"
         ],
         "guideKeyword": "访问控制",
-        "guideLabel": "分章宝典 · 第11章 系… · 11.4 访问控制"
+        "guideLabel": "分章宝典 · 第11章 系… · 三、考前速记卡"
       },
       "videoQuery": "操作系统 访问控制模型 例题精讲",
       "douyinQuery": "操作系统 访问控制模型",
@@ -34329,17 +34442,15 @@
         "guideChapterId": "os-ch12-baodian-ch-4",
         "guideSectionId": "os-ch12-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          0,
-          1,
-          2,
-          3
+          7
         ],
         "guideHighlightTerms": [
-          "EulerOS",
-          "Linux",
-          "多架构"
+          "原子化",
+          "多架构",
+          "iSulad",
+          "CentOS"
         ],
-        "guideKeyword": "EulerOS",
+        "guideKeyword": "原子化",
         "guideLabel": "分章宝典 · 第12章 E… · 12.1 EulerOS概述"
       },
       "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
@@ -34505,20 +34616,20 @@
           "Linux",
           "CPU"
         ],
-        "guideDocId": "os-openeuler",
-        "guideChapterId": "os-openeuler-ch-2",
-        "guideSectionId": "os-openeuler-ch-2-sec-2",
+        "guideDocId": "os-ch1-baodian",
+        "guideChapterId": "os-ch1-baodian-ch-4",
+        "guideSectionId": "os-ch1-baodian-ch-4-sec-5",
         "guideBlockIndices": [
-          0
+          12
         ],
         "guideHighlightTerms": [
-          "Linux",
+          "开源",
           "x86",
-          "架构",
-          "openEuler"
+          "ARM",
+          "多架构"
         ],
-        "guideKeyword": "Linux",
-        "guideLabel": "openEuler专项精讲… · 1.1 openEuler 出现的背景与发…"
+        "guideKeyword": "开源",
+        "guideLabel": "分章宝典 · 第1章 绪论 · 1.4 Linux系统简介（教材 P19-P35）"
       },
       "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
       "douyinQuery": "openEuler 操作系统 Linux 鲲鹏架构 考点",
@@ -34917,11 +35028,13 @@
           "内核结",
           "核结构"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-3",
-        "guideSectionId": "os-full-ch-3-sec-5",
+        "guideDocId": "os-ch2-baodian",
+        "guideChapterId": "os-ch2-baodian-ch-4",
+        "guideSectionId": "os-ch2-baodian-ch-4-sec-4",
         "guideBlockIndices": [
-          3
+          1,
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "微内核",
@@ -34929,7 +35042,7 @@
           "扩展"
         ],
         "guideKeyword": "微内核",
-        "guideLabel": "零基础逐页精讲通关手册 · 2.3 操作系统的四种内部结构"
+        "guideLabel": "分章宝典 · 第2章 操作… · 2.3 操作系统结构（教材 P44-P47）—— …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35244,12 +35357,12 @@
           "起状",
           "挂起状"
         ],
-        "guideDocId": "os-ch3-baodian",
-        "guideChapterId": "os-ch3-baodian-ch-4",
-        "guideSectionId": "os-ch3-baodian-ch-4-sec-12",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-4",
+        "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
-          13,
-          14
+          25,
+          26
         ],
         "guideHighlightTerms": [
           "挂起",
@@ -35258,7 +35371,7 @@
           "挂起状"
         ],
         "guideKeyword": "挂起",
-        "guideLabel": "分章宝典 · 第3章 进程… · 3.2 进程的状态及转换"
+        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35517,17 +35630,14 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-3",
         "guideBlockIndices": [
-          2,
-          3,
-          4,
-          5
+          6
         ],
         "guideHighlightTerms": [
           "进程控制",
-          "原语",
           "PCB",
-          "阻塞",
-          "唤醒"
+          "上下文",
+          "父进程",
+          "子进程"
         ],
         "guideKeyword": "进程控制",
         "guideLabel": "零基础逐页精讲通关手册 · 3.2 进程控制：执行模式与四大原语（课件 P36…"
@@ -35780,12 +35890,13 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
-          23
+          32
         ],
         "guideHighlightTerms": [
           "单核",
+          "多核",
           "运行态",
-          "最多"
+          "同一时刻"
         ],
         "guideKeyword": "单核",
         "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
@@ -36030,7 +36141,9 @@
         "guideChapterId": "os-ch3-baodian-ch-4",
         "guideSectionId": "os-ch3-baodian-ch-4-sec-32",
         "guideBlockIndices": [
-          8
+          5,
+          8,
+          13
         ],
         "guideHighlightTerms": [
           "线程",
@@ -36361,7 +36474,8 @@
         "guideSectionId": "os-full-ch-4-sec-4",
         "guideBlockIndices": [
           1,
-          2
+          8,
+          9
         ],
         "guideHighlightTerms": [
           "线程",
@@ -36370,7 +36484,7 @@
           "单进"
         ],
         "guideKeyword": "线程",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式"
+        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -36445,16 +36559,16 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-5",
         "guideBlockIndices": [
-          1
+          6
         ],
         "guideHighlightTerms": [
-          "fork",
-          "复制",
-          "写时",
-          "共享"
+          "写时复制",
+          "COW",
+          "缺页异常",
+          "只读"
         ],
-        "guideKeyword": "fork",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.4 与进程/线程相关的其他技术"
+        "guideKeyword": "写时复制",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.4 与进程/线程相关的其他技术（课件 P70–…"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -36689,11 +36803,13 @@
           "程的互",
           "进程"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-5",
-        "guideSectionId": "os-full-ch-5-sec-3",
+        "guideDocId": "os-ch4-baodian",
+        "guideChapterId": "os-ch4-baodian-ch-4",
+        "guideSectionId": "os-ch4-baodian-ch-4-sec-4",
         "guideBlockIndices": [
-          2
+          12,
+          14,
+          15
         ],
         "guideHighlightTerms": [
           "互斥",
@@ -36702,7 +36818,7 @@
           "忙则等待"
         ],
         "guideKeyword": "互斥",
-        "guideLabel": "零基础逐页精讲通关手册 · 4.2 进程的互斥与硬件实现"
+        "guideLabel": "分章宝典 · 第4章 进程… · 二、临界区的结构"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -36777,19 +36893,20 @@
           "互斥",
           "二进制"
         ],
-        "guideDocId": "os-ch4-baodian",
-        "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-32",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-5",
+        "guideSectionId": "os-full-ch-5-sec-3",
         "guideBlockIndices": [
-          5
+          4
         ],
         "guideHighlightTerms": [
-          "互斥",
           "信号量",
-          "Semaphore"
+          "进程互斥",
+          "中断屏蔽",
+          "多处理器"
         ],
-        "guideKeyword": "互斥",
-        "guideLabel": "分章宝典 · 第4章 进程… · 4.6 Linux内核同步机制剖析"
+        "guideKeyword": "信号量",
+        "guideLabel": "零基础逐页精讲通关手册 · 4.2 进程的互斥与硬件实现（课件 P18–P23）"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -36941,11 +37058,12 @@
           "的互斥",
           "的互"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-5",
-        "guideSectionId": "os-full-ch-5-sec-2",
+        "guideDocId": "os-ch4-baodian",
+        "guideChapterId": "os-ch4-baodian-ch-4",
+        "guideSectionId": "os-ch4-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          5
+          2,
+          4
         ],
         "guideHighlightTerms": [
           "互斥",
@@ -36954,7 +37072,7 @@
           "一共享"
         ],
         "guideKeyword": "互斥",
-        "guideLabel": "零基础逐页精讲通关手册 · 4.1 为何需要进程互斥与同步？"
+        "guideLabel": "分章宝典 · 第4章 进程… · 4.1 进程同步的基本概念"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -37020,15 +37138,16 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-14",
         "guideBlockIndices": [
-          2
+          5
         ],
         "guideHighlightTerms": [
-          "互斥",
-          "临界区",
-          "信号量",
-          "mutex"
+          "mutex",
+          "0",
+          "wait",
+          "signal",
+          "单核"
         ],
-        "guideKeyword": "互斥",
+        "guideKeyword": "mutex",
         "guideLabel": "分章宝典 · 第4章 进程… · 一、基本方法"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37263,16 +37382,15 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-36",
         "guideBlockIndices": [
-          9,
-          10
+          24
         ],
         "guideHighlightTerms": [
-          "生产者",
-          "消费者",
-          "同步",
-          "产者"
+          "单生产者",
+          "管程",
+          "条件变量",
+          "缓冲区"
         ],
-        "guideKeyword": "生产者",
+        "guideKeyword": "单生产者",
         "guideLabel": "分章宝典 · 第4章 进程… · 二、复习专用总结（考点+例题）"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37438,15 +37556,15 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          6
+          8
         ],
         "guideHighlightTerms": [
+          "直接制约",
+          "间接制约",
           "临界区",
-          "进程",
-          "临界资源",
-          "那段代"
+          "信号量"
         ],
-        "guideKeyword": "临界区",
+        "guideKeyword": "直接制约",
         "guideLabel": "分章宝典 · 第4章 进程… · 4.1 进程同步的基本概念"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37610,15 +37728,16 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-28",
         "guideBlockIndices": [
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "哲学家进餐",
-          "进餐问",
-          "家进餐",
-          "家进"
+          "同步与互斥",
+          "信号量",
+          "管程",
+          "饥饿",
+          "资源分配策略"
         ],
-        "guideKeyword": "哲学家进餐",
+        "guideKeyword": "同步与互斥",
         "guideLabel": "分章宝典 · 第4章 进程… · 五、正确方案3：AND信号量"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37698,15 +37817,15 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-28",
         "guideBlockIndices": [
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "哲学家进餐",
-          "家进餐",
-          "家进",
-          "学家进"
+          "随机",
+          "奇偶",
+          "管程",
+          "死锁"
         ],
-        "guideKeyword": "哲学家进餐",
+        "guideKeyword": "随机",
         "guideLabel": "分章宝典 · 第4章 进程… · 五、正确方案3：AND信号量"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37853,15 +37972,15 @@
         "guideChapterId": "os-ch4-baodian-ch-4",
         "guideSectionId": "os-ch4-baodian-ch-4-sec-28",
         "guideBlockIndices": [
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "哲学家进餐",
-          "学家",
-          "哲学家",
-          "哲学"
+          "奇偶",
+          "4",
+          "资源有序分配",
+          "编号"
         ],
-        "guideKeyword": "哲学家进餐",
+        "guideKeyword": "奇偶",
         "guideLabel": "分章宝典 · 第4章 进程… · 五、正确方案3：AND信号量"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
@@ -37939,10 +38058,11 @@
         ],
         "guideDocId": "os-ch5-baodian",
         "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-4",
+        "guideSectionId": "os-ch5-baodian-ch-4-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          7,
+          8,
+          9
         ],
         "guideHighlightTerms": [
           "死锁",
@@ -37951,7 +38071,7 @@
           "就不"
         ],
         "guideKeyword": "死锁",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.2 产生死锁的必要条件"
+        "guideLabel": "分章宝典 · 第5章 死锁 · 一、死锁的典型场景"
       },
       "videoQuery": "王道操作系统 死锁最小资源数公式 资源分配图化简 例题",
       "douyinQuery": "操作系统 死锁 最小资源数 公式",
@@ -38027,14 +38147,16 @@
         "guideChapterId": "os-full-ch-6",
         "guideSectionId": "os-full-ch-6-sec-2",
         "guideBlockIndices": [
-          10
+          14
         ],
         "guideHighlightTerms": [
-          "死锁",
-          "循环等待"
+          "并发",
+          "阻塞",
+          "循环等待",
+          "死机"
         ],
-        "guideKeyword": "死锁",
-        "guideLabel": "零基础逐页精讲通关手册 · 5.1 死锁的原理、资源分配图与四大必要条件"
+        "guideKeyword": "并发",
+        "guideLabel": "零基础逐页精讲通关手册 · 5.1 死锁的原理、资源分配图与四大必要条件（课件…"
       },
       "videoQuery": "王道操作系统 死锁最小资源数公式 资源分配图化简 例题",
       "douyinQuery": "操作系统 死锁 最小资源数 公式",
@@ -38114,17 +38236,16 @@
         "guideChapterId": "os-full-ch-6",
         "guideSectionId": "os-full-ch-6-sec-2",
         "guideBlockIndices": [
-          5,
-          6
+          14
         ],
         "guideHighlightTerms": [
           "资源分配图",
-          "死锁",
-          "分配图",
-          "配图"
+          "复杂",
+          "进程",
+          "资源"
         ],
         "guideKeyword": "资源分配图",
-        "guideLabel": "零基础逐页精讲通关手册 · 5.1 死锁的原理、资源分配图与四大必要条件"
+        "guideLabel": "零基础逐页精讲通关手册 · 5.1 死锁的原理、资源分配图与四大必要条件（课件…"
       },
       "videoQuery": "王道操作系统 死锁最小资源数公式 资源分配图化简 例题",
       "douyinQuery": "操作系统 死锁 最小资源数 公式",
@@ -38355,9 +38476,9 @@
         ],
         "guideDocId": "os-ch5-baodian",
         "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-8",
+        "guideSectionId": "os-ch5-baodian-ch-4-sec-7",
         "guideBlockIndices": [
-          0
+          2
         ],
         "guideHighlightTerms": [
           "安全状态",
@@ -38366,7 +38487,7 @@
           "的资源"
         ],
         "guideKeyword": "安全状态",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 一、安全序列"
+        "guideLabel": "分章宝典 · 第5章 死锁 · 5.5 死锁避免"
       },
       "videoQuery": "王道操作系统 银行家算法 安全序列 手把手计算",
       "douyinQuery": "操作系统 银行家算法 安全序列 计算",
@@ -38679,11 +38800,12 @@
           "安全状态",
           "锁避"
         ],
-        "guideDocId": "os-ch5-baodian",
-        "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-7",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-6",
+        "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
-          2
+          5,
+          6
         ],
         "guideHighlightTerms": [
           "死锁",
@@ -38692,7 +38814,7 @@
           "全状态"
         ],
         "guideKeyword": "死锁",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.5 死锁避免"
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       },
       "videoQuery": "王道操作系统 死锁最小资源数公式 资源分配图化简 例题",
       "douyinQuery": "操作系统 死锁 最小资源数 公式",
@@ -38938,15 +39060,16 @@
         "guideChapterId": "os-ch6-baodian-ch-4",
         "guideSectionId": "os-ch6-baodian-ch-4-sec-25",
         "guideBlockIndices": [
-          2
+          5
         ],
         "guideHighlightTerms": [
-          "RR",
           "时间片轮转",
-          "间片",
-          "时间片"
+          "不会发生饥饿",
+          "响应时间",
+          "上下文切换",
+          "分时"
         ],
-        "guideKeyword": "RR",
+        "guideKeyword": "时间片轮转",
         "guideLabel": "分章宝典 · 第6章 处理… · 三、时间片大小的选择"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
@@ -39337,18 +39460,18 @@
         ],
         "guideDocId": "os-full",
         "guideChapterId": "os-full-ch-8",
-        "guideSectionId": "os-full-ch-8-sec-4",
+        "guideSectionId": "os-full-ch-8-sec-3",
         "guideBlockIndices": [
-          1
+          6
         ],
         "guideHighlightTerms": [
+          "外部碎片",
           "分段",
-          "数据段",
-          "内存",
-          "外部碎片"
+          "动态分区",
+          "交换"
         ],
-        "guideKeyword": "分段",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.3 非连续内存分配：分段存储管理"
+        "guideKeyword": "外部碎片",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.2 连续内存分配：碎片与动态分区三大算法（课件…"
       },
       "videoQuery": "操作系统 内存相关概念 例题精讲",
       "douyinQuery": "操作系统 内存相关概念",
@@ -39511,15 +39634,16 @@
         "guideChapterId": "os-full-ch-8",
         "guideSectionId": "os-full-ch-8-sec-2",
         "guideBlockIndices": [
-          5
+          6
         ],
         "guideHighlightTerms": [
-          "内存管理",
-          "地址映射",
-          "内存保护",
-          "分配和回收"
+          "临时存储",
+          "虚拟内存",
+          "分页",
+          "内存缓冲",
+          "外部存储器"
         ],
-        "guideKeyword": "内存管理",
+        "guideKeyword": "临时存储",
         "guideLabel": "零基础逐页精讲通关手册 · 7.1 内存分层体系与地址空间（课件 P1–P10）"
       },
       "videoQuery": "操作系统 内存相关概念 例题精讲",
@@ -39680,18 +39804,17 @@
         ],
         "guideDocId": "os-full",
         "guideChapterId": "os-full-ch-8",
-        "guideSectionId": "os-full-ch-8-sec-4",
+        "guideSectionId": "os-full-ch-8-sec-3",
         "guideBlockIndices": [
-          1
+          6
         ],
         "guideHighlightTerms": [
           "连续分配",
           "外部碎片",
-          "内存",
-          "连续"
+          "离散"
         ],
         "guideKeyword": "连续分配",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.3 非连续内存分配：分段存储管理"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.2 连续内存分配：碎片与动态分区三大算法（课件…"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -39759,12 +39882,12 @@
           "内存",
           "片问题"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-3",
         "guideBlockIndices": [
-          20,
-          21
+          0,
+          1
         ],
         "guideHighlightTerms": [
           "碎片",
@@ -39772,7 +39895,7 @@
           "内部碎片"
         ],
         "guideKeyword": "碎片",
-        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.2 连续内存分配：碎片与动态分区三大算法（课件…"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -39924,21 +40047,21 @@
           "连续",
           "分配"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-3",
         "guideBlockIndices": [
-          20,
-          21
+          6
         ],
         "guideHighlightTerms": [
-          "配方式",
-          "配方",
-          "分配方",
-          "内部碎片"
+          "实现简单",
+          "内部碎片",
+          "外部碎片",
+          "批处理",
+          "虚拟存储"
         ],
-        "guideKeyword": "配方式",
-        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
+        "guideKeyword": "实现简单",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.2 连续内存分配：碎片与动态分区三大算法（课件…"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -40256,16 +40379,15 @@
         "guideChapterId": "os-ch7-baodian-ch-4",
         "guideSectionId": "os-ch7-baodian-ch-4-sec-21",
         "guideBlockIndices": [
-          0,
-          1,
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "请求分页",
-          "请求分段",
-          "页面置换"
+          "页面",
+          "置换算法",
+          "分段机制",
+          "地址映射"
         ],
-        "guideKeyword": "请求分页",
+        "guideKeyword": "页面",
         "guideLabel": "分章宝典 · 第7章 内存… · 一、虚拟内存的实现方式"
       },
       "videoQuery": "操作系统 虚拟存储技术 例题精讲",
@@ -40616,13 +40738,14 @@
         "guideChapterId": "os-full-ch-9",
         "guideSectionId": "os-full-ch-9-sec-3",
         "guideBlockIndices": [
+          2,
           4
         ],
         "guideHighlightTerms": [
           "索引表"
         ],
         "guideKeyword": "索引表",
-        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织"
+        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织（课件 P13–P17…"
       },
       "videoQuery": "操作系统 文件的物理结构与组织 例题精讲",
       "douyinQuery": "操作系统 文件的物理结构与组织",
@@ -40850,15 +40973,15 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          6
+          17
         ],
         "guideHighlightTerms": [
-          "空闲链",
-          "空闲",
-          "空间",
-          "闲块"
+          "空闲链表法",
+          "起始地址",
+          "碎片化",
+          "连续大块"
         ],
-        "guideKeyword": "空闲链",
+        "guideKeyword": "空闲链表法",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "操作系统 磁盘空闲空间的管理 例题精讲",
@@ -40939,13 +41062,13 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          16
+          17
         ],
         "guideHighlightTerms": [
           "位示图",
-          "示图",
-          "位示",
-          "示图适"
+          "小型磁盘",
+          "大型磁盘",
+          "开销"
         ],
         "guideKeyword": "位示图",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
@@ -41022,16 +41145,15 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          12,
-          13
+          17
         ],
         "guideHighlightTerms": [
-          "空闲块",
-          "成组链接",
-          "空闲",
-          "组链接"
+          "成组链接法",
+          "离散",
+          "频繁分配",
+          "大容量"
         ],
-        "guideKeyword": "空闲块",
+        "guideKeyword": "成组链接法",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "操作系统 磁盘空闲空间的管理 例题精讲",
@@ -41108,17 +41230,15 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          3,
-          6,
-          15,
-          16
+          17
         ],
         "guideHighlightTerms": [
-          "位示图",
           "空闲表",
-          "链表"
+          "位示图",
+          "链表",
+          "开销"
         ],
-        "guideKeyword": "位示图",
+        "guideKeyword": "空闲表",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "操作系统 磁盘空闲空间的管理 例题精讲",
@@ -41196,15 +41316,15 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
-          6
+          17
         ],
         "guideHighlightTerms": [
-          "链表",
-          "指针",
-          "空闲链",
-          "空闲"
+          "链表法",
+          "非连续",
+          "离散",
+          "空闲表法"
         ],
-        "guideKeyword": "链表",
+        "guideKeyword": "链表法",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "操作系统 磁盘空闲空间的管理 例题精讲",
@@ -41266,11 +41386,12 @@
           "备控",
           "制器"
         ],
-        "guideDocId": "os-ch9-baodian",
-        "guideChapterId": "os-ch9-baodian-ch-4",
-        "guideSectionId": "os-ch9-baodian-ch-4-sec-13",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-10",
+        "guideSectionId": "os-full-ch-10-sec-2",
         "guideBlockIndices": [
-          13
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "驱动程序",
@@ -41279,7 +41400,7 @@
           "备控"
         ],
         "guideKeyword": "驱动程序",
-        "guideLabel": "分章宝典 · 第9章 IO… · 9.7 设备驱动程序"
+        "guideLabel": "零基础逐页精讲通关手册 · 9.1 I/O 概述 & 9.2 设备与控制器（课…"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -41355,15 +41476,15 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-5",
         "guideBlockIndices": [
-          6
+          7
         ],
         "guideHighlightTerms": [
-          "备控制",
-          "设备控",
-          "备控",
-          "I/O"
+          "设备控制器",
+          "I/O 系统",
+          "统一管理",
+          "CPU 内部"
         ],
-        "guideKeyword": "备控制",
+        "guideKeyword": "设备控制器",
         "guideLabel": "分章宝典 · 第9章 IO… · 三、按传输速率分类"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
@@ -41445,6 +41566,7 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-5",
         "guideBlockIndices": [
+          4,
           6
         ],
         "guideHighlightTerms": [
@@ -41691,7 +41813,10 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          19
+          19,
+          20,
+          21,
+          22
         ],
         "guideHighlightTerms": [
           "DMA",
@@ -41780,17 +41905,17 @@
         "guideChapterId": "os-full-ch-10",
         "guideSectionId": "os-full-ch-10-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          4
         ],
         "guideHighlightTerms": [
           "DMA",
-          "据传输",
-          "数据传",
-          "据传"
+          "并行执行",
+          "中断驱动",
+          "程序查询",
+          "响应速度非常快"
         ],
         "guideKeyword": "DMA",
-        "guideLabel": "零基础逐页精讲通关手册 · 9.3 四种 I/O 数据传输控制方式"
+        "guideLabel": "零基础逐页精讲通关手册 · 9.3 四种 I/O 数据传输控制方式（课件 P1…"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -42110,7 +42235,11 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-8",
         "guideBlockIndices": [
-          18
+          7,
+          11,
+          18,
+          21,
+          25
         ],
         "guideHighlightTerms": [
           "缓冲区",
@@ -42526,15 +42655,15 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          3
+          7
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "有盘片",
-          "有盘",
-          "所有盘"
+          "磁头",
+          "不能同时",
+          "读写",
+          "盘片"
         ],
-        "guideKeyword": "磁盘",
+        "guideKeyword": "磁头",
         "guideLabel": "分章宝典 · 第10章 大… · 10.1 磁盘的物理结构"
       },
       "videoQuery": "操作系统 磁盘基础知识 例题精讲",
@@ -42696,13 +42825,13 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-3",
         "guideBlockIndices": [
-          10,
-          12
+          17
         ],
         "guideHighlightTerms": [
           "转速",
-          "旋转",
-          "传输"
+          "数据传输速率",
+          "越高",
+          "r × N"
         ],
         "guideKeyword": "转速",
         "guideLabel": "分章宝典 · 第10章 大… · 10.2 磁盘性能参数"
@@ -42855,15 +42984,16 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          3
+          7
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "磁道",
+          "同心圆",
           "柱面",
+          "512",
+          "4KB",
           "扇区"
         ],
-        "guideKeyword": "磁盘",
+        "guideKeyword": "同心圆",
         "guideLabel": "分章宝典 · 第10章 大… · 10.1 磁盘的物理结构"
       },
       "videoQuery": "操作系统 磁盘基础知识 例题精讲",
@@ -42944,15 +43074,15 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "磁盘调",
-          "盘调度",
-          "盘调"
+          "分布",
+          "初始位置",
+          "旋转速度",
+          "队列长度"
         ],
-        "guideKeyword": "磁盘",
+        "guideKeyword": "分布",
         "guideLabel": "分章宝典 · 第10章 大… · 10.5 磁盘调度算法回顾"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
@@ -43028,11 +43158,11 @@
           "盘调度",
           "盘调"
         ],
-        "guideDocId": "os-ch10-baodian",
-        "guideChapterId": "os-ch10-baodian-ch-4",
-        "guideSectionId": "os-ch10-baodian-ch-4-sec-6",
+        "guideDocId": "os-ch8-baodian",
+        "guideChapterId": "os-ch8-baodian-ch-4",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-22",
         "guideBlockIndices": [
-          2
+          173
         ],
         "guideHighlightTerms": [
           "SCAN",
@@ -43041,7 +43171,7 @@
           "磁盘调"
         ],
         "guideKeyword": "SCAN",
-        "guideLabel": "分章宝典 · 第10章 大… · 10.5 磁盘调度算法回顾"
+        "guideLabel": "分章宝典 · 第8章 文件… · 二、全覆盖例题详解"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
       "douyinQuery": "操作系统 CPU调度 甘特图 周转时间",
@@ -43116,15 +43246,15 @@
         "guideChapterId": "os-ch10-baodian-ch-4",
         "guideSectionId": "os-ch10-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          2
+          3
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "磁盘调",
-          "盘调度",
-          "盘调"
+          "移动距离",
+          "响应时间",
+          "公平性",
+          "饥饿"
         ],
-        "guideKeyword": "磁盘",
+        "guideKeyword": "移动距离",
         "guideLabel": "分章宝典 · 第10章 大… · 10.5 磁盘调度算法回顾"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
@@ -43199,11 +43329,11 @@
           "磁盘调",
           "盘调度"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-11",
-        "guideSectionId": "os-full-ch-11-sec-4",
+        "guideDocId": "os-ch8-baodian",
+        "guideChapterId": "os-ch8-baodian-ch-4",
+        "guideSectionId": "os-ch8-baodian-ch-4-sec-22",
         "guideBlockIndices": [
-          5
+          52
         ],
         "guideHighlightTerms": [
           "C-SCAN",
@@ -43211,7 +43341,7 @@
           "磁头"
         ],
         "guideKeyword": "C-SCAN",
-        "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图（课件 …"
+        "guideLabel": "分章宝典 · 第8章 文件… · 二、全覆盖例题详解"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
       "douyinQuery": "操作系统 CPU调度 甘特图 周转时间",
@@ -43589,15 +43719,16 @@
         "guideChapterId": "os-ch11-baodian-ch-4",
         "guideSectionId": "os-ch11-baodian-ch-4-sec-6",
         "guideBlockIndices": [
-          1
+          5
         ],
         "guideHighlightTerms": [
-          "系统安全",
-          "统安全",
-          "统安",
-          "系统安"
+          "强制访问控制",
+          "身份验证",
+          "安全补丁",
+          "防火墙",
+          "管理员权限"
         ],
-        "guideKeyword": "系统安全",
+        "guideKeyword": "强制访问控制",
         "guideLabel": "分章宝典 · 第11章 系… · 11.5 系统安全知识体系总结"
       },
       "videoQuery": "操作系统 系统安全概述 例题精讲",
@@ -43830,6 +43961,8 @@
         "guideChapterId": "os-full-ch-3",
         "guideSectionId": "os-full-ch-3-sec-2",
         "guideBlockIndices": [
+          1,
+          2,
           3
         ],
         "guideHighlightTerms": [
@@ -43839,7 +43972,7 @@
           "策略分"
         ],
         "guideKeyword": "策略",
-        "guideLabel": "零基础逐页精讲通关手册 · 2.0 机制与策略分离 & 系统实现语言"
+        "guideLabel": "零基础逐页精讲通关手册 · 2.0 机制与策略分离 & 系统实现语言（课件 P…"
       }
     },
     {
@@ -43886,16 +44019,17 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-3",
         "guideBlockIndices": [
-          1
+          7
         ],
         "guideHighlightTerms": [
-          "模式位",
-          "用户态",
-          "内核态",
-          "式位"
+          "程序段",
+          "数据段",
+          "PCB",
+          "PSW",
+          "模式位"
         ],
-        "guideKeyword": "模式位",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.2 进程控制：执行模式与四大原语"
+        "guideKeyword": "程序段",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.2 进程控制：执行模式与四大原语（课件 P36…"
       }
     },
     {
@@ -43942,8 +44076,9 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
-          25,
-          26
+          19,
+          20,
+          25
         ],
         "guideHighlightTerms": [
           "挂起",
@@ -43952,7 +44087,7 @@
           "阻塞"
         ],
         "guideKeyword": "挂起",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换"
+        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
       }
     },
     {
@@ -44276,7 +44411,7 @@
         ],
         "guideDocId": "os-full",
         "guideChapterId": "os-full-ch-7",
-        "guideSectionId": "os-full-ch-7-sec-3",
+        "guideSectionId": "os-full-ch-7-sec-2",
         "guideBlockIndices": [
           5
         ],
@@ -44286,7 +44421,7 @@
           "应比"
         ],
         "guideKeyword": "响应比",
-        "guideLabel": "零基础逐页精讲通关手册 · 6.3 五大经典 CPU 调度算法与甘特图…"
+        "guideLabel": "零基础逐页精讲通关手册 · 6.1 为何需要调度与 6.2 调度原则/三级调度…"
       }
     },
     {
@@ -44380,19 +44515,18 @@
           "级页表",
           "级页"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          17,
-          18
+          4
         ],
         "guideHighlightTerms": [
           "访存",
           "TLB"
         ],
         "guideKeyword": "访存",
-        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       }
     },
     {
@@ -44435,10 +44569,10 @@
           "空闲"
         ],
         "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-9",
-        "guideSectionId": "os-full-ch-9-sec-4",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          2
+          4
         ],
         "guideHighlightTerms": [
           "位示图",
@@ -44447,7 +44581,7 @@
           "位示"
         ],
         "guideKeyword": "位示图",
-        "guideLabel": "零基础逐页精讲通关手册 · 8.4 目录管理、8.5 空闲空间管理、8…"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       }
     },
     {
@@ -44489,11 +44623,12 @@
           "级页表",
           "级页"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-17",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          2
+          4,
+          9
         ],
         "guideHighlightTerms": [
           "页表",
@@ -44502,7 +44637,7 @@
           "页目录"
         ],
         "guideKeyword": "页表",
-        "guideLabel": "分章宝典 · 第7章 内存… · 一、引入多级页表的原因"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       }
     },
     {
@@ -44545,17 +44680,17 @@
           "多级页表",
           "逻辑地"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-17",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          2
+          4
         ],
         "guideHighlightTerms": [
           "页目录"
         ],
         "guideKeyword": "页目录",
-        "guideLabel": "分章宝典 · 第7章 内存… · 一、引入多级页表的原因"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       }
     },
     {
@@ -44657,11 +44792,11 @@
           "页面集",
           "面集"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-24",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-7",
         "guideBlockIndices": [
-          12
+          14
         ],
         "guideHighlightTerms": [
           "工作集",
@@ -44670,7 +44805,7 @@
           "抖动"
         ],
         "guideKeyword": "工作集",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.8 抖动与工作集"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.6 页面置换算法、Belady 异常与系统抖动…"
       }
     },
     {
@@ -44988,7 +45123,7 @@
         ],
         "guideDocId": "os-openeuler",
         "guideChapterId": "os-openeuler-ch-2",
-        "guideSectionId": "os-openeuler-ch-2-sec-3",
+        "guideSectionId": "os-openeuler-ch-2-sec-8",
         "guideBlockIndices": [
           0
         ],
@@ -44999,7 +45134,7 @@
           "20"
         ],
         "guideKeyword": "openEuler",
-        "guideLabel": "openEuler专项精讲… · 1.2 openEuler 社区版本、生命…"
+        "guideLabel": "openEuler专项精讲… · 1.7 紧扣官方课件 V1.5.1 的 openE…"
       }
     },
     {
@@ -45045,7 +45180,8 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-5",
         "guideBlockIndices": [
-          0
+          0,
+          2
         ],
         "guideHighlightTerms": [
           "Kunpeng",
@@ -45053,7 +45189,7 @@
           "Kunpeng 920"
         ],
         "guideKeyword": "Kunpeng",
-        "guideLabel": "openEuler专项精讲… · 1.4 Kunpeng 920 处理器体系…"
+        "guideLabel": "openEuler专项精讲… · 1.4 Kunpeng 920 处理器体系结构（课…"
       }
     },
     {
@@ -45213,6 +45349,7 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-6",
         "guideBlockIndices": [
+          5,
           6
         ],
         "guideHighlightTerms": [
@@ -45222,7 +45359,7 @@
           "屏障"
         ],
         "guideKeyword": "kfifo",
-        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障"
+        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障（课件 P…"
       }
     },
     {
@@ -45720,6 +45857,8 @@
         "guideChapterId": "os-full-ch-3",
         "guideSectionId": "os-full-ch-3-sec-4",
         "guideBlockIndices": [
+          2,
+          6,
           7
         ],
         "guideHighlightTerms": [
@@ -45728,7 +45867,7 @@
           "依赖"
         ],
         "guideKeyword": "AP",
-        "guideLabel": "零基础逐页精讲通关手册 · 2.2 系统调用"
+        "guideLabel": "零基础逐页精讲通关手册 · 2.2 系统调用（课件 P6–P11，★ 重点！）"
       }
     },
     {
@@ -45843,12 +45982,7 @@
           "TLB"
         ],
         "guideKeyword": "线程",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式",
-        "guideTableRowIndices": [
-          1,
-          2,
-          4
-        ]
+        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式（课件 …"
       }
     },
     {
@@ -46006,24 +46140,22 @@
           "三大",
           "三大类"
         ],
-        "guideDocId": "os-ch5-baodian",
-        "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-5",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-6",
+        "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
-          0
+          13
         ],
         "guideHighlightTerms": [
-          "策略",
-          "死锁",
-          "必要条",
-          "要条件"
+          "必要条件",
+          "循环等待",
+          "检测与恢复",
+          "撤销进程",
+          "剥夺资源",
+          "鸵鸟策略"
         ],
-        "guideKeyword": "策略",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.3 死锁的处理策略",
-        "guideTableRowIndices": [
-          1,
-          4
-        ]
+        "guideKeyword": "必要条件",
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       }
     },
     {
@@ -46123,11 +46255,12 @@
           "物理页",
           "作集"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-24",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-7",
         "guideBlockIndices": [
-          2
+          14,
+          15
         ],
         "guideHighlightTerms": [
           "工作集",
@@ -46136,7 +46269,7 @@
           "策略"
         ],
         "guideKeyword": "工作集",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.8 抖动与工作集"
+        "guideLabel": "零基础逐页精讲通关手册 · 7.6 页面置换算法、Belady 异常与系统抖动…"
       }
     },
     {
@@ -46298,7 +46431,8 @@
         "guideChapterId": "os-full-ch-10",
         "guideSectionId": "os-full-ch-10-sec-5",
         "guideBlockIndices": [
-          4
+          4,
+          5
         ],
         "guideHighlightTerms": [
           "设备独立性",
@@ -46307,7 +46441,7 @@
           "设备独"
         ],
         "guideKeyword": "设备独立性",
-        "guideLabel": "零基础逐页精讲通关手册 · 9.5 设备分配与 9.6 I/O 软件五…"
+        "guideLabel": "零基础逐页精讲通关手册 · 9.5 设备分配与 9.6 I/O 软件五层架构（…"
       }
     },
     {
@@ -46354,6 +46488,7 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-5",
         "guideBlockIndices": [
+          0,
           2
         ],
         "guideHighlightTerms": [
@@ -46363,11 +46498,7 @@
           "ARM"
         ],
         "guideKeyword": "Cache",
-        "guideLabel": "openEuler专项精讲… · 1.4 Kunpeng 920 处理器体系…",
-        "guideTableRowIndices": [
-          2,
-          4
-        ]
+        "guideLabel": "openEuler专项精讲… · 1.4 Kunpeng 920 处理器体系结构（课…"
       }
     },
     {
@@ -46411,7 +46542,9 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-6",
         "guideBlockIndices": [
-          2
+          2,
+          5,
+          6
         ],
         "guideHighlightTerms": [
           "DMB",
@@ -46420,7 +46553,7 @@
           "内存屏障"
         ],
         "guideKeyword": "DMB",
-        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障"
+        "guideLabel": "openEuler专项精讲… · 1.5 ARM 架构的弱内存序与内存屏障（课件 P…"
       }
     },
     {
@@ -46466,7 +46599,7 @@
         ],
         "guideDocId": "os-openeuler",
         "guideChapterId": "os-openeuler-ch-2",
-        "guideSectionId": "os-openeuler-ch-2-sec-3",
+        "guideSectionId": "os-openeuler-ch-2-sec-8",
         "guideBlockIndices": [
           0
         ],
@@ -46477,7 +46610,7 @@
           "版本"
         ],
         "guideKeyword": "openEuler",
-        "guideLabel": "openEuler专项精讲… · 1.2 openEuler 社区版本、生命…"
+        "guideLabel": "openEuler专项精讲… · 1.7 紧扣官方课件 V1.5.1 的 openE…"
       }
     },
     {
@@ -46583,11 +46716,15 @@
           "共享数",
           "享数据"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-5",
-        "guideSectionId": "os-full-ch-5-sec-5",
+        "guideDocId": "os-ch4-baodian",
+        "guideChapterId": "os-ch4-baodian-ch-4",
+        "guideSectionId": "os-ch4-baodian-ch-4-sec-31",
         "guideBlockIndices": [
-          5
+          5,
+          6,
+          7,
+          8,
+          13
         ],
         "guideHighlightTerms": [
           "管程",
@@ -46596,7 +46733,7 @@
           "死锁"
         ],
         "guideKeyword": "管程",
-        "guideLabel": "零基础逐页精讲通关手册 · 4.4 进程间通信（IPC）与 4.5 管程"
+        "guideLabel": "分章宝典 · 第4章 进程… · 二、管程的组成"
       }
     },
     {
@@ -46640,12 +46777,14 @@
           "全状态",
           "全状"
         ],
-        "guideDocId": "os-ch5-baodian",
-        "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-24",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-6",
+        "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
-          6,
-          7
+          2,
+          5,
+          8,
+          9
         ],
         "guideHighlightTerms": [
           "安全状态",
@@ -46654,7 +46793,7 @@
           "全状态"
         ],
         "guideKeyword": "安全状态",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 二、复习专用总结（考点+例题）"
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       }
     },
     {
@@ -46701,9 +46840,11 @@
         ],
         "guideDocId": "os-ch7-baodian",
         "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-18",
+        "guideSectionId": "os-ch7-baodian-ch-4-sec-19",
         "guideBlockIndices": [
-          8
+          0,
+          5,
+          7
         ],
         "guideHighlightTerms": [
           "分段",
@@ -46712,7 +46853,7 @@
           "共享"
         ],
         "guideKeyword": "分段",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.4 分段存储管理"
+        "guideLabel": "分章宝典 · 第7章 内存… · 7.5 段页式存储管理"
       }
     },
     {
@@ -46760,16 +46901,17 @@
         "guideChapterId": "os-full-ch-8",
         "guideSectionId": "os-full-ch-8-sec-6",
         "guideBlockIndices": [
-          5
+          11
         ],
         "guideHighlightTerms": [
-          "局部性",
           "时间局部性",
           "空间局部性",
-          "部性"
+          "多次性",
+          "对换性",
+          "虚拟性"
         ],
-        "guideKeyword": "局部性",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与…"
+        "guideKeyword": "时间局部性",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与请求调页…"
       }
     },
     {
@@ -47311,13 +47453,11 @@
           "邮件",
           "服务"
         ],
-        "guideDocId": "cn-full",
-        "guideChapterId": "cn-full-ch-7",
-        "guideSectionId": "cn-full-ch-7-sec-6",
+        "guideDocId": "cn-syllabus",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-2",
         "guideBlockIndices": [
-          39,
-          40,
-          41
+          3
         ],
         "guideHighlightTerms": [
           "MIME",
@@ -47326,7 +47466,7 @@
           "件扩"
         ],
         "guideKeyword": "MIME",
-        "guideLabel": "零基础逐页精讲全攻略 · 6.5 电子邮件 SMTP、POP3、IM…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.1 考前 10 分钟速记总表（100% 零超…"
       }
     },
     {
@@ -47431,7 +47571,7 @@
         "guideChapterId": "cn-syllabus-ch-2",
         "guideSectionId": "cn-syllabus-ch-2-sec-5",
         "guideBlockIndices": [
-          9
+          8
         ],
         "guideHighlightTerms": [
           "PAN"
@@ -47707,9 +47847,10 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-2",
         "guideBlockIndices": [
-          22,
-          23,
-          24
+          24,
+          25,
+          30,
+          31
         ],
         "guideHighlightTerms": [
           "平面",
@@ -48043,13 +48184,13 @@
         ],
         "guideDocId": "cn-syllabus",
         "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-7",
+        "guideSectionId": "cn-syllabus-ch-5-sec-10",
         "guideBlockIndices": [
           21
         ],
         "guideHighlightTerms": [],
         "guideKeyword": "RIP",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.6 网际控制报文协议 ICMP"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.6 互联网的路由选择协议"
       }
     },
     {
@@ -48148,10 +48289,11 @@
           "部长度"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-9",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          22
+          60,
+          72
         ],
         "guideHighlightTerms": [
           "首部长度",
@@ -48160,7 +48302,7 @@
           "片偏移"
         ],
         "guideKeyword": "首部长度",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.5 IPv6"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       }
     },
     {
@@ -48205,7 +48347,7 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
-          17
+          37
         ],
         "guideHighlightTerms": [
           "CIDR",
@@ -48213,7 +48355,7 @@
           "机数"
         ],
         "guideKeyword": "CIDR",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分…"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       }
     },
     {
@@ -48364,7 +48506,7 @@
         "guideChapterId": "cn-syllabus-ch-6",
         "guideSectionId": "cn-syllabus-ch-6-sec-2",
         "guideBlockIndices": [
-          44
+          46
         ],
         "guideHighlightTerms": [
           "HTTP",
@@ -48473,17 +48615,13 @@
         "guideChapterId": "cn-syllabus-ch-3",
         "guideSectionId": "cn-syllabus-ch-3-sec-3",
         "guideBlockIndices": [
-          23
+          24
         ],
         "guideHighlightTerms": [
           "曼彻斯特"
         ],
         "guideKeyword": "曼彻斯特",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量"
       }
     },
     {
@@ -48531,7 +48669,12 @@
         "guideChapterId": "cn-syllabus-ch-2",
         "guideSectionId": "cn-syllabus-ch-2-sec-4",
         "guideBlockIndices": [
-          0
+          10,
+          11,
+          28,
+          30,
+          31,
+          35
         ],
         "guideHighlightTerms": [
           "电路交换",
@@ -48592,11 +48735,10 @@
           "转发"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-13",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-2",
         "guideBlockIndices": [
-          9,
-          10
+          6
         ],
         "guideHighlightTerms": [
           "冲突域",
@@ -48605,7 +48747,7 @@
           "集线器"
         ],
         "guideKeyword": "冲突域",
-        "guideLabel": "期末考纲精准精讲与押题 · 本章考前速查清单（10 大考纲必背公式 +…"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.1 考前 10 分钟速记总表（100% 零超…"
       }
     },
     {
@@ -48659,13 +48801,7 @@
           "BGP"
         ],
         "guideKeyword": "BGP",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.6 互联网的路由选择协议",
-        "guideTableRowIndices": [
-          2,
-          4,
-          6,
-          8
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 4.6 互联网的路由选择协议"
       },
       "answerImages": [
         {
@@ -48716,10 +48852,11 @@
           "转发"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-5",
-        "guideSectionId": "cn-syllabus-ch-5-sec-9",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          62
+          72,
+          80
         ],
         "guideHighlightTerms": [
           "IPv6",
@@ -48728,7 +48865,7 @@
           "过渡"
         ],
         "guideKeyword": "IPv6",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.5 IPv6"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       }
     },
     {
@@ -48775,7 +48912,8 @@
         "guideChapterId": "cn-full-ch-6",
         "guideSectionId": "cn-full-ch-6-sec-10",
         "guideBlockIndices": [
-          26
+          26,
+          50
         ],
         "guideHighlightTerms": [
           "三次握手",
@@ -48832,6 +48970,11 @@
         "guideChapterId": "cn-syllabus-ch-8",
         "guideSectionId": "cn-syllabus-ch-8-sec-2",
         "guideBlockIndices": [
+          60,
+          61,
+          65,
+          66,
+          67,
           115
         ],
         "guideHighlightTerms": [
@@ -48886,21 +49029,18 @@
           "特编码"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-3",
-        "guideSectionId": "cn-syllabus-ch-3-sec-3",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          23
+          17,
+          29
         ],
         "guideHighlightTerms": [
           "曼彻斯特",
           "差分曼彻斯特"
         ],
         "guideKeyword": "曼彻斯特",
-        "guideLabel": "期末考纲精准精讲与押题 · 2.2 码元、编码、调制与信道极限容量",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       },
       "answerImages": [
         {
@@ -48953,13 +49093,17 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-2",
         "guideBlockIndices": [
-          23
+          2,
+          23,
+          25,
+          26,
+          27
         ],
         "guideHighlightTerms": [
           "CRC"
         ],
         "guideKeyword": "CRC",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.1 循环冗余检验 CRC"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.1 循环冗余检验 CRC（课件 P19~P30）"
       },
       "answerImages": [
         {
@@ -49010,10 +49154,11 @@
           "顶级域名"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-7",
-        "guideSectionId": "cn-syllabus-ch-7-sec-2",
+        "guideChapterId": "cn-syllabus-ch-10",
+        "guideSectionId": "cn-syllabus-ch-10-sec-3",
         "guideBlockIndices": [
-          50
+          102,
+          106
         ],
         "guideHighlightTerms": [
           "迭代查询",
@@ -49022,7 +49167,7 @@
           "服务"
         ],
         "guideKeyword": "迭代查询",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.1 域名系统 DNS"
+        "guideLabel": "期末考纲精准精讲与押题 · 11.2 考纲全部 26 大核心考点与“一题通吃”…"
       }
     },
     {
@@ -49120,11 +49265,13 @@
           "实体",
           "下层"
         ],
-        "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-2",
-        "guideSectionId": "cn-syllabus-ch-2-sec-8",
+        "guideDocId": "cn-full",
+        "guideChapterId": "cn-full-ch-2",
+        "guideSectionId": "cn-full-ch-2-sec-8",
         "guideBlockIndices": [
-          10
+          56,
+          97,
+          98
         ],
         "guideHighlightTerms": [
           "协议",
@@ -49133,7 +49280,7 @@
           "与服务"
         ],
         "guideKeyword": "协议",
-        "guideLabel": "期末考纲精准精讲与押题 · 1.7 协议与服务"
+        "guideLabel": "零基础逐页精讲全攻略 · 1.7 计算机网络的体系结构"
       },
       "answerImages": [
         {
@@ -49183,17 +49330,27 @@
           "64 字节"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-5",
+        "guideChapterId": "cn-syllabus-ch-9",
+        "guideSectionId": "cn-syllabus-ch-9-sec-4",
         "guideBlockIndices": [
-          15
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156
         ],
         "guideHighlightTerms": [
           "64",
           "争用期"
         ],
         "guideKeyword": "64",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.4 CSMA/CD 协议、争用期、最小…"
+        "guideLabel": "期末考纲精准精讲与押题 · 10.3 100% 仿真期末全真模拟试卷（完全按 …"
       },
       "answerImages": [
         {
@@ -49244,16 +49401,23 @@
           "零窗"
         ],
         "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-6",
-        "guideSectionId": "cn-syllabus-ch-6-sec-3",
+        "guideChapterId": "cn-syllabus-ch-9",
+        "guideSectionId": "cn-syllabus-ch-9-sec-4",
         "guideBlockIndices": [
-          25
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165
         ],
         "guideHighlightTerms": [
           "UDP"
         ],
         "guideKeyword": "UDP",
-        "guideLabel": "期末考纲精准精讲与押题 · 5.2 用户数据报协议 UDP 与伪首部"
+        "guideLabel": "期末考纲精准精讲与押题 · 10.3 100% 仿真期末全真模拟试卷（完全按 …"
       }
     },
     {
@@ -49301,9 +49465,13 @@
         "guideChapterId": "cn-syllabus-ch-7",
         "guideSectionId": "cn-syllabus-ch-7-sec-7",
         "guideBlockIndices": [
-          16,
+          12,
+          13,
+          14,
+          15,
           17,
-          18
+          19,
+          20
         ],
         "guideHighlightTerms": [
           "DHCP",
@@ -49311,7 +49479,7 @@
           "DISCOVER"
         ],
         "guideKeyword": "DHCP",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.6 动态主机配置协议 DHCP"
+        "guideLabel": "期末考纲精准精讲与押题 · 6.6 动态主机配置协议 DHCP（课件 P205…"
       }
     },
     {
@@ -49356,10 +49524,11 @@
           "息传播"
         ],
         "guideDocId": "cn-full",
-        "guideChapterId": "cn-full-ch-5",
-        "guideSectionId": "cn-full-ch-5-sec-9",
+        "guideChapterId": "cn-full-ch-10",
+        "guideSectionId": "cn-full-ch-10-sec-3",
         "guideBlockIndices": [
-          54
+          52,
+          62
         ],
         "guideHighlightTerms": [
           "RIP",
@@ -49368,7 +49537,7 @@
           "跳数"
         ],
         "guideKeyword": "RIP",
-        "guideLabel": "零基础逐页精讲全攻略 · 4.6 互联网的路由选择协议"
+        "guideLabel": "零基础逐页精讲全攻略 · 11.2 全书 29 大核心考点与“一题通吃”综合…"
       }
     },
     {
@@ -49415,13 +49584,23 @@
         "guideChapterId": "cn-syllabus-ch-7",
         "guideSectionId": "cn-syllabus-ch-7-sec-5",
         "guideBlockIndices": [
-          19
+          49,
+          54,
+          59,
+          60,
+          61,
+          62,
+          73,
+          74,
+          75,
+          76,
+          77
         ],
         "guideHighlightTerms": [
           "Cookie"
         ],
         "guideKeyword": "Cookie",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.4 万维网 WWW、URL、HTTP、…"
+        "guideLabel": "期末考纲精准精讲与押题 · 6.4 万维网 WWW、URL、HTTP、HTML…"
       }
     },
     {
@@ -49474,10 +49653,7 @@
           "虚电路"
         ],
         "guideKeyword": "虚电路",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.1 网络层的核心概念与互联设备",
-        "guideTableRowIndices": [
-          3
-        ]
+        "guideLabel": "期末考纲精准精讲与押题 · 4.1 网络层的核心概念与互联设备"
       }
     },
     {
@@ -49588,15 +49764,16 @@
         "guideChapterId": "cn-syllabus-ch-6",
         "guideSectionId": "cn-syllabus-ch-6-sec-2",
         "guideBlockIndices": [
-          30
+          48
         ],
         "guideHighlightTerms": [
+          "复用",
           "分用",
-          "运输层",
-          "端口号",
-          "端口"
+          "0~1023",
+          "伪首部",
+          "12 字节"
         ],
-        "guideKeyword": "分用",
+        "guideKeyword": "复用",
         "guideLabel": "期末考纲精准精讲与押题 · 5.1 运输层协议概述与端口"
       }
     },
@@ -49646,7 +49823,14 @@
         "guideChapterId": "cn-syllabus-ch-7",
         "guideSectionId": "cn-syllabus-ch-7-sec-6",
         "guideBlockIndices": [
-          25
+          7,
+          8,
+          22,
+          25,
+          31,
+          32,
+          37,
+          38
         ],
         "guideHighlightTerms": [
           "POP3",
@@ -49654,7 +49838,7 @@
           "邮件"
         ],
         "guideKeyword": "POP3",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.5 电子邮件 SMTP、POP3、IM…"
+        "guideLabel": "期末考纲精准精讲与押题 · 6.5 电子邮件 SMTP、POP3、IMAP、M…"
       }
     },
     {
@@ -49872,7 +50056,8 @@
         "guideChapterId": "se-full-ch-4",
         "guideSectionId": "se-full-ch-4-sec-4",
         "guideBlockIndices": [
-          4
+          4,
+          13
         ],
         "guideHighlightTerms": [
           "Scrum",
@@ -49881,7 +50066,7 @@
           "冲刺"
         ],
         "guideKeyword": "Scrum",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 3.3 补充：Scrum 框架与 DevO…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 3.3 补充：Scrum 框架与 DevOps 开…"
       }
     },
     {
@@ -49924,11 +50109,11 @@
           "需求验证",
           "需求验"
         ],
-        "guideDocId": "se-baodian-3",
-        "guideChapterId": "se-baodian-3-ch-2",
-        "guideSectionId": "se-baodian-3-ch-2-sec-10",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-5",
+        "guideSectionId": "se-full-ch-5-sec-4",
         "guideBlockIndices": [
-          0
+          38
         ],
         "guideHighlightTerms": [
           "确认",
@@ -49936,7 +50121,7 @@
           "需求"
         ],
         "guideKeyword": "确认",
-        "guideLabel": "分章宝典3 · SE4-S… · 2.4 软件需求确认和验证"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 4.2 需求工程"
       }
     },
     {
@@ -50486,17 +50671,17 @@
           "数据流图"
         ],
         "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-12",
-        "guideSectionId": "se-full-ch-12-sec-4",
+        "guideChapterId": "se-full-ch-17",
+        "guideSectionId": "se-full-ch-17-sec-5",
         "guideBlockIndices": [
-          21
+          4
         ],
         "guideHighlightTerms": [
           "变换型",
           "事务型"
         ],
         "guideKeyword": "DFD",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10S.3 结构化设计 SD 与系统结构图 "
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 模块四：结构化分析与设计方法（考点 18 ~ 考点…"
       }
     },
     {
@@ -50541,8 +50726,9 @@
         "guideChapterId": "se-openbook-ch-6",
         "guideSectionId": "se-openbook-ch-6-sec-3",
         "guideBlockIndices": [
-          17,
-          18
+          7,
+          8,
+          9
         ],
         "guideHighlightTerms": [
           "用例",
@@ -50551,7 +50737,7 @@
           "等价类"
         ],
         "guideKeyword": "用例",
-        "guideLabel": "开卷考试易翻找精讲版 · 专题七：黑盒测试——等价类划分法与边界值分…"
+        "guideLabel": "开卷考试易翻找精讲版 · 专题七：黑盒测试——等价类划分法与边界值分析法（对…"
       }
     },
     {
@@ -50599,14 +50785,14 @@
         "guideChapterId": "se-full-ch-15",
         "guideSectionId": "se-full-ch-15-sec-5",
         "guideBlockIndices": [
-          45
+          22
         ],
         "guideHighlightTerms": [
           "V(G)",
           "E - N + 2"
         ],
         "guideKeyword": "V(G)",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.4 白盒测试手把手精讲（P55-…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.4 白盒测试手把手精讲（P55-P66，…"
       }
     },
     {
@@ -50818,19 +51004,18 @@
           "成本",
           "质量"
         ],
-        "guideDocId": "se-baodian-1",
-        "guideChapterId": "se-baodian-1-ch-2",
-        "guideSectionId": "se-baodian-1-ch-2-sec-9",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-17",
+        "guideSectionId": "se-full-ch-17-sec-2",
         "guideBlockIndices": [
-          0,
-          1
+          7
         ],
         "guideHighlightTerms": [
           "软件危机",
           "表现"
         ],
         "guideKeyword": "软件危机",
-        "guideLabel": "分章宝典1 · SE1-S… · 2.1 软件危机"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 模块一：软件、软件工程与软件过程（考点 1 ~ 考…"
       }
     },
     {
@@ -50876,11 +51061,15 @@
           "短周期",
           "短周"
         ],
-        "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-4",
-        "guideSectionId": "se-full-ch-4-sec-2",
+        "guideDocId": "se-openbook",
+        "guideChapterId": "se-openbook-ch-3",
+        "guideSectionId": "se-openbook-ch-3-sec-3",
         "guideBlockIndices": [
-          83
+          12,
+          15,
+          17,
+          25,
+          27
         ],
         "guideHighlightTerms": [
           "瀑布模型",
@@ -50889,7 +51078,7 @@
           "原型"
         ],
         "guideKeyword": "瀑布模型",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 3.1 传统软件过程模型（SE3.1 P1…"
+        "guideLabel": "开卷考试易翻找精讲版 · 第 3 章 软件过程模型、敏捷与 DevOps（S…"
       }
     },
     {
@@ -50933,22 +51122,22 @@
           "件需求",
           "软件需"
         ],
-        "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-5",
-        "guideSectionId": "se-full-ch-5-sec-4",
+        "guideDocId": "se-openbook",
+        "guideChapterId": "se-openbook-ch-3",
+        "guideSectionId": "se-openbook-ch-3-sec-4",
         "guideBlockIndices": [
-          38
+          2,
+          3,
+          4,
+          7,
+          31
         ],
         "guideHighlightTerms": [
           "确认",
           "验证"
         ],
         "guideKeyword": "确认",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 4.2 需求工程",
-        "guideTableRowIndices": [
-          2,
-          3
-        ]
+        "guideLabel": "开卷考试易翻找精讲版 · 第 4 章 软件需求分析基础（SE4 P1-P22）"
       }
     },
     {
@@ -50991,24 +51180,18 @@
           "块数",
           "量不"
         ],
-        "guideDocId": "se-openbook",
-        "guideChapterId": "se-openbook-ch-4",
-        "guideSectionId": "se-openbook-ch-4-sec-2",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-17",
+        "guideSectionId": "se-full-ch-17-sec-4",
         "guideBlockIndices": [
-          17
+          1
         ],
         "guideHighlightTerms": [
           "数据结构",
           "内部"
         ],
         "guideKeyword": "高内聚",
-        "guideLabel": "开卷考试易翻找精讲版 · 第 7 章 软件设计基础（SE7 P1-P…",
-        "guideTableRowIndices": [
-          2,
-          4,
-          5,
-          7
-        ]
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 模块三：软件体系结构、界面与详细设计（考点 11 …"
       }
     },
     {
@@ -51115,6 +51298,7 @@
         "guideChapterId": "se-full-ch-11",
         "guideSectionId": "se-full-ch-11-sec-4",
         "guideBlockIndices": [
+          72,
           106
         ],
         "guideHighlightTerms": [
@@ -51124,7 +51308,7 @@
           "依赖倒置"
         ],
         "guideKeyword": "单一职责",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10.3 类设计、UML 活动图、SOLI…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10.3 类设计、UML 活动图、SOLID 原则…"
       }
     },
     {
@@ -51169,10 +51353,10 @@
           "子图平"
         ],
         "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-12",
-        "guideSectionId": "se-full-ch-12-sec-2",
+        "guideChapterId": "se-full-ch-17",
+        "guideSectionId": "se-full-ch-17-sec-5",
         "guideBlockIndices": [
-          32
+          1
         ],
         "guideHighlightTerms": [
           "父图",
@@ -51180,10 +51364,7 @@
           "平衡"
         ],
         "guideKeyword": "DFD",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10S.1 结构化分析与 DFD 数据流图…",
-        "guideTableRowIndices": [
-          8
-        ]
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 模块四：结构化分析与设计方法（考点 18 ~ 考点…"
       }
     },
     {
@@ -51229,17 +51410,16 @@
         "guideChapterId": "se-full-ch-11",
         "guideSectionId": "se-full-ch-11-sec-3",
         "guideBlockIndices": [
-          7,
-          8,
-          9
+          48
         ],
         "guideHighlightTerms": [
-          "设计类",
           "分析类",
-          "精化",
-          "详细设计"
+          "设计类",
+          "问题域",
+          "解决方案域",
+          "精化"
         ],
-        "guideKeyword": "设计类",
+        "guideKeyword": "分析类",
         "guideLabel": "零基础逐页精讲全覆盖宝典 · 10.2 用例设计（P7-P18）"
       }
     },
@@ -51288,16 +51468,18 @@
         "guideChapterId": "se-openbook-ch-4",
         "guideSectionId": "se-openbook-ch-4-sec-9",
         "guideBlockIndices": [
-          18
+          49
         ],
         "guideHighlightTerms": [
-          "集成测试",
+          "测试原则",
+          "单元测试",
           "自顶向下",
           "自底向上",
-          "Stub"
+          "桩模块",
+          "驱动模块"
         ],
-        "guideKeyword": "集成测试",
-        "guideLabel": "开卷考试易翻找精讲版 · 第 13 章（下） 软件测试（SE13.2…"
+        "guideKeyword": "测试原则",
+        "guideLabel": "开卷考试易翻找精讲版 · 第 13 章（下） 软件测试（SE13.2 P1-…"
       }
     },
     {
@@ -51344,15 +51526,17 @@
         "guideChapterId": "se-full-ch-15",
         "guideSectionId": "se-full-ch-15-sec-4",
         "guideBlockIndices": [
-          3,
-          4
+          87
         ],
         "guideHighlightTerms": [
           "黑盒测试",
-          "白盒测试"
+          "白盒测试",
+          "等价类",
+          "基本路径",
+          "协同互补"
         ],
         "guideKeyword": "黑盒测试",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.3 黑盒测试手把手精讲（P45-…"
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.3 黑盒测试手把手精讲（P45-P54，…"
       }
     },
     {
@@ -51453,22 +51637,18 @@
           "用例",
           "协作流"
         ],
-        "guideDocId": "se-baodian-4",
-        "guideChapterId": "se-baodian-4-ch-2",
-        "guideSectionId": "se-baodian-4-ch-2-sec-4",
+        "guideDocId": "se-full",
+        "guideChapterId": "se-full-ch-17",
+        "guideSectionId": "se-full-ch-17-sec-7",
         "guideBlockIndices": [
-          1
+          0
         ],
         "guideHighlightTerms": [
           "状态图",
           "行为"
         ],
         "guideKeyword": "状态图",
-        "guideLabel": "分章宝典4 · SE6-S… · 1.3 UML 需求分析模型",
-        "guideTableRowIndices": [
-          2,
-          3
-        ]
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 终极附录：六大建模图考场一眼区分与全链路联动总表"
       }
     },
     {
@@ -51515,16 +51695,17 @@
         "guideChapterId": "se-openbook-ch-4",
         "guideSectionId": "se-openbook-ch-4-sec-5",
         "guideBlockIndices": [
-          25
+          31
         ],
         "guideHighlightTerms": [
-          "关联",
-          "映射",
-          "类图",
-          "方主键"
+          "1:N",
+          "M:N",
+          "中间关联表",
+          "每个类建一表",
+          "合一大表"
         ],
-        "guideKeyword": "关联",
-        "guideLabel": "开卷考试易翻找精讲版 · 第 10 章 软件详细设计（SE10 P1…"
+        "guideKeyword": "1:N",
+        "guideLabel": "开卷考试易翻找精讲版 · 第 10 章 软件详细设计（SE10 P1-P63）"
       },
       "answerImages": [
         {
@@ -51574,11 +51755,10 @@
           "变换",
           "输出"
         ],
-        "guideDocId": "se-full",
-        "guideChapterId": "se-full-ch-12",
-        "guideSectionId": "se-full-ch-12-sec-4",
+        "guideDocId": "se-openbook",
+        "guideChapterId": "se-openbook-ch-6",
+        "guideSectionId": "se-openbook-ch-6-sec-5",
         "guideBlockIndices": [
-          20,
           21,
           22,
           23,
@@ -51592,7 +51772,7 @@
           "模块图"
         ],
         "guideKeyword": "变换型",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10S.3 结构化设计 SD 与系统结构图 SC（…"
+        "guideLabel": "开卷考试易翻找精讲版 · 专题九：软件设计综合——设计原则、体系结构、设计模…"
       }
     },
     {
