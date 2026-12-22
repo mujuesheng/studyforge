@@ -26,6 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
+import { StemFiguresStrip } from './StemFiguresStrip';
 import {
   MobileFloatingMenuButton,
   MobileLeftDrawer,
@@ -1011,6 +1012,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         {/* Full Question Stem — Directly on Crisp Paper, No Nested Box */}
         <div className="py-1">
           {renderReadableBlocks(q.stem, 'stem')}
+          <StemFiguresStrip images={q.stemImages} />
         </div>
 
         {/* Interactive Options (Single / Multi / True-False) */}

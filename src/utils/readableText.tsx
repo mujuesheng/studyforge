@@ -357,6 +357,22 @@ export function renderReadableBlocks(
       continue;
     }
 
+    if (line.startsWith('```')) {
+      const codeLines: string[] = [];
+      i += 1;
+      while (i < rawLines.length && !rawLines[i].trim().startsWith('```')) {
+        codeLines.push(rawLines[i]);
+        i += 1;
+      }
+      if (i < rawLines.length && rawLines[i].trim().startsWith('```')) {
+        i += 1;
+      }
+      if (codeLines.length > 0) {
+        blocks.push({ kind: 'code', lines: codeLines });
+      }
+      continue;
+    }
+
     if (isAsciiDiagramOrLongDivLine(raw)) {
       const codeLines: string[] = [raw];
       i += 1;

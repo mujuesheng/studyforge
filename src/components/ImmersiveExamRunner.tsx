@@ -18,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
+import { StemFiguresStrip } from './StemFiguresStrip';
 import { ExamQuestion } from '../types/study';
 import {
   AIConfig,
@@ -644,6 +645,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         {/* Readable Stem — Directly on Crisp Paper */}
         <div className="py-1">
           {renderReadableBlocks(q.stem, 'stem')}
+          <StemFiguresStrip images={q.stemImages} />
         </div>
 
         {/* MCQ / Subjective Workspace */}
