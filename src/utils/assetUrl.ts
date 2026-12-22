@@ -1,3 +1,6 @@
+// Bumped whenever static /data/*.json bundles change so GitHub Pages 10-min HTTP cache never serves stale JSON.
+const DATA_CACHE_VERSION = '20261223-os60pv';
+
 /**
  * Resolve public static asset URLs cleanly across both local dev (`/`),
  * Vite preview, and GitHub Pages subpath deployments (`https://user.github.io/repo/`).
@@ -7,5 +10,10 @@ export function assetUrl(rawPath: string): string {
   if (/^https?:\/\//i.test(rawPath) || rawPath.startsWith('data:')) return rawPath;
   const base = import.meta.env.BASE_URL || './';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${rawPath.replace(/^\/+/, '')}`;
+  const cleanRel = rawPath.replace(/^\/+/, '');
+  const full = `${normalizedBase}${cleanRel}`;
+  if (cleanRel.startsWith('data/') && cleanRel.endsWith('.json')) {
+    return `${full}?v=${DATA_CACHE_VERSION}`;
+  }
+  return full;
 }
