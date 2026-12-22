@@ -545,7 +545,7 @@ export function App() {
           <div className="space-y-3">
             {/* One-Click Return Banner when jumped from Quiz or Draw Studio */}
             {returnContext && (
-              <div className="sticky top-[88px] lg:top-16 z-30 flex items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-3.5 sm:px-4 py-2.5 shadow-md border border-indigo-500">
+              <div className="lg:sticky lg:top-16 z-30 flex items-center justify-between gap-2 rounded-2xl bg-indigo-600 text-white px-3.5 sm:px-4 py-2.5 shadow-md border border-indigo-500">
                 <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                   <button
                     type="button"
@@ -998,7 +998,7 @@ export function App() {
       />
 
       {toast && (
-        <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
+        <div className="fixed top-[92px] lg:top-[60px] left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md pointer-events-none bg-slate-900/95 backdrop-blur text-white text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span className="leading-snug truncate">{toast}</span>
           <button

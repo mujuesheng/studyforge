@@ -28,6 +28,7 @@ import {
 import {
   evaluateQuestionStatus,
   getNormalizedChapter,
+  gradeFillBlankAnswer,
   ImmersiveExamSession,
   isMultiAnswerMatch,
   isOptionMatch,
@@ -700,29 +701,88 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         ) : (
           <div className="space-y-3">
             {q.type === '填空' ? (
-              <input
-                type="text"
-                value={draft}
-                onChange={(e) =>
-                  onUpdateSession({
-                    ...session,
-                    drafts: { ...session.drafts, [q.id]: e.target.value },
-                    updatedAt: new Date().toISOString(),
-                  })
-                }
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    onUpdateSession({
-                      ...session,
-                      revealedIds: { ...session.revealedIds, [q.id]: true },
-                      updatedAt: new Date().toISOString(),
-                    });
-                  }
-                }}
-                placeholder="输入你的填空答案（回车核对答案后，点击右侧「已掌握（计分）」或「没掌握（入错题本）」）…"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
-              />
+              <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={draft}
+                    onChange={(e) =>
+                      onUpdateSession({
+                        ...session,
+                        drafts: { ...session.drafts, [q.id]: e.target.value },
+                        updatedAt: new Date().toISOString(),
+                      })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const typed = (session.drafts[q.id] || '').trim();
+                        if (!typed) {
+                          onUpdateSession({
+                            ...session,
+                            revealedIds: { ...session.revealedIds, [q.id]: true },
+                            updatedAt: new Date().toISOString(),
+                          });
+                          return;
+                        }
+                        const ok = gradeFillBlankAnswer(typed, q.correctAnswer);
+                        recordOutcome(q, ok, {
+                          ...session,
+                          revealedIds: { ...session.revealedIds, [q.id]: true },
+                          selfGrades: { ...session.selfGrades, [q.id]: ok ? 'mastered' : 'review' },
+                        });
+                      }
+                    }}
+                    placeholder="输入你的填空答案（多空用空格或顿号隔开，按 Enter 自动判分并计分）…"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const typed = (session.drafts[q.id] || '').trim();
+                      if (!typed) {
+                        onUpdateSession({
+                          ...session,
+                          revealedIds: { ...session.revealedIds, [q.id]: true },
+                          updatedAt: new Date().toISOString(),
+                        });
+                        return;
+                      }
+                      const ok = gradeFillBlankAnswer(typed, q.correctAnswer);
+                      recordOutcome(q, ok, {
+                        ...session,
+                        revealedIds: { ...session.revealedIds, [q.id]: true },
+                        selfGrades: { ...session.selfGrades, [q.id]: ok ? 'mastered' : 'review' },
+                      });
+                    }}
+                    className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-2xs"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    提交判分
+                  </button>
+                </div>
+                {selfGrade && (
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                      selfGrade === 'mastered'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }`}
+                  >
+                    {selfGrade === 'mastered' ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        回答正确！+{perQuestionScore.toFixed(1)} 分
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="w-3.5 h-3.5" />
+                        与参考答案有差异，已存入错题本（若表述等价可点下方「✓ 已掌握」）
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
             ) : (
               <textarea
                 rows={q.type === '简答' ? 3 : 4}

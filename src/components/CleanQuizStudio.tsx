@@ -41,6 +41,7 @@ import {
 import {
   evaluateQuestionStatus,
   getNormalizedChapter,
+  gradeFillBlankAnswer,
   ImmersiveExamSession,
   isMultiAnswerMatch,
   isOptionMatch,
@@ -525,32 +526,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [filteredQuestions.length]);
-
-  const gradeFillBlankAnswer = (typedRaw: string, referenceRaw: string): boolean => {
-    const norm = (s: string) =>
-      s
-        .toLowerCase()
-        .replace(/[（(][^）)]*[）)]/g, '')
-        .replace(/[\s，,、。.;；:："'“”‘’`\-—_]/g, '');
-    const typed = norm(typedRaw);
-    if (!typed) return false;
-    const refLine = (referenceRaw.split('\n')[0] || referenceRaw).replace(/^(?:标准答案|答案|答)[：:]\s*/i, '');
-    const refNorm = norm(refLine);
-    if (!refNorm) return false;
-    if (typed === refNorm || (typed.length >= 2 && refNorm.includes(typed) && typed.length >= refNorm.length * 0.55)) {
-      return true;
-    }
-    // Check multi-blank parts separated by / 、 ； , or spaces
-    const parts = refLine
-      .split(/[；;、，,/／]+/)
-      .map((p) => norm(p))
-      .filter((p) => p.length >= 1);
-    if (parts.length > 1) {
-      const matched = parts.filter((p) => typed.includes(p)).length;
-      if (matched === parts.length) return true;
-    }
-    return false;
-  };
 
   const handleSubmitFillBlank = (q: ExamQuestion) => {
     const typed = (draftAnswers[q.id] || '').trim();

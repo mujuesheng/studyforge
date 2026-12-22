@@ -110,16 +110,6 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
       .replace(/^\s*[•·▪●]\s*/, '')
       .trim();
 
-  // Escape key dismissal for fullscreen slide lightbox
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxOpen]);
-
   // Load course decks JSON once per courseId (reset per-course search/filter states!)
   useEffect(() => {
     let cancelled = false;
@@ -195,6 +185,40 @@ export const TeacherDeckViewer: React.FC<TeacherDeckViewerProps> = ({
     }
     return best;
   }, [activeDeck, currentPage]);
+
+  // Keyboard ArrowLeft / ArrowRight slide flip (works both inline AND inside fullscreen Lightbox!)
+  useEffect(() => {
+    if (!activeDeck || !currentSlide) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && lightboxOpen) {
+        setLightboxOpen(false);
+        return;
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || el?.isContentEditable) return;
+      if (!lightboxOpen && document.querySelector('[data-modal-open="true"]')) return;
+
+      const list = lightboxOpen
+        ? activeDeck.slides.filter((s) => Boolean(s.imgUrl))
+        : onlyWithImages && activeDeck.slides.some((s) => Boolean(s.imgUrl))
+        ? activeDeck.slides.filter((s) => Boolean(s.imgUrl))
+        : activeDeck.slides;
+      const idx = list.findIndex((s) => s.page === currentSlide.page);
+      if (idx < 0) return;
+
+      if (e.key === 'ArrowLeft' && idx > 0) {
+        e.preventDefault();
+        setCurrentPage(list[idx - 1].page);
+      } else if (e.key === 'ArrowRight' && idx < list.length - 1) {
+        e.preventDefault();
+        setCurrentPage(list[idx + 1].page);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeDeck, currentSlide, lightboxOpen, onlyWithImages]);
 
   // Auto-scroll ONLY the left slide outline container (never scroll the outer window!)
   useEffect(() => {

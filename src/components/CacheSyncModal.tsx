@@ -43,6 +43,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
   const [parsedImport, setParsedImport] = useState<StudyCacheSnapshot | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'overwrite'>('merge');
+  const [confirmOverwriteArmed, setConfirmOverwriteArmed] = useState<boolean>(false);
   const [importFileName, setImportFileName] = useState<string>('');
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -57,6 +58,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
     setParsedImport(null);
     setParseError(null);
     setImportMode('merge');
+    setConfirmOverwriteArmed(false);
     setImportFileName('');
     encodeSyncCode(snap)
       .then((code) => setSyncCode(code))
@@ -154,13 +156,8 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
 
   const handleConfirmImport = () => {
     if (!parsedImport) return;
-    if (
-      importMode === 'overwrite' &&
-      localSummary.answeredCount > 0 &&
-      !window.confirm(
-        `确定用导入的备份「完全覆盖」本机当前已刷的 ${localSummary.answeredCount} 题与 ${localSummary.wrongBookCount} 道错题吗？`
-      )
-    ) {
+    if (importMode === 'overwrite' && localSummary.answeredCount > 0 && !confirmOverwriteArmed) {
+      setConfirmOverwriteArmed(true);
       return;
     }
     const result = applySnapshotToStorage(parsedImport, importMode);
@@ -268,7 +265,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
               </button>
             </div>
             <p className="text-[11px] text-slate-600 leading-relaxed">
-              小技巧：电脑和手机互传时，点右侧<strong>「复制同步口令码」</strong>发到微信文件传输助手，在另一台设备直接粘贴就能 1 秒同步，连找文件都省了！
+              小技巧：电脑和手机互传时，点击<strong>「复制同步口令码」</strong>发到微信文件传输助手，在另一台设备直接粘贴就能 1 秒同步，连找文件都省了！
             </p>
           </div>
 
@@ -342,7 +339,10 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => setImportMode('merge')}
+                  onClick={() => {
+                    setImportMode('merge');
+                    setConfirmOverwriteArmed(false);
+                  }}
                   className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
                     importMode === 'merge'
                       ? 'bg-indigo-50/70 border-indigo-500 ring-2 ring-indigo-500/15 text-indigo-950'
@@ -359,7 +359,10 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setImportMode('overwrite')}
+                  onClick={() => {
+                    setImportMode('overwrite');
+                    setConfirmOverwriteArmed(false);
+                  }}
                   className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
                     importMode === 'overwrite'
                       ? 'bg-rose-50/70 border-rose-500 ring-2 ring-rose-500/15 text-rose-950'
@@ -413,6 +416,14 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                 </div>
               </div>
             )}
+            {confirmOverwriteArmed && importMode === 'overwrite' && (
+              <div className="rounded-xl bg-rose-50 border border-rose-300 px-3 py-2 text-xs text-rose-900 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>
+                  即将覆盖本机现有的 <strong>{localSummary.answeredCount}</strong> 道已刷题与 <strong>{localSummary.wrongBookCount}</strong> 道错题，请再次点击右下角红色按钮确认！
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -436,7 +447,11 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
-            {importMode === 'overwrite' ? '确认覆盖导入并立即生效' : '确认智能合并并立即生效'}
+            {importMode === 'overwrite'
+              ? confirmOverwriteArmed
+                ? '再次点击确认直接覆盖'
+                : '确认覆盖导入并立即生效'
+              : '确认智能合并并立即生效'}
           </button>
         </div>
       </div>

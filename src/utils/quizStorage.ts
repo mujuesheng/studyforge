@@ -265,3 +265,57 @@ export function syncWrongBookFromSavedProgress(
 
   return changed ? next : current;
 }
+
+/**
+ * Smart fill-in-the-blank grader shared by CleanQuizStudio and ImmersiveExamRunner.
+ * Handles multi-blank answers (separated by ；/、/，/,) AND treats parenthetical synonyms
+ * such as "方法学（方法）；工具" as accepting either "方法学" or "方法".
+ */
+export function gradeFillBlankAnswer(typedRaw: string, referenceRaw: string): boolean {
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[\s，,、。.;；:："'“”‘’`\-—_()（）\[\]【】]/g, '');
+
+  const typed = norm(typedRaw);
+  if (!typed) return false;
+
+  const refLine = (referenceRaw.split('\n')[0] || referenceRaw)
+    .replace(/^(?:标准答案|答案|答)[：:]\s*/i, '')
+    .trim();
+  const refWithoutParens = refLine.replace(/[（(][^）)]*[）)]/g, '');
+  const refNorm = norm(refWithoutParens);
+
+  if (
+    refNorm &&
+    (typed === refNorm ||
+      (typed.length >= 2 && refNorm.includes(typed) && typed.length >= refNorm.length * 0.55))
+  ) {
+    return true;
+  }
+
+  // Split multi-blank items (e.g. "方法学（方法）；工具") and match each blank flexibly
+  const rawParts = refLine
+    .split(/[；;、，,/／]+/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+
+  if (rawParts.length >= 1) {
+    const allMatched = rawParts.every((part) => {
+      const variants: string[] = [];
+      const mainForm = norm(part.replace(/[（(][^）)]*[）)]/g, ''));
+      if (mainForm) variants.push(mainForm);
+      const parenMatches = part.matchAll(/[（(]([^）)]+)[）)]/g);
+      for (const m of parenMatches) {
+        for (const sub of m[1].split(/[或/、，,]+/)) {
+          const v = norm(sub);
+          if (v.length >= 1) variants.push(v);
+        }
+      }
+      return variants.some((v) => v.length >= 1 && typed.includes(v));
+    });
+    if (allMatched) return true;
+  }
+
+  return false;
+}
