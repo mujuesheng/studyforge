@@ -1965,7 +1965,8 @@
         "guideChapterId": "cn-syllabus-ch-2",
         "guideSectionId": "cn-syllabus-ch-2-sec-4",
         "guideBlockIndices": [
-          0
+          32,
+          35
         ],
         "guideHighlightTerms": [
           "电路交换",
@@ -2387,14 +2388,17 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-2",
         "guideBlockIndices": [
-          0
+          2,
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "CRC",
-          "模 2 除"
+          "模 2 除法",
+          "冗余码"
         ],
         "guideKeyword": "CRC",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.1 循环冗余检验 CRC"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.1 循环冗余检验 CRC（课件 P19~P30）"
       },
       "examMode": {
         "kind": "big",
@@ -2858,13 +2862,21 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
-          32
+          36,
+          37,
+          50,
+          51,
+          52,
+          57
         ],
         "guideHighlightTerms": [
-          "网络前缀"
+          "CIDR",
+          "子网",
+          "路由聚合",
+          "前缀"
         ],
-        "guideKeyword": "网络前缀",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分…"
+        "guideKeyword": "CIDR",
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       },
       "examMode": {
         "kind": "big",
@@ -7101,8 +7113,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "创建进程即建 PCB，撤销即回收 PCB",
-        "quickTrick": "口诀：进程是「资源分配」基本单位，线程是「CPU 独立调度」基本单位；同进程线程共享代码/数据/打开文件，独享线程栈、PC 与寄存器！",
-        "watchout": "【注意】同进程内线程切换不换地址空间（无需刷 TLB/页表），开销远小于进程切换！",
+        "quickTrick": "死记：PCB（进程控制块）是操作系统感知进程存在的唯一标志，随进程创建而生、撤销而灭。",
+        "watchout": "【注意】程序段和数据段可被共享，唯独 PCB 是每个进程独有且唯一标识其存在的核心数据结构！",
         "optionReasons": [
           {
             "letter": "A",
@@ -7183,8 +7195,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "阻塞态被唤醒后必须先回就绪队列排队，绝不能一步直达运行态",
-        "quickTrick": "口诀：进程是「资源分配」基本单位，线程是「CPU 独立调度」基本单位；同进程线程共享代码/数据/打开文件，独享线程栈、PC 与寄存器！",
-        "watchout": "【注意】同进程内线程切换不换地址空间（无需刷 TLB/页表），开销远小于进程切换！",
+        "quickTrick": "死记铁律：阻塞态只能先回就绪态（被唤醒），绝不能直接跳运行态；就绪态也不能直接变阻塞态。",
+        "watchout": "【注意】进程五状态图中，只有「运行态」才能主动请求资源或 I/O 而进入「阻塞态」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -7424,8 +7436,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "注意区分：硬件/共享变量叫临界资源，访问它的代码叫临界区",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "死记：临界区是进程中「访问临界资源的那段代码」，不是临界资源本身！",
+        "watchout": "【注意】概念陷阱高频扣分点：打印机、共享变量是「临界资源」，读写它们的那几行程序才是「临界区」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -7598,8 +7610,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "缓冲区满时生产者占着 mutex 睡在 P(empty) 上",
-        "quickTrick": "口诀：安全状态一定不死锁，不安全状态「可能」死锁（不等于已死锁！）；银行家算法每次找 Need ≤ Work 的进程，安全序列可以不唯一",
-        "watchout": "【注意】银行家算法属于「死锁避免」（不破坏四大必要条件），每次试探分配后必须再跑安全性检查！",
+        "quickTrick": "口诀：先 P(资源/empty/full) 再 P(mutex)；若先锁 mutex 再等资源，缓冲区满/空时持锁阻塞必然死锁！",
+        "watchout": "【注意】两个 V 操作（V(mutex) 与 V(full/empty)）顺序互换不会死锁，但两个 P 操作顺序绝对不能反！",
         "optionReasons": [
           {
             "letter": "A",
@@ -7705,8 +7717,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "作业 P10 原题：X(3-1)+1 ≤ 11 ⇒ 2X ≤ 10 ⇒ X_max = 5",
-        "quickTrick": "口诀：安全状态一定不死锁，不安全状态「可能」死锁（不等于已死锁！）；银行家算法每次找 Need ≤ Work 的进程，安全序列可以不唯一",
-        "watchout": "【注意】银行家算法属于「死锁避免」（不破坏四大必要条件），每次试探分配后必须再跑安全性检查！",
+        "quickTrick": "公式：N×(M-1) + 1 ≤ R，代入最大需求 M 与总资源 R 反求最大整数 N。",
+        "watchout": "【注意】反求最大进程数 N 时一定要向下取整（floor），多 1 个进程就可能刚好卡死！",
         "optionReasons": [
           {
             "letter": "A",
@@ -7866,8 +7878,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "按序递增申请绝不会出现“持大等小”的闭合回路",
-        "quickTrick": "口诀：安全状态一定不死锁，不安全状态「可能」死锁（不等于已死锁！）；银行家算法每次找 Need ≤ Work 的进程，安全序列可以不唯一",
-        "watchout": "【注意】银行家算法属于「死锁避免」（不破坏四大必要条件），每次试探分配后必须再跑安全性检查！",
+        "quickTrick": "死记：按资源编号递增申请（有序资源分配法）破坏的是死锁四大必要条件中的「循环等待」。",
+        "watchout": "【注意】四大预防对应速记：一次性分配破「占有并等待」、强行回收破「不剥夺」、按序编号破「循环等待」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8102,8 +8114,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "FF 按地址递增，BF 按容量从小到大，WF 按容量从大到小",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：首次适应（FF）按地址升序，最佳适应（BF）按容量升序（易留极小碎片），最坏适应（WF）按容量降序。",
+        "watchout": "【注意】综合性能最好、最省检索时间且低址留大块的是「首次适应（FF）」，不是名字好听的「最佳适应（BF）」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8184,8 +8196,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "分页按固定等大页框分，只有末页内部碎片",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：固定分区/分页产生内部碎片（块内浪费）；动态分区/分段产生外部碎片（块间太小无法分配，靠紧凑消除）。",
+        "watchout": "【注意】分页因页大小固定无外部碎片，仅最后一页有平均半页的内部碎片；分段则相反，无内部碎片但有外部碎片！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8284,8 +8296,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "作业 P24/P40 原题：0.98×(10+100) +",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "公式：串行查找下，命中耗时 t_TLB + t_mem，未命中耗时 t_TLB + 2×t_mem，按命中率加权求和（并行命中仅 t_mem）。",
+        "watchout": "【注意】审题第一眼看清「串行」还是「并行」、以及是「一级页表（未命中 2 次访存）」还是「多级页表」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8448,8 +8460,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "最近未访问且未被修改的干净页，无需写回磁盘代价最低",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：改进型 Clock 优先淘汰顺序 (0,0) → (0,1) → (1,0) → (1,1)（先找未访问未修改，尽量避免写回磁盘）。",
+        "watchout": "【注意】第一轮只找 (0,0) 且不清访问位 R；第二轮找 (0,1) 同时把扫过的页面 R 置 0；第三轮再找 (0,0)！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8512,15 +8524,15 @@
         "guideChapterId": "os-ch7-baodian-ch-4",
         "guideSectionId": "os-ch7-baodian-ch-4-sec-24",
         "guideBlockIndices": [
-          2
+          2,
+          4
         ],
         "guideHighlightTerms": [
-          "工作集",
           "抖动",
-          "作集",
-          "物理页"
+          "工作集",
+          "页框"
         ],
-        "guideKeyword": "工作集",
+        "guideKeyword": "抖动",
         "guideLabel": "分章宝典 · 第7章 内存… · 7.8 抖动与工作集"
       },
       "videoQuery": "王道操作系统 页面置换算法 OPT FIFO LRU Clock 改进型Clock 计算",
@@ -8693,8 +8705,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "习题课 Q6：三级间接需读 3 次索引块 + 1 次数据块 = 4 次",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "公式：单块索引项数 k = 块大小 ÷ 块号字节数；总盘块数 = 直接数 + k（一级）+ k²（二级）+ k³（三级），再乘块大小。",
+        "watchout": "【注意】换算单位别粗心：1 KB = 2^10 B，1 MB = 2^20 B，1 GB = 2^30 B，算完总盘块数别漏乘块大小！",
         "optionReasons": [
           {
             "letter": "A",
@@ -8780,8 +8792,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "轮询死等 → 中断每字节 1 次 → DMA 每块 1 次 → 通道每组块 1 次",
-        "quickTrick": "口诀：磁盘读写总时间 = 寻道时间 + 平均旋转延迟（半圈 = 1/(2r)）+ 传输时间；SSTF 最短寻道（会饥饿），SCAN 到头折返，C-SCAN 到头瞬移回起点",
-        "watchout": "【注意】寻道时间占比最大；减少寻道靠 SSTF/SCAN，减少旋转延迟靠扇区交替编号！",
+        "quickTrick": "口诀：CPU 干预由多到少：程序查询 > 中断驱动 > DMA > 通道（并行度与硬件成本正好相反）。",
+        "watchout": "【注意】程序查询/中断驱动以「字/字节」为单位交换数据；DMA 以「数据块」为单位；通道可直接执行通道程序管理多台设备！",
         "optionReasons": [
           {
             "letter": "A",
@@ -9201,8 +9213,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "4 × 8 × 2 = 64 核，IO DIE 不提供计算核心",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "死记：Kunpeng 920 采用 Chiplet 封装（2 个计算 DIE + IO DIE），每计算 DIE 含 8 个 CCL、每 CCL 含 4 个 Core，跨 DIE 呈 NUMA 架构。",
+        "watchout": "【注意】算核数口诀：1 个 CCL = 4 Core，1 个计算 DIE = 8 CCL = 32 Core，双计算 DIE 合计 64 Core！",
         "optionReasons": [
           {
             "letter": "A",
@@ -9284,8 +9296,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "L1 与 L2 为每个 Core 独享",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "死记：Kunpeng 920 中 L1/L2 为每核私有，L3 Cache 由所有 Core 共享并按 Slice（L3T/HHA）分布式组织。",
+        "watchout": "【注意】L1 分指令缓存（L1I）和数据缓存（L1D），L1/L2 均为单核独占，唯独 L3 全核共享！",
         "optionReasons": [
           {
             "letter": "A",
@@ -9447,8 +9459,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "x86 硬件保证 L-L、S-S、L-S，仅允许 store-load 乱序",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "死记：x86 强内存模型（TSO）仅允许「写后读（Store-Load）」乱序重排，其余 3 种（读读/读写/写写）严格保序。",
+        "watchout": "【注意】对比 ARM64 弱内存模型：ARM 四种读写组合都可能重排，因此多核无锁代码必须显式加 DMB 内存屏障！",
         "optionReasons": [
           {
             "letter": "A",
@@ -9526,8 +9538,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "防止 ARM 弱内存模型下先更新 fifo->in 后 memcpy 导致其他",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "口诀：单生产者单消费者 kfifo 入队必须先拷贝数据再更新写指针 in，中间插入写内存屏障 smp_wmb() 防 ARM 弱内存乱序。",
+        "watchout": "【注意】若没有 smp_wmb()，ARM 处理器可能把「更新 in 指针」重排到「写数据」之前，导致消费者读到脏数据！",
         "optionReasons": [
           {
             "letter": "A",
@@ -9868,20 +9880,20 @@
           "快表",
           "内存"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-29",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-5",
         "guideBlockIndices": [
-          2,
-          3,
-          4
+          4,
+          9
         ],
         "guideHighlightTerms": [
+          "多级页表",
           "TLB",
-          "EAT"
+          "快表"
         ],
-        "guideKeyword": "TLB",
-        "guideLabel": "分章宝典 · 第7章 内存… · 二、复习专用总结（考点+例题）"
+        "guideKeyword": "多级页表",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB 与多级…"
       },
       "formulaGuide": {
         "formula": "k = ceil((V - d) / m)  ；  串行 EAT = h×(t_TLB + t_mem) + (1 - h)×(t_TLB + (k + 1)×t_mem)",
@@ -10037,13 +10049,18 @@
         "guideSectionId": "os-full-ch-11-sec-4",
         "guideBlockIndices": [
           2,
-          3
+          3,
+          4,
+          5
         ],
         "guideHighlightTerms": [
-          "SSTF"
+          "FCFS",
+          "SSTF",
+          "SCAN",
+          "C-SCAN"
         ],
-        "guideKeyword": "SSTF",
-        "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图"
+        "guideKeyword": "FCFS",
+        "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图（课件 …"
       },
       "formulaGuide": {
         "formula": "每索引块表项数 K = floor(块大小 / 块号字节数)  ；  N_max = d + K + K² + K³  ；  L_max = N_max × B\n磁盘总寻道距离 = Σ |c_{i+1} - c_i|",
@@ -10485,8 +10502,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "截断二进制指数退避算法取 k = min(重传次数, 10) = 3",
-        "quickTrick": "死记：10 Mbit/s 以太网争用期 2τ = 51.2 μs，最短有效帧长 = 64 B (512 bit)，凡小于 64 B 的帧一律视为碰撞异常帧丢弃！",
-        "watchout": "【注意】速率升到 100 Mbit/s 时，若保持最短帧长 64 B 不变，最大网段长度必须缩减为原来的 1/10！",
+        "quickTrick": "公式：截断二进制指数退避第 n 次碰撞取 k = min(n, 10)，随机数 r ∈ {0, 1, ..., 2^k - 1}，退避 r × 2τ，连续 16 次失败丢帧报错。",
+        "watchout": "【注意】k 最大截断在 10（不是 16），连续冲突达 16 次才放弃重传并向上层报告错误！",
         "optionReasons": [
           {
             "letter": "A",
@@ -10648,8 +10665,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "172.20.15.88 落在私有网段 172.16.0.0/12（172.16~172.31）内",
-        "quickTrick": "口诀：IPv4 固定首部 20 B；分片时除最后一片外，每片纯数据长度必须是 8 B 的整数倍；片偏移 = 本片首字节号 ÷ 8；最后片 MF=0、其余 MF=1",
-        "watchout": "【注意】总长度字段单位 1 B、首部长度单位 4 B、片偏移单位 8 B（记口诀「1-4-8」绝不搞混）！",
+        "quickTrick": "死记三段 RFC 1918 私有 IP：10.0.0.0/8、172.16.0.0/12（172.16~172.31）、192.168.0.0/16，仅限内网使用不可在公网路由。",
+        "watchout": "【注意】172.32.x.x 和 192.169.x.x 不是私有地址！B 类私有段第二字节严格卡在 16~31！",
         "optionReasons": [
           {
             "letter": "A",
@@ -10726,8 +10743,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "普通路由器转发时只改写 TTL（减 1）与首部检验和",
-        "quickTrick": "口诀：路由器查转发表顺序——特定主机路由(/32) → 最长前缀匹配（前缀越长越具体越优先）→ 默认路由(0.0.0.0/0)；网络层提供无连接尽最大努力交付的数据报服务",
-        "watchout": null,
+        "quickTrick": "口诀：路由器交换结构——经内存受内存带宽限、经总线一次仅传一分组、经纵横交换网（Crossbar）可并行转发；输入队列可能发生队头阻塞（HOL）。",
+        "watchout": "【注意】队头阻塞（HOL）发生在输入端口队列：队首分组因目的输出口忙被卡住，挡住了后面去往空闲输出口的分组！",
         "optionReasons": [
           {
             "letter": "A",
@@ -12671,8 +12688,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "k=Min[重传次数,10]，r∈{0,1,...,2^k-1}，重传时延=r×2τ",
-        "quickTrick": "死记：10 Mbit/s 以太网争用期 2τ = 51.2 μs，最短有效帧长 = 64 B (512 bit)，凡小于 64 B 的帧一律视为碰撞异常帧丢弃！",
-        "watchout": "【注意】速率升到 100 Mbit/s 时，若保持最短帧长 64 B 不变，最大网段长度必须缩减为原来的 1/10！",
+        "quickTrick": "公式：第 n 次重传取 k = min(n, 10)，随机数 r 从 [0, 2^k - 1] 均匀选取（第 3 次碰撞 r ∈ {0..7}），退避时间 = r × 争用期 2τ。",
+        "watchout": "【注意】范围是从 0 开始到 2^k - 1，共 2^k 个整数，千万别写成 1 到 2^k！",
         "optionReasons": [
           {
             "letter": "A",
@@ -12763,8 +12780,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "Smax=1/(1+2a)，a=τ/T0",
-        "quickTrick": "死记：10 Mbit/s 以太网争用期 2τ = 51.2 μs，最短有效帧长 = 64 B (512 bit)，凡小于 64 B 的帧一律视为碰撞异常帧丢弃！",
-        "watchout": "【注意】速率升到 100 Mbit/s 时，若保持最短帧长 64 B 不变，最大网段长度必须缩减为原来的 1/10！",
+        "quickTrick": "公式：参数 a = τ / T0，以太网极限信道利用率 S_max = T0 / (T0 + τ) = 1 / (1 + a)（a 越小利用率越高）。",
+        "watchout": "【注意】要提高以太网利用率就要减小 a = τ/T0，即缩短网段长度（减小 τ）或增大帧长（增大 T0）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -12993,11 +13010,16 @@
         "guideChapterId": "cn-syllabus-ch-4",
         "guideSectionId": "cn-syllabus-ch-4-sec-9",
         "guideBlockIndices": [
-          15
+          2,
+          8
         ],
-        "guideHighlightTerms": [],
+        "guideHighlightTerms": [
+          "集线器",
+          "交换机",
+          "碰撞域"
+        ],
         "guideKeyword": "集线器",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学…"
+        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学习与 S…"
       },
       "videoQuery": "湖科大教书匠 以太网交换机 自学习算法 转发表 例题",
       "douyinQuery": "计算机网络 交换机自学习 怎么写",
@@ -13069,15 +13091,20 @@
           "交换",
           "个端口"
         ],
-        "guideDocId": "cn-syllabus",
-        "guideChapterId": "cn-syllabus-ch-4",
-        "guideSectionId": "cn-syllabus-ch-4-sec-9",
+        "guideDocId": "cn-ch3-baodian",
+        "guideChapterId": "cn-ch3-baodian-ch-3",
+        "guideSectionId": "cn-ch3-baodian-ch-3-sec-5",
         "guideBlockIndices": [
-          15
+          15,
+          16
         ],
-        "guideHighlightTerms": [],
+        "guideHighlightTerms": [
+          "交换机",
+          "总容量",
+          "带宽"
+        ],
         "guideKeyword": "交换机",
-        "guideLabel": "期末考纲精准精讲与押题 · 3.8 数据链路层扩展以太网：交换机、自学…"
+        "guideLabel": "分章宝典 · 第3章 数据… · 3.4 扩展的以太网"
       },
       "videoQuery": "湖科大教书匠 以太网交换机 自学习算法 转发表 例题",
       "douyinQuery": "计算机网络 交换机自学习 怎么写",
@@ -13085,8 +13112,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "交换机总容量=B×N（每端口独占带宽B）",
-        "quickTrick": "口诀：集线器(物理层)不隔碰撞域也不隔广播域；交换机(链路层)按端口隔碰撞域但不隔广播域，收帧「记源 MAC、查目的 MAC」；VLAN 隔广播域，STP 破环路！",
-        "watchout": "【注意】查交换表未命中目的 MAC 时，向除入端口外的所有端口泛洪；查到出口=入端口则直接丢弃！",
+        "quickTrick": "公式：交换机独享端口带宽——半双工总容量 = N×R/2，全双工总容量 = N×R（集线器始终共享总带宽 R）。",
+        "watchout": "【注意】审题看清给的是「半双工」还是「全双工」，经典 8 口 10M 交换机全双工总容量为 8×10 = 80 Mbit/s！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13254,8 +13281,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "VLAN划分方法：基于端口(最简单,不允许移动)",
-        "quickTrick": "口诀：集线器(物理层)不隔碰撞域也不隔广播域；交换机(链路层)按端口隔碰撞域但不隔广播域，收帧「记源 MAC、查目的 MAC」；VLAN 隔广播域，STP 破环路！",
-        "watchout": "【注意】查交换表未命中目的 MAC 时，向除入端口外的所有端口泛洪；查到出口=入端口则直接丢弃！",
+        "quickTrick": "口诀：基于端口划分 VLAN 简单但主机换口需重配；基于 MAC 地址划分支持主机物理移动而无需重配 VLAN。",
+        "watchout": "【注意】VLAN 在数据链路层把一个物理局域网划分为多个逻辑广播域，不同 VLAN 之间通信需经三层设备（路由器/三层交换机）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13335,8 +13362,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "802.1Q帧=标准以太网帧+4字节VLAN标记",
-        "quickTrick": "口诀：集线器(物理层)不隔碰撞域也不隔广播域；交换机(链路层)按端口隔碰撞域但不隔广播域，收帧「记源 MAC、查目的 MAC」；VLAN 隔广播域，STP 破环路！",
-        "watchout": "【注意】查交换表未命中目的 MAC 时，向除入端口外的所有端口泛洪；查到出口=入端口则直接丢弃！",
+        "quickTrick": "死记：IEEE 802.1Q 在源 MAC 与类型/长度字段之间插入 4 字节 VLAN 标记（含 12 位 VID），最大帧长扩至 1522 B。",
+        "watchout": "【注意】插入 4 字节标记后，原以太网帧的 FCS 校验序列必须重新计算；12 位 VID 最多支持 4094 个可用 VLAN（扣除全 0 和全 1）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13420,8 +13447,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "集线器：1碰撞域+1广播域（不隔离）",
-        "quickTrick": "死记：10 Mbit/s 以太网争用期 2τ = 51.2 μs，最短有效帧长 = 64 B (512 bit)，凡小于 64 B 的帧一律视为碰撞异常帧丢弃！",
-        "watchout": "【注意】速率升到 100 Mbit/s 时，若保持最短帧长 64 B 不变，最大网段长度必须缩减为原来的 1/10！",
+        "quickTrick": "口诀：集线器全口共 1 个碰撞域、1 个广播域；交换机每口独立碰撞域、共 1 个广播域；路由器既隔碰撞域又隔广播域。",
+        "watchout": "【注意】数碰撞域时，交换机接出去的每一个独立网段算 1 个，而集线器不管接多少口都只合算 1 个！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13507,8 +13534,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "10GE：万兆+只光纤+只全双工+不用CSMA/CD+帧格式不变",
-        "quickTrick": "死记：MAC 地址长 48 位（6 字节，前 3 字节 OUI 厂商号）；以太网 V2 帧有效数据段 46~1500 B（整帧 64~1518 B，不含 8 B 前导码）",
-        "watchout": null,
+        "quickTrick": "死记：10GE（10 吉比特以太网）只工作在全双工、彻底抛弃 CSMA/CD、仅支持光纤、保留 802.3 帧格式并可扩展至广域网。",
+        "watchout": "【注意】从 10GE 开始不再有争用期和最短帧长限制，实现了局域网与城域网/广域网帧格式的统一！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13673,8 +13700,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "交换机：每端口独立碰撞域+独占带宽+全双工无需CSMA/CD",
-        "quickTrick": "口诀：集线器(物理层)不隔碰撞域也不隔广播域；交换机(链路层)按端口隔碰撞域但不隔广播域，收帧「记源 MAC、查目的 MAC」；VLAN 隔广播域，STP 破环路！",
-        "watchout": "【注意】查交换表未命中目的 MAC 时，向除入端口外的所有端口泛洪；查到出口=入端口则直接丢弃！",
+        "quickTrick": "公式：多速率交换机按各端口速率求和（全双工 Σ Ni×Ri，半双工折半），与集线器共享总线本质不同。",
+        "watchout": "【注意】集线器不管有多少端口、速率标多少，所有主机合起来永远只共享单个带宽 R！",
         "optionReasons": [
           {
             "letter": "A",
@@ -13837,8 +13864,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "虚电路是逻辑连接，分组沿这条逻辑连接按存储转发方式传送。",
-        "quickTrick": "口诀：路由器查转发表顺序——特定主机路由(/32) → 最长前缀匹配（前缀越长越具体越优先）→ 默认路由(0.0.0.0/0)；网络层提供无连接尽最大努力交付的数据报服务",
-        "watchout": null,
+        "quickTrick": "口诀：虚电路面向连接、建链时一次性选路、按序交付且节点故障断链；IP 数据报无连接、逐包独立选路、尽最大努力交付。",
+        "watchout": "【注意】互联网网络层采用「无连接数据报服务」，把复杂可靠性留给端主机的 TCP，从而简化核心路由器！",
         "optionReasons": [
           {
             "letter": "A",
@@ -14107,8 +14134,8 @@
             "reason": "D 类首字节范围 224~239（前四位 1110），专用于 IP 多播"
           }
         ],
-        "quickTrick": "口诀：块大小 = 2^(32-n)，可用主机数 = 2^(32-n) - 2；VLSM 按需求从大到小切；路由聚合找最长公共二进制前缀；私有段记 10/8、172.16~31/12、192.168/16",
-        "watchout": "【注意】A类 1~126、B类 128~191、C类 192~223、D类 224~239（多播），127.x.x.x 为本地环回地址！"
+        "quickTrick": "死记首字节：A 类 1~126（0 开头），B 类 128~191（10 开头），C 类 192~223（110 开头），D 类 224~239（多播）。",
+        "watchout": "【注意】127.x.x.x 是本地环回测试地址，不属于可指派的 A 类公网地址！"
       }
     },
     {
@@ -14168,8 +14195,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "A 类地址 net-id 占 1 字节（首位固定为 0），host-id 占 3 字节。",
-        "quickTrick": "口诀：块大小 = 2^(32-n)，可用主机数 = 2^(32-n) - 2；VLSM 按需求从大到小切；路由聚合找最长公共二进制前缀；私有段记 10/8、172.16~31/12、192.168/16",
-        "watchout": "【注意】A类 1~126、B类 128~191、C类 192~223、D类 224~239（多播），127.x.x.x 为本地环回地址！",
+        "quickTrick": "死记：分类 IPv4 中 A 类网络号占 1 字节（8 位），B 类占 2 字节（16 位），C 类占 3 字节（24 位）。",
+        "watchout": "【注意】类别前缀位数包含在网络号内：A 类固定前 1 位 0、B 类前 2 位 10、C 类前 3 位 110！",
         "optionReasons": [
           {
             "letter": "A",
@@ -14521,14 +14548,18 @@
         "guideSectionId": "cn-syllabus-ch-5-sec-3",
         "guideBlockIndices": [
           77,
-          78
+          78,
+          79,
+          80
         ],
         "guideHighlightTerms": [
           "IP 地址",
-          "特点"
+          "接口",
+          "路由器",
+          "网络前缀"
         ],
         "guideKeyword": "IP 地址",
-        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分…"
+        "guideLabel": "期末考纲精准精讲与押题 · 4.2 网际协议 IPv4 与地址编址（分类与 C…"
       },
       "videoQuery": "湖科大教书匠 CIDR 子网划分 VLSM 变长子网 路由聚合 计算例题",
       "douyinQuery": "计算机网络 子网划分 CIDR 路由聚合",
@@ -14536,8 +14567,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "该项说法错误（符合题干“选错”要求）：IP 地址必须与所连的网络前缀一致，不能任意分配。",
-        "quickTrick": "口诀：块大小 = 2^(32-n)，可用主机数 = 2^(32-n) - 2；VLSM 按需求从大到小切；路由聚合找最长公共二进制前缀；私有段记 10/8、172.16~31/12、192.168/16",
-        "watchout": "【注意】A类 1~126、B类 128~191、C类 192~223、D类 224~239（多播），127.x.x.x 为本地环回地址！",
+        "quickTrick": "口诀：IP 标识的是「接口」而非主机本身；路由器每个接口必属不同网络；集线器/交换机互连的局域网共享同一网络号。",
+        "watchout": "【注意】因此一台多网卡主机拥有多个 IP，一台路由器至少拥有 2 个不同网络前缀的 IP！",
         "optionReasons": [
           {
             "letter": "A",
@@ -14941,8 +14972,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "TTL 指示数据报在网络中可通过的路由器数最大值，每经一个路由器减 1，为 0 丢弃。",
-        "quickTrick": "口诀：IPv4 固定首部 20 B；分片时除最后一片外，每片纯数据长度必须是 8 B 的整数倍；片偏移 = 本片首字节号 ÷ 8；最后片 MF=0、其余 MF=1",
-        "watchout": "【注意】总长度字段单位 1 B、首部长度单位 4 B、片偏移单位 8 B（记口诀「1-4-8」绝不搞混）！",
+        "quickTrick": "死记：IPv4 首部 TTL 防止分组在路由环路中无限兜圈；每经过 1 台路由器减 1，减为 0 时丢弃并向源主机发 ICMP 超时报文。",
+        "watchout": "【注意】TTL 单位现在是「跳数（路由器个数）」而非秒数；traceroute 正是利用递增 TTL 探测沿途路由器！",
         "optionReasons": [
           {
             "letter": "A",
@@ -15019,8 +15050,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "首部检验和只检验首部，不检验数据部分，且不采用 CRC，采用简单计算方法。",
-        "quickTrick": "口诀：IPv4 固定首部 20 B；分片时除最后一片外，每片纯数据长度必须是 8 B 的整数倍；片偏移 = 本片首字节号 ÷ 8；最后片 MF=0、其余 MF=1",
-        "watchout": "【注意】总长度字段单位 1 B、首部长度单位 4 B、片偏移单位 8 B（记口诀「1-4-8」绝不搞混）！",
+        "quickTrick": "死记：IPv4 首部检验和「只检验首部、不检验数据部分」，且因每跳 TTL 递减，每经一台路由器都必须重新计算。",
+        "watchout": "【注意】IPv6 为了提高路由器转发效率，直接彻底取消了首部检验和字段！",
         "optionReasons": [
           {
             "letter": "A",
@@ -15103,8 +15134,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "选择前缀最长的作为匹配前缀（路由最具体）",
-        "quickTrick": "口诀：块大小 = 2^(32-n)，可用主机数 = 2^(32-n) - 2；VLSM 按需求从大到小切；路由聚合找最长公共二进制前缀；私有段记 10/8、172.16~31/12、192.168/16",
-        "watchout": "【注意】A类 1~126、B类 128~191、C类 192~223、D类 224~239（多播），127.x.x.x 为本地环回地址！",
+        "quickTrick": "口诀：CIDR 查转发表命中多条路由时，遵循「最长前缀匹配」原则——掩码越长（前缀越长）越具体、优先级越高！",
+        "watchout": "【注意】默认路由 0.0.0.0/0 前缀长度为 0，永远是最后兜底的最低优先级匹配项！",
         "optionReasons": [
           {
             "letter": "A",
@@ -15602,8 +15633,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "IPv6 基本首部固定 40 字节，只有 8 个字段。",
-        "quickTrick": "口诀：IPv4 固定首部 20 B；分片时除最后一片外，每片纯数据长度必须是 8 B 的整数倍；片偏移 = 本片首字节号 ÷ 8；最后片 MF=0、其余 MF=1",
-        "watchout": "【注意】总长度字段单位 1 B、首部长度单位 4 B、片偏移单位 8 B（记口诀「1-4-8」绝不搞混）！",
+        "quickTrick": "死记：IPv6 基本首部固定 40 字节（128 位地址、无首部检验和、路由器不再分片、用跳数限制替代 TTL）。",
+        "watchout": "【注意】IPv6 取消了 IPv4 的首部长度字段与分片字段，只在源主机借助路径 MTU 发现进行分片！",
         "optionReasons": [
           {
             "letter": "A",
@@ -15680,8 +15711,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "过渡策略为双协议栈和隧道技术，遵循逐步演进、向后兼容。",
-        "quickTrick": "口诀：IPv4 固定首部 20 B；分片时除最后一片外，每片纯数据长度必须是 8 B 的整数倍；片偏移 = 本片首字节号 ÷ 8；最后片 MF=0、其余 MF=1",
-        "watchout": "【注意】总长度字段单位 1 B、首部长度单位 4 B、片偏移单位 8 B（记口诀「1-4-8」绝不搞混）！",
+        "quickTrick": "死记两种 IPv4→IPv6 过渡技术：双协议栈（主机/路由器同时跑 v4 和 v6）与隧道技术（把 IPv6 封装在 IPv4 数据报中穿越 v4 网络）。",
+        "watchout": "【注意】隧道技术中，穿越 IPv4 海洋时外层 IPv4 首部的协议字段置为 41（代表载荷是 IPv6 数据报）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -16089,8 +16120,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "转发属于数据层面（硬件、局部、快）；路由选择属于控制层面（软件、全局、慢）。",
-        "quickTrick": "口诀：RIP 距离向量(UDP 520，最大跳数 15、16 不可达，坏消息传得慢)；OSPF 链路状态(直接装 IP，洪泛+Dijkstra，无环收敛快)；BGP 路径向量(TCP 179，跨 AS 选路)",
-        "watchout": "【注意】RIP 只和相邻路由器交换全表；OSPF 向全自治系统洪泛仅与自己相邻的链路状态！",
+        "quickTrick": "口诀：转发是数据平面本地硬件动作（按转发表把分组从入端口送出端口）；路由选择是控制平面全网软件协作（运行路由协议生成路由表）。",
+        "watchout": "【注意】速记时间尺度：转发是纳秒级局部查表，路由选择是秒级全局拓扑计算！",
         "optionReasons": [
           {
             "letter": "A",
@@ -16497,8 +16528,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "把入标记更换为出标记，称标签对换",
-        "quickTrick": "口诀：NAT/NAPT 在出口路由器把内网专用 IP（+端口）映射为全球公网 IP，解决 IPv4 短缺；IGMP 管本网段多播组成员；SDN 分离控制平面与数据平面",
-        "watchout": null,
+        "quickTrick": "口诀：MPLS 位于 2.5 层，入口打定长标签，核心 LSR 仅查标签转发表进行「标签对换」高速转发（不查 IP 路由表），出口弹出标签。",
+        "watchout": "【注意】MPLS 核心思想是「边缘路由、核心交换」——免去了核心路由器耗时的最长前缀匹配！",
         "optionReasons": [
           {
             "letter": "A",
@@ -16826,8 +16857,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "熔知端口（全球通用端口）范围 0~1023，由 IANA 负责分配。",
-        "quickTrick": "口诀：UDP 首部仅 8 字节（无连接、面向报文、无拥塞控制，适合 DNS/音视频）；12 字节伪首部仅在算检验和时临时拼上，不向下交付也不真发送！",
-        "watchout": "【注意】熟知端口 0~1023：HTTP 80、HTTPS 443、DNS 53、FTP 21/20、SMTP 25、POP3 110、TELNET 23！",
+        "quickTrick": "死记 16 位端口（0~65535）：熟知端口 0~1023、登记端口 1024~49151、客户端短暂端口 49152~65535。",
+        "watchout": "【注意】熟知端口常考速背：HTTP 80、HTTPS 443、DNS 53、FTP 21/20、SMTP 25、SSH 22！",
         "optionReasons": [
           {
             "letter": "A",
@@ -16908,8 +16939,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "套接字 socket = (IP地址 : 端口号)，是 TCP 连接的端点。",
-        "quickTrick": "口诀：TCP 面向字节流、固定首部 20 B；确认号 ack = N 表示「序号 ≤ N-1 的字节已全部正确收到，期望下一个字节是 N」",
-        "watchout": null,
+        "quickTrick": "死记：TCP 连接的端点不是主机也不是端口，而是「套接字 Socket = (IP 地址 : 端口号)」，一条连接由四元组唯一确定。",
+        "watchout": "【注意】同一服务器端口（如 80）可同时与成千上万个客户端建立连接，因为客户端 (IP:Port) 不同导致四元组不同！",
         "optionReasons": [
           {
             "letter": "A",
@@ -17313,8 +17344,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "SYN=1, ACK=0 表示连接请求报文段。",
-        "quickTrick": "口诀：TCP 面向字节流、固定首部 20 B；确认号 ack = N 表示「序号 ≤ N-1 的字节已全部正确收到，期望下一个字节是 N」",
-        "watchout": null,
+        "quickTrick": "死记：TCP 三次握手标志位——第 1 次 SYN=1, ACK=0；第 2 次 SYN=1, ACK=1；第 3 次 SYN=0, ACK=1。",
+        "watchout": "【注意】前两次握手（SYN=1）不能携带应用数据但消耗 1 个序号；第 3 次握手（SYN=0）可以携带数据，不带数据则不消耗序号！",
         "optionReasons": [
           {
             "letter": "A",
@@ -17732,8 +17763,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "发送窗口 = Min(rwnd, cwnd)，取二者中较小的。",
-        "quickTrick": "口诀：TCP 面向字节流、固定首部 20 B；确认号 ack = N 表示「序号 ≤ N-1 的字节已全部正确收到，期望下一个字节是 N」",
-        "watchout": null,
+        "quickTrick": "公式：TCP 发送方真正的有效发送窗口 swnd = min(rwnd, cwnd)（同时受接收方流量控制与网络拥塞控制制约）。",
+        "watchout": "【注意】其中 rwnd 由接收方在 TCP 首部窗口字段通告，cwnd 由发送方根据网络拥塞程度动态维护！",
         "optionReasons": [
           {
             "letter": "A",
@@ -18246,8 +18277,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "流量控制是端到端的（揥收方限制发送方），拥塞控制是全局的（网络拥塞限制）。",
-        "quickTrick": "口诀：慢开始每轮 ×2 撞 ssthresh 转拥塞避免(+1/RTT，绝不越界翻倍)；超时 Timeout ⇒ 新阈值=cwnd/2、cwnd 归 1；3 个冗余 ACK 快恢复 ⇒ 新阈值=cwnd/2、cwnd 直接减半不归 1！",
-        "watchout": "【注意】超时必归 1，3-ACK 快恢复不归 1——期末 12 分画图大题头号区分点！",
+        "quickTrick": "口诀：流量控制是端到端点对点防接收方缓存溢出（靠 rwnd）；拥塞控制是全局过程防网络路由器过载丢包（靠 cwnd）。",
+        "watchout": "【注意】速辨关键词：「点对点/接收方来不及收」= 流量控制；「全网/多主机抢链路/路由器丢包」= 拥塞控制！",
         "optionReasons": [
           {
             "letter": "A",
@@ -18331,8 +18362,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "RTO = RTTS + 4 * RTTD（RFC 6298）。",
-        "quickTrick": "口诀：停等利用率 U = Td / (Td + RTT)；GBN(后退 N)采用累积确认，发窗 ≤ 2ⁿ - 1、收窗 = 1；SR(选择重传)逐个确认，发窗 = 收窗 ≤ 2^(n-1)",
-        "watchout": null,
+        "quickTrick": "公式：TCP 超时重传时间 RTO = RTTs + 4×RTTd（RTTs 为加权平均往返时间，RTTd 为偏差加权平均）。",
+        "watchout": "【注意】Karn 算法铁律：重传报文段的往返时间不参与 RTTs 采样，且每重传一次 RTO 翻倍（指数退避）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -19261,14 +19292,16 @@
         "guideChapterId": "se-baodian-1-ch-2",
         "guideSectionId": "se-baodian-1-ch-2-sec-14",
         "guideBlockIndices": [
-          0,
-          1
+          2,
+          4
         ],
         "guideHighlightTerms": [
-          "瀑布模型"
+          "瀑布模型",
+          "阶段",
+          "评审"
         ],
         "guideKeyword": "瀑布模型",
-        "guideLabel": "分章宝典1 · SE1-S… · 3.2 瀑布模型（Waterfall Mo…"
+        "guideLabel": "分章宝典1 · SE1-S… · 3.2 瀑布模型（Waterfall Model）"
       },
       "videoQuery": "软件工程 瀑布模型特点 例题精讲",
       "douyinQuery": "软件工程 瀑布模型特点",
@@ -21347,8 +21380,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "综合考点：Scrum活动辨析(计划≠评审) + 站会不解决问题 +",
-        "quickTrick": "口诀：DevOps 打通开发(Dev)与运维(Ops)文化墙；CI（持续集成频繁编译单测）→ CD（持续交付/部署自动化发布流水线）",
-        "watchout": null,
+        "quickTrick": "口诀：Scrum 三角色（PO 管产品待办优先级、SM 扫障碍保流程、团队自组织交付），固定 1~4 周 Sprint 冲刺，迭代计划会挑用户故事入冲刺待办。",
+        "watchout": "【注意】Scrum Master（SM）是流程教练与障碍清除者，不是传统意义上发号施令的「项目经理」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -21413,17 +21446,16 @@
         "guideChapterId": "se-baodian-3-ch-2",
         "guideSectionId": "se-baodian-3-ch-2-sec-19",
         "guideBlockIndices": [
+          0,
           2
         ],
         "guideHighlightTerms": [
-          "响应时间",
-          "操作响"
+          "非功能性需求",
+          "质量需求",
+          "响应时间"
         ],
-        "guideKeyword": "响应时间",
-        "guideLabel": "分章宝典3 · SE4-S… · 3.3 导出非功能性需求",
-        "guideTableRowIndices": [
-          1
-        ]
+        "guideKeyword": "非功能性需求",
+        "guideLabel": "分章宝典3 · SE4-S… · 3.3 导出非功能性需求"
       },
       "videoQuery": "软件工程 软件需求的类别 例题精讲",
       "douyinQuery": "软件工程 软件需求的类别",
@@ -21518,8 +21550,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "需求6大特点：隐式性/隐晦性/多源性/易变性/领域相关性/价值不均性",
-        "quickTrick": "口诀：软件需求三分类——功能性需求（系统做什么）、非功能性需求（性能/安全/可靠性等质量属性）、设计约束（必须用某技术/法规限制）",
-        "watchout": null,
+        "quickTrick": "口诀：软件需求具有多源冲突性（多利益相关方诉求矛盾）、模糊性、易变性与层次性，需经协商权衡消除冲突。",
+        "watchout": "【注意】需求变更不可避免，不能指望一次性冻结完美需求，而应通过受控的需求变更管理流程应对！",
         "optionReasons": [
           {
             "letter": "A",
@@ -21601,8 +21633,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "8大质量要求：有价值/正确/完整/无二义/可行/一致/可追踪/可验证",
-        "quickTrick": "口诀：软件需求三分类——功能性需求（系统做什么）、非功能性需求（性能/安全/可靠性等质量属性）、设计约束（必须用某技术/法规限制）",
-        "watchout": null,
+        "quickTrick": "口诀：高质量需求规约须满足无歧义（唯一解释）、完整、一致、可验证（可测试）与可追踪。",
+        "watchout": "【注意】「系统响应要快」「界面要美观」属于模糊不可验证需求，必须量化为「响应时间 < 1s」才合格！",
         "optionReasons": [
           {
             "letter": "A",
@@ -21935,8 +21967,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "利益相关方4类：用户(人)/客户(组织)/系统(设备系统)/开发者(人)",
-        "quickTrick": "口诀：软件需求三分类——功能性需求（系统做什么）、非功能性需求（性能/安全/可靠性等质量属性）、设计约束（必须用某技术/法规限制）",
-        "watchout": null,
+        "quickTrick": "口诀：利益相关方不仅含最终用户与客户，还包括开发者、测试/运维、监管机构以及与系统交互的外部软硬件系统。",
+        "watchout": "【注意】别把利益相关方狭隘地等同于「花钱买单的客户」或「直接操作屏幕的最终用户」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -22187,8 +22219,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "执行者=系统外实体+人/系统/设备+是类不是实例",
-        "quickTrick": "口诀：«include» 必经公共子步骤（主用例 ⇢ 指向子用例）；«extend» 可选/异常补丁（扩展用例 ⇢ 反向指回主用例！），Actor 永远画在系统边界框外！",
-        "watchout": "【注意】«extend» 箭头方向是 90% 同学考场画反的头号扣分点——记住「补丁反向指主」！",
+        "quickTrick": "死记：执行者（Actor）是位于系统边界之外的人、外部系统或硬件设备，代表一类角色而非具体个人实例。",
+        "watchout": "【注意】考场避坑：执行者既可以是外部系统/传感器，也永远画在系统边界框之外，且表示「类/角色」而不是「张三/李四」实例！",
         "optionReasons": [
           {
             "letter": "A",
@@ -22273,8 +22305,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "UML四视点：用例(用例图)/结构(类图)/行为(活动图)/部署(部署图)",
-        "quickTrick": "口诀：«include» 必经公共子步骤（主用例 ⇢ 指向子用例）；«extend» 可选/异常补丁（扩展用例 ⇢ 反向指回主用例！），Actor 永远画在系统边界框外！",
-        "watchout": "【注意】«extend» 箭头方向是 90% 同学考场画反的头号扣分点——记住「补丁反向指主」！",
+        "quickTrick": "口诀：UML 多视点建模——用例图属「用例/功能视点」（刻画外部可见功能），类图属逻辑视点，部署图属物理视点。",
+        "watchout": "【注意】4+1 视图中，「用例视图（场景）」居于中心，用于驱动并验证其余 4 个架构视图的一致性！",
         "optionReasons": [
           {
             "letter": "A",
@@ -22442,8 +22474,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "事件流=主事件流(正常)+备选事件流(失败/分支/扩展)",
-        "quickTrick": "口诀：«include» 必经公共子步骤（主用例 ⇢ 指向子用例）；«extend» 可选/异常补丁（扩展用例 ⇢ 反向指回主用例！），Actor 永远画在系统边界框外！",
-        "watchout": "【注意】«extend» 箭头方向是 90% 同学考场画反的头号扣分点——记住「补丁反向指主」！",
+        "quickTrick": "口诀：用例规约中「主事件流」写正常成功路径，「备选/扩展事件流」写合法分支或异常处理，配合前置/后置条件完整描述行为。",
+        "watchout": "【注意】用例图只画椭圆和连线，真正详细的交互步骤和异常分支都写在「用例规约」文本里！",
         "optionReasons": [
           {
             "letter": "A",
@@ -22526,8 +22558,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "现场观摩+软件原型+多视角导出+用例图(用例视点)",
-        "quickTrick": "口诀：«include» 必经公共子步骤（主用例 ⇢ 指向子用例）；«extend» 可选/异常补丁（扩展用例 ⇢ 反向指回主用例！），Actor 永远画在系统边界框外！",
-        "watchout": "【注意】«extend» 箭头方向是 90% 同学考场画反的头号扣分点——记住「补丁反向指主」！",
+        "quickTrick": "口诀：常用需求获取技术——访谈/现场观察摸清现状、原型法让用户直观反馈、用例/场景分析从各方视角导出需求。",
+        "watchout": "【注意】当用户自己也说不清想要什么时，「原型法」是澄清模糊需求最有效的获取手段！",
         "optionReasons": [
           {
             "letter": "A",
@@ -23524,8 +23556,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "边界类处于系统边界，与系统外的执行者交互，如 UI 界面类、外部接口类。",
-        "quickTrick": "口诀：类图六关系耦合强→弱：继承(实线空三角) > 实现(虚线空三角) > 组合(实心菱◆同生共死) > 聚合(空心菱◇可独立存在) > 关联(实线) > 依赖(虚线箭头)；菱形永远画在整体端！",
-        "watchout": "【注意】分析类三剑客：边界类（接人机/外部接口）、控制类（协调业务逻辑）、实体类（持久化核心数据）！",
+        "quickTrick": "口诀：分析类三类型（BCE）——边界类（Boundary）处系统边界与 Actor 交互；控制类（Control）协调业务流程；实体类（Entity）存持久化业务数据。",
+        "watchout": "【注意】边界类与实体类通常不直接耦合，由控制类在中间协调业务流转！",
         "optionReasons": [
           {
             "letter": "A",
@@ -23607,8 +23639,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "谁拥有数据，谁就拥有对数据处理的职责。",
-        "quickTrick": "口诀：类图六关系耦合强→弱：继承(实线空三角) > 实现(虚线空三角) > 组合(实心菱◆同生共死) > 聚合(空心菱◇可独立存在) > 关联(实线) > 依赖(虚线箭头)；菱形永远画在整体端！",
-        "watchout": "【注意】分析类三剑客：边界类（接人机/外部接口）、控制类（协调业务逻辑）、实体类（持久化核心数据）！",
+        "quickTrick": "口诀：发现分析类黄金原则——职责单一 + BCE 映射（Actor 与用例交互处找边界类、用例核心调度找控制类、领域核心名词找实体类）。",
+        "watchout": "【注意】并非用例规约中出现的每一个名词都是实体类，必须剔除系统外部实体、属性型名词和冗余同义词！",
         "optionReasons": [
           {
             "letter": "A",
@@ -24596,8 +24628,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "分析类重概念、不考虑实现；设计类重落地、需考虑设计约束。",
-        "quickTrick": "口诀：类图六关系耦合强→弱：继承(实线空三角) > 实现(虚线空三角) > 组合(实心菱◆同生共死) > 聚合(空心菱◇可独立存在) > 关联(实线) > 依赖(虚线箭头)；菱形永远画在整体端！",
-        "watchout": "【注意】分析类三剑客：边界类（接人机/外部接口）、控制类（协调业务逻辑）、实体类（持久化核心数据）！",
+        "quickTrick": "口诀：分析类聚焦业务概念、与编程语言/框架无关；设计类面向实现，补全数据类型、方法签名、可见性与技术细节。",
+        "watchout": "【注意】分析阶段严禁过早陷入数据库表结构、集合框架或具体语言语法，设计阶段才细化为可编码设计类！",
         "optionReasons": [
           {
             "letter": "A",
@@ -24848,8 +24880,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "体系结构从宏观、抽象角度刻画系统的构成元素及逻辑关联。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：软件体系结构从「高层抽象/宏观结构」刻画系统组成元素（模块/连接件）及其相互关系与演化约束。",
+        "watchout": "【注意】体系结构关注宏观骨架与关键质量属性（性能/可用/可扩展），不深入单个函数内部算法细节！",
         "optionReasons": [
           {
             "letter": "A",
@@ -24932,8 +24964,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "体系结构由模块（Component）、连接件（Connector）、约束（Constraint）三类元素组成。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "死记：软件体系结构三大组成元素 = 模块/构件（Component）+ 连接件（Connector）+ 配置/约束（Configuration）。",
+        "watchout": "【注意】其中构件负责计算与状态存储，连接件专门刻画构件之间的交互协议与通信规则！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25013,8 +25045,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "子系统（最粗，对系统最高层分解）> 构件（可重用，有接口）> 设计类（最细，构件的组成单元）。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：软件模块按粒度从粗到细分为三级：子系统 → 构件/组件（或包）→ 类/基础模块。",
+        "watchout": "【注意】体系结构设计主要在较粗粒度的「子系统 / 构件」层级开展划分，而非直接写底层类！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25079,11 +25111,13 @@
         "guideChapterId": "se-baodian-5-ch-2",
         "guideSectionId": "se-baodian-5-ch-2-sec-4",
         "guideBlockIndices": [
-          12,
-          13
+          13,
+          14
         ],
         "guideHighlightTerms": [
-          "交互"
+          "交互",
+          "连接件",
+          "模块"
         ],
         "guideKeyword": "交互",
         "guideLabel": "分章宝典5 · SE8-S… · 1.3 软件体系结构的组成元素"
@@ -25094,8 +25128,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "该项说法错误（符合题干“选错”要求）：数据库查询不是模块间的交互方式，典型交互方式包括消息传递、事件通知/广播、过程调用、RPC、主题订阅。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：连接件描述模块间 5 种典型交互方式——过程/本地调用、远程调用（RPC）、消息/事件通信、数据流管道与共享数据访问。",
+        "watchout": "【注意】不同交互方式耦合度不同：过程调用耦合紧，消息/事件通信松耦合最利于扩展！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25179,8 +25213,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "逻辑视图描述系统的逻辑结构，即模块元素及交互关系，常用包图、类图表示。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：体系结构「逻辑视图」用包图/类图描述系统的静态逻辑模块划分及模块间依赖交互关系。",
+        "watchout": "【注意】区分视图：静态模块划分看「逻辑视图」，并发进程/线程调度看「进程视图」，硬件节点部署看「物理视图」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25265,8 +25299,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "物理视图描述模块的物理部署及连接交互，以部署图表示。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：体系结构「物理视图」用 UML 部署图描述软件模块到硬件节点（服务器/终端）的物理部署映射及网络通信连接。",
+        "watchout": "【注意】物理视图主要面向系统工程师与运维，用来分析系统的可用性、吞吐量、容错与网络瓶颈！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25598,8 +25632,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "消息总线通过订阅/发布机制接入，发送方把消息发到总线，订阅方接收。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：消息总线风格中各模块通过「发布/订阅（Pub/Sub）」机制接入总线，发送方与接收方彼此未知，实现高度松耦合。",
+        "watchout": "【注意】增删订阅者无需改动发布者代码，极适合事件驱动和异步解耦系统，但调试追踪链路较难！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25682,8 +25716,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "SOA 中服务需向注册中心注册，请求方通过服务名向注册中心查询，再访问服务提供方。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：SOA 面向服务架构三角模型——服务提供者向注册中心「发布」，服务请求方先向注册中心「查找/发现」，再直接「绑定」调用。",
+        "watchout": "【注意】注册中心只负责目录发布与发现，真正的业务数据调用是请求方与提供方之间直接绑定通信！",
         "optionReasons": [
           {
             "letter": "A",
@@ -25747,12 +25781,14 @@
         "guideChapterId": "se-baodian-5-ch-2",
         "guideSectionId": "se-baodian-5-ch-2-sec-8",
         "guideBlockIndices": [
-          0,
-          1
+          6,
+          7,
+          8
         ],
         "guideHighlightTerms": [
           "管道",
-          "过滤器"
+          "过滤器",
+          "交互"
         ],
         "guideKeyword": "管道",
         "guideLabel": "分章宝典5 · SE8-S… · 2.3 管道与过滤器风格"
@@ -25848,8 +25884,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "上层按「系统职责」分解，下层按「业务功能域」分解",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：初步体系结构设计核心思想是「正交分解（关注点分离）」，将相对独立的功能/质量关注点拆解到互不纠缠的子系统中。",
+        "watchout": "【注意】正交分解的目标是把复杂大系统拆成高内聚、低耦合、可独立演化的子系统！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26015,8 +26051,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "文档第5~8 节分别是逻辑视点、部署视点、开发视点、运行视点的体系结构设计。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "口诀：软件体系结构设计文档核心章节按多视点（逻辑、进程/运行、开发/实现、物理部署四视点）及关键设计决策展开刻画。",
+        "watchout": "【注意】体系结构文档不仅要画图，更要记录「为什么选择该架构风格/技术栈」的权衡理由（设计决策）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26099,8 +26135,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "人机交互（通过界面与用户交互）和接口访问（通过软件接口与其它软件交互）。",
-        "quickTrick": "口诀：分层架构逐层解耦；管道-过滤器适合流式数据变换；黑板适合 AI/非确定性协同求解；MVC 分离模型(M)/视图(V)/控制器(C)；微服务独立部署但分布式运维复杂",
-        "watchout": null,
+        "quickTrick": "死记：计算机软件与外界仅有两种交互通道——面向人的「用户界面（UI）」与面向其他软硬件系统的「外部系统接口」。",
+        "watchout": "【注意】设计外部交互时不要只盯着图形界面 UI，别忘了给硬件设备或第三方服务留出规范的外部系统接口！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26184,8 +26220,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "静态元素与软件运行状态无关，没有变化，如文本、图标、图形、图像。",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：静态界面元素与运行状态无关、固定不变（如标题、静态文本标签、分隔线），起说明与视觉布局引导作用。",
+        "watchout": "【注意】区分三类界面元素：固定不变=静态元素，只读随数据变=状态/输出元素，可点击/输入=交互/命令元素！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26268,8 +26304,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "动态元素是输出类，与软件运行状态和业务相关，不允许用户修改。",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：状态/输出元素随程序运行状态与业务数据动态变化，但用户只读不可直接修改（区别于可编辑的数据输入元素）。",
+        "watchout": "【注意】如进度条、实时在线人数、订单状态徽章均属典型的状态/展示元素！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26349,8 +26385,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "命令元素对应类方法，如 OK()、Cancel()、SetProperty()。",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：用类建模界面元素时，命令元素（按钮/菜单）对应类的「操作/方法」，数据与状态元素对应类的「属性」。",
+        "watchout": "【注意】界面类在 BCE 分析模型中属于典型的「边界类（Boundary）」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26412,13 +26448,18 @@
         ],
         "guideDocId": "se-baodian-5",
         "guideChapterId": "se-baodian-5-ch-2",
-        "guideSectionId": "se-baodian-5-ch-2-sec-7",
+        "guideSectionId": "se-baodian-5-ch-2-sec-27",
         "guideBlockIndices": [
-          1
+          1,
+          2
         ],
-        "guideHighlightTerms": [],
+        "guideHighlightTerms": [
+          "反应性",
+          "进度",
+          "界面设计原则"
+        ],
         "guideKeyword": "反应性",
-        "guideLabel": "分章宝典5 · SE8-S… · 2.2 分层体系结构"
+        "guideLabel": "分章宝典5 · SE8-S… · 2.2 用户界面设计原则"
       },
       "videoQuery": "软件工程 变换型 事务型 DFD转SC图 高内聚低耦合 设计模式",
       "douyinQuery": "软件工程 变换型 事务型 SC图 内聚耦合",
@@ -26679,8 +26720,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "初步设计 → 建立跳转关系 → 精化各个界面 → 评审界面设计",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：用户界面设计标准流程：用户与任务分析 → 界面原型/草图设计 → 详细界面设计 → 界面可用性评估与迭代。",
+        "watchout": "【注意】界面设计是高度迭代的过程，必须先搞清「谁来用、做什么任务」再动手画原型，切忌一上来就写代码！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26762,8 +26803,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "用户界面设计以软件需求模型（用例模型、用例交互模型）为依据。",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：用户界面设计以「需求规约（用例规约/业务流程）」和「用户特征与使用环境分析」作为核心输入依据。",
+        "watchout": "【注意】不同用户群（专家 vs 新手）的界面风格差异巨大，必须先做用户分析再定交互方案！",
         "optionReasons": [
           {
             "letter": "A",
@@ -26845,8 +26886,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "输出包括界面原型（可运行演示、可操作评估）和 UML 模型（顺序图+类图）。",
-        "quickTrick": "口诀：人机界面设计三原则——置用户于控制之下、减少用户记忆负担、保持界面风格与操作逻辑高度一致！",
-        "watchout": null,
+        "quickTrick": "口诀：用户界面设计核心输出制品包括界面原型/效果图、界面跳转流图、界面元素规约及对应界面类设计。",
+        "watchout": "【注意】单画几张静态效果图不够，还必须给出界面之间的状态跳转逻辑和控件交互规约！",
         "optionReasons": [
           {
             "letter": "A",
@@ -27442,8 +27483,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "三种IPC对比：共享存储器（最快但需自行同步）、管道（半双工",
-        "quickTrick": "口诀：程序 = 磁盘上的静态代码（永久），进程 = 内存中的动态执行过程（暂时），进程 = 程序段 + 数据段 + PCB！",
-        "watchout": "【注意】同一程序多次运行可创建多个并发进程；进程与程序并非一一对应！",
+        "quickTrick": "口诀：共享存储速度最快但需自行同步；消息传递分直接/信箱间接；管道为半双工字节流（满阻塞写、空阻塞读）。",
+        "watchout": "【注意】无名管道同一时刻只能单向传输，且通常用于父子等亲缘进程间通信！",
         "optionReasons": [
           {
             "letter": "A",
@@ -27784,8 +27825,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "进程切换⊂模式切换",
-        "quickTrick": "死记：PCB（进程控制块）是进程存在的唯一标志；进程控制原语靠「关中断」保证执行过程原子不可打断",
-        "watchout": "【注意】进程上下文切换需保存/恢复 PC、PSW、通用寄存器、栈指针与页表基址等现场信息！",
+        "quickTrick": "口诀：模式切换只换特权级（用户态⇄内核态）开销小；进程切换必伴模式切换，且要保存/恢复 PCB、切换页表并刷 TLB，开销大得多。",
+        "watchout": "【注意】系统调用或中断一定会引起模式切换，但不一定引起进程切换！",
         "optionReasons": [
           {
             "letter": "A",
@@ -28121,8 +28162,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "前驱图中，两个节点可以并行执行的条件是：它们之间没有前驱关系（即没有路径从一个到另一个）",
-        "quickTrick": "口诀：程序 = 磁盘上的静态代码（永久），进程 = 内存中的动态执行过程（暂时），进程 = 程序段 + 数据段 + PCB！",
-        "watchout": "【注意】同一程序多次运行可创建多个并发进程；进程与程序并非一一对应！",
+        "quickTrick": "口诀：前驱图是有向无环图（DAG），有边表示必须先后执行，无直接或间接前驱关系的程序段（如 S2 与 S3）可并发。",
+        "watchout": "【注意】判断两个程序段能否并发，关键看它们之间是否存在数据依赖（读后写/写后读/写后写）或有向路径！",
         "optionReasons": [
           {
             "letter": "A",
@@ -28268,20 +28309,20 @@
           "线程共",
           "程共享"
         ],
-        "guideDocId": "os-ch3-baodian",
-        "guideChapterId": "os-ch3-baodian-ch-4",
-        "guideSectionId": "os-ch3-baodian-ch-4-sec-30",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-4",
+        "guideSectionId": "os-full-ch-4-sec-4",
         "guideBlockIndices": [
-          3
+          5
         ],
         "guideHighlightTerms": [
           "线程",
           "共享",
-          "线程共",
-          "程共享"
+          "私有",
+          "栈"
         ],
         "guideKeyword": "线程",
-        "guideLabel": "分章宝典 · 第3章 进程… · 一、引入线程的动机"
+        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -28775,20 +28816,20 @@
           "信号量",
           "进程"
         ],
-        "guideDocId": "os-ch4-baodian",
-        "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-4",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-5",
+        "guideSectionId": "os-full-ch-5-sec-4",
         "guideBlockIndices": [
           4
         ],
         "guideHighlightTerms": [
-          "同步",
           "互斥",
-          "同步的",
-          "步的区"
+          "同步",
+          "同一进程",
+          "不同进程"
         ],
-        "guideKeyword": "同步",
-        "guideLabel": "分章宝典 · 第4章 进程… · 二、临界区的结构"
+        "guideKeyword": "互斥",
+        "guideLabel": "零基础逐页精讲通关手册 · 4.3 信号量与 PV 操作（课件 P24–P47…"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -28796,8 +28837,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "互斥=竞争+同进程P/V+初值1",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "口诀：互斥是间接制约（争抢同一共享资源，P/V 成对出现在同一进程）；同步是直接制约（协作按先后推进，P/V 分处不同进程）。",
+        "watchout": "【注意】互斥信号量初值通常为 1；同步信号量初值常为 0（或可用资源/空位个数）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -28965,8 +29006,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "读者优先：第一个读者P(wmutex)，最后一个读者V(wmutex)",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "口诀：读者优先中只要读计数器 rc>0，后到读者可直接读而不阻塞，写者必须等所有读者退出，极易导致写者饥饿。",
+        "watchout": "【注意】读-写公平方案需在读者与写者入口前加一把公共排队信号量（如 wmutex），防止写者被源源不断的读者饿死！",
         "optionReasons": [
           {
             "letter": "A",
@@ -29133,8 +29174,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "整型信号量：while忙等待，违背让权等待",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "口诀：整型信号量 while(S<=0) 忙等，不满足让权等待；记录型信号量带阻塞队列，S<0 时主动阻塞让出 CPU。",
+        "watchout": "【注意】记录型信号量中，当 S < 0 时，|S| 正好等于阻塞队列中等待该资源的进程数量！",
         "optionReasons": [
           {
             "letter": "A",
@@ -29217,8 +29258,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "每条前驱边需要一个同步信号量（初值0）",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "口诀：前驱图每条有向边设 1 个初值为 0 的同步信号量，前驱结束执行 V，后继开始前执行 P。",
+        "watchout": "【注意】有几条有向边就至少配几个初值为 0 的信号量；汇合节点开始前要对所有入边逐一做 P 操作！",
         "optionReasons": [
           {
             "letter": "A",
@@ -29812,8 +29853,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "✓ C. 死锁一定饥饿：正确",
-        "quickTrick": "死记死锁 4 必要条件：互斥 + 占有并等待 + 非抢占 + 循环等待；单实例资源图有环 ⇔ 死锁，多实例有环只是死锁的必要非充分条件！",
-        "watchout": "【注意】死锁预防=静态破坏 4 条件之一（如资源编号破循环等待）；饥饿是长期得不到调度，死锁是互相循环等资源！",
+        "quickTrick": "口诀：死锁至少涉及 2 个进程循环等待且都在阻塞态；饥饿可只有 1 个进程长期得不到资源/CPU，可处于就绪态或阻塞态。",
+        "watchout": "【注意】发生死锁一定有循环等待，而饥饿（如 SJF 饿死长作业）不需要循环等待！",
         "optionReasons": [
           {
             "letter": "A",
@@ -29980,8 +30021,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "N个进程每个最多M个同类资源，不死锁最少资源数=N×(M−1)+1",
-        "quickTrick": "死记死锁 4 必要条件：互斥 + 占有并等待 + 非抢占 + 循环等待；单实例资源图有环 ⇔ 死锁，多实例有环只是死锁的必要非充分条件！",
-        "watchout": "【注意】死锁预防=静态破坏 4 条件之一（如资源编号破循环等待）；饥饿是长期得不到调度，死锁是互相循环等资源！",
+        "quickTrick": "公式：R_min = N×(M-1) + 1（先给每个进程分 M-1 个刚好卡住，再多给 1 个必有进程先完成释放）。",
+        "watchout": "【注意】若各进程最大需求 M_i 不同，通用公式为 Σ(M_i - 1) + 1！",
         "optionReasons": [
           {
             "letter": "A",
@@ -30064,8 +30105,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "四种预防方法中，破坏循环等待（按编号递增申请）资源利用率最高",
-        "quickTrick": "死记死锁 4 必要条件：互斥 + 占有并等待 + 非抢占 + 循环等待；单实例资源图有环 ⇔ 死锁，多实例有环只是死锁的必要非充分条件！",
-        "watchout": "【注意】死锁预防=静态破坏 4 条件之一（如资源编号破循环等待）；饥饿是长期得不到调度，死锁是互相循环等资源！",
+        "quickTrick": "口诀：有序资源分配（破坏循环等待）资源利用率最高；静态一次性分配（破坏占有并等待）利用率最低且易饥饿。",
+        "watchout": "【注意】互斥条件是打印机等独占设备的固有属性，一般无法直接破坏，通常只破坏后三个条件！",
         "optionReasons": [
           {
             "letter": "A",
@@ -30234,8 +30275,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "预防：保证不死锁，利用率低",
-        "quickTrick": "死记死锁 4 必要条件：互斥 + 占有并等待 + 非抢占 + 循环等待；单实例资源图有环 ⇔ 死锁，多实例有环只是死锁的必要非充分条件！",
-        "watchout": "【注意】死锁预防=静态破坏 4 条件之一（如资源编号破循环等待）；饥饿是长期得不到调度，死锁是互相循环等资源！",
+        "quickTrick": "口诀：预防（静态破条件）、避免（动态安全检查如银行家）、检测与解除（允许发生再剥夺/撤销）、忽略（鸵鸟策略，通用 OS 常用）。",
+        "watchout": "【注意】死锁预防限制最严、利用率最低；鸵鸟算法（忽略）因死锁概率低、代价高而被 Linux/Windows 广泛采用！",
         "optionReasons": [
           {
             "letter": "A",
@@ -30741,8 +30782,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "非抢占式：运行到完成/阻塞，适合批处理",
-        "quickTrick": "口诀：SJF 平均等待时间最优（但长作业会饥饿）；RR 时间片过大退化为 FCFS、过小切换开销暴涨；HRRN 响应比 = (等待+服务)/服务，既顾短作业又不饥饿",
-        "watchout": "【注意】周转时间 T = 完成 - 到达；带权周转 W = T / 服务时间（永远 ≥ 1）！",
+        "quickTrick": "口诀：抢占式可剥夺运行中进程，响应快适合分时/实时但切换开销大；非抢占式运行至结束或阻塞才切换，简单但实时性差。",
+        "watchout": "【注意】时间片轮转（RR）和 SRTF 属抢占式；FCFS 和非抢占 SJF/HRRN 属非抢占式！",
         "optionReasons": [
           {
             "letter": "A",
@@ -30845,8 +30886,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "周转=完成-到达",
-        "quickTrick": "口诀：SJF 平均等待时间最优（但长作业会饥饿）；RR 时间片过大退化为 FCFS、过小切换开销暴涨；HRRN 响应比 = (等待+服务)/服务，既顾短作业又不饥饿",
-        "watchout": "【注意】周转时间 T = 完成 - 到达；带权周转 W = T / 服务时间（永远 ≥ 1）！",
+        "quickTrick": "公式：周转 = 完成 - 到达；等待 = 周转 - 服务；带权周转 = 周转 / 服务（必 ≥ 1）。",
+        "watchout": "【注意】算平均周转时间千万别忘减去各自的「到达时间」，否则只有 0 时刻到达的作业才对！",
         "optionReasons": [
           {
             "letter": "A",
@@ -31268,8 +31309,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "缺页中断：指令执行期间产生，可多次，处理后重新执行，属于内部异常",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "死记：缺页中断属内中断（异常），在指令执行期间触发，一条指令可能多次缺页，处理完后返回重新执行原指令。",
+        "watchout": "【注意】别与外中断（I/O 中断）混淆：外中断在指令执行完后检测，返回执行「下一条指令」；缺页返回「重执本条指令」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -31352,8 +31393,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "CLOCK：访问位A=0换出，A=1清0跳过",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：基本 Clock 用循环队列+访问位 R（扫描遇 1 清 0、遇 0 淘汰）；改进型加修改位 M 优先淘汰 (0,0)。",
+        "watchout": "【注意】Clock 算法是 LRU 的低开销近似实现，又名「最近未用（NRU）算法」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -31792,8 +31833,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "单级→重名问题；两级→重名解决但共享难；树形→重名解决但无共享；无环图→重名解决+共享，但复杂。",
-        "quickTrick": "口诀：硬链接共享同一个 inode（引用计数 +1，删原文件仍可访问，不能跨文件系统）；软链接是独立文件存路径字符串（删原文件即失效，可跨分区）",
-        "watchout": "【注意】把目录项瘦身为「文件名 + inode 号」可大幅减小目录项体积，加快目录检索！",
+        "quickTrick": "口诀：单级易重名、两级隔用户、树形层次清晰但不便共享、无环图（DAG）支持文件共享（删除需看引用计数）。",
+        "watchout": "【注意】无环图目录中删除共享文件只是链接计数减 1，只有计数归 0 才真正回收盘块与 inode！",
         "optionReasons": [
           {
             "letter": "A",
@@ -31960,8 +32001,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "FCB=文件名+描述信息全在目录项",
-        "quickTrick": "口诀：硬链接共享同一个 inode（引用计数 +1，删原文件仍可访问，不能跨文件系统）；软链接是独立文件存路径字符串（删原文件即失效，可跨分区）",
-        "watchout": "【注意】把目录项瘦身为「文件名 + inode 号」可大幅减小目录项体积，加快目录检索！",
+        "quickTrick": "口诀：目录项只留「文件名 + inode 号」，把其余属性移入 inode，可让每个目录盘块装更多目录项，大幅减少查目录的磁盘 I/O。",
+        "watchout": "【注意】计算平均查找目录 I/O 次数时，目录块总数 = 总目录项数 ÷ 每块目录项数，平均读取 ≈ 总块数 / 2！",
         "optionReasons": [
           {
             "letter": "A",
@@ -32023,20 +32064,20 @@
           "文件读",
           "件读"
         ],
-        "guideDocId": "os-ch8-baodian",
-        "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-6",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-9",
+        "guideSectionId": "os-full-ch-9-sec-3",
         "guideBlockIndices": [
-          5
+          1,
+          2
         ],
         "guideHighlightTerms": [
-          "随机存取"
+          "连续分配",
+          "链接分配",
+          "盘块"
         ],
         "guideKeyword": "连续分配",
-        "guideLabel": "分章宝典 · 第8章 文件… · 8.3 文件的物理结构（分配方式）",
-        "guideTableRowIndices": [
-          2
-        ]
+        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织（课件 P13–P17…"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -32044,8 +32085,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "连续分配读第i块：1次I/O（直接计算起始+偏移）",
-        "quickTrick": "口诀：硬链接共享同一个 inode（引用计数 +1，删原文件仍可访问，不能跨文件系统）；软链接是独立文件存路径字符串（删原文件即失效，可跨分区）",
-        "watchout": "【注意】把目录项瘦身为「文件名 + inode 号」可大幅减小目录项体积，加快目录检索！",
+        "quickTrick": "公式：连续分配物理块号 = 起始盘块号 + 逻辑块号（注意 0 起始还是 1 起始），O(1) 支持直接随机访问；隐式链接查第 k 块需读 k 次盘。",
+        "watchout": "【注意】连续分配按字节偏移算逻辑块号时，逻辑块号 = floor(偏移量 / 块大小)，务必看清块号从 0 还是 1 编号！",
         "optionReasons": [
           {
             "letter": "A",
@@ -32128,8 +32169,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "顺序文件=记录顺序排列",
-        "quickTrick": "口诀：连续分配随机读最快但有外碎片且难扩容；隐式链接仅顺序读、显式链接(FAT)常驻内存支持随机读；混合索引（直接+一级+二级+三级）兼顾小文件快与大文件容量",
-        "watchout": null,
+        "quickTrick": "口诀：逻辑结构面向用户，分无结构（流式文件）和有结构（记录式：顺序、索引、索引顺序），区别于磁盘物理分配。",
+        "watchout": "【注意】审题先分清问的是「逻辑结构（流式/记录式）」还是「物理结构（连续/链接/索引）」！",
         "optionReasons": [
           {
             "letter": "A",
@@ -32467,8 +32508,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "VFS=虚拟抽象层+统一接口+支持多文件系统",
-        "quickTrick": "口诀：连续分配随机读最快但有外碎片且难扩容；隐式链接仅顺序读、显式链接(FAT)常驻内存支持随机读；混合索引（直接+一级+二级+三级）兼顾小文件快与大文件容量",
-        "watchout": null,
+        "quickTrick": "口诀：VFS 在内核提供统一文件操作接口，向上屏蔽 ext4/FAT/NTFS 差异，核心四大对象：超级块、inode、dentry、file。",
+        "watchout": "【注意】VFS 只存在于内存运行态中，用于抽象统一各类真实磁盘/网络文件系统！",
         "optionReasons": [
           {
             "letter": "A",
@@ -32974,8 +33015,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "I/O软件五层：用户层(库函数)→设备独立性(统一接口)→驱动程序(最依赖硬件)→中…",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：I/O 软件自顶向下四层：用户层 I/O → 设备独立性软件（逻辑名映射/缓冲/保护）→ 设备驱动程序（直接控硬件）→ 中断处理程序。",
+        "watchout": "【注意】逻辑设备名到物理设备名的映射、设备分配与缓冲管理都在「设备独立性软件层」，不是驱动层！",
         "optionReasons": [
           {
             "letter": "A",
@@ -33229,8 +33270,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "I/O中断：强迫性中断，指令执行完响应",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：I/O 中断处理流程：关中断保存现场（PC/PSW）→ 查中断向量表跳 ISR → 执行中断服务 → 恢复现场并返回被中断点。",
+        "watchout": "【注意】硬件自动完成保存 PC/PSW 和关中断，其余通用寄存器现场保护由中断处理程序软件完成！",
         "optionReasons": [
           {
             "letter": "A",
@@ -33649,8 +33690,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "柱面=所有盘片同一磁道号",
-        "quickTrick": "口诀：磁盘读写总时间 = 寻道时间 + 平均旋转延迟（半圈 = 1/(2r)）+ 传输时间；SSTF 最短寻道（会饥饿），SCAN 到头折返，C-SCAN 到头瞬移回起点",
-        "watchout": "【注意】寻道时间占比最大；减少寻道靠 SSTF/SCAN，减少旋转延迟靠扇区交替编号！",
+        "quickTrick": "口诀：盘片双面涂磁成盘面，同心圆为磁道，同半径各盘面磁道合称柱面，扇区为最小读写单位（三维地址：柱面-磁头-扇区）。",
+        "watchout": "【注意】磁盘定位顺序记牢「先柱面（寻道）→ 再磁头（选盘面）→ 后扇区（旋转）」，同柱面换盘面无需移动磁臂！",
         "optionReasons": [
           {
             "letter": "A",
@@ -33979,8 +34020,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "✓ C. 通过角色简化管理：正确",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "口诀：RBAC 通过「用户 → 角色 → 权限」间接映射解耦，人员变动只需改角色归属，大幅简化大规模权限管理。",
+        "watchout": "【注意】RBAC 核心优势是「角色作为权限与用户的中间层」，区别于直接绑用户的 ACL 和分密级的 MAC！",
         "optionReasons": [
           {
             "letter": "A",
@@ -34380,19 +34421,17 @@
         "guideChapterId": "os-openeuler-ch-2",
         "guideSectionId": "os-openeuler-ch-2-sec-4",
         "guideBlockIndices": [
-          1
+          2
         ],
         "guideHighlightTerms": [
-          "虚拟化",
-          "虚拟",
-          "容器"
+          "KVM",
+          "StratoVirt",
+          "实时迁移",
+          "热插拔",
+          "虚拟化"
         ],
-        "guideKeyword": "虚拟化",
-        "guideLabel": "openEuler专项精讲… · 1.3 openEuler 平台框架与三大…",
-        "guideTableRowIndices": [
-          2,
-          3
-        ]
+        "guideKeyword": "KVM",
+        "guideLabel": "openEuler专项精讲… · 1.3 openEuler 平台框架与三大量化特性…"
       },
       "videoQuery": "openEuler 操作系统 Linux 鲲鹏 ARM 内存屏障 架构原理",
       "douyinQuery": "openEuler 操作系统 Linux 鲲鹏架构 考点",
@@ -34400,8 +34439,8 @@
         "kind": "objective",
         "shortAnswer": "ABCE",
         "oneLineReason": "多选正解为 ABCE，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "口诀：openEuler 集成 KVM 并自研基于 Rust 的轻量级安全虚拟化引擎 StratoVirt，支持实时迁移、热插拔及 CLI/GUI 管理。",
+        "watchout": "【注意】openEuler 虚拟化并非只能用命令行管理，也支持 libvirt / virt-manager / Web 图形管理！",
         "optionReasons": [
           {
             "letter": "A",
@@ -34487,8 +34526,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "题干问「不正确」的描述",
-        "quickTrick": "死记：openEuler 源自华为开源企业级 Linux（LTS 每 2 年发布）；鲲鹏 ARM 为弱内存模型，屏障用 DMB/DSB/ISB；包管理用 dnf/rpm",
-        "watchout": "【注意】x86 为强内存模型（TSO），ARM/鲲鹏为弱内存模型，跨核共享队列（如 kfifo）必须加内存屏障防乱序！",
+        "quickTrick": "口诀：Linux 是开源、多用户多任务、遵循 POSIX 的宏内核系统，秉承「一切皆文件」思想并支持多架构移植。",
+        "watchout": "【注意】Linux 采用的是「模块化宏内核（可动态加载内核模块 LKM）」，不是纯微内核！",
         "optionReasons": [
           {
             "letter": "A",
@@ -34627,20 +34666,16 @@
         "guideChapterId": "os-full-ch-3",
         "guideSectionId": "os-full-ch-3-sec-5",
         "guideBlockIndices": [
-          6
+          7
         ],
         "guideHighlightTerms": [
-          "模块化",
-          "内核",
+          "混合内核",
+          "宏内核",
           "微内核",
           "用户态"
         ],
-        "guideKeyword": "模块化",
-        "guideLabel": "零基础逐页精讲通关手册 · 2.3 操作系统的四种内部结构",
-        "guideTableRowIndices": [
-          3,
-          4
-        ]
+        "guideKeyword": "混合内核",
+        "guideLabel": "零基础逐页精讲通关手册 · 2.3 操作系统的四种内部结构（课件 P12–P1…"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -34971,13 +35006,14 @@
         "guideChapterId": "os-ch3-baodian-ch-4",
         "guideSectionId": "os-ch3-baodian-ch-4-sec-30",
         "guideBlockIndices": [
-          0
+          0,
+          1,
+          2
         ],
         "guideHighlightTerms": [
           "线程",
-          "引入线",
-          "入线程",
-          "入线"
+          "调度",
+          "基本单位"
         ],
         "guideKeyword": "线程",
         "guideLabel": "分章宝典 · 第3章 进程… · 一、引入线程的动机"
@@ -35303,16 +35339,17 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
-          7,
-          9
+          31
         ],
         "guideHighlightTerms": [
-          "程序段",
-          "数据段",
-          "PCB"
+          "ELF",
+          "进程映像",
+          "程序头表",
+          "堆",
+          "栈"
         ],
-        "guideKeyword": "程序段",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换"
+        "guideKeyword": "ELF",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35320,8 +35357,8 @@
         "kind": "objective",
         "shortAnswer": "ABCE",
         "oneLineReason": "多选正解为 ABCE，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "口诀：程序 = 磁盘上的静态代码（永久），进程 = 内存中的动态执行过程（暂时），进程 = 程序段 + 数据段 + PCB！",
-        "watchout": "【注意】同一程序多次运行可创建多个并发进程；进程与程序并非一一对应！",
+        "quickTrick": "口诀：ELF 是磁盘静态可执行文件，加载器按程序头表将 .text/.data/.bss 映射到虚拟地址空间并动态分配堆和栈，形成进程映像。",
+        "watchout": "【注意】ELF 文件布局 ≠ 内存进程映像的逐字节机械拷贝，运行时的堆和栈并不保存在静态 ELF 文件里！",
         "optionReasons": [
           {
             "letter": "A",
@@ -35387,20 +35424,25 @@
           "阻塞",
           "进程控"
         ],
-        "guideDocId": "os-ch3-baodian",
-        "guideChapterId": "os-ch3-baodian-ch-4",
-        "guideSectionId": "os-ch3-baodian-ch-4-sec-13",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-4",
+        "guideSectionId": "os-full-ch-4-sec-3",
         "guideBlockIndices": [
-          1
+          2,
+          3,
+          4,
+          5
         ],
         "guideHighlightTerms": [
-          "进程控",
+          "进程控制",
           "原语",
-          "程控制",
-          "程控"
+          "创建",
+          "撤销",
+          "阻塞",
+          "唤醒"
         ],
-        "guideKeyword": "进程控",
-        "guideLabel": "分章宝典 · 第3章 进程… · 3.3 进程控制"
+        "guideKeyword": "进程控制",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.2 进程控制：执行模式与四大原语（课件 P36…"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35471,20 +35513,24 @@
           "进程控",
           "程控制"
         ],
-        "guideDocId": "os-ch3-baodian",
-        "guideChapterId": "os-ch3-baodian-ch-4",
-        "guideSectionId": "os-ch3-baodian-ch-4-sec-13",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-4",
+        "guideSectionId": "os-full-ch-4-sec-3",
         "guideBlockIndices": [
-          1
+          2,
+          3,
+          4,
+          5
         ],
         "guideHighlightTerms": [
-          "原语",
           "进程控制",
-          "进程控",
-          "程控制"
+          "原语",
+          "PCB",
+          "阻塞",
+          "唤醒"
         ],
-        "guideKeyword": "原语",
-        "guideLabel": "分章宝典 · 第3章 进程… · 3.3 进程控制"
+        "guideKeyword": "进程控制",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.2 进程控制：执行模式与四大原语（课件 P36…"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35730,20 +35776,19 @@
           "行态",
           "运行"
         ],
-        "guideDocId": "os-ch3-baodian",
-        "guideChapterId": "os-ch3-baodian-ch-4",
-        "guideSectionId": "os-ch3-baodian-ch-4-sec-12",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-4",
+        "guideSectionId": "os-full-ch-4-sec-2",
         "guideBlockIndices": [
-          2
+          23
         ],
         "guideHighlightTerms": [
+          "单核",
           "运行态",
-          "状态",
-          "CPU",
-          "阻塞态"
+          "最多"
         ],
-        "guideKeyword": "运行态",
-        "guideLabel": "分章宝典 · 第3章 进程… · 3.2 进程的状态及转换"
+        "guideKeyword": "单核",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.1 进程基础：概念、PCB 与状态转换（课件 …"
       },
       "videoQuery": "王道操作系统 进程五状态七状态转换 PCB 宏内核微内核",
       "douyinQuery": "操作系统 进程状态转换 内核结构",
@@ -35751,8 +35796,8 @@
         "kind": "objective",
         "shortAnswer": "错",
         "oneLineReason": "在**单核/单处理机**系统中同一时刻确实最多只有 1 个进程处于运行态",
-        "quickTrick": "死记铁律：阻塞态只能先回就绪态（事件完成/wakeup），绝不能直接跳运行态！挂起（Suspend）= 把进程从内存换出到外存",
-        "watchout": "【注意】时间片用完是「运行→就绪」；等 I/O 或资源是「运行→阻塞」；绝对没有「就绪→阻塞」或「阻塞→运行」！",
+        "quickTrick": "死记：单核 CPU 同一时刻最多 1 个进程处于运行态；多核 CPU 可同时有至多核心数个进程处于运行态。",
+        "watchout": "【注意】判断题看到「任何系统中同一时刻只能有一个运行态进程」直接判错——忘了多核/多处理器！",
         "optionReasons": [
           {
             "letter": "对",
@@ -35808,16 +35853,17 @@
         "guideChapterId": "os-full-ch-4",
         "guideSectionId": "os-full-ch-4-sec-4",
         "guideBlockIndices": [
-          8
+          9
         ],
         "guideHighlightTerms": [
-          "线程",
-          "多线",
           "多线程",
-          "并行"
+          "竞态条件",
+          "同步",
+          "互斥",
+          "死锁"
         ],
-        "guideKeyword": "线程",
-        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式"
+        "guideKeyword": "多线程",
+        "guideLabel": "零基础逐页精讲通关手册 · 3.3 线程：概念、进程线程对比及实现方式（课件 …"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -36332,8 +36378,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "单进程多线程既能利用多核处理器并行调度多个线程",
-        "quickTrick": "口诀：线程池预先创建一批线程循环复用，省去频繁创建/销毁开销并限制并发上限防 OOM；协程在用户态自主让出控制权，切换无内核开销",
-        "watchout": null,
+        "quickTrick": "口诀：内核级多线程由内核调度到不同 CPU 核上真正并行执行，最适合提升多处理器并发效率。",
+        "watchout": "【注意】单进程多线程若采用用户级线程（ULT），内核只见一个进程，无法把多个线程分散到多核并行！",
         "optionReasons": [
           {
             "letter": "A",
@@ -36416,8 +36462,8 @@
         "kind": "objective",
         "shortAnswer": "ABD",
         "oneLineReason": "多选正解为 ABD，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "口诀：线程池预先创建一批线程循环复用，省去频繁创建/销毁开销并限制并发上限防 OOM；协程在用户态自主让出控制权，切换无内核开销",
-        "watchout": null,
+        "quickTrick": "口诀：写时复制（COW）在 fork() 时让父子进程共享只读物理页，仅当某方写入触发写保护异常时才真正复制该页，省内存又提速。",
+        "watchout": "【注意】fork() 后若子进程立刻调用 exec() 替换映像，COW 可避免白白拷贝整个父进程内存！",
         "optionReasons": [
           {
             "letter": "A",
@@ -36574,8 +36620,8 @@
         "kind": "objective",
         "shortAnswer": "ABCE",
         "oneLineReason": "多选正解为 ABCE，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "口诀：线程池预先创建一批线程循环复用，省去频繁创建/销毁开销并限制并发上限防 OOM；协程在用户态自主让出控制权，切换无内核开销",
-        "watchout": null,
+        "quickTrick": "口诀：ULT（用户级线程）内核不可见，切换快但一阻塞全阻塞、用不了多核；KLT（内核级线程）内核调度，可跑多核互不阻塞，但切换进内核态。",
+        "watchout": "【注意】考场速辨：只要题干出现「一个线程系统调用阻塞导致整进程挂起」，直接锁定用户级线程（ULT）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -37058,18 +37104,18 @@
         ],
         "guideDocId": "os-ch4-baodian",
         "guideChapterId": "os-ch4-baodian-ch-4",
-        "guideSectionId": "os-ch4-baodian-ch-4-sec-5",
+        "guideSectionId": "os-ch4-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          0
+          7
         ],
         "guideHighlightTerms": [
-          "同步",
-          "进程",
-          "间的协",
-          "的协作"
+          "多处理器",
+          "单处理器",
+          "进程同步",
+          "竞态条件"
         ],
-        "guideKeyword": "同步",
-        "guideLabel": "分章宝典 · 第4章 进程… · 4.2 信号量机制"
+        "guideKeyword": "多处理器",
+        "guideLabel": "分章宝典 · 第4章 进程… · 4.1 进程同步的基本概念"
       },
       "videoQuery": "王道操作系统 信号量 PV操作 大题模板 精讲",
       "douyinQuery": "操作系统 PV操作 信号量 写代码模板",
@@ -37077,8 +37123,8 @@
         "kind": "objective",
         "shortAnswer": "错",
         "oneLineReason": "进程同步解决并发进程间的协作先后次序问题，在多处理器并行环境下进程交错更剧烈",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "死记：进程同步在单处理器（并发交错）与多处理器（真正并行）系统中都至关重要，多核下竞态更剧烈。",
+        "watchout": "【注意】别把「关中断只适用于单处理器」错记成「进程同步只适用于单处理器」！",
         "optionReasons": [
           {
             "letter": "对",
@@ -37324,8 +37370,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "进程同步本质上是处理进程间的**直接制约关系**——即多个合作进程必须按照特定先后顺…",
-        "quickTrick": "口诀：P(wait) 申请资源减 1，S<0 阻塞（|S| 即等待队列人数）；V(signal) 释放资源加 1，S≤0 唤醒一个等待进程；先 P(资源/空位) 再 P(mutex) 防死锁！",
-        "watchout": "【注意】互斥信号量初值必为 1；两个连续 P 操作顺序绝不能颠倒（先资源、后互斥锁）！",
+        "quickTrick": "口诀：多个并发进程协作共享数据或存在执行先后依赖时，缺乏同步会产生竞态条件与数据不一致。",
+        "watchout": "【注意】进程同步既要防并发读写破坏数据一致性，也要保证生产-消费等先后次序正确！",
         "optionReasons": [
           {
             "letter": "A",
@@ -38388,21 +38434,20 @@
           "银行家算法",
           "行家算"
         ],
-        "guideDocId": "os-ch5-baodian",
-        "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-7",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-6",
+        "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          4,
+          5
         ],
         "guideHighlightTerms": [
+          "银行家算法",
           "死锁避免",
-          "死锁",
-          "安全状态",
-          "否安全"
+          "安全状态"
         ],
-        "guideKeyword": "死锁避免",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.5 死锁避免"
+        "guideKeyword": "银行家算法",
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       },
       "videoQuery": "王道操作系统 银行家算法 安全序列 手把手计算",
       "douyinQuery": "操作系统 银行家算法 安全序列 计算",
@@ -38547,21 +38592,22 @@
           "行家算",
           "家算法"
         ],
-        "guideDocId": "os-ch5-baodian",
-        "guideChapterId": "os-ch5-baodian-ch-4",
-        "guideSectionId": "os-ch5-baodian-ch-4-sec-7",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-6",
+        "guideSectionId": "os-full-ch-6-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          5,
+          6,
+          8,
+          9
         ],
         "guideHighlightTerms": [
-          "死锁避免",
-          "死锁",
-          "锁避",
-          "死锁避"
+          "银行家算法",
+          "最大需求",
+          "安全状态"
         ],
-        "guideKeyword": "死锁避免",
-        "guideLabel": "分章宝典 · 第5章 死锁 · 5.5 死锁避免"
+        "guideKeyword": "银行家算法",
+        "guideLabel": "零基础逐页精讲通关手册 · 5.2 死锁的处理：预防、避免与银行家算法（课件 …"
       },
       "videoQuery": "王道操作系统 银行家算法 安全序列 手把手计算",
       "douyinQuery": "操作系统 银行家算法 安全序列 计算",
@@ -39228,8 +39274,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "虚拟内存依托外存交换区和按需调页机制，让程序看到并使用远大于实际物理内存容量的逻辑地址空间",
-        "quickTrick": "口诀：固定分区/分页 = 内部碎片；动态分区/分段 = 外部碎片；首次适应(FF)按地址排综合性能最好，最佳适应(BF)最易留下极小难用碎片",
-        "watchout": "【注意】动态重定位靠硬件重定位寄存器（基址+界限）在指令执行时实时相加，支持程序在内存中移动！",
+        "quickTrick": "口诀：物理内存是真实硬件 RAM；虚拟内存借助外存与 MMU 映射，提供大于物理内存的逻辑地址空间与进程地址隔离。",
+        "watchout": "【注意】虚拟内存并非真的插了更多内存条，而是靠「局部性原理 + 按需调页/对换」在逻辑上扩充容量！",
         "optionReasons": [
           {
             "letter": "A",
@@ -39381,17 +39427,15 @@
         "guideChapterId": "os-full-ch-8",
         "guideSectionId": "os-full-ch-8-sec-2",
         "guideBlockIndices": [
-          2,
-          3
+          5
         ],
         "guideHighlightTerms": [
-          "目标",
-          "地址空间",
-          "内存",
-          "保护"
+          "首要目标",
+          "高效且安全地分配和回收内存",
+          "内存管理"
         ],
-        "guideKeyword": "目标",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.1 内存分层体系与地址空间"
+        "guideKeyword": "首要目标",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.1 内存分层体系与地址空间（课件 P1–P10）"
       },
       "videoQuery": "操作系统 内存相关概念 例题精讲",
       "douyinQuery": "操作系统 内存相关概念",
@@ -39465,18 +39509,18 @@
         ],
         "guideDocId": "os-full",
         "guideChapterId": "os-full-ch-8",
-        "guideSectionId": "os-full-ch-8-sec-5",
+        "guideSectionId": "os-full-ch-8-sec-2",
         "guideBlockIndices": [
-          1
+          5
         ],
         "guideHighlightTerms": [
-          "内存",
-          "分页",
-          "外部碎片",
-          "逻辑空"
+          "内存管理",
+          "地址映射",
+          "内存保护",
+          "分配和回收"
         ],
-        "guideKeyword": "内存",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.4 非连续内存分配：分页、快表 TLB…"
+        "guideKeyword": "内存管理",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.1 内存分层体系与地址空间（课件 P1–P10）"
       },
       "videoQuery": "操作系统 内存相关概念 例题精讲",
       "douyinQuery": "操作系统 内存相关概念",
@@ -39789,21 +39833,21 @@
           "存空间",
           "内存空"
         ],
-        "guideDocId": "os-ch7-baodian",
-        "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-4",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-8",
+        "guideSectionId": "os-full-ch-8-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          1,
+          2
         ],
         "guideHighlightTerms": [
-          "连续分配",
-          "连续分",
-          "续分配",
-          "续分"
+          "连续",
+          "外部碎片",
+          "最佳适应",
+          "首次适应"
         ],
-        "guideKeyword": "连续分配",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.2 连续分配存储管理"
+        "guideKeyword": "连续",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.2 连续内存分配：碎片与动态分区三大算法（课件…"
       },
       "videoQuery": "王道操作系统 动态分区分配 首次适应 最佳适应 回收合并",
       "douyinQuery": "操作系统 动态分区 最佳适应 首次适应",
@@ -39990,8 +40034,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "访问页表发现有效位/存在位为 0 时触发**缺页中断**",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：查页表发现有效位=0 → 触发缺页中断 → 若无空闲帧则置换页面（脏页写回）→ 从外存调页并更新页表 → 重执原指令。",
+        "watchout": "【注意】只有修改位（脏位 M=1）的被淘汰页面才需要写回磁盘，干净页直接覆盖即可！",
         "optionReasons": [
           {
             "letter": "A",
@@ -40052,18 +40096,20 @@
         ],
         "guideDocId": "os-ch7-baodian",
         "guideChapterId": "os-ch7-baodian-ch-4",
-        "guideSectionId": "os-ch7-baodian-ch-4-sec-20",
+        "guideSectionId": "os-ch7-baodian-ch-4-sec-22",
         "guideBlockIndices": [
-          1
+          2,
+          3,
+          5
         ],
         "guideHighlightTerms": [
-          "虚拟",
+          "虚拟内存",
           "逻辑地址",
-          "地址",
-          "逻辑"
+          "物理地址",
+          "地址变换"
         ],
-        "guideKeyword": "虚拟",
-        "guideLabel": "分章宝典 · 第7章 内存… · 7.6 虚拟内存管理（核心重点）"
+        "guideKeyword": "虚拟内存",
+        "guideLabel": "分章宝典 · 第7章 内存… · 二、虚拟内存的特征"
       },
       "videoQuery": "王道操作系统 分页 分段 逻辑地址转物理地址 十六进制 计算例题",
       "douyinQuery": "操作系统 页表 分页 地址转换 十六进制",
@@ -40071,8 +40117,8 @@
         "kind": "objective",
         "shortAnswer": "错",
         "oneLineReason": "虚拟存储系统中程序使用的是**逻辑（虚拟）地址**",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "死记：虚拟存储中程序使用逻辑地址，必须经 MMU 与页表动态映射为物理地址，二者绝不总是相同。",
+        "watchout": "【注意】逻辑地址空间可以远大于物理内存，且同一逻辑地址在不同时刻可能映射到不同物理页框！",
         "optionReasons": [
           {
             "letter": "对",
@@ -40123,20 +40169,19 @@
           "虚拟存",
           "拟存储"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-8",
-        "guideSectionId": "os-full-ch-8-sec-6",
+        "guideDocId": "os-ch7-baodian",
+        "guideChapterId": "os-ch7-baodian-ch-4",
+        "guideSectionId": "os-ch7-baodian-ch-4-sec-20",
         "guideBlockIndices": [
           1
         ],
         "guideHighlightTerms": [
-          "虚拟存储",
-          "虚拟",
-          "虚拟存",
-          "拟存储"
+          "虚拟内存",
+          "物理内存",
+          "地址空间"
         ],
-        "guideKeyword": "虚拟存储",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与…"
+        "guideKeyword": "虚拟内存",
+        "guideLabel": "分章宝典 · 第7章 内存… · 7.6 虚拟内存管理（核心重点）"
       },
       "videoQuery": "操作系统 虚拟存储技术 例题精讲",
       "douyinQuery": "操作系统 虚拟存储技术",
@@ -40144,8 +40189,8 @@
         "kind": "objective",
         "shortAnswer": "A",
         "oneLineReason": "虚拟存储的本质特征（多次性、对换性、虚拟性）让逻辑地址空间可以远大于实际物理内存容量",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：虚拟存储基于局部性原理，具有「多次性、对换性、虚拟性」三大特征，允许程序地址空间大于实际物理内存。",
+        "watchout": "【注意】虚拟存储最大逻辑容量受「CPU 地址总线宽度」与「外存+内存总容量」双重限制！",
         "optionReasons": [
           {
             "letter": "A",
@@ -40207,20 +40252,21 @@
           "虚拟存",
           "拟存储"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-8",
-        "guideSectionId": "os-full-ch-8-sec-6",
+        "guideDocId": "os-ch7-baodian",
+        "guideChapterId": "os-ch7-baodian-ch-4",
+        "guideSectionId": "os-ch7-baodian-ch-4-sec-21",
         "guideBlockIndices": [
-          1
+          0,
+          1,
+          2
         ],
         "guideHighlightTerms": [
-          "虚拟存储",
-          "虚拟",
-          "虚拟存",
-          "拟存储"
+          "请求分页",
+          "请求分段",
+          "页面置换"
         ],
-        "guideKeyword": "虚拟存储",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与…"
+        "guideKeyword": "请求分页",
+        "guideLabel": "分章宝典 · 第7章 内存… · 一、虚拟内存的实现方式"
       },
       "videoQuery": "操作系统 虚拟存储技术 例题精讲",
       "douyinQuery": "操作系统 虚拟存储技术",
@@ -40228,8 +40274,8 @@
         "kind": "objective",
         "shortAnswer": "ABC",
         "oneLineReason": "实现虚拟存储的核心机制包括：C 地址映射（页表/段表/TLB）",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：请求分页/分段实现虚存需硬件支持页表（含状态位/访问位/修改位/外存地址）、缺页中断机构、页面置换算法与地址变换机构。",
+        "watchout": "【注意】虚拟存储建立在「离散分配（分页/分段/段页式）」基础上，连续分配无法实现请求调页式虚存！",
         "optionReasons": [
           {
             "letter": "A",
@@ -40300,16 +40346,16 @@
         "guideChapterId": "os-full-ch-8",
         "guideSectionId": "os-full-ch-8-sec-6",
         "guideBlockIndices": [
-          1
+          10
         ],
         "guideHighlightTerms": [
-          "虚拟",
           "虚拟存储",
-          "虚拟存",
-          "拟存储"
+          "内存利用率",
+          "地址隔离",
+          "抖动"
         ],
-        "guideKeyword": "虚拟",
-        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与…"
+        "guideKeyword": "虚拟存储",
+        "guideLabel": "零基础逐页精讲通关手册 · 7.5 虚拟存储技术：覆盖、交换、局部性与请求调页…"
       },
       "videoQuery": "操作系统 虚拟存储技术 例题精讲",
       "douyinQuery": "操作系统 虚拟存储技术",
@@ -40317,8 +40363,8 @@
         "kind": "objective",
         "shortAnswer": "ABD",
         "oneLineReason": "多选正解为 ABD，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "死记：只有 FIFO 会出现 Belady 异常（分更多物理块缺页反增）；OPT 理论最优但不可预知未来；LRU 接近 OPT；抖动主因 = 物理帧不足导致频繁换入换出",
-        "watchout": "【注意】工作集 W(t, Δ) 是最近 Δ 次访问的页面集合，防抖动核心是保证分配帧数 ≥ 工作集大小！",
+        "quickTrick": "口诀：虚拟存储可运行大于物理内存的程序、支持多进程共享物理内存提高利用率，并实现独立地址空间隔离保护。",
+        "watchout": "【注意】虚拟存储不会减少磁盘 I/O（反而增加换入换出），也不能完全消除物理帧不足导致的抖动！",
         "optionReasons": [
           {
             "letter": "A",
@@ -40385,21 +40431,22 @@
           "件的",
           "物理结"
         ],
-        "guideDocId": "os-ch8-baodian",
-        "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-6",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-9",
+        "guideSectionId": "os-full-ch-9-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          1,
+          2,
+          4
         ],
         "guideHighlightTerms": [
-          "连续分配",
           "物理结构",
-          "物理结",
-          "理结构"
+          "连续",
+          "链接",
+          "碎片"
         ],
-        "guideKeyword": "连续分配",
-        "guideLabel": "分章宝典 · 第8章 文件… · 8.3 文件的物理结构（分配方式）"
+        "guideKeyword": "物理结构",
+        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织（课件 P13–P17…"
       },
       "videoQuery": "操作系统 文件的物理结构与组织 例题精讲",
       "douyinQuery": "操作系统 文件的物理结构与组织",
@@ -40475,21 +40522,22 @@
           "件的物",
           "与组织"
         ],
-        "guideDocId": "os-ch8-baodian",
-        "guideChapterId": "os-ch8-baodian-ch-4",
-        "guideSectionId": "os-ch8-baodian-ch-4-sec-6",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-9",
+        "guideSectionId": "os-full-ch-9-sec-3",
         "guideBlockIndices": [
-          0,
-          1
+          1,
+          2,
+          4
         ],
         "guideHighlightTerms": [
-          "连续分配",
-          "物理结构",
-          "物理",
-          "文件"
+          "连续",
+          "链接",
+          "索引",
+          "物理结构"
         ],
-        "guideKeyword": "连续分配",
-        "guideLabel": "分章宝典 · 第8章 文件… · 8.3 文件的物理结构（分配方式）"
+        "guideKeyword": "连续",
+        "guideLabel": "零基础逐页精讲通关手册 · 8.3 文件的物理结构与组织（课件 P13–P17…"
       },
       "videoQuery": "操作系统 文件的物理结构与组织 例题精讲",
       "douyinQuery": "操作系统 文件的物理结构与组织",
@@ -40649,15 +40697,13 @@
         "guideSectionId": "os-ch8-baodian-ch-4-sec-6",
         "guideBlockIndices": [
           2,
-          3
+          5
         ],
         "guideHighlightTerms": [
-          "连续分配",
-          "的物理",
-          "的物",
-          "物理"
+          "连续",
+          "顺序存取"
         ],
-        "guideKeyword": "连续分配",
+        "guideKeyword": "连续",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.3 文件的物理结构（分配方式）"
       },
       "videoQuery": "操作系统 文件的物理结构与组织 例题精讲",
@@ -41062,15 +41108,17 @@
         "guideChapterId": "os-ch8-baodian-ch-4",
         "guideSectionId": "os-ch8-baodian-ch-4-sec-10",
         "guideBlockIndices": [
+          3,
+          6,
+          15,
           16
         ],
         "guideHighlightTerms": [
-          "空闲表",
           "位示图",
-          "成组链接",
-          "空闲"
+          "空闲表",
+          "链表"
         ],
-        "guideKeyword": "空闲表",
+        "guideKeyword": "位示图",
         "guideLabel": "分章宝典 · 第8章 文件… · 8.5 文件存储空间管理"
       },
       "videoQuery": "操作系统 磁盘空闲空间的管理 例题精讲",
@@ -41239,8 +41287,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "设备控制器是**硬件电路部件**（如磁盘控制器、网卡控制器），直接执行底层电信号与硬件操作",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：设备控制器是连接 CPU 与外设的硬件接口，设备驱动程序是内核软件，负责向控制器发命令并屏蔽硬件差异。",
+        "watchout": "【注意】别把硬件「设备控制器」与软件「设备驱动程序」混为一谈——驱动跑在 OS 内核里，控制器是插在主板/设备上的电路芯片！",
         "optionReasons": [
           {
             "letter": "A",
@@ -41324,8 +41372,8 @@
         "kind": "objective",
         "shortAnswer": "ACD",
         "oneLineReason": "多选正解为 ACD，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：设备控制器作为 CPU 与外设之间的硬件中介，统一承担数据缓冲、状态上报与命令执行，使 CPU 无需直接操控机械外设。",
+        "watchout": "【注意】一台设备控制器可同时连接并控制多台同类外设（如 SCSI/SATA 控制器接多块硬盘）！",
         "optionReasons": [
           {
             "letter": "A",
@@ -41414,8 +41462,8 @@
         "kind": "objective",
         "shortAnswer": "ACD",
         "oneLineReason": "设备控制器功能包括：A 接收并译码 CPU 命令转为设备控制信号",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：设备控制器五大功能：接收译码 CPU 命令、数据交换与缓冲、标识并报告设备状态、地址识别、差错控制。",
+        "watchout": "【注意】数据缓冲区集成在控制器内，用于缓和 CPU 高速与外设低速之间的速度矛盾！",
         "optionReasons": [
           {
             "letter": "A",
@@ -41480,20 +41528,20 @@
           "备控",
           "制器"
         ],
-        "guideDocId": "os-ch9-baodian",
-        "guideChapterId": "os-ch9-baodian-ch-4",
-        "guideSectionId": "os-ch9-baodian-ch-4-sec-13",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-10",
+        "guideSectionId": "os-full-ch-10-sec-2",
         "guideBlockIndices": [
-          13
+          4
         ],
         "guideHighlightTerms": [
-          "备控制",
-          "设备控",
-          "备控",
-          "设备"
+          "设备控制器",
+          "异构",
+          "设备驱动程序",
+          "接口"
         ],
-        "guideKeyword": "备控制",
-        "guideLabel": "分章宝典 · 第9章 IO… · 9.7 设备驱动程序"
+        "guideKeyword": "设备控制器",
+        "guideLabel": "零基础逐页精讲通关手册 · 9.1 I/O 概述 & 9.2 设备与控制器（课…"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
       "douyinQuery": "操作系统 DMA 中断驱动 缓冲 计算",
@@ -41501,8 +41549,8 @@
         "kind": "objective",
         "shortAnswer": "错",
         "oneLineReason": "不同种类、不同厂商的外设（键盘、网卡、NVMe SSD",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "死记：不同外设的设备控制器寄存器与操作协议各不相同，由各自对应的设备驱动程序屏蔽差异，而非所有控制器接口相同。",
+        "watchout": "【注意】判断题看到「所有设备控制器都有完全相同的接口和操作方式」直接判错！",
         "optionReasons": [
           {
             "letter": "对",
@@ -41576,8 +41624,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "设备控制器是硬件外设与操作系统（通过驱动）之间的关键硬件接口",
-        "quickTrick": "口诀：程序查询（CPU 死等轮询）→ 中断驱动（每字/字节中断 1 次）→ DMA（每数据块中断 1 次，周期窃取）→ 通道（独立执行通道程序，批处理多块）",
-        "watchout": "【注意】DMA 控制器直接与内存交换整块数据，仅在块传输开始和结束时才打扰 CPU！",
+        "quickTrick": "口诀：设备控制器由三部分组成：与 CPU 的接口（数据/状态/控制寄存器）、与设备的接口、I/O 控制逻辑。",
+        "watchout": "【注意】CPU 通过读写控制器里的三类寄存器（数据、状态、控制）来间接操控外部设备！",
         "optionReasons": [
           {
             "letter": "A",
@@ -42152,15 +42200,16 @@
         "guideChapterId": "os-ch9-baodian-ch-4",
         "guideSectionId": "os-ch9-baodian-ch-4-sec-8",
         "guideBlockIndices": [
-          0
+          26
         ],
         "guideHighlightTerms": [
-          "缓冲技术",
           "缓冲",
-          "缓冲技",
-          "冲技术"
+          "I/O",
+          "缓冲区大小",
+          "数据可靠性",
+          "内存资源"
         ],
-        "guideKeyword": "缓冲技术",
+        "guideKeyword": "缓冲",
         "guideLabel": "分章宝典 · 第9章 IO… · 9.4 缓冲技术（核心重点）"
       },
       "videoQuery": "王道操作系统 I/O控制方式 中断驱动 DMA 周期窃取 传输率计算",
@@ -42494,8 +42543,8 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "题干问「错误」的叙述",
-        "quickTrick": "口诀：磁盘读写总时间 = 寻道时间 + 平均旋转延迟（半圈 = 1/(2r)）+ 传输时间；SSTF 最短寻道（会饥饿），SCAN 到头折返，C-SCAN 到头瞬移回起点",
-        "watchout": "【注意】寻道时间占比最大；减少寻道靠 SSTF/SCAN，减少旋转延迟靠扇区交替编号！",
+        "quickTrick": "口诀：扇区是磁盘最小物理读写单位，同半径磁道组成柱面（减少寻道移动），各磁道按扇区组织存储。",
+        "watchout": "【注意】操作系统一次磁盘 I/O 至少读写 1 个扇区（或 1 个逻辑块/簇），不能只读写磁盘中的单个字节！",
         "optionReasons": [
           {
             "letter": "A",
@@ -42643,20 +42692,20 @@
           "盘片",
           "磁盘基"
         ],
-        "guideDocId": "os-full",
-        "guideChapterId": "os-full-ch-11",
-        "guideSectionId": "os-full-ch-11-sec-3",
+        "guideDocId": "os-ch10-baodian",
+        "guideChapterId": "os-ch10-baodian-ch-4",
+        "guideSectionId": "os-ch10-baodian-ch-4-sec-3",
         "guideBlockIndices": [
-          2
+          10,
+          12
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "输速",
-          "传输速",
-          "速率"
+          "转速",
+          "旋转",
+          "传输"
         ],
-        "guideKeyword": "磁盘",
-        "guideLabel": "零基础逐页精讲通关手册 · 10.2 磁盘三维结构、读写时间与位示图互算"
+        "guideKeyword": "转速",
+        "guideLabel": "分章宝典 · 第10章 大… · 10.2 磁盘性能参数"
       },
       "videoQuery": "操作系统 磁盘基础知识 例题精讲",
       "douyinQuery": "操作系统 磁盘基础知识",
@@ -42823,8 +42872,8 @@
         "kind": "objective",
         "shortAnswer": "ABCD",
         "oneLineReason": "多选正解为 ABCD，逐项核对下方各选项对错理由，切忌多选或漏选！",
-        "quickTrick": "口诀：磁盘读写总时间 = 寻道时间 + 平均旋转延迟（半圈 = 1/(2r)）+ 传输时间；SSTF 最短寻道（会饥饿），SCAN 到头折返，C-SCAN 到头瞬移回起点",
-        "watchout": "【注意】寻道时间占比最大；减少寻道靠 SSTF/SCAN，减少旋转延迟靠扇区交替编号！",
+        "quickTrick": "口诀：区分盘面（磁头号）、磁道、柱面（同号磁道集合）、扇区（硬件最小读写单位）与簇/块（OS 逻辑分配单位）。",
+        "watchout": "【注意】磁盘按柱面顺序存放大文件，目的是让磁头在同一柱面内连续读写多个盘面，最大限度减少机械寻道次数！",
         "optionReasons": [
           {
             "letter": "A",
@@ -43150,20 +43199,19 @@
           "磁盘调",
           "盘调度"
         ],
-        "guideDocId": "os-ch10-baodian",
-        "guideChapterId": "os-ch10-baodian-ch-4",
-        "guideSectionId": "os-ch10-baodian-ch-4-sec-6",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-11",
+        "guideSectionId": "os-full-ch-11-sec-4",
         "guideBlockIndices": [
-          2
+          5
         ],
         "guideHighlightTerms": [
-          "磁盘",
-          "SCAN",
-          "磁盘调",
-          "盘调度"
+          "C-SCAN",
+          "循环扫描",
+          "磁头"
         ],
-        "guideKeyword": "磁盘",
-        "guideLabel": "分章宝典 · 第10章 大… · 10.5 磁盘调度算法回顾"
+        "guideKeyword": "C-SCAN",
+        "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图（课件 …"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
       "douyinQuery": "操作系统 CPU调度 甘特图 周转时间",
@@ -43224,20 +43272,19 @@
           "SCAN",
           "盘一端"
         ],
-        "guideDocId": "os-ch10-baodian",
-        "guideChapterId": "os-ch10-baodian-ch-4",
-        "guideSectionId": "os-ch10-baodian-ch-4-sec-6",
+        "guideDocId": "os-full",
+        "guideChapterId": "os-full-ch-11",
+        "guideSectionId": "os-full-ch-11-sec-4",
         "guideBlockIndices": [
-          2
+          5
         ],
         "guideHighlightTerms": [
-          "磁盘",
           "C-SCAN",
-          "SCAN",
-          "磁盘调"
+          "循环扫描",
+          "起始端"
         ],
-        "guideKeyword": "磁盘",
-        "guideLabel": "分章宝典 · 第10章 大… · 10.5 磁盘调度算法回顾"
+        "guideKeyword": "C-SCAN",
+        "guideLabel": "零基础逐页精讲通关手册 · 10.3 五大磁盘调度算法与手把手画折线图（课件 …"
       },
       "videoQuery": "王道操作系统 CPU调度 FCFS SJF RR 抢占优先级 甘特图计算",
       "douyinQuery": "操作系统 CPU调度 甘特图 周转时间",
@@ -43324,8 +43371,8 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "信息与系统安全经典 CIA 三元组是",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "死记：信息安全经典 CIA 三元组 = 机密性（Confidentiality）+ 完整性（Integrity）+ 可用性（Availability）。",
+        "watchout": "【注意】三者速辨：防窃听泄密=机密性，防篡改伪造=完整性，防宕机拒绝服务=可用性！",
         "optionReasons": [
           {
             "letter": "A",
@@ -43389,14 +43436,13 @@
         "guideChapterId": "os-ch11-baodian-ch-4",
         "guideSectionId": "os-ch11-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          0,
-          1
+          8
         ],
         "guideHighlightTerms": [
           "系统安全",
-          "统安全",
-          "统安",
-          "系统安"
+          "管理员",
+          "普通用户",
+          "共同负责"
         ],
         "guideKeyword": "系统安全",
         "guideLabel": "分章宝典 · 第11章 系… · 11.1 系统安全基本概念"
@@ -43407,8 +43453,8 @@
         "kind": "objective",
         "shortAnswer": "错",
         "oneLineReason": "系统安全是全员责任",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "死记：系统安全是管理员与普通用户的共同责任（最小权限、强口令、防钓鱼），绝非仅管理员关注。",
+        "watchout": "【注意】判断题看到「系统安全只是系统管理员的事，普通用户无需关心」直接判错！",
         "optionReasons": [
           {
             "letter": "对",
@@ -43479,8 +43525,8 @@
         "kind": "objective",
         "shortAnswer": "B",
         "oneLineReason": "操作系统安全是指综合运用技术（认证、访问控制、加密、审计）与管理手段",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "口诀：OS 系统安全指保护软硬件与数据免受未授权访问、篡改与破坏，保障 CIA 三大目标持续满足。",
+        "watchout": "【注意】系统安全不仅防外部黑客，也包括内部越权访问防护与数据完整可靠运行！",
         "optionReasons": [
           {
             "letter": "A",
@@ -43560,8 +43606,8 @@
         "kind": "objective",
         "shortAnswer": "ABD",
         "oneLineReason": "提升 OS 安全性的有效措施：A 采用强制访问控制 MAC（如",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "口诀：提高 OS 安全靠多层纵深防御：及时打补丁、最小权限原则、强身份认证/访问控制、防火墙与日志审计。",
+        "watchout": "【注意】「开放所有端口」「使用默认管理员口令」或「关闭系统日志」均会严重削弱系统安全性！",
         "optionReasons": [
           {
             "letter": "A",
@@ -43631,15 +43677,18 @@
         "guideChapterId": "os-ch11-baodian-ch-4",
         "guideSectionId": "os-ch11-baodian-ch-4-sec-2",
         "guideBlockIndices": [
-          3,
-          4,
-          5
+          6,
+          7,
+          8
         ],
         "guideHighlightTerms": [
-          "安全",
-          "威胁"
+          "恶意软件",
+          "内部人员",
+          "硬件故障",
+          "DoS",
+          "密码管理"
         ],
-        "guideKeyword": "安全",
+        "guideKeyword": "恶意软件",
         "guideLabel": "分章宝典 · 第11章 系… · 11.1 系统安全基本概念"
       },
       "videoQuery": "操作系统 系统安全概述 例题精讲",
@@ -43648,8 +43697,8 @@
         "kind": "objective",
         "shortAnswer": "ABCDE",
         "oneLineReason": "操作系统安全威胁来源涵盖技术、人员、网络与物理全维度：A 恶意软件与病毒",
-        "quickTrick": "死记：文件存取控制靠口令、加密、存取控制矩阵/ACL；对称加密快但密钥分发难，非对称加密公钥加密/私钥解密，数字签名=私钥签名/公钥验签",
-        "watchout": "【注意】最小特权原则：只授予主体完成当前任务所需的最低权限！",
+        "quickTrick": "口诀：安全威胁主要来自恶意软件、内部人员越权、硬件故障、网络攻击（DoS）以及用户密码管理不当。",
+        "watchout": "【注意】多选题别漏选「内部人员滥用权限」「硬件故障」和「密码管理不当」——威胁不只来自外部病毒！",
         "optionReasons": [
           {
             "letter": "A",
@@ -47153,11 +47202,15 @@
         "guideChapterId": "cn-syllabus-ch-5",
         "guideSectionId": "cn-syllabus-ch-5-sec-14",
         "guideBlockIndices": [
-          0
+          1,
+          3,
+          4
         ],
         "guideHighlightTerms": [
           "SDN",
-          "OpenFlow"
+          "控制平面",
+          "数据平面",
+          "分离"
         ],
         "guideKeyword": "SDN",
         "guideLabel": "期末考纲精准精讲与押题 · 4.10 软件定义网络 SDN"
@@ -47822,15 +47875,18 @@
         ],
         "guideDocId": "cn-syllabus",
         "guideChapterId": "cn-syllabus-ch-7",
-        "guideSectionId": "cn-syllabus-ch-7-sec-2",
+        "guideSectionId": "cn-syllabus-ch-7-sec-5",
         "guideBlockIndices": [
-          5
+          5,
+          8
         ],
         "guideHighlightTerms": [
-          "DNS"
+          "URL",
+          "统一资源定位符",
+          "万维网"
         ],
-        "guideKeyword": "DNS",
-        "guideLabel": "期末考纲精准精讲与押题 · 6.1 域名系统 DNS"
+        "guideKeyword": "URL",
+        "guideLabel": "期末考纲精准精讲与押题 · 6.4 万维网 WWW、URL、HTTP、HTML…"
       }
     },
     {
@@ -50207,14 +50263,17 @@
         "guideChapterId": "se-full-ch-8",
         "guideSectionId": "se-full-ch-8-sec-3",
         "guideBlockIndices": [
+          68,
+          70,
           71
         ],
         "guideHighlightTerms": [
-          "隐藏",
+          "信息隐藏",
+          "模块",
           "接口"
         ],
-        "guideKeyword": "隐藏",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 7.2 软件设计原则（SE7 P19-P3…"
+        "guideKeyword": "信息隐藏",
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 7.2 软件设计原则（SE7 P19-P32）——…"
       }
     },
     {
@@ -50703,11 +50762,16 @@
         "guideChapterId": "se-full-ch-2",
         "guideSectionId": "se-full-ch-2-sec-2",
         "guideBlockIndices": [
-          48
+          61
         ],
-        "guideHighlightTerms": [],
-        "guideKeyword": "1.1 软件的基本概念、特点、生",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 1.1 软件的基本概念、特点、生命周期与分…"
+        "guideHighlightTerms": [
+          "改正性维护",
+          "适应性维护",
+          "完善性维护",
+          "预防性维护"
+        ],
+        "guideKeyword": "改正性维护",
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 1.1 软件的基本概念、特点、生命周期与分类（SE…"
       }
     },
     {
@@ -51514,13 +51578,21 @@
         "guideChapterId": "se-full-ch-12",
         "guideSectionId": "se-full-ch-12-sec-4",
         "guideBlockIndices": [
-          21
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
         ],
         "guideHighlightTerms": [
-          "变换型"
+          "变换型",
+          "DFD",
+          "SC",
+          "模块图"
         ],
-        "guideKeyword": "DFD",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10S.3 结构化设计 SD 与系统结构图 "
+        "guideKeyword": "变换型",
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 10S.3 结构化设计 SD 与系统结构图 SC（…"
       }
     },
     {
@@ -51564,13 +51636,19 @@
         ],
         "guideDocId": "se-full",
         "guideChapterId": "se-full-ch-14",
-        "guideSectionId": "se-full-ch-14-sec-3",
+        "guideSectionId": "se-full-ch-14-sec-4",
         "guideBlockIndices": [
-          53
+          64
         ],
-        "guideHighlightTerms": [],
-        "guideKeyword": "质量保证",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.1.2 软件质量保证方法（P7-P2…"
+        "guideHighlightTerms": [
+          "SQA",
+          "Inspection",
+          "Walkthrough",
+          "代码审查",
+          "代码走查"
+        ],
+        "guideKeyword": "SQA",
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.1.3 软件质量的分析方法（P27-P43）"
       }
     },
     {
@@ -51617,18 +51695,16 @@
         "guideChapterId": "se-full-ch-15",
         "guideSectionId": "se-full-ch-15-sec-3",
         "guideBlockIndices": [
-          13,
-          14,
-          15
+          74
         ],
         "guideHighlightTerms": [
-          "回归测试",
-          "归测试",
-          "归测",
-          "回归测"
+          "改正性维护",
+          "完善性维护",
+          "预防性维护",
+          "回归测试"
         ],
-        "guideKeyword": "回归测试",
-        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.2 软件测试过程与四大阶段（P2…"
+        "guideKeyword": "改正性维护",
+        "guideLabel": "零基础逐页精讲全覆盖宝典 · 13.2.2 软件测试过程与四大阶段（P21-P4…"
       }
     }
   ],
