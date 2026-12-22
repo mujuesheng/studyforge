@@ -8,24 +8,15 @@ import {
   Flag,
   Flame,
   Grid,
-  Loader2,
   Pause,
   RotateCcw,
-  Sparkles,
   Trophy,
   X,
   XCircle,
-  Zap,
 } from 'lucide-react';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
 import { StemFiguresStrip } from './StemFiguresStrip';
 import { ExamQuestion } from '../types/study';
-import {
-  AIConfig,
-  getAIStatusLabel,
-  gradeSubjectiveAnswer,
-  isAIConfigured,
-} from '../utils/aiClient';
 import {
   evaluateQuestionStatus,
   getNormalizedChapter,
@@ -47,8 +38,6 @@ export interface ImmersiveExamRunnerProps {
   wrongBook: WrongBookMap;
   answerMode: AnswerDisplayMode;
   onChangeAnswerMode: (mode: AnswerDisplayMode) => void;
-  aiConfig: AIConfig;
-  onOpenAISettings: () => void;
   onUpdateSession: (
     next:
       | ImmersiveExamSession
@@ -71,8 +60,6 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   wrongBook,
   answerMode,
   onChangeAnswerMode,
-  aiConfig,
-  onOpenAISettings,
   onUpdateSession,
   onRecordWrong,
   onAddManualWrong,
@@ -85,9 +72,6 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
   onNotify,
 }) => {
   const [sheetOpen, setSheetOpen] = useState<boolean>(false);
-  const [aiGrades, setAiGrades] = useState<Record<string, string>>({});
-  const [aiGradingIds, setAiGradingIds] = useState<Record<string, boolean>>({});
-  const [aiErrors, setAiErrors] = useState<Record<string, string>>({});
 
   const bankMap = useMemo(() => {
     const m = new Map<string, ExamQuestion>();
@@ -183,54 +167,6 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
       onMarkMasteredAfterWrong(q.id);
     }
     onUpdateSession({ ...nextSession, updatedAt: new Date().toISOString() });
-  };
-
-  const handleGradeAI = async (q: ExamQuestion) => {
-    if (!isAIConfigured(aiConfig)) {
-      onOpenAISettings();
-      onNotify('请先配置 AI 模型 Key 以批改主观题');
-      return;
-    }
-    const draft = (session.drafts[q.id] || '').trim();
-    if (!draft) {
-      onNotify('请先在作答框中写下你的解题步骤再提交 AI 批改');
-      return;
-    }
-    setAiGradingIds((p) => ({ ...p, [q.id]: true }));
-    setAiErrors((p) => {
-      const n = { ...p };
-      delete n[q.id];
-      return n;
-    });
-    try {
-      const courseName =
-        q.courseId === 'os' ? '操作系统' : q.courseId === 'cn' ? '计算机网络' : '软件工程';
-      const fb = await gradeSubjectiveAnswer({
-        cfg: aiConfig,
-        courseName,
-        stem: q.stem,
-        referenceAnswer: q.correctAnswer,
-        referenceAnalysis: q.analysis,
-        userAnswer: draft,
-      });
-      setAiGrades((p) => ({ ...p, [q.id]: fb }));
-      onUpdateSession((prev) =>
-        prev
-          ? {
-              ...prev,
-              revealedIds: { ...prev.revealedIds, [q.id]: true },
-              updatedAt: new Date().toISOString(),
-            }
-          : prev
-      );
-    } catch (err) {
-      setAiErrors((p) => ({
-        ...p,
-        [q.id]: err instanceof Error ? err.message : 'AI 批改失败',
-      }));
-    } finally {
-      setAiGradingIds((p) => ({ ...p, [q.id]: false }));
-    }
   };
 
   // ==================== FINISHED SUMMARY REPORT VIEW ====================
@@ -859,25 +795,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                   </div>
                 )}
               </div>
-            ) : (
-              <textarea
-                rows={q.type === '简答' ? 3 : 4}
-                value={draft}
-                onChange={(e) =>
-                  onUpdateSession({
-                    ...session,
-                    drafts: { ...session.drafts, [q.id]: e.target.value },
-                    updatedAt: new Date().toISOString(),
-                  })
-                }
-                placeholder={
-                  q.type === '简答'
-                    ? '在此默写关键词要点，核对答案后选择「已掌握」或「没掌握」…'
-                    : '在此写下解题步骤与结论，核对解析后选择「已掌握」或「没掌握」…'
-                }
-                className="w-full rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
-              />
-            )}
+            ) : null}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
@@ -889,19 +807,10 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       updatedAt: new Date().toISOString(),
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-800 hover:bg-stone-100 cursor-pointer transition"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
                 >
                   {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {isRevealed ? '收起解析' : '核对答案与解析'}
-                </button>
-                <button
-                  type="button"
-                  disabled={Boolean(aiGradingIds[q.id])}
-                  onClick={() => handleGradeAI(q)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-45 cursor-pointer transition"
-                >
-                  {aiGradingIds[q.id] ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}
-                  AI 批改
+                  {isRevealed ? '收起解析' : '展开答案与解析'}
                 </button>
               </div>
               <div className="flex items-center gap-1.5 tabular-nums">
@@ -939,22 +848,6 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 </button>
               </div>
             </div>
-            {aiErrors[q.id] && (
-              <div className="text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-2">
-                {aiErrors[q.id]}
-              </div>
-            )}
-            {aiGrades[q.id] && (
-              <div className="border-l-2 border-stone-900 bg-[#FAF9F6] rounded-r-lg p-3.5 space-y-1.5">
-                <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-stone-500" />
-                  AI 批改反馈（{getAIStatusLabel(aiConfig)}）
-                </div>
-                <div className="text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed">
-                  {aiGrades[q.id]}
-                </div>
-              </div>
-            )}
           </div>
         )}
 

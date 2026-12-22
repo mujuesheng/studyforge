@@ -21,7 +21,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { GuideJumpTarget, RegionAnnotation } from '../types/study';
-import { AIConfig, askRegionFollowUp, getAIStatusLabel, isAIConfigured } from '../utils/aiClient';
 import { assetUrl } from '../utils/assetUrl';
 import {
   renderInlineRichText,
@@ -80,10 +79,8 @@ export interface RealStudyReaderProps {
   initialKeyword?: string;
   jumpTarget?: GuideJumpTarget;
   annotations: RegionAnnotation[];
-  aiConfig: AIConfig;
   onAddAnnotation: (ann: RegionAnnotation) => void;
   onDeleteAnnotation: (id: string) => void;
-  onOpenAISettings: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -116,10 +113,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   initialKeyword,
   jumpTarget,
   annotations,
-  aiConfig,
   onAddAnnotation,
   onDeleteAnnotation,
-  onOpenAISettings,
   onNotify,
 }) => {
   const [bundle, setBundle] = useState<RealCourseBundle | null>(null);
@@ -564,36 +559,29 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
   const handleSubmitAnnotation = async () => {
     if (!pendingBox || !activeSection) return;
-    const q = askQuestion.trim() || `帮我用大白话讲透这段内容，并指出期末考试踩分点`;
-    const contextExcerpt = activeSection.blocks
-      .map((b) => (b.text ? b.text : b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''))
-      .filter(Boolean)
-      .join('\n')
-      .slice(0, 1800);
+    const q = askQuestion.trim() || `重点备考摘录`;
+    const cleanSnippet = capturedSnippet.trim();
+    const noteBody = cleanSnippet
+      ? `【原文摘录】\n${cleanSnippet.slice(0, 360)}${cleanSnippet.length > 360 ? '…' : ''}\n\n【我的批注】\n${q}`
+      : `【我的批注】\n${q}`;
 
     setSubmittingAI(true);
     try {
-      const result = await askRegionFollowUp({
-        cfg: aiConfig,
-        courseName,
-        sectionTitle: activeSection.title,
-        selectedSnippet: capturedSnippet,
-        contextExcerpt,
-        question: q,
-      });
-
       const newAnn: RegionAnnotation = {
         id: `real-ann-${Date.now()}`,
         slideId: activeSection.id,
         courseId,
         bbox: pendingBox,
-        selectedLabel: (capturedSnippet.split('\n')[0] || activeSection.title).slice(0, 28),
+        selectedLabel: (cleanSnippet.split('\n')[0] || activeSection.title).slice(0, 28),
         question: q,
-        answer: result.answer,
-        miniPractice: result.miniPractice,
-        createdAt: `${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} · ${
-          result.usedLiveAI ? getAIStatusLabel(aiConfig) : '离线摘录批注'
-        }`,
+        answer: noteBody,
+        miniPractice: {
+          prompt: `复述本节要点：${activeSection.title}`,
+          options: ['已记住核心结论', '需考前再次复看'],
+          correctIndex: 0,
+          explanation: noteBody,
+        },
+        createdAt: `${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} · 本地批注`,
       };
       onAddAnnotation(newAnn);
       setSelectedAnnId(newAnn.id);
@@ -604,8 +592,6 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       window.setTimeout(() => {
         annPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 100);
-    } catch (err) {
-      onNotify(`AI 请求失败：${err instanceof Error ? err.message : '请检查 AI 引擎配置'}`);
     } finally {
       setSubmittingAI(false);
     }
@@ -664,7 +650,6 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const videoKeyword = encodeURIComponent(
     `${courseName} ${(activeSection?.title || activeChapter?.title || '').replace(/[（(].*?[)）]/g, '').slice(0, 24)}`
   );
-  const aiReady = isAIConfigured(aiConfig);
 
   return (
     <div className="space-y-3">
@@ -1062,18 +1047,6 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={onOpenAISettings}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
-                      aiReady
-                        ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
-                        : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'
-                    }`}
-                  >
-                    <Zap className="w-3.5 h-3.5" />
-                    {aiReady ? getAIStatusLabel(aiConfig) : 'AI 设置'}
-                  </button>
-                  <button
-                    type="button"
                     onClick={handleExportSectionMarkdown}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition cursor-pointer"
                   >
@@ -1115,9 +1088,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               {boxMode && (
                 <div className="px-4 sm:px-5 py-2 bg-amber-50/70 border-b border-amber-200/80 text-xs text-amber-950 flex items-center justify-between gap-2">
                   <span>
-                    在下方任意段落、表格或配图上按住左键拖拽画框，系统将自动截取框内原文并交由
-                    <strong>{aiReady ? ` ${getAIStatusLabel(aiConfig)} ` : ' AI '}</strong>
-                    作答。
+                    在下方任意段落、表格或配图上按住左键拖拽画框，系统将自动截取框内原文并保存为本地复习批注。
                   </span>
                   <button
                     type="button"
@@ -1425,18 +1396,9 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-amber-950 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      已框选区域 · {aiReady ? `将调用 ${getAIStatusLabel(aiConfig)}` : '离线摘录模式'}
+                      已框选区域 · 本地摘录批注
                     </span>
                     <div className="flex items-center gap-2">
-                      {!aiReady && (
-                        <button
-                          type="button"
-                          onClick={onOpenAISettings}
-                          className="text-[11px] font-medium text-stone-700 underline cursor-pointer"
-                        >
-                          配置 AI 模型
-                        </button>
-                      )}
                       <button
                         type="button"
                         onClick={() => setPendingBox(null)}

@@ -9,7 +9,6 @@ import {
   Target,
   Video,
   X,
-  Zap,
 } from 'lucide-react';
 import { ExamQuestion, GuideJumpTarget, RegionAnnotation, SlideJumpTarget } from './types/study';
 import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
@@ -47,16 +46,8 @@ import {
   COURSE_VIDEO_CATALOG,
   VideoHubPanel,
 } from './components/VideoHubPanel';
-import { AISettingsModal } from './components/AISettingsModal';
 import { CacheSyncModal } from './components/CacheSyncModal';
 import { StudyCacheSnapshot, summarizeSnapshot } from './utils/cacheSync';
-import {
-  AIConfig,
-  getAIStatusLabel,
-  isAIConfigured,
-  loadAIConfig,
-  saveAIConfig,
-} from './utils/aiClient';
 import { assetUrl } from './utils/assetUrl';
 
 type MainSection = 'quiz' | 'materials' | 'videos' | 'draw';
@@ -128,8 +119,6 @@ export function App() {
   const [activeDeckPage, setActiveDeckPage] = useState<number | undefined>(undefined);
   const [slideJumpTarget, setSlideJumpTarget] = useState<SlideJumpTarget | undefined>(undefined);
 
-  const [aiConfig, setAiConfig] = useState<AIConfig>(() => loadAIConfig());
-  const [aiModalOpen, setAiModalOpen] = useState<boolean>(false);
   const [syncModalOpen, setSyncModalOpen] = useState<boolean>(false);
   const [syncVersion, setSyncVersion] = useState<number>(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -380,7 +369,7 @@ export function App() {
               </nav>
             </div>
 
-            {/* Compact Sync + AI buttons on mobile/tablet (< lg) */}
+            {/* Compact Sync button on mobile/tablet (< lg) */}
             <div className="lg:hidden inline-flex items-center gap-1 shrink-0">
               <button
                 type="button"
@@ -390,19 +379,6 @@ export function App() {
               >
                 <RefreshCw className="w-3 h-3 text-stone-500" />
                 <span>同步</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAiModalOpen(true)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
-                  isAIConfigured(aiConfig)
-                    ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
-                    : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
-                }`}
-                title="AI 设置"
-              >
-                <Zap className="w-3 h-3" />
-                <span>AI</span>
               </button>
             </div>
           </div>
@@ -443,7 +419,7 @@ export function App() {
             })}
           </nav>
 
-          {/* Right (Desktop): Subtle Sync & AI Utilities */}
+          {/* Right (Desktop): Subtle Sync Utility */}
           <div className="hidden lg:inline-flex items-center gap-1.5 shrink-0">
             <button
               type="button"
@@ -453,18 +429,6 @@ export function App() {
             >
               <RefreshCw className="w-3.5 h-3.5 text-stone-400" />
               <span>备份同步</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setAiModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
-                isAIConfigured(aiConfig)
-                  ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200'
-                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900'
-              }`}
-            >
-              <Zap className={`w-3.5 h-3.5 ${isAIConfigured(aiConfig) ? 'text-emerald-600' : 'text-stone-400'}`} />
-              <span>{isAIConfigured(aiConfig) ? getAIStatusLabel(aiConfig) : 'AI 设置'}</span>
             </button>
           </div>
         </div>
@@ -485,8 +449,6 @@ export function App() {
               wrongBook={wrongBook}
               answerMode={answerMode}
               onChangeAnswerMode={setAnswerMode}
-              aiConfig={aiConfig}
-              onOpenAISettings={() => setAiModalOpen(true)}
               onUpdateSession={(updater) => setExamSession((prev) => (typeof updater === 'function' ? updater(prev) : updater))}
               onRecordWrong={handleRecordWrong}
               onAddManualWrong={handleAddManualWrong}
@@ -515,7 +477,6 @@ export function App() {
               courseId={courseId}
               courseName={currentCourse.name}
               examBank={examBank}
-              aiConfig={aiConfig}
               wrongBook={wrongBook}
               answerMode={answerMode}
               onChangeAnswerMode={setAnswerMode}
@@ -534,7 +495,6 @@ export function App() {
                   notify(`已恢复检验：${examSession.title}`);
                 }
               }}
-              onOpenAISettings={() => setAiModalOpen(true)}
               onJumpToPpt={(target: SlideJumpTarget, origin?: QuizJumpOrigin) => {
                 setActiveDeckId(target.deckId);
                 setActiveDeckPage(target.page);
@@ -671,10 +631,8 @@ export function App() {
                 initialKeyword={activeGuideKeyword}
                 jumpTarget={guideJumpTarget}
                 annotations={annotations}
-                aiConfig={aiConfig}
                 onAddAnnotation={handleAddAnnotation}
                 onDeleteAnnotation={handleDeleteAnnotation}
-                onOpenAISettings={() => setAiModalOpen(true)}
                 onNotify={notify}
               />
             ) : (
@@ -1010,17 +968,6 @@ export function App() {
         open={syncModalOpen}
         onClose={() => setSyncModalOpen(false)}
         onApplied={handleCacheSyncApplied}
-        onNotify={notify}
-      />
-
-      <AISettingsModal
-        open={aiModalOpen}
-        config={aiConfig}
-        onSave={(cfg) => {
-          setAiConfig(cfg);
-          saveAIConfig(cfg);
-        }}
-        onClose={() => setAiModalOpen(false)}
         onNotify={notify}
       />
 

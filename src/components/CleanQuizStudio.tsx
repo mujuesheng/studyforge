@@ -12,18 +12,15 @@ import {
   Flame,
   Grid,
   Layers,
-  Loader2,
   MapPin,
   Play,
   Presentation,
   RotateCcw,
-  Sparkles,
   Target,
   Trash2,
   Video,
   X,
   XCircle,
-  Zap,
 } from 'lucide-react';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
 import { StemFiguresStrip } from './StemFiguresStrip';
@@ -33,12 +30,6 @@ import {
   MobileSlimTriggerBar,
 } from './MobileLeftDrawer';
 import { ExamQuestion, GuideJumpTarget, QuestionType, SlideJumpTarget } from '../types/study';
-import {
-  AIConfig,
-  getAIStatusLabel,
-  gradeSubjectiveAnswer,
-  isAIConfigured,
-} from '../utils/aiClient';
 import {
   evaluateQuestionStatus,
   getNormalizedChapter,
@@ -69,7 +60,6 @@ export interface CleanQuizStudioProps {
   courseId: 'os' | 'cn' | 'se';
   courseName: string;
   examBank: ExamQuestion[];
-  aiConfig: AIConfig;
   wrongBook: WrongBookMap;
   answerMode: AnswerDisplayMode;
   onChangeAnswerMode: (mode: AnswerDisplayMode) => void;
@@ -80,7 +70,6 @@ export interface CleanQuizStudioProps {
   onDismissWrong: (questionId: string) => void;
   onOpenCustomExam: () => void;
   onResumePausedExam: () => void;
-  onOpenAISettings: () => void;
   onJumpToPpt: (target: SlideJumpTarget, origin?: QuizJumpOrigin) => void;
   onJumpToGuide: (target: GuideJumpTarget, origin?: QuizJumpOrigin) => void;
   onNotify: (msg: string) => void;
@@ -180,13 +169,95 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   return '专项4 · 内存分页与多级页表';
 }
 
-function getOsBigShortLabel(q: ExamQuestion): string {
+const CN_BIG_TOPIC_ORDER = [
+  '专项1 · 时延流水线与物理层',
+  '专项2 · 数据链路层(CRC/CSMA-CD/交换机)',
+  '专项3 · IPv4 分片与 CIDR/VLSM 子网',
+  '专项4 · 路由表、最长前缀与 RIP/OSPF',
+  '专项5 · ARQ、滑动窗口与 TCP 基础',
+  '专项6 · TCP 拥塞控制(慢开始/快恢复)',
+  '专项7 · 应用层(HTTP/DNS)与 WLAN',
+] as const;
+
+type CnBigTopicName = (typeof CN_BIG_TOPIC_ORDER)[number];
+
+function getCnBigTopic(q: ExamQuestion): CnBigTopicName {
+  const ch = q.chapter || '';
+  const comb = `${ch} ${q.knowledgePoint || ''}`;
+
+  if (ch.includes('计网大题专项 · 时延')) return '专项1 · 时延流水线与物理层';
+  if (ch.includes('计网大题专项 · 数据链路层')) return '专项2 · 数据链路层(CRC/CSMA-CD/交换机)';
+  if (ch.includes('计网大题专项 · IPv4')) return '专项3 · IPv4 分片与 CIDR/VLSM 子网';
+  if (ch.includes('计网大题专项 · 路由')) return '专项4 · 路由表、最长前缀与 RIP/OSPF';
+  if (ch.includes('计网大题专项 · 运输层')) return '专项5 · ARQ、滑动窗口与 TCP 基础';
+  if (ch.includes('计网大题专项 · TCP 拥塞')) return '专项6 · TCP 拥塞控制(慢开始/快恢复)';
+  if (ch.includes('计网大题专项 · 应用层')) return '专项7 · 应用层(HTTP/DNS)与 WLAN';
+
+  if (/拥塞|cwnd|慢开始|ssthresh|快恢复|锯齿/.test(comb)) return '专项6 · TCP 拥塞控制(慢开始/快恢复)';
+  if (/ARQ|滑动窗口|序号|回绕|RTO|三次握手|四次挥手|TCP 首部|UDP|端口/.test(comb)) return '专项5 · ARQ、滑动窗口与 TCP 基础';
+  if (/路由表|最长前缀|ARP|跨网段|RIP|OSPF|Dijkstra|ICMP/.test(comb)) return '专项4 · 路由表、最长前缀与 RIP/OSPF';
+  if (/分片|VLSM|CIDR|子网|IPv4|校验和|NAT|多播|虚电路/.test(comb)) return '专项3 · IPv4 分片与 CIDR/VLSM 子网';
+  if (/CRC|PPP|零比特|CSMA\/CD|争用期|交换机|自学习|MAC 帧|集线器|数据链路/.test(comb)) return '专项2 · 数据链路层(CRC/CSMA-CD/交换机)';
+  if (/HTTP|DNS|FTP|SMTP|WLAN|无线|802\.11|CSMA\/CA|WWW|应用层/.test(comb)) return '专项7 · 应用层(HTTP/DNS)与 WLAN';
+  return '专项1 · 时延流水线与物理层';
+}
+
+const SE_BIG_TOPIC_ORDER = [
+  '专项1 · 数据流图（DFD）',
+  '专项2 · UML 用例图',
+  '专项3 · UML 类图',
+  '专项4 · UML 顺序图',
+  '专项5 · UML 状态图',
+  '专项6 · UML 活动图',
+  '专项7 · 白盒测试与逻辑覆盖',
+  '专项8 · 黑盒测试方法',
+  '专项9 · 软件设计与质量度量',
+] as const;
+
+type SeBigTopicName = (typeof SE_BIG_TOPIC_ORDER)[number];
+
+function getSeBigTopic(q: ExamQuestion): SeBigTopicName {
+  const ch = q.chapter || '';
+  const comb = `${ch} ${q.knowledgePoint || ''}`;
+  if (ch.includes('数据流图') || /DFD(?!\s*映射|\s*转)/.test(comb)) return '专项1 · 数据流图（DFD）';
+  if (/用例图/.test(comb)) return '专项2 · UML 用例图';
+  if (/类图/.test(comb)) return '专项3 · UML 类图';
+  if (/顺序图/.test(comb)) return '专项4 · UML 顺序图';
+  if (/状态图/.test(comb)) return '专项5 · UML 状态图';
+  if (/活动图/.test(comb)) return '专项6 · UML 活动图';
+  if (/白盒|基本路径|逻辑覆盖|控制流图/.test(comb)) return '专项7 · 白盒测试与逻辑覆盖';
+  if (/黑盒|等价类|边界值|决策表|因果图/.test(comb)) return '专项8 · 黑盒测试方法';
+  return '专项9 · 软件设计与质量度量';
+}
+
+function getCompactSidebarLabel(q: ExamQuestion): string {
   const kp = (q.knowledgePoint || '').trim();
   const stripped = kp
     .replace(/^第\d+章\s*[^·]+·\s*/, '')
     .replace(/^习题课\d+\s*·\s*/, '')
-    .replace(/^(?:PV\s*变式|银行家算法变式|死锁综合|死锁检测|CPU\s*调度|多级页表专题\s*\d+|TLB\s*专题|动态分区|页面置换|第8章强化\s*\d+|磁盘调度\s*\d+|磁盘时间|磁盘三维坐标与位示图)\s*·\s*/, '');
+    .replace(/^考点\d+\s*·\s*/, '')
+    .replace(
+      /^(?:PV\s*变式|银行家算法变式|死锁综合|死锁检测|CPU\s*调度|多级页表专题\s*\d+|TLB\s*专题|动态分区|页面置换|第8章强化\s*\d+|磁盘调度\s*\d+|磁盘时间|磁盘三维坐标与位示图|流水线变式|物理层联立|CDMA\s*变式|时延对比|CRC\s*变式|CSMA\/CD\s*变式|交换机自学习|透明传输|IPv4\s*进阶|VLSM\s*变式|CIDR\s*聚合|IPv4\s*首部校验和|NAT\s*\/\s*NAPT|最长前缀匹配|RIP\s*更新表|OSPF\s*链路状态|跨网段转发全流程|RTO\s*估算|TCP\s*握手挥手|ARQ\s*窗口边界|TCP\s*滑动窗口|cwnd\s*双事件推演|慢开始耗时|双窗口联合|锯齿平均吞吐|HTTP\s*RTT\s*对比|DNS\s*查询全流程|WLAN\s*802\.11|DFD\s*建模\s*\d+|DFD\s*诊错与补全|用例图建模\s*\d+|类图建模\s*\d+|顺序图建模\s*\d+|状态图建模\s*\d+|活动图建模\s*\d+|白盒经典\s*\d+|黑盒经典\s*\d+|结构设计\s*\d+)\s*·\s*/,
+      ''
+    );
+  if (q.type !== '综合大题' && q.type !== '简答') {
+    const stemSnippet = (q.stem || '')
+      .replace(/^【[^】]+】\s*/, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 26);
+    if (stemSnippet) return stemSnippet;
+  }
   return stripped || kp || q.id;
+}
+
+function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
+  if (q.sourceTag === '老师作业原题') return { label: '原题', cls: 'bg-stone-100 text-stone-600' };
+  if (q.sourceTag === '官方考纲母题') return { label: '考纲', cls: 'bg-sky-50 text-sky-700' };
+  if (q.sourceTag === '智慧树习题') return { label: '智慧树', cls: 'bg-teal-50 text-teal-700' };
+  if (q.id.includes('-big-')) return { label: '压轴', cls: 'bg-amber-50 text-amber-800' };
+  if (q.id.includes('-prac-')) return { label: '练手', cls: 'bg-emerald-50/80 text-emerald-700' };
+  return { label: '模拟', cls: 'bg-stone-100/80 text-stone-500' };
 }
 
 interface SavedCourseView {
@@ -282,7 +353,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseId,
   courseName,
   examBank,
-  aiConfig,
   wrongBook,
   answerMode,
   onChangeAnswerMode,
@@ -293,7 +363,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   onDismissWrong,
   onOpenCustomExam,
   onResumePausedExam,
-  onOpenAISettings,
   onJumpToPpt,
   onJumpToGuide,
   onNotify,
@@ -341,9 +410,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>(initialProgressRef.current.revealedIds);
   const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>(initialProgressRef.current.draftAnswers);
   const [selfGrades, setSelfGrades] = useState<Record<string, SelfGradeStatus>>(initialProgressRef.current.selfGrades);
-  const [aiGrades, setAiGrades] = useState<Record<string, string>>(initialProgressRef.current.aiGrades);
-  const [aiGradingIds, setAiGradingIds] = useState<Record<string, boolean>>({});
-  const [aiGradeErrors, setAiGradeErrors] = useState<Record<string, string>>({});
 
   const courseQuestions = useMemo(
     () => examBank.filter((q) => q.courseId === courseId),
@@ -366,13 +432,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         revealedIds,
         draftAnswers,
         selfGrades,
-        aiGrades,
+        aiGrades: {},
       };
       window.localStorage.setItem(QUIZ_PROGRESS_STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // ignore quota errors
     }
-  }, [userAnswers, multiDrafts, revealedIds, draftAnswers, selfGrades, aiGrades]);
+  }, [userAnswers, multiDrafts, revealedIds, draftAnswers, selfGrades]);
 
   // Listen for cross-tab localStorage updates so multi-tab sessions stay in sync
   useEffect(() => {
@@ -385,7 +451,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         if (p?.revealedIds) setRevealedIds(p.revealedIds);
         if (p?.draftAnswers) setDraftAnswers(p.draftAnswers);
         if (p?.selfGrades) setSelfGrades(p.selfGrades);
-        if (p?.aiGrades) setAiGrades(p.aiGrades);
       } catch {
         // ignore
       }
@@ -521,61 +586,105 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const totalAnsweredCount = courseStats.pass + courseStats.fail;
 
-  const isOsBigTopicMode = courseId === 'os' && selectedType === '综合大题';
+  const isTypeGroupedMode = selectedType !== '全部';
 
-  // OS Big-Question 7-Category Tree (merges 老师作业原题 + 押题 + 变式练手题 cleanly)
-  const osBigTopicTree = useMemo(() => {
-    if (courseId !== 'os') return [];
-    const bigs = courseQuestions.filter((q) => q.type === '综合大题');
-    const sourceRank = (q: ExamQuestion) =>
-      q.sourceTag === '老师作业原题' ? 0 : q.id.startsWith('os-big-') ? 1 : 2;
-    const map = new Map<OsBigTopicName, ExamQuestion[]>();
-    OS_BIG_TOPIC_ORDER.forEach((name) => map.set(name, []));
-    bigs.forEach((q) => {
-      const topic = getOsBigTopic(q);
-      map.get(topic)!.push(q);
-    });
-    return OS_BIG_TOPIC_ORDER.map((topic) => {
-      const list = [...(map.get(topic) || [])].sort((a, b) => sourceRank(a) - sourceRank(b));
+  // Unified merged topic/chapter tree whenever a specific question type is selected:
+  // - 综合大题: OS 7大专项 / CN 7大专项 / SE 9大应用分析专项
+  // - 单选/多选/判断/填空/简答: auto-merged across all sources by normalized chapter!
+  const typeGroupedTree = useMemo(() => {
+    if (selectedType === '全部') return [];
+    const typed = courseQuestions.filter((q) => q.type === selectedType);
+
+    const sourceRank = (q: ExamQuestion) => {
+      if (q.sourceTag === '老师作业原题') return 0;
+      if (q.sourceTag === '官方考纲母题') return 1;
+      if (q.sourceTag === '智慧树习题') return 2;
+      if (q.id.includes('-big-')) return 3;
+      if (q.id.includes('-prac-')) return 4;
+      return 5;
+    };
+
+    const buildGroup = (topic: string, rawList: ExamQuestion[]) => {
+      const list = [...rawList].sort((a, b) => sourceRank(a) - sourceRank(b));
       let pass = 0;
       let fail = 0;
-      let hwCount = 0;
       list.forEach((q) => {
-        if (q.sourceTag === '老师作业原题') hwCount += 1;
         const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
         if (st === 'mastered') pass += 1;
         else if (st === 'review') fail += 1;
       });
-      return {
-        topic,
-        pass,
-        fail,
-        count: list.length,
-        hwCount,
-        pracCount: list.length - hwCount,
-        questions: list,
-      };
-    }).filter((t) => t.count > 0);
-  }, [courseId, courseQuestions, userAnswers, selfGrades]);
+      return { topic, pass, fail, count: list.length, questions: list };
+    };
 
-  const osBigStats = useMemo(() => {
+    if (selectedType === '综合大题') {
+      const order: readonly string[] =
+        courseId === 'os'
+          ? OS_BIG_TOPIC_ORDER
+          : courseId === 'cn'
+            ? CN_BIG_TOPIC_ORDER
+            : SE_BIG_TOPIC_ORDER;
+      const classifier =
+        courseId === 'os'
+          ? getOsBigTopic
+          : courseId === 'cn'
+            ? getCnBigTopic
+            : getSeBigTopic;
+      const map = new Map<string, ExamQuestion[]>();
+      order.forEach((name) => map.set(name, []));
+      typed.forEach((q) => {
+        const t = classifier(q);
+        if (!map.has(t)) map.set(t, []);
+        map.get(t)!.push(q);
+      });
+      return order
+        .map((topic) => buildGroup(topic, map.get(topic) || []))
+        .filter((g) => g.count > 0);
+    }
+
+    // Objective / Fill-blank / Short-answer: auto-group by normalized chapter across all sources
+    const chMap = new Map<string, ExamQuestion[]>();
+    typed.forEach((q) => {
+      const ch = getNormalizedChapter(q);
+      if (!chMap.has(ch)) chMap.set(ch, []);
+      chMap.get(ch)!.push(q);
+    });
+    const sortedNames = sortChapterLabels(
+      Array.from(chMap.entries()).map(([name, list]) => ({ name, count: list.length }))
+    );
+    return sortedNames
+      .map(({ name }) => buildGroup(name, chMap.get(name) || []))
+      .filter((g) => g.count > 0);
+  }, [courseId, courseQuestions, selectedType, userAnswers, selfGrades]);
+
+  const typeGroupedStats = useMemo(() => {
     let pass = 0;
     let fail = 0;
     let total = 0;
-    osBigTopicTree.forEach((t) => {
+    typeGroupedTree.forEach((t) => {
       pass += t.pass;
       fail += t.fail;
       total += t.count;
     });
     return { pass, fail, total };
-  }, [osBigTopicTree]);
+  }, [typeGroupedTree]);
+
+  // Reset selectedOsBigTopic if switching type makes previous group name invalid
+  useEffect(() => {
+    if (
+      isTypeGroupedMode &&
+      selectedOsBigTopic !== '全部' &&
+      !typeGroupedTree.some((g) => g.topic === selectedOsBigTopic)
+    ) {
+      setSelectedOsBigTopic('全部');
+    }
+  }, [isTypeGroupedMode, selectedOsBigTopic, typeGroupedTree]);
 
   const filteredQuestions = useMemo(() => {
-    if (isOsBigTopicMode) {
+    if (isTypeGroupedMode) {
       const ordered =
         selectedOsBigTopic === '全部'
-          ? osBigTopicTree.flatMap((t) => t.questions)
-          : osBigTopicTree.find((t) => t.topic === selectedOsBigTopic)?.questions || [];
+          ? typeGroupedTree.flatMap((t) => t.questions)
+          : typeGroupedTree.find((t) => t.topic === selectedOsBigTopic)?.questions || [];
       const list = ordered.filter((q) => {
         const wrongOk = !onlyWrong || isInWrongBook(q);
         const wrongChOk =
@@ -607,8 +716,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     }
     return list;
   }, [
-    isOsBigTopicMode,
-    osBigTopicTree,
+    isTypeGroupedMode,
+    typeGroupedTree,
     selectedOsBigTopic,
     courseQuestions,
     selectedSource,
@@ -782,7 +891,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setRevealedIds((p) => stripCourse(p));
     setDraftAnswers((p) => stripCourse(p));
     setSelfGrades((p) => stripCourse(p));
-    setAiGrades((p) => stripCourse(p));
     onNotify(`已清空《${courseName}》的本地做题缓存`);
   };
 
@@ -842,54 +950,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       delete n[q.id];
       return n;
     });
-    setAiGrades((prev) => {
-      const n = { ...prev };
-      delete n[q.id];
-      return n;
-    });
-    setAiGradeErrors((prev) => {
-      const n = { ...prev };
-      delete n[q.id];
-      return n;
-    });
-  };
-
-  const handleGradeWithAI = async (q: ExamQuestion) => {
-    const draft = (draftAnswers[q.id] || '').trim();
-    if (!draft) {
-      onNotify('请先在作答区写下你的解题思路或答案，再点击 AI 批改');
-      return;
-    }
-    if (!isAIConfigured(aiConfig)) {
-      onNotify('请先点击右上角接入你的个人 Gemini / DeepSeek API Key');
-      onOpenAISettings();
-      return;
-    }
-    setAiGradingIds((p) => ({ ...p, [q.id]: true }));
-    setAiGradeErrors((p) => {
-      const n = { ...p };
-      delete n[q.id];
-      return n;
-    });
-    try {
-      const fb = await gradeSubjectiveAnswer({
-        cfg: aiConfig,
-        courseName,
-        stem: q.stem,
-        referenceAnswer: q.correctAnswer,
-        referenceAnalysis: q.analysis,
-        userAnswer: draft,
-      });
-      setAiGrades((p) => ({ ...p, [q.id]: fb }));
-      setRevealedIds((p) => ({ ...p, [q.id]: true }));
-    } catch (err) {
-      setAiGradeErrors((p) => ({
-        ...p,
-        [q.id]: err instanceof Error ? err.message : 'AI 批改失败',
-      }));
-    } finally {
-      setAiGradingIds((p) => ({ ...p, [q.id]: false }));
-    }
   };
 
   const currentQuestion = filteredQuestions[currentIndex];
@@ -937,11 +997,10 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               type="button"
               onClick={() => {
                 setSelectedType(tp);
-                if (courseId === 'os' && tp === '综合大题') {
+                setSelectedOsBigTopic('全部');
+                if (tp !== '全部') {
                   setSelectedSource('全部');
                   setSelectedKp('全部');
-                } else {
-                  setSelectedOsBigTopic('全部');
                 }
                 setCurrentIndex(0);
               }}
@@ -969,7 +1028,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         }
         className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-1.5"
       >
-        {isOsBigTopicMode ? (
+        {isTypeGroupedMode ? (
           <>
             <button
               type="button"
@@ -984,19 +1043,25 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   : 'text-stone-700 hover:bg-stone-100'
               }`}
             >
-              <span className="truncate">全部 7 大题型专项</span>
+              <span className="truncate">
+                {selectedType === '综合大题'
+                  ? `全部 ${typeGroupedTree.length} 大题型专项`
+                  : `全部${selectedType}（按章节合并）`}
+              </span>
               <TriCount
-                pass={osBigStats.pass}
-                fail={osBigStats.fail}
-                total={osBigStats.total}
+                pass={typeGroupedStats.pass}
+                fail={typeGroupedStats.fail}
+                total={typeGroupedStats.total}
                 onDark={selectedOsBigTopic === '全部'}
               />
             </button>
             <div className="px-1.5 pt-0.5 pb-1 text-[10.5px] text-stone-400">
-              已按考点自动合并「作业原题 + 压轴 + 变式练手」
+              {selectedType === '综合大题'
+                ? '已按考点自动合并「原题 / 考纲 / 压轴 / 练手」'
+                : '已跨来源按章节自动合并同题型题目'}
             </div>
 
-            {osBigTopicTree.map((grp) => {
+            {typeGroupedTree.map((grp) => {
               const isTopicSelected = selectedOsBigTopic === grp.topic;
               const isExpanded = Boolean(expandedGroups[grp.topic]);
               return (
@@ -1040,7 +1105,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                         setExpandedGroups((p) => ({ ...p, [grp.topic]: !isExpanded }))
                       }
                       className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
-                      aria-label="展开或收起专项题目"
+                      aria-label="展开或收起分类题目"
                     >
                       {isExpanded ? (
                         <ChevronDown className="w-3.5 h-3.5" />
@@ -1072,8 +1137,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                       {grp.questions.map((bq, qIdx) => {
                         const active = currentQuestion?.id === bq.id;
                         const st = getQuestionStatus(bq);
-                        const isHwItem = bq.sourceTag === '老师作业原题';
-                        const isBigItem = bq.id.startsWith('os-big-');
+                        const badge = getMiniSourceBadge(bq);
                         return (
                           <button
                             key={bq.id}
@@ -1102,18 +1166,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                                       : 'bg-stone-300'
                                 }`}
                               />
-                              <span className="truncate">{getOsBigShortLabel(bq)}</span>
+                              <span className="truncate">{getCompactSidebarLabel(bq)}</span>
                             </span>
                             <span
-                              className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                                isHwItem
-                                  ? 'bg-stone-100 text-stone-600'
-                                  : isBigItem
-                                    ? 'bg-amber-50 text-amber-800'
-                                    : 'bg-emerald-50/80 text-emerald-700'
-                              }`}
+                              className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium ${badge.cls}`}
                             >
-                              {isHwItem ? '原题' : isBigItem ? '压轴' : '练手'}
+                              {badge.label}
                             </span>
                           </button>
                         );
@@ -1261,9 +1319,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         : false;
     const selfGrade = selfGrades[q.id];
     const draft = draftAnswers[q.id] || '';
-    const isGradingAI = Boolean(aiGradingIds[q.id]);
-    const aiFeedback = aiGrades[q.id];
-    const aiError = aiGradeErrors[q.id];
 
     return (
       <div className="bg-white rounded-xl border border-stone-200/90 shadow-[0_1px_2px_rgba(28,25,23,0.03)] p-5 sm:p-7 space-y-5">
@@ -1524,37 +1579,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   </div>
                 )}
               </div>
-            ) : (
-              <textarea
-                rows={q.type === '简答' ? 3 : 4}
-                value={draft}
-                onChange={(e) => setDraftAnswers((p) => ({ ...p, [q.id]: e.target.value }))}
-                placeholder={
-                  q.type === '简答'
-                    ? '在此默写关键词或要点，完成后对照参考答案…'
-                    : '在此写下解题步骤或公式，完成后对照解析或使用 AI 批改…'
-                }
-                className="w-full rounded-lg border border-stone-200 bg-[#FAF9F6] focus:bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-stone-500 transition"
-              />
-            )}
+            ) : null}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-800 hover:bg-stone-100 cursor-pointer transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
                 >
                   {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {isRevealed ? '收起解析' : '核对答案与解析'}
-                </button>
-                <button
-                  type="button"
-                  disabled={isGradingAI}
-                  onClick={() => handleGradeWithAI(q)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-45 cursor-pointer transition"
-                >
-                  {isGradingAI ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-amber-300" />}
-                  {isGradingAI ? '批改中…' : 'AI 批改'}
+                  {isRevealed ? '收起解析' : '展开答案与解析'}
                 </button>
               </div>
               <div className="flex items-center gap-1.5">
@@ -1589,16 +1623,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 </button>
               </div>
             </div>
-            {aiError && <div className="text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-2">{aiError}</div>}
-            {aiFeedback && (
-              <div className="border-l-2 border-stone-900 bg-[#FAF9F6] rounded-r-lg p-3.5 space-y-1.5">
-                <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-stone-500" />
-                  AI 批改反馈（{getAIStatusLabel(aiConfig)}）
-                </div>
-                <div className="text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed">{aiFeedback}</div>
-              </div>
-            )}
           </div>
         )}
 
@@ -1743,8 +1767,14 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       <MobileSlimTriggerBar
         buttonLabel="题库目录"
         currentLabel={
-          isOsBigTopicMode
-            ? `综合大题 · ${selectedOsBigTopic === '全部' ? '7 大题型专项' : selectedOsBigTopic}`
+          isTypeGroupedMode
+            ? `${selectedType} · ${
+                selectedOsBigTopic === '全部'
+                  ? selectedType === '综合大题'
+                    ? `${typeGroupedTree.length} 大题型专项`
+                    : '按章节合并'
+                  : selectedOsBigTopic
+              }`
             : `${onlyWrong ? '错题本' : selectedSource === '全部' ? '全部题库' : selectedSource}${selectedKp !== '全部' ? ` · ${selectedKp}` : ''}${selectedType !== '全部' ? ` · ${selectedType}` : ''}`
         }
         onOpen={() => setMobileFilterOpen(true)}
