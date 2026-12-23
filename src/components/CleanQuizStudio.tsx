@@ -254,6 +254,7 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
 function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
   if (q.schoolBadge === '★ PPT重中之重') return { label: 'PPT原例', cls: 'bg-amber-100 text-amber-900 font-semibold' };
   if (q.schoolBadge === '★ 每章TOP1必背') return { label: 'TOP1必背', cls: 'bg-rose-100 text-rose-800 font-semibold' };
+  if (q.schoolBadge === '★ 40分简答核心') return { label: '40分核心', cls: 'bg-rose-100 text-rose-800 font-semibold' };
   if (q.sourceTag === '老师作业原题') return { label: '原题', cls: 'bg-stone-100 text-stone-600' };
   if (q.sourceTag === '官方考纲母题') return { label: '考纲', cls: 'bg-sky-50 text-sky-700' };
   if (q.sourceTag === '智慧树习题') return { label: '智慧树', cls: 'bg-teal-50 text-teal-700' };
@@ -1338,6 +1339,11 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             {q.schoolBadge === '★ 每章TOP1必背' && (
               <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200/90 text-[11px] font-semibold shrink-0">
                 ★ 每章TOP1必背
+              </span>
+            )}
+            {q.schoolBadge === '★ 40分简答核心' && (
+              <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200/90 text-[11px] font-semibold shrink-0">
+                ★ 40分简答核心
               </span>
             )}
             <span className="text-stone-500 font-medium">{q.sourceTag}</span>
