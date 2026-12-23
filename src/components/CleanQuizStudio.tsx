@@ -148,7 +148,7 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   if (/磁盘|大容量存储器|寻道|柱面|磁道|扇区|三维坐标/.test(combined)) {
     return '专项7 · 磁盘寻址与调度';
   }
-  if (/PV|进程同步|同步互斥|理发师|独木桥|单行桥|和尚|面包店|自行车|博物馆|货架|前驱图/.test(combined)) {
+  if (/PV|进程同步|同步互斥|理发师|独木桥|单行桥|和尚|面包店|自行车|博物馆|货架|前驱图|哲学家/.test(combined)) {
     return '专项1 · PV 同步互斥与并发';
   }
   if (/死锁|银行家|RAG/.test(combined)) {
@@ -237,7 +237,7 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
     .replace(/^习题课\d+\s*·\s*/, '')
     .replace(/^考点\d+\s*·\s*/, '')
     .replace(
-      /^(?:PV\s*变式|银行家算法变式|死锁综合|死锁检测|CPU\s*调度|多级页表专题\s*\d+|TLB\s*专题|动态分区|页面置换|第8章强化\s*\d+|磁盘调度\s*\d+|磁盘时间|磁盘三维坐标与位示图|流水线变式|物理层联立|CDMA\s*变式|时延对比|CRC\s*变式|CSMA\/CD\s*变式|交换机自学习|透明传输|IPv4\s*进阶|VLSM\s*变式|CIDR\s*聚合|IPv4\s*首部校验和|NAT\s*\/\s*NAPT|最长前缀匹配|RIP\s*更新表|OSPF\s*链路状态|跨网段转发全流程|RTO\s*估算|TCP\s*握手挥手|ARQ\s*窗口边界|TCP\s*滑动窗口|cwnd\s*双事件推演|慢开始耗时|双窗口联合|锯齿平均吞吐|HTTP\s*RTT\s*对比|DNS\s*查询全流程|WLAN\s*802\.11|DFD\s*建模\s*\d+|DFD\s*诊错与补全|用例图建模\s*\d+|类图建模\s*\d+|顺序图建模\s*\d+|状态图建模\s*\d+|活动图建模\s*\d+|白盒经典\s*\d+|黑盒经典\s*\d+|结构设计\s*\d+)\s*·\s*/,
+      /^(?:PPT原例\s*\d+|PV\s*变式|银行家算法变式|死锁综合|死锁检测|CPU\s*调度|多级页表专题\s*\d+|TLB\s*专题|动态分区|页面置换|第8章强化\s*\d+|磁盘调度\s*\d+|磁盘时间|磁盘三维坐标与位示图|流水线变式|物理层联立|CDMA\s*变式|时延对比|CRC\s*变式|CSMA\/CD\s*变式|交换机自学习|透明传输|IPv4\s*进阶|VLSM\s*变式|CIDR\s*聚合|IPv4\s*首部校验和|NAT\s*\/\s*NAPT|最长前缀匹配|RIP\s*更新表|OSPF\s*链路状态|跨网段转发全流程|RTO\s*估算|TCP\s*握手挥手|ARQ\s*窗口边界|TCP\s*滑动窗口|cwnd\s*双事件推演|慢开始耗时|双窗口联合|锯齿平均吞吐|HTTP\s*RTT\s*对比|DNS\s*查询全流程|WLAN\s*802\.11|DFD\s*建模\s*\d+|DFD\s*诊错与补全|用例图建模\s*\d+|类图建模\s*\d+|顺序图建模\s*\d+|状态图建模\s*\d+|活动图建模\s*\d+|白盒经典\s*\d+|黑盒经典\s*\d+|结构设计\s*\d+)\s*·\s*/,
       ''
     );
   if (q.type !== '综合大题' && q.type !== '简答') {
@@ -252,6 +252,8 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
 }
 
 function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
+  if (q.schoolBadge === '★ PPT重中之重') return { label: 'PPT原例', cls: 'bg-amber-100 text-amber-900 font-semibold' };
+  if (q.schoolBadge === '★ 每章TOP1必背') return { label: 'TOP1必背', cls: 'bg-rose-100 text-rose-800 font-semibold' };
   if (q.sourceTag === '老师作业原题') return { label: '原题', cls: 'bg-stone-100 text-stone-600' };
   if (q.sourceTag === '官方考纲母题') return { label: '考纲', cls: 'bg-sky-50 text-sky-700' };
   if (q.sourceTag === '智慧树习题') return { label: '智慧树', cls: 'bg-teal-50 text-teal-700' };
@@ -1328,6 +1330,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             <span className="px-2 py-0.5 rounded bg-stone-900 text-white text-[11px] font-medium shrink-0">
               {q.type}
             </span>
+            {q.schoolBadge === '★ PPT重中之重' && (
+              <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200/90 text-[11px] font-semibold shrink-0">
+                ★ PPT重中之重
+              </span>
+            )}
+            {q.schoolBadge === '★ 每章TOP1必背' && (
+              <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200/90 text-[11px] font-semibold shrink-0">
+                ★ 每章TOP1必背
+              </span>
+            )}
             <span className="text-stone-500 font-medium">{q.sourceTag}</span>
             <span className="text-stone-300">/</span>
             <span className="text-stone-700 font-medium truncate">{q.knowledgePoint}</span>
