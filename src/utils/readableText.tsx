@@ -143,6 +143,7 @@ export function renderInlineRichText(
 function isAsciiDiagramOrLongDivLine(rawLine: string): boolean {
   const t = rawLine.trim();
   if (!t) return false;
+  if (/^[•▪●◦【]/.test(t) || t.includes('**') || t.includes('`')) return false;
   return (
     /[┌┐└┘├┤┬┴┼│─]{2,}/.test(t) ||
     /^[_─-]{4,}/.test(t) ||

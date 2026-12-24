@@ -40,18 +40,21 @@ export function saveAnswerMode(mode: AnswerDisplayMode): void {
 
 export const SOURCE_BADGE_MAP: Record<
   'given' | 'derived' | 'constant',
-  { label: string; className: string }
+  { label: string; seLabel: string; className: string }
 > = {
   given: {
     label: '题干明给',
+    seLabel: '题干明给',
     className: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
   },
   derived: {
     label: '一步换算',
+    seLabel: '一步推导',
     className: 'bg-amber-50 text-amber-800 border-amber-200/90',
   },
   constant: {
     label: '隐藏常量',
+    seLabel: '隐藏规约',
     className: 'bg-rose-50 text-rose-800 border-rose-200/90',
   },
 };
@@ -59,25 +62,32 @@ export const SOURCE_BADGE_MAP: Record<
 const FormulaProvenanceCard: React.FC<{
   guide: NonNullable<ExamQuestion['formulaGuide']>;
   compact?: boolean;
-}> = ({ guide, compact = false }) => {
+  isSe?: boolean;
+}> = ({ guide, compact = false, isSe = false }) => {
   const hasSourceTags = guide.variables.some((v) => Boolean(v.source));
   return (
     <div className="space-y-2.5 pt-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
           <Calculator className="w-3.5 h-3.5 text-stone-400" />
-          {compact ? '本题取数溯源（为什么用 & 数值哪来的）' : '公式选型与变量取数卡'}
+          {isSe
+            ? compact
+              ? '本题画图要素溯源（为什么这样画 & 要素哪来的）'
+              : '画图选型与要素取数卡'
+            : compact
+            ? '本题取数溯源（为什么用 & 数值哪来的）'
+            : '公式选型与变量取数卡'}
         </div>
         {hasSourceTags && (
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
             <span className="px-1.5 py-0.5 rounded border bg-emerald-50 text-emerald-800 border-emerald-200/90">
-              题干明给
+              {isSe ? SOURCE_BADGE_MAP.given.seLabel : SOURCE_BADGE_MAP.given.label}
             </span>
             <span className="px-1.5 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-200/90">
-              一步换算
+              {isSe ? SOURCE_BADGE_MAP.derived.seLabel : SOURCE_BADGE_MAP.derived.label}
             </span>
             <span className="px-1.5 py-0.5 rounded border bg-rose-50 text-rose-800 border-rose-200/90">
-              隐藏常量
+              {isSe ? SOURCE_BADGE_MAP.constant.seLabel : SOURCE_BADGE_MAP.constant.label}
             </span>
           </div>
         )}
@@ -87,7 +97,9 @@ const FormulaProvenanceCard: React.FC<{
         <div className="border-l-2 border-amber-500 bg-amber-50/55 rounded-r-lg px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed flex items-start gap-2">
           <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-amber-900 mr-1">为什么用这个公式：</span>
+            <span className="font-semibold text-amber-900 mr-1">
+              {isSe ? '为什么这样画/选此法：' : '为什么用这个公式：'}
+            </span>
             <span>{renderInlineRichText(guide.why)}</span>
           </div>
         </div>
@@ -124,7 +136,7 @@ const FormulaProvenanceCard: React.FC<{
                   <span
                     className={`shrink-0 text-[10.5px] font-medium px-1.5 py-0.5 rounded border ${badge.className}`}
                   >
-                    {badge.label}
+                    {isSe ? badge.seLabel : badge.label}
                   </span>
                 )}
               </div>
@@ -405,7 +417,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             )}
 
             {q.type === '综合大题' && q.formulaGuide && (q.formulaGuide.why || q.formulaGuide.variables.some((v) => v.source)) && (
-              <FormulaProvenanceCard guide={q.formulaGuide} compact />
+              <FormulaProvenanceCard guide={q.formulaGuide} compact isSe={q.courseId === 'se'} />
             )}
 
             {em.steps && em.steps.length > 0 && (
@@ -471,7 +483,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
           <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
 
-          {q.formulaGuide && <FormulaProvenanceCard guide={q.formulaGuide} />}
+          {q.formulaGuide && <FormulaProvenanceCard guide={q.formulaGuide} isSe={q.courseId === 'se'} />}
 
           {q.stepByStep && q.stepByStep.length > 0 && !duplicateSteps && (
             <div className="space-y-2 pt-1">
