@@ -115,7 +115,7 @@ export function App() {
   const [guideDocCounts, setGuideDocCounts] = useState<Record<string, number>>({
     os: 19,
     cn: 11,
-    se: 10,
+    se: 9,
   });
   const [activeGuideDocId, setActiveGuideDocId] = useState<string | undefined>(undefined);
   const [activeGuideKeyword, setActiveGuideKeyword] = useState<string | undefined>(undefined);

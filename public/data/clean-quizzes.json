@@ -17533,7 +17533,7 @@
       "knowledgePoint": "过程模型与敏捷DevOps",
       "type": "判断",
       "sourceTag": "考点模拟练习",
-      "schoolBadge": "软工实验四 · 华为CodeArts关联考点",
+      "schoolBadge": "SE3.3 · DevOps 持续集成考点",
       "stem": "【判断】在敏捷开发 Scrum 框架与华为 CodeArts DevOps 实践中，持续集成（CI）强调开发者高频将代码合并至主干并自动触发静态代码检查（CodeCheck）与自动化构建测试，从而尽早暴露集成缺陷。",
       "options": [
         "正确",
@@ -17542,7 +17542,7 @@
       "correctAnswer": "正确",
       "analysis": "正确！持续集成（CI）的核心目标就是“小步快跑、频繁合并、自动门禁检查”，尽早消灭集成冲突和低级代码缺陷。",
       "stepByStep": [
-        "第 1 步（对照你的实验四）：回顾你在华为 CodeArts 里跑过的流水线：代码推送 → CodeCheck 静态扫描 → 编译构建 → 自动部署，这就是标准 CI/CD。"
+        "第 1 步（对照标准 CI/CD 流水线）：代码推送 → 静态代码扫描 → 自动编译构建 → 自动测试与部署，这就是标准持续集成（CI）流程。"
       ],
       "sourceRef": {
         "pptDeckId": "deck-se-7",
