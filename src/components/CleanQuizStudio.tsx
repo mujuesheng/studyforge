@@ -118,8 +118,8 @@ const OS_BIG_TOPIC_ORDER = [
   '专项3 · 进程状态与 CPU 调度',
   '专项4 · 内存分页与多级页表',
   '专项5 · 页面置换与缺页率',
-  '专项6 · 文件系统(FILE_x/混合索引/FAT)',
-  '专项7 · 磁盘寻址与调度',
+  '专项6 · 文件系统(FILE_x/混合索引/成组/dup)',
+  '专项7 · 磁盘寻址与 I/O 缓冲',
 ] as const;
 
 type OsBigTopicName = (typeof OS_BIG_TOPIC_ORDER)[number];
@@ -135,18 +135,18 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   if (ch.includes('大题专项 · CPU 调度')) return '专项3 · 进程状态与 CPU 调度';
   if (ch.includes('大题专项 · 内存分页')) return '专项4 · 内存分页与多级页表';
   if (ch.includes('大题专项 · 页面置换')) return '专项5 · 页面置换与缺页率';
-  if (ch.includes('大题专项 · 文件系统')) return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
-  if (ch.includes('大题专项 · 磁盘')) return '专项7 · 磁盘寻址与调度';
+  if (ch.includes('大题专项 · 文件系统')) return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
+  if (ch.includes('大题专项 · 磁盘') || ch.includes('大题专项 · I/O')) return '专项7 · 磁盘寻址与 I/O 缓冲';
 
   // 2. Exact ID overrides for multi-topic / special big questions
-  if (id === 'os-big-7') return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
+  if (id === 'os-big-7') return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
   if (id === 'os-big-5') return '专项4 · 内存分页与多级页表';
   if (id === 'os-big-6') return '专项5 · 页面置换与缺页率';
   if (id === 'os-hw-01' || id === 'os-big-1') return '专项3 · 进程状态与 CPU 调度';
 
   // 3. Domain-priority matching (disk before file/schedule; TLB/EAT before page-fault)
-  if (/磁盘|大容量存储器|寻道|柱面|磁道|扇区|三维坐标/.test(combined)) {
-    return '专项7 · 磁盘寻址与调度';
+  if (/磁盘|大容量存储器|寻道|柱面|磁道|扇区|三维坐标|单缓冲|双缓冲|I\/O\s*缓冲/.test(combined)) {
+    return '专项7 · 磁盘寻址与 I/O 缓冲';
   }
   if (/PV|进程同步|同步互斥|理发师|独木桥|单行桥|和尚|面包店|自行车|博物馆|货架|前驱图|哲学家/.test(combined)) {
     return '专项1 · PV 同步互斥与并发';
@@ -163,8 +163,8 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   if (/置换|缺页|Belady|Clock|OPT|FIFO|LRU|按行.*按列|顺序访问.*1~1000/.test(combined)) {
     return '专项5 · 页面置换与缺页率';
   }
-  if (/文件|FILE_x|混合索引|FAT|i-node|隐式链接|FCB/.test(combined)) {
-    return '专项6 · 文件系统(FILE_x/混合索引/FAT)';
+  if (/文件|FILE_x|混合索引|FAT|i-node|隐式链接|FCB|成组链接|dup|lseek/.test(combined)) {
+    return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
   }
   return '专项4 · 内存分页与多级页表';
 }
