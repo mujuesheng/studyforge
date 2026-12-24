@@ -38,7 +38,106 @@ export function saveAnswerMode(mode: AnswerDisplayMode): void {
   }
 }
 
-export interface AnswerExplanationPanelProps {
+export const SOURCE_BADGE_MAP: Record<
+  'given' | 'derived' | 'constant',
+  { label: string; className: string }
+> = {
+  given: {
+    label: '题干明给',
+    className: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
+  },
+  derived: {
+    label: '一步换算',
+    className: 'bg-amber-50 text-amber-800 border-amber-200/90',
+  },
+  constant: {
+    label: '隐藏常量',
+    className: 'bg-rose-50 text-rose-800 border-rose-200/90',
+  },
+};
+
+const FormulaProvenanceCard: React.FC<{
+  guide: NonNullable<ExamQuestion['formulaGuide']>;
+  compact?: boolean;
+}> = ({ guide, compact = false }) => {
+  const hasSourceTags = guide.variables.some((v) => Boolean(v.source));
+  return (
+    <div className="space-y-2.5 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+          <Calculator className="w-3.5 h-3.5 text-stone-400" />
+          {compact ? '本题取数溯源（为什么用 & 数值哪来的）' : '公式选型与变量取数卡'}
+        </div>
+        {hasSourceTags && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+            <span className="px-1.5 py-0.5 rounded border bg-emerald-50 text-emerald-800 border-emerald-200/90">
+              题干明给
+            </span>
+            <span className="px-1.5 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-200/90">
+              一步换算
+            </span>
+            <span className="px-1.5 py-0.5 rounded border bg-rose-50 text-rose-800 border-rose-200/90">
+              隐藏常量
+            </span>
+          </div>
+        )}
+      </div>
+
+      {guide.why && (
+        <div className="border-l-2 border-amber-500 bg-amber-50/55 rounded-r-lg px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed flex items-start gap-2">
+          <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <span className="font-semibold text-amber-900 mr-1">为什么用这个公式：</span>
+            <span>{renderInlineRichText(guide.why)}</span>
+          </div>
+        </div>
+      )}
+
+      {!compact && (
+        <div className="font-mono text-[12.5px] sm:text-[13px] text-stone-900 bg-[#FAF9F6] border border-stone-200/90 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+          {guide.formula}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {guide.variables.map((v, vi) => {
+          const badge = v.source ? SOURCE_BADGE_MAP[v.source] : null;
+          return (
+            <div
+              key={vi}
+              className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 px-3 py-2 text-xs space-y-1.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span className="shrink-0 font-mono font-semibold text-stone-900 bg-white border border-stone-200 px-1.5 py-0.5 rounded">
+                    {v.symbol}
+                  </span>
+                  {v.value && (
+                    <span className="font-mono font-semibold text-stone-800 bg-stone-100/90 px-1.5 py-0.5 rounded break-all">
+                      {v.value.trim().startsWith('=') || /^[A-Za-z_\u4e00-\u9fff0-9]+\s*=/.test(v.value.trim())
+                        ? v.value.trim()
+                        : `= ${v.value.trim()}`}
+                    </span>
+                  )}
+                </div>
+                {badge && (
+                  <span
+                    className={`shrink-0 text-[10.5px] font-medium px-1.5 py-0.5 rounded border ${badge.className}`}
+                  >
+                    {badge.label}
+                  </span>
+                )}
+              </div>
+              <div className="text-stone-700 leading-relaxed">{renderInlineRichText(v.meaning)}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+interface AnswerExplanationPanelProps {
   question: ExamQuestion;
   mode: AnswerDisplayMode;
   onChangeMode: (mode: AnswerDisplayMode) => void;
@@ -305,6 +404,10 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
             )}
 
+            {q.type === '综合大题' && q.formulaGuide && (q.formulaGuide.why || q.formulaGuide.variables.some((v) => v.source)) && (
+              <FormulaProvenanceCard guide={q.formulaGuide} compact />
+            )}
+
             {em.steps && em.steps.length > 0 && (
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
@@ -368,30 +471,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
           <AnswerFiguresStrip images={q.answerImages} onZoom={setZoomedImg} />
 
-          {q.formulaGuide && (
-            <div className="space-y-2.5 pt-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                <Calculator className="w-3.5 h-3.5 text-stone-400" />
-                核心公式与变量拆解
-              </div>
-              <div className="font-mono text-[12.5px] sm:text-[13px] text-stone-900 bg-[#FAF9F6] border border-stone-200/90 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
-                {q.formulaGuide.formula}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {q.formulaGuide.variables.map((v, vi) => (
-                  <div
-                    key={vi}
-                    className="flex items-start gap-2 rounded-lg bg-[#FAF9F6] border border-stone-200/75 px-3 py-2 text-xs"
-                  >
-                    <span className="shrink-0 font-mono font-semibold text-stone-900 bg-white border border-stone-200 px-1.5 py-0.5 rounded">
-                      {v.symbol}
-                    </span>
-                    <span className="text-stone-700 leading-relaxed">{renderInlineRichText(v.meaning)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          {q.formulaGuide && <FormulaProvenanceCard guide={q.formulaGuide} />}
 
           {q.stepByStep && q.stepByStep.length > 0 && !duplicateSteps && (
             <div className="space-y-2 pt-1">

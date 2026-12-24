@@ -64,8 +64,14 @@ export interface ExamQuestion {
   videoQuery?: string;
   douyinQuery?: string;
   formulaGuide?: {
+    why?: string;
     formula: string;
-    variables: { symbol: string; meaning: string }[];
+    variables: {
+      symbol: string;
+      value?: string;
+      source?: 'given' | 'derived' | 'constant';
+      meaning: string;
+    }[];
   };
   stepByStep?: string[];
   examMode?: ExamCramAnswer;
