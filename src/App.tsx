@@ -112,6 +112,11 @@ export function App() {
 
   const [examBank, setExamBank] = useState<ExamQuestion[]>([]);
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
+  const [guideDocCounts, setGuideDocCounts] = useState<Record<string, number>>({
+    os: 19,
+    cn: 11,
+    se: 10,
+  });
   const [activeGuideDocId, setActiveGuideDocId] = useState<string | undefined>(undefined);
   const [activeGuideKeyword, setActiveGuideKeyword] = useState<string | undefined>(undefined);
   const [guideJumpTarget, setGuideJumpTarget] = useState<GuideJumpTarget | undefined>(undefined);
@@ -597,7 +602,7 @@ export function App() {
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span>精讲宝典</span>
                   <span className="text-[11px] text-stone-400 tabular-nums">
-                    {courseId === 'os' ? '17份' : '8份'}
+                    {`${guideDocCounts[courseId] ?? 0}份`}
                   </span>
                 </button>
                 <button
@@ -633,6 +638,9 @@ export function App() {
                 annotations={annotations}
                 onAddAnnotation={handleAddAnnotation}
                 onDeleteAnnotation={handleDeleteAnnotation}
+                onDocCountLoaded={(cnt) =>
+                  setGuideDocCounts((prev) => (prev[courseId] === cnt ? prev : { ...prev, [courseId]: cnt }))
+                }
                 onNotify={notify}
               />
             ) : (

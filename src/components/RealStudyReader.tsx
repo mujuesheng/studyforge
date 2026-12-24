@@ -34,7 +34,8 @@ import {
 } from './MobileLeftDrawer';
 
 export interface RealBlock {
-  type: 'h3' | 'p' | 'table' | 'img';
+  type: 'h3' | 'p' | 'table' | 'img' | 'callout';
+  title?: string;
   text?: string;
   rows?: string[][];
   src?: string;
@@ -81,6 +82,7 @@ export interface RealStudyReaderProps {
   annotations: RegionAnnotation[];
   onAddAnnotation: (ann: RegionAnnotation) => void;
   onDeleteAnnotation: (id: string) => void;
+  onDocCountLoaded?: (count: number) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -115,9 +117,16 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   annotations,
   onAddAnnotation,
   onDeleteAnnotation,
+  onDocCountLoaded,
   onNotify,
 }) => {
   const [bundle, setBundle] = useState<RealCourseBundle | null>(null);
+
+  useEffect(() => {
+    if (bundle && onDocCountLoaded) {
+      onDocCountLoaded(bundle.docs.length);
+    }
+  }, [bundle, onDocCountLoaded]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -607,7 +616,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     ];
     for (const b of activeSection.blocks) {
       if (b.type === 'h3' && b.text) lines.push(`### ${b.text}\n`);
-      else if (b.type === 'p' && b.text) lines.push(`${b.text}\n`);
+      else if (b.type === 'callout' && (b.title || b.text)) {
+        if (b.title) lines.push(`> ${b.title}`);
+        if (b.text) lines.push(`> ${b.text.replace(/\n/g, '\n> ')}\n`);
+      } else if (b.type === 'p' && b.text) lines.push(`${b.text}\n`);
       else if (b.type === 'table' && b.rows && b.rows.length > 0) {
         const hdr = b.rows[0];
         lines.push(`| ${hdr.map((c) => c.replace(/\n/g, ' ')).join(' | ')} |`);
@@ -1179,6 +1191,38 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         >
                           <HighlightText text={blk.text} query={hlQuery} terms={hlTerms} />
                         </h4>
+                      );
+                    }
+                    if (blk.type === 'callout' && (blk.title || blk.text)) {
+                      const isPitfall = Boolean(blk.title && /坑|避坑|雷区|易错|扣分/.test(blk.title));
+                      return (
+                        <div
+                          key={bIdx}
+                          data-block-idx={bIdx}
+                          className={`my-2.5 border-l-2 rounded-r-lg px-4 py-3 space-y-1.5 ${
+                            inSpot
+                              ? 'border-amber-500 bg-amber-50/75'
+                              : isPitfall
+                              ? 'border-rose-400 bg-rose-50/45'
+                              : 'border-amber-500 bg-amber-50/50'
+                          }`}
+                        >
+                          {blk.title && (
+                            <div
+                              className={`text-[13.5px] font-semibold leading-snug ${
+                                isPitfall ? 'text-rose-900' : 'text-amber-950'
+                              }`}
+                            >
+                              <HighlightText text={blk.title} query={hlQuery} terms={hlTerms} />
+                            </div>
+                          )}
+                          {blk.text &&
+                            renderStudyBlockText(blk.text, {
+                              query: hlQuery,
+                              terms: hlTerms,
+                              inSpot,
+                            })}
+                        </div>
                       );
                     }
                     if (blk.type === 'p' && blk.text) {
