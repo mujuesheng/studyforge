@@ -23049,7 +23049,7 @@
           "sections": [
             {
               "id": "cn-18-sec-13",
-              "title": "类 13 · 停等/GBN/SR 窗口上限 `W_T+W_R≤2^n` + 信道利用率 + UDP 伪首部",
+              "title": "类 13 · 停等/GBN/SR 窗口上限 W_T+W_R≤2^n + 信道利用率 + UDP 伪首部",
               "blocks": [
                 {
                   "type": "callout",

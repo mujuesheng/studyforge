@@ -92,7 +92,7 @@ export function renderInlineRichText(
     return renderHighlightedLeaf(text, matcher, 'plain');
   }
 
-  const tokens = text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g);
+  const tokens = text.split(/(\*\*(?:[^*\n]|\*(?!\*))+\*\*|`[^`\n]+`)/g);
   return (
     <>
       {tokens.map((tok, i) => {
@@ -223,6 +223,23 @@ export function splitReadableLines(rawLine: string): string[] {
     .filter(Boolean);
 }
 
+function isStudyCodeOrBoxLine(rawLine: string): boolean {
+  const t = rawLine.trim();
+  if (!t) return false;
+  if (isAsciiDiagramOrLongDivLine(rawLine)) return true;
+  return (
+    /^\+[-+=]{3,}\+$/.test(t) ||
+    /^\|[-+=<>\s]{3,}\|$/.test(t) ||
+    /^\|.*\|.*\|/.test(t) ||
+    /^\|<[-]+/.test(t) ||
+    /^\/\/\s/.test(t) ||
+    /^#\s+/.test(t) ||
+    /^\$\s+[a-zA-Z]/.test(t) ||
+    /^[A-Za-z_][A-Za-z0-9_,\s]*\s*=\s*.+(?:\*\*|print\(|#\s|\be\d)/.test(t) ||
+    /^(?:print|for|if|while|def|return|struct|int|void|semaphore)\b.*[();{:]/.test(t)
+  );
+}
+
 /**
  * Renders a single study-guide paragraph or callout cell with automatic line breaks
  * before numbered items, clean hanging indents, inline rich text (zero raw ** or `),
@@ -245,10 +262,22 @@ export function renderStudyBlockText(
   const compact = Boolean(options?.compact);
 
   const rawLines = text.replace(/\r\n/g, '\n').replace(/<br\s*\/?>/gi, '\n').split('\n');
-  const segments: Array<{ kind: 'code'; lines: string[] } | { kind: 'line'; text: string }> = [];
+  const segments: Array<
+    | { kind: 'code'; lines: string[] }
+    | { kind: 'hr' }
+    | { kind: 'quote'; text: string }
+    | { kind: 'heading'; text: string }
+    | { kind: 'line'; text: string }
+  > = [];
   let ri = 0;
   while (ri < rawLines.length) {
-    if (rawLines[ri].trim().startsWith('```')) {
+    const curRaw = rawLines[ri];
+    const curTrim = curRaw.trim();
+    if (!curTrim) {
+      ri += 1;
+      continue;
+    }
+    if (curTrim.startsWith('```')) {
       const codeLines: string[] = [];
       ri += 1;
       while (ri < rawLines.length && !rawLines[ri].trim().startsWith('```')) {
@@ -259,7 +288,63 @@ export function renderStudyBlockText(
       if (codeLines.length > 0) segments.push({ kind: 'code', lines: codeLines });
       continue;
     }
-    for (const ln of splitReadableLines(rawLines[ri])) {
+    if (/^-{3,}$/.test(curTrim)) {
+      segments.push({ kind: 'hr' });
+      ri += 1;
+      continue;
+    }
+    if (/^#{2,6}\s+/.test(curTrim)) {
+      segments.push({ kind: 'heading', text: curTrim.replace(/^#{2,6}\s+/, '').trim() });
+      ri += 1;
+      continue;
+    }
+    if (/^>\s*/.test(curTrim)) {
+      const qText = curTrim.replace(/^>\s*/, '').trim();
+      if (qText) segments.push({ kind: 'quote', text: qText });
+      ri += 1;
+      continue;
+    }
+    if (isStudyCodeOrBoxLine(curRaw)) {
+      const boxLines: string[] = [curRaw];
+      ri += 1;
+      while (ri < rawLines.length) {
+        const nextRaw = rawLines[ri];
+        const nextTrim = nextRaw.trim();
+        if (!nextTrim) {
+          // Keep blank line inside code/box only if followed by another code/box line
+          if (ri + 1 < rawLines.length && isStudyCodeOrBoxLine(rawLines[ri + 1])) {
+            boxLines.push('');
+            ri += 1;
+            continue;
+          }
+          break;
+        }
+        if (
+          isStudyCodeOrBoxLine(nextRaw) ||
+          /^\s{2,}\S/.test(nextRaw) ||
+          /^[0-9\s]{4,}$/.test(nextTrim) ||
+          /^\|/.test(nextTrim)
+        ) {
+          boxLines.push(nextRaw);
+          ri += 1;
+          continue;
+        }
+        break;
+      }
+      if (
+        boxLines.length >= 2 ||
+        /^\+[-+=]{3,}\+$|^\|.*\|.*\|/.test(boxLines[0].trim()) ||
+        /^#\s|^\/\/\s|^\$\s/.test(boxLines[0].trim())
+      ) {
+        segments.push({ kind: 'code', lines: boxLines });
+        continue;
+      }
+      for (const ln of splitReadableLines(boxLines[0])) {
+        segments.push({ kind: 'line', text: ln });
+      }
+      continue;
+    }
+    for (const ln of splitReadableLines(curRaw)) {
       segments.push({ kind: 'line', text: ln });
     }
     ri += 1;
@@ -295,6 +380,31 @@ export function renderStudyBlockText(
             >
               {seg.lines.join('\n')}
             </pre>
+          );
+        }
+        if (seg.kind === 'hr') {
+          return <hr key={idx} className="my-2 border-stone-200/90" />;
+        }
+        if (seg.kind === 'heading') {
+          return (
+            <div
+              key={idx}
+              className={`${compact ? 'text-xs' : 'text-[13px]'} font-semibold text-stone-900 tracking-tight ${
+                idx > 0 ? 'pt-1.5' : ''
+              }`}
+            >
+              {renderInlineRichText(seg.text, highlight)}
+            </div>
+          );
+        }
+        if (seg.kind === 'quote') {
+          return (
+            <div
+              key={idx}
+              className={`border-l-2 border-stone-300 bg-stone-50/80 pl-3 pr-2 py-1 rounded-r ${bodySize} text-stone-600 break-words`}
+            >
+              {renderInlineRichText(seg.text, highlight)}
+            </div>
           );
         }
         const ln = seg.text;

@@ -847,7 +847,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                       : 'text-stone-600 hover:bg-stone-100'
                                   }`}
                                 >
-                                  <span className="line-clamp-2">{sec.title}</span>
+                                  <span className="line-clamp-2">{stripMarkdownForSnippet(sec.title)}</span>
                                 </button>
                               );
                             })}
@@ -940,7 +940,9 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                       <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.2 rounded bg-stone-100 text-stone-600">
                         {m.doc.shortLabel}
                       </span>
-                      <span className="text-[11px] font-semibold text-stone-900 truncate">{m.section.title}</span>
+                      <span className="text-[11px] font-semibold text-stone-900 truncate">
+                        {stripMarkdownForSnippet(m.section.title)}
+                      </span>
                     </div>
                     <div className="text-[10.5px] text-stone-500 truncate mt-0.5">
                       <HighlightText text={stripMarkdownForSnippet(m.snippet)} query={searchQuery} />
@@ -1006,7 +1008,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                 : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
                             }`}
                           >
-                            <span className="line-clamp-2">{sec.title}</span>
+                            <span className="line-clamp-2">{stripMarkdownForSnippet(sec.title)}</span>
                             {annCnt > 0 && (
                               <span
                                 className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium tabular-nums ${
@@ -1038,7 +1040,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                     {activeChapter.title}
                   </div>
                   <h3 className="text-sm sm:text-base font-semibold text-stone-900 mt-0.5">
-                    {activeSection.title}
+                    {renderInlineRichText(activeSection.title)}
                   </h3>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
