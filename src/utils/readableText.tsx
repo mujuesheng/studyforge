@@ -536,6 +536,16 @@ export function renderReadableBlocks(
         }
 
         const ln = blk.text;
+        const mdHeadingMatch = ln.match(/^#{1,6}\s+(.+)$/);
+        if (mdHeadingMatch) {
+          return (
+            <div key={idx} className={`pt-1.5 ${baseTextClass}`}>
+              <span className="inline-block font-semibold text-stone-900 bg-stone-100 border border-stone-200/80 px-2 py-0.5 rounded text-[12.5px]">
+                {renderInlineRichText(mdHeadingMatch[1].trim())}
+              </span>
+            </div>
+          );
+        }
         if (/^【[^】]{2,42}】$/.test(ln)) {
           return (
             <div key={idx} className={`pt-1 ${baseTextClass}`}>
