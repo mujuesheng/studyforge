@@ -118,7 +118,7 @@ const OS_BIG_TOPIC_ORDER = [
   '专项3 · 进程状态与 CPU 调度',
   '专项4 · 内存分页与多级页表',
   '专项5 · 页面置换与缺页率',
-  '专项6 · 文件系统(FILE_x/混合索引/成组/dup)',
+  '专项6 · 文件系统（混合索引/成组/dup）',
   '专项7 · 磁盘寻址与 I/O 缓冲',
 ] as const;
 
@@ -135,11 +135,11 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
   if (ch.includes('大题专项 · CPU 调度')) return '专项3 · 进程状态与 CPU 调度';
   if (ch.includes('大题专项 · 内存分页')) return '专项4 · 内存分页与多级页表';
   if (ch.includes('大题专项 · 页面置换')) return '专项5 · 页面置换与缺页率';
-  if (ch.includes('大题专项 · 文件系统')) return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
+  if (ch.includes('大题专项 · 文件系统')) return '专项6 · 文件系统（混合索引/成组/dup）';
   if (ch.includes('大题专项 · 磁盘') || ch.includes('大题专项 · I/O')) return '专项7 · 磁盘寻址与 I/O 缓冲';
 
   // 2. Exact ID overrides for multi-topic / special big questions
-  if (id === 'os-big-7') return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
+  if (id === 'os-big-7') return '专项6 · 文件系统（混合索引/成组/dup）';
   if (id === 'os-big-5') return '专项4 · 内存分页与多级页表';
   if (id === 'os-big-6') return '专项5 · 页面置换与缺页率';
   if (id === 'os-hw-01' || id === 'os-big-1') return '专项3 · 进程状态与 CPU 调度';
@@ -164,7 +164,7 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
     return '专项5 · 页面置换与缺页率';
   }
   if (/文件|FILE_x|混合索引|FAT|i-node|隐式链接|FCB|成组链接|dup|lseek/.test(combined)) {
-    return '专项6 · 文件系统(FILE_x/混合索引/成组/dup)';
+    return '专项6 · 文件系统（混合索引/成组/dup）';
   }
   return '专项4 · 内存分页与多级页表';
 }
@@ -176,10 +176,10 @@ const CN_BIG_TOPIC_ORDER = [
   '类04 · CRC 模2异或除法',
   '类05 · PPP 零比特与透明传输',
   '类06 · CSMA/CD 与最短帧长',
-  '类07 · 交换机自学习与转发',
+  '类07 · 交换机自学习与 VLAN 广播域',
   '类08 · IPv4 分片与校验和',
   '类09 · VLSM 子网与 CIDR 聚合',
-  '类10 · 最长前缀与跨网段 ARP',
+  '类10 · 最长前缀、静态路由与跨层 PDU',
   '类11 · RIP 更新与 OSPF Dijkstra',
   '类12 · NAT/NAPT 与多播 MAC',
   '类13 · ARQ 窗口与 UDP 伪首部',
@@ -221,10 +221,11 @@ const CN_BIG_ID_MAP: Record<string, CnBigTopicName> = {
   'cn-scope-10': '类06 · CSMA/CD 与最短帧长',
   'cn-scope-11': '类06 · CSMA/CD 与最短帧长',
   'cn-prac-06': '类06 · CSMA/CD 与最短帧长',
-  'cn-hw-3_33': '类07 · 交换机自学习与转发',
-  'cn-scope-12': '类07 · 交换机自学习与转发',
-  'cn-scope-13': '类07 · 交换机自学习与转发',
-  'cn-prac-07': '类07 · 交换机自学习与转发',
+  'cn-hw-3_33': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-scope-12': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-scope-13': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-prac-07': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-prac-29': '类07 · 交换机自学习与 VLAN 广播域',
   'cn-hw-4_15': '类08 · IPv4 分片与校验和',
   'cn-scope-14': '类08 · IPv4 分片与校验和',
   'cn-prac-09': '类08 · IPv4 分片与校验和',
@@ -236,11 +237,12 @@ const CN_BIG_ID_MAP: Record<string, CnBigTopicName> = {
   'cn-scope-15': '类09 · VLSM 子网与 CIDR 聚合',
   'cn-prac-10': '类09 · VLSM 子网与 CIDR 聚合',
   'cn-prac-11': '类09 · VLSM 子网与 CIDR 聚合',
-  'cn-hw-4_48': '类10 · 最长前缀与跨网段 ARP',
-  'cn-scope-16': '类10 · 最长前缀与跨网段 ARP',
-  'cn-scope-17': '类10 · 最长前缀与跨网段 ARP',
-  'cn-prac-14': '类10 · 最长前缀与跨网段 ARP',
-  'cn-prac-17': '类10 · 最长前缀与跨网段 ARP',
+  'cn-hw-4_48': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-scope-16': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-scope-17': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-14': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-17': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-30': '类10 · 最长前缀、静态路由与跨层 PDU',
   'cn-scope-18': '类11 · RIP 更新与 OSPF Dijkstra',
   'cn-prac-15': '类11 · RIP 更新与 OSPF Dijkstra',
   'cn-prac-16': '类11 · RIP 更新与 OSPF Dijkstra',
@@ -280,11 +282,11 @@ function getCnBigTopic(q: ExamQuestion): CnBigTopicName {
   if (/ARQ|UDP|伪首部|端口/.test(comb)) return '类13 · ARQ 窗口与 UDP 伪首部';
   if (/NAT|NAPT|多播|VPN/.test(comb)) return '类12 · NAT/NAPT 与多播 MAC';
   if (/RIP|OSPF|Dijkstra|BGP/.test(comb)) return '类11 · RIP 更新与 OSPF Dijkstra';
-  if (/最长前缀|路由表|ARP|跨网段|ICMP/.test(comb)) return '类10 · 最长前缀与跨网段 ARP';
+  if (/最长前缀|路由表|静态路由|跨层|PDU|ARP|跨网段|ICMP/.test(comb)) return '类10 · 最长前缀、静态路由与跨层 PDU';
   if (/VLSM|CIDR|子网/.test(comb)) return '类09 · VLSM 子网与 CIDR 聚合';
   if (/分片|校验和|IPv4/.test(comb)) return '类08 · IPv4 分片与校验和';
-  if (/交换机|自学习|集线器|STP|虚电路/.test(comb)) return '类07 · 交换机自学习与转发';
-  if (/CSMA\/CD|争用期|最短|MAC 帧|VLAN/.test(comb)) return '类06 · CSMA/CD 与最短帧长';
+  if (/交换机|自学习|VLAN|广播域|集线器|STP|虚电路/.test(comb)) return '类07 · 交换机自学习与 VLAN 广播域';
+  if (/CSMA\/CD|争用期|最短|MAC 帧/.test(comb)) return '类06 · CSMA/CD 与最短帧长';
   if (/PPP|零比特|透明传输/.test(comb)) return '类05 · PPP 零比特与透明传输';
   if (/CRC|模\s*2/.test(comb)) return '类04 · CRC 模2异或除法';
   if (/CDMA|编码|复用|介质/.test(comb)) return '类03 · CDMA 码片与编码';
