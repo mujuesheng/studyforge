@@ -171,154 +171,253 @@ function getOsBigTopic(q: ExamQuestion): OsBigTopicName {
 }
 
 const CN_BIG_TOPIC_ORDER = [
-  '★ 类01 · 时延与分组流水线',
-  '类02 · 奈氏与香农公式',
-  '类03 · CDMA 码片与编码',
+  '★★ 类01 · 时延与分组流水线',
+  '★ 类02 · 奈氏与香农公式',
+  '★ 类03 · CDMA 码片与编码',
   '类04 · CRC 模2异或除法',
   '★ 类05 · PPP 零比特与透明传输',
-  '★ 类06 · CSMA/CD 与最短帧长',
-  '★ 类07 · 交换机自学习与 VLAN 广播域',
-  '★ 类08 · IPv4 分片与校验和',
-  '★ 类09 · VLSM 子网与 CIDR 聚合',
-  '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  '★ 类11 · RIP 更新与 OSPF Dijkstra',
+  '★★ 类06 · CSMA/CD 与最短帧长',
+  '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  '★★ 类08 · IPv4 分片与校验和',
+  '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  '★★ 类11 · RIP 更新与 OSPF Dijkstra',
   '★ 类12 · NAT/NAPT 与多播 MAC',
-  '类13 · ARQ 窗口与 UDP 伪首部',
-  '类14 · TCP 握手挥手与 RTO',
+  '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  '★ 类14 · TCP 握手挥手与 RTO',
   '★ 类15 · TCP 滑动窗口三指针',
-  '★ 类16 · TCP 拥塞控制演进',
-  '类17 · HTTP RTT 与 DNS 迭代',
-  '类18 · WLAN 802.11 四地址',
+  '★★ 类16 · TCP 拥塞控制演进',
+  '★ 类17 · HTTP RTT 与 DNS 迭代',
+  '★ 类18 · WLAN 802.11 四地址',
 ] as const;
 
 type CnBigTopicName = (typeof CN_BIG_TOPIC_ORDER)[number];
 
 const CN_BIG_ID_MAP: Record<string, CnBigTopicName> = {
-  'cn-hw-1_10': '★ 类01 · 时延与分组流水线',
-  'cn-hw-1_28': '★ 类01 · 时延与分组流水线',
-  'cn-hw-1_34': '★ 类01 · 时延与分组流水线',
-  'cn-scope-01': '★ 类01 · 时延与分组流水线',
-  'cn-scope-02': '★ 类01 · 时延与分组流水线',
-  'cn-scope-03': '★ 类01 · 时延与分组流水线',
-  'cn-prac-01': '★ 类01 · 时延与分组流水线',
-  'cn-prac-04': '★ 类01 · 时延与分组流水线',
-  'cn-hw-2_7': '类02 · 奈氏与香农公式',
-  'cn-hw-2_8': '类02 · 奈氏与香农公式',
-  'cn-hw-2_9': '类02 · 奈氏与香农公式',
-  'cn-scope-05': '类02 · 奈氏与香农公式',
-  'cn-prac-02': '类02 · 奈氏与香农公式',
-  'cn-hw-2_16': '类03 · CDMA 码片与编码',
-  'cn-scope-04': '类03 · CDMA 码片与编码',
-  'cn-scope-06': '类03 · CDMA 码片与编码',
-  'cn-scope-07': '类03 · CDMA 码片与编码',
-  'cn-prac-03': '类03 · CDMA 码片与编码',
+  'cn-hw-1_10': '★★ 类01 · 时延与分组流水线',
+  'cn-hw-1_28': '★★ 类01 · 时延与分组流水线',
+  'cn-hw-1_34': '★★ 类01 · 时延与分组流水线',
+  'cn-scope-01': '★★ 类01 · 时延与分组流水线',
+  'cn-scope-02': '★★ 类01 · 时延与分组流水线',
+  'cn-scope-03': '★★ 类01 · 时延与分组流水线',
+  'cn-prac-01': '★★ 类01 · 时延与分组流水线',
+  'cn-prac-04': '★★ 类01 · 时延与分组流水线',
+  'cn-hw-2_7': '★ 类02 · 奈氏与香农公式',
+  'cn-hw-2_8': '★ 类02 · 奈氏与香农公式',
+  'cn-hw-2_9': '★ 类02 · 奈氏与香农公式',
+  'cn-scope-05': '★ 类02 · 奈氏与香农公式',
+  'cn-prac-02': '★ 类02 · 奈氏与香农公式',
+  'cn-hw-2_16': '★ 类03 · CDMA 码片与编码',
+  'cn-scope-04': '★ 类03 · CDMA 码片与编码',
+  'cn-scope-06': '★ 类03 · CDMA 码片与编码',
+  'cn-scope-07': '★ 类03 · CDMA 码片与编码',
+  'cn-prac-03': '★ 类03 · CDMA 码片与编码',
   'cn-hw-3_7': '类04 · CRC 模2异或除法',
   'cn-scope-08': '类04 · CRC 模2异或除法',
   'cn-prac-05': '类04 · CRC 模2异或除法',
   'cn-hw-3_10': '★ 类05 · PPP 零比特与透明传输',
   'cn-scope-09': '★ 类05 · PPP 零比特与透明传输',
   'cn-prac-08': '★ 类05 · PPP 零比特与透明传输',
-  'cn-hw-3_20': '★ 类06 · CSMA/CD 与最短帧长',
-  'cn-scope-10': '★ 类06 · CSMA/CD 与最短帧长',
-  'cn-scope-11': '★ 类06 · CSMA/CD 与最短帧长',
-  'cn-prac-06': '★ 类06 · CSMA/CD 与最短帧长',
-  'cn-hw-3_33': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-scope-12': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-scope-13': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-prac-07': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-prac-29': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-hw-4_15': '★ 类08 · IPv4 分片与校验和',
-  'cn-scope-14': '★ 类08 · IPv4 分片与校验和',
-  'cn-prac-09': '★ 类08 · IPv4 分片与校验和',
-  'cn-prac-12': '★ 类08 · IPv4 分片与校验和',
-  'cn-hw-4_25': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-hw-4_31': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-hw-4_37': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-hw-4_65': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-scope-15': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-prac-10': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-prac-11': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-hw-4_48': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-scope-16': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-scope-17': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-prac-14': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-prac-17': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-prac-30': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-scope-18': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-prac-15': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-prac-16': '★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-hw-3_20': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-scope-10': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-scope-11': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-prac-06': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-hw-3_33': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-scope-12': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-scope-13': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-prac-07': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-prac-29': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-hw-4_15': '★★ 类08 · IPv4 分片与校验和',
+  'cn-scope-14': '★★ 类08 · IPv4 分片与校验和',
+  'cn-prac-09': '★★ 类08 · IPv4 分片与校验和',
+  'cn-prac-12': '★★ 类08 · IPv4 分片与校验和',
+  'cn-hw-4_25': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-hw-4_31': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-hw-4_37': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-hw-4_65': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-scope-15': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-prac-10': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-prac-11': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-hw-4_48': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-scope-16': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-scope-17': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-14': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-17': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-prac-30': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-scope-18': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-prac-15': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-prac-16': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
   'cn-scope-19': '★ 类12 · NAT/NAPT 与多播 MAC',
   'cn-prac-13': '★ 类12 · NAT/NAPT 与多播 MAC',
-  'cn-hw-5_21': '类13 · ARQ 窗口与 UDP 伪首部',
-  'cn-scope-20': '类13 · ARQ 窗口与 UDP 伪首部',
-  'cn-scope-21': '类13 · ARQ 窗口与 UDP 伪首部',
-  'cn-prac-20': '类13 · ARQ 窗口与 UDP 伪首部',
-  'cn-hw-5_22': '类14 · TCP 握手挥手与 RTO',
-  'cn-prac-18': '类14 · TCP 握手挥手与 RTO',
-  'cn-prac-19': '类14 · TCP 握手挥手与 RTO',
+  'cn-hw-5_21': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-scope-20': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-scope-21': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-prac-20': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-hw-5_22': '★ 类14 · TCP 握手挥手与 RTO',
+  'cn-prac-18': '★ 类14 · TCP 握手挥手与 RTO',
+  'cn-prac-19': '★ 类14 · TCP 握手挥手与 RTO',
   'cn-hw-5_61': '★ 类15 · TCP 滑动窗口三指针',
   'cn-scope-22': '★ 类15 · TCP 滑动窗口三指针',
   'cn-prac-21': '★ 类15 · TCP 滑动窗口三指针',
-  'cn-hw-5_35': '★ 类16 · TCP 拥塞控制演进',
-  'cn-hw-5_36': '★ 类16 · TCP 拥塞控制演进',
-  'cn-scope-23': '★ 类16 · TCP 拥塞控制演进',
-  'cn-prac-22': '★ 类16 · TCP 拥塞控制演进',
-  'cn-prac-23': '★ 类16 · TCP 拥塞控制演进',
-  'cn-prac-24': '★ 类16 · TCP 拥塞控制演进',
-  'cn-prac-25': '★ 类16 · TCP 拥塞控制演进',
-  'cn-scope-24': '类17 · HTTP RTT 与 DNS 迭代',
-  'cn-scope-25': '类17 · HTTP RTT 与 DNS 迭代',
-  'cn-prac-26': '类17 · HTTP RTT 与 DNS 迭代',
-  'cn-prac-27': '类17 · HTTP RTT 与 DNS 迭代',
-  'cn-scope-26': '类18 · WLAN 802.11 四地址',
-  'cn-prac-28': '类18 · WLAN 802.11 四地址',
+  'cn-hw-5_35': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-hw-5_36': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-scope-23': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-prac-22': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-prac-23': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-prac-24': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-prac-25': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-scope-24': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-scope-25': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-prac-26': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-prac-27': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-scope-26': '★ 类18 · WLAN 802.11 四地址',
+  'cn-prac-28': '★ 类18 · WLAN 802.11 四地址',
   // --- PAST-PAPER CN BIG QUESTIONS (AUTO-SYNCED) ---
-  'cn-past-2008-big-01': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-past-2008-big-02': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-past-2011-big-01': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-past-2011-big-02': '★ 类08 · IPv4 分片与校验和',
-  'cn-past-2012-big-01': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-past-2012-big-02': '★ 类06 · CSMA/CD 与最短帧长',
-  'cn-past-2015-big-01': '★ 类10 · 最长前缀、静态路由与跨层 PDU',
-  'cn-past-2015-big-02': '★ 类07 · 交换机自学习与 VLAN 广播域',
-  'cn-past-2017a-big-01': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-past-2017a-big-02': '★ 类01 · 时延与分组流水线',
-  'cn-past-2017b-big-01': '★ 类01 · 时延与分组流水线',
-  'cn-past-2017b-big-02': '★ 类08 · IPv4 分片与校验和',
+  'cn-past-2008-big-01': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2008-big-02': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2011-big-01': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-past-2011-big-02': '★★ 类08 · IPv4 分片与校验和',
+  'cn-past-2012-big-01': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2012-big-02': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2015-big-01': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2015-big-02': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-past-2017a-big-01': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2017a-big-02': '★★ 类01 · 时延与分组流水线',
+  'cn-past-2017b-big-01': '★★ 类01 · 时延与分组流水线',
+  'cn-past-2017b-big-02': '★★ 类08 · IPv4 分片与校验和',
   'cn-past-2018-big-01': '★ 类12 · NAT/NAPT 与多播 MAC',
   'cn-past-2018-big-02': '★ 类15 · TCP 滑动窗口三指针',
   'cn-past-2019-big-01': '★ 类05 · PPP 零比特与透明传输',
-  'cn-past-2019-big-02': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-past-2020a-big-01': '★ 类09 · VLSM 子网与 CIDR 聚合',
-  'cn-past-2020a-big-02': '★ 类16 · TCP 拥塞控制演进',
-  'cn-past-2020b-big-01': '★ 类11 · RIP 更新与 OSPF Dijkstra',
-  'cn-past-2020b-big-02': '★ 类16 · TCP 拥塞控制演进',
-  'cn-past-2021a-big-01': '★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2019-big-02': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2020a-big-01': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020a-big-02': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-past-2020b-big-01': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2020b-big-02': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-past-2021a-big-01': '★★ 类06 · CSMA/CD 与最短帧长',
   'cn-past-2021a-big-02': '★ 类15 · TCP 滑动窗口三指针',
   // --- END PAST-PAPER CN BIG QUESTIONS ---
 };
 
+const CN_EXTRA_CALC_ID_MAP: Record<string, CnBigTopicName> = {
+  'cn-sa-49': '★★ 类01 · 时延与分组流水线',
+  'cn-past-2012-mcq-07': '★★ 类01 · 时延与分组流水线',
+  'cn-mcq-ch1-04': '★★ 类01 · 时延与分组流水线',
+  'cn-mcq-ch1-06': '★★ 类01 · 时延与分组流水线',
+  'cn-past-2015-sa-11': '★ 类02 · 奈氏与香农公式',
+  'cn-past-2018-sa-02': '★ 类02 · 奈氏与香农公式',
+  'cn-past-2008-fill-02': '★ 类02 · 奈氏与香农公式',
+  'cn-past-2011-fill-03': '★ 类02 · 奈氏与香农公式',
+  'cn-past-2020b-mcq-03': '★ 类02 · 奈氏与香农公式',
+  'cn-past-2018-sa-03': '★ 类03 · CDMA 码片与编码',
+  'cn-past-2020b-sa-05': '★ 类03 · CDMA 码片与编码',
+  'cn-mock-mcq-3': '★ 类03 · CDMA 码片与编码',
+  'cn-fb-30': '★ 类03 · CDMA 码片与编码',
+  'cn-past-2020b-fill-04': '类04 · CRC 模2异或除法',
+  'cn-past-2021a-mcq-09': '类04 · CRC 模2异或除法',
+  'jp-cn-ch3-baodian-q2': '类04 · CRC 模2异或除法',
+  'cn-past-2011-fill-04': '★ 类05 · PPP 零比特与透明传输',
+  'cn-past-2015-fill-02': '★ 类05 · PPP 零比特与透明传输',
+  'cn-past-2017a-fill-01': '★ 类05 · PPP 零比特与透明传输',
+  'cn-past-2018-fill-02': '★ 类05 · PPP 零比特与透明传输',
+  'cn-past-2019-fill-04': '★ 类05 · PPP 零比特与透明传输',
+  'jp-cn-ch3-baodian-q4': '★ 类05 · PPP 零比特与透明传输',
+  'cn-past-2008-sa-03': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2015-sa-07': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2017a-sa-04': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2020a-sa-04': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2020b-sa-02': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2011-mcq-04': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-mock-mcq-4': '★★ 类06 · CSMA/CD 与最短帧长',
+  'jp-cn-ch3-baodian-q6': '★★ 类06 · CSMA/CD 与最短帧长',
+  'jp-cn-ch3-baodian-q8': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-fb-04': '★★ 类06 · CSMA/CD 与最短帧长',
+  'cn-past-2019-sa-05': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-past-2021a-fill-06': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'jp-cn-ch3-baodian-q12': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'jp-cn-ch3-baodian-q16': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'jp-cn-ch3-baodian-q19': '★★ 类07 · 交换机自学习与 VLAN 广播域',
+  'cn-fb-24': '★★ 类08 · IPv4 分片与校验和',
+  'cn-past-2019-sa-04': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020b-sa-03': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2021a-sa-05': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2008-fill-05': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2011-fill-07': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2012-fill-04': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2012-fill-06': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2015-fill-01': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2015-fill-06': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2017a-fill-09': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2017b-fill-04': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2017b-fill-08': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2018-fill-07': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2019-fill-06': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020a-fill-03': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020b-fill-07': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2008-mcq-10': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2011-mcq-08': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2011-mcq-09': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2012-mcq-08': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2015-mcq-07': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2019-mcq-05': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020b-mcq-07': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'jp-cn-ch4-baodian-q7': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'jp-cn-ch4-baodian-q8': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'jp-cn-ch4-baodian-q9': '★★ 类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2015-sa-09': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2017b-sa-01': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2011-mcq-11': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2012-mcq-02': '★★ 类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2017a-sa-06': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2018-sa-06': '★★ 类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-mock-mcq-12': '★ 类12 · NAT/NAPT 与多播 MAC',
+  'cn-past-2008-sa-02': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2008-fill-03': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2011-mcq-03': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2015-mcq-06': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2020a-fill-09': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2020b-mcq-04': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2020b-fill-05': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2021a-fill-08': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-mock-mcq-8': '★ 类13 · ARQ 窗口与 UDP 伪首部',
+  'cn-past-2012-mcq-03': '★ 类14 · TCP 握手挥手与 RTO',
+  'cn-past-2012-mcq-04': '★ 类14 · TCP 握手挥手与 RTO',
+  'cn-past-2019-mcq-07': '★ 类14 · TCP 握手挥手与 RTO',
+  'cn-past-2012-fill-08': '★ 类15 · TCP 滑动窗口三指针',
+  'cn-past-2018-fill-08': '★ 类15 · TCP 滑动窗口三指针',
+  'cn-fb-08': '★ 类15 · TCP 滑动窗口三指针',
+  'cn-past-2017a-sa-05': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-past-2017b-sa-06': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-past-2012-mcq-09': '★★ 类16 · TCP 拥塞控制演进',
+  'jp-cn-ch5-baodian-q15': '★★ 类16 · TCP 拥塞控制演进',
+  'jp-cn-ch5-baodian-q24': '★★ 类16 · TCP 拥塞控制演进',
+  'jp-cn-ch5-baodian-q25': '★★ 类16 · TCP 拥塞控制演进',
+  'cn-mcq-ch6-03': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-mcq-ch6-10': '★ 类17 · HTTP RTT 与 DNS 迭代',
+  'cn-past-2015-sa-08': '★ 类18 · WLAN 802.11 四地址',
+};
+
 function getCnBigTopic(q: ExamQuestion): CnBigTopicName {
   if (CN_BIG_ID_MAP[q.id]) return CN_BIG_ID_MAP[q.id];
+  if (CN_EXTRA_CALC_ID_MAP[q.id]) return CN_EXTRA_CALC_ID_MAP[q.id];
   const comb = `${q.chapter || ''} ${q.knowledgePoint || ''}`;
-  if (/拥塞|cwnd|慢开始|ssthresh|快恢复|锯齿/.test(comb)) return '★ 类16 · TCP 拥塞控制演进';
+  if (/拥塞|cwnd|慢开始|ssthresh|快恢复|锯齿/.test(comb)) return '★★ 类16 · TCP 拥塞控制演进';
   if (/滑动窗口|P1\/P2\/P3|零窗口/.test(comb)) return '★ 类15 · TCP 滑动窗口三指针';
-  if (/RTO|握手|挥手|回绕/.test(comb)) return '类14 · TCP 握手挥手与 RTO';
-  if (/ARQ|UDP|伪首部|端口/.test(comb)) return '类13 · ARQ 窗口与 UDP 伪首部';
+  if (/RTO|握手|挥手|回绕/.test(comb)) return '★ 类14 · TCP 握手挥手与 RTO';
+  if (/ARQ|UDP|伪首部|端口/.test(comb)) return '★ 类13 · ARQ 窗口与 UDP 伪首部';
   if (/NAT|NAPT|多播|VPN/.test(comb)) return '★ 类12 · NAT/NAPT 与多播 MAC';
-  if (/RIP|OSPF|Dijkstra|BGP/.test(comb)) return '★ 类11 · RIP 更新与 OSPF Dijkstra';
-  if (/最长前缀|路由表|静态路由|跨层|PDU|ARP|跨网段|ICMP/.test(comb)) return '★ 类10 · 最长前缀、静态路由与跨层 PDU';
-  if (/VLSM|CIDR|子网/.test(comb)) return '★ 类09 · VLSM 子网与 CIDR 聚合';
-  if (/分片|校验和|IPv4/.test(comb)) return '★ 类08 · IPv4 分片与校验和';
-  if (/交换机|自学习|VLAN|广播域|集线器|STP|虚电路/.test(comb)) return '★ 类07 · 交换机自学习与 VLAN 广播域';
-  if (/CSMA\/CD|争用期|最短|MAC 帧/.test(comb)) return '★ 类06 · CSMA/CD 与最短帧长';
+  if (/RIP|OSPF|Dijkstra|BGP/.test(comb)) return '★★ 类11 · RIP 更新与 OSPF Dijkstra';
+  if (/最长前缀|路由表|静态路由|跨层|PDU|ARP|跨网段|ICMP/.test(comb)) return '★★ 类10 · 最长前缀、静态路由与跨层 PDU';
+  if (/VLSM|CIDR|子网/.test(comb)) return '★★ 类09 · VLSM 子网与 CIDR 聚合';
+  if (/分片|校验和|IPv4/.test(comb)) return '★★ 类08 · IPv4 分片与校验和';
+  if (/交换机|自学习|VLAN|广播域|集线器|STP|虚电路/.test(comb)) return '★★ 类07 · 交换机自学习与 VLAN 广播域';
+  if (/CSMA\/CD|争用期|最短|MAC 帧/.test(comb)) return '★★ 类06 · CSMA/CD 与最短帧长';
   if (/PPP|零比特|透明传输/.test(comb)) return '★ 类05 · PPP 零比特与透明传输';
   if (/CRC|模\s*2/.test(comb)) return '类04 · CRC 模2异或除法';
-  if (/CDMA|编码|复用|介质/.test(comb)) return '类03 · CDMA 码片与编码';
-  if (/奈氏|香农|信噪比/.test(comb)) return '类02 · 奈氏与香农公式';
-  if (/WLAN|无线|802\.11|CSMA\/CA/.test(comb)) return '类18 · WLAN 802.11 四地址';
-  if (/HTTP|DNS|FTP|SMTP|WWW|应用层/.test(comb)) return '类17 · HTTP RTT 与 DNS 迭代';
-  return '★ 类01 · 时延与分组流水线';
+  if (/CDMA|编码|复用|介质/.test(comb)) return '★ 类03 · CDMA 码片与编码';
+  if (/奈氏|香农|信噪比/.test(comb)) return '★ 类02 · 奈氏与香农公式';
+  if (/WLAN|无线|802\.11|CSMA\/CA/.test(comb)) return '★ 类18 · WLAN 802.11 四地址';
+  if (/HTTP|DNS|FTP|SMTP|WWW|应用层/.test(comb)) return '★ 类17 · HTTP RTT 与 DNS 迭代';
+  return '★★ 类01 · 时延与分组流水线';
 }
 
 const SE_BIG_TOPIC_ORDER = [
@@ -371,7 +470,16 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
 }
 
 function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
-  if (q.sourceTag === '往年真题专栏') return { label: '真题', cls: 'bg-amber-100 text-amber-900 font-semibold' };
+  if (q.sourceTag === '往年真题专栏') {
+    if (q.type === '综合大题') return { label: '真题大题', cls: 'bg-amber-100 text-amber-900 font-semibold' };
+    if (q.type === '简答') return { label: '真题简答', cls: 'bg-rose-100 text-rose-800 font-semibold' };
+    return { label: '真题选填', cls: 'bg-indigo-50 text-indigo-700 font-semibold' };
+  }
+  if (CN_EXTRA_CALC_ID_MAP[q.id]) {
+    return q.type === '简答'
+      ? { label: '简答计算', cls: 'bg-rose-50 text-rose-700 font-medium' }
+      : { label: '选填计算', cls: 'bg-sky-50 text-sky-700 font-medium' };
+  }
   if (q.schoolBadge === '★ PPT重中之重') return { label: 'PPT原例', cls: 'bg-amber-100 text-amber-900 font-semibold' };
   if (q.schoolBadge === '★ 每章TOP1必背') return { label: 'TOP1必背', cls: 'bg-rose-100 text-rose-800 font-semibold' };
   if (q.schoolBadge === '★ 40分简答核心') return { label: '40分核心', cls: 'bg-rose-100 text-rose-800 font-semibold' };
@@ -717,16 +825,23 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   // - 单选/多选/判断/填空/简答: auto-merged across all sources by normalized chapter!
   const typeGroupedTree = useMemo(() => {
     if (selectedType === '全部') return [];
-    const typed = courseQuestions.filter((q) => q.type === selectedType);
+    const typed =
+      selectedType === '综合大题' && courseId === 'cn'
+        ? courseQuestions.filter((q) => q.type === '综合大题' || Boolean(CN_EXTRA_CALC_ID_MAP[q.id]))
+        : courseQuestions.filter((q) => q.type === selectedType);
 
     const sourceRank = (q: ExamQuestion) => {
-      if (q.sourceTag === '往年真题专栏') return 0;
-      if (q.sourceTag === '老师作业原题') return 1;
-      if (q.sourceTag === '官方考纲母题') return 2;
-      if (q.sourceTag === '智慧树习题') return 3;
-      if (q.id.includes('-big-')) return 4;
-      if (q.id.includes('-prac-')) return 5;
-      return 6;
+      if (q.sourceTag === '往年真题专栏') {
+        if (q.type === '综合大题') return 0;
+        if (q.type === '简答') return 1;
+        return 2;
+      }
+      if (q.sourceTag === '老师作业原题') return 3;
+      if (q.sourceTag === '官方考纲母题') return q.type === '简答' ? 4.5 : 4;
+      if (q.sourceTag === '智慧树习题') return 5;
+      if (q.id.includes('-big-')) return 6;
+      if (q.id.includes('-prac-')) return 7;
+      return 8;
     };
 
     const buildGroup = (topic: string, rawList: ExamQuestion[]) => {
@@ -1170,7 +1285,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             >
               <span className="truncate">
                 {selectedType === '综合大题'
-                  ? `全部 ${typeGroupedTree.length} 大题型专项`
+                  ? courseId === 'cn'
+                    ? `全部 ${typeGroupedTree.length} 类计算专题（含简答/选填）`
+                    : `全部 ${typeGroupedTree.length} 大题型专项`
                   : `全部${selectedType}（按章节合并）`}
               </span>
               <TriCount
