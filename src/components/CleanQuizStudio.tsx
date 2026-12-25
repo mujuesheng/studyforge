@@ -105,6 +105,7 @@ interface SavedQuizProgress {
 }
 
 const DEFAULT_EXPANDED_GROUPS: Record<string, boolean> = {
+  往年真题专栏: true,
   老师作业原题: true,
   官方考纲母题: true,
   智慧树习题: true,
@@ -271,6 +272,30 @@ const CN_BIG_ID_MAP: Record<string, CnBigTopicName> = {
   'cn-prac-27': '类17 · HTTP RTT 与 DNS 迭代',
   'cn-scope-26': '类18 · WLAN 802.11 四地址',
   'cn-prac-28': '类18 · WLAN 802.11 四地址',
+  // --- PAST-PAPER CN BIG QUESTIONS (AUTO-SYNCED) ---
+  'cn-past-2008-big-01': '类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2008-big-02': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2011-big-01': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-past-2011-big-02': '类08 · IPv4 分片与校验和',
+  'cn-past-2012-big-01': '类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2012-big-02': '类06 · CSMA/CD 与最短帧长',
+  'cn-past-2015-big-01': '类10 · 最长前缀、静态路由与跨层 PDU',
+  'cn-past-2015-big-02': '类07 · 交换机自学习与 VLAN 广播域',
+  'cn-past-2017a-big-01': '类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2017a-big-02': '类01 · 时延与分组流水线',
+  'cn-past-2017b-big-01': '类01 · 时延与分组流水线',
+  'cn-past-2017b-big-02': '类08 · IPv4 分片与校验和',
+  'cn-past-2018-big-01': '类12 · NAT/NAPT 与多播 MAC',
+  'cn-past-2018-big-02': '类15 · TCP 滑动窗口三指针',
+  'cn-past-2019-big-01': '类05 · PPP 零比特与透明传输',
+  'cn-past-2019-big-02': '类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2020a-big-01': '类09 · VLSM 子网与 CIDR 聚合',
+  'cn-past-2020a-big-02': '类16 · TCP 拥塞控制演进',
+  'cn-past-2020b-big-01': '类11 · RIP 更新与 OSPF Dijkstra',
+  'cn-past-2020b-big-02': '类16 · TCP 拥塞控制演进',
+  'cn-past-2021a-big-01': '类06 · CSMA/CD 与最短帧长',
+  'cn-past-2021a-big-02': '类15 · TCP 滑动窗口三指针',
+  // --- END PAST-PAPER CN BIG QUESTIONS ---
 };
 
 function getCnBigTopic(q: ExamQuestion): CnBigTopicName {
@@ -346,6 +371,7 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
 }
 
 function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
+  if (q.sourceTag === '往年真题专栏') return { label: '真题', cls: 'bg-amber-100 text-amber-900 font-semibold' };
   if (q.schoolBadge === '★ PPT重中之重') return { label: 'PPT原例', cls: 'bg-amber-100 text-amber-900 font-semibold' };
   if (q.schoolBadge === '★ 每章TOP1必背') return { label: 'TOP1必背', cls: 'bg-rose-100 text-rose-800 font-semibold' };
   if (q.schoolBadge === '★ 40分简答核心') return { label: '40分核心', cls: 'bg-rose-100 text-rose-800 font-semibold' };
@@ -602,6 +628,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   // Build structured Source -> KnowledgePoint tree with real-time pass/fail/total counts
   const sourceTree = useMemo(() => {
     const preferredOrder: ExamQuestion['sourceTag'][] = [
+      '往年真题专栏',
       '老师作业原题',
       '官方考纲母题',
       '智慧树习题',
@@ -693,12 +720,13 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     const typed = courseQuestions.filter((q) => q.type === selectedType);
 
     const sourceRank = (q: ExamQuestion) => {
-      if (q.sourceTag === '老师作业原题') return 0;
-      if (q.sourceTag === '官方考纲母题') return 1;
-      if (q.sourceTag === '智慧树习题') return 2;
-      if (q.id.includes('-big-')) return 3;
-      if (q.id.includes('-prac-')) return 4;
-      return 5;
+      if (q.sourceTag === '往年真题专栏') return 0;
+      if (q.sourceTag === '老师作业原题') return 1;
+      if (q.sourceTag === '官方考纲母题') return 2;
+      if (q.sourceTag === '智慧树习题') return 3;
+      if (q.id.includes('-big-')) return 4;
+      if (q.id.includes('-prac-')) return 5;
+      return 6;
     };
 
     const buildGroup = (topic: string, rawList: ExamQuestion[]) => {

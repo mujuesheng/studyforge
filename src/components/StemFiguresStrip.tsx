@@ -36,7 +36,7 @@ export const StemFiguresStrip: React.FC<{ images?: QuizImageItem[] }> = ({ image
                   src={assetUrl(img.src)}
                   alt={img.caption || '题目附图'}
                   loading="lazy"
-                  className="w-full max-h-[380px] object-contain mx-auto bg-white p-2.5"
+                  className="w-full max-h-[520px] object-contain mx-auto bg-white p-2.5"
                 />
                 <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-stone-900/75 text-white text-[11px] font-medium opacity-80 group-hover:opacity-100 transition">
                   <ZoomIn className="w-3 h-3" />

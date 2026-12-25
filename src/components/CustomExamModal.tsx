@@ -25,6 +25,7 @@ const COURSE_OPTIONS: { id: 'os' | 'cn' | 'se'; name: string }[] = [
 ];
 
 const SOURCE_OPTIONS: ExamQuestion['sourceTag'][] = [
+  '往年真题专栏',
   '老师作业原题',
   '官方考纲母题',
   '智慧树习题',
