@@ -301,11 +301,27 @@ export function gradeFillBlankAnswer(typedRaw: string, referenceRaw: string): bo
     return true;
   }
 
-  // Split multi-blank items (e.g. "方法学（方法）；工具") and match each blank flexibly
-  const rawParts = refLine
-    .split(/[；;、，,/／]+/)
-    .map((p) => p.trim())
-    .filter((p) => p.length > 0);
+  // Split multi-blank items (e.g. "方法学（方法）；工具") ONLY outside parentheses
+  // so parenthetical synonyms like "TDM（时分复用 / Time Division Multiplexing）" stay intact.
+  const rawParts: string[] = [];
+  let buf = '';
+  let depth = 0;
+  for (const ch of refLine) {
+    if (ch === '(' || ch === '（') {
+      depth += 1;
+      buf += ch;
+    } else if (ch === ')' || ch === '）') {
+      depth = Math.max(0, depth - 1);
+      buf += ch;
+    } else if (depth === 0 && /[；;、，,/／]/.test(ch)) {
+      const trimmed = buf.trim();
+      if (trimmed) rawParts.push(trimmed);
+      buf = '';
+    } else {
+      buf += ch;
+    }
+  }
+  if (buf.trim()) rawParts.push(buf.trim());
 
   if (rawParts.length >= 1) {
     const allMatched = rawParts.every((part) => {

@@ -71758,7 +71758,7 @@
       "chapter": "第4章 网络层",
       "type": "单选",
       "schoolBadge": "2020-2021 卷 · 单选 7",
-      "stem": "ICMP is primarily used for (   ).",
+      "stem": "ICMP 协议主要用于（   ）。\n[英文原题] ICMP is primarily used for (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-mcq-07.png",
@@ -71766,12 +71766,12 @@
         }
       ],
       "options": [
-        "A. Error and diagnostic functions",
-        "B. Addressing",
-        "C. IP forwarding",
-        "D. IP routing"
+        "A. 差错报告与诊断功能（Error and diagnostic functions）",
+        "B. 寻址（Addressing）",
+        "C. IP 转发（IP forwarding）",
+        "D. IP 路由选择（IP routing）"
       ],
-      "correctAnswer": "A. Error and diagnostic functions",
+      "correctAnswer": "A. 差错报告与诊断功能（Error and diagnostic functions）",
       "analysis": "网际控制报文协议 ICMP（Internet Control Message Protocol）主要分为两大类报文：差错报告报文（终点不可达、时间超过、参数问题、改变路由）与询问/诊断报文（回送请求/回答用于 ping 等），即 Error and diagnostic functions。",
       "examMode": {
         "kind": "objective",
@@ -71817,7 +71817,7 @@
       "chapter": "第1章 概述",
       "type": "单选",
       "schoolBadge": "2020-2021 卷 · 单选 8",
-      "stem": "Which of the following principles is used by most packet switches (   ).",
+      "stem": "绝大多数分组交换机采用以下哪种工作原理？（   ）\n[英文原题] Which of the following principles is used by most packet switches (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-mcq-08.png",
@@ -71825,12 +71825,12 @@
         }
       ],
       "options": [
-        "A. Stop and wait",
-        "B. Store and forward",
-        "C. Store and wait",
-        "D. Stop and forward"
+        "A. 停止等待（Stop and wait）",
+        "B. 存储转发（Store and forward）",
+        "C. 存储等待（Store and wait）",
+        "D. 停止转发（Stop and forward）"
       ],
-      "correctAnswer": "B. Store and forward",
+      "correctAnswer": "B. 存储转发（Store and forward）",
       "analysis": "绝大多数分组交换机（路由器/交换机）采用存储转发（Store and forward）机制：在向输出链路转发分组之前，必须先完整接收整个分组并存入缓存，完成差错校验与路由查表后再转发出去。",
       "examMode": {
         "kind": "objective",
@@ -71876,7 +71876,7 @@
       "chapter": "第3章 数据链路层",
       "type": "单选",
       "schoolBadge": "2020-2021 卷 · 单选 9",
-      "stem": "CRC generator polynomial is G(X) = X^8 + X^5 + X^2 + 1. How many bits will the checksum be? (   )",
+      "stem": "已知 CRC 生成多项式为 G(X) = X^8 + X^5 + X^2 + 1，则检验码（余数/FCS）有多少位？（   ）\n[英文原题] CRC generator polynomial is G(X) = X^8 + X^5 + X^2 + 1. How many bits will the checksum be? (   )",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-mcq-09.png",
@@ -71935,7 +71935,7 @@
       "chapter": "第6章 应用层",
       "type": "单选",
       "schoolBadge": "2020-2021 卷 · 单选 10",
-      "stem": "The domain name system is maintained by (   ).",
+      "stem": "域名系统（DNS）是由（   ）维护的。\n[英文原题] The domain name system is maintained by (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-mcq-10.png",
@@ -71943,12 +71943,12 @@
         }
       ],
       "options": [
-        "A. Distributed database system",
-        "B. Single server",
-        "C. A single computer",
-        "D. None of the mentioned"
+        "A. 分布式数据库系统（Distributed database system）",
+        "B. 单台服务器（Single server）",
+        "C. 单台计算机（A single computer）",
+        "D. 以上都不是（None of the mentioned）"
       ],
-      "correctAnswer": "A. Distributed database system",
+      "correctAnswer": "A. 分布式数据库系统（Distributed database system）",
       "analysis": "域名系统 DNS 是一个层次化的分布式数据库系统（Distributed database system），由分布在全世界的根域名服务器、顶级域名服务器、权限域名服务器和本地域名服务器协同维护，避免单点故障与扩展瓶颈。",
       "examMode": {
         "kind": "objective",
@@ -72204,7 +72204,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2020-2021 卷 · 填空 7",
-      "stem": "The technique of temporarily delaying outgoing acknowledgements so that they can be hooked onto the next outgoing data frame is called ____ .",
+      "stem": "暂时推迟发送确认帧，以便将其搭便车附带在下一个发往对方的数据帧中的技术称为 ____。\n[英文原题] The technique of temporarily delaying outgoing acknowledgements so that they can be hooked onto the next outgoing data frame is called ____ .",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-fill-07.png",
@@ -72239,7 +72239,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2020-2021 卷 · 填空 8",
-      "stem": "For sliding window protocol using go back N, supposing the sender window's size is 16, then at most ____ frames may be outstanding at any instant.",
+      "stem": "在采用回退 N 帧（Go-Back-N）的滑动窗口协议中，若发送窗口大小为 16（注：按 4 位序号空间 2^4=16 计），则任意时刻最多允许有 ____ 个未确认帧在信道中传输。\n[英文原题] For sliding window protocol using go back N, supposing the sender window's size is 16, then at most ____ frames may be outstanding at any instant.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-fill-08.png",
@@ -72274,7 +72274,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2020-2021 卷 · 填空 9",
-      "stem": "The legal length of an Ethernet MAC frame is between ____ bytes.",
+      "stem": "以太网 MAC 帧的合法长度范围是 ____ 字节。\n[英文原题] The legal length of an Ethernet MAC frame is between ____ bytes.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-fill-09.png",
@@ -72309,7 +72309,7 @@
       "chapter": "第6章 应用层",
       "type": "填空",
       "schoolBadge": "2020-2021 卷 · 填空 10",
-      "stem": "____ protocol uses two TCP connections as data channel and control channel respectively for file transferring.",
+      "stem": "____ 协议使用两条 TCP 连接分别作为数据信道和控制信道来进行文件传输。\n[英文原题] ____ protocol uses two TCP connections as data channel and control channel respectively for file transferring.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-fill-10.png",
@@ -72344,7 +72344,7 @@
       "chapter": "第1章 概述",
       "type": "简答",
       "schoolBadge": "2020-2021 卷 · 简答 1（6分）",
-      "stem": "What is Protocol? What is Service? Please explain the difference and relationship between them. (6 分)",
+      "stem": "什么是协议（Protocol）？什么是服务（Service）？请说明两者之间的区别与联系。（6 分）\n[英文原题] What is Protocol? What is Service? Please explain the difference and relationship between them. (6 分)",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-sa-01.png",
@@ -72453,7 +72453,7 @@
       "chapter": "第3章 数据链路层",
       "type": "简答",
       "schoolBadge": "2020-2021 卷 · 简答 4（6分）",
-      "stem": "Please give the differences between PPP and HDLC. (6 分)",
+      "stem": "请说明 PPP 协议与 HDLC 协议之间的区别。（6 分）\n[英文原题] Please give the differences between PPP and HDLC. (6 分)",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2021a-sa-04.png",
@@ -72696,7 +72696,7 @@
       "chapter": "第4章 网络层",
       "type": "单选",
       "schoolBadge": "2019-2020 B卷 · 单选 1",
-      "stem": "Which is a WAN built from virtual links that run on top of the Internet rather than a particular transmission line. (   )",
+      "stem": "以下哪项是利用公共因特网上的虚拟链路（而非专用物理传输线路）构建的广域网？（   ）\n[英文原题] Which is a WAN built from virtual links that run on top of the Internet rather than a particular transmission line. (   )",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-mcq-01.png",
@@ -72755,7 +72755,7 @@
       "chapter": "第1章 概述",
       "type": "单选",
       "schoolBadge": "2019-2020 B卷 · 单选 2",
-      "stem": "The basic data unit of IP layer is called as (   ).",
+      "stem": "IP 层（网络层）的基本数据单元称为（   ）。\n[英文原题] The basic data unit of IP layer is called as (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-mcq-02.png",
@@ -72763,12 +72763,12 @@
         }
       ],
       "options": [
-        "A. Segment",
-        "B. Frame",
-        "C. Packet",
-        "D. Datagram"
+        "A. 报文段（Segment）",
+        "B. 帧（Frame）",
+        "C. 分组（Packet）",
+        "D. 数据报（Datagram）"
       ],
-      "correctAnswer": "C. Packet",
+      "correctAnswer": "C. 分组（Packet）",
       "analysis": "在五层体系结构协议数据单元（PDU）经典对应中：物理层为 Bit（比特），数据链路层为 Frame（帧），网络层/IP 层为 Packet（分组），运输层 TCP 为 Segment（报文段）、UDP 为 User Datagram（用户数据报）。注：网络层分组在 IPv4 语境下有时亦称 IP Datagram，但考试标准五层 PDU 对应题中网络层首选 Packet（分组）。",
       "examMode": {
         "kind": "objective",
@@ -72873,7 +72873,7 @@
       "chapter": "第3章 数据链路层",
       "type": "单选",
       "schoolBadge": "2019-2020 B卷 · 单选 4",
-      "stem": "If a 3-bit sequence number is used by the selective ARQ protocol, the maximum sender window size is (   ).",
+      "stem": "若选择重传 ARQ 协议采用 3 位帧序号，则发送窗口的最大尺寸为（   ）。\n[英文原题] If a 3-bit sequence number is used by the selective ARQ protocol, the maximum sender window size is (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-mcq-04.png",
@@ -72932,7 +72932,7 @@
       "chapter": "第4章 网络层",
       "type": "单选",
       "schoolBadge": "2019-2020 B卷 · 单选 5",
-      "stem": "The role of ARP is (   ).",
+      "stem": "ARP 协议的作用是（   ）。\n[英文原题] The role of ARP is (   ).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-mcq-05.png",
@@ -72940,12 +72940,12 @@
         }
       ],
       "options": [
-        "A. Finding the IP address according to the MAC address",
-        "B. Finding the IP address according to the domain name",
-        "C. Finding the MAC address according to the IP address",
-        "D. Assigning IP address to client"
+        "A. 根据 MAC 地址查找对应的 IP 地址（Finding the IP address according to the MAC address）",
+        "B. 根据域名查找对应的 IP 地址（Finding the IP address according to the domain name）",
+        "C. 根据 IP 地址查找对应的 MAC 地址（Finding the MAC address according to the IP address）",
+        "D. 为客户端分配 IP 地址（Assigning IP address to client）"
       ],
-      "correctAnswer": "C. Finding the MAC address according to the IP address",
+      "correctAnswer": "C. 根据 IP 地址查找对应的 MAC 地址（Finding the MAC address according to the IP address）",
       "analysis": "地址解析协议 ARP（Address Resolution Protocol）的作用是根据已知的本局域网目的主机/默认网关的 IP 地址，通过广播 ARP 请求、单播 ARP 响应解析出其对应的硬件 MAC 地址。",
       "examMode": {
         "kind": "objective",
@@ -73109,7 +73109,7 @@
       "chapter": "第5章 运输层",
       "type": "单选",
       "schoolBadge": "2019-2020 B卷 · 单选 8",
-      "stem": "What are used to define transport addresses to which processes can listen for connection requests in the Internet. (   )",
+      "stem": "在因特网中，用于定义运输层地址、以便应用进程监听连接请求的是（   ）。\n[英文原题] What are used to define transport addresses to which processes can listen for connection requests in the Internet. (   )",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-mcq-08.png",
@@ -73117,12 +73117,12 @@
         }
       ],
       "options": [
-        "A. Domain names",
-        "B. MAC addresses",
-        "C. Ports",
-        "D. IP addresses"
+        "A. 域名（Domain names）",
+        "B. MAC 地址（MAC addresses）",
+        "C. 端口号（Ports）",
+        "D. IP 地址（IP addresses）"
       ],
-      "correctAnswer": "C. Ports",
+      "correctAnswer": "C. 端口号（Ports）",
       "analysis": "运输层使用 16 位端口号（Ports）来唯一标识同一台主机上不同的应用进程，使进程能够监听连接请求并实现运输层复用与分用（Demultiplexing）。",
       "examMode": {
         "kind": "objective",
@@ -73286,7 +73286,7 @@
       "chapter": "第1章 概述",
       "type": "填空",
       "schoolBadge": "2019-2020 B卷 · 填空 1",
-      "stem": "____ is an agreement between the communicating parties on how communication is to proceed (a set of rules and formats that govern the communication between two peers).",
+      "stem": "____ 是通信双方关于如何进行通信的约定（即控制两个对等实体之间通信的一组规则与格式）。\n[英文原题] ____ is an agreement between the communicating parties on how communication is to proceed (a set of rules and formats that govern the communication between two peers).",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-fill-01.png",
@@ -73391,7 +73391,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2019-2020 B卷 · 填空 4",
-      "stem": "A bit stream 1101011011 is transmitted using the standard CRC method and the generator polynomial is x^4 + x + 1. Then, the actual bit string transmitted is ____ .",
+      "stem": "比特串 1101011011 采用标准 CRC 校验法发送，生成多项式为 x^4 + x + 1，则实际发送的完整比特串为 ____。\n[英文原题] A bit stream 1101011011 is transmitted using the standard CRC method and the generator polynomial is x^4 + x + 1. Then, the actual bit string transmitted is ____ .",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-fill-04.png",
@@ -73498,7 +73498,7 @@
       "chapter": "第4章 网络层",
       "type": "填空",
       "schoolBadge": "2019-2020 B卷 · 填空 7",
-      "stem": "The following IP addresses as 138.55.96.0/21, 138.55.104.0/21, 138.55.112.0/21 and 138.55.120.0/21 can be aggregated to ____ .",
+      "stem": "IP 地址块 138.55.96.0/21、138.55.104.0/21、138.55.112.0/21 和 138.55.120.0/21 可以聚合为 ____。\n[英文原题] The following IP addresses as 138.55.96.0/21, 138.55.104.0/21, 138.55.112.0/21 and 138.55.120.0/21 can be aggregated to ____ .",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-fill-07.png",
@@ -73569,7 +73569,7 @@
       "chapter": "第5章 运输层",
       "type": "填空",
       "schoolBadge": "2019-2020 B卷 · 填空 9",
-      "stem": "In the ____ algorithm, the size of the congestion window increases additively until congestion is detected.",
+      "stem": "在 ____ 算法中，拥塞窗口的大小按加法规律（线性）增长，直到检测到网络拥塞为止。\n[英文原题] In the ____ algorithm, the size of the congestion window increases additively until congestion is detected.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-fill-09.png",
@@ -73604,7 +73604,7 @@
       "chapter": "第6章 应用层",
       "type": "填空",
       "schoolBadge": "2019-2020 B卷 · 填空 10",
-      "stem": "____ is a supplementary protocol that allows non-ASCII data to be sent through e-mail.",
+      "stem": "____ 是一种补充协议，允许通过电子邮件发送非 ASCII 数据（如中文、图片、附件等）。\n[英文原题] ____ is a supplementary protocol that allows non-ASCII data to be sent through e-mail.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020b-fill-10.png",
@@ -74093,7 +74093,7 @@
       "chapter": "第2章 物理层",
       "type": "填空",
       "schoolBadge": "2019-2020 A卷 · 填空 5",
-      "stem": "____ is one of Multiplexing technologies, which divides the spectrum into frequency bands, with each user having exclusive possession of some bands to send its signals.",
+      "stem": "____ 是一种信道复用技术，它将频谱划分为若干个频带，每个用户独占其中一部分频带来发送信号。\n[英文原题] ____ is one of Multiplexing technologies, which divides the spectrum into frequency bands, with each user having exclusive possession of some bands to send its signals.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-fill-05.png",
@@ -74128,14 +74128,14 @@
       "chapter": "第1章 概述",
       "type": "填空",
       "schoolBadge": "2019-2020 A卷 · 填空 6",
-      "stem": "In TCP/IP model, the ____ layer provides host-to-host service.",
+      "stem": "在 TCP/IP 模型中，____ 层提供主机到主机（host-to-host）的服务。\n[英文原题] In TCP/IP model, the ____ layer provides host-to-host service.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-fill-06.png",
           "caption": "2019-2020 A卷 · 填空 6 原题截图"
         }
       ],
-      "correctAnswer": "网络层 / 传输层（Internet / Transport）",
+      "correctAnswer": "网络层（传输层 / 运输层 / Internet / Transport）",
       "analysis": "在经典 TCP/IP 模型表述中，网络层（网际层 Internet Layer）负责跨网段的主机到主机（host-to-host）分组逻辑交付；而在早期 DARPA/RFC 1122 术语中也曾将运输层称为 Host-to-Host 层（现代教材更强调运输层提供进程到进程 process-to-process 服务）。本题原参考答案同时接受“网络层 / 传输层”。",
       "examMode": {
         "kind": "big",
@@ -74163,7 +74163,7 @@
       "chapter": "第6章 应用层",
       "type": "填空",
       "schoolBadge": "2019-2020 A卷 · 填空 7",
-      "stem": "____ is a protocol which helps a host to dynamically get an IP address from the network.",
+      "stem": "____ 是一种帮助主机从网络中动态获取 IP 地址的协议。\n[英文原题] ____ is a protocol which helps a host to dynamically get an IP address from the network.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-fill-07.png",
@@ -74198,7 +74198,7 @@
       "chapter": "第4章 网络层",
       "type": "填空",
       "schoolBadge": "2019-2020 A卷 · 填空 8",
-      "stem": "In IPv4 datagram header, the ____ field is used to ensure that a datagram will not circulate forever in the network.",
+      "stem": "在 IPv4 数据报首部中，____ 字段用于防止数据报在网络中无限循环兜圈。\n[英文原题] In IPv4 datagram header, the ____ field is used to ensure that a datagram will not circulate forever in the network.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-fill-08.png",
@@ -74233,7 +74233,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2019-2020 A卷 · 填空 9",
-      "stem": "If an 8-bit sequence number is used by the continual ARQ protocol, the maximum sender window size is ____ .",
+      "stem": "若连续 ARQ 协议（回退 N 帧）采用 8 位帧序号，则发送窗口的最大尺寸为 ____。\n[英文原题] If an 8-bit sequence number is used by the continual ARQ protocol, the maximum sender window size is ____ .",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-fill-09.png",
@@ -74304,7 +74304,7 @@
       "chapter": "第2章 物理层",
       "type": "简答",
       "schoolBadge": "2019-2020 A卷 · 简答 2（6分）",
-      "stem": "Please describe the four characteristics of the physical layer interface.（6 分）",
+      "stem": "请描述物理层接口的四大特性。（6 分）\n[英文原题] Please describe the four characteristics of the physical layer interface.（6 分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-sa-02.png",
@@ -74341,7 +74341,7 @@
       "chapter": "第1章 概述",
       "type": "简答",
       "schoolBadge": "2019-2020 A卷 · 简答 3（8分）",
-      "stem": "Please describe the comparison of circuit-switched and packet-switched networks.（8 分）",
+      "stem": "请对比电路交换网络与分组交换网络的特点与区别。（8 分）\n[英文原题] Please describe the comparison of circuit-switched and packet-switched networks.（8 分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2020a-sa-03.png",
@@ -74618,7 +74618,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 单选 1",
-      "stem": "In a building, all computers are connected to the network, the network belongs to ().",
+      "stem": "在一栋大楼内，所有计算机都连入同一个网络，该网络属于（   ）。\n[英文原题] In a building, all computers are connected to the network, the network belongs to ().",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-mcq-01.png",
@@ -74626,12 +74626,12 @@
         }
       ],
       "options": [
-        "A. PAN",
-        "B. WAN",
-        "C. MAN",
-        "D. LAN"
+        "A. 个人局域网（PAN）",
+        "B. 广域网（WAN）",
+        "C. 城域网（MAN）",
+        "D. 局域网（LAN）"
       ],
-      "correctAnswer": "D. LAN",
+      "correctAnswer": "D. 局域网（LAN）",
       "analysis": "正确答案：D（LAN）。\n解析：按作用范围划分，个人区域网 PAN 覆盖几米，局域网 LAN 覆盖一栋楼/校园（几十米到几公里），城域网 MAN 覆盖城市，广域网 WAN 覆盖跨地区/全球。一栋楼内的计算机互联网络属于 LAN。",
       "examMode": {
         "kind": "objective",
@@ -74740,7 +74740,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 单选 3",
-      "stem": "Which of the following multiplexing techniques shares the channel by giving user a code chip each other? ()",
+      "stem": "以下哪种信道复用技术通过为不同用户分配相互正交的码片序列来共享同一信道？（   ）\n[英文原题] Which of the following multiplexing techniques shares the channel by giving user a code chip each other? ()",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-mcq-03.png",
@@ -74862,7 +74862,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 单选 5",
-      "stem": "A network on the Internet has a subnet mask of 255.255.255.192. The maximum number of hosts it can handle is ().",
+      "stem": "因特网上某网络的子网掩码为 255.255.255.192，则该网络最多能容纳的可用主机数是（   ）。\n[英文原题] A network on the Internet has a subnet mask of 255.255.255.192. The maximum number of hosts it can handle is ().",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-mcq-05.png",
@@ -74923,7 +74923,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 单选 6",
-      "stem": "In TCP/IP, the commonly used link state routing protocol is ().",
+      "stem": "在 TCP/IP 体系中，常用的链路状态路由选择协议是（   ）。\n[英文原题] In TCP/IP, the commonly used link state routing protocol is ().",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-mcq-06.png",
@@ -75228,14 +75228,14 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 填空 1",
-      "stem": "Four characteristics of physical layer interface are mechanical, ______, functional and procedural characteristics.",
+      "stem": "物理层接口的四大特性是机械特性、____、功能特性和过程特性。\n[英文原题] Four characteristics of physical layer interface are mechanical, ______, functional and procedural characteristics.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-fill-01.png",
           "caption": "2018-2019 卷 · 填空 1 原题截图"
         }
       ],
-      "correctAnswer": "electrical",
+      "correctAnswer": "电气特性（电气 / electrical）",
       "analysis": "物理层接口的四大特性英文依次为：mechanical（机械）、**electrical（电气）**、functional（功能）和 procedural（规程）。",
       "examMode": {
         "kind": "big",
@@ -75264,14 +75264,14 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 填空 2",
-      "stem": "Three main elements of computer network protocol are syntax, ______ and synchronization of communication.",
+      "stem": "计算机网络协议的三个核心要素是语法、____ 和同步（时序）。\n[英文原题] Three main elements of computer network protocol are syntax, ______ and synchronization of communication.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-fill-02.png",
           "caption": "2018-2019 卷 · 填空 2 原题截图"
         }
       ],
-      "correctAnswer": "semantics（或 semantic）",
+      "correctAnswer": "语义（semantics / semantic）",
       "analysis": "网络协议三要素的英文标准表达为：syntax（语法）、**semantics / semantic（语义）** 和 synchronization（同步）。",
       "examMode": {
         "kind": "big",
@@ -75375,7 +75375,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 填空 5",
-      "stem": "______ is a protocol which dynamically gets an IP address from the network.",
+      "stem": "____ 是一种从网络中动态获取 IP 地址的协议。\n[英文原题] ______ is a protocol which dynamically gets an IP address from the network.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-fill-05.png",
@@ -75556,14 +75556,14 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 填空 10",
-      "stem": "The computer network system consists of ______ and resource subnets.",
+      "stem": "计算机网络系统由 ____ 和资源子网两大部分组成。\n[英文原题] The computer network system consists of ______ and resource subnets.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-fill-10.png",
           "caption": "2018-2019 卷 · 填空 10 原题截图"
         }
       ],
-      "correctAnswer": "communication subnet（通信子网）",
+      "correctAnswer": "通信子网（communication subnet）",
       "analysis": "从逻辑功能组成上，计算机网络系统分为两大子网：**通信子网（communication subnet）**（由网络节点与通信链路组成，负责数据转发与传输）和**资源子网（resource subnet）**（由主机、终端及共享软硬件资源组成，负责信息处理）。",
       "examMode": {
         "kind": "big",
@@ -75668,7 +75668,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 简答 3",
-      "stem": "Why does UDP exist? Would it not have been enough to just let user processes send raw IP packets?（6分）",
+      "stem": "为什么需要存在 UDP 协议？只让用户进程直接发送原始 IP 分组（raw IP packets）难道不够吗？（6 分）\n[英文原题] Why does UDP exist? Would it not have been enough to just let user processes send raw IP packets?（6分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-sa-03.png",
@@ -75706,7 +75706,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2018-2019 卷 · 简答 4",
-      "stem": "A router has just received the following new IP addresses: 138.55.96.0/21, 138.55.104.0/21, 138.55.112.0/21, and 138.55.120.0/21. If all of them use the same outgoing line, can they be aggregated? If so, to what? If not, why not?（6分）",
+      "stem": "某路由器刚刚收到以下 4 个新的 IP 地址块：138.55.96.0/21、138.55.104.0/21、138.55.112.0/21 和 138.55.120.0/21。如果它们全部使用相同的出接口，能否进行路由聚合？如果可以，聚合结果是什么？如果不可以，请说明原因。（6 分）\n[英文原题] A router has just received the following new IP addresses: 138.55.96.0/21, 138.55.104.0/21, 138.55.112.0/21, and 138.55.120.0/21. If all of them use the same outgoing line, can they be aggregated? If so, to what? If not, why not?（6分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2019-sa-04.png",
@@ -75956,7 +75956,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 单选 1",
-      "stem": "The type of IP address 192.168.1.13 is ______.",
+      "stem": "IP 地址 192.168.1.13 所属的地址类别是（   ）。\n[英文原题] The type of IP address 192.168.1.13 is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-mcq-01.png",
@@ -75964,12 +75964,12 @@
         }
       ],
       "options": [
-        "A. Class A",
-        "B. Class B",
-        "C. Class C",
-        "D. Class D"
+        "A. A 类（Class A）",
+        "B. B 类（Class B）",
+        "C. C 类（Class C）",
+        "D. D 类（Class D）"
       ],
-      "correctAnswer": "C. Class C",
+      "correctAnswer": "C. C 类（Class C）",
       "analysis": "正确答案：C（Class C）。\n解析：192 的二进制为 `11000000`，以 `110` 开头（十进制首字节范围 192~223），因此 `192.168.1.13` 属于 C 类地址（同时也是 RFC 1918 规定的 C 类私有网段）。",
       "examMode": {
         "kind": "objective",
@@ -76200,7 +76200,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 单选 5",
-      "stem": "The role of DNS is ______.",
+      "stem": "DNS 的作用是（   ）。\n[英文原题] The role of DNS is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-mcq-05.png",
@@ -76208,12 +76208,12 @@
         }
       ],
       "options": [
-        "A. Finding the IP address according to MAC address",
-        "B. Finding the IP address according to the domain name",
-        "C. Assigning IP address to client",
-        "D. An application to access HTTP"
+        "A. 根据 MAC 地址查找 IP 地址（Finding the IP address according to MAC address）",
+        "B. 根据域名查找对应的 IP 地址（Finding the IP address according to the domain name）",
+        "C. 为客户端分配 IP 地址（Assigning IP address to client）",
+        "D. 用于访问 HTTP 的应用程序（An application to access HTTP）"
       ],
-      "correctAnswer": "B. Finding the IP address according to the domain name",
+      "correctAnswer": "B. 根据域名查找对应的 IP 地址（Finding the IP address according to the domain name）",
       "analysis": "正确答案：B（Finding the IP address according to the domain name）。\n解析：域名系统 DNS（Domain Name System）负责把用户易记的主机域名翻译成网络层通信所需的 IP 地址。",
       "examMode": {
         "kind": "objective",
@@ -76261,7 +76261,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 单选 6",
-      "stem": "In TCP/IP, the commonly used link state routing protocol is ______.",
+      "stem": "在 TCP/IP 体系中，常用的链路状态路由选择协议是（   ）。\n[英文原题] In TCP/IP, the commonly used link state routing protocol is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-mcq-06.png",
@@ -76383,7 +76383,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 单选 8",
-      "stem": "“zhangsan@example.edu.cn” is ______.",
+      "stem": "“zhangsan@example.edu.cn” 是一个（   ）。\n[英文原题] “zhangsan@example.edu.cn” is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-mcq-08.png",
@@ -76391,12 +76391,12 @@
         }
       ],
       "options": [
-        "A. Domain name",
-        "B. Program",
-        "C. Email address",
-        "D. HTTP"
+        "A. 域名（Domain name）",
+        "B. 程序（Program）",
+        "C. 电子邮件地址（Email address）",
+        "D. HTTP 协议（HTTP）"
       ],
-      "correctAnswer": "C. Email address",
+      "correctAnswer": "C. 电子邮件地址（Email address）",
       "analysis": "正确答案：C（Email address）。\n解析：因特网电子邮件地址采用标准格式 `收件人邮箱名@邮箱所在主机的域名`，因此该字符串属于 Email address。",
       "examMode": {
         "kind": "objective",
@@ -76898,7 +76898,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 填空 10",
-      "stem": "______ mapping MAC address to a IP address.",
+      "stem": "____ 协议用于将 MAC 地址映射为 IP 地址。\n[英文原题] ______ mapping MAC address to a IP address.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-fill-10.png",
@@ -76972,7 +76972,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2017-2018 卷 · 简答 2",
-      "stem": "Television channels are 6 MHz wide. How many bits/sec can be sent if four-level digital signals are used? Assume a noiseless channel.（6分）",
+      "stem": "电视频道的带宽为 6 MHz。如果采用四电平数字信号（four-level digital signals），在无噪声信道（noiseless channel）的假设下，最高可以达到多少 bit/s 的数据传输速率？（6 分）\n[英文原题] Television channels are 6 MHz wide. How many bits/sec can be sent if four-level digital signals are used? Assume a noiseless channel.（6分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2018-sa-02.png",
@@ -77300,7 +77300,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 单选 1",
-      "stem": "“www.example.edu.cn” is ______.",
+      "stem": "“www.example.edu.cn” 是一个（   ）。\n[英文原题] “www.example.edu.cn” is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-mcq-01.png",
@@ -77308,12 +77308,12 @@
         }
       ],
       "options": [
-        "A. Domain name",
-        "B. Program",
-        "C. Email address",
-        "D. HTTP"
+        "A. 域名（Domain name）",
+        "B. 程序（Program）",
+        "C. 电子邮件地址（Email address）",
+        "D. HTTP 协议（HTTP）"
       ],
-      "correctAnswer": "A. Domain name",
+      "correctAnswer": "A. 域名（Domain name）",
       "analysis": "正确答案：A（Domain name）。\n解析：`www.example.edu.cn` 是遵循 DNS 层次命名结构的完全限定域名（Domain name），用于通过 DNS 解析得到对应服务器的 IP 地址。",
       "examMode": {
         "kind": "objective",
@@ -77422,7 +77422,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 单选 3",
-      "stem": "IP address 190.233.27.13 is ______.",
+      "stem": "IP 地址 190.233.27.13 属于（   ）。\n[英文原题] IP address 190.233.27.13 is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-mcq-03.png",
@@ -77430,12 +77430,12 @@
         }
       ],
       "options": [
-        "A. Class A",
-        "B. Class B",
-        "C. Class C",
-        "D. Class D"
+        "A. A 类（Class A）",
+        "B. B 类（Class B）",
+        "C. C 类（Class C）",
+        "D. D 类（Class D）"
       ],
-      "correctAnswer": "B. Class B",
+      "correctAnswer": "B. B 类（Class B）",
       "analysis": "正确答案：B（Class B）。\n解析：190 转换为二进制是 `10111110`，最高两位为 `10`（十进制范围 128~191），因此 `190.233.27.13` 属于 B 类地址（Class B）。",
       "examMode": {
         "kind": "objective",
@@ -77483,7 +77483,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 单选 4",
-      "stem": "The core problem of IP protocol is ______.",
+      "stem": "IP 协议的核心问题是（   ）。\n[英文原题] The core problem of IP protocol is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-mcq-04.png",
@@ -77491,12 +77491,12 @@
         }
       ],
       "options": [
-        "A. Transmission",
-        "B. Routing",
-        "C. Encapsulation",
-        "D. Selection"
+        "A. 传输（Transmission）",
+        "B. 路由选择（Routing）",
+        "C. 封装（Encapsulation）",
+        "D. 选择（Selection）"
       ],
-      "correctAnswer": "B. Routing",
+      "correctAnswer": "B. 路由选择（Routing）",
       "analysis": "正确答案：B（Routing）。\n解析：网络层 IP 协议负责在互连的众多异构网络之间寻找最佳路径并转发分组，其核心问题正是路由选择（Routing）。",
       "examMode": {
         "kind": "objective",
@@ -77605,7 +77605,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 单选 6",
-      "stem": "The role of DNS is ______.",
+      "stem": "DNS 的作用是（   ）。\n[英文原题] The role of DNS is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-mcq-06.png",
@@ -77613,12 +77613,12 @@
         }
       ],
       "options": [
-        "A. Finding the IP address according to MAC address",
-        "B. Finding the IP address according to the domain name",
-        "C. Assigning IP address to client",
-        "D. An application to access HTTP"
+        "A. 根据 MAC 地址查找 IP 地址（Finding the IP address according to MAC address）",
+        "B. 根据域名查找对应的 IP 地址（Finding the IP address according to the domain name）",
+        "C. 为客户端分配 IP 地址（Assigning IP address to client）",
+        "D. 用于访问 HTTP 的应用程序（An application to access HTTP）"
       ],
-      "correctAnswer": "B. Finding the IP address according to the domain name",
+      "correctAnswer": "B. 根据域名查找对应的 IP 地址（Finding the IP address according to the domain name）",
       "analysis": "正确答案：B（Finding the IP address according to the domain name）。\n解析：DNS（Domain Name System）是应用层分布式数据库服务，负责完成域名到 IP 地址的正向解析（以及反向解析）。",
       "examMode": {
         "kind": "objective",
@@ -77666,7 +77666,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 单选 7",
-      "stem": "In TCP/IP, the commonly used distance vector routing protocol is ______.",
+      "stem": "在 TCP/IP 体系中，常用的距离向量路由选择协议是（   ）。\n[英文原题] In TCP/IP, the commonly used distance vector routing protocol is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-mcq-07.png",
@@ -77947,14 +77947,14 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 填空 2",
-      "stem": "The signal is the data representation, it is divided into analog signal and ______.",
+      "stem": "信号是数据的表现形式，分为模拟信号和 ____。\n[英文原题] The signal is the data representation, it is divided into analog signal and ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-fill-02.png",
           "caption": "2016-2017 B卷 · 填空 2 原题截图"
         }
       ],
-      "correctAnswer": "digital signal（数字信号）",
+      "correctAnswer": "数字信号（digital signal）",
       "analysis": "信号是数据的电气或电磁表现形式，按取值是否连续分为模拟信号（analog signal）和**数字信号（digital signal）**两类。",
       "examMode": {
         "kind": "big",
@@ -78095,7 +78095,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 填空 6",
-      "stem": "Default port number of HTTP is ______.",
+      "stem": "HTTP 协议的默认端口号是 ____。\n[英文原题] Default port number of HTTP is ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-fill-06.png",
@@ -78131,7 +78131,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 填空 7",
-      "stem": "______ mapping IP address to a MAC address.",
+      "stem": "____ 协议用于将 IP 地址映射为 MAC 地址。\n[英文原题] ______ mapping IP address to a MAC address.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-fill-07.png",
@@ -78205,7 +78205,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 填空 9",
-      "stem": "In TCP connection management, how many steps to establish a connection? ______.",
+      "stem": "在 TCP 连接管理中，建立一条连接需要几个步骤（几次握手）？____。\n[英文原题] In TCP connection management, how many steps to establish a connection? ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-fill-09.png",
@@ -78241,7 +78241,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 填空 10",
-      "stem": "______ protocols are used where reliable in-order delivery of packets is required, such as in the Data Link Layer (OSI model) as well as in the Transmission Control Protocol (TCP). It include sending window and receiving window.",
+      "stem": "____ 协议被用于需要可靠、按序交付分组的场合（如 OSI 模型中的数据链路层以及传输控制协议 TCP），它包含发送窗口和接收窗口。\n[英文原题] ______ protocols are used where reliable in-order delivery of packets is required, such as in the Data Link Layer (OSI model) as well as in the Transmission Control Protocol (TCP). It include sending window and receiving window.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-fill-10.png",
@@ -78468,7 +78468,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 B卷 · 简答 6",
-      "stem": "Consider the effect of using slow start on a line with a 10-msec round-trip time and no congestion. The receive window is 24 KB and the maximum segment size is 2 KB. How long does it take before the first full window can be sent? （8分）",
+      "stem": "考虑在一条往返时延（RTT）为 10 ms 且无拥塞的链路上使用 TCP 慢开始（slow start）算法。已知接收窗口为 24 KB，最大报文段长度（MSS）为 2 KB，请问需要经过多长时间才能发送出第一个完整的接收窗口？（8 分）\n[英文原题] Consider the effect of using slow start on a line with a 10-msec round-trip time and no congestion. The receive window is 24 KB and the maximum segment size is 2 KB. How long does it take before the first full window can be sent? （8分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017b-sa-06.png",
@@ -78643,7 +78643,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 单选 1",
-      "stem": "() of OSI/RM sends packets over multiple links.",
+      "stem": "OSI 参考模型（OSI/RM）中的（   ）负责跨越多条链路转发分组。\n[英文原题] () of OSI/RM sends packets over multiple links.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-mcq-01.png",
@@ -78651,12 +78651,12 @@
         }
       ],
       "options": [
-        "A. Data Link Layer",
-        "B. Network Layer",
-        "C. Transport Layer",
-        "D. Application Layer"
+        "A. 数据链路层（Data Link Layer）",
+        "B. 网络层（Network Layer）",
+        "C. 运输层（Transport Layer）",
+        "D. 应用层（Application Layer）"
       ],
-      "correctAnswer": "B. Network Layer",
+      "correctAnswer": "B. 网络层（Network Layer）",
       "analysis": "正确答案：B（Network Layer）。\n解析：在 OSI 参考模型中，数据链路层只负责相邻节点单链路上的帧传送；网络层（Network Layer）以分组（packet）为数据单元，通过路由选择将数据包跨越多个链路与中间路由器从源主机送达目的主机。",
       "examMode": {
         "kind": "objective",
@@ -78704,7 +78704,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 单选 2",
-      "stem": "The Physical Layer provides four characteristics, in which () characteristics mean the function logic of electric signals generated on certain wires in the physical media.",
+      "stem": "物理层定义了四大特性，其中（   ）特性指明了物理媒体中某条信号线上所产生电信号的功能逻辑（即某一电平表示何种意义）。\n[英文原题] The Physical Layer provides four characteristics, in which () characteristics mean the function logic of electric signals generated on certain wires in the physical media.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-mcq-02.png",
@@ -78712,12 +78712,12 @@
         }
       ],
       "options": [
-        "A. Mechanical",
-        "B. Electrical",
-        "C. functional",
-        "D. procedural"
+        "A. 机械特性（Mechanical）",
+        "B. 电气特性（Electrical）",
+        "C. 功能特性（functional）",
+        "D. 过程特性（procedural）"
       ],
-      "correctAnswer": "C. functional",
+      "correctAnswer": "C. 功能特性（functional）",
       "analysis": "正确答案：C（functional）。\n解析：物理层四大特性为机械（Mechanical）、电气（Electrical）、功能（Functional）和规程（Procedural）。题目关键词“function logic of electric signals generated on certain wires（某条导线上电信号的功能含义）”正是功能特性的标准定义。",
       "examMode": {
         "kind": "objective",
@@ -78765,7 +78765,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 单选 3",
-      "stem": "In wireless LAN, the problem of a station not being able to detect a potential competitor for the medium because the competitor is too far away is called ().",
+      "stem": "在无线局域网（WLAN）中，某站点因为潜在的信道竞争者距离过远而无法检测到对方信号的问题称为（   ）。\n[英文原题] In wireless LAN, the problem of a station not being able to detect a potential competitor for the medium because the competitor is too far away is called ().",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-mcq-03.png",
@@ -78773,12 +78773,12 @@
         }
       ],
       "options": [
-        "A. sliding window problem",
-        "B. hidden terminal problem",
-        "C. exposed terminal problem",
-        "D. channel allocation problem"
+        "A. 滑动窗口问题（sliding window problem）",
+        "B. 隐蔽站问题（hidden terminal problem）",
+        "C. 暴露站问题（exposed terminal problem）",
+        "D. 信道分配问题（channel allocation problem）"
       ],
-      "correctAnswer": "B. hidden terminal problem",
+      "correctAnswer": "B. 隐蔽站问题（hidden terminal problem）",
       "analysis": "正确答案：B（hidden terminal problem）。\n解析：无线局域网中信号随距离衰减，当两个站点相距较远、彼此处于对方的载波监听范围之外却同时向中间站点发送数据时，就会在接收方产生冲突，这一经典问题称为隐蔽站（隐藏终端）问题，802.11 通过 RTS/CTS 机制加以缓解。",
       "examMode": {
         "kind": "objective",
@@ -78826,7 +78826,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 单选 4",
-      "stem": "Classic Ethernet uses () to solve the multi-access problem.",
+      "stem": "传统以太网使用（   ）来解决多点接入（多址竞争）问题。\n[英文原题] Classic Ethernet uses () to solve the multi-access problem.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-mcq-04.png",
@@ -79192,7 +79192,7 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 单选 10",
-      "stem": "() is used to transport all this information between Web servers and clients.",
+      "stem": "（   ）用于在 Web 服务器和客户端（浏览器）之间传输网页信息。\n[英文原题] () is used to transport all this information between Web servers and clients.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-mcq-10.png",
@@ -79291,7 +79291,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 填空 2",
-      "stem": "PPP has two components: LCP (Link Control Protocol) and ______.",
+      "stem": "PPP 协议包含两个主要组成部分：链路控制协议 LCP（Link Control Protocol）和 ____。\n[英文原题] PPP has two components: LCP (Link Control Protocol) and ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-fill-02.png",
@@ -79365,7 +79365,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 填空 4",
-      "stem": "______ is one of Multiplexing technologies, which shares a channel over time.",
+      "stem": "____ 是一种信道复用技术，它按时间片轮流共享同一信道。\n[英文原题] ______ is one of Multiplexing technologies, which shares a channel over time.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-fill-04.png",
@@ -79439,14 +79439,14 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 填空 6",
-      "stem": "______ are used to define transport addresses to which processes can listen for connection requests in the Internet.",
+      "stem": "____ 用于定义运输层地址，因特网上的应用进程可以在该地址上监听连接请求。\n[英文原题] ______ are used to define transport addresses to which processes can listen for connection requests in the Internet.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-fill-06.png",
           "caption": "2016-2017 A卷 · 填空 6 原题截图"
         }
       ],
-      "correctAnswer": "Ports（端口号）",
+      "correctAnswer": "端口号（端口 / Ports / Port）",
       "analysis": "在因特网中，运输层通过**端口号（Ports）**（16 位无符号整数）作为运输地址（TSAP），用于标识同一主机上不同的应用进程，使进程可以监听连接请求并实现复用与分用。",
       "examMode": {
         "kind": "big",
@@ -79550,7 +79550,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 填空 9",
-      "stem": "A router has just received the following new IP addresses: 168.15.96.0/21, 168.15.104.0/21, 168.15.112.0/21, and 168.15.120.0/21. They can be aggregated to ______.",
+      "stem": "某路由器刚收到以下新的 IP 地址块：168.15.96.0/21、168.15.104.0/21、168.15.112.0/21 和 168.15.120.0/21，它们可以聚合为 ____。\n[英文原题] A router has just received the following new IP addresses: 168.15.96.0/21, 168.15.104.0/21, 168.15.112.0/21, and 168.15.120.0/21. They can be aggregated to ______.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-fill-09.png",
@@ -79588,7 +79588,7 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 填空 10",
-      "stem": "______ is a supplementary protocol that allows non-ASCII data to be sent through e-mail.",
+      "stem": "____ 是一种补充协议，允许通过电子邮件发送非 ASCII 数据。\n[英文原题] ______ is a supplementary protocol that allows non-ASCII data to be sent through e-mail.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-fill-10.png",
@@ -79663,7 +79663,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 简答 2",
-      "stem": "Please describe the differences among Stop-and-Wait protocol, Continual ARQ protocol (Go-Back-N), and Selective ARQ protocol. (6分)",
+      "stem": "请说明停止等待协议（Stop-and-Wait）、连续 ARQ / 回退 N 帧协议（Go-Back-N）与选择重传 ARQ 协议（Selective ARQ）之间的区别。（6 分）\n[英文原题] Please describe the differences among Stop-and-Wait protocol, Continual ARQ protocol (Go-Back-N), and Selective ARQ protocol. (6分)",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-sa-02.png",
@@ -79777,7 +79777,7 @@
       "type": "简答",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2016-2017 A卷 · 简答 5",
-      "stem": "Consider the effect of using slow start on a line with a 10-msec round-trip time and no congestion. The receive window size is 24 KB and the maximum segment size is 2 KB. How long does it take before the first full receive window can be sent? （8分）",
+      "stem": "考虑在一条往返时延（RTT）为 10 ms 且无拥塞的链路上使用 TCP 慢开始算法。已知接收窗口大小为 24 KB，最大报文段长度（MSS）为 2 KB，请问需要经过多长时间才能发送出第一个完整的接收窗口？（8 分）\n[英文原题] Consider the effect of using slow start on a line with a 10-msec round-trip time and no congestion. The receive window size is 24 KB and the maximum segment size is 2 KB. How long does it take before the first full receive window can be sent? （8分）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2017a-sa-05.png",
@@ -80285,7 +80285,7 @@
       "chapter": "第3章 数据链路层",
       "type": "单选",
       "schoolBadge": "2014-2015 卷 · 单选 6",
-      "stem": "【英文计算：停等协议 50% 效率帧长】A channel has a bit rate of 4 kbps and a propagation delay of 20 msec. For what range of frame sizes does stop-and-wait give an efficiency of 50%?（ ）",
+      "stem": "某信道的比特率为 4 kbps，单程传播时延为 20 ms。使用停止等待协议时，帧长为多大才能使信道利用率达到 50%？（   ）\n[英文原题] A channel has a bit rate of 4 kbps and a propagation delay of 20 msec. For what range of frame sizes does stop-and-wait give an efficiency of 50%?（ ）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-mcq-06.png",
@@ -80345,7 +80345,7 @@
       "chapter": "第4章 网络层",
       "type": "单选",
       "schoolBadge": "2014-2015 卷 · 单选 7",
-      "stem": "【英文计算：14 台主机子网掩码】What is the netmask of the gateway interface in a sub-C network where only 14 hosts may exist and IP address of one of the hosts is 193.145.122.76.（ ）",
+      "stem": "在一个由 C 类网络划出的子网中，最多只能容纳 14 台主机，其中一台主机的 IP 地址为 193.145.122.76，则该子网网关接口的子网掩码是（   ）。\n[英文原题] What is the netmask of the gateway interface in a sub-C network where only 14 hosts may exist and IP address of one of the hosts is 193.145.122.76.（ ）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-mcq-07.png",
@@ -80405,7 +80405,7 @@
       "chapter": "第3章 数据链路层",
       "type": "单选",
       "schoolBadge": "2014-2015 卷 · 单选 8",
-      "stem": "【英文概念：CSMA/CD 退避算法名称】What is the name of the algorithm used in CSMA/CD networks in order to avoid repeated collisions（ ）",
+      "stem": "在 CSMA/CD 网络中，为了避免反复发生碰撞而采用的算法名称是（   ）。\n[英文原题] What is the name of the algorithm used in CSMA/CD networks in order to avoid repeated collisions（ ）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-mcq-08.png",
@@ -80413,12 +80413,12 @@
         }
       ],
       "options": [
-        "A. collision avoidance",
-        "B. crash prevent",
-        "C. exponential back-off",
-        "D. exponential collisions"
+        "A. 碰撞避免（collision avoidance）",
+        "B. 防崩溃算法（crash prevent）",
+        "C. 指数退避算法（exponential back-off）",
+        "D. 指数碰撞算法（exponential collisions）"
       ],
-      "correctAnswer": "C. exponential back-off",
+      "correctAnswer": "C. 指数退避算法（exponential back-off）",
       "analysis": "以太网 CSMA/CD 检测到碰撞后，使用**截断二进制指数退避算法（Truncated Binary Exponential Back-off）**动态加倍随机退避窗口 [0, 2^k - 1]，从而有效避免多站点在重传时再次发生连续碰撞。故选 C。",
       "examMode": {
         "kind": "objective",
@@ -80465,7 +80465,7 @@
       "chapter": "第2章 物理层",
       "type": "单选",
       "schoolBadge": "2014-2015 卷 · 单选 9",
-      "stem": "【英文概念：无数据链路层的设备】Which of the following does not have a Data-Link Layer（ ）",
+      "stem": "以下哪种网络设备不具备数据链路层？（   ）\n[英文原题] Which of the following does not have a Data-Link Layer（ ）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-mcq-09.png",
@@ -80473,12 +80473,12 @@
         }
       ],
       "options": [
-        "A. Router",
-        "B. Repeater",
-        "C. Switch",
-        "D. Bridge"
+        "A. 路由器（Router）",
+        "B. 中继器（Repeater）",
+        "C. 交换机（Switch）",
+        "D. 网桥（Bridge）"
       ],
-      "correctAnswer": "B. Repeater",
+      "correctAnswer": "B. 中继器（Repeater）",
       "analysis": "网络互联设备所属最高层次：\n- **Repeater（转发器/中继器）**：仅工作在**物理层**，只放大再生电/光信号，没有数据链路层；\n- **Switch（交换机）与 Bridge（网桥）**：工作在数据链路层（含物理层 + 链路层）；\n- **Router（路由器）**：工作在网络层（含物理层 + 链路层 + 网络层）。故选 B。",
       "examMode": {
         "kind": "objective",
@@ -80525,7 +80525,7 @@
       "chapter": "第6章 应用层",
       "type": "单选",
       "schoolBadge": "2014-2015 卷 · 单选 10",
-      "stem": "【英文概念：基于 UDP 的应用层协议】Which of the follows usually use UDP protocol：（ ）",
+      "stem": "以下哪种应用层协议通常使用 UDP 协议？（   ）\n[英文原题] Which of the follows usually use UDP protocol：（ ）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-mcq-10.png",
@@ -80765,7 +80765,7 @@
       "chapter": "第4章 网络层",
       "type": "填空",
       "schoolBadge": "2014-2015 卷 · 填空 1",
-      "stem": "【英文填空：子网最大主机数】A network on the Internet has a subnet mask of 255.255.240.0. The maximum number of hosts it can handle is ____.",
+      "stem": "因特网上某网络的子网掩码为 255.255.240.0，则该网络最多能容纳的可用主机数是 ____。\n[英文原题] A network on the Internet has a subnet mask of 255.255.240.0. The maximum number of hosts it can handle is ____.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-fill-01.png",
@@ -80800,7 +80800,7 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2014-2015 卷 · 填空 2",
-      "stem": "【英文填空：0 比特填充】Using 0-bit stuffing, the bit stream 01111110 is transmitted as ____.",
+      "stem": "采用零比特填充（0-bit stuffing）法时，比特串 01111110 在链路上实际发送为 ____。\n[英文原题] Using 0-bit stuffing, the bit stream 01111110 is transmitted as ____.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-fill-02.png",
@@ -80835,7 +80835,7 @@
       "chapter": "第5章 运输层",
       "type": "填空",
       "schoolBadge": "2014-2015 卷 · 填空 3",
-      "stem": "【英文填空：无连接运输层协议】The Internet has two main protocols in the transport layer. The Connectionless protocol is ____.",
+      "stem": "因特网在运输层有两个主要协议，其中无连接的协议是 ____。\n[英文原题] The Internet has two main protocols in the transport layer. The Connectionless protocol is ____.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-fill-03.png",
@@ -80870,14 +80870,14 @@
       "chapter": "第3章 数据链路层",
       "type": "填空",
       "schoolBadge": "2014-2015 卷 · 填空 4",
-      "stem": "【英文填空：数据链路层封装单元】The Data Link layer gets the packets from the network layer and encapsulates them into ____ for transmission.",
+      "stem": "数据链路层从网络层获取分组，并将其封装成 ____ 进行传输。\n[英文原题] The Data Link layer gets the packets from the network layer and encapsulates them into ____ for transmission.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-fill-04.png",
           "caption": "2014-2015 卷 · 填空 4 原题截图"
         }
       ],
-      "correctAnswer": "Frame",
+      "correctAnswer": "帧（数据帧 / Frame）",
       "analysis": "数据链路层接收来自网络层的分组（packet），在其前后加上帧首部与帧尾部（封装成帧），封装成 **Frame（帧）** 进行传输。",
       "examMode": {
         "kind": "big",
@@ -81080,14 +81080,14 @@
       "chapter": "第4章 网络层",
       "type": "简答",
       "schoolBadge": "2014-2015 卷 · 简答 1",
-      "stem": "【英文简答：RIP 与 OSPF 工作原理对比】Please compare the differences between RIP and OSPF on the operating principle.",
+      "stem": "请从工作原理上比较 RIP 与 OSPF 协议的区别。\n[英文原题] Please compare the differences between RIP and OSPF on the operating principle.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-sa-06.png",
           "caption": "2014-2015 卷 · 简答 1 原题截图"
         }
       ],
-      "correctAnswer": "1. **Routing Algorithm & Metric（算法与度量）**：RIP is a Distance-Vector protocol based on the **Bellman-Ford** algorithm using hop count (max 15); OSPF is a Link-State protocol based on **Dijkstra's SPF** algorithm using configurable link cost.\n2. **Exchange Scope（交换对象）**：RIP exchanges routing information **only with adjacent neighbors**; OSPF uses **flooding** to send link-state advertisements to **all routers** in the autonomous system (or area).\n3. **Exchange Content（交换内容）**：RIP exchanges its **entire routing table**; OSPF sends only the **link state of its adjacent links**.\n4. **Exchange Trigger（交换时机）**：RIP exchanges periodically every **30 seconds**; OSPF floods updates immediately **whenever link state changes** (and refreshes every 30 minutes).\n5. **Encapsulation & Scale（封装与规模）**：RIP runs over **UDP (port 520)** for small networks; OSPF runs directly over **IP (protocol 89)** and supports hierarchical areas for large networks.",
+      "correctAnswer": "RIP 与 OSPF 工作原理核心对比：\n1. **路由算法与度量值**：RIP 是距离向量路由协议（基于 Bellman-Ford 算法），以**跳数**为度量（最大 15 跳，16 表示不可达）；OSPF 是链路状态路由协议（基于 Dijkstra 最短路径优先算法 SPF），以可配置的链路**代价（Cost）**为度量。\n2. **交换对象**：RIP **只与相邻路由器**交换路由信息；OSPF 使用**洪泛法**向本自治系统（或区域）内的**所有路由器**发送链路状态通告。\n3. **交换内容**：RIP 交换的是本路由器的**完整路由表**；OSPF 只发送与本路由器相邻的**链路状态信息**（连着谁、代价是多少）。\n4. **交换时机**：RIP 按固定周期（每 **30 秒**）定时交换；OSPF 仅在**链路状态发生变化时**才立刻洪泛更新（并每 30 分钟刷新一次）。\n5. **封装方式与适用规模**：RIP 封装在 **UDP（端口 520）** 中，适合小型网络；OSPF 直接封装在 **IP（协议号 89）** 中，支持分区域层次化划分，适合大型网络。",
       "analysis": "连续多套真题复现的必背王牌简答！英文出题时用中英对照或清晰分条写出「算法、对象、内容、时机、承载」5 个核心差异，稳拿 6 分满分。",
       "examMode": {
         "kind": "big",
@@ -81116,14 +81116,14 @@
       "chapter": "第3章 数据链路层",
       "type": "简答",
       "schoolBadge": "2014-2015 卷 · 简答 2",
-      "stem": "【英文简答：CSMA/CD 最短帧长及限制原因】Consider building a CSMA/CD network running at 10Mbps over a 2.5km cable with no repeaters. The signal speed in the cable is 2×10⁸ m/s. What is the minimum frame size? Why do we have to restrict the minimum frame size?",
+      "stem": "考虑构建一个速率为 10 Mbps、电缆长度为 2.5 km 且不含中继器的 CSMA/CD 局域网，信号在电缆中的传播速率为 2×10⁸ m/s。请问最短帧长是多少？为什么必须限制最短帧长？\n[英文原题] Consider building a CSMA/CD network running at 10Mbps over a 2.5km cable with no repeaters. The signal speed in the cable is 2×10⁸ m/s. What is the minimum frame size? Why do we have to restrict the minimum frame size?",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2015-sa-07.png",
           "caption": "2014-2015 卷 · 简答 2 原题截图"
         }
       ],
-      "correctAnswer": "1. **Minimum Frame Size（最短帧长计算）**：\n- One-way propagation delay τ = d / v = (2.5 × 10³ m) / (2 × 10⁸ m/s) = 12.5 μs;\n- Round-trip contention slot 2τ = 25 μs;\n- Minimum frame size L_min = 2τ × R = 25 × 10⁻⁶ s × 10 × 10⁶ bit/s = 250 bit (≈ 32 bytes).\n\n2. **Why restrict minimum frame size（为何限制最短帧长）**：\nTo guarantee that **a transmitting station can always detect any possible collision before it finishes sending the entire frame** (i.e., transmission time T_trans ≥ 2τ). If a frame were shorter, the sender might finish transmitting before the collision signal returns, falsely assuming the transmission succeeded and failing to retransmit the corrupted frame.",
+      "correctAnswer": "1. **最短帧长计算**：\n• 单程传播时延 τ = d / v = (2.5 × 10³ m) / (2 × 10⁸ m/s) = **12.5 μs**；\n• 往返争用期 2τ = **25 μs**；\n• 最短帧长 L_min = 2τ × R = 25 × 10⁻⁶ s × 10 × 10⁶ bit/s = **250 bit**（约 32 字节）。\n\n2. **为什么必须限制最短帧长**：\n为了保证**发送站在把整个帧发送完毕之前，一定能检测到可能发生的碰撞**（即发送时延 T_发 ≥ 2τ）。如果帧太短，发送方可能在碰撞信号传回自己之前就已经把帧发完并误以为发送成功，从而无法触发重传，导致受损帧白白丢失。",
       "analysis": "两问各占 3 分：第一问算准 250 bit（切勿漏乘 2）；第二问紧扣「保证发送方在帧发送完毕之前一定能检测到最远端传回的碰撞信号（避免误判发送成功而不重传）」。",
       "examMode": {
         "kind": "big",
@@ -82370,7 +82370,7 @@
       "chapter": "第1章 概述",
       "type": "简答",
       "schoolBadge": "2011-2012 卷 · 名词解释 1",
-      "stem": "【名词解释】Computer Network Protocol",
+      "stem": "【名词解释】计算机网络协议（Computer Network Protocol）",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2012-sa-01.png",
@@ -82586,14 +82586,14 @@
       "chapter": "第3章 数据链路层",
       "type": "简答",
       "schoolBadge": "2011-2012 卷 · 简答 2",
-      "stem": "【英文简答：CSMA/CD 含义】What is the meaning of CS, MA, CD in CSMA/CD?",
+      "stem": "请解释 CSMA/CD 中 CS、MA、CD 各自的含义。\n[英文原题] What is the meaning of CS, MA, CD in CSMA/CD?",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2012-sa-07.png",
           "caption": "2011-2012 卷 · 简答 2 原题截图"
         }
       ],
-      "correctAnswer": "- **CS (Carrier Sense，载波监听)**：Before and during transmission, each station senses the shared channel to check whether another station is currently transmitting. If the channel is busy, it defers transmission until idle.（先听后发，用电子技术检测信道忙闲）\n- **MA (Multiple Access，多点接入)**：Multiple stations are connected to and share a common broadcast bus medium in a multi-point manner.（多台计算机以多点接入方式共享一条总线）\n- **CD (Collision Detection，碰撞检测)**：While transmitting, the adapter continuously monitors the channel voltage; once a collision is detected, it immediately aborts transmission, sends a jamming signal, and waits a random backoff period before retransmitting.（边发边听，检测到碰撞立即停止发送并执行二进制指数退避重传）",
+      "correctAnswer": "• **CS（Carrier Sense，载波监听）**：发送前和发送中，适配器不断用电子技术检测共享信道上是否有其他站正在发送信号；若信道忙则推迟发送，做到「先听后发」。\n• **MA（Multiple Access，多点接入）**：许多站点以多点接入的方式共同连接在一条共享广播总线上竞争使用信道。\n• **CD（Collision Detection，碰撞检测）**：适配器边发送数据边检测信道上的信号电压变化（「边发边听」）；一旦检测到发生碰撞，立即停止发送，发出人为干扰信号，然后按截断二进制指数退避算法等待随机时间后再重传。",
       "analysis": "英文原题考查 CSMA/CD 三缩写全称与核心机制，双语作答（英文全称 + 简明解释）最稳妥，确保不丢分。",
       "examMode": {
         "kind": "big",
@@ -82657,14 +82657,14 @@
       "chapter": "第4章 网络层",
       "type": "简答",
       "schoolBadge": "2011-2012 卷 · 简答 4",
-      "stem": "【英文简答：距离向量 vs 链路状态路由原理】Please describe working principle of two routing algorithms: Distance Vector Routing and Link State Routing.",
+      "stem": "请描述两种路由算法的工作原理：距离向量路由算法（Distance Vector Routing）和链路状态路由算法（Link State Routing）。\n[英文原题] Please describe working principle of two routing algorithms: Distance Vector Routing and Link State Routing.",
       "stemImages": [
         {
           "src": "/study-assets/past-cn/cn-past-2012-sa-09.png",
           "caption": "2011-2012 卷 · 简答 4 原题截图"
         }
       ],
-      "correctAnswer": "1. **Distance Vector Routing（距离向量路由算法，代表协议 RIP）**：\n- Based on the distributed **Bellman-Ford algorithm**.\n- Each router maintains a routing table listing the distance (e.g., hop count) and next hop to every destination network.\n- Periodically (e.g., every 30 s) or upon topology changes, each router exchanges its entire routing table **only with its direct neighbors**, and updates its own table by selecting shorter paths (`d_new = d_neighbor + 1`).\n\n2. **Link State Routing（链路状态路由算法，代表协议 OSPF）**：\n- Based on **Dijkstra's Shortest Path First (SPF) algorithm**.\n- Each router discovers its adjacent neighbors and measures the link cost to them, then **floods** this link-state information to **all routers** in the autonomous system (or area) whenever a link state changes.\n- Every router builds an identical complete network topology map (Link-State Database, LSDB) and independently runs Dijkstra's algorithm to compute the shortest-path tree and generate its routing table.",
+      "correctAnswer": "1. **距离向量路由算法（Distance Vector Routing，代表协议 RIP）**：\n• 基于分布式 **Bellman-Ford 算法**。\n• 每个路由器维护一张路由表，记录到达每个目的网络的距离（如跳数）和下一跳路由器。\n• 路由器周期性地（如每 30 秒）或在拓扑变化时，**只与直接相邻的路由器**交换各自的整个路由表，并按 `新距离 = 邻居距离 + 1` 的规则比较更新出更短路径。\n\n2. **链路状态路由算法（Link State Routing，代表协议 OSPF）**：\n• 基于 **Dijkstra 最短路径优先（SPF）算法**。\n• 每个路由器先发现自己的相邻邻居并测出链路代价，每当链路状态变化时，采用**洪泛法**向本自治系统（或区域）内的**所有路由器**广播自己的链路状态信息。\n• 所有路由器最终都能建立完全一致的全网拓扑图（链路状态数据库 LSDB），再各自独立运行 Dijkstra 算法计算出最短路径树并生成路由表。",
       "analysis": "英文简答高分策略：每类算法按「基础算法（Bellman-Ford / Dijkstra SPF）→ 交换对象与内容（仅邻居交换全表 / 洪泛全网交换相邻链路状态）→ 路由表生成方式（逐跳迭代更新 / 建全网拓扑 LSDB 算最短路径树）」三点清晰列出。",
       "examMode": {
         "kind": "big",
