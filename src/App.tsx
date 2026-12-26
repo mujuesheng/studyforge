@@ -114,7 +114,7 @@ export function App() {
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
   const [guideDocCounts, setGuideDocCounts] = useState<Record<string, number>>({
     os: 19,
-    cn: 11,
+    cn: 13,
     se: 9,
   });
   const [activeGuideDocId, setActiveGuideDocId] = useState<string | undefined>(undefined);
