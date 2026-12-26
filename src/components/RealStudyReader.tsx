@@ -200,9 +200,12 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const [selectedAnnId, setSelectedAnnId] = useState<string | null>(null);
   const [practiceChoices, setPracticeChoices] = useState<Record<string, number>>({});
 
+  const initialSavedRef = useRef<SavedReaderView | null>(loadSavedReaderView(courseId));
   const readerRef = useRef<HTMLDivElement | null>(null);
   const tocRef = useRef<HTMLDivElement | null>(null);
   const annPanelRef = useRef<HTMLDivElement | null>(null);
+  const readerScrollTopRef = useRef<number>(initialSavedRef.current?.readerScrollTop ?? 0);
+  const tocScrollTopRef = useRef<number>(initialSavedRef.current?.tocScrollTop ?? 0);
   const pendingRestoreScrollRef = useRef<{ readerTop: number; tocTop: number } | null>(null);
   const latestViewRef = useRef<{
     courseId: string;
@@ -210,57 +213,63 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     chapterId: string;
     sectionId: string;
     expandedChapters: Record<string, boolean>;
+    validForCourse: boolean;
   }>({
     courseId,
     docId: activeDocId,
     chapterId: activeChapterId,
     sectionId: activeSectionId,
     expandedChapters,
+    validForCourse: false,
   });
 
   useEffect(() => {
+    const valid = Boolean(
+      bundle &&
+        bundle.courseId === courseId &&
+        activeDocId &&
+        activeSectionId &&
+        bundle.docs.some((d) => d.id === activeDocId)
+    );
     latestViewRef.current = {
       courseId,
       docId: activeDocId,
       chapterId: activeChapterId,
       sectionId: activeSectionId,
       expandedChapters,
+      validForCourse: valid,
     };
-  }, [courseId, activeDocId, activeChapterId, activeSectionId, expandedChapters]);
-
-  // Persist reading position whenever doc/chapter/section/expanded changes
-  useEffect(() => {
-    if (!activeDocId || !activeSectionId) return;
+    // Never clobber saved scrollTop before pending restore finishes or with mismatched course docId
+    if (!valid || pendingRestoreScrollRef.current) return;
     saveReaderView(courseId, {
       docId: activeDocId,
       chapterId: activeChapterId,
       sectionId: activeSectionId,
       expandedChapters,
-      readerScrollTop: readerRef.current?.scrollTop ?? loadSavedReaderView(courseId)?.readerScrollTop ?? 0,
-      tocScrollTop: tocRef.current?.scrollTop ?? loadSavedReaderView(courseId)?.tocScrollTop ?? 0,
+      readerScrollTop: readerScrollTopRef.current,
+      tocScrollTop: tocScrollTopRef.current,
     });
-  }, [courseId, activeDocId, activeChapterId, activeSectionId, expandedChapters]);
+  }, [bundle, courseId, activeDocId, activeChapterId, activeSectionId, expandedChapters]);
 
-  // Save live scroll positions immediately on course switch or unmount (e.g., switching to 刷题 / 视频 / 画图)
+  // Save live scroll positions immediately on unmount using sync-tracked refs (React nulls DOM refs before cleanup!)
   useEffect(() => {
-    const activeCourse = courseId;
     return () => {
       if (scrollSaveTimerRef.current !== null) {
         window.clearTimeout(scrollSaveTimerRef.current);
         scrollSaveTimerRef.current = null;
       }
       const cur = latestViewRef.current;
-      if (cur.courseId !== activeCourse || !cur.docId || !cur.sectionId) return;
-      saveReaderView(activeCourse, {
+      if (!cur.validForCourse || !cur.docId || !cur.sectionId) return;
+      saveReaderView(cur.courseId, {
         docId: cur.docId,
         chapterId: cur.chapterId,
         sectionId: cur.sectionId,
         expandedChapters: cur.expandedChapters,
-        readerScrollTop: readerRef.current?.scrollTop ?? 0,
-        tocScrollTop: tocRef.current?.scrollTop ?? 0,
+        readerScrollTop: readerScrollTopRef.current,
+        tocScrollTop: tocScrollTopRef.current,
       });
     };
-  }, [courseId]);
+  }, []);
 
   // 1. Fetch course JSON once per courseId (cached in memory for instant tab switch!)
   useEffect(() => {
@@ -354,9 +363,13 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           );
           setJumpHighlight('');
           setSpotlight(null);
+          const restoredReaderTop = saved.readerScrollTop || 0;
+          const restoredTocTop = saved.tocScrollTop || 0;
+          readerScrollTopRef.current = restoredReaderTop;
+          tocScrollTopRef.current = restoredTocTop;
           pendingRestoreScrollRef.current = {
-            readerTop: saved.readerScrollTop || 0,
-            tocTop: saved.tocScrollTop || 0,
+            readerTop: restoredReaderTop,
+            tocTop: restoredTocTop,
           };
           return;
         }
@@ -482,6 +495,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
   const handleSelectDoc = (doc: RealDocBundle) => {
     pendingRestoreScrollRef.current = null;
+    readerScrollTopRef.current = 0;
+    tocScrollTopRef.current = 0;
     setSpotlight(null);
     setJumpHighlight('');
     setActiveDocId(doc.id);
@@ -503,11 +518,13 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     let raf2 = 0;
     const raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
-        if (readerRef.current && readerTop > 0) {
+        if (readerRef.current) {
           readerRef.current.scrollTop = readerTop;
+          readerScrollTopRef.current = readerRef.current.scrollTop;
         }
-        if (tocRef.current && tocTop > 0) {
+        if (tocRef.current) {
           tocRef.current.scrollTop = tocTop;
+          tocScrollTopRef.current = tocRef.current.scrollTop;
         }
         pendingRestoreScrollRef.current = null;
       });
@@ -521,21 +538,23 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const scrollSaveTimerRef = useRef<number | null>(null);
   const handleContainerScroll = () => {
     if (pendingRestoreScrollRef.current) return;
+    if (readerRef.current) readerScrollTopRef.current = readerRef.current.scrollTop;
+    if (tocRef.current) tocScrollTopRef.current = tocRef.current.scrollTop;
     if (scrollSaveTimerRef.current !== null) {
       window.clearTimeout(scrollSaveTimerRef.current);
     }
     scrollSaveTimerRef.current = window.setTimeout(() => {
       const cur = latestViewRef.current;
-      if (!cur.docId || !cur.sectionId) return;
+      if (!cur.validForCourse || !cur.docId || !cur.sectionId) return;
       saveReaderView(cur.courseId, {
         docId: cur.docId,
         chapterId: cur.chapterId,
         sectionId: cur.sectionId,
         expandedChapters: cur.expandedChapters,
-        readerScrollTop: readerRef.current?.scrollTop ?? 0,
-        tocScrollTop: tocRef.current?.scrollTop ?? 0,
+        readerScrollTop: readerScrollTopRef.current,
+        tocScrollTop: tocScrollTopRef.current,
       });
-    }, 150);
+    }, 120);
   };
 
   // Full-text search across ALL imported documents in this course (true 全书秒搜)
@@ -671,6 +690,8 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
   const jumpToFlatSection = (item: { ch: RealChapter; sec: RealSection } | null) => {
     if (!item) return;
+    pendingRestoreScrollRef.current = null;
+    readerScrollTopRef.current = 0;
     setActiveChapterId(item.ch.id);
     setExpandedChapters((prev) => ({ ...prev, [item.ch.id]: true }));
     setActiveSectionId(item.sec.id);
@@ -1184,6 +1205,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                             type="button"
                             onClick={() => {
                               pendingRestoreScrollRef.current = null;
+                              readerScrollTopRef.current = 0;
                               setActiveChapterId(ch.id);
                               setActiveSectionId(sec.id);
                               if (readerRef.current) readerRef.current.scrollTop = 0;

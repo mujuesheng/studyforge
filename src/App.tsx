@@ -640,6 +640,7 @@ export function App() {
 
             {materialMode === 'guides' ? (
               <RealStudyReader
+                key={courseId}
                 courseId={courseId}
                 courseName={currentCourse.name}
                 initialDocId={activeGuideDocId}
