@@ -71397,6 +71397,1276 @@
       "douyinQuery": "计算机网络 NAT NAPT 改变哪些字段"
     },
     {
+      "id": "cn-past-2023a-mcq-01",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 1",
+      "stem": "在 OSI 模型中，第 N 层和其上的第 N+1 层的关系是（ ）。",
+      "options": [
+        "A. N 层对 N+1 层没有任何作用",
+        "B. N 层调用 N+1 层提供的服务",
+        "C. N+1 层将在从 N 层接收的信息上增加一个头部",
+        "D. N 层为 N+1 层提供服务"
+      ],
+      "correctAnswer": "D. N 层为 N+1 层提供服务",
+      "analysis": "正确答案：D（N 层为 N+1 层提供服务）\n\n【零基础解析】\n在网络分层体系中，**服务是垂直的、自下而上提供的**：下层（第 N 层）是服务提供者，通过层间接口 SAP 向上层（第 N+1 层）提供服务；上层（第 N+1 层）是服务用户，调用下层服务。\n发送数据时，是下层给上层传下来的数据**加头部（封装）**；接收数据时，N+1 层收到的是 N 层去掉头部后上交的数据，不会再加头部。",
+      "stepByStep": [
+        "第 1 步（记服务方向）：服务永远是「下层服务上层」，即第 N 层为第 N+1 层提供服务。",
+        "第 2 步（逐项排坑）：B 颠倒了上下层调用方向；C 搞反了封装方向（发送时自上而下逐层加头，接收时自下而上逐层拆头）。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "分层模型中服务自下而上提供：第 N 层（下层）为第 N+1 层（上层）提供服务。",
+        "quickTrick": "口诀：服务向下要（下层为上层服务），封装向下加头，解封装向上拆头！",
+        "watchout": "别选 C：从 N 层向上传给 N+1 层是接收端解封装，拆头不是加头。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：相邻两层通过服务访问点 SAP 紧密协作，下层为上层提供服务。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：方向反了，应是上层（N+1 层）调用下层（N 层）提供的服务。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：从 N 层传到 N+1 层是接收解封装过程，N 层已剥去本层首部，N+1 层不会再加头部。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "正确：下层（第 N 层）通过接口向上层（第 N+1 层）提供服务。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-0",
+        "guideLabel": "零基础非计算55分速通 · 第 0 章 · 全局地图",
+        "guideKeyword": "服务",
+        "guideHighlightTerms": [
+          "服务"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-02",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 2",
+      "stem": "计算机网络中，接收端数据解封装的过程是（ ）。",
+      "options": [
+        "A. 比特流—报文段—数据报—帧—信息",
+        "B. 信息—数据报—帧—报文段—比特流",
+        "C. 比特流—帧—数据报—报文段—信息",
+        "D. 信息—报文段—数据报—帧—比特流"
+      ],
+      "correctAnswer": "C. 比特流—帧—数据报—报文段—信息",
+      "analysis": "正确答案：C（比特流—帧—数据报—报文段—信息）\n\n【零基础解析】\n• **发送端封装（自顶向下套信封）**：应用层信息 → 运输层报文段 → 网络层数据报（分组）→ 链路层帧 → 物理层比特流（对应 D）。\n• **接收端解封装（自底向上拆信封）**：物理层**比特流** → 链路层**帧** → 网络层**数据报** → 运输层**报文段** → 应用层**信息**（对应 C）。",
+      "stepByStep": [
+        "第 1 步（看清问谁）：题目问的是「接收端解封装」，必须从最底层的物理层往上拆。",
+        "第 2 步（自底向上对应各层 PDU）：物理层比特流 → 链路层帧 → 网络层数据报 → 运输层报文段 → 应用层信息，选 C。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "接收端解封装自底向上：物理层比特流 → 链路层帧 → 网络层数据报 → 运输层报文段 → 应用层信息。",
+        "quickTrick": "口诀：发是「信段报帧比」（D），收是反过来「比帧报段信」（C）！",
+        "watchout": "看清题干是“封装”还是“解封装”，D 是发送端封装，C 才是接收端解封装！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：中间层次顺序颠倒，链路层（帧）在网络层（数据报）和运输层（报文段）之下。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：层次顺序混乱且方向为自上而下。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "正确：严格按物理层→链路层→网络层→运输层→应用层自底向上解封装。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：这是发送端自顶向下的「封装」过程，不是接收端解封装。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-0",
+        "guideLabel": "零基础非计算55分速通 · 第 0 章 · 全局地图",
+        "guideKeyword": "解封装",
+        "guideHighlightTerms": [
+          "解封装"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-03",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 3",
+      "stem": "共有四个站进行码分多址 CDMA 通信。四个站码片序列为：站 A 为（-1 +1 -1 -1 -1 -1 +1 -1）、站 B 为（-1 -1 -1 +1 +1 -1 +1 +1）、站 C 为（-1 +1 -1 +1 +1 +1 -1 -1）、站 D 为（-1 -1 +1 -1 +1 +1 +1 -1）。现收到一个码片序列（-1 +1 -3 +1 -1 -3 +1 +1），请问哪个站没发送数据（ ）。",
+      "options": [
+        "A. 站 A",
+        "B. 站 B",
+        "C. 站 C",
+        "D. 站 D"
+      ],
+      "correctAnswer": "C. 站 C",
+      "analysis": "正确答案：C（站 C）\n\n【零跳步内积验算】\n接收向量 S = (-1, +1, -3, +1, -1, -3, +1, +1)，逐一与各站码片做规格化内积（对应位置相乘再相加，结果除以 8）：\n• **S · A / 8** = [(-1)(-1)+(+1)(+1)+(-3)(-1)+(+1)(-1)+(-1)(-1)+(-3)(-1)+(+1)(+1)+(+1)(-1)] / 8 = (1+1+3-1+1+3+1-1)/8 = 8/8 = **+1**（发了比特 1）；\n• **S · B / 8** = (1-1+3+1-1+3+1+1)/8 = 8/8 = **+1**（发了比特 1）；\n• **S · C / 8** = (1+1+3+1-1-3-1-1)/8 = **0/8 = 0**（**未发送数据！**）；\n• **S · D / 8** = (1-1-3-1-1-3+1-1)/8 = -8/8 = **-1**（发了比特 0）。\n验算：A + B - D = (-1+1-1-1-1-1+1-1) + (-1-1-1+1+1-1+1+1) - (-1-1+1-1+1+1+1-1) = (-1, +1, -3, +1, -1, -3, +1, +1) = S，100% 吻合！",
+      "stepByStep": [
+        "第 1 步（记解码铁律）：接收信号 S 与某站码片做内积除以码长 8，得 +1 表示发了 1，得 -1 表示发了 0，得 0 表示该站静默未发送。",
+        "第 2 步（逐项点乘）：S·A=8(+1)，S·B=8(+1)，S·C=0(未发)，S·D=-8(-1)。",
+        "第 3 步（得出结论）：内积为 0 的是站 C，选 C。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C（站 C，内积为 0）",
+        "oneLineReason": "将接收向量与四站码片分别做内积：S·A=+8(+1)、S·B=+8(+1)、S·C=0(未发)、S·D=-8(-1)，故站 C 未发数据。",
+        "quickTrick": "速算技巧：先算总和奇偶，看到 S 中有奇数个 ±1/±3，说明共有 3 个站发了数据、1 个站静默；逐位乘加等于 0 的就是静默站！",
+        "watchout": "注意负负得正：(-3)×(-1) = +3，别算错符号！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：S · A / 8 = +1，说明站 A 发送了比特 1。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：S · B / 8 = +1，说明站 B 发送了比特 1。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "正确：S · C / 8 = 0，说明站 C 没有发送数据。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：S · D / 8 = -1，说明站 D 发送了比特 0。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-03",
+        "guideLabel": "18类计算大题通关 · 类03 · CDMA 码片与编码",
+        "guideKeyword": "CDMA",
+        "guideHighlightTerms": [
+          "CDMA"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-04",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 4",
+      "stem": "一个 PPP 帧的数据部分是 7D 5E FE 27 7D 5D 7D 5D 65 7D 5E。请问真正的数据是（ ）。",
+      "options": [
+        "A. 7D FE 27 7D 7D 65 7E",
+        "B. 5E FE 27 5D 5D 65 7E",
+        "C. 7E 5E 27 7D 5D 65 7E",
+        "D. 7E FE 27 7D 7D 65 7E"
+      ],
+      "correctAnswer": "D. 7E FE 27 7D 7D 65 7E",
+      "analysis": "正确答案：D（7E FE 27 7D 7D 65 7E）\n\n【PPP 异步字节填充还原铁律】\n接收端看到转义字符 `7D` 时，把 `7D` 和紧随其后的字节按两条规则二合一还原：\n• **`7D 5E` → `7E`**（还原帧定界符字符）\n• **`7D 5D` → `7D`**（还原转义字符本身）\n\n【逐段从左到右还原】\n`(7D 5E)` → `7E`；`FE 27` 不变；`(7D 5D)` → `7D`；`(7D 5D)` → `7D`；`65` 不变；`(7D 5E)` → `7E`。\n拼起来 = **`7E FE 27 7D 7D 65 7E`**，选 D！",
+      "stepByStep": [
+        "第 1 步（背死两条还原规则）：7D 5E → 7E；7D 5D → 7D。",
+        "第 2 步（从左向右成对替换）：[7D 5E] FE 27 [7D 5D] [7D 5D] 65 [7D 5E] → 7E FE 27 7D 7D 65 7E，秒选 D。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D（7E FE 27 7D 7D 65 7E）",
+        "oneLineReason": "PPP 字节填充还原：7D 5E → 7E，7D 5D → 7D，逐段还原得 7E FE 27 7D 7D 65 7E。",
+        "quickTrick": "口诀：见 7D 看后位，5E 变 7E，5D 变 7D！（首尾都是 7D 5E → 首尾必都是 7E，一眼排除 A/B！）",
+        "watchout": "连续出现 `7D 5D 7D 5D` 要成对拆成两个 `7D`，别拆错位。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：开头的 7D 5E 应还原为 7E，而不是 7D。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：误把 7D 直接删掉了，未将 5E/5D 异或 0x20 还原成 7E/7D。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：原文第 3 个字节是 FE（不是 5E），且第二个 7D 5D 应还原为 7D。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "正确：严格按 7D 5E→7E、7D 5D→7D 逐对还原为 7E FE 27 7D 7D 65 7E。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-05",
+        "guideLabel": "18类计算大题通关 · 类05 · PPP 零比特与透明传输",
+        "guideKeyword": "字节填充",
+        "guideHighlightTerms": [
+          "字节填充"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-05",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 5",
+      "stem": "IP 地址 168.15.96.0/21、168.15.104.0/21、168.15.112.0/21 和 168.15.120.0/21，能被聚合为（ ）。",
+      "options": [
+        "A. 168.15.96.0/19",
+        "B. 168.15.96.0/20",
+        "C. 168.15.64.0/19",
+        "D. 168.15.80.0/20"
+      ],
+      "correctAnswer": "A. 168.15.96.0/19",
+      "analysis": "正确答案：A（168.15.96.0/19）\n\n【零跳步 CIDR 路由聚合】\n前两字节 `168.15`（16 位）完全相同，将相异的第 3 字节展开为 8 位二进制：\n• `96`  = `011 00000`\n• `104` = `011 01000`\n• `112` = `011 10000`\n• `120` = `011 11000`\n从左数连续完全相同的公共前缀有 **3 位**（`011`），第 4～5 位恰好遍历 `00 / 01 / 10 / 11` 共 4 个连续块！\n• 聚合前缀长度 = 16 + 3 = **/19**；\n• 公共前缀后面全填 0：`01100000`₂ = **96** → **`168.15.96.0/19`**！",
+      "stepByStep": [
+        "第 1 步（速算规律）：4 个连续的 /21 地址块合成 1 个大块，前缀长度减 log₂4 = 2 位，即 21 - 2 = /19。",
+        "第 2 步（核对起点合法性）：96 = 01100000₂，后 5 位全 0（96 是步长 32 的整数倍），故聚合为 168.15.96.0/19，选 A。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "A（168.15.96.0/19）",
+        "oneLineReason": "4 个连续 /21 块步长均为 8，第 3 字节 96~120 的 8 位二进制前 3 位均为 011，公共前缀 16+3=19 位 → 168.15.96.0/19。",
+        "quickTrick": "口诀：2 块合 1 前缀 -1，4 块合 1 前缀 -2（/21 → /19），起点取最小 96！",
+        "watchout": "别选 B（/20 只能包住 2 个 /21，包不下 4 个）。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": true,
+            "reason": "正确：4 个连续 /21 公共前缀 19 位，起始网络号 168.15.96.0/19。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：/20 步长为 16，只能覆盖 96~111，漏掉了 112 和 120 两个网段。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：64.0/19 覆盖 64~95，与题目四个网段完全错开。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：80.0/20 覆盖 80~95，完全不包含题干网段。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-09",
+        "guideLabel": "18类计算大题通关 · 类09 · VLSM 子网与 CIDR 聚合",
+        "guideKeyword": "聚合",
+        "guideHighlightTerms": [
+          "聚合"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-06",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 6",
+      "stem": "传输层的 TCP 连接管理，采用几次握手建立 TCP 连接，采用几次挥手释放 TCP 连接（ ）。",
+      "options": [
+        "A. 3，3",
+        "B. 3，4",
+        "C. 4，4",
+        "D. 4，3"
+      ],
+      "correctAnswer": "B. 3，4",
+      "analysis": "正确答案：B（3，4）\n\n【核心记忆】\nTCP 是全双工可靠连接：\n• **建立连接：3 次握手**（SYN → SYN+ACK → ACK，防止已失效的连接请求报文突然传到服务器引起错误）；\n• **释放连接：4 次挥手**（FIN → ACK → FIN → ACK，因为全双工下两方向的关闭需要各自独立发送 FIN 并确认）。",
+      "stepByStep": [
+        "第 1 步（直接秒记）：TCP 经典铁律——「三次握手建连、四次挥手断连」，选 B。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B（3，4）",
+        "oneLineReason": "TCP 建立连接采用 3 次握手，释放连接采用 4 次挥手。",
+        "quickTrick": "口诀：三握四挥（恋爱三次握手在一起，分手四次挥手各自安好）！",
+        "watchout": "不要把顺序看反选成 D（4，3）。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：释放 TCP 连接需要 4 次挥手，不是 3 次。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "正确：TCP 建立连接为 3 次握手，释放连接为 4 次挥手。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：建立连接只需 3 次握手，服务器的 SYN 与 ACK 可合并发送。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：把握手次数与挥手次数写反了。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 必背常数表",
+        "guideKeyword": "3 次握手",
+        "guideHighlightTerms": [
+          "3 次握手"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-07",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 7",
+      "stem": "设信号的采样量化级为 256，若要使数据传输率达到 64 Kbps，所需的无噪声信道的带宽应为（ ）。",
+      "options": [
+        "A. 2 KHz",
+        "B. 4 KHz",
+        "C. 8 KHz",
+        "D. 16 KHz"
+      ],
+      "correctAnswer": "B. 4 KHz",
+      "analysis": "正确答案：B（4 KHz）\n\n【零跳步套奈氏准则】\n看到「无噪声信道」+「量化级/电平数 V = 256」，立刻套**奈奎斯特定理**：\nC = 2 W log₂ V\n• 第一步算每码元携带比特数：log₂ 256 = **8 bit**（因为 2⁸ = 256）；\n• 第二步代入 C = 64 Kbps：64 Kbps = 2 × W × 8 = 16 W；\n• 第三步反解带宽：W = 64 / 16 = **4 KHz**，选 B！",
+      "stepByStep": [
+        "第 1 步（选公式）：无噪声信道给电平/量化级数 → 用奈氏准则 C = 2 W log₂ V。",
+        "第 2 步（代数值）：log₂ 256 = 8，所以 64K = 2 × W × 8 = 16W → W = 4 KHz，选 B。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B（4 KHz）",
+        "oneLineReason": "套奈氏准则 C = 2 W log₂ V：64K = 2 × W × log₂(256) = 16W → W = 4 KHz。",
+        "quickTrick": "记住经典语音电话常数：8 bit 量化 × 8000 Hz 采样 = 64 Kbps，所需带宽正好 4 KHz！",
+        "watchout": "别忘了公式里的系数「2」（少了 2 会错算成 8 KHz 选 C）！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：2 KHz 在 256 级下极限速率为 2×2K×8 = 32 Kbps，达不到 64 Kbps。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "正确：W = 64 Kbps / (2 × log₂256) = 64K / 16 = 4 KHz。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：漏乘了奈氏准则中的系数 2（8 KHz 是最高码元速率/采样率，不是带宽）。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：16 KHz 计算过大。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-02",
+        "guideLabel": "18类计算大题通关 · 类02 · 奈氏与香农公式",
+        "guideKeyword": "奈氏",
+        "guideHighlightTerms": [
+          "奈氏"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-08",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 8",
+      "stem": "以下关于 TCP/IP 协议中端口的说法，正确的是（ ）。",
+      "options": [
+        "A. 端口即是物理硬件 I/O 端口",
+        "B. 不同进程若采用相同的协议，其端口号可以相同",
+        "C. 端口与协议是无关的",
+        "D. UDP 和 TCP 的端口相互独立，没有相关性"
+      ],
+      "correctAnswer": "D. UDP 和 TCP 的端口相互独立，没有相关性",
+      "analysis": "正确答案：D（UDP 和 TCP 的端口相互独立，没有相关性）\n\n【逐项辨析】\n• ✗ A：运输层端口是 **16 位逻辑软件端口**（协议端口），不是主板上插网线/USB 的硬件 I/O 端口。\n• ✗ B：同一主机上采用同一运输协议（如都用 TCP）的不同监听进程，不能绑定同一个端口号（否则分用时会冲突，无法区分交给谁）。\n• ✗ C：端口号与运输层协议紧密相关（IP 首部先通过「协议字段」分给 TCP 或 UDP，再由各自协议查自己的端口表）。\n• ✓ D：**TCP 与 UDP 各自维护一套独立的 0～65535 端口空间**，互不干扰（例如 DNS 同时使用 TCP 53 和 UDP 53 端口）。",
+      "stepByStep": [
+        "第 1 步（抓本质）：运输层端口是软件逻辑端口，只在本机且同一协议内部唯一。",
+        "第 2 步（排坑定解）：TCP 和 UDP 各自拥有一套独立的 16 位端口空间，故 D 正确。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "运输层端口是软件逻辑端口，TCP 与 UDP 各自维护独立的 0~65535 端口空间，互不相关。",
+        "quickTrick": "反例秒懂：DNS 同时占着 TCP 53 和 UDP 53，说明 TCP 和 UDP 端口完全独立！",
+        "watchout": "注意区分“逻辑协议端口”与“物理硬件端口”，看到 A 说硬件 I/O 端口直接排掉。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：TCP/IP 端口是 16 位软件逻辑端口，用于区分应用进程，非物理硬件端口。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "错误：同一主机上采用同一运输协议的不同进程不能共用同一端口号。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：端口号必须结合具体的运输层协议（TCP 或 UDP）才有意义。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "正确：TCP 与 UDP 各自独立编号 0~65535，彼此互不影响。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 英文缩写字典",
+        "guideKeyword": "Port",
+        "guideHighlightTerms": [
+          "Port"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-09",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 9",
+      "stem": "下面关于应用层协议的描述，不正确的是（ ）。",
+      "options": [
+        "A. FTP 有两个 TCP 连接，分别是控制连接和数据连接",
+        "B. HTTP 是有状态的，都保存在 Cookies 里面",
+        "C. MIME 用来支持非 ASCII 数据的邮件传输",
+        "D. DNS 协议基于 UDP 协议进行查询"
+      ],
+      "correctAnswer": "B. HTTP 是有状态的，都保存在 Cookies 里面",
+      "analysis": "正确答案：B（HTTP 是有状态的，都保存在 Cookies 里面 —— 说法错误！）\n\n【核心考点】\n**HTTP 协议本身是「无状态（Stateless）」的**——服务器不会记住同一个客户端之前的请求！正因为 HTTP 无状态，实际网站才在 HTTP 之外引入 **Cookie / Session** 机制来额外维持用户登录状态。\n其余三项全对：FTP 使用 21 控制连接 + 20 数据连接两条 TCP 连接；MIME 扩展 SMTP 以支持中文/图片等非 ASCII 数据；DNS 常规域名查询基于 UDP 53 端口。",
+      "stepByStep": [
+        "第 1 步（抓反向词）：题干问的是「不正确的是」。",
+        "第 2 步（一眼抓错）：HTTP 本身是「无状态」协议，Cookie 只是用来弥补 HTTP 无状态的辅助机制，故 B 错误，选 B。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "HTTP 协议本身是无状态（Stateless）的，Cookie 只是在无状态 HTTP 之上用来记录用户状态的辅助机制。",
+        "quickTrick": "铁律：HTTP = 无状态！只要选项说“HTTP 是有状态的”直接判错！",
+        "watchout": "看清题目问「不正确的是」，别习惯性选了正确的 A 或 C。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "说法正确：FTP 使用端口 21（控制连接）和端口 20（数据连接）两条独立 TCP 连接。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "说法错误（本题答案）：HTTP 协议本身是无状态的，正是为了弥补无状态才引入 Cookie 机制。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "说法正确：MIME 多用途网际邮件扩充协议用于传输中文、图片等非 ASCII 数据。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "说法正确：DNS 常规域名查询基于 UDP 53 端口。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 端口与协议归属表",
+        "guideKeyword": "HTTP",
+        "guideHighlightTerms": [
+          "HTTP"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-mcq-10",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 单选 10",
+      "stem": "在下列网间连接设备中，在数据链路层实现网络互连的设备是（ ）。",
+      "options": [
+        "A. 中继器",
+        "B. 网桥",
+        "C. 路由器",
+        "D. 网关"
+      ],
+      "correctAnswer": "B. 网桥",
+      "analysis": "正确答案：B（网桥）\n\n【五层互联设备秒杀表】\n• 物理层：中继器（Repeater）、集线器（Hub）；\n• **数据链路层：网桥（Bridge）、交换机（Switch）**；\n• 网络层：路由器（Router）；\n• 运输层及以上（高层）：网关（Gateway）。",
+      "stepByStep": [
+        "第 1 步（对层选设备）：物理层=中继器/集线器，链路层=网桥/交换机，网络层=路由器，高层=网关，秒选 B。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B（网桥）",
+        "oneLineReason": "网桥（及以太网交换机）工作在数据链路层，按 MAC 地址转发和过滤帧。",
+        "quickTrick": "口诀：1 中集（物理），2 桥交（链路），3 路由（网络），45 网关（高层）！",
+        "watchout": "不要把中继器（物理层）和网桥（链路层）搞混。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "错误：中继器工作在物理层，只负责电信号整形放大。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "正确：网桥工作在数据链路层，根据 MAC 地址实现局域网互连。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "错误：路由器工作在网络层，根据 IP 地址转发分组。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "错误：网关工作在网络层以上（运输层/应用层），用于异构协议转换。"
+          }
+        ]
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 互联设备总表",
+        "guideKeyword": "网桥",
+        "guideHighlightTerms": [
+          "网桥"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-01",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 1",
+      "stem": "计算机网络协议的三个要素分别是语法、____ 和时序。",
+      "correctAnswer": "语义（semantics）",
+      "analysis": "【核心背诵】计算机网络协议三要素：**语法**（数据与控制信息的结构/格式）、**语义**（控制信息含义、动作与响应）、**同步/时序**（事件实现顺序）。",
+      "stepByStep": [
+        "记住三要素口诀「语、义、同（时序）」，缺的是「语义」。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "语义",
+        "oneLineReason": "协议三要素：语法、语义、同步（时序）。",
+        "quickTrick": "口诀：语法定格式，语义定动作，时序定顺序！",
+        "watchout": "英文卷中对应 semantics。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 概念速记表",
+        "guideKeyword": "语义",
+        "guideHighlightTerms": [
+          "语义"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-02",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 2",
+      "stem": "TCP/IP 域名解析有两种方式，分别是递归解析和 ____。",
+      "correctAnswer": "迭代解析（迭代查询 / 迭代）",
+      "analysis": "【核心背诵】DNS 域名查询分为两种方式：\n• **递归查询（解析）**：你帮我一查到底并返回最终 IP（主机 → 本地域名服务器常用）；\n• **迭代查询（解析）**：你告诉我下一步去问哪台服务器，我自己接着问（本地域名服务器 → 根/顶级/权限服务器常用）。",
+      "stepByStep": [
+        "与「递归解析」成对出现的就是「迭代解析（迭代查询）」。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "迭代解析",
+        "oneLineReason": "DNS 两种域名解析方式为递归解析和迭代解析。",
+        "quickTrick": "口诀：递归一查到底，迭代一步一指路！",
+        "watchout": "写「迭代解析」或「迭代查询」均可得分。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-3",
+        "guideLabel": "零基础非计算55分速通 · 第 3 章 · DNS 迭代解析",
+        "guideKeyword": "迭代",
+        "guideHighlightTerms": [
+          "迭代"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-03",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 3",
+      "stem": "通过 ____ 协议可以在网络中动态地获得 IP 地址。",
+      "correctAnswer": "DHCP（动态主机配置协议）",
+      "analysis": "【核心背诵】**DHCP（Dynamic Host Configuration Protocol，动态主机配置协议）**基于 UDP（服务器 67 / 客户端 68），为主机自动分配 IP 地址、子网掩码、默认网关和 DNS 服务器地址。",
+      "stepByStep": [
+        "看到「动态获得 IP 地址」秒填 DHCP。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "DHCP",
+        "oneLineReason": "DHCP 协议用于为主机动态分配 IP 地址及网络配置参数。",
+        "quickTrick": "口诀：白手起家动态要 IP，全靠 DHCP！",
+        "watchout": "别误填成 ARP（ARP 是 IP 找 MAC）或 DNS（域名找 IP）。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 网络层缩写字典",
+        "guideKeyword": "DHCP",
+        "guideHighlightTerms": [
+          "DHCP"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-04",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 4",
+      "stem": "网桥通过 ____ 算法解决回路问题。",
+      "correctAnswer": "生成树（STP / 生成树协议）",
+      "analysis": "【核心背诵】透明网桥/以太网交换机互连形成物理环路时会引发**广播风暴**和转发表震荡，IEEE 802.1D 规定网桥通过 **生成树算法（Spanning Tree Protocol, STP）** 逻辑上阻塞多余端口、构造一棵无环生成树来消除回路。",
+      "stepByStep": [
+        "看到「网桥/交换机解决回路（环路）」秒填生成树（STP）。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "生成树（STP）",
+        "oneLineReason": "网桥通过生成树算法（STP）自动逻辑切断环路，防止广播风暴。",
+        "quickTrick": "口诀：二层防环靠「生成树（STP）」！",
+        "watchout": "填「生成树」或「STP」均可。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 链路层缩写字典",
+        "guideKeyword": "STP",
+        "guideHighlightTerms": [
+          "STP"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-05",
+      "courseId": "cn",
+      "chapter": "第2章 物理层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 5",
+      "stem": "物理层的技术特性有 ____、电气特性、____ 和规程特性。（2 空，2 分）",
+      "correctAnswer": "机械特性（机械）；功能特性（功能）",
+      "analysis": "【核心背诵】物理层接口四大特性：\n1. **机械特性**：接口形状尺寸、引线数目和排列；\n2. **电气特性**：电压范围、阻抗、速率距离；\n3. **功能特性**：某条线上某电平表示何种意义；\n4. **规程（过程）特性**：各种可能事件的出现顺序与时序。",
+      "stepByStep": [
+        "背牢四字口诀「机、电、功、过（规程）」，缺的两个空依次是「机械特性」「功能特性」。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "机械特性；功能特性",
+        "oneLineReason": "物理层接口四大特性为机械、电气、功能、规程（过程）特性。",
+        "quickTrick": "口诀：机、电、功、过！",
+        "watchout": "本题占 2 空（共 2 分），两空之间用分号或逗号隔开填。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 概念速记表",
+        "guideKeyword": "四大特性",
+        "guideHighlightTerms": [
+          "四大特性"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-06",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 6",
+      "stem": "在分类 IP 地址中，168.168.168.168 属于 ____ 类。",
+      "correctAnswer": "B（B 类）",
+      "analysis": "【核心速判】看 IP 地址的第 1 字节 `168`：\n• A 类：`1 ~ 126`\n• **B 类：`128 ~ 191`**（二进制 `10xxxxxx`）→ `168` 落在 `128 ~ 191` 之间，属于 **B 类**！\n• C 类：`192 ~ 223`\n• D 类：`224 ~ 239`（多播）",
+      "stepByStep": [
+        "第 1 字节 168 满足 128 ≤ 168 ≤ 191，属于 B 类地址。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "168 落在 128~191 区间（二进制 10 开头），属于 B 类 IP 地址。",
+        "quickTrick": "记分界点：127 环回、192 是 C 类起点，168 小于 192 且大于 127 → 必是 B 类！",
+        "watchout": "别因为长得像 192.168.x.x 就习惯性写成 C 类！第 1 个数是 168 不是 192！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 必背常数表",
+        "guideKeyword": "B 类",
+        "guideHighlightTerms": [
+          "B 类"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-07",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 7",
+      "stem": "RIP 协议是基于 ____ 的域内路由协议。",
+      "correctAnswer": "距离向量（距离向量算法 / 距离矢量 / Bellman-Ford / UDP）",
+      "analysis": "【核心背诵】RIP（路由信息协议）是基于**距离向量（Distance-Vector，Bellman-Ford 算法）**的内部网关（域内）路由协议，以跳数为度量（最大 15 跳）；对比：OSPF 是基于**链路状态（Link-State）**的域内路由协议。",
+      "stepByStep": [
+        "RIP = 距离向量（DV），OSPF = 链路状态（LS）。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "距离向量",
+        "oneLineReason": "RIP 是基于距离向量算法的域内（自治系统内部）路由协议。",
+        "quickTrick": "口诀：RIP 距离向量跳数 UDP，OSPF 链路状态代价直跑 IP！",
+        "watchout": "标准教材表述填「距离向量」或「距离向量算法」最稳妥。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 网络层缩写字典",
+        "guideKeyword": "RIP",
+        "guideHighlightTerms": [
+          "RIP"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-08",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 8",
+      "stem": "局域网协议把 OSI 数据链路层分为 ____ 子层和 LLC 子层。",
+      "correctAnswer": "MAC（媒体接入控制）",
+      "analysis": "【核心背诵】IEEE 802 局域网标准将数据链路层拆分为两个子层：\n• 上层：**LLC（逻辑链路控制）子层**（与传输媒体无关）；\n• 下层：**MAC（媒体接入控制）子层**（与具体传输媒体和接入控制相关，如 CSMA/CD）。",
+      "stepByStep": [
+        "数据链路层 = MAC 子层 + LLC 子层，故填 MAC。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "MAC",
+        "oneLineReason": "IEEE 802 将局域网的数据链路层划分为 MAC（媒体接入控制）子层和 LLC（逻辑链路控制）子层。",
+        "quickTrick": "口诀：链路层两子层，下 MAC 上 LLC！",
+        "watchout": "直接填 MAC 最简洁准确。"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 链路层缩写字典",
+        "guideKeyword": "MAC",
+        "guideHighlightTerms": [
+          "MAC"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-fill-09",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 填空 9",
+      "stem": "IPv6 地址 0000:0000:0000:AF36:7328:0000:87AA:0398，用零压缩方法写为 ____。",
+      "correctAnswer": "::AF36:7328:0:87AA:398",
+      "analysis": "【IPv6 零压缩 3 条铁律（零基础必会！）】\n1. **省前导 0**：每组 16 位十六进制数开头的 `0` 可以删掉，如 `0398` → **`398`**，单独一组 `0000` → **`0`**；\n2. **连续全 0 组压成 `::`**：开头连续三组 `0000:0000:0000` 压缩为 **`::`**；\n3. **`::` 在一个 IPv6 地址里最多只能出现 1 次！**（否则无法确定各缩了多少组），因此后面那一组单独的 `0000` 必须写成 **`0`**，不能再写 `::`！\n合起来：**`::AF36:7328:0:87AA:398`**。",
+      "stepByStep": [
+        "第 1 步（压最长连续全 0）：开头三组 0000:0000:0000 压成 ::。",
+        "第 2 步（其余全 0 留一个 0）：中间单独的 0000 只能写成 0（:: 全程只能用一次）。",
+        "第 3 步（去前导 0）：末尾 0398 去掉前导 0 变成 398 → ::AF36:7328:0:87AA:398。"
+      ],
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "::AF36:7328:0:87AA:398",
+        "oneLineReason": "开头 3 组全 0 压成 ::，单独的 0000 简写为 0（:: 最多出现一次），0398 省前导 0 得 398。",
+        "quickTrick": "口诀：双冒号全程只用一次（给最长连 0），每组前导 0 全砍掉，单组全 0 留一个 0！",
+        "watchout": "两大常见丢分坑：① 用了两次 `::`；② 忘了把 `0398` 简写成 `398`！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-2",
+        "guideLabel": "零基础非计算55分速通 · 第 2 章 · 必背常数表",
+        "guideKeyword": "IPv6",
+        "guideHighlightTerms": [
+          "IPv6"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-01",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 1",
+      "stem": "试从网络层、数据链路层的数据收发原理出发，说明同样作为数据收发设备的网桥（交换机）和路由器，为什么网桥（交换机）的端口不需要有物理地址而路由器的端口需要有 IP 地址和物理地址？（6 分）",
+      "correctAnswer": "1. **网桥（交换机）工作在数据链路层（透明转发，3 分）**：\n• 网桥/交换机用于连接同一网段内的局域网，工作在**透明网桥**模式（对主机完全透明）。\n• 收到数据帧时，交换机只查看帧中的**目的 MAC 地址**并查转发表直接原样转发或过滤，**绝不修改帧的源 MAC 和目的 MAC**，主机发送帧时目的 MAC 填的是目标主机（或网关）而非交换机端口，因此网桥（交换机）端口不需要物理地址（也不需要 IP 地址）。\n\n2. **路由器工作在网络层（跨网段路由与逐跳重封装，3 分）**：\n• **为什么需要 IP 地址**：路由器连接多个不同网络（子网），每个接口都作为一个子网的默认网关；主机的路由表和相邻路由器的路由表都需要用**接口 IP 地址**来标识下一跳和默认网关，路由器也依靠接口 IP 和子网掩码区分各个直连子网。\n• **为什么需要物理地址（MAC）**：主机跨网段发包时，数据链路层必须先用 ARP 解析出默认网关（路由器入口）的 MAC 地址作为帧的目的 MAC；路由器收到帧后剥掉旧的链路层帧头，查 IP 路由表选出下一跳，再以**本路由器出接口的 MAC 地址作为新的源 MAC**重新封装成帧发送。因此路由器的每个端口必须同时具备 IP 地址和物理地址。",
+      "analysis": "【高频原题复现】本题与 2018-2019 卷简答 6 几乎一字不差！答题紧扣两点：① 交换机“透明原样转发不改 MAC”，所以端口无须地址；② 路由器“既当网关/下一跳（要 IP）又要拆旧帧重封装（要 MAC）”。",
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "网桥/交换机工作在链路层，对帧透明原样转发、不改源/目的 MAC，故端口不需地址；路由器工作在网络层，接口既要作各子网网关/下一跳（需 IP），又要接收跨网段帧并作为新源站重封装帧头（需 MAC）。",
+        "keyPoints": [
+          "网桥/交换机：二层透明转发，不改源/目的 MAC，主机不以网桥端口为通信目的 → 无需物理地址",
+          "路由器需要 IP：连接多个不同子网，充当各子网默认网关与相邻路由器下一跳标识",
+          "路由器需要 MAC：主机跨网段发包目的 MAC 指向网关接口；路由器转发时需拆旧帧并以自身出接口 MAC 作新源 MAC 重封装"
+        ],
+        "template": "（1）网桥/交换机工作在数据链路层，采用透明转发方式，收到帧后仅按目的 MAC 查表原样转发或过滤，不修改帧的源/目的 MAC，主机感知不到其存在，故端口不需要物理地址。\n（2）路由器工作在网络层，连接不同子网：每个端口需要 IP 地址来标识所在子网并充当默认网关/下一跳；同时需要物理地址（MAC），以便本网段主机通过 ARP 将跨网段帧发给路由器接口，且路由器转发时拆去旧帧头并以自身出接口 MAC 为新源 MAC 重新封装帧。",
+        "watchout": "一定要把“为什么路由器既要 IP 又要 MAC”分开写透，只写一半会扣分！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-3",
+        "guideLabel": "零基础非计算55分速通 · 第 3 章 · T0-7 网桥 vs 路由器",
+        "guideKeyword": "网桥",
+        "guideHighlightTerms": [
+          "网桥",
+          "路由器"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-02",
+      "courseId": "cn",
+      "chapter": "第1章 概述",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 2",
+      "stem": "如图 1 所示，主机 A 和 B 均通过 10 Mbit/s 链路连接到交换机 S，链路上的传播延迟都是 20 μs。S 在接收完一个分组后需要 35 μs 的处理时间，再将其转发到链路上。\n试计算把 10000 bit 数据从 A 发送到 B 所需要的总时间？（6 分）\n（1）数据作为单个分组发送（4 分）。\n（2）数据作为两个 5000 bit 的分组一个紧接着另一个发送（2 分）。",
+      "stemImages": [
+        {
+          "src": "/study-assets/past-cn/cn-past-2023a-sa-02.png",
+          "caption": "2022-2023 A卷 · 简答 2 图 1（A — S — B）"
+        }
+      ],
+      "correctAnswer": "（1）**单个 10000 bit 分组发送：总时间 = 2075 μs（即 2.075 ms）**\n• 每段链路的发送时延（传输时延）：T_发 = L / R = 10000 bit / (10 × 10⁶ bit/s) = **1000 μs**（1 ms）；\n• 总时间 = A→S 发送(1000) + A→S 传播(20) + S 处理(35) + S→B 发送(1000) + S→B 传播(20)\n  = 1000 + 20 + 35 + 1000 + 20 = **2075 μs**（2.075 ms）。\n\n（2）**拆成两个 5000 bit 分组连续发送（流水线并行）：总时间 = 1575 μs（即 1.575 ms）**\n• 每个 5000 bit 分组的单段发送时延：t_发 = 5000 bit / (10 × 10⁶ bit/s) = **500 μs**；\n• **追踪分组 1**：A 发送 [0, 500 μs] → 完整到达 S 在 520 μs → S 处理完毕在 520 + 35 = 555 μs → S 转发完毕在 555 + 500 = **1055 μs**；\n• **追踪分组 2**：A 紧接着发送 [500, 1000 μs] → 完整到达 S 在 1000 + 20 = 1020 μs → S 处理完毕在 1020 + 35 = **1055 μs**（恰好此时分组 1 刚转发完毕，**无需排队等待**！）→ S 转发 [1055, 1555 μs] → 最后 1 bit 到达 B 在 1555 + 20 = **1575 μs**（1.575 ms）。\n（流水线速算公式：T = (分组数 + 跳数 - 1) × t_发 + 2 × t_传 + t_处 = (2 + 2 - 1) × 500 + 2 × 20 + 35 = 1500 + 40 + 35 = 1575 μs！）",
+      "analysis": "【零基础必懂的分组流水线精髓】\n把大包拆成 2 个小包后，当 S 在转发第 1 个小包的同时，A 已经在发送第 2 个小包（两段链路同时干活！），因此总时间从 2075 μs 骤降到 1575 μs（整整省出了 1 个小包的发送时间 500 μs）。\n注意验证有无排队：分组 1 在 S 的出口于 `500+20+35+500 = 1055 μs` 空闲，而分组 2 恰好在 `1000+20+35 = 1055 μs` 处理完毕，无缝衔接、零排队！",
+      "formulaGuide": {
+        "why": "存储转发交换机必须收完整个分组、再加处理时延后才能开始向下一跳转发；拆分多个分组后，前后两段链路可流水线并行传输。",
+        "formula": "(1) T₁ = 2 × (L/R) + 2 × τ + t_proc；(2) T₂ = (k + h - 1) × (l/R) + 2 × τ + t_proc（两段等速且无排队时）",
+        "variables": [
+          {
+            "symbol": "R",
+            "value": "10 Mbit/s = 10⁷ bit/s",
+            "source": "given",
+            "meaning": "两段链路的传输速率（注意 1 bit/10Mbps = 0.1 μs）"
+          },
+          {
+            "symbol": "τ, t_proc",
+            "value": "τ = 20 μs；t_proc = 35 μs",
+            "source": "given",
+            "meaning": "单段链路传播时延与交换机 S 的单包处理时延"
+          },
+          {
+            "symbol": "T_发(10000b) / t_发(5000b)",
+            "value": "1000 μs / 500 μs",
+            "source": "derived",
+            "meaning": "10000 bit 和 5000 bit 在 10 Mbps 链路上的发送时延"
+          }
+        ]
+      },
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "(1) 2075 μs (2.075 ms)；(2) 1575 μs (1.575 ms)",
+        "keyPoints": [
+          "单包发送时延 = 10000 / 10^7 = 1000 μs；(1) 总时间 = 1000 + 20 + 35 + 1000 + 20 = 2075 μs",
+          "分两包每包发送时延 = 5000 / 10^7 = 500 μs；分组 2 到达 S(1020 μs)处理完(1055 μs)恰好接上分组 1 发完(1055 μs)",
+          "(2) 总时间 = 1055 + 500 + 20 = 1575 μs（比单包快 500 μs）"
+        ],
+        "template": "（1）单分组传输时延 T_发 = 10000 / (10×10⁶) = 1000 μs。\n总时间 = 1000 + 20 + 35 + 1000 + 20 = 2075 μs（2.075 ms）。\n（2）拆成两个 5000 bit 分组，每组发送时延 t_发 = 500 μs。\n分组 1 在 500+20+35+500 = 1055 μs 离开发送完；分组 2 在 500+500+20+35 = 1055 μs 处理完毕且无需排队，继续转发 500 μs 并传播 20 μs 到达 B。\n总时间 = 1055 + 500 + 20 = 1575 μs（1.575 ms）。",
+        "watchout": "千万别把第(2)问错算成「加 2 次处理时间 35×2」！分组 1 的处理时间与分组 2 的发送是并行重叠的，只算最后到达的分组 2 的路径时刻即可！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-01",
+        "guideLabel": "18类计算大题通关 · 类01 · 时延与分组流水线",
+        "guideKeyword": "流水线",
+        "guideHighlightTerms": [
+          "流水线",
+          "存储转发"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-03",
+      "courseId": "cn",
+      "chapter": "第9章 无线局域网 WLAN",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 3",
+      "stem": "简述无线局域网 802.11 协议中隐蔽站问题（可用图和文字描述）？并给出 802.11 中解决这个问题的具体机制。（6 分）",
+      "correctAnswer": "1. **隐蔽站问题（Hidden Terminal Problem，3 分）**：\n• 场景示意：`[A] -----> [B] <----- [C]`（A 和 C 都在 B 的通信半径内，但 A 与 C 距离过远或有障碍物遮挡，彼此不在对方信号覆盖范围内）。\n• 冲突过程：A 和 C 都想向 B 发送数据。由于 A 听不到 C 的信号、C 也听不到 A 的信号，双方载波监听都误认为信道空闲而**同时向 B 发送数据**，结果两路信号在接收站 B 处相互干扰发生**碰撞**。\n\n2. **802.11 的解决机制：CSMA/CA + RTS/CTS 虚拟载波监听预约机制（3 分）**：\n• ① 发送前预约（RTS）：站 A 发数据前，先向 B 发送很短的控制帧 **RTS（请求发送）**，内含本次通信预计占用信道的持续时间；\n• ② 接收方广而告之（CTS）：站 B 收到 RTS 且信道空闲，立刻向周围广播短控制帧 **CTS（允许发送）**，同样携带预计占用时长；\n• ③ 隐藏站设置 NAV 静默：站 C 虽然听不到 A 的 RTS，但**能收到 B 发出的 CTS**，于是根据 CTS 中的时长设置本地**网络分配向量 NAV（倒计时）**，在预约时段内保持静默不发数据，从而避免在 B 处碰撞。",
+      "analysis": "【T0 必背原题】无线局域网最核心简答，画一句 `A → B ← C`（A、C 互不可见）+ 说清「A 发 RTS → B 回 CTS → C 听见 CTS 设 NAV 静默」即稳拿 6 分满分。",
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "A、C 均能与 B 通信但彼此听不到对方，同时向 B 发数据导致在 B 处碰撞；802.11 采用 RTS/CTS 预约 + NAV 虚拟载波监听机制解决。",
+        "keyPoints": [
+          "隐蔽站定义：A、C 同向 B 发送，因距离远彼此检测不到对方信号，误判空闲同时发送并在 B 处碰撞",
+          "RTS/CTS 流程：A 先发 RTS 请求预约时长 → B 广播回 CTS 允许并告知时长",
+          "NAV 静默：隐蔽站 C 收到 B 的 CTS 后设置网络分配向量 NAV 倒计时，期间禁止发送"
+        ],
+        "template": "（1）隐蔽站问题：无线站 A、C 均在 B 的信号范围内，但 A 与 C 互相检测不到对方；当 A、C 都想向 B 发数据时均误判信道空闲而同时发送，导致在 B 处发生碰撞。\n（2）解决机制（RTS/CTS + NAV）：A 发数据前先向 B 发短帧 RTS（含占用时长）；B 收到后广播回短帧 CTS（含占用时长）；C 虽听不到 A 的 RTS 但能收到 B 的 CTS，随即设置网络分配向量 NAV 在该时段内保持静默，从而避免碰撞。",
+        "watchout": "一定要写上「C 听不到 A 的 RTS，但能听到 B 的 CTS，并设置 NAV 静默」，这是满分采分点！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-3",
+        "guideLabel": "零基础非计算55分速通 · 第 3 章 · T1-8 隐蔽站与 RTS/CTS",
+        "guideKeyword": "隐蔽站",
+        "guideHighlightTerms": [
+          "隐蔽站",
+          "RTS/CTS"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-04",
+      "courseId": "cn",
+      "chapter": "第6章 应用层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 4",
+      "stem": "电子邮件的处理中涉及 4 个电子邮件相关的协议。请问它们分别是什么？它们的作用分别是什么？（6 分）",
+      "correctAnswer": "电子邮件系统涉及的 4 个核心协议及其作用（均工作在应用层，除 MIME 为格式扩充外，收发协议均基于 TCP）：\n1. **SMTP（简单邮件传输协议，TCP 25 端口）**：负责**发送邮件**——用于用户代理向发送方邮件服务器发送邮件，以及发送方邮件服务器向接收方邮件服务器推送邮件。\n2. **POP3（邮局协议第 3 版，TCP 110 端口）**：负责**读取/接收邮件**——客户端从接收方邮件服务器的邮箱中把邮件下载到本地电脑（默认下载后从服务器删除，也可设为保留副本）。\n3. **IMAP（因特网报文存取协议，TCP 143 端口）**：更先进的**读取/管理邮件协议**——允许用户在多台设备上在线直接管理服务器上的邮箱文件夹、只先下载邮件标题而不必整封拉取，支持多端状态同步。\n4. **MIME（多用途网际邮件扩充）**：负责**非 ASCII 数据编码扩充**——因为传统 SMTP 只能传送 7 位英文 ASCII 文本，MIME 在不改动 SMTP 的前提下增加了邮件首部说明与编码转换（如 Base64），使电子邮件能够传输中文、图片、音频、视频及二进制附件。",
+      "analysis": "【高频应用层简答】4 个协议刚好按功能分成 3 组：发（SMTP）+ 收（POP3、IMAP）+ 扩充格式（MIME）。每条写出「英文缩写 + 中文/核心用途」即拿全 6 分！",
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "SMTP（发邮件）、POP3（下载收邮件）、IMAP（在线多端同步管理收邮件）、MIME（扩充支持中文/图片/附件等非 ASCII 内容）。",
+        "keyPoints": [
+          "SMTP（TCP 25）：负责发件（用户代理→发件服务器、发件服务器→收件服务器）",
+          "POP3（TCP 110）：拉取/下载接收邮件到本地",
+          "IMAP（TCP 143）：联机管理服务器邮箱、支持多端同步读取邮件",
+          "MIME：扩充传统 SMTP，使其支持中文、图片、音视频等非 ASCII 数据与附件"
+        ],
+        "template": "1. SMTP（简单邮件传输协议）：用于发送邮件（客户到发件服务器、发件服务器到收件服务器）。\n2. POP3（邮局协议第 3 版）：用于邮件读取，将邮件从收件服务器下载到用户本地。\n3. IMAP（因特网报文存取协议）：用于联机读取与管理服务器邮箱，支持多终端同步和按需下载。\n4. MIME（多用途网际邮件扩充）：弥补 SMTP 仅支持 7 位 ASCII 文本的局限，通过编码转换支持中文、图像、音频等非 ASCII 附件传输。",
+        "watchout": "别把第 4 个协议漏写成 HTTP（虽然网页邮箱用浏览器，但教材标准四大邮件协议是 SMTP、POP3、IMAP、MIME）！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-noncalc-55pt-cram",
+        "guideChapterId": "cn-nc-ch-1",
+        "guideLabel": "零基础非计算55分速通 · 第 1 章 · 应用层缩写字典",
+        "guideKeyword": "MIME",
+        "guideHighlightTerms": [
+          "SMTP",
+          "POP3",
+          "IMAP",
+          "MIME"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-05",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 5",
+      "stem": "TCP 使用慢开始和拥塞避免来进行拥塞控制。设初始化时 TCP 的拥塞窗口 cwnd = 1、门限值 ssthresh = 4（单位为报文段）。当拥塞窗口 cwnd 上升到 6 时收到三个相同的 ACK。试分别给出第 1 次到第 7 次传输时的各拥塞窗口大小（8 分）。\n（要求填写表 2：第 1 轮传输前 ～ 第 7 轮传输前的 cwnd 值与 ssthresh 值）",
+      "correctAnswer": "| 轮次 | cwnd 值 | ssthresh 值 | 阶段与演进说明 |\n| --- | --- | --- | --- |\n| 第 1 轮传输(前) | **1** | **4** | 初始值，慢开始（发 1 段，全确认后 ×2 → 2） |\n| 第 2 轮传输(前) | **2** | **4** | 慢开始（cwnd < 4，发 2 段，全确认后 ×2 → 4） |\n| 第 3 轮传输(前) | **4** | **4** | 达到门限 cwnd = ssthresh = 4，切换拥塞避免（+1 → 5） |\n| 第 4 轮传输(前) | **5** | **4** | 拥塞避免（每轮 +1 → 6） |\n| 第 5 轮传输(前) | **6** | **4** | 本轮 cwnd = 6 时收到 **3 个重复 ACK** → 触发快重传 + 快恢复：ssthresh = 6/2 = 3，cwnd = 3 |\n| 第 6 轮传输(前) | **3** | **3** | 快恢复后直接进入拥塞避免（不回 1！每轮 +1 → 4） |\n| 第 7 轮传输(前) | **4** | **3** | 拥塞避免（继续线性 +1） |",
+      "analysis": "【零基础逐轮推演铁律】\n1. **慢开始（cwnd < ssthresh）**：每轮翻倍：`1 → 2 → 4`；\n2. **拥塞避免（cwnd ≥ ssthresh）**：每轮加 1：`4 → 5 → 6`；\n3. **区分「超时」与「3 个重复 ACK」**（本题最高频分水岭！）：\n   • 题目明确说“cwnd 上升到 6 时**收到三个相同的 ACK**” → 执行**快恢复（TCP Reno）**：`ssthresh = ⌊6/2⌋ = 3`，**`cwnd = 新 ssthresh = 3`**（**绝不是置为 1！**），随后从 3 开始每轮 +1（第 6 轮 `3`，第 7 轮 `4`）！\n   • （附注：仅当发生**超时**时才把 `cwnd` 置为 `1` 重新慢开始。）",
+      "formulaGuide": {
+        "why": "TCP 拥塞控制用 ssthresh 区分指数增长（慢开始）和线性增长（拥塞避免），并用“3 个重复 ACK → 快恢复（减半不回 1）”与“超时 → 慢开始（回 1）”区分轻重拥塞。",
+        "formula": "cwnd < ssthresh ⇒ cwnd × 2；cwnd ≥ ssthresh ⇒ cwnd + 1；3 个重复 ACK ⇒ ssthresh = cwnd/2，cwnd = ssthresh",
+        "variables": [
+          {
+            "symbol": "初始 cwnd, ssthresh",
+            "value": "cwnd = 1, ssthresh = 4",
+            "source": "given",
+            "meaning": "第 1 轮传输前的初始拥塞窗口与慢开始门限"
+          },
+          {
+            "symbol": "触发事件点",
+            "value": "第 5 轮 cwnd = 6 时收到 3 个重复 ACK",
+            "source": "given",
+            "meaning": "触发快重传与快恢复，不执行超时归 1"
+          },
+          {
+            "symbol": "快恢复后新值",
+            "value": "ssthresh = 6 / 2 = 3，cwnd = 3",
+            "source": "derived",
+            "meaning": "第 6 轮从 cwnd=3 直接进入拥塞避免，第 7 轮为 4"
+          }
+        ]
+      },
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "第 1～7 轮 (cwnd, ssthresh)：(1,4) → (2,4) → (4,4) → (5,4) → (6,4) → (3,3) → (4,3)",
+        "keyPoints": [
+          "第 1～3 轮慢开始翻倍：cwnd 依次为 1、2、4（ssthresh 均为 4）",
+          "第 3 轮达门限 4 后切拥塞避免 +1：第 4 轮 5、第 5 轮 6（ssthresh 仍为 4）",
+          "第 5 轮 cwnd=6 遇 3 个重复 ACK 执行快恢复：ssthresh=6/2=3，cwnd=3（第 6 轮 3/3，第 7 轮 4/3）"
+        ],
+        "template": "第1轮：cwnd=1, ssthresh=4；\n第2轮：cwnd=2, ssthresh=4；\n第3轮：cwnd=4, ssthresh=4；\n第4轮：cwnd=5, ssthresh=4；\n第5轮：cwnd=6, ssthresh=4（本轮收到 3 个重复 ACK，执行快重传与快恢复：ssthresh=6/2=3，cwnd=3）；\n第6轮：cwnd=3, ssthresh=3；\n第7轮：cwnd=4, ssthresh=3。",
+        "watchout": "最大坑点：看到“3 个相同 ACK”千万别把第 6 轮 cwnd 写成 1！3 个重复 ACK 走快恢复直接从 3 开始 +1！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-16",
+        "guideLabel": "18类计算大题通关 · 类16 · TCP 拥塞控制演进",
+        "guideKeyword": "快恢复",
+        "guideHighlightTerms": [
+          "慢开始",
+          "拥塞避免",
+          "快恢复"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-sa-06",
+      "courseId": "cn",
+      "chapter": "第5章 运输层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 简答 6",
+      "stem": "假定 TCP 初始 RTT 测得为 100 ms，若第 2 次的 RTT 测得为 120 ms，按照 RFC 6298 推荐的参数：\n（1）请计算出超时计时器的两次超时重传时间 RTO 分别为多少 ms？\n（2）若第 2 次发送出现超时重传一次，则 RTO 为多少 ms？（8 分）",
+      "correctAnswer": "按 **RFC 6298** 推荐标准参数：`α = 1/8 = 0.125`，`β = 1/4 = 0.25`，`K = 4`：\n\n**（1）两次的超时重传时间 RTO（5 分）**：\n• **第 1 次（初始 RTT₁ = 100 ms）**：\n  - `SRTT₁ = RTT₁ = 100 ms`\n  - `RTTVAR₁（RTT_D）= RTT₁ / 2 = 100 / 2 = 50 ms`\n  - **`RTO₁ = SRTT₁ + 4 × RTTVAR₁ = 100 + 4 × 50 = 300 ms`**\n\n• **第 2 次（新测得 RTT₂ = 120 ms）**：\n  - 先用旧 `SRTT₁` 更新偏差：`RTTVAR₂ = (1 - β) × RTTVAR₁ + β × |SRTT₁ - RTT₂| = 0.75 × 50 + 0.25 × |100 - 120| = 37.5 + 5 = 42.5 ms`\n  - 再更新加权平均：`SRTT₂ = (1 - α) × SRTT₁ + α × RTT₂ = 0.875 × 100 + 0.125 × 120 = 87.5 + 15 = 102.5 ms`\n  - **`RTO₂ = SRTT₂ + 4 × RTTVAR₂ = 102.5 + 4 × 42.5 = 102.5 + 170 = 272.5 ms`**\n  *（附注：谢希仁教材个别例题采用先算 `SRTT₂ = 102.5 ms` 再代入 `|102.5 - 120| = 17.5` 的写法，会算得 `RTTVAR₂ = 41.875 ms`、`RTO₂ = 270 ms`；严格按 RFC 6298 第 2.3 节原文顺序标准值为 **272.5 ms**。）*\n\n**（2）若第 2 次发送出现超时重传一次（3 分）**：\n• 依据 **Karn（卡恩）算法**（及 RFC 6298 退避规则）：一旦发生超时重传，本次不采样 RTT（防止二义性），直接将当前的超时重传时间**加倍（退避因子 γ = 2）**：\n• 第 2 次发送正在使用的超时定时器是 **`RTO₁ = 300 ms`**，超时重传一次后：**`RTO_新 = 2 × RTO₁ = 2 × 300 = 600 ms`**。\n  *（注：若按承接第 2 次已更新后的 `RTO₂ = 272.5 ms` 发生超时理解，则 `2 × 272.5 = 545 ms`，考卷上写明“依据 Karn 算法 RTO 加倍：`2 × 300 = 600 ms`（若基于第 2 次更新后超时则为 `2 × 272.5 = 545 ms`）”最稳妥！）*",
+      "analysis": "【RFC 6298 必背四公式】\n1. 首次测量：`SRTT = R`，`RTTVAR = R / 2`，`RTO = SRTT + 4 × RTTVAR`；\n2. 后续测量（`α=1/8, β=1/4`）：\n   • `RTTVAR = (3/4) × RTTVAR + (1/4) × |SRTT - R|`\n   • `SRTT = (7/8) × SRTT + (1/8) × R`\n   • `RTO = SRTT + 4 × RTTVAR`\n3. 超时重传（Karn 算法）：**不更新 SRTT/RTTVAR，直接 `RTO_新 = 2 × RTO_旧`**！",
+      "formulaGuide": {
+        "why": "RFC 6298 用指数加权移动平均平滑 RTT 抖动（SRTT）并加上 4 倍平均偏差（RTTVAR）留足安全余量；超时重传时按 Karn 算法直接加倍 RTO 避免采样二义性。",
+        "formula": "首次：SRTT=R, RTTVAR=R/2；后续：RTTVAR=0.75·RTTVAR+0.25·|SRTT-R|, SRTT=0.875·SRTT+0.125·R；RTO=SRTT+4·RTTVAR；超时：RTO_new = 2·RTO",
+        "variables": [
+          {
+            "symbol": "α, β",
+            "value": "α = 1/8 = 0.125；β = 1/4 = 0.25",
+            "source": "rule",
+            "meaning": "RFC 6298 推荐的标准加权系数"
+          },
+          {
+            "symbol": "RTT₁, RTT₂",
+            "value": "100 ms；120 ms",
+            "source": "given",
+            "meaning": "初始与第 2 次实测的往返时间"
+          },
+          {
+            "symbol": "RTO₁, RTO₂",
+            "value": "300 ms；272.5 ms",
+            "source": "derived",
+            "meaning": "两次计算得到的超时重传时间"
+          }
+        ]
+      },
+      "examMode": {
+        "kind": "short",
+        "shortAnswer": "(1) RTO₁ = 300 ms，RTO₂ = 272.5 ms；(2) Karn 算法加倍：RTO = 2 × 300 = 600 ms（若承接 RTO₂ 则 545 ms）",
+        "keyPoints": [
+          "首次测量：SRTT₁ = 100，RTTVAR₁ = 100/2 = 50 → RTO₁ = 100 + 4×50 = 300 ms",
+          "第 2 次（α=1/8, β=1/4）：RTTVAR₂ = 0.75×50 + 0.25×|100-120| = 42.5；SRTT₂ = 0.875×100 + 0.125×120 = 102.5 → RTO₂ = 272.5 ms",
+          "超时重传按 Karn 算法不采样 RTT，直接将原 RTO 加倍：2 × 300 = 600 ms"
+        ],
+        "template": "按 RFC 6298（α=1/8, β=1/4）：\n（1）第 1 次：SRTT₁=100 ms，RTTVAR₁=100/2=50 ms，RTO₁ = 100 + 4×50 = 300 ms。\n第 2 次：RTTVAR₂ = 0.75×50 + 0.25×|100-120| = 42.5 ms；SRTT₂ = 0.875×100 + 0.125×120 = 102.5 ms；RTO₂ = 102.5 + 4×42.5 = 272.5 ms。\n（2）按 Karn 算法，第 2 次发送发生超时重传时不采样 RTT，直接将原 RTO 加倍：RTO = 2 × 300 = 600 ms。",
+        "watchout": "千万记得首次测量的偏差初值是 `RTTVAR₁ = RTT₁ / 2 = 50 ms`（不是 0！）！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-14",
+        "guideLabel": "18类计算大题通关 · 类14 · TCP 握手挥手与 RTO",
+        "guideKeyword": "RTO",
+        "guideHighlightTerms": [
+          "RTO",
+          "RFC 6298",
+          "Karn"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-big-01",
+      "courseId": "cn",
+      "chapter": "第3章 数据链路层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 综合大题 1",
+      "stem": "如图 2 所示，将交换机的端口 1、2 划分在 VLAN2 中，端口 3、4 划分在 VLAN3 中。并通过端口分别连接了四台计算机 PC1、PC2、PC3 和 PC4，四台计算机 IP 地址如图设置（PC1: 202.202.0.1/24，PC2: 202.202.0.2/24，PC3: 202.202.0.3/24，PC4: 202.202.0.4/24，假设网络所有连接和配置正常）。\n实验中，为了验证 VLAN 划分的有效性，采用了这样的方法：当从 PC1 能 Ping 通 PC2，但无法 Ping 通 PC3 和 PC4，就证明 VLAN 设置是有效的。\n请基于图 2，回答以下问题：\n（1）图 2 中存在几个广播域？（2 分）\n（2）Ping 是基于网络层的什么协议？（2 分）\n（3）基于端口的 VLAN 工作在链路层，结合网络层、链路层及 VLAN 的相关协议原理，说明基于 Ping 命令验证 VLAN 结果的合理性。（11 分）",
+      "stemImages": [
+        {
+          "src": "/study-assets/past-cn/cn-past-2023a-big-01.png",
+          "caption": "2022-2023 A卷 · 综合大题 1 图 2（VLAN2 与 VLAN3 划分拓扑）"
+        }
+      ],
+      "correctAnswer": "（1）图 2 中存在 **2 个广播域**（VLAN2 构成一个广播域，VLAN3 构成另一个广播域；每个 VLAN 是一个独立的逻辑广播域）。（2 分）\n\n（2）Ping 是基于网络层的 **ICMP（网际控制报文协议，Internet Control Message Protocol）**，具体使用 ICMP 回送请求（Echo Request）和回送回答（Echo Reply）报文。（2 分）\n\n（3）**基于 Ping 命令验证二层 VLAN 划分有效性的完整原理说明（11 分）**：\n1. **网络层同网段判断（直接交付，不走路由器）**：\n   • PC1（`202.202.0.1/24`）、PC2（`202.202.0.2/24`）、PC3（`202.202.0.3/24`）、PC4（`202.202.0.4/24`）经子网掩码 `255.255.255.0` 按位与后，网络号均为 `202.202.0.0`，属于**同一个逻辑子网**。\n   • 因此，当 PC1 执行 `Ping PC2 / PC3 / PC4` 时，网络层判定目标主机在同一局域网内，均采用**直接交付**（直接用目标主机的 MAC 地址封装以太网帧，不经默认网关）。\n2. **跨层依赖关系（三层 Ping 必须依赖二层 ARP 与以太网帧转发）**：\n   • 虽然 Ping 构造的是网络层的 ICMP 报文，但在数据链路层发送之前，PC1 必须先获取目标主机的 MAC 地址：若本地 ARP 缓存为空，PC1 会在链路层发送目的 MAC 为 `FF-FF-FF-FF-FF-FF` 的 **ARP 广播请求帧**；\n   • 只有成功通过链路层收到目标主机的 ARP 单播响应并完成以太网帧双向收发，三层的 ICMP 回送请求与应答才能成功（Ping 通）。\n3. **基于端口的 VLAN 隔离机制（核心结论）**：\n   • 交换机基于端口将端口 1、2 划入 **VLAN2**，端口 3、4 划入 **VLAN3**，把原本的 1 个大广播域在链路层逻辑隔离成了 **2 个互不相通的广播域**。\n   • **PC1 Ping PC2**：端口 1 和端口 2 同属 VLAN2，PC1 发出的 ARP 广播帧与随后的 ICMP 以太网帧可在 VLAN2 内正常转发，PC2 正常回复 ARP 响应和 ICMP 应答，故 **PC1 能 Ping 通 PC2**（排除了物理链路、网卡或 IP 配置故障）。\n   • **PC1 Ping PC3 / PC4**：端口 3、4 属于 VLAN3，交换机严格限制帧只在同一 VLAN 内部转发，**拒绝将来自 VLAN2（端口 1）的 ARP 广播帧（及任何二层帧）转发到 VLAN3（端口 3、4）**。因此 PC3、PC4 根本收不到 ARP 请求（即使手动配静态 ARP，单播帧同样无法跨 VLAN 转发），PC1 始终收不到 ICMP 回应导致 **Ping 超时**。\n4. **合理性总结**：在 4 台主机同网段且物理连接正常的前提下，原本无 VLAN 时 4 台主机应两两互通；划分后呈现「同 VLAN 必通、跨 VLAN 必断」的结果，精准体现了二层 VLAN 隔离广播域与二层转发域的效果，因此用三层 Ping 命令验证二层 VLAN 划分完全合理！",
+      "analysis": "【15 分大题高分答题骨架（4 步闭环）】\n这道题和 2018-2019 卷简答 5 是同源升级压轴版！想要拿满 11 分，一定要把**四层因果链**写齐：\n① **同网段**：4 台都是 `202.202.0.0/24`，网络层判定直接交付；\n② **三层靠二层**：Ping（ICMP）发出去前必须靠链路层 **ARP 广播**拿 MAC 并靠交换机二层转发帧；\n③ **VLAN 隔广播域**：交换机把 VLAN2（口 1、2）与 VLAN3（口 3、4）隔离，PC1↔PC2 同 VLAN 正常互通，PC1→PC3/PC4 的 ARP 广播被拦在 VLAN2 内无法到达 VLAN3；\n④ **对照结论**：同网段下“同 VLAN 通、跨 VLAN 不通”正好证明 VLAN 隔离生效！",
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "(1) 2 个广播域；(2) ICMP 协议；(3) 4 台主机同属 202.202.0.0/24 网段本可直接交付，但 Ping(ICMP) 需先经二层 ARP 广播找 MAC；交换机按端口将 VLAN2 与 VLAN3 隔离成 2 个广播域，故 PC1 与 PC2 同域互通、与 PC3/PC4 跨 VLAN 广播被阻断而 Ping 不通，从而验证 VLAN 有效。",
+        "steps": [
+          "(1) 一个 VLAN = 一个广播域，VLAN2 + VLAN3 共 2 个广播域。",
+          "(2) Ping 基于网络层 ICMP 协议（回送请求/回送回答）。",
+          "(3) 同网段判定：PC1~PC4 均属 202.202.0.0/24，网络层走直接交付不走路由器。",
+          "(3) 跨层依赖：ICMP 封装成帧前必须靠链路层 ARP 广播解析对方 MAC。",
+          "(3) VLAN 隔离：交换机仅在同一 VLAN 端口间转发广播/单播帧，VLAN2 的 ARP 帧能到 PC2（Ping 通）但被挡在 VLAN3 之外到不了 PC3/PC4（Ping 不通），反证 VLAN 划分有效。"
+        ],
+        "template": "（1）2 个广播域（VLAN2 和 VLAN3 各占 1 个）。\n（2）网络层的 ICMP（网际控制报文协议）。\n（3）合理性说明：\n① 网络层同网段：PC1~PC4 均为 202.202.0.0/24 同网段主机，Ping 时均按同网段直接交付处理；\n② 依赖二层 ARP：三层 ICMP 报文发送前必须在链路层广播 ARP 请求解析目标 MAC 并经交换机转发；\n③ VLAN 隔离广播域：交换机将端口 1、2（VLAN2）与端口 3、4（VLAN3）逻辑隔离为两个广播域。PC1 与 PC2 同属 VLAN2，ARP 广播与 ICMP 帧正常互通（能 Ping 通）；PC1 发往 PC3/PC4 的 ARP 广播及数据帧被交换机阻断在 VLAN2 内无法到达 VLAN3（Ping 不通）。在同网段且配置正常前提下，“同 VLAN 通、跨 VLAN 不通”直接证明二层 VLAN 隔离生效，故用 Ping 验证完全合理。",
+        "watchout": "千万别只写“因为不在同一个 VLAN 所以不通”一句话！11 分题必须把「同网段直接交付 → 发 ICMP 前需二层 ARP 广播 → 交换机隔离不同 VLAN 广播域」三环写全！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-07",
+        "guideLabel": "18类计算大题通关 · 类07 · 交换机自学习与 VLAN 广播域",
+        "guideKeyword": "VLAN",
+        "guideHighlightTerms": [
+          "VLAN",
+          "广播域",
+          "ICMP"
+        ]
+      }
+    },
+    {
+      "id": "cn-past-2023a-big-02",
+      "courseId": "cn",
+      "chapter": "第4章 网络层",
+      "knowledgePoint": "2022-2023 A卷",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2022-2023 A卷 · 综合大题 2",
+      "stem": "如图 3 所示，路由器 G1、G2 均分别配置了两个以太端口，各路由器端口 IP 地址（网络地址前缀均为 24 位）及端口物理地址设置如图所示（H1: 10.0.0.3 / MAC_H1；G1 左口: 10.0.0.1 / MAC_G1_1，右口: 20.0.0.1 / MAC_G1_2；H2: 20.0.0.3 / MAC_H2；G2 左口: 20.0.0.2 / MAC_G2_1，右口: 30.0.0.1 / MAC_G2_2；H3: 30.0.0.3 / MAC_H3）。现在从 H1 上想要发送一个 IP 数据报到 H3，请解答以下问题：\n（1）H1 和 H3 的网关地址分别应该设置为多少？（3 分）\n（2）请依次给出通信过程中，执行 ARP 协议的源主机 IP 地址及被解析的目标主机 IP 地址。（2 分）\n（3）请给出 G1、G2 的路由表中的相关路由条目。（2 分）\n（4）如果 H3 上运行有 WEB 服务，按图中的拓扑结构组网，假定线路、设备及配置均无故障，现在从 H1 Ping H3 结果为超时；但从 H1 上通过浏览器访问 H3 上的 WEB 网站却能访问。请简要分析下出现这个现象的原因，这个现象说明了什么网络原理？（8 分）",
+      "stemImages": [
+        {
+          "src": "/study-assets/past-cn/cn-past-2023a-big-02.png",
+          "caption": "2022-2023 A卷 · 综合大题 2 图 3（双路由器 G1/G2 三网段拓扑）"
+        }
+      ],
+      "correctAnswer": "**（1）H1 和 H3 的默认网关地址（3 分）**：\n• **H1 的默认网关**：`10.0.0.1`（路由器 G1 与 `10.0.0.0/24` 相连的接口 IP）；\n• **H3 的默认网关**：`30.0.0.1`（路由器 G2 与 `30.0.0.0/24` 相连的接口 IP）。\n\n**（2）H1 → H3 通信过程中依次执行 ARP 的源 IP 与被解析目标 IP（2 分，共 3 跳）**：\n1. **第 1 跳（网段 `10.0.0.0/24`）**：源 IP `10.0.0.3`（H1） → 被解析目标 IP **`10.0.0.1`**（G1 左口，即 H1 的默认网关）；\n2. **第 2 跳（网段 `20.0.0.0/24`）**：源 IP `20.0.0.1`（G1 右口） → 被解析目标 IP **`20.0.0.2`**（G2 左口，即下一跳路由器）；\n3. **第 3 跳（网段 `30.0.0.0/24`）**：源 IP `30.0.0.1`（G2 右口） → 被解析目标 IP **`30.0.0.3`**（最终目的主机 H3）。\n\n**（3）路由器 G1、G2 路由表中的相关路由条目（2 分）**：\n**G1 路由表**：\n| 目的网络/前缀 | 下一跳 | 接口 |\n| --- | --- | --- |\n| `10.0.0.0/24` | 直接交付 | `10.0.0.1`（左口 G1_1） |\n| `20.0.0.0/24` | 直接交付 | `20.0.0.1`（右口 G1_2） |\n| `30.0.0.0/24` | `20.0.0.2` | `20.0.0.1`（右口 G1_2） |\n\n**G2 路由表**：\n| 目的网络/前缀 | 下一跳 | 接口 |\n| --- | --- | --- |\n| `30.0.0.0/24` | 直接交付 | `30.0.0.1`（右口 G2_2） |\n| `20.0.0.0/24` | 直接交付 | `20.0.0.2`（左口 G2_1） |\n| `10.0.0.0/24` | `20.0.0.1` | `20.0.0.2`（左口 G2_1） |\n\n**（4）H1 Ping H3 超时但浏览器能访问 H3 的 Web 网站：原因与网络原理（8 分）**：\n• **现象原因（4 分）**：\n  1. Ping 命令使用的是网络层的 **ICMP 协议**（IP 首部协议字段 = 1，发送 ICMP 回送请求/应答），而浏览器访问 Web 网站使用的是**运输层 TCP（目的端口 80/443）+ 应用层 HTTP/HTTPS 协议**（IP 首部协议字段 = 6）；\n  2. 在线路、设备及路由配置均正常的前提下，**目的主机 H3 自身的防火墙（或沿途路由器 G1/G2 的访问控制列表 ACL / 安全策略）禁用了 ICMP 报文（即禁 Ping / 丢弃 ICMP 回送请求或禁止回复 ICMP 应答）**，但同时**放行了 TCP 80（Web）端口的流量**，因此导致 Ping 超时而 Web 网页正常访问。\n• **说明的网络原理（4 分）**：\n  1. **分层体系中不同协议的独立性与复用/分用原理**：同一 IP 网络层之上承载着多种彼此独立的协议与服务（如控制诊断类 ICMP 与应用传输类 TCP/HTTP），网络设备与主机可以通过 IP 首部的**协议字段**和运输层的**端口号**精准识别并分别控制不同业务的放行或过滤；\n  2. **Ping 通只是网络可达的充分不必要条件**：Ping 超时只能说明 ICMP 路径受阻（常因安全防探测策略禁 Ping），**绝不等于底层物理链路断开、路由不通或高层 TCP/HTTP 服务不可用**——网络排障时不能单凭 Ping 不通就判定网络断连。",
+      "analysis": "【零基础逐问拆解】\n• 第(1)问：默认网关就是“本主机所在网段连着的那只路由器接口 IP”，所以 H1→`10.0.0.1`，H3→`30.0.0.1`；\n• 第(2)问：跨 2 个路由器共 3 段局域网，每段都要用 ARP 解析「这一段里的下一站 IP」（H1 绝不会直接去 ARP 解析 `30.0.0.3`！）；\n• 第(3)问：G1 去 `30.0.0.0/24` 下一跳写对面接口 `20.0.0.2`，G2 回 `10.0.0.0/24` 下一跳写对面接口 `20.0.0.1`；\n• 第(4)问：超高频实际应用题！核心抓住「Ping = ICMP，Web = TCP 80/HTTP」，防火墙禁了 ICMP 放行了 TCP 80，体现了**协议独立性/复用分用（协议号+端口号）**与**Ping 不通≠网络不可达**！",
+      "formulaGuide": {
+        "why": "跨多跳路由器时：IP 地址全程不变、ARP 只在当前本网段内解析下一跳接口 IP；网络层之上 ICMP 与 TCP/HTTP 通过协议号与端口号彼此独立控制。",
+        "formula": "每跳 ARP：本段出接口 IP → 本段下一跳接口 IP；静态路由：远端网段/24 → 对面路由器接口 IP",
+        "variables": [
+          {
+            "symbol": "三段网络",
+            "value": "10.0.0.0/24、20.0.0.0/24、30.0.0.0/24",
+            "source": "given",
+            "meaning": "由 G1 和 G2 隔开的 3 个独立局域网"
+          },
+          {
+            "symbol": "G1 / G2 跨网下一跳",
+            "value": "G1→30.0.0.0/24 走 20.0.0.2；G2→10.0.0.0/24 走 20.0.0.1",
+            "source": "derived",
+            "meaning": "下一跳永远填对面相邻路由器接口 IP"
+          },
+          {
+            "symbol": "Ping vs Web 协议",
+            "value": "ICMP (IP协议号1) vs TCP 80/HTTP (IP协议号6)",
+            "source": "rule",
+            "meaning": "防火墙/ACL 可独立拦截 ICMP 而放行 TCP 80"
+          }
+        ]
+      },
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "(1) H1: 10.0.0.1，H3: 30.0.0.1；(2) 三跳 ARP：10.0.0.3→10.0.0.1、20.0.0.1→20.0.0.2、30.0.0.1→30.0.0.3；(3) G1: 30.0.0.0/24→20.0.0.2，G2: 10.0.0.0/24→20.0.0.1（加直连项）；(4) 防火墙/路由器禁用了 ICMP（Ping）但放行 TCP 80（HTTP），说明不同高层/控制协议按协议号与端口号相互独立，Ping 超时不代表网络或高层服务不通。",
+        "steps": [
+          "(1) 默认网关 = 同网段路由器接口 IP：H1→10.0.0.1，H3→30.0.0.1。",
+          "(2) 逐跳 ARP（只在当前网段解析下一站）：10.0.0.3 查 10.0.0.1 → 20.0.0.1 查 20.0.0.2 → 30.0.0.1 查 30.0.0.3。",
+          "(3) 静态路由：G1 到 30.0.0.0/24 下一跳 20.0.0.2；G2 到 10.0.0.0/24 下一跳 20.0.0.1（附直连网段）。",
+          "(4) 原因：Ping 走 ICMP，Web 走 TCP 80/HTTP，主机 H3 或路由器防火墙禁 Ping（拦截 ICMP）但放行 TCP 80。",
+          "(4) 原理：协议分层独立与复用分用（靠协议号/端口号独立过滤）；Ping 通只是连通的充分不必要条件。"
+        ],
+        "template": "（1）H1 网关：10.0.0.1；H3 网关：30.0.0.1。\n（2）依次执行 ARP：\n① 源 10.0.0.3 解析目标 10.0.0.1；\n② 源 20.0.0.1 解析目标 20.0.0.2；\n③ 源 30.0.0.1 解析目标 30.0.0.3。\n（3）G1：30.0.0.0/24 → 下一跳 20.0.0.2（出接口 20.0.0.1），及 10.0.0.0/24、20.0.0.0/24 直接交付；\nG2：10.0.0.0/24 → 下一跳 20.0.0.1（出接口 20.0.0.2），及 20.0.0.0/24、30.0.0.0/24 直接交付。\n（4）原因：Ping 基于 ICMP 协议，Web 访问基于 TCP 80 端口（HTTP）；H3 或沿途路由器的防火墙/ACL 禁用了 ICMP（禁 Ping），但放行了 TCP 80 端口。\n原理：体现了网络分层与协议复用/分用的独立性（可按 IP 协议字段和运输层端口号独立控制不同业务），并说明 Ping 通只是网络连通的充分不必要条件，Ping 超时并不代表底层链路或高层应用不可达。",
+        "watchout": "第(2)问切记不要写成「10.0.0.3 解析 30.0.0.3」——ARP 是二层广播协议，绝对不能跨路由器，H1 只能解析自己的默认网关 10.0.0.1！"
+      },
+      "sourceRef": {
+        "guideDocId": "cn-big-18types-cram",
+        "guideChapterId": "cn-18-ch-10",
+        "guideLabel": "18类计算大题通关 · 类10 · 最长前缀、静态路由与跨层 PDU",
+        "guideKeyword": "静态路由",
+        "guideHighlightTerms": [
+          "默认网关",
+          "ARP",
+          "静态路由",
+          "ICMP"
+        ]
+      }
+    },
+    {
       "id": "cn-past-2021a-mcq-01",
       "courseId": "cn",
       "sourceTag": "往年真题专栏",
@@ -86797,5 +88067,5 @@
       }
     }
   ],
-  "totalCount": 1202
+  "totalCount": 1229
 }
