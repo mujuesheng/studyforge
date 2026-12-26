@@ -108,6 +108,42 @@ interface GuideSpotlightState {
   nonce?: number;
 }
 
+interface SavedReaderView {
+  docId: string;
+  chapterId: string;
+  sectionId: string;
+  expandedChapters: Record<string, boolean>;
+  readerScrollTop: number;
+  tocScrollTop: number;
+}
+
+const STUDY_READER_VIEW_STORAGE_KEY = 'study_hub_reader_view_v1';
+const COURSE_BUNDLE_CACHE = new Map<string, RealCourseBundle>();
+
+function loadSavedReaderView(courseId: string): SavedReaderView | null {
+  try {
+    const raw = window.localStorage.getItem(STUDY_READER_VIEW_STORAGE_KEY);
+    if (!raw) return null;
+    const all = JSON.parse(raw) as Record<string, SavedReaderView>;
+    const v = all?.[courseId];
+    if (v && typeof v.docId === 'string' && v.docId) return v;
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function saveReaderView(courseId: string, view: SavedReaderView): void {
+  try {
+    const raw = window.localStorage.getItem(STUDY_READER_VIEW_STORAGE_KEY);
+    const all: Record<string, SavedReaderView> = raw ? JSON.parse(raw) : {};
+    all[courseId] = view;
+    window.localStorage.setItem(STUDY_READER_VIEW_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // ignore quota errors
+  }
+}
+
 export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   courseId,
   courseName,
@@ -120,20 +156,24 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   onDocCountLoaded,
   onNotify,
 }) => {
-  const [bundle, setBundle] = useState<RealCourseBundle | null>(null);
+  const [bundle, setBundle] = useState<RealCourseBundle | null>(
+    () => COURSE_BUNDLE_CACHE.get(courseId) || null
+  );
 
   useEffect(() => {
     if (bundle && onDocCountLoaded) {
       onDocCountLoaded(bundle.docs.length);
     }
   }, [bundle, onDocCountLoaded]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => !COURSE_BUNDLE_CACHE.has(courseId));
   const [error, setError] = useState<string | null>(null);
 
-  const [activeDocId, setActiveDocId] = useState<string>('');
-  const [activeChapterId, setActiveChapterId] = useState<string>('');
-  const [activeSectionId, setActiveSectionId] = useState<string>('');
-  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
+  const [activeDocId, setActiveDocId] = useState<string>(() => loadSavedReaderView(courseId)?.docId || '');
+  const [activeChapterId, setActiveChapterId] = useState<string>(() => loadSavedReaderView(courseId)?.chapterId || '');
+  const [activeSectionId, setActiveSectionId] = useState<string>(() => loadSavedReaderView(courseId)?.sectionId || '');
+  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>(
+    () => loadSavedReaderView(courseId)?.expandedChapters || {}
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [jumpHighlight, setJumpHighlight] = useState<string>('');
   const [spotlight, setSpotlight] = useState<GuideSpotlightState | null>(null);
@@ -161,15 +201,80 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   const [practiceChoices, setPracticeChoices] = useState<Record<string, number>>({});
 
   const readerRef = useRef<HTMLDivElement | null>(null);
+  const tocRef = useRef<HTMLDivElement | null>(null);
   const annPanelRef = useRef<HTMLDivElement | null>(null);
+  const pendingRestoreScrollRef = useRef<{ readerTop: number; tocTop: number } | null>(null);
+  const latestViewRef = useRef<{
+    courseId: string;
+    docId: string;
+    chapterId: string;
+    sectionId: string;
+    expandedChapters: Record<string, boolean>;
+  }>({
+    courseId,
+    docId: activeDocId,
+    chapterId: activeChapterId,
+    sectionId: activeSectionId,
+    expandedChapters,
+  });
 
-  // 1. Fetch course JSON once per courseId (cached — never re-fetches on initialDocId/initialKeyword jump!)
+  useEffect(() => {
+    latestViewRef.current = {
+      courseId,
+      docId: activeDocId,
+      chapterId: activeChapterId,
+      sectionId: activeSectionId,
+      expandedChapters,
+    };
+  }, [courseId, activeDocId, activeChapterId, activeSectionId, expandedChapters]);
+
+  // Persist reading position whenever doc/chapter/section/expanded changes
+  useEffect(() => {
+    if (!activeDocId || !activeSectionId) return;
+    saveReaderView(courseId, {
+      docId: activeDocId,
+      chapterId: activeChapterId,
+      sectionId: activeSectionId,
+      expandedChapters,
+      readerScrollTop: readerRef.current?.scrollTop ?? loadSavedReaderView(courseId)?.readerScrollTop ?? 0,
+      tocScrollTop: tocRef.current?.scrollTop ?? loadSavedReaderView(courseId)?.tocScrollTop ?? 0,
+    });
+  }, [courseId, activeDocId, activeChapterId, activeSectionId, expandedChapters]);
+
+  // Save live scroll positions immediately on course switch or unmount (e.g., switching to 刷题 / 视频 / 画图)
+  useEffect(() => {
+    const activeCourse = courseId;
+    return () => {
+      if (scrollSaveTimerRef.current !== null) {
+        window.clearTimeout(scrollSaveTimerRef.current);
+        scrollSaveTimerRef.current = null;
+      }
+      const cur = latestViewRef.current;
+      if (cur.courseId !== activeCourse || !cur.docId || !cur.sectionId) return;
+      saveReaderView(activeCourse, {
+        docId: cur.docId,
+        chapterId: cur.chapterId,
+        sectionId: cur.sectionId,
+        expandedChapters: cur.expandedChapters,
+        readerScrollTop: readerRef.current?.scrollTop ?? 0,
+        tocScrollTop: tocRef.current?.scrollTop ?? 0,
+      });
+    };
+  }, [courseId]);
+
+  // 1. Fetch course JSON once per courseId (cached in memory for instant tab switch!)
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     setError(null);
-    setBundle(null);
     setSearchQuery('');
+    const cached = COURSE_BUNDLE_CACHE.get(courseId);
+    if (cached) {
+      setBundle(cached);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setBundle(null);
     fetch(assetUrl(`/data/course-${courseId}.json`))
       .then((res) => {
         if (!res.ok) throw new Error(`该课程（${courseName}）暂未导入真实文档包`);
@@ -177,6 +282,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       })
       .then((data) => {
         if (cancelled) return;
+        COURSE_BUNDLE_CACHE.set(courseId, data);
         setBundle(data);
         setLoading(false);
       })
@@ -190,9 +296,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     };
   }, [courseId, courseName]);
 
-  // 2. Sync exact jumpTarget OR legacy initialDocId/initialKeyword against loaded bundle
+  // 2. Sync exact jumpTarget OR legacy initialDocId/initialKeyword OR saved reading spot against loaded bundle
   useEffect(() => {
     if (!bundle || bundle.docs.length === 0) return;
+    if (bundle.courseId !== courseId) return;
     const data = bundle;
 
     // Fast-path: Exact Pre-Computed Deep-Link Anchor (docId + chapterId + sectionId + blockIndices)
@@ -207,6 +314,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           const validIndices = (jumpTarget.blockIndices || [])
             .filter((idx) => idx >= 0 && idx < exactSec.blocks.length)
             .sort((a, b) => a - b);
+          pendingRestoreScrollRef.current = null;
           setActiveDocId(exactDoc.id);
           setActiveChapterId(exactCh.id);
           setExpandedChapters({ [exactCh.id]: true });
@@ -226,6 +334,36 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       }
     }
 
+    // If no explicit jump prop was passed, restore the user's last saved reading position for this course!
+    if (!initialDocId && !initialKeyword?.trim()) {
+      const saved = loadSavedReaderView(courseId);
+      if (saved) {
+        const savedDoc = data.docs.find((d) => d.id === saved.docId);
+        const savedCh =
+          savedDoc?.chapters.find((c) => c.id === saved.chapterId) ||
+          savedDoc?.chapters.find((c) => c.sections.some((s) => s.id === saved.sectionId));
+        const savedSec = savedCh?.sections.find((s) => s.id === saved.sectionId) || savedCh?.sections[0];
+        if (savedDoc && savedCh && savedSec) {
+          setActiveDocId(savedDoc.id);
+          setActiveChapterId(savedCh.id);
+          setActiveSectionId(savedSec.id);
+          setExpandedChapters(
+            saved.expandedChapters && Object.keys(saved.expandedChapters).length > 0
+              ? { ...saved.expandedChapters, [savedCh.id]: true }
+              : { [savedCh.id]: true }
+          );
+          setJumpHighlight('');
+          setSpotlight(null);
+          pendingRestoreScrollRef.current = {
+            readerTop: saved.readerScrollTop || 0,
+            tocTop: saved.tocScrollTop || 0,
+          };
+          return;
+        }
+      }
+    }
+
+    pendingRestoreScrollRef.current = null;
     const targetDoc =
       (initialDocId && data.docs.find((d) => d.id === initialDocId)) || data.docs[0];
     if (!targetDoc) return;
@@ -343,6 +481,9 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   );
 
   const handleSelectDoc = (doc: RealDocBundle) => {
+    pendingRestoreScrollRef.current = null;
+    setSpotlight(null);
+    setJumpHighlight('');
     setActiveDocId(doc.id);
     const firstCh = doc.chapters[0];
     if (firstCh) {
@@ -350,7 +491,51 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       setExpandedChapters({ [firstCh.id]: true });
       if (firstCh.sections[0]) setActiveSectionId(firstCh.sections[0].id);
     }
+    if (readerRef.current) readerRef.current.scrollTop = 0;
+    if (tocRef.current) tocRef.current.scrollTop = 0;
     setPendingBox(null);
+  };
+
+  // Restore saved reader & TOC scroll positions after layout settles
+  useEffect(() => {
+    if (loading || !bundle || !pendingRestoreScrollRef.current) return;
+    const { readerTop, tocTop } = pendingRestoreScrollRef.current;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (readerRef.current && readerTop > 0) {
+          readerRef.current.scrollTop = readerTop;
+        }
+        if (tocRef.current && tocTop > 0) {
+          tocRef.current.scrollTop = tocTop;
+        }
+        pendingRestoreScrollRef.current = null;
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [loading, bundle, activeDocId, activeSectionId]);
+
+  const scrollSaveTimerRef = useRef<number | null>(null);
+  const handleContainerScroll = () => {
+    if (pendingRestoreScrollRef.current) return;
+    if (scrollSaveTimerRef.current !== null) {
+      window.clearTimeout(scrollSaveTimerRef.current);
+    }
+    scrollSaveTimerRef.current = window.setTimeout(() => {
+      const cur = latestViewRef.current;
+      if (!cur.docId || !cur.sectionId) return;
+      saveReaderView(cur.courseId, {
+        docId: cur.docId,
+        chapterId: cur.chapterId,
+        sectionId: cur.sectionId,
+        expandedChapters: cur.expandedChapters,
+        readerScrollTop: readerRef.current?.scrollTop ?? 0,
+        tocScrollTop: tocRef.current?.scrollTop ?? 0,
+      });
+    }, 150);
   };
 
   // Full-text search across ALL imported documents in this course (true 全书秒搜)
@@ -965,7 +1150,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               目录（{activeDoc.chapterCount} 章 · {activeDoc.sectionCount} 节）
             </span>
           </div>
-          <div className="overflow-y-auto p-2 space-y-1.5">
+          <div ref={tocRef} onScroll={handleContainerScroll} className="overflow-y-auto p-2 space-y-1.5">
             {activeDoc.chapters.map((ch) => {
               const isOpen = expandedChapters[ch.id] ?? (ch.id === activeChapter?.id);
               return (
@@ -998,8 +1183,10 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                             key={sec.id}
                             type="button"
                             onClick={() => {
+                              pendingRestoreScrollRef.current = null;
                               setActiveChapterId(ch.id);
                               setActiveSectionId(sec.id);
+                              if (readerRef.current) readerRef.current.scrollTop = 0;
                               setPendingBox(null);
                             }}
                             className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-md text-left text-[11.5px] transition cursor-pointer ${
@@ -1117,6 +1304,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               {/* Content Body with Drag Box Overlay */}
               <div
                 ref={readerRef}
+                onScroll={handleContainerScroll}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}

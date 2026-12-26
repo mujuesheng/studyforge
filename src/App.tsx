@@ -401,7 +401,14 @@ export function App() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setSection(tab.id)}
+                  onClick={() => {
+                    if (tab.id === 'materials') {
+                      setGuideJumpTarget(undefined);
+                      setActiveGuideDocId(undefined);
+                      setActiveGuideKeyword(undefined);
+                    }
+                    setSection(tab.id);
+                  }}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-stone-900 !text-white'
@@ -567,6 +574,9 @@ export function App() {
                         // ignore
                       }
                       setReturnContext(null);
+                      setGuideJumpTarget(undefined);
+                      setActiveGuideDocId(undefined);
+                      setActiveGuideKeyword(undefined);
                     }}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-stone-900 hover:bg-stone-100 text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap"
                   >
