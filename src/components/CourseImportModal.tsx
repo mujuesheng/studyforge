@@ -954,9 +954,19 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
               </div>
 
               {/* Prompt Preview */}
-              <pre className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 text-[11.5px] font-mono text-stone-800 whitespace-pre-wrap leading-relaxed max-h-[280px] overflow-y-auto">
-                {activePromptText}
-              </pre>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] text-stone-500">
+                  <span>
+                    已内置「JSON 6 条死命令 + 封闭枚举白名单 + 双模式详解/速通规则 + 无省略合法范例」，弱模型/免费网页 AI 也能照抄不出错。
+                  </span>
+                  <span className="font-mono tabular-nums shrink-0 ml-2">
+                    {activePromptText.length} 字
+                  </span>
+                </div>
+                <pre className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 text-[11.5px] font-mono text-stone-800 whitespace-pre-wrap leading-relaxed max-h-[340px] overflow-y-auto">
+                  {activePromptText}
+                </pre>
+              </div>
 
               {/* Downloads & ZIP Spec Note */}
               <div className="rounded-xl border border-stone-200 bg-white p-3.5 flex flex-col gap-2.5">

@@ -1310,269 +1310,399 @@ export function mergeLocalCourseRecords(
 
 export type AiPromptMode = 'full' | 'quizzes' | 'guides' | 'zip';
 
-export function buildExternalAiPrompt(mode: AiPromptMode): string {
-  if (mode === 'zip') {
-    return `请你作为本地 AI Agent（或具备 Python 执行能力的 AI），把我提供的课程 PDF / 课件 / 真题试卷，严格按照【开放课程包协议 v1.1（study-course-package/v1）】制作并打包成一个可直接拖入复习站的【.zip 课程包】。
+const SHARED_JSON_IRON_RULES = `【一、绝对禁止违反的 6 条 JSON 语法死命令（违反任意一条文件都会解析失败）】
+1. 只输出一个合法的 JSON（可以包在 \`\`\`json ... \`\`\` 里），不要写任何开场白、结束语或题外话。
+2. 严禁在 JSON 内写 // 注释、/* 注释 */、省略号 ... 或「其余题目同理」——每一道题、每一行都必须写全！
+3. 严禁末尾多余逗号（❌ ["A", "B",] → ✅ ["A", "B"]）。
+4. 字符串里严禁直接按回车换行，需要换行必须写 \\n；字符串里如果出现英文双引号，必须写 \\"。
+5. 所有数学公式必须用 $...$（行内）或 $$...$$（独立一行）包起来，而且 JSON 里每个 LaTeX 反斜杠必须双写：
+   • ❌ 错误："stem": "求 \\frac{1}{2} \\times \\sqrt{3}"（单反斜杠会破坏 JSON！）
+   • ✅ 正确："stem": "求 $\\\\frac{1}{2} \\\\times \\\\sqrt{3}$"
+6. 标题类字段（chapter、knowledgePoint、schoolBadge、shortLabel、videos[].title）必须是纯文本，严禁出现 ### 或 **。`;
 
-一、最终 .zip 压缩包目录结构（必须严格一致）
-my-course-v1.zip
-├── manifest.json   # 课程元信息（id、name、shortName、searchPlaceholder、bigTopicCategories）
-├── course.json     # 精讲资料包 { "courseId": "...", "courseName": "...", "docs": [...] }
-├── quizzes.json    # 题库分片 { "courseId": "...", "questionCount": N, "questions": [...] }
-├── videos.json     # 可选：专题视频 { "courseId": "...", "itemCount": M, "items": [...] }
-└── images/         # 题目配图、标准答图与资料配图（png/jpg/webp，JSON 中统一引用 "images/xxx.png"）
+const SHARED_ENUM_WHITELIST = `【二、固定取值白名单（只能从引号里原样照抄，严禁自己发明新名字）】
+• questions[].type（6 选 1）：
+  "单选" | "多选" | "填空" | "判断" | "简答" | "综合大题"
+  （❌ 禁止写 "选择题"、"计算题"、"证明题"、"名词解释"）
+• questions[].sourceTag（5 选 1）：
+  "往年真题专栏" | "官方考纲母题" | "经典教材母题" | "老师作业原题" | "考点模拟练习"
+• questions[].schoolBadge（副标签与自动套卷识别规则）：
+  - 如果是某年期末/期中真题，务必带上年份，例如 "2023-2024 真题 · 第1题" 或 "2024 期末真题 · 第3题"（网站会自动识别年份并开启「按套卷」刷题模式！）
+  - 非真题写 "章节简称 · 题型"，例如 "行列式 · 高频单选"
+• questions[].examMode.kind（2 选 1）：
+  - 单选 / 多选 / 填空 / 判断 必须填 "objective"
+  - 综合大题 / 简答 必须填 "big"
+• questions[].formulaGuide.variables[].source（3 选 1）：
+  - "given"（题干里明明白白给出来的数）
+  - "derived"（从题干条件换算/推一步得到的数）
+  - "constant"（课本固定常量/定理/默认规则）
+• guides[].chapters[].sections[].blocks[].type（5 选 1）：
+  "callout"（重点提示框） | "h3"（小标题） | "p"（正文段） | "table"（表格） | "img"（配图）`;
 
-二、标准执行流程（推荐搭配随站下载的 course_pack_helper.py 脚本）
-1. 整页转图与目检：对 PDF 试卷/含公式页面，先用 PyMuPDF 转为 200 DPI 高清 PNG，避免直接抽文本导致公式乱码：
-   python course_pack_helper.py render-pdf exam.pdf --out ./pages --dpi 200
-2. 安全裁图（严禁切字/截断坐标轴）：对需要配图的题目/答图，用安全裁图命令自动外扩 18px 纯白留白并做 2px 边缘深色像素检测（若报 [WARN] 必须扩大裁切框重裁，直到 [PASS]）：
-   python course_pack_helper.py crop-safe ./pages/page_01.png --box x1,y1,x2,y2 --out ./pack/images/fig-01.png --pad 18
-3. 编写四个 JSON 文件：
-   • manifest.json：
-     {
-       "protocol": "study-course-package/v1",
-       "id": "英文短id如linear-algebra",
-       "name": "课程全称",
-       "shortName": "2到5字简称",
-       "searchPlaceholder": "高频词1 / 高频词2 / 高频词3"
-     }
-   • quizzes.json（每题必须包含「详解版 + 速通版」双模式字段；带图题用 "stemImages": [{"src": "images/fig-01.png", "caption": "图注"}]）：
-     - 客观题（单选/多选/填空/判断）：必填 chapter、knowledgePoint、type、sourceTag、schoolBadge（真题请带年份如 "2023-2024 真题 · 第1题" 自动启用按套卷视图）、stem、options、correctAnswer、analysis，以及 examMode { kind:"objective", shortAnswer, oneLineReason, optionReasons:[{letter,isCorrect,reason}], quickTrick, watchout }；
-     - 综合大题/简答：除上述基础字段外，强烈要求提供 formulaGuide { why, formula, variables:[{symbol, value, source:"given|derived|constant", meaning}] } 与 examMode { kind:"big", shortAnswer, oneLineReason, triggers:[...], steps:[...], template, watchout }；
-     - 若省略 bigTopicCategories，网站导入时会自动按章节将综合大题聚类成压轴专项。
-   • course.json：docs[].chapters[].sections[].blocks[]，blocks[].type 仅限 "callout" / "h3" / "p" / "table" / "img"（配图写 "src": "images/fig-01.png"）。
-   • videos.json：items[]，每项含 chapter、tag、title、keywords[]、bilibiliQuery、douyinQuery、tip。
-4. 验算、校验与一键打包 .zip：
-   • 所有计算题请用 Python/SymPy 独立验算，确保唯一正确选项与解析零矛盾；
-   • 运行脚本做全量校验并打包（0 错误才打包）：
-     python course_pack_helper.py validate ./pack
-     python course_pack_helper.py pack-zip ./pack --out ./my-course-v1.zip
-   （若未下载辅助脚本，也可直接用 Python 标准库 zipfile 按上述目录结构打包，并确保每张引用的 images/*.png 真实存在于压缩包内、所有 $ 公式定界符成对闭合、JSON 反斜杠正确转义。）
+const SHARED_DUAL_MODE_RULES = `【三、每道题必须同时写好「详解版」和「速通版」两种答案（缺一不可）】
+1. 客观题（单选 / 多选 / 填空 / 判断）：
+   • 单选/多选的 options 必须带大写字母和点，例如 ["A. $8$", "B. $16$", "C. $32$", "D. $64$"]。
+   • 单选题 correctAnswer 必须和 options 里正确那一项【一字不差完全相同】（如 "C. $32$"），同时 examMode.shortAnswer 只填字母 "C"！
+   • 填空题 correctAnswer 和 examMode.shortAnswer 都填最简最终结果（如 "$54$"）。
+   • 「详解版」写在 analysis：面向零基础同学，一步步写清公式来源、代入数字、化简过程，不许跳步。
+   • 「速通版」写在 examMode：
+     - oneLineReason：1 句话直接点破为什么选这个答案（严禁照抄整段 analysis）。
+     - optionReasons（单选/多选必填）：必须把 A/B/C/D【全部选项逐个列出】，每项写明 letter、isCorrect（true/false）、reason（错项必须说清具体错在哪！）。
+     - quickTrick：考场 5 秒秒杀口诀或速算技巧。
+     - watchout：最容易踩的审题坑或符号坑。
+2. 综合大题 / 简答：
+   • 「详解版」= analysis（零跳步完整解答，分「第一步 / 第二步 / 第三步…」写清）+ formulaGuide（凡计算题/推导题必填：why 解释为什么看到题干就选这个公式；formula 写核心主公式；variables 把公式里每个符号的数值、source 来源标签和中文含义逐一列出来）。
+   • 「速通版」= examMode（kind 为 "big"）：
+     - shortAnswer：只写最终结论/数值结果。
+     - oneLineReason：1 句话高度概括破题主线。
+     - triggers：数组，列 2~4 个「考场一眼认出本题型的关键词」。
+     - steps：数组，列 3~5 条「采分步骤骨架」。
+     - template：1 段「考场可直接照抄的精简答题模板」。
+     - watchout：阅卷最容易扣分的红线（漏写条件、正负号、单位等）。
+3. 严禁瞎编答案：每道计算题输出前，必须先把答案代回原题或反向求导/验算一遍，确保单选题只有唯一 1 个正确选项，且题干、选项、correctAnswer、analysis、examMode 五处完全一致！`;
 
-下面是我本地的原始课程资料 / 真题 PDF 路径与要求：`;
-  }
-
-  if (mode === 'quizzes') {
-    return `请把我发给你的资料/真题整理成可直接导入复习站的【开放课程包协议 v1.1】纯 JSON（只输出合法 JSON，不要多余解释）。
-
-关键要求（必须生成「详解版 + 速通版」双模式完整答案）：
-1. 顶层结构：
-{
-  "protocol": "study-course-package/v1",
-  "course": { "id": "英文短id如linear-algebra", "name": "课程全称", "shortName": "2到5字简称" },
-  "questions": [
-    {
-      "id": "la-ch01-01",
-      "chapter": "第1章 章节名",
-      "knowledgePoint": "简短考点名（不含#或**）",
+const CONCRETE_QUESTION_EXAMPLES = `{
+      "id": "la-ch01-mcq-01",
+      "chapter": "第1章 行列式与矩阵运算",
+      "knowledgePoint": "数乘与伴随矩阵行列式",
       "type": "单选",
-      "sourceTag": "往年真题专栏 | 官方考纲母题 | 经典教材母题 | 老师作业原题 | 考点模拟练习",
-      "schoolBadge": "若是真题请带年份如 2023-2024 真题 · 第1题，系统会自动开启按套卷视图",
-      "stem": "题干（数学公式统一用 $...$ 或 $$...$$，JSON中反斜杠必须双写如 \\\\frac{1}{2}）",
-      "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
-      "correctAnswer": "与选项完全一致的正确答案文本",
-      "analysis": "【详解版】零跳步保姆级推导，说清每一步为什么这样算",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2023-2024 真题 · 第1题",
+      "stem": "设 $A$ 为 $3$ 阶方阵，且 $|A| = 2$，则 $|2A^*| = $（ ）。",
+      "options": ["A. $8$", "B. $16$", "C. $32$", "D. $64$"],
+      "correctAnswer": "C. $32$",
+      "analysis": "正确答案：C。第一步：回忆数乘行列式性质，对 $n$ 阶方阵有 $|kA| = k^n |A|$，本题 $n=3, k=2$，故 $|2A^*| = 2^3 |A^*| = 8|A^*|$。第二步：回忆伴随矩阵行列式公式 $|A^*| = |A|^{n-1} = |A|^2$。第三步：代入 $|A|=2$ 得 $8 \\\\times 2^2 = 32$。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "A/B/C/D（填空填最终值）",
-        "oneLineReason": "【速通版】一句话秒杀理由",
+        "shortAnswer": "C",
+        "oneLineReason": "$|2A^*| = 2^3 |A|^{3-1} = 8 \\\\times 4 = 32$。",
         "optionReasons": [
-          { "letter": "A", "isCorrect": false, "reason": "为什么错" },
-          { "letter": "B", "isCorrect": true, "reason": "为什么对" },
-          { "letter": "C", "isCorrect": false, "reason": "为什么错" },
-          { "letter": "D", "isCorrect": false, "reason": "为什么错" }
+          { "letter": "A", "isCorrect": false, "reason": "把常数 $2$ 直接提到外面写成 $2|A|^2=8$，漏了 $3$ 阶方阵要提 $2^3$。" },
+          { "letter": "B", "isCorrect": false, "reason": "错把 $|A^*|$ 当成 $|A|$，算成 $8 \\\\times 2 = 16$。" },
+          { "letter": "C", "isCorrect": true, "reason": "$2^3 |A|^{3-1} = 8 \\\\times 4 = 32$，完全正确。" },
+          { "letter": "D", "isCorrect": false, "reason": "把 $|A^*|$ 错记成 $|A|^3 = 8$，算成 $8 \\\\times 8 = 64$。" }
         ],
-        "quickTrick": "考场速解口诀/秒杀技巧",
-        "watchout": "高频易错坑点"
+        "quickTrick": "看到 $|kA^*|$ 先提 $k^n$，再把 $|A^*|$ 换成 $|A|^{n-1}$。",
+        "watchout": "第一秒先圈出矩阵阶数 $n$，千万别把 $k^n$ 写成 $k$！"
+      }
+    },
+    {
+      "id": "la-ch02-fill-01",
+      "chapter": "第2章 特征值与相似对角化",
+      "knowledgePoint": "矩阵多项式特征值与行列式",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2023-2024 真题 · 第7题",
+      "stem": "已知 $3$ 阶矩阵 $A$ 的特征值为 $1, 2, -1$，则矩阵 $B = A^2 + 2E$ 的行列式 $|B| = $ ______。",
+      "correctAnswer": "$54$",
+      "analysis": "第一步：由特征值多项式映射定理，若 $A$ 的特征值为 $\\\\lambda$，则 $f(A)=A^2+2E$ 的特征值为 $f(\\\\lambda)=\\\\lambda^2+2$。第二步：分别代入 $\\\\lambda=1, 2, -1$，得到 $B$ 的三个特征值为 $1^2+2=3$、$2^2+2=6$、$(-1)^2+2=3$。第三步：方阵行列式等于全部特征值之积，故 $|B| = 3 \\\\times 6 \\\\times 3 = 54$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$54$",
+        "oneLineReason": "特征值映射为 $3, 6, 3$，乘积即行列式 $3 \\\\times 6 \\\\times 3 = 54$。",
+        "quickTrick": "见到 $|f(A)|$ 绝不硬算矩阵，直接把特征值代进 $f(\\\\lambda)$ 再连乘。",
+        "watchout": "常数项 $2E$ 映射为 $+2$，绝不是 $+2\\\\lambda$！"
       }
     },
     {
       "id": "la-ch02-big-01",
-      "chapter": "第2章 章节名",
-      "knowledgePoint": "压轴大题考点名",
+      "chapter": "第2章 特征值与相似对角化",
+      "knowledgePoint": "实对称矩阵正交相似对角化",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2023-2024 真题 · 第15题",
-      "stem": "大题题干",
-      "correctAnswer": "最终标准答案",
-      "analysis": "【详解版】零跳步完整解答过程",
+      "stem": "已知实对称矩阵 $A = \\\\begin{pmatrix} 2 & 1 \\\\\\\\ 1 & 2 \\\\end{pmatrix}$，求正交矩阵 $Q$，使 $Q^T A Q = \\\\Lambda$ 为对角矩阵。",
+      "correctAnswer": "$\\\\Lambda = \\\\operatorname{diag}(3, 1)$，$Q = \\\\frac{1}{\\\\sqrt{2}}\\\\begin{pmatrix} 1 & 1 \\\\\\\\ 1 & -1 \\\\end{pmatrix}$",
+      "analysis": "第一步（求特征值）：计算 $|\\\\lambda E - A| = (\\\\lambda - 2)^2 - 1 = (\\\\lambda - 3)(\\\\lambda - 1) = 0$，得 $\\\\lambda_1 = 3, \\\\lambda_2 = 1$。\\n第二步（求特征向量）：\\n• 当 $\\\\lambda_1 = 3$ 时，解 $(3E - A)x = 0$ 得基础解系 $\\\\alpha_1 = (1, 1)^T$；\\n• 当 $\\\\lambda_2 = 1$ 时，解 $(E - A)x = 0$ 得基础解系 $\\\\alpha_2 = (1, -1)^T$。\\n第三步（正交化与单位化）：因为 $\\\\lambda_1 \\\\neq \\\\lambda_2$ 且 $A$ 为实对称矩阵，$\\\\alpha_1^T \\\\alpha_2 = 0$ 已正交，直接各自除以模长 $\\\\sqrt{2}$ 得 $q_1 = \\\\frac{1}{\\\\sqrt{2}}(1, 1)^T$，$q_2 = \\\\frac{1}{\\\\sqrt{2}}(1, -1)^T$。\\n第四步（拼阵写结论）：令 $Q = (q_1, q_2) = \\\\frac{1}{\\\\sqrt{2}}\\\\begin{pmatrix} 1 & 1 \\\\\\\\ 1 & -1 \\\\end{pmatrix}$，则 $Q^T A Q = \\\\operatorname{diag}(3, 1)$。",
       "formulaGuide": {
-        "why": "为什么选这个公式/方法（点明题干触发词）",
-        "formula": "$$核心主公式$$",
+        "why": "题干给出实对称矩阵 $A$ 并要求正交阵 $Q$ 使 $Q^T A Q = \\\\Lambda$，固定套用实对称矩阵正交相似对角化四步法。",
+        "formula": "$$|\\\\lambda E - A| = 0 \\\\implies (\\\\lambda_i E - A)x = 0 \\\\implies q_i = \\\\frac{\\\\alpha_i}{\\\\|\\\\alpha_i\\\\|}$$",
         "variables": [
-          { "symbol": "$A$", "value": "具体数值", "source": "given", "meaning": "题干明给条件说明" },
-          { "symbol": "$\\lambda$", "value": "由特征方程算出", "source": "derived", "meaning": "一步换算说明" },
-          { "symbol": "$n$", "value": "3", "source": "constant", "meaning": "隐藏常量/阶数" }
+          { "symbol": "$A$", "value": "$\\\\begin{pmatrix}2&1\\\\\\\\1&2\\\\end{pmatrix}$", "source": "given", "meaning": "题干明给的 2 阶实对称矩阵" },
+          { "symbol": "$\\\\lambda_1, \\\\lambda_2$", "value": "$3,\\\\ 1$", "source": "derived", "meaning": "解特征方程 $(\\\\lambda-2)^2-1=0$ 一步求得" },
+          { "symbol": "$q_1 \\\\perp q_2$", "value": "天然正交", "source": "constant", "meaning": "实对称矩阵不同特征值对应的特征向量必正交，无需施密特正交化" }
         ]
       },
       "examMode": {
         "kind": "big",
-        "shortAnswer": "最终核心结论",
-        "oneLineReason": "一句话破题思路",
-        "triggers": ["题干识别信号1", "题干识别信号2"],
-        "steps": ["步骤1：写公式定参数", "步骤2：代入化简", "步骤3：验算写结论"],
-        "template": "考场可直接照抄的精简答题模板",
-        "watchout": "阅卷扣分红线/最容易漏写的条件"
+        "shortAnswer": "$\\\\Lambda = \\\\operatorname{diag}(3, 1)$，$Q = \\\\frac{1}{\\\\sqrt{2}}\\\\begin{pmatrix} 1 & 1 \\\\\\\\ 1 & -1 \\\\end{pmatrix}$",
+        "oneLineReason": "先求特征值 3、1 → 求基础解系 → 各自单位化按列拼成 Q。",
+        "triggers": ["实对称矩阵", "求正交矩阵 Q", "Q^T A Q = 对角矩阵"],
+        "steps": [
+          "算 $|\\\\lambda E - A| = 0$ 得特征值 $\\\\lambda_1=3, \\\\lambda_2=1$",
+          "分别解齐次方程 $(\\\\lambda_i E - A)x = 0$ 得基础解系 $(1,1)^T$ 与 $(1,-1)^T$",
+          "检查正交性（重根需施密特正交化），各自除以模长 $\\\\sqrt{2}$ 单位化",
+          "按与 $\\\\Lambda$ 相同顺序逐列拼成 $Q$"
+        ],
+        "template": "① 解 $|\\\\lambda E-A|=0$ 得 $\\\\lambda_i$；② 解 $(\\\\lambda_i E-A)x=0$ 得基础解系；③ 重根正交化后全部单位化；④ 按对应列顺序写出 $Q$ 与 $\\\\Lambda$。",
+        "watchout": "$Q$ 的列顺序必须与对角阵 $\\\\Lambda$ 中特征值的顺序一一对应，且别忘除以模长单位化！"
       }
-    }
-  ]
-}
-2. 公式与转义铁律：行内用 $...$，独立公式用 $$...$$，JSON 字符串中反斜杠务必双写（\\\\frac、\\\\sum、\\\\int、\\\\times）；
-3. 每道计算题务必代入验算，确保唯一正确答案与解析零矛盾；
-4. 配图说明：若题目含图，在对应题加 "stemImages": [{"src": "images/fig1.png", "caption": "图注"}]；纯文字导入后亦可在网站内直接用「裁切配图」框选原卷截图绑定；
-5. 若题量太大可分批生成（保持相同 course.id），导入时选「合并追加」自动归类。
+    }`;
 
-下面是我提供的原始资料/真题：`;
-  }
-
-  if (mode === 'guides') {
-    return `请把我发给你的笔记/课件整理成可直接导入复习站的【开放课程包协议 v1.1】精讲资料 JSON（只输出合法 JSON，不要多余解释）。
-
-硬性要求：
-1. 顶层结构：
-{
-  "protocol": "study-course-package/v1",
-  "course": { "id": "英文短id如linear-algebra", "name": "课程全称", "shortName": "2到5字简称" },
-  "guides": [
-    {
-      "id": "doc-core",
+const CONCRETE_GUIDE_EXAMPLE = `{
+      "id": "la-guide-core",
       "shortLabel": "★ 核心公式与压轴题型速查",
       "role": "核心专题",
-      "note": "一句话说明本资料覆盖范围",
+      "note": "覆盖行列式、矩阵与特征值高频考法，可直接对照做题。",
       "chapters": [
         {
           "id": "ch1",
-          "title": "第1章 章节标题",
+          "title": "第1章 行列式与伴随矩阵",
           "sections": [
             {
               "id": "ch1-s1",
-              "title": "1.1 小节标题",
+              "title": "1.1 数乘、伴随与逆矩阵核心公式",
               "blocks": [
-                { "type": "callout", "title": "考场识别信号与破题步骤", "text": "要点1\\n要点2" },
-                { "type": "h3", "text": "核心公式对照表" },
-                { "type": "table", "rows": [["项目", "核心公式", "易错红线"], ["示例", "$|kA|=k^n|A|$", "别漏n次方"]] },
-                { "type": "p", "text": "正文讲解，支持行内公式 $...$ 与块级公式 $$...$$。" }
+                {
+                  "type": "callout",
+                  "title": "考场识别信号与破题口诀",
+                  "text": "只要题干出现 $|kA|$、$|A^*|$ 或 $(A^*)^{-1}$，第一步必须圈出矩阵阶数 $n$！\\n• 数乘行列式提 $k^n$，绝不是提 $k$；\\n• 伴随矩阵行列式是 $|A|^{n-1}$，绝不是 $|A|^n$。"
+                },
+                { "type": "h3", "text": "必背公式对照表" },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["运算类型", "核心公式", "高频扣分坑"],
+                    ["数乘行列式", "$|kA| = k^n |A|$", "漏掉阶数 $n$ 次方"],
+                    ["伴随行列式", "$|A^*| = |A|^{n-1}$", "错记成 $|A|^n$"],
+                    ["伴随与逆阵", "$A^{-1} = \\\\frac{1}{|A|}A^*$", "前提 $|A| \\\\neq 0$"]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "若 $A$ 为 $n$ 阶可逆矩阵，直接记住母公式 $AA^* = A^*A = |A|E$，其余变形都可在 5 秒内推出来。"
+                }
               ]
             }
           ]
         }
       ]
+    }`;
+
+export function buildExternalAiPrompt(mode: AiPromptMode): string {
+  if (mode === 'zip') {
+    return `你是一个本地 AI 助手（具备读写文件与运行 Python 的能力）。请把用户提供给你的课件、笔记或真题 PDF，严格按下面的【六步傻瓜式 SOP】制作并打包成一个可直接拖入复习站的【标准 .zip 课程包（study-course-package/v1）】。
+
+⚠️ 请严格逐步执行，不要跳步、不要猜公式、不要省略题目、不要自创字段名！
+
+============================================================
+第一步：准备目录结构（最终压缩包内必须严格长这样）
+============================================================
+先建立工作目录 ./pack/ 和 ./pack/images/，最终打包的 my-course-v1.zip 内部结构必须为：
+my-course-v1.zip
+├── manifest.json   （必填：课程元信息）
+├── course.json     （有资料时必填：精讲资料包）
+├── quizzes.json    （有题目时必填：完整题库）
+├── videos.json     （可选：B站/抖音单考点搜索清单）
+└── images/         （有配图时必填：所有配图 PNG，JSON 中统一写 "images/文件名.png"）
+
+============================================================
+第二步：PDF 转图与肉眼读题（严禁直接抽纯文本读公式！）
+============================================================
+PDF 里的数学公式/扫描件直接抽文字一定会丢负号、丢分数线、丢上下标！
+请先用随站下载的 course_pack_helper.py（或 PyMuPDF fitz）把 PDF 逐页渲染成 200 DPI 高清 PNG，然后逐页看图录题：
+  python course_pack_helper.py render-pdf 你的试卷.pdf --out ./pages --dpi 200
+
+============================================================
+第三步：精准裁图 + 自动白边 + 2px 防切字检测
+============================================================
+遇到题目配图（受力图、电路图、网络拓扑图、几何区域图、表格图、标准答图）：
+1. 用安全裁图命令裁剪到 ./pack/images/（会自动外扩 18px 纯白留白，并检测原始 2px 边缘有没有切到文字或线条）：
+   python course_pack_helper.py crop-safe ./pages/page_01.png --box x1,y1,x2,y2 --out ./pack/images/fig-01.png --pad 18
+2. 如果命令行输出 [WARN] Raw 2px edge ink detected...，说明裁切框太紧切到边缘了！必须扩大 --box 重新裁剪，直到输出 [PASS]，并亲自打开图片肉眼确认无切字、无截断坐标轴！
+3. 在 quizzes.json 对应题目里用相对路径绑定：
+   "stemImages": [{ "src": "images/fig-01.png", "caption": "图注说明" }]
+   答图写在 "answerImages": [{ "src": "images/ans-01.png", "caption": "标准答图" }]
+   资料插图在 course.json 的 blocks 里加 { "type": "img", "src": "images/fig-01.png" }
+
+============================================================
+第四步：独立验算 + 按固定模板写出 4 个 JSON 文件
+============================================================
+⚠️ 凡是计算题/推导题，必须写一段 Python/SymPy 脚本独立验算每一道题，禁止心算瞎编！
+
+${SHARED_JSON_IRON_RULES}
+
+${SHARED_ENUM_WHITELIST}
+
+${SHARED_DUAL_MODE_RULES}
+
+下面是 4 个文件的【完整合法示范】（直接照着这个结构生成，不要自己发明字段）：
+
+1) ./pack/manifest.json 示范：
+{
+  "protocol": "study-course-package/v1",
+  "id": "linear-algebra",
+  "name": "线性代数",
+  "shortName": "线代",
+  "searchPlaceholder": "行列式 / 矩阵秩 / 特征值 / 二次型"
+}
+（注：course.id 只能用小写英文/数字/连字符；bigTopicCategories 可不写，导入时会自动按章节聚类综合大题。）
+
+2) ./pack/quizzes.json 示范（完整包含单选、填空、综合大题双模式写法）：
+{
+  "courseId": "linear-algebra",
+  "questionCount": 3,
+  "questions": [
+    ${CONCRETE_QUESTION_EXAMPLES}
+  ]
+}
+（注：如果某题有配图，在对应题对象里加上 "stemImages": [{ "src": "images/fig-01.png", "caption": "图注" }] 即可。）
+
+3) ./pack/course.json 示范（严禁写“本章共收录X题”这类废话，直接给干货与表格）：
+{
+  "courseId": "linear-algebra",
+  "courseName": "线性代数",
+  "docs": [
+    ${CONCRETE_GUIDE_EXAMPLE}
+  ]
+}
+
+4) ./pack/videos.json 示范（可选）：
+{
+  "courseId": "linear-algebra",
+  "itemCount": 1,
+  "items": [
+    {
+      "chapter": "第1章 行列式与矩阵运算",
+      "tag": "专题 01",
+      "title": "行列式性质、伴随矩阵与逆矩阵必考题型",
+      "keywords": ["伴随矩阵", "|kA|=k^n|A|", "初等变换求逆"],
+      "bilibiliQuery": "宋浩 线性代数 伴随矩阵 行列式 经典例题",
+      "douyinQuery": "线性代数 伴随矩阵 公式 题型",
+      "tip": "记住 AA*=|A|E 这一条母公式，其余伴随性质都能 5 秒推出来。"
     }
   ]
 }
-2. blocks[].type 仅限 "callout" / "h3" / "p" / "table" / "img"。
-3. 严禁写废话开场白；所有公式用 $...$ 包裹，JSON 中反斜杠双写（如 \\\\frac）。
 
-下面是我提供的课件/笔记内容：`;
+============================================================
+第五步：自动化体检（必须 0 错误才能打包！）
+============================================================
+运行校验命令，检查 JSON 语法、双模式字段完整度、未闭合 $ 符号、被吞控制字符、以及 images/ 缺图：
+  python course_pack_helper.py validate ./pack
+只要有任何 [ERR]，必须全部修复并重新运行直到输出 PASSED: 0 errors！
+
+============================================================
+第六步：一键打包 .zip 并交付路径
+============================================================
+  python course_pack_helper.py pack-zip ./pack --out ./linear-algebra-v1.zip
+（如果用户没提供 course_pack_helper.py，可直接用 Python 标准库 zipfile 把上述 4 个 JSON 和 images/* 按原相对路径打进 .zip，同样要写脚本自检：JSON 可解析、无未闭合 $、每张引用图片真实存在于 images/ 目录。）
+
+打包完成后，请把最终 .zip 文件的完整路径告诉我，我直接拖进复习站就能一键导入！
+
+下面是我本地的原始课程资料 / 真题 PDF 路径与具体要求：`;
   }
 
-  return `请把我发给你的课件、笔记或真题整理为【开放课程包协议 v1.1（study-course-package/v1）】标准 JSON，方便我直接一键导入复习站并自动按章节、题型、套卷、压轴大题分类（只输出合法 JSON，不要多余废话）。
+  if (mode === 'quizzes') {
+    return `请你把我提供的题目 / 真题 / 习题资料，严格整理成可直接导入复习站的【开放课程包协议 v1.1】纯 JSON 文件。
 
-完整 JSON 结构模板（必须按规范生成「详解版 + 速通版」双模式答案）：
+⚠️ 请逐条照做，不要自己发挥、不要省略题目、不要改变字段名！
+
+${SHARED_JSON_IRON_RULES}
+
+${SHARED_ENUM_WHITELIST}
+
+${SHARED_DUAL_MODE_RULES}
+
+【四、长卷防截断规则（非常重要！）】
+• 如果我发给你的题目超过 15 道，请不要试图一次塞完导致输出到一半被截断！
+• 请每次只输出 10~15 道题，但务必保证每一次输出都是【从 { 到 } 完整闭合的合法 JSON】，且保持完全相同的 "course.id"；我每拿到一批就导入网站并选「合并追加」，最后会自动拼成一套完整题库！
+• 如果某题需要配图（例如受力图、电路图、函数图），请先照常把文字题转出来，并在 analysis 开头注明「本题含原卷配图」，我导入后直接用网站自带的「裁切配图」功能框选截图即可。
+
+【五、100% 合法完整示例（严格照此结构生成，包含单选 + 填空 + 综合大题）】
 {
   "protocol": "study-course-package/v1",
   "course": {
-    "id": "英文短id如linear-algebra",
-    "name": "课程全称（如：线性代数）",
-    "shortName": "2到5字简称（如：线代）",
-    "searchPlaceholder": "高频词1 / 高频词2 / 高频词3"
+    "id": "linear-algebra",
+    "name": "线性代数",
+    "shortName": "线代",
+    "searchPlaceholder": "行列式 / 矩阵秩 / 特征值 / 二次型"
+  },
+  "questions": [
+    ${CONCRETE_QUESTION_EXAMPLES}
+  ]
+}
+
+请严格按以上全部规则处理下面我提供的原始题目/真题（只输出合法 JSON）：`;
+  }
+
+  if (mode === 'guides') {
+    return `请你把我提供的课件 / 笔记 / 复习提纲，严格整理成可直接导入复习站的【开放课程包协议 v1.1】精讲资料纯 JSON。
+
+⚠️ 请逐条照做，不要写废话开场白（例如“本章共收录…”），直接提炼考场能用的公式、步骤、表格与避坑点！
+
+${SHARED_JSON_IRON_RULES}
+
+【二、结构与块类型白名单（严禁自创字段名）】
+• 结构固定为：guides[]（文档列表） → chapters[]（章） → sections[]（节） → blocks[]（内容块）。
+• blocks[].type 只能精确选以下 5 种之一：
+  1. "callout"：重点/口诀/识别信号提示框，必须同时写 "title" 和 "text"
+  2. "h3"：小节内子标题，写 "text"（纯文本，不要带 ###）
+  3. "table"：对比表/公式表，写 "rows"（二维字符串数组，第 1 行为表头）
+  4. "p"：正文讲解段，写 "text"（支持 \\n 换行与 $...$ / $$...$$ 公式）
+  5. "img"：配图块，写 "src": "images/xxx.png"（纯文字资料可不用）
+• 如果内容很长，可以按章节分批输出（保持相同的 "course.id" 但不同的 "guides[].id"），我在网站导入时选「合并追加」即可自动合并。
+
+【三、100% 合法完整示例（严格照此结构生成）】
+{
+  "protocol": "study-course-package/v1",
+  "course": {
+    "id": "linear-algebra",
+    "name": "线性代数",
+    "shortName": "线代",
+    "searchPlaceholder": "行列式 / 矩阵秩 / 特征值 / 二次型"
   },
   "guides": [
-    {
-      "id": "guide-1",
-      "shortLabel": "★ 核心公式与高频题型通关",
-      "role": "核心专题",
-      "chapters": [
-        {
-          "id": "ch1",
-          "title": "第1章 章节名",
-          "sections": [
-            {
-              "id": "ch1-s1",
-              "title": "1.1 小节名",
-              "blocks": [
-                { "type": "callout", "title": "考场秒杀套路", "text": "核心步骤与避坑点" },
-                { "type": "table", "rows": [["考点", "核心公式", "注意"], ["示例", "$A^{-1}=\\\\frac{1}{|A|}A^*$", "需 $|A|\\\\neq 0$"]] },
-                { "type": "p", "text": "精炼解析，数学公式用 $...$ 包裹。" }
-              ]
-            }
-          ]
-        }
-      ]
-    }
+    ${CONCRETE_GUIDE_EXAMPLE}
+  ]
+}
+
+请严格按以上全部规则整理下面我提供的课件/笔记内容（只输出合法 JSON）：`;
+  }
+
+  return `请你把我提供的课件、笔记或真题，严格整理成可直接一键导入复习站的【开放课程包协议 v1.1（study-course-package/v1）】纯 JSON。
+
+⚠️ 请严格逐条照做，不要省略任何一道题、不要自创字段名、不要输出 JSON 以外的多余解释！
+
+${SHARED_JSON_IRON_RULES}
+
+${SHARED_ENUM_WHITELIST}
+
+${SHARED_DUAL_MODE_RULES}
+
+【四、模块选填与防截断提醒】
+• 顶层包含 course（必填）、guides（精讲资料）、questions（题库）、videos（B站/抖音单考点视频搜索词，可选）。
+• guides 和 questions 至少保留其中一项；如果内容太多怕一次输出被截断，可以分批生成（保持完全相同的 "course.id"，每批都是完整闭合的合法 JSON），我在网站导入时选「合并追加」即可自动汇总并分类！
+• 综合大题无需手写 bigTopicCategories，系统导入时会自动按章节聚类成压轴大题专项。
+
+【五、100% 合法完整示例（严格照此结构生成，包含资料 + 单选 + 填空 + 综合大题 + 视频）】
+{
+  "protocol": "study-course-package/v1",
+  "course": {
+    "id": "linear-algebra",
+    "name": "线性代数",
+    "shortName": "线代",
+    "searchPlaceholder": "行列式 / 矩阵秩 / 特征值 / 二次型"
+  },
+  "guides": [
+    ${CONCRETE_GUIDE_EXAMPLE}
   ],
   "questions": [
-    {
-      "id": "q-01",
-      "chapter": "第1章 章节名",
-      "knowledgePoint": "考点名（纯文本不含#或**）",
-      "type": "单选",
-      "sourceTag": "往年真题专栏 | 官方考纲母题 | 经典教材母题 | 老师作业原题 | 考点模拟练习",
-      "schoolBadge": "真题请带年份如 2023-2024 真题 · 第1题（自动归入按套卷分类）",
-      "stem": "题干",
-      "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
-      "correctAnswer": "与选项完全一致的标准答案",
-      "analysis": "【详解版】零跳步详细推导",
-      "examMode": {
-        "kind": "objective",
-        "shortAnswer": "A/B/C/D（填空填最终结果）",
-        "oneLineReason": "【速通版】一句话结论",
-        "optionReasons": [
-          { "letter": "A", "isCorrect": true, "reason": "判定理由" },
-          { "letter": "B", "isCorrect": false, "reason": "错因" }
-        ],
-        "quickTrick": "考场速解口诀",
-        "watchout": "避坑提醒"
-      }
-    },
-    {
-      "id": "q-big-01",
-      "chapter": "第1章 章节名",
-      "knowledgePoint": "压轴大题考点名",
-      "type": "综合大题",
-      "sourceTag": "往年真题专栏",
-      "schoolBadge": "2023-2024 真题 · 第15题",
-      "stem": "大题题干",
-      "correctAnswer": "标准答案",
-      "analysis": "【详解版】零跳步完整解答",
-      "formulaGuide": {
-        "why": "为什么选这个公式/解法",
-        "formula": "$$核心公式$$",
-        "variables": [
-          { "symbol": "$x$", "value": "数值", "source": "given | derived | constant", "meaning": "含义与来源" }
-        ]
-      },
-      "examMode": {
-        "kind": "big",
-        "shortAnswer": "最终核心结论",
-        "oneLineReason": "一句话思路",
-        "triggers": ["识别信号1", "识别信号2"],
-        "steps": ["步骤1", "步骤2", "步骤3"],
-        "template": "考场精简模板",
-        "watchout": "阅卷易丢分红线"
-      }
-    }
+    ${CONCRETE_QUESTION_EXAMPLES}
   ],
   "videos": [
     {
-      "chapter": "第1章 章节名",
+      "chapter": "第1章 行列式与矩阵运算",
       "tag": "专题 01",
-      "title": "单考点视频标题",
-      "keywords": ["关键词1", "关键词2"],
-      "bilibiliQuery": "B站精准搜索词",
-      "douyinQuery": "抖音精准搜索词",
-      "tip": "一句话听课重点"
+      "title": "行列式性质、伴随矩阵与逆矩阵必考题型",
+      "keywords": ["伴随矩阵", "|kA|=k^n|A|", "初等变换求逆"],
+      "bilibiliQuery": "宋浩 线性代数 伴随矩阵 行列式 经典例题",
+      "douyinQuery": "线性代数 伴随矩阵 公式 题型",
+      "tip": "牢记 AA*=|A|E 这一条母公式，其余伴随性质都能 5 秒推出来。"
     }
   ]
 }
 
-注意红线：
-1. JSON 字符串中所有 LaTeX 反斜杠必须双写（如 "\\\\frac{1}{2}"、"\\\\det(A)"），数学公式用 $...$ / $$...$$；
-2. 客观题必须尽量提供 optionReasons（逐项 ✓/✗）与 quickTrick；综合大题必须尽量提供 formulaGuide（取数溯源卡）与 triggers/steps/template；
-3. 综合大题无需手写 bigTopicCategories，系统导入时会自动按章节聚类成压轴大题专项；
-4. 所有计算题请先自行逐步验算再输出；若需配图，可由本地 Agent 运行配套脚本裁图打 .zip，或导入后在网站内直接框选原卷截图绑定。
-
-下面是我提供的课程资料与题目：`;
+请严格按以上全部规则整理下面我提供的课程资料与题目（只输出合法 JSON）：`;
 }
 
 export const SAMPLE_COURSE_PACKAGE_JSON = JSON.stringify(
