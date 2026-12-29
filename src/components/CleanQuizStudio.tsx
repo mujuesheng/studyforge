@@ -46,7 +46,7 @@ import {
   stripOptionLetterPrefix,
   WrongBookMap,
 } from '../utils/quizStorage';
-import { renderInlineRichText, renderReadableBlocks } from '../utils/readableText';
+import { renderInlineRichText, renderReadableBlocks, stripMarkdownForSnippet } from '../utils/readableText';
 
 export interface QuizJumpOrigin {
   courseId: string;
@@ -472,6 +472,55 @@ function getSeBigTopic(q: ExamQuestion): SeBigTopicName {
   return '专项9 · 软件设计与质量度量';
 }
 
+type AllGroupMode = 'chapter' | 'paper' | 'source';
+
+function getDefaultAllGroupMode(courseId: string): AllGroupMode {
+  if (courseId === 'phys1') return 'paper';
+  if (courseId === 'ds' || courseId === 'dl' || courseId === 'phys2') return 'chapter';
+  return 'source';
+}
+
+function extractPaperGroup(q: ExamQuestion): string | null {
+  const fields = [q.schoolBadge || '', q.chapter || '', q.knowledgePoint || ''];
+  for (const raw of fields) {
+    const s = raw.trim();
+    if (!s) continue;
+    // Match patterns like "2023级真题", "2019-2020真题", "2022-2023 A卷", "2019 期末真题", "2023-2024 模拟卷"
+    const m = s.match(
+      /(20\d{2}\s*[-–]\s*20\d{2}\s*(?:[ABab]\s*卷|模拟卷|样卷|真题|卷)?|20\d{2}\s*(?:级真题|期末真题|年真题|模拟卷))/
+    );
+    if (m) {
+      return m[1].replace(/\s+/g, ' ').replace(/\s*[-–]\s*/g, '-').trim();
+    }
+  }
+  return null;
+}
+
+function getPaperSortKey(label: string): number {
+  const m = label.match(/(20\d{2})/);
+  if (!m) return -1;
+  const yr = parseInt(m[1], 10) * 10;
+  if (/[Bb]\s*卷/.test(label)) return yr + 1;
+  if (/[Aa]\s*卷/.test(label)) return yr + 2;
+  if (/模拟/.test(label)) return yr + 3;
+  return yr + 5;
+}
+
+function getPaperQuestionOrder(q: ExamQuestion): number {
+  const typeOrder: Record<QuestionType, number> = {
+    判断: 1000,
+    单选: 2000,
+    多选: 3000,
+    填空: 4000,
+    简答: 5000,
+    综合大题: 6000,
+  };
+  const badge = `${q.schoolBadge || ''} ${q.id || ''}`;
+  const numMatch = badge.match(/(?:#|第|-\s*|_)(\d{1,3})\b/);
+  const num = numMatch ? parseInt(numMatch[1], 10) : 999;
+  return (typeOrder[q.type] || 7000) + num;
+}
+
 function getCompactSidebarLabel(q: ExamQuestion): string {
   const kp = (q.knowledgePoint || '').trim();
   const stripped = kp
@@ -483,14 +532,11 @@ function getCompactSidebarLabel(q: ExamQuestion): string {
       ''
     );
   if (q.type !== '综合大题' && q.type !== '简答') {
-    const stemSnippet = (q.stem || '')
-      .replace(/^【[^】]+】\s*/, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 26);
+    const cleanStem = stripMarkdownForSnippet((q.stem || '').replace(/^【[^】]+】\s*/, ''));
+    const stemSnippet = cleanStem.slice(0, 26);
     if (stemSnippet) return stemSnippet;
   }
-  return stripped || kp || q.id;
+  return stripMarkdownForSnippet(stripped || kp) || q.id;
 }
 
 function getMiniSourceBadge(q: ExamQuestion): { label: string; cls: string } {
@@ -520,6 +566,8 @@ interface SavedCourseView {
   selectedKp: string;
   selectedType: '全部' | QuestionType;
   selectedOsBigTopic?: string;
+  allGroupMode?: AllGroupMode;
+  selectedAllGroup?: string;
   onlyWrong: boolean;
   currentIndex: number;
   currentQuestionId?: string;
@@ -582,6 +630,11 @@ function loadCourseView(courseId: string): SavedCourseView {
       selectedKp: saved.selectedKp || '全部',
       selectedType: saved.selectedType || '全部',
       selectedOsBigTopic: typeof saved.selectedOsBigTopic === 'string' ? saved.selectedOsBigTopic : '全部',
+      allGroupMode:
+        saved.allGroupMode === 'chapter' || saved.allGroupMode === 'paper' || saved.allGroupMode === 'source'
+          ? saved.allGroupMode
+          : getDefaultAllGroupMode(courseId),
+      selectedAllGroup: typeof saved.selectedAllGroup === 'string' ? saved.selectedAllGroup : '全部',
       onlyWrong: Boolean(saved.onlyWrong),
       currentIndex: typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 ? saved.currentIndex : 0,
       currentQuestionId: typeof saved.currentQuestionId === 'string' ? saved.currentQuestionId : undefined,
@@ -598,6 +651,8 @@ function loadCourseView(courseId: string): SavedCourseView {
     selectedKp: '全部',
     selectedType: '全部',
     selectedOsBigTopic: '全部',
+    allGroupMode: getDefaultAllGroupMode(courseId),
+    selectedAllGroup: '全部',
     onlyWrong: false,
     currentIndex: 0,
     expandedGroups: { ...DEFAULT_EXPANDED_GROUPS },
@@ -637,6 +692,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   const [selectedType, setSelectedType] = useState<'全部' | QuestionType>(initialViewRef.current.selectedType);
   const [selectedOsBigTopic, setSelectedOsBigTopic] = useState<string>(
     initialViewRef.current.selectedOsBigTopic || '全部'
+  );
+  const [allGroupMode, setAllGroupMode] = useState<AllGroupMode>(
+    initialViewRef.current.allGroupMode || getDefaultAllGroupMode(courseId)
+  );
+  const [selectedAllGroup, setSelectedAllGroup] = useState<string>(
+    initialViewRef.current.selectedAllGroup || '全部'
   );
   const [onlyWrong, setOnlyWrong] = useState<boolean>(initialViewRef.current.onlyWrong);
   const [pinnedWrongIds, setPinnedWrongIds] = useState<string[]>([]);
@@ -725,6 +786,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     setSelectedKp(saved.selectedKp);
     setSelectedType(saved.selectedType);
     setSelectedOsBigTopic(saved.selectedOsBigTopic || '全部');
+    setAllGroupMode(saved.allGroupMode || getDefaultAllGroupMode(courseId));
+    setSelectedAllGroup(saved.selectedAllGroup || '全部');
     setOnlyWrong(saved.onlyWrong);
     setWrongChapterFilter('全部');
     setCurrentIndex(saved.currentIndex);
@@ -806,6 +869,84 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         };
       });
   }, [courseQuestions, userAnswers, selfGrades]);
+
+  // Chapter-grouped & Paper-grouped trees for "全部" mode
+  const chapterAllTree = useMemo(() => {
+    const map = new Map<string, ExamQuestion[]>();
+    courseQuestions.forEach((q) => {
+      const ch = getNormalizedChapter(q);
+      if (!map.has(ch)) map.set(ch, []);
+      map.get(ch)!.push(q);
+    });
+    const sorted = sortChapterLabels(
+      Array.from(map.entries()).map(([name, list]) => ({ name, count: list.length }))
+    );
+    return sorted.map(({ name }) => {
+      const list = map.get(name) || [];
+      let pass = 0;
+      let fail = 0;
+      list.forEach((q) => {
+        const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
+        if (st === 'mastered') pass += 1;
+        else if (st === 'review') fail += 1;
+      });
+      return { topic: name, pass, fail, count: list.length, questions: list };
+    });
+  }, [courseQuestions, userAnswers, selfGrades]);
+
+  const paperAllTree = useMemo(() => {
+    const map = new Map<string, ExamQuestion[]>();
+    const otherList: ExamQuestion[] = [];
+    courseQuestions.forEach((q) => {
+      const pLabel = extractPaperGroup(q);
+      if (pLabel) {
+        if (!map.has(pLabel)) map.set(pLabel, []);
+        map.get(pLabel)!.push(q);
+      } else {
+        otherList.push(q);
+      }
+    });
+    const sortedPapers = Array.from(map.keys()).sort((a, b) => {
+      const ka = getPaperSortKey(a);
+      const kb = getPaperSortKey(b);
+      if (ka !== kb) return kb - ka;
+      return b.localeCompare(a, 'zh-CN');
+    });
+    const entries: { topic: string; pass: number; fail: number; count: number; questions: ExamQuestion[] }[] = [];
+    const build = (topic: string, rawList: ExamQuestion[], sortByExamOrder: boolean) => {
+      const list = sortByExamOrder
+        ? [...rawList].sort((a, b) => getPaperQuestionOrder(a) - getPaperQuestionOrder(b))
+        : rawList;
+      let pass = 0;
+      let fail = 0;
+      list.forEach((q) => {
+        const st = evaluateQuestionStatus(q, userAnswers, selfGrades);
+        if (st === 'mastered') pass += 1;
+        else if (st === 'review') fail += 1;
+      });
+      entries.push({ topic, pass, fail, count: list.length, questions: list });
+    };
+    sortedPapers.forEach((name) => build(name, map.get(name) || [], true));
+    if (otherList.length > 0 && sortedPapers.length > 0) {
+      build('教材与考纲专项母题', otherList, false);
+    }
+    return entries;
+  }, [courseQuestions, userAnswers, selfGrades]);
+
+  const hasPaperMode = useMemo(() => {
+    const realPaperGroups = paperAllTree.filter((g) => g.topic !== '教材与考纲专项母题');
+    return realPaperGroups.length >= 2 || (realPaperGroups.length === 1 && realPaperGroups[0].count >= 10);
+  }, [paperAllTree]);
+
+  const effectiveAllGroupMode: AllGroupMode =
+    allGroupMode === 'paper' && !hasPaperMode ? 'chapter' : allGroupMode;
+
+  const activeAllGroupedTree =
+    effectiveAllGroupMode === 'chapter'
+      ? chapterAllTree
+      : effectiveAllGroupMode === 'paper'
+        ? paperAllTree
+        : [];
 
   // Available types in current course
   const availableTypes = useMemo(() => {
@@ -991,6 +1132,25 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
       return list;
     }
 
+    if (effectiveAllGroupMode !== 'source') {
+      const ordered =
+        selectedAllGroup === '全部'
+          ? activeAllGroupedTree.flatMap((g) => g.questions)
+          : activeAllGroupedTree.find((g) => g.topic === selectedAllGroup)?.questions || [];
+      const list = ordered.filter((q) => {
+        const wrongOk = !onlyWrong || isInWrongBook(q);
+        const wrongChOk =
+          !onlyWrong || wrongChapterFilter === '全部' || getNormalizedChapter(q) === wrongChapterFilter;
+        return wrongOk && wrongChOk;
+      });
+      if (onlyWrong && wrongSortByCount) {
+        return [...list].sort(
+          (a, b) => (wrongBook[b.id]?.wrongCount || 1) - (wrongBook[a.id]?.wrongCount || 1)
+        );
+      }
+      return list;
+    }
+
     const targetKp = selectedKp.trim();
     const list = courseQuestions.filter((q) => {
       const srcOk = selectedSource === '全部' || q.sourceTag === selectedSource;
@@ -1011,6 +1171,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     isTypeGroupedMode,
     typeGroupedTree,
     selectedOsBigTopic,
+    effectiveAllGroupMode,
+    selectedAllGroup,
+    activeAllGroupedTree,
     courseQuestions,
     selectedSource,
     selectedKp,
@@ -1081,6 +1244,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         selectedKp,
         selectedType,
         selectedOsBigTopic,
+        allGroupMode,
+        selectedAllGroup,
         onlyWrong,
         currentIndex,
         currentQuestionId: activeQ?.id,
@@ -1092,7 +1257,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     } catch {
       // ignore
     }
-  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, selectedOsBigTopic, onlyWrong, currentIndex, filteredQuestions, expandedGroups]);
+  }, [courseId, courseQuestions.length, selectedSource, selectedKp, selectedType, selectedOsBigTopic, allGroupMode, selectedAllGroup, onlyWrong, currentIndex, filteredQuestions, expandedGroups]);
 
   // Also persist latest sidebar scroll offsets right when unmounting (e.g. clicking top 资料 tab or jump buttons)
   useEffect(() => {
@@ -1478,118 +1643,304 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           </>
         ) : (
           <>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedSource('全部');
-                setSelectedKp('全部');
-                setCurrentIndex(0);
-                setMobileFilterOpen(false);
-              }}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
-                selectedSource === '全部' && selectedKp === '全部'
-                  ? 'bg-stone-900 text-white'
-                  : 'text-stone-700 hover:bg-stone-100'
-              }`}
-            >
-              <span>全部题库</span>
-              <TriCount
-                pass={courseStats.pass}
-                fail={courseStats.fail}
-                total={courseStats.total}
-                onDark={selectedSource === '全部' && selectedKp === '全部'}
-              />
-            </button>
+            {/* Clean 2/3-Mode Grouping Switcher for 全部 view: 按章节 / 按套卷 / 按来源 */}
+            <div className="flex items-center gap-1 bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70">
+              {(
+                [
+                  { id: 'chapter' as AllGroupMode, label: '按章节' },
+                  ...(hasPaperMode ? [{ id: 'paper' as AllGroupMode, label: '按套卷' }] : []),
+                  { id: 'source' as AllGroupMode, label: '按来源' },
+                ] as const
+              ).map((m) => {
+                const active = effectiveAllGroupMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setAllGroupMode(m.id);
+                      setSelectedAllGroup('全部');
+                      setSelectedSource('全部');
+                      setSelectedKp('全部');
+                      setCurrentIndex(0);
+                    }}
+                    className={`flex-1 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                      active
+                        ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                        : 'text-stone-500 hover:text-stone-900'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                );
+              })}
+            </div>
 
-            {sourceTree.map((grp) => {
-              const isZhs = grp.tag === '智慧树习题';
-              const isHw = grp.tag === '老师作业原题';
-              const isScope = grp.tag === '官方考纲母题';
-              const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
-              const isExpanded = Boolean(expandedGroups[grp.tag]);
-              const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
-              return (
-                <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
-                  <div className="flex items-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedSource(grp.tag);
-                        setSelectedKp('全部');
-                        setCurrentIndex(0);
-                        setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
-                        setMobileFilterOpen(false);
-                      }}
-                      className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
-                        isGroupSelected
-                          ? 'bg-stone-900 text-white'
-                          : 'text-stone-800 hover:bg-stone-100/80'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-1.5 min-w-0">
-                        <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
-                        <span className="truncate">{grp.tag}</span>
-                      </span>
-                      <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
-                      className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
-                      aria-label="展开或收起知识点"
-                    >
-                      {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
+            {effectiveAllGroupMode !== 'source' ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedAllGroup('全部');
+                    setCurrentIndex(0);
+                    setMobileFilterOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
+                    selectedAllGroup === '全部'
+                      ? 'bg-stone-900 text-white'
+                      : 'text-stone-700 hover:bg-stone-100'
+                  }`}
+                >
+                  <span>
+                    {effectiveAllGroupMode === 'paper'
+                      ? `全部真题与母题（${activeAllGroupedTree.length} 组）`
+                      : `全部章节（${activeAllGroupedTree.length} 章）`}
+                  </span>
+                  <TriCount
+                    pass={courseStats.pass}
+                    fail={courseStats.fail}
+                    total={courseStats.total}
+                    onDark={selectedAllGroup === '全部'}
+                  />
+                </button>
 
-                  {isExpanded && (
+                {activeAllGroupedTree.map((grp) => {
+                  const isGrpSelected = selectedAllGroup === grp.topic;
+                  const expKey = `${effectiveAllGroupMode}:${grp.topic}`;
+                  const isExpanded = Boolean(expandedGroups[expKey]);
+                  return (
                     <div
-                      data-group-scroll-list={grp.tag}
-                      ref={
-                        mode === 'desktop'
-                          ? (el) => {
-                              desktopGroupScrollRefs.current[grp.tag] = el;
-                            }
-                          : undefined
-                      }
-                      onScroll={
-                        mode === 'desktop'
-                          ? (e) => {
-                              groupScrollTopsRef.current[grp.tag] = e.currentTarget.scrollTop;
-                            }
-                          : undefined
-                      }
-                      className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
+                      key={expKey}
+                      className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden"
                     >
-                      {grp.kps.map((kp) => {
-                        const active = selectedSource === grp.tag && selectedKp === kp.name;
-                        return (
-                          <button
-                            key={kp.name}
-                            type="button"
-                            data-active-sidebar-item={active ? 'true' : undefined}
-                            onClick={() => {
-                              setSelectedSource(grp.tag);
-                              setSelectedKp(kp.name);
-                              setCurrentIndex(0);
-                              setMobileFilterOpen(false);
-                            }}
-                            className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
-                              active
-                                ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
-                                : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
-                            }`}
-                          >
-                            <span className="truncate">{kp.name}</span>
-                            <TriCount pass={kp.pass} fail={kp.fail} total={kp.count} />
-                          </button>
-                        );
-                      })}
+                      <div className="flex items-center">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedAllGroup(grp.topic);
+                            setOnlyWrong(false);
+                            setWrongChapterFilter('全部');
+                            setCurrentIndex(0);
+                            setExpandedGroups((p) => ({ ...p, [expKey]: true }));
+                            setMobileFilterOpen(false);
+                          }}
+                          className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
+                            isGrpSelected
+                              ? 'bg-stone-900 text-white'
+                              : 'text-stone-800 hover:bg-stone-100/80'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <Layers
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                isGrpSelected ? 'text-stone-300' : 'text-stone-400'
+                              }`}
+                            />
+                            <span className="truncate">{grp.topic}</span>
+                          </span>
+                          <TriCount
+                            pass={grp.pass}
+                            fail={grp.fail}
+                            total={grp.count}
+                            onDark={isGrpSelected}
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedGroups((p) => ({ ...p, [expKey]: !isExpanded }))
+                          }
+                          className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
+                          aria-label="展开或收起分组题目"
+                        >
+                          {isExpanded ? (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+
+                      {isExpanded && (
+                        <div
+                          data-group-scroll-list={expKey}
+                          ref={
+                            mode === 'desktop'
+                              ? (el) => {
+                                  desktopGroupScrollRefs.current[expKey] = el;
+                                }
+                              : undefined
+                          }
+                          onScroll={
+                            mode === 'desktop'
+                              ? (e) => {
+                                  groupScrollTopsRef.current[expKey] = e.currentTarget.scrollTop;
+                                }
+                              : undefined
+                          }
+                          className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
+                        >
+                          {grp.questions.map((bq, qIdx) => {
+                            const active = currentQuestion?.id === bq.id;
+                            const st = getQuestionStatus(bq);
+                            return (
+                              <button
+                                key={bq.id}
+                                type="button"
+                                data-active-sidebar-item={active ? 'true' : undefined}
+                                onClick={() => {
+                                  setSelectedAllGroup(grp.topic);
+                                  setOnlyWrong(false);
+                                  setWrongChapterFilter('全部');
+                                  setCurrentIndex(qIdx);
+                                  setMobileFilterOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
+                                  active
+                                    ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
+                                    : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
+                                }`}
+                              >
+                                <span className="inline-flex items-center gap-1.5 min-w-0">
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                      st === 'mastered'
+                                        ? 'bg-emerald-600'
+                                        : st === 'review'
+                                          ? 'bg-rose-500'
+                                          : 'bg-stone-300'
+                                    }`}
+                                  />
+                                  <span className="truncate">{getCompactSidebarLabel(bq)}</span>
+                                </span>
+                                <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium bg-stone-100 text-stone-600">
+                                  {bq.type === '综合大题' ? '大题' : bq.type}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  );
+                })}
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSource('全部');
+                    setSelectedKp('全部');
+                    setCurrentIndex(0);
+                    setMobileFilterOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer ${
+                    selectedSource === '全部' && selectedKp === '全部'
+                      ? 'bg-stone-900 text-white'
+                      : 'text-stone-700 hover:bg-stone-100'
+                  }`}
+                >
+                  <span>全部题库</span>
+                  <TriCount
+                    pass={courseStats.pass}
+                    fail={courseStats.fail}
+                    total={courseStats.total}
+                    onDark={selectedSource === '全部' && selectedKp === '全部'}
+                  />
+                </button>
+
+                {sourceTree.map((grp) => {
+                  const isZhs = grp.tag === '智慧树习题';
+                  const isHw = grp.tag === '老师作业原题';
+                  const isScope = grp.tag === '官方考纲母题';
+                  const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
+                  const isExpanded = Boolean(expandedGroups[grp.tag]);
+                  const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
+                  return (
+                    <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
+                      <div className="flex items-center">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedSource(grp.tag);
+                            setSelectedKp('全部');
+                            setCurrentIndex(0);
+                            setExpandedGroups((p) => ({ ...p, [grp.tag]: true }));
+                            setMobileFilterOpen(false);
+                          }}
+                          className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition cursor-pointer min-w-0 ${
+                            isGroupSelected
+                              ? 'bg-stone-900 text-white'
+                              : 'text-stone-800 hover:bg-stone-100/80'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
+                            <span className="truncate">{grp.tag}</span>
+                          </span>
+                          <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedGroups((p) => ({ ...p, [grp.tag]: !isExpanded }))}
+                          className="px-2 py-2 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
+                          aria-label="展开或收起知识点"
+                        >
+                          {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                        </button>
+                      </div>
+
+                      {isExpanded && (
+                        <div
+                          data-group-scroll-list={grp.tag}
+                          ref={
+                            mode === 'desktop'
+                              ? (el) => {
+                                  desktopGroupScrollRefs.current[grp.tag] = el;
+                                }
+                              : undefined
+                          }
+                          onScroll={
+                            mode === 'desktop'
+                              ? (e) => {
+                                  groupScrollTopsRef.current[grp.tag] = e.currentTarget.scrollTop;
+                                }
+                              : undefined
+                          }
+                          className="p-1.5 bg-white border-t border-stone-100 space-y-0.5 max-h-72 overflow-y-auto"
+                        >
+                          {grp.kps.map((kp) => {
+                            const active = selectedSource === grp.tag && selectedKp === kp.name;
+                            return (
+                              <button
+                                key={kp.name}
+                                type="button"
+                                data-active-sidebar-item={active ? 'true' : undefined}
+                                onClick={() => {
+                                  setSelectedSource(grp.tag);
+                                  setSelectedKp(kp.name);
+                                  setCurrentIndex(0);
+                                  setMobileFilterOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-[11.5px] transition cursor-pointer ${
+                                  active
+                                    ? 'bg-stone-100 text-stone-900 font-semibold border-l-2 border-stone-900 rounded-l-none'
+                                    : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
+                                }`}
+                              >
+                                <span className="truncate">{stripMarkdownForSnippet(kp.name)}</span>
+                                <TriCount pass={kp.pass} fail={kp.fail} total={kp.count} />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </>
+            )}
           </>
         )}
       </div>
@@ -1639,7 +1990,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             )}
             <span className="text-stone-500 font-medium">{q.sourceTag}</span>
             <span className="text-stone-300">/</span>
-            <span className="text-stone-700 font-medium truncate">{q.knowledgePoint}</span>
+            <span className="text-stone-700 font-medium truncate">
+              {renderInlineRichText(q.knowledgePoint)}
+            </span>
             {(wrongBook[q.id]?.wrongCount || 0) > 0 ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium tabular-nums">
                 错 {wrongBook[q.id].wrongCount} 次

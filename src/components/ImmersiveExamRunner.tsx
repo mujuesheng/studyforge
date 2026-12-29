@@ -533,7 +533,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             <span className="text-stone-500 font-medium">{q.sourceTag}</span>
             <span className="text-stone-300">/</span>
             <span className="text-stone-700 font-medium">
-              {getNormalizedChapter(q)} · {q.knowledgePoint}
+              {getNormalizedChapter(q)} · {renderInlineRichText(q.knowledgePoint)}
             </span>
             {wrongCount > 0 ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] font-medium tabular-nums">

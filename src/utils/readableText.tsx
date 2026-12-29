@@ -81,15 +81,77 @@ function renderHighlightedLeaf(
  * Strips paired markdown syntax (**bold**, `code`) for plain preview snippets
  * such as search dropdowns.
  */
+/**
+ * Converts lightweight inline LaTeX + markdown (**bold**, `code`, $math$) into
+ * clean, human-readable plain text suitable for truncated sidebar labels,
+ * mobile trigger bars, and search dropdown snippets — guaranteeing zero raw
+ * markdown/LaTeX syntax or half-sliced `$` tokens ever leak into directories.
+ */
 export function stripMarkdownForSnippet(text: string): string {
   if (!text) return '';
-  return text
-    .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
-    .replace(/\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$/g, '$1')
+  let s = text
     .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/``\s*([^`\n]+?)\s*``/g, '$1')
     .replace(/`([^`\n]+)`/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
+    .replace(/\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$/g, '$1');
+
+  // Humanize common LaTeX tokens if present (use (?![A-Za-z]) so subscripted tokens like \mu_0, \oint_S, \varepsilon_r match!)
+  if (s.includes('\\') || s.includes('^') || s.includes('_')) {
+    s = s
+      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+      .replace(/\\overline\{([^{}]+)\}/g, "$1'")
+      .replace(/\\vec\{([^{}]+)\}/g, '$1')
+      .replace(/\\text\{([^{}]+)\}/g, '$1')
+      .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
+      .replace(/\\mathbf\{([^{}]+)\}/g, '$1')
+      .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+      .replace(/\\lfloor\s*/g, '⌊')
+      .replace(/\\rfloor\s*/g, '⌋')
+      .replace(/\\lceil\s*/g, '⌈')
+      .replace(/\\rceil\s*/g, '⌉')
+      .replace(/\\times(?![A-Za-z])/g, '×')
+      .replace(/\\cdot(?![A-Za-z])/g, '·')
+      .replace(/\\pm(?![A-Za-z])/g, '±')
+      .replace(/\\leq?(?![A-Za-z])/g, '≤')
+      .replace(/\\geq?(?![A-Za-z])/g, '≥')
+      .replace(/\\neq?(?![A-Za-z])/g, '≠')
+      .replace(/\\approx(?![A-Za-z])/g, '≈')
+      .replace(/\\infty(?![A-Za-z])/g, '∞')
+      .replace(/\\(?:rightarrow|to)(?![A-Za-z])/g, '→')
+      .replace(/\\Rightarrow(?![A-Za-z])/g, '⇒')
+      .replace(/\\partial(?![A-Za-z])/g, '∂')
+      .replace(/\\nabla(?![A-Za-z])/g, '∇')
+      .replace(/\\oint(?![A-Za-z])/g, '∮')
+      .replace(/\\iint(?![A-Za-z])/g, '∬')
+      .replace(/\\int(?![A-Za-z])/g, '∫')
+      .replace(/\\sum(?![A-Za-z])/g, 'Σ')
+      .replace(/\\pi(?![A-Za-z])/g, 'π')
+      .replace(/\\omega(?![A-Za-z])/g, 'ω')
+      .replace(/\\Omega(?![A-Za-z])/g, 'Ω')
+      .replace(/\\theta(?![A-Za-z])/g, 'θ')
+      .replace(/\\(?:varphi|phi)(?![A-Za-z])/g, 'φ')
+      .replace(/\\alpha(?![A-Za-z])/g, 'α')
+      .replace(/\\beta(?![A-Za-z])/g, 'β')
+      .replace(/\\gamma(?![A-Za-z])/g, 'γ')
+      .replace(/\\delta(?![A-Za-z])/g, 'δ')
+      .replace(/\\Delta(?![A-Za-z])/g, 'Δ')
+      .replace(/\\lambda(?![A-Za-z])/g, 'λ')
+      .replace(/\\mu(?![A-Za-z])/g, 'μ')
+      .replace(/\\nu(?![A-Za-z])/g, 'ν')
+      .replace(/\\rho(?![A-Za-z])/g, 'ρ')
+      .replace(/\\sigma(?![A-Za-z])/g, 'σ')
+      .replace(/\\tau(?![A-Za-z])/g, 'τ')
+      .replace(/\\(?:varepsilon|epsilon)(?![A-Za-z])/g, 'ε')
+      .replace(/\^\\circ/g, '°')
+      .replace(/\\circ(?![A-Za-z])/g, '°')
+      .replace(/\\(log|ln|sin|cos|tan)(?![A-Za-z])/g, '$1')
+      .replace(/\\(?:left|right)(?![A-Za-z])/g, '')
+      .replace(/\\[,;:!]/g, ' ')
+      .replace(/[{}]/g, '');
+  }
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -109,7 +171,7 @@ export function renderInlineRichText(
   }
 
   const tokens = text.split(
-    /(\$\$[^$\n]+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|`[^`\n]+`)/g
+    /(\$\$[^$\n]+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|``[^`\n]+``|`[^`\n]+`)/g
   );
   return (
     <>
@@ -151,6 +213,16 @@ export function renderInlineRichText(
                 ? renderInlineRichText(inner, highlight)
                 : renderHighlightedLeaf(inner, matcher, `b${i}`)}
             </strong>
+          );
+        }
+        if (tok.startsWith('``') && tok.endsWith('``') && tok.length > 4) {
+          return (
+            <code
+              key={i}
+              className="font-mono text-[0.9em] bg-stone-100/90 text-stone-800 px-1.5 py-0.5 rounded border border-stone-200/80"
+            >
+              {renderHighlightedLeaf(tok.slice(2, -2).trim(), matcher, `cc${i}`)}
+            </code>
           );
         }
         if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {

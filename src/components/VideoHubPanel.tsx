@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, PlayCircle, Search, Video, X } from 'lucide-react';
 import { VideoTopicItem } from '../types/study';
+import { renderInlineRichText } from '../utils/readableText';
 
 export type { VideoTopicItem };
 
@@ -103,19 +104,21 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
                     {item.chapter}
                   </span>
                 </div>
-                <h3 className="text-sm font-semibold text-stone-900 leading-snug">{item.title}</h3>
+                <h3 className="text-sm font-semibold text-stone-900 leading-snug">
+                  {renderInlineRichText(item.title)}
+                </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {item.keywords.map((kw) => (
                     <span
                       key={kw}
                       className="px-2 py-0.5 rounded bg-[#FAF9F6] border border-stone-200/70 text-stone-600 text-[11px]"
                     >
-                      {kw}
+                      {renderInlineRichText(kw)}
                     </span>
                   ))}
                 </div>
                 <p className="text-xs text-stone-600 leading-relaxed border-l-2 border-stone-200 pl-2.5">
-                  {item.tip}
+                  {renderInlineRichText(item.tip)}
                 </p>
               </div>
 

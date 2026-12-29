@@ -506,7 +506,7 @@
                     [
                       "第6章\nVerilog",
                       "Verilog 语法高频填空",
-                      "四大部分：模块声明、端口定义、信号类型声明、功能描述；`` `timescale 5ns/1ps `` = 时间单位 5ns、时间精度 1ps；256×8 存储器：`reg [7:0] my_mem [255:0];`；`wire` 用于 `assign` 连续赋值，`reg` 用于 `always/initial` 过程块左值。"
+                      "四大部分：模块声明、端口定义、信号类型声明、功能描述；`timescale 5ns/1ps` = 时间单位 5ns、时间精度 1ps；256×8 存储器：`reg [7:0] my_mem [255:0];`；`wire` 用于 `assign` 连续赋值，`reg` 用于 `always/initial` 过程块左值。"
                     ],
                     [
                       "第6章\nVerilog",

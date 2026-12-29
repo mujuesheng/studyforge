@@ -414,7 +414,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                     : '公式与模板'}
                 </div>
                 <div className="font-mono text-[12.5px] sm:text-[13px] text-stone-900 bg-[#FAF9F6] border border-stone-200/90 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
-                  {em.template}
+                  {renderInlineRichText(em.template)}
                 </div>
               </div>
             )}
@@ -477,7 +477,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               </div>
               {em?.kind === 'objective' && em.shortAnswer && (
                 <span className="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-semibold tracking-wide tabular-nums">
-                  {em.shortAnswer}
+                  {renderInlineRichText(em.shortAnswer)}
                 </span>
               )}
             </div>

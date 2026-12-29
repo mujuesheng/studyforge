@@ -202,9 +202,9 @@
       "type": "填空",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "2019 期末真题 · 填空 9",
-      "stem": "在 Verilog HDL 仿真文件（Testbench）中，编译指令 `` `timescale 5ns/1ps `` 的含义是：____ 为 5ns，____ 为 1ps。（2 空）",
+      "stem": "在 Verilog HDL 仿真文件（Testbench）中，编译指令 `timescale 5ns/1ps` 的含义是：____ 为 5ns，____ 为 1ps。（2 空）",
       "correctAnswer": "时间单位；时间精度",
-      "analysis": "编译指令 `` `timescale <time_unit>/<time_precision> `` 中，斜杠前表示仿真时延的基准「时间单位」（如 `#1` 代表延时 5ns），斜杠后表示仿真器允许的最小「时间精度」（1ps），且要求时间单位不能小于时间精度。",
+      "analysis": "编译指令 `timescale <time_unit>/<time_precision>` 中，斜杠前表示仿真时延的基准「时间单位」（如 `#1` 代表延时 5ns），斜杠后表示仿真器允许的最小「时间精度」（1ps），且要求时间单位不能小于时间精度。",
       "examMode": {
         "kind": "objective",
         "shortAnswer": "时间单位；时间精度",

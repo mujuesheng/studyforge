@@ -1029,7 +1029,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                               : 'bg-[#FAF9F6] text-stone-700'
                           }`}
                         >
-                          <span className="line-clamp-2">{ch.title}</span>
+                          <span className="line-clamp-2">{renderInlineRichText(ch.title)}</span>
                           {isOpen ? (
                             <ChevronDown className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                           ) : (
@@ -1057,7 +1057,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                       : 'text-stone-600 hover:bg-stone-100'
                                   }`}
                                 >
-                                  <span className="line-clamp-2">{stripMarkdownForSnippet(sec.title)}</span>
+                                  <span className="line-clamp-2">{renderInlineRichText(sec.title)}</span>
                                 </button>
                               );
                             })}
@@ -1195,7 +1195,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                         : 'bg-[#FAF9F6] text-stone-700 hover:bg-stone-100/80'
                     }`}
                   >
-                    <span className="line-clamp-2">{ch.title}</span>
+                    <span className="line-clamp-2">{renderInlineRichText(ch.title)}</span>
                     {isOpen ? (
                       <ChevronDown className="w-3.5 h-3.5 shrink-0 text-stone-400" />
                     ) : (
@@ -1225,7 +1225,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
                                 : 'text-stone-600 hover:bg-[#FAF9F6] hover:text-stone-900'
                             }`}
                           >
-                            <span className="line-clamp-2">{stripMarkdownForSnippet(sec.title)}</span>
+                            <span className="line-clamp-2">{renderInlineRichText(sec.title)}</span>
                             {annCnt > 0 && (
                               <span
                                 className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded font-medium tabular-nums ${
@@ -1254,7 +1254,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               <div className="px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="text-[11px] font-medium text-stone-500 truncate">
-                    {activeChapter.title}
+                    {renderInlineRichText(activeChapter.title)}
                   </div>
                   <h3 className="text-sm sm:text-base font-semibold text-stone-900 mt-0.5">
                     {renderInlineRichText(activeSection.title)}
