@@ -8,7 +8,7 @@ import {
   Shuffle,
   X,
 } from 'lucide-react';
-import { ExamQuestion, QuestionType } from '../types/study';
+import { CourseManifestItem, ExamQuestion, QuestionType } from '../types/study';
 import {
   getNormalizedChapter,
   ImmersiveExamSession,
@@ -17,12 +17,6 @@ import {
   sortChapterLabels,
   WrongBookMap,
 } from '../utils/quizStorage';
-
-const COURSE_OPTIONS: { id: 'os' | 'cn' | 'se'; name: string }[] = [
-  { id: 'os', name: '操作系统' },
-  { id: 'cn', name: '计算机网络' },
-  { id: 'se', name: '软件工程' },
-];
 
 const SOURCE_OPTIONS: ExamQuestion['sourceTag'][] = [
   '往年真题专栏',
@@ -37,8 +31,10 @@ const TYPE_OPTIONS: QuestionType[] = ['单选', '多选', '判断', '填空', '�
 
 export interface CustomExamModalProps {
   open: boolean;
-  defaultCourseId: 'os' | 'cn' | 'se';
+  courses: CourseManifestItem[];
+  defaultCourseId: string;
   examBank: ExamQuestion[];
+  loadingAllCourses?: boolean;
   wrongBook: WrongBookMap;
   pausedSession: ImmersiveExamSession | null;
   onResumePaused: () => void;
@@ -48,15 +44,17 @@ export interface CustomExamModalProps {
 
 export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   open,
+  courses,
   defaultCourseId,
   examBank,
+  loadingAllCourses = false,
   wrongBook,
   pausedSession,
   onResumePaused,
   onStartSession,
   onClose,
 }) => {
-  const [selectedCourses, setSelectedCourses] = useState<('os' | 'cn' | 'se')[]>([defaultCourseId]);
+  const [selectedCourses, setSelectedCourses] = useState<string[]>([defaultCourseId]);
   const [onlyWrongBook, setOnlyWrongBook] = useState<boolean>(false);
   const [selectedSources, setSelectedSources] = useState<ExamQuestion['sourceTag'][]>([]);
   const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
@@ -98,7 +96,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   // Questions filtered by selected courses (+ wrongBook toggle)
   const coursePool = useMemo(() => {
     return examBank.filter((q) => {
-      if (!selectedCourses.includes(q.courseId as 'os' | 'cn' | 'se')) return false;
+      if (!selectedCourses.includes(q.courseId)) return false;
       if (onlyWrongBook && !activeWrongIds.has(q.id)) return false;
       return true;
     });
@@ -148,14 +146,14 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
   const wrongCountInCourses = useMemo(
     () =>
       examBank.filter(
-        (q) => selectedCourses.includes(q.courseId as 'os' | 'cn' | 'se') && activeWrongIds.has(q.id)
+        (q) => selectedCourses.includes(q.courseId) && activeWrongIds.has(q.id)
       ).length,
     [examBank, selectedCourses, activeWrongIds]
   );
 
   if (!open) return null;
 
-  const toggleCourse = (cid: 'os' | 'cn' | 'se') => {
+  const toggleCourse = (cid: string) => {
     setSelectedCourses((prev) => {
       if (prev.includes(cid)) {
         if (prev.length === 1) return prev; // keep at least 1
@@ -193,7 +191,8 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
     const ordered =
       orderMode === 'shuffle' ? shuffleArray(matchedQuestions) : [...matchedQuestions];
     const picked = limitCount > 0 ? ordered.slice(0, limitCount) : ordered;
-    const courseNames = COURSE_OPTIONS.filter((c) => selectedCourses.includes(c.id))
+    const courseNames = courses
+      .filter((c) => selectedCourses.includes(c.id))
       .map((c) => c.name)
       .join(' + ');
     const titleParts = [
@@ -276,9 +275,14 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
 
           {/* 1. 学科范围 */}
           <div className="space-y-2">
-            <div className="text-xs font-semibold text-stone-700">1. 选择学科（可多选）</div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-stone-700">1. 选择学科（可多选）</span>
+              {loadingAllCourses && (
+                <span className="text-[11px] text-stone-400">正在同步其余学科题库…</span>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {COURSE_OPTIONS.map((c) => {
+              {courses.map((c) => {
                 const active = selectedCourses.includes(c.id);
                 return (
                   <button

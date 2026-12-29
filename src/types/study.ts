@@ -112,3 +112,44 @@ export interface SlideJumpTarget {
   questionLabel?: string;
   nonce?: number;
 }
+
+export interface VideoTopicItem {
+  chapter: string;
+  tag: string;
+  title: string;
+  keywords: string[];
+  bilibiliQuery: string;
+  douyinQuery: string;
+  tip: string;
+}
+
+export interface BigTopicCategoryRule {
+  label: string;
+  keywords?: string[];
+  questionIds?: string[];
+}
+
+export type DrawStudioKind = 'os' | 'cn' | 'se' | 'none';
+
+export interface CourseManifestItem {
+  id: string;
+  name: string;
+  shortName?: string;
+  guideFile: string;
+  quizFile: string;
+  deckFile?: string | null;
+  deckTabLabel?: string;
+  deckBadge?: string;
+  videoFile?: string | null;
+  drawStudio?: DrawStudioKind;
+  searchPlaceholder?: string;
+  defaultGuideCount?: number;
+  questionCount?: number;
+  bigTopicCategories?: BigTopicCategoryRule[];
+}
+
+export interface CoursesManifest {
+  schemaVersion: number;
+  defaultCourseId: string;
+  courses: CourseManifestItem[];
+}

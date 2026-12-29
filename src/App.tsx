@@ -10,7 +10,15 @@ import {
   Video,
   X,
 } from 'lucide-react';
-import { ExamQuestion, GuideJumpTarget, RegionAnnotation, SlideJumpTarget } from './types/study';
+import {
+  CourseManifestItem,
+  CoursesManifest,
+  ExamQuestion,
+  GuideJumpTarget,
+  RegionAnnotation,
+  SlideJumpTarget,
+  VideoTopicItem,
+} from './types/study';
 import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
 import { CustomExamModal } from './components/CustomExamModal';
 import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
@@ -42,10 +50,7 @@ import {
   SeNineTopicsStudio,
   SeTopicKey,
 } from './components/SeNineTopicsStudio';
-import {
-  COURSE_VIDEO_CATALOG,
-  VideoHubPanel,
-} from './components/VideoHubPanel';
+import { VideoHubPanel } from './components/VideoHubPanel';
 import { CacheSyncModal } from './components/CacheSyncModal';
 import { StudyCacheSnapshot, summarizeSnapshot } from './utils/cacheSync';
 import { assetUrl } from './utils/assetUrl';
@@ -56,20 +61,68 @@ type MaterialMode = 'guides' | 'decks';
 type ReturnContext =
   | {
       kind: 'quiz';
-      courseId: 'os' | 'cn' | 'se';
+      courseId: string;
       label: string;
     }
   | {
       kind: 'draw';
-      courseId: 'os' | 'cn' | 'se';
+      courseId: string;
       seTopicKey?: SeTopicKey;
       label: string;
     };
 
 const NAV_STORAGE_KEY = 'study_hub_nav_v1';
 
+const FALLBACK_COURSES: CourseManifestItem[] = [
+  {
+    id: 'os',
+    name: '操作系统',
+    shortName: '操作系统',
+    guideFile: '/data/course-os.json',
+    quizFile: '/data/quizzes-os.json',
+    deckFile: '/data/decks-os.json',
+    deckTabLabel: '课件提纲与教材',
+    deckBadge: '11份',
+    videoFile: '/data/videos-os.json',
+    drawStudio: 'os',
+    searchPlaceholder: 'PV / 银行家 / openEuler',
+    defaultGuideCount: 19,
+    questionCount: 423,
+  },
+  {
+    id: 'cn',
+    name: '计算机网络',
+    shortName: '计算机网络',
+    guideFile: '/data/course-cn.json',
+    quizFile: '/data/quizzes-cn.json',
+    deckFile: '/data/decks-cn.json',
+    deckTabLabel: '原版课件',
+    deckBadge: '1512页',
+    videoFile: '/data/videos-cn.json',
+    drawStudio: 'cn',
+    searchPlaceholder: '拥塞 / 子网 / DNS',
+    defaultGuideCount: 14,
+    questionCount: 674,
+  },
+  {
+    id: 'se',
+    name: '软件工程',
+    shortName: '软件工程',
+    guideFile: '/data/course-se.json',
+    quizFile: '/data/quizzes-se.json',
+    deckFile: '/data/decks-se.json',
+    deckTabLabel: '原版课件',
+    deckBadge: '706页',
+    videoFile: '/data/videos-se.json',
+    drawStudio: 'se',
+    searchPlaceholder: '用例图 / DFD / 敏捷',
+    defaultGuideCount: 11,
+    questionCount: 237,
+  },
+];
+
 function loadSavedNav(): {
-  courseId: 'os' | 'cn' | 'se';
+  courseId: string;
   section: MainSection;
   materialMode: MaterialMode;
   seTopicKey: SeTopicKey;
@@ -78,14 +131,26 @@ function loadSavedNav(): {
     const raw = window.localStorage.getItem(NAV_STORAGE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      const validCourse = p?.courseId === 'os' || p?.courseId === 'cn' || p?.courseId === 'se' ? p.courseId : 'os';
+      const validCourse =
+        typeof p?.courseId === 'string' && p.courseId.trim().length > 0 ? p.courseId.trim() : 'os';
       const validSection =
-        p?.section === 'quiz' || p?.section === 'materials' || p?.section === 'videos' || p?.section === 'draw'
+        p?.section === 'quiz' ||
+        p?.section === 'materials' ||
+        p?.section === 'videos' ||
+        p?.section === 'draw'
           ? p.section
           : 'quiz';
-      const validMat = p?.materialMode === 'guides' || p?.materialMode === 'decks' ? p.materialMode : 'guides';
-      const validTopic = SE_NINE_TOPICS.some((t) => t.key === p?.seTopicKey) ? p.seTopicKey : 'sequence';
-      return { courseId: validCourse, section: validSection, materialMode: validMat, seTopicKey: validTopic };
+      const validMat =
+        p?.materialMode === 'guides' || p?.materialMode === 'decks' ? p.materialMode : 'guides';
+      const validTopic = SE_NINE_TOPICS.some((t) => t.key === p?.seTopicKey)
+        ? p.seTopicKey
+        : 'sequence';
+      return {
+        courseId: validCourse,
+        section: validSection,
+        materialMode: validMat,
+        seTopicKey: validTopic,
+      };
     }
   } catch {
     // ignore
@@ -93,15 +158,11 @@ function loadSavedNav(): {
   return { courseId: 'os', section: 'quiz', materialMode: 'guides', seTopicKey: 'sequence' };
 }
 
-const COURSES: { id: 'os' | 'cn' | 'se'; name: string }[] = [
-  { id: 'os', name: '操作系统' },
-  { id: 'cn', name: '计算机网络' },
-  { id: 'se', name: '软件工程' },
-];
-
 export function App() {
   const initialNav = useMemo(() => loadSavedNav(), []);
-  const [courseId, setCourseId] = useState<'os' | 'cn' | 'se'>(initialNav.courseId);
+  const [courses, setCourses] = useState<CourseManifestItem[]>(FALLBACK_COURSES);
+  const [manifestLoaded, setManifestLoaded] = useState<boolean>(false);
+  const [courseId, setCourseId] = useState<string>(initialNav.courseId);
   const [section, setSection] = useState<MainSection>(initialNav.section);
   const [materialMode, setMaterialMode] = useState<MaterialMode>(initialNav.materialMode);
   const [seTopicKey, setSeTopicKey] = useState<SeTopicKey>(initialNav.seTopicKey);
@@ -110,12 +171,22 @@ export function App() {
   const [mobileSeDrawDrawerOpen, setMobileSeDrawDrawerOpen] = useState<boolean>(false);
   const [returnContext, setReturnContext] = useState<ReturnContext | null>(null);
 
-  const [examBank, setExamBank] = useState<ExamQuestion[]>([]);
-  const [loadingBank, setLoadingBank] = useState<boolean>(true);
-  const [guideDocCounts, setGuideDocCounts] = useState<Record<string, number>>({
-    os: 19,
-    cn: 14,
-    se: 9,
+  // Per-course lazy-loaded quiz shards & video catalogs
+  const [quizByCourse, setQuizByCourse] = useState<Record<string, ExamQuestion[]>>({});
+  const [loadedQuizIds, setLoadedQuizIds] = useState<Record<string, boolean>>({});
+  const [loadingAllShards, setLoadingAllShards] = useState<boolean>(false);
+  const inflightQuizRef = useRef<Map<string, Promise<ExamQuestion[]>>>(new Map());
+
+  const [videosByCourse, setVideosByCourse] = useState<Record<string, VideoTopicItem[]>>({});
+  const [loadedVideoIds, setLoadedVideoIds] = useState<Record<string, boolean>>({});
+  const inflightVideoRef = useRef<Map<string, Promise<VideoTopicItem[]>>>(new Map());
+
+  const [guideDocCounts, setGuideDocCounts] = useState<Record<string, number>>(() => {
+    const init: Record<string, number> = {};
+    FALLBACK_COURSES.forEach((c) => {
+      if (typeof c.defaultGuideCount === 'number') init[c.id] = c.defaultGuideCount;
+    });
+    return init;
   });
   const [activeGuideDocId, setActiveGuideDocId] = useState<string | undefined>(undefined);
   const [activeGuideKeyword, setActiveGuideKeyword] = useState<string | undefined>(undefined);
@@ -131,7 +202,9 @@ export function App() {
   // Global persistent wrong-question notebook (accumulates wrongCount across normal + immersive exam modes)
   const [wrongBook, setWrongBook] = useState<WrongBookMap>(() => loadWrongBook());
   // Dedicated custom immersive exam session (persisted for pause/resume)
-  const [examSession, setExamSession] = useState<ImmersiveExamSession | null>(() => loadExamSession());
+  const [examSession, setExamSession] = useState<ImmersiveExamSession | null>(() =>
+    loadExamSession()
+  );
   const [examActive, setExamActive] = useState<boolean>(false);
   const [examModalOpen, setExamModalOpen] = useState<boolean>(false);
   const [answerMode, setAnswerMode] = useState<AnswerDisplayMode>(() => loadAnswerMode());
@@ -161,27 +234,189 @@ export function App() {
     }, 3000);
   }, []);
 
+  // 1. Load declarative courses-manifest.json on boot
   useEffect(() => {
     let cancelled = false;
-    setLoadingBank(true);
-    fetch(assetUrl('/data/clean-quizzes.json'))
-      .then((r) => (r.ok ? r.json() : { questions: [] }))
-      .then((data) => {
-        if (!cancelled && Array.isArray(data?.questions)) {
-          const loaded = data.questions as ExamQuestion[];
-          setExamBank(loaded);
-          // Immediately backfill wrongBook from any previously cached wrong answers!
-          setWrongBook((prev) => syncWrongBookFromSavedProgress(loaded, prev));
+    fetch(assetUrl('/data/courses-manifest.json'))
+      .then((r) => (r.ok ? (r.json() as Promise<CoursesManifest>) : null))
+      .then((manifest) => {
+        if (cancelled) return;
+        if (manifest && Array.isArray(manifest.courses) && manifest.courses.length > 0) {
+          setCourses(manifest.courses);
+          setGuideDocCounts((prev) => {
+            const next = { ...prev };
+            manifest.courses.forEach((c) => {
+              if (next[c.id] === undefined && typeof c.defaultGuideCount === 'number') {
+                next[c.id] = c.defaultGuideCount;
+              }
+            });
+            return next;
+          });
+          setCourseId((prevId) => {
+            if (manifest.courses.some((c) => c.id === prevId)) return prevId;
+            return manifest.defaultCourseId || manifest.courses[0].id;
+          });
         }
-        if (!cancelled) setLoadingBank(false);
+        setManifestLoaded(true);
       })
       .catch(() => {
-        if (!cancelled) setLoadingBank(false);
+        if (!cancelled) setManifestLoaded(true);
       });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const currentCourse = useMemo(
+    () => courses.find((c) => c.id === courseId) || courses[0],
+    [courses, courseId]
+  );
+
+  // Keep browser document.title dynamically synced with registered courses
+  useEffect(() => {
+    if (!courses.length) return;
+    const names = courses.map((c) => c.shortName || c.name);
+    document.title =
+      names.length <= 4
+        ? `期末复习站 · ${names.join(' / ')}`
+        : `期末复习站 · ${names.slice(0, 3).join(' / ')} 等 ${names.length} 科`;
+  }, [courses]);
+
+  // Ensure active section / materialMode are always valid for the active course
+  const hasDeck = Boolean(currentCourse.deckFile);
+  const hasVideos = Boolean(currentCourse.videoFile);
+  const hasDrawStudio = Boolean(
+    currentCourse.drawStudio && currentCourse.drawStudio !== 'none'
+  );
+
+  useEffect(() => {
+    if (section === 'draw' && !hasDrawStudio) {
+      setSection('quiz');
+    } else if (section === 'videos' && !hasVideos) {
+      setSection('quiz');
+    }
+  }, [section, hasDrawStudio, hasVideos]);
+
+  useEffect(() => {
+    if (materialMode === 'decks' && !hasDeck) {
+      setMaterialMode('guides');
+    }
+  }, [materialMode, hasDeck]);
+
+  // 2. Per-course quiz shard loader with deduplication
+  const loadCourseQuizShard = useCallback(
+    (targetCourse: CourseManifestItem): Promise<ExamQuestion[]> => {
+      const cid = targetCourse.id;
+      if (loadedQuizIds[cid]) {
+        return Promise.resolve(quizByCourse[cid] || []);
+      }
+      const inflight = inflightQuizRef.current.get(cid);
+      if (inflight) return inflight;
+
+      const url = assetUrl(targetCourse.quizFile || `/data/quizzes-${cid}.json`);
+      const promise = fetch(url)
+        .then((r) => (r.ok ? r.json() : { questions: [] }))
+        .then((data) => {
+          const loaded = Array.isArray(data?.questions) ? (data.questions as ExamQuestion[]) : [];
+          setQuizByCourse((prev) => ({ ...prev, [cid]: loaded }));
+          setLoadedQuizIds((prev) => ({ ...prev, [cid]: true }));
+          if (loaded.length > 0) {
+            setWrongBook((prev) => syncWrongBookFromSavedProgress(loaded, prev));
+          }
+          return loaded;
+        })
+        .catch(() => {
+          setQuizByCourse((prev) => (prev[cid] ? prev : { ...prev, [cid]: [] }));
+          setLoadedQuizIds((prev) => ({ ...prev, [cid]: true }));
+          return [];
+        })
+        .finally(() => {
+          inflightQuizRef.current.delete(cid);
+        });
+
+      inflightQuizRef.current.set(cid, promise);
+      return promise;
+    },
+    [loadedQuizIds, quizByCourse]
+  );
+
+  const loadAllCourseQuizzes = useCallback(() => {
+    const pending = courses.filter((c) => !loadedQuizIds[c.id]);
+    if (pending.length === 0) return;
+    setLoadingAllShards(true);
+    Promise.all(pending.map((c) => loadCourseQuizShard(c))).finally(() => {
+      setLoadingAllShards(false);
+    });
+  }, [courses, loadedQuizIds, loadCourseQuizShard]);
+
+  // Always load active course shard (+ any paused exam session courses)
+  useEffect(() => {
+    if (!currentCourse) return;
+    loadCourseQuizShard(currentCourse);
+  }, [currentCourse, loadCourseQuizShard]);
+
+  useEffect(() => {
+    if (!manifestLoaded || !examSession || examSession.courseIds.length === 0) return;
+    examSession.courseIds.forEach((cid) => {
+      const target = courses.find((c) => c.id === cid);
+      if (target && !loadedQuizIds[cid]) {
+        loadCourseQuizShard(target);
+      }
+    });
+  }, [manifestLoaded, examSession, courses, loadedQuizIds, loadCourseQuizShard]);
+
+  // 3. Per-course video catalog lazy loader
+  const loadCourseVideos = useCallback(
+    (targetCourse: CourseManifestItem): Promise<VideoTopicItem[]> => {
+      const cid = targetCourse.id;
+      if (!targetCourse.videoFile) {
+        return Promise.resolve([]);
+      }
+      if (loadedVideoIds[cid]) {
+        return Promise.resolve(videosByCourse[cid] || []);
+      }
+      const inflight = inflightVideoRef.current.get(cid);
+      if (inflight) return inflight;
+
+      const promise = fetch(assetUrl(targetCourse.videoFile))
+        .then((r) => (r.ok ? r.json() : { items: [] }))
+        .then((data) => {
+          const items = Array.isArray(data?.items)
+            ? (data.items as VideoTopicItem[])
+            : Array.isArray(data)
+              ? (data as VideoTopicItem[])
+              : [];
+          setVideosByCourse((prev) => ({ ...prev, [cid]: items }));
+          setLoadedVideoIds((prev) => ({ ...prev, [cid]: true }));
+          return items;
+        })
+        .catch(() => {
+          setVideosByCourse((prev) => (prev[cid] ? prev : { ...prev, [cid]: [] }));
+          setLoadedVideoIds((prev) => ({ ...prev, [cid]: true }));
+          return [];
+        })
+        .finally(() => {
+          inflightVideoRef.current.delete(cid);
+        });
+
+      inflightVideoRef.current.set(cid, promise);
+      return promise;
+    },
+    [loadedVideoIds, videosByCourse]
+  );
+
+  useEffect(() => {
+    if (!currentCourse?.videoFile) return;
+    if (
+      section === 'videos' ||
+      (section === 'draw' && (currentCourse.drawStudio === 'os' || currentCourse.drawStudio === 'cn'))
+    ) {
+      loadCourseVideos(currentCourse);
+    }
+  }, [section, currentCourse, loadCourseVideos]);
+
+  const examBank = useMemo(() => Object.values(quizByCourse).flat(), [quizByCourse]);
+  const loadingActiveBank = !loadedQuizIds[currentCourse.id];
 
   useEffect(() => {
     try {
@@ -202,18 +437,19 @@ export function App() {
     }
   }, [courseId, section, materialMode, seTopicKey]);
 
-  const currentCourse = useMemo(
-    () => COURSES.find((c) => c.id === courseId) || COURSES[0],
-    [courseId]
-  );
-
   const countByCourse = useMemo(() => {
-    const map: Record<string, number> = { os: 0, cn: 0, se: 0 };
-    examBank.forEach((q) => {
-      map[q.courseId] = (map[q.courseId] || 0) + 1;
+    const map: Record<string, number> = {};
+    courses.forEach((c) => {
+      if (loadedQuizIds[c.id]) {
+        map[c.id] = (quizByCourse[c.id] || []).length;
+      } else if (typeof c.questionCount === 'number') {
+        map[c.id] = c.questionCount;
+      } else {
+        map[c.id] = 0;
+      }
     });
     return map;
-  }, [examBank]);
+  }, [courses, loadedQuizIds, quizByCourse]);
 
   useEffect(() => {
     saveWrongBook(wrongBook);
@@ -285,7 +521,7 @@ export function App() {
     });
   }, []);
 
-  const handleSwitchCourse = (id: 'os' | 'cn' | 'se') => {
+  const handleSwitchCourse = (id: string) => {
     setCourseId(id);
     setExamActive(false);
     setReturnContext(null);
@@ -325,7 +561,8 @@ export function App() {
     [examBank, notify]
   );
 
-  const videoItems = COURSE_VIDEO_CATALOG[courseId] || [];
+  const videoItems = videosByCourse[currentCourse.id] || [];
+  const loadingVideos = Boolean(currentCourse.videoFile) && !loadedVideoIds[currentCourse.id];
   const videoChapters = useMemo(() => {
     const map = new Map<string, number>();
     videoItems.forEach((it) => {
@@ -334,12 +571,56 @@ export function App() {
     return Array.from(map.entries()).map(([chapter, count]) => ({ chapter, count }));
   }, [videoItems]);
 
+  const visibleSections = useMemo(() => {
+    const list: { id: MainSection; label: string; icon: React.ReactNode; badge?: number }[] = [
+      {
+        id: 'quiz',
+        label: '刷题',
+        icon: <Target className="w-3.5 h-3.5 shrink-0" />,
+        badge: countByCourse[currentCourse.id],
+      },
+      {
+        id: 'materials',
+        label: '资料',
+        icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
+      },
+    ];
+    if (hasVideos) {
+      list.push({
+        id: 'videos',
+        label: '视频',
+        icon: <Video className="w-3.5 h-3.5 shrink-0" />,
+      });
+    }
+    if (hasDrawStudio) {
+      list.push({
+        id: 'draw',
+        label: '画图',
+        icon: <PenTool className="w-3.5 h-3.5 shrink-0" />,
+      });
+    }
+    return list;
+  }, [countByCourse, currentCourse.id, hasVideos, hasDrawStudio]);
+
+  const mobileGridClass =
+    visibleSections.length === 2
+      ? 'grid-cols-2'
+      : visibleSections.length === 3
+        ? 'grid-cols-3'
+        : 'grid-cols-4';
+
+  const openExamModal = useCallback(() => {
+    setWrongBook((prev) => syncWrongBookFromSavedProgress(examBank, prev));
+    loadAllCourseQuizzes();
+    setExamModalOpen(true);
+  }, [examBank, loadAllCourseQuizzes]);
+
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-stone-900 flex flex-col">
       {/* Clean Responsive Top Bar — Editorial Warm Paper & Ink */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/90 px-3 sm:px-5 py-2 lg:py-0 lg:h-[54px] flex items-center">
         <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
-          {/* Row 1 (Mobile) / Left (Desktop): Brand + 3-Course Switcher + Mobile Utilities */}
+          {/* Row 1 (Mobile) / Left (Desktop): Brand + Dynamic Multi-Course Switcher + Mobile Utilities */}
           <div className="flex items-center justify-between lg:justify-start gap-1.5 sm:gap-3 min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               <div className="flex items-center gap-2 shrink-0">
@@ -354,8 +635,8 @@ export function App() {
               <span className="hidden sm:inline-block h-4 w-px bg-stone-200 shrink-0" />
 
               <nav className="flex items-center bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {COURSES.map((c) => {
-                  const active = c.id === courseId;
+                {courses.map((c) => {
+                  const active = c.id === currentCourse.id;
                   return (
                     <button
                       key={c.id}
@@ -367,7 +648,7 @@ export function App() {
                           : 'text-stone-500 hover:text-stone-900'
                       }`}
                     >
-                      {c.name}
+                      {c.shortName || c.name}
                     </button>
                   );
                 })}
@@ -388,14 +669,9 @@ export function App() {
             </div>
           </div>
 
-          {/* Row 2 (Mobile) / Center (Desktop): 4 Clean Main Sections */}
-          <nav className="grid grid-cols-4 lg:flex lg:items-center gap-1 shrink-0">
-            {[
-              { id: 'quiz' as MainSection, label: '刷题', icon: <Target className="w-3.5 h-3.5 shrink-0" />, badge: countByCourse[courseId] },
-              { id: 'materials' as MainSection, label: '资料', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
-              { id: 'videos' as MainSection, label: '视频', icon: <Video className="w-3.5 h-3.5 shrink-0" /> },
-              { id: 'draw' as MainSection, label: '画图', icon: <PenTool className="w-3.5 h-3.5 shrink-0" /> },
-            ].map((tab) => {
+          {/* Row 2 (Mobile) / Center (Desktop): Dynamic Main Sections */}
+          <nav className={`grid ${mobileGridClass} lg:flex lg:items-center gap-1 shrink-0`}>
+            {visibleSections.map((tab) => {
               const active = section === tab.id;
               return (
                 <button
@@ -450,7 +726,7 @@ export function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
         {/* SECTION 1: 刷题 (Daily Practice OR Full-Width Immersive Exam Mode) */}
         {section === 'quiz' && (
-          loadingBank ? (
+          loadingActiveBank ? (
             <div className="bg-white rounded-xl border border-stone-200/90 p-10 text-center text-sm text-stone-500">
               正在加载《{currentCourse.name}》题库…
             </div>
@@ -461,7 +737,9 @@ export function App() {
               wrongBook={wrongBook}
               answerMode={answerMode}
               onChangeAnswerMode={setAnswerMode}
-              onUpdateSession={(updater) => setExamSession((prev) => (typeof updater === 'function' ? updater(prev) : updater))}
+              onUpdateSession={(updater) =>
+                setExamSession((prev) => (typeof updater === 'function' ? updater(prev) : updater))
+              }
               onRecordWrong={handleRecordWrong}
               onAddManualWrong={handleAddManualWrong}
               onDismissWrong={handleDismissWrong}
@@ -475,7 +753,7 @@ export function App() {
                 setExamActive(true);
                 notify(`已开启本场错题专项复刷（共 ${wrongSession.questionIds.length} 题）`);
               }}
-              onOpenNewSetup={() => setExamModalOpen(true)}
+              onOpenNewSetup={openExamModal}
               onExitFinished={() => {
                 setExamActive(false);
                 setExamSession(null);
@@ -485,9 +763,10 @@ export function App() {
             />
           ) : (
             <CleanQuizStudio
-              key={`${courseId}-${syncVersion}`}
-              courseId={courseId}
+              key={`${currentCourse.id}-${syncVersion}`}
+              courseId={currentCourse.id}
               courseName={currentCourse.name}
+              bigTopicCategories={currentCourse.bigTopicCategories}
               examBank={examBank}
               wrongBook={wrongBook}
               answerMode={answerMode}
@@ -497,10 +776,7 @@ export function App() {
               onAddManualWrong={handleAddManualWrong}
               onMarkMasteredAfterWrong={handleMarkMasteredAfterWrong}
               onDismissWrong={handleDismissWrong}
-              onOpenCustomExam={() => {
-                setWrongBook((prev) => syncWrongBookFromSavedProgress(examBank, prev));
-                setExamModalOpen(true);
-              }}
+              onOpenCustomExam={openExamModal}
               onResumePausedExam={() => {
                 if (examSession) {
                   setExamActive(true);
@@ -508,6 +784,10 @@ export function App() {
                 }
               }}
               onJumpToPpt={(target: SlideJumpTarget, origin?: QuizJumpOrigin) => {
+                if (!hasDeck) {
+                  notify(`《${currentCourse.name}》暂未导入课件，请先查看精讲宝典`);
+                  return;
+                }
                 setActiveDeckId(target.deckId);
                 setActiveDeckPage(target.page);
                 setSlideJumpTarget(target);
@@ -542,7 +822,7 @@ export function App() {
           )
         )}
 
-        {/* SECTION 2: 资料 (Unified Guides & Slide Outlines with Clean Mode Switch) */}
+        {/* SECTION 2: 资料 (Unified Guides & Optional Slide Outlines) */}
         {section === 'materials' && (
           <div className="space-y-3">
             {/* One-Click Return Banner when jumped from Quiz or Draw Studio */}
@@ -553,8 +833,12 @@ export function App() {
                     type="button"
                     onClick={() => {
                       const targetCourse = returnContext.courseId;
-                      const targetSec: MainSection = returnContext.kind === 'quiz' ? 'quiz' : 'draw';
-                      const targetTopic = returnContext.kind === 'draw' && returnContext.seTopicKey ? returnContext.seTopicKey : seTopicKey;
+                      const targetSec: MainSection =
+                        returnContext.kind === 'quiz' ? 'quiz' : 'draw';
+                      const targetTopic =
+                        returnContext.kind === 'draw' && returnContext.seTopicKey
+                          ? returnContext.seTopicKey
+                          : seTopicKey;
                       setCourseId(targetCourse);
                       setExamActive(false);
                       if (returnContext.kind === 'quiz') {
@@ -568,7 +852,12 @@ export function App() {
                       try {
                         window.localStorage.setItem(
                           NAV_STORAGE_KEY,
-                          JSON.stringify({ courseId: targetCourse, section: targetSec, materialMode, seTopicKey: targetTopic })
+                          JSON.stringify({
+                            courseId: targetCourse,
+                            section: targetSec,
+                            materialMode,
+                            seTopicKey: targetTopic,
+                          })
                         );
                       } catch {
                         // ignore
@@ -583,9 +872,7 @@ export function App() {
                     <ArrowLeft className="w-3.5 h-3.5" />
                     {returnContext.kind === 'quiz' ? '返回刷题' : '返回画图'}
                   </button>
-                  <span className="text-xs text-stone-300 truncate">
-                    {returnContext.label}
-                  </span>
+                  <span className="text-xs text-stone-300 truncate">{returnContext.label}</span>
                 </div>
                 <button
                   type="button"
@@ -599,7 +886,11 @@ export function App() {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-stone-200/90 px-3 sm:px-4 py-2">
-              <div className="grid grid-cols-2 sm:inline-flex sm:items-center gap-1 bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/70 w-full sm:w-auto">
+              <div
+                className={`${
+                  hasDeck ? 'grid grid-cols-2' : 'inline-flex'
+                } sm:inline-flex sm:items-center gap-1 bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/70 w-full sm:w-auto`}
+              >
                 <button
                   type="button"
                   onClick={() => setMaterialMode('guides')}
@@ -612,37 +903,41 @@ export function App() {
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span>精讲宝典</span>
                   <span className="text-[11px] text-stone-400 tabular-nums">
-                    {`${guideDocCounts[courseId] ?? 0}份`}
+                    {`${guideDocCounts[currentCourse.id] ?? currentCourse.defaultGuideCount ?? 0}份`}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setMaterialMode('decks')}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer whitespace-nowrap ${
-                    materialMode === 'decks'
-                      ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
-                >
-                  <Presentation className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    {courseId === 'os' ? '课件提纲与教材' : '原版课件'}
-                  </span>
-                  <span className="hidden sm:inline text-[11px] text-stone-400 tabular-nums">
-                    {courseId === 'se' ? '706页' : courseId === 'cn' ? '1508页' : '11份'}
-                  </span>
-                </button>
+                {hasDeck && (
+                  <button
+                    type="button"
+                    onClick={() => setMaterialMode('decks')}
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                      materialMode === 'decks'
+                        ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
+                        : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    <Presentation className="w-3.5 h-3.5 shrink-0" />
+                    <span>{currentCourse.deckTabLabel || '原版课件'}</span>
+                    {currentCourse.deckBadge && (
+                      <span className="hidden sm:inline text-[11px] text-stone-400 tabular-nums">
+                        {currentCourse.deckBadge}
+                      </span>
+                    )}
+                  </button>
+                )}
               </div>
               <span className="hidden lg:inline text-xs text-stone-400">
-                {currentCourse.name} · 讲义与课件索引
+                {currentCourse.name} · {hasDeck ? '讲义与课件索引' : '精讲宝典与速查手册'}
               </span>
             </div>
 
-            {materialMode === 'guides' ? (
+            {materialMode === 'guides' || !hasDeck ? (
               <RealStudyReader
-                key={courseId}
-                courseId={courseId}
+                key={currentCourse.id}
+                courseId={currentCourse.id}
                 courseName={currentCourse.name}
+                guideFile={currentCourse.guideFile}
+                searchPlaceholder={currentCourse.searchPlaceholder}
                 initialDocId={activeGuideDocId}
                 initialKeyword={activeGuideKeyword}
                 jumpTarget={guideJumpTarget}
@@ -650,13 +945,15 @@ export function App() {
                 onAddAnnotation={handleAddAnnotation}
                 onDeleteAnnotation={handleDeleteAnnotation}
                 onDocCountLoaded={(cnt) =>
-                  setGuideDocCounts((prev) => (prev[courseId] === cnt ? prev : { ...prev, [courseId]: cnt }))
+                  setGuideDocCounts((prev) =>
+                    prev[currentCourse.id] === cnt ? prev : { ...prev, [currentCourse.id]: cnt }
+                  )
                 }
                 onNotify={notify}
               />
             ) : (
               <TeacherDeckViewer
-                courseId={courseId}
+                courseId={currentCourse.id}
                 courseName={currentCourse.name}
                 initialDeckId={activeDeckId}
                 initialPage={activeDeckPage}
@@ -677,11 +974,15 @@ export function App() {
         )}
 
         {/* SECTION 3: 视频 (Left Chapter Filter on Desktop / Left Slide-Out Drawer on Mobile) */}
-        {section === 'videos' && (
+        {section === 'videos' && hasVideos && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             <MobileSlimTriggerBar
               buttonLabel="视频章节"
-              currentLabel={videoChapter === '全部' ? `全部专精考点（${videoItems.length} 组）` : videoChapter}
+              currentLabel={
+                videoChapter === '全部'
+                  ? `全部专精考点（${videoItems.length} 组）`
+                  : videoChapter
+              }
               onOpen={() => setMobileVideoDrawerOpen(true)}
             />
             <MobileFloatingMenuButton
@@ -710,7 +1011,11 @@ export function App() {
                   }`}
                 >
                   <span>全部考点</span>
-                  <span className={`text-[11px] tabular-nums ${videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'}`}>
+                  <span
+                    className={`text-[11px] tabular-nums ${
+                      videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'
+                    }`}
+                  >
                     {videoItems.length}
                   </span>
                 </button>
@@ -730,7 +1035,9 @@ export function App() {
                     }`}
                   >
                     <span className="truncate">{ch.chapter}</span>
-                    <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">{ch.count}</span>
+                    <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">
+                      {ch.count}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -750,7 +1057,11 @@ export function App() {
                 }`}
               >
                 <span>全部考点</span>
-                <span className={`text-[11px] tabular-nums ${videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'}`}>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    videoChapter === '全部' ? 'text-stone-300' : 'text-stone-400'
+                  }`}
+                >
                   {videoItems.length}
                 </span>
               </button>
@@ -766,26 +1077,31 @@ export function App() {
                   }`}
                 >
                   <span className="truncate">{ch.chapter}</span>
-                  <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">{ch.count}</span>
+                  <span className="text-[11px] text-stone-400 shrink-0 tabular-nums">
+                    {ch.count}
+                  </span>
                 </button>
               ))}
             </aside>
             <div className="lg:col-span-9">
               <VideoHubPanel
-                courseId={courseId}
+                courseId={currentCourse.id}
                 courseName={currentCourse.name}
+                items={videoItems}
+                loading={loadingVideos}
                 selectedChapter={videoChapter}
               />
             </div>
           </div>
         )}
 
-        {/* SECTION 4: 画图 (SE 9 Application Topics Tree / OS Studio / CN TCP Studio) */}
-        {section === 'draw' && (
-          courseId === 'se' ? (
+        {/* SECTION 4: 画图 (Manifest-Driven Draw Studio) */}
+        {section === 'draw' && hasDrawStudio && (
+          currentCourse.drawStudio === 'se' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
               {(() => {
-                const curSeTopic = SE_NINE_TOPICS.find((t) => t.key === seTopicKey) || SE_NINE_TOPICS[0];
+                const curSeTopic =
+                  SE_NINE_TOPICS.find((t) => t.key === seTopicKey) || SE_NINE_TOPICS[0];
                 return (
                   <>
                     <MobileSlimTriggerBar
@@ -827,8 +1143,14 @@ export function App() {
                                   : 'text-stone-700 hover:bg-stone-100'
                               }`}
                             >
-                              <div className="truncate">{t.indexLabel} · {t.shortTitle}</div>
-                              <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-stone-300' : 'text-stone-400'}`}>
+                              <div className="truncate">
+                                {t.indexLabel} · {t.shortTitle}
+                              </div>
+                              <div
+                                className={`text-[10.5px] mt-0.5 truncate ${
+                                  active ? 'text-stone-300' : 'text-stone-400'
+                                }`}
+                              >
                                 {t.pptRef}
                               </div>
                             </button>
@@ -858,9 +1180,15 @@ export function App() {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="truncate">{t.indexLabel} · {t.shortTitle}</span>
+                        <span className="truncate">
+                          {t.indexLabel} · {t.shortTitle}
+                        </span>
                       </div>
-                      <div className={`text-[10.5px] mt-0.5 truncate ${active ? 'text-stone-300' : 'text-stone-400'}`}>
+                      <div
+                        className={`text-[10.5px] mt-0.5 truncate ${
+                          active ? 'text-stone-300' : 'text-stone-400'
+                        }`}
+                      >
                         {t.pptRef}
                       </div>
                     </button>
@@ -879,83 +1207,97 @@ export function App() {
                     setSection('materials');
                     setReturnContext({
                       kind: 'draw',
-                      courseId: 'se',
+                      courseId: currentCourse.id,
                       seTopicKey,
-                      label: `${activeTopicObj?.indexLabel || ''} · ${activeTopicObj?.shortTitle || '软工画图专题'}`,
+                      label: `${activeTopicObj?.indexLabel || ''} · ${
+                        activeTopicObj?.shortTitle || '软工画图专题'
+                      }`,
                     });
-                    notify(`已定位至老师原版课件 ${label || `第 ${page} 页`}（点上方返回键可回到画图专题）`);
+                    notify(
+                      `已定位至老师原版课件 ${
+                        label || `第 ${page} 页`
+                      }（点上方返回键可回到画图专题）`
+                    );
                   }}
                   hideTopicTabs
                 />
               </div>
             </div>
-          ) : courseId === 'os' ? (
+          ) : currentCourse.drawStudio === 'os' ? (
             <div className="space-y-4">
               <OsInteractiveStudio />
-              <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
-                    <Video className="w-4 h-4 text-stone-500" />
-                    操作系统高频计算与画图视频（B 站）
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSection('videos')}
-                    className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
-                  >
-                    全部 {videoItems.length} 组 →
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {videoItems.map((v) => (
-                    <a
-                      key={v.tag}
-                      href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
+              {videoItems.length > 0 && (
+                <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
+                      <Video className="w-4 h-4 text-stone-500" />
+                      {currentCourse.name}高频计算与画图视频（B 站）
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSection('videos')}
+                      className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
                     >
-                      <span className="font-medium shrink-0">{v.tag}</span>
-                      <span className="text-stone-500 truncate">· {v.title}</span>
-                    </a>
-                  ))}
+                      全部 {videoItems.length} 组 →
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {videoItems.map((v) => (
+                      <a
+                        key={v.tag}
+                        href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(
+                          v.bilibiliQuery
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
+                      >
+                        <span className="font-medium shrink-0">{v.tag}</span>
+                        <span className="text-stone-500 truncate">· {v.title}</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
               <div className="bg-white rounded-xl border border-stone-200/90 p-4 sm:p-5">
                 <TcpCongestionInteractive />
               </div>
-              <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
-                    <Video className="w-4 h-4 text-stone-500" />
-                    计算机网络高频计算与画图视频（B 站）
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSection('videos')}
-                    className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
-                  >
-                    完整视频库 →
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {videoItems.map((v) => (
-                    <a
-                      key={v.tag}
-                      href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(v.bilibiliQuery)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
+              {videoItems.length > 0 && (
+                <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
+                      <Video className="w-4 h-4 text-stone-500" />
+                      {currentCourse.name}高频计算与画图视频（B 站）
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSection('videos')}
+                      className="text-xs font-medium text-stone-600 hover:text-stone-900 cursor-pointer"
                     >
-                      <span className="font-medium shrink-0">{v.tag}</span>
-                      <span className="text-stone-500 truncate">· {v.title}</span>
-                    </a>
-                  ))}
+                      完整视频库 →
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {videoItems.map((v) => (
+                      <a
+                        key={v.tag}
+                        href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(
+                          v.bilibiliQuery
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 max-w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 border border-stone-200/80 text-xs transition"
+                      >
+                        <span className="font-medium shrink-0">{v.tag}</span>
+                        <span className="text-stone-500 truncate">· {v.title}</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )
         )}
@@ -963,8 +1305,10 @@ export function App() {
 
       <CustomExamModal
         open={examModalOpen}
-        defaultCourseId={courseId}
+        courses={courses}
+        defaultCourseId={currentCourse.id}
         examBank={examBank}
+        loadingAllCourses={loadingAllShards}
         wrongBook={wrongBook}
         pausedSession={examSession}
         onResumePaused={() => {

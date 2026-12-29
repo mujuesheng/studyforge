@@ -29,7 +29,7 @@ import {
   MobileLeftDrawer,
   MobileSlimTriggerBar,
 } from './MobileLeftDrawer';
-import { ExamQuestion, GuideJumpTarget, QuestionType, SlideJumpTarget } from '../types/study';
+import { BigTopicCategoryRule, ExamQuestion, GuideJumpTarget, QuestionType, SlideJumpTarget } from '../types/study';
 import {
   evaluateQuestionStatus,
   getNormalizedChapter,
@@ -49,7 +49,7 @@ import {
 import { renderReadableBlocks } from '../utils/readableText';
 
 export interface QuizJumpOrigin {
-  courseId: 'os' | 'cn' | 'se';
+  courseId: string;
   courseName: string;
   questionId: string;
   questionLabel: string;
@@ -57,8 +57,9 @@ export interface QuizJumpOrigin {
 }
 
 export interface CleanQuizStudioProps {
-  courseId: 'os' | 'cn' | 'se';
+  courseId: string;
   courseName: string;
+  bigTopicCategories?: BigTopicCategoryRule[];
   examBank: ExamQuestion[];
   wrongBook: WrongBookMap;
   answerMode: AnswerDisplayMode;
@@ -606,6 +607,7 @@ function loadCourseView(courseId: string): SavedCourseView {
 export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseId,
   courseName,
+  bigTopicCategories,
   examBank,
   wrongBook,
   answerMode,
@@ -880,31 +882,58 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     };
 
     if (selectedType === '综合大题') {
-      const order: readonly string[] =
-        courseId === 'os'
-          ? OS_BIG_TOPIC_ORDER
-          : courseId === 'cn'
-            ? CN_BIG_TOPIC_ORDER
-            : SE_BIG_TOPIC_ORDER;
-      const classifier =
-        courseId === 'os'
-          ? getOsBigTopic
-          : courseId === 'cn'
-            ? getCnBigTopic
-            : getSeBigTopic;
-      const map = new Map<string, ExamQuestion[]>();
-      order.forEach((name) => map.set(name, []));
-      typed.forEach((q) => {
-        const t = classifier(q);
-        if (!map.has(t)) map.set(t, []);
-        map.get(t)!.push(q);
-      });
-      return order
-        .map((topic) => buildGroup(topic, map.get(topic) || []))
-        .filter((g) => g.count > 0);
+      if (courseId === 'os' || courseId === 'cn' || courseId === 'se') {
+        const order: readonly string[] =
+          courseId === 'os'
+            ? OS_BIG_TOPIC_ORDER
+            : courseId === 'cn'
+              ? CN_BIG_TOPIC_ORDER
+              : SE_BIG_TOPIC_ORDER;
+        const classifier =
+          courseId === 'os'
+            ? getOsBigTopic
+            : courseId === 'cn'
+              ? getCnBigTopic
+              : getSeBigTopic;
+        const map = new Map<string, ExamQuestion[]>();
+        order.forEach((name) => map.set(name, []));
+        typed.forEach((q) => {
+          const t = classifier(q);
+          if (!map.has(t)) map.set(t, []);
+          map.get(t)!.push(q);
+        });
+        return order
+          .map((topic) => buildGroup(topic, map.get(topic) || []))
+          .filter((g) => g.count > 0);
+      }
+
+      if (bigTopicCategories && bigTopicCategories.length > 0) {
+        const map = new Map<string, ExamQuestion[]>();
+        bigTopicCategories.forEach((rule) => map.set(rule.label, []));
+        const fallbackLabel = '其他综合大题';
+        typed.forEach((q) => {
+          const metaText = `${q.chapter || ''} ${q.knowledgePoint || ''}`.toLowerCase();
+          const stemText = (q.stem || '').toLowerCase();
+          const matched =
+            bigTopicCategories.find((rule) => rule.questionIds?.includes(q.id)) ||
+            bigTopicCategories.find((rule) =>
+              rule.keywords?.some((kw) => metaText.includes(kw.toLowerCase()))
+            ) ||
+            bigTopicCategories.find((rule) =>
+              rule.keywords?.some((kw) => stemText.includes(kw.toLowerCase()))
+            );
+          const label = matched ? matched.label : fallbackLabel;
+          if (!map.has(label)) map.set(label, []);
+          map.get(label)!.push(q);
+        });
+        const orderedLabels = [...bigTopicCategories.map((r) => r.label), fallbackLabel];
+        return orderedLabels
+          .map((topic) => buildGroup(topic, map.get(topic) || []))
+          .filter((g) => g.count > 0);
+      }
     }
 
-    // Objective / Fill-blank / Short-answer: auto-group by normalized chapter across all sources
+    // Objective / Fill-blank / Short-answer (and generic new-course big questions): auto-group by normalized chapter
     const chMap = new Map<string, ExamQuestion[]>();
     typed.forEach((q) => {
       const ch = getNormalizedChapter(q);
@@ -917,7 +946,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     return sortedNames
       .map(({ name }) => buildGroup(name, chMap.get(name) || []))
       .filter((g) => g.count > 0);
-  }, [courseId, courseQuestions, selectedType, userAnswers, selfGrades]);
+  }, [bigTopicCategories, courseId, courseQuestions, selectedType, userAnswers, selfGrades]);
 
   const typeGroupedStats = useMemo(() => {
     let pass = 0;

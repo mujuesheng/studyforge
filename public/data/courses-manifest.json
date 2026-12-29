@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "defaultCourseId": "os",
+  "courses": [
+    {
+      "id": "os",
+      "name": "操作系统",
+      "shortName": "操作系统",
+      "guideFile": "/data/course-os.json",
+      "quizFile": "/data/quizzes-os.json",
+      "deckFile": "/data/decks-os.json",
+      "deckTabLabel": "课件提纲与教材",
+      "deckBadge": "11份",
+      "videoFile": "/data/videos-os.json",
+      "drawStudio": "os",
+      "searchPlaceholder": "PV / 银行家 / openEuler",
+      "defaultGuideCount": 19,
+      "questionCount": 423
+    },
+    {
+      "id": "cn",
+      "name": "计算机网络",
+      "shortName": "计算机网络",
+      "guideFile": "/data/course-cn.json",
+      "quizFile": "/data/quizzes-cn.json",
+      "deckFile": "/data/decks-cn.json",
+      "deckTabLabel": "原版课件",
+      "deckBadge": "1512页",
+      "videoFile": "/data/videos-cn.json",
+      "drawStudio": "cn",
+      "searchPlaceholder": "拥塞 / 子网 / DNS",
+      "defaultGuideCount": 14,
+      "questionCount": 674
+    },
+    {
+      "id": "se",
+      "name": "软件工程",
+      "shortName": "软件工程",
+      "guideFile": "/data/course-se.json",
+      "quizFile": "/data/quizzes-se.json",
+      "deckFile": "/data/decks-se.json",
+      "deckTabLabel": "原版课件",
+      "deckBadge": "706页",
+      "videoFile": "/data/videos-se.json",
+      "drawStudio": "se",
+      "searchPlaceholder": "用例图 / DFD / 敏捷",
+      "defaultGuideCount": 11,
+      "questionCount": 237
+    }
+  ]
+}

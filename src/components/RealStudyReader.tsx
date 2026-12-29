@@ -76,6 +76,8 @@ export interface RealCourseBundle {
 export interface RealStudyReaderProps {
   courseId: string;
   courseName: string;
+  guideFile?: string;
+  searchPlaceholder?: string;
   initialDocId?: string;
   initialKeyword?: string;
   jumpTarget?: GuideJumpTarget;
@@ -147,6 +149,8 @@ function saveReaderView(courseId: string, view: SavedReaderView): void {
 export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   courseId,
   courseName,
+  guideFile,
+  searchPlaceholder,
   initialDocId,
   initialKeyword,
   jumpTarget,
@@ -284,7 +288,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     }
     setLoading(true);
     setBundle(null);
-    fetch(assetUrl(`/data/course-${courseId}.json`))
+    fetch(assetUrl(guideFile || `/data/course-${courseId}.json`))
       .then((res) => {
         if (!res.ok) throw new Error(`该课程（${courseName}）暂未导入真实文档包`);
         return res.json() as Promise<RealCourseBundle>;
@@ -303,7 +307,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [courseId, courseName]);
+  }, [courseId, courseName, guideFile]);
 
   // 2. Sync exact jumpTarget OR legacy initialDocId/initialKeyword OR saved reading spot against loaded bundle
   useEffect(() => {
@@ -1105,7 +1109,11 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`搜索讲义（如 ${courseId === 'se' ? '用例图 / DFD / 敏捷' : courseId === 'os' ? 'PV / 银行家 / openEuler' : '拥塞 / 子网 / DNS'}）`}
+              placeholder={
+                searchPlaceholder
+                  ? `搜索讲义（如 ${searchPlaceholder}）`
+                  : `搜索《${courseName}》讲义关键词…`
+              }
               className="w-full pl-8 pr-7 py-1.5 text-xs bg-[#FAF9F6] border border-stone-200 rounded-lg focus:outline-none focus:border-stone-500 focus:bg-white transition"
             />
             {searchQuery && (

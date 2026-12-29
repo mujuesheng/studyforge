@@ -26,7 +26,7 @@ export type WrongBookMap = Record<string, WrongBookEntry>;
 export interface ImmersiveExamSession {
   id: string;
   title: string;
-  courseIds: ('os' | 'cn' | 'se')[];
+  courseIds: string[];
   orderMode: 'sequential' | 'shuffle';
   questionIds: string[];
   currentIndex: number;
@@ -119,15 +119,17 @@ export function getNormalizedChapter(q: ExamQuestion): string {
     if (ch.includes('押题')) return '期末五大题型综合押题';
     return ch || '操作系统综合';
   }
-  // SE
-  if (ch.includes('SE1') || ch.includes('第3章') || ch.includes('SE3.2')) return 'SE1–SE3 概述、过程模型与敏捷/DevOps';
-  if (ch.includes('SE4') || ch.includes('第5章')) return 'SE4–SE5 软件需求获取与用例图';
-  if (ch.includes('SE6') || ch.includes('第6章') || ch.includes('第7章')) return 'SE6–SE7 需求分析与设计基础';
-  if (ch.includes('SE8')) return 'SE8–SE9 体系结构与界面设计';
-  if (ch.includes('第10章') || ch.includes('DFD')) return 'SE10 详细设计与结构化 DFD';
-  if (ch.includes('第13章') || ch.includes('测试')) return 'SE13 软件测试（黑盒/白盒）';
-  if (ch.includes('九大应用')) return '九大应用分析综合大题';
-  return ch || '软件工程综合';
+  if (q.courseId === 'se') {
+    if (ch.includes('SE1') || ch.includes('第3章') || ch.includes('SE3.2')) return 'SE1–SE3 概述、过程模型与敏捷/DevOps';
+    if (ch.includes('SE4') || ch.includes('第5章')) return 'SE4–SE5 软件需求获取与用例图';
+    if (ch.includes('SE6') || ch.includes('第6章') || ch.includes('第7章')) return 'SE6–SE7 需求分析与设计基础';
+    if (ch.includes('SE8')) return 'SE8–SE9 体系结构与界面设计';
+    if (ch.includes('第10章') || ch.includes('DFD')) return 'SE10 详细设计与结构化 DFD';
+    if (ch.includes('第13章') || ch.includes('测试')) return 'SE13 软件测试（黑盒/白盒）';
+    if (ch.includes('九大应用')) return '九大应用分析综合大题';
+    return ch || '软件工程综合';
+  }
+  return ch.trim() || '综合专项';
 }
 
 export function parseMultiAnswerLetters(ans: string): string[] {
