@@ -1,0 +1,677 @@
+{
+  "courseId": "prob",
+  "courseName": "概率论与数理统计",
+  "docs": [
+    {
+      "id": "prob-big-guide",
+      "fileName": "概率论与数理统计七大必考计算大题通关指南.md",
+      "shortLabel": "★ 概率论与数理统计七大必考计算大题通关指南",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "直击期末七大核心压轴大题：全概率与贝叶斯、一维函数分布与报童模型、二维连续边缘与卷积、数字特征与协方差、切比雪夫与中心极限定理、抽样分布与相合性、矩估计/MLE 与置信区间/假设检验。",
+      "sizeKB": 24.8,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "prob-big-ch1",
+          "title": "专题一：全概率公式、贝叶斯逆概率与几何概型",
+          "sections": [
+            {
+              "id": "prob-big-ch1-sec",
+              "title": "专题一：全概率公式、贝叶斯逆概率与几何概型",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒定型与标准答题模板",
+                  "text": "• **全概率（由因推果）**：把复杂事件 $A$ 按互斥完备的“原因” $B_1, B_2, \\dots, B_n$ 切开，$P(A) = \\sum_{i=1}^n P(B_i)P(A\\mid B_i)$。\n• **贝叶斯（由果溯因）**：凡出现「已知结果 $A$ 已发生，反求由原因 $B_k$ 导致的概率」或「最可能来自哪一类」，直接套 $P(B_k\\mid A) = \\frac{P(B_k)P(A\\mid B_k)}{P(A)}$。\n• **二项分布嵌套全概率**：先用 $B(n, p)$ 算出各损坏件数先验 $P(B_k)$（必验 $\\sum P(B_k)=1$），再逐项乘条件故障率。\n• **二维几何概型（码头等待/会面/折棒成三角形）**：画平面坐标区域，面积比 $\\frac{S(A)}{S(\\Omega)}$，不等待往往比等待更好算（正难则反）！"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频题型与致命避坑对照表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "题型场景",
+                      "核心破题公式",
+                      "高频致命避坑红线"
+                    ],
+                    [
+                      "多零件独立损坏引发故障",
+                      "$P(B_k)=C_n^k p^k (1-p)^{n-k}$，再加权求和",
+                      "求 $P(B_1), P(B_2)$ 严禁漏乘组合数 $C_n^k$！"
+                    ],
+                    [
+                      "医学筛查假阳性逆概率",
+                      "$P(A\\mid\\bar{C}) = 1 - P(\\bar{A}\\mid\\bar{C})$",
+                      "特异度 $P(\\bar{A}\\mid\\bar{C})$ 不是假阳性率，务必先用 $1$ 减！"
+                    ],
+                    [
+                      "多渠道最可能来源决策",
+                      "比较各分子 $P(B_i)P(A\\mid B_i)$ 大小",
+                      "若问“非甲配送（即乙配送）”，条件概率务必改用 $1-P(A\\mid B_i)$！"
+                    ],
+                    [
+                      "不对称码头等待/会面",
+                      "$P(\\text{等待})=1-\\frac{(T-t_1)^2+(T-t_2)^2}{2T^2}$",
+                      "两船卸货时间不同时，两个直角三角形边长分别是 $T-t_1$ 和 $T-t_2$！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/prob/prob-bayes-tree.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：全概率公式（顺推求和）与贝叶斯公式（逆推求后验占比）标准决策概率树。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch2",
+          "title": "专题二：一维随机变量函数分布、正态标准化与最优进货模型",
+          "sections": [
+            {
+              "id": "prob-big-ch2-sec",
+              "title": "专题二：一维随机变量函数分布、正态标准化与最优进货模型",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "求 $Y = g(X)$ 密度的两条黄金路径",
+                  "text": "• **严格单调函数（公式法秒杀）**：反解 $x = h(y)$，确定 $y$ 的新支撑区间，直接套 $f_Y(y) = f_X(h(y))\\cdot |h'(y)|$。特别对线性变换 $Y=aX+b$，绝对不要漏乘系数 $\\frac{1}{|a|}$！\n• **非单调函数如 $Y=X^2$（万能分布函数法）**：先写 $F_Y(y) = P(-\\sqrt{y} \\le X \\le \\sqrt{y})$，画出 $X$ 的支撑区间，按 $\\pm\\sqrt{y}$ 跨过端点切分段积分，再逐段对 $y$ 求导！\n• **报童最优进货模型**：需求 $X$ 密度 $f(x)$，单位获利 $r$、积压亏 $l$，分段写利润 $Y$ 后求导 $E(Y)'=0$，考场 3 秒验算口诀：$F(a^*) = \\frac{r}{r+l}$！"
+                },
+                {
+                  "type": "h3",
+                  "text": "正态标准化与常见变换必背核查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "考点",
+                      "标准公式",
+                      "必做验算动作"
+                    ],
+                    [
+                      "一般正态标准化",
+                      "$X\\sim N(\\mu,\\sigma^2)\\Rightarrow \\frac{X-\\mu}{\\sigma}\\sim N(0,1)$",
+                      "括号第二项是方差 $\\sigma^2$，标准化先开根号找 $\\sigma$！"
+                    ],
+                    [
+                      "负分位与对称区间",
+                      "$\\Phi(-a)=1-\\Phi(a)$，$P(|Z|\\le a)=2\\Phi(a)-1$",
+                      "检查 $P(|X-\\mu|<a)$ 是否有 $2\\Phi(\\frac{a}{\\sigma})-1$"
+                    ],
+                    [
+                      "不对称区间 $Y=X^2$",
+                      "如 $X\\in(-1,2)$，必在 $y=1$ 分 $(0,1)$ 与 $[1,4)$",
+                      "算完 $f_Y(y)$ 必须验证 $\\int f_Y(y)\\,\\mathrm{d}y = 1$！"
+                    ],
+                    [
+                      "二项与泊松近似",
+                      "$n\\ge 20, p\\le 0.05$ 时取 $\\lambda = np$",
+                      "算“至少 2 件”一律用 $1 - P(0) - P(1)$ 别漏 $k=0$！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/prob/prob-normal-3sigma.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 2-1：正态分布 $3\\sigma$ 原则区间占比与标准正态双侧上分位数 $u_{\\alpha/2}$ 几何图示。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch3",
+          "title": "专题三：二维连续随机变量边缘密度、独立性与卷积 $Z=X+Y$",
+          "sections": [
+            {
+              "id": "prob-big-ch3-sec",
+              "title": "专题三：二维连续随机变量边缘密度、独立性与卷积 $Z=X+Y$",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "16 分压轴卷王：四步满分零失误流水线",
+                  "text": "1. **画图定参**：先在 $xOy$ 平面准确画出非零支撑域 $D$，由 $\\iint_D f(x,y)\\,\\mathrm{d}x\\mathrm{d}y = 1$ 定常数 $A$。\n2. **边缘密度**：求 $f_X(x)$ 固定 $x$ 做竖线切穿 $D$ 积 $y$；求 $f_Y(y)$ 固定 $y$ 做横线切穿 $D$ 积 $x$（务必写全支撑区间与“其他为 0”）。\n3. **独立判定**：支撑域非正放矩形直接不独立；若是正放矩形再核对是否 $f(x,y)=f_X(x)f_Y(y)$。\n4. **卷积不等式定限法（神技）**：写 $f_Z(z)=\\int f(x, z-x)\\,\\mathrm{d}x$，直接把 $y=z-x$ 代入支撑域 $D$ 的全部不等式，整理出 $\\max(\\text{下界}) < x < \\min(\\text{上界})$，立刻读出 $z$ 的分段点！"
+                },
+                {
+                  "type": "h3",
+                  "text": "四大高频支撑域卷积定限速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "支撑域 $D$",
+                      "代入 $y=z-x$（或 $x=z-y$）所得积分限",
+                      "$z$ 的分段点"
+                    ],
+                    [
+                      "三角形 $0<y<x<1$",
+                      "$\\frac{z}{2} < x < \\min(z, 1)$",
+                      "$0<z\\le 1$ 与 $1<z<2$"
+                    ],
+                    [
+                      "单位正方形 $0<x<1,0<y<1$",
+                      "$\\max(0, z-1) < x < \\min(1, z)$",
+                      "$0<z\\le 1$ 与 $1<z<2$"
+                    ],
+                    [
+                      "半带状域 $0\\le x\\le 1, y>0$",
+                      "$0 < x < \\min(1, z)$",
+                      "$0<z\\le 1$ 与 $z>1$"
+                    ],
+                    [
+                      "无界楔形域 $-y<x<y, y>0$",
+                      "换对 $y$ 积分：$-y<z-y<y \\iff y > \\frac{z}{2}$",
+                      "仅一段 $z > 0$（令 $u=y-\\frac{z}{2}$）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/prob/prob-2d-convolution.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：三角形支撑域 $0<y<x<1$ 的卷积直线 $x+y=z$ 扫描分段与最终分段密度 $f_Z(z)$ 连续衔接检验。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch4",
+          "title": "专题四：离散联合分布律、协方差、相关系数与数字特征综合",
+          "sections": [
+            {
+              "id": "prob-big-ch4-sec",
+              "title": "专题四：离散联合分布律、协方差、相关系数与数字特征综合",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "协方差与相关系数四大提速杀招",
+                  "text": "• **双线性展开**：$\\mathrm{Cov}(aX+bY+c, dU+eV+f) = ad\\mathrm{Cov}(X,U)+\\cdots$，常数直接扔掉，同字母相乘变方差 $D(\\cdot)$！\n• **极值恒等式验算**：对 $U=\\max(X,Y), V=\\min(X,Y)$，必有 $U+V=X+Y$ 且 $UV=XY$，1 秒验算 $E(U)+E(V)$ 与 $E(UV)$！\n• **零均值正态绝对值期望**：$Z\\sim N(0,\\sigma^2) \\implies E(|Z|) = \\sigma\\sqrt{\\frac{2}{\\pi}}$，配合 $\\max(X,Y)=\\frac{X+Y+|X-Y|}{2}$ 秒杀正态极值期望！\n• **示性变量分解**：求“有球盒子数/成功次数”的期望，拆成 $X=\\sum I_i$，利用期望线性性（不需独立）一步出答案！"
+                },
+                {
+                  "type": "h3",
+                  "text": "独立性与不相关辨析清单"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "命题",
+                      "真假",
+                      "反例 / 充要条件"
+                    ],
+                    [
+                      "$X, Y$ 独立 $\\implies \\rho_{XY} = 0$",
+                      "恒真",
+                      "独立必不相关，$E(XY)=E(X)E(Y)$"
+                    ],
+                    [
+                      "$\\rho_{XY} = 0 \\implies X, Y$ 独立",
+                      "一般为假",
+                      "反例：$X\\sim N(0,1), Y=X^2$ 不相关但确定依赖"
+                    ],
+                    [
+                      "$(X,Y)$ 二维正态且 $\\rho_{XY}=0 \\implies$ 独立",
+                      "充要为真",
+                      "必须强调“联合二维正态”，仅边缘正态不行！"
+                    ],
+                    [
+                      "$Y = aX + b\\ (a\\neq 0)$",
+                      "$|\\rho_{XY}| = 1$",
+                      "$a>0$ 时 $\\rho=+1$，$a<0$ 时 $\\rho=-1$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch5",
+          "title": "专题五：切比雪夫不等式、大数定律与中心极限定理近似",
+          "sections": [
+            {
+              "id": "prob-big-ch5-sec",
+              "title": "专题五：切比雪夫不等式、大数定律与中心极限定理近似",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "样本量估计：切比雪夫 vs 中心极限定理双公式对照",
+                  "text": "若要保证样本均值精度满足 $P(|\\bar{Y} - \\mu| \\le \\varepsilon) \\ge 1 - \\alpha$（已知单样本方差 $\\sigma^2$）：\n• **切比雪夫不等式（保守下界，不依赖分布）**：$1 - \\frac{\\sigma^2}{n\\varepsilon^2} \\ge 1 - \\alpha \\implies n \\ge \\frac{\\sigma^2}{\\alpha \\varepsilon^2}$。\n• **中心极限定理（精确近似，样本量大幅减小）**：$2\\Phi\\left(\\frac{\\varepsilon\\sqrt{n}}{\\sigma}\\right) - 1 \\ge 1 - \\alpha \\implies n \\ge \\frac{u_{\\alpha/2}^2 \\sigma^2}{\\varepsilon^2}$。\n• **单侧容量规划（如服务器/座位防过载）**：$P(X \\le M) \\ge 1 - \\alpha \\implies M \\ge np + u_\\alpha\\sqrt{np(1-p)}$（注意是单侧 $u_\\alpha$ 不是 $u_{\\alpha/2}$！）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "三大中心极限定理与常用标准正态分位数"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "常见置信水平 / 尾概率",
+                      "双侧临界值 $u_{\\alpha/2}$",
+                      "单侧临界值 $u_{\\alpha}$"
+                    ],
+                    [
+                      "$90\\%$（$\\alpha = 0.10$）",
+                      "$u_{0.05} = 1.645$",
+                      "$u_{0.10} = 1.282$"
+                    ],
+                    [
+                      "$95\\%$（$\\alpha = 0.05$）",
+                      "$u_{0.025} = 1.960$",
+                      "$u_{0.05} = 1.645$"
+                    ],
+                    [
+                      "$99\\%$（$\\alpha = 0.01$）",
+                      "$u_{0.005} = 2.576$",
+                      "$u_{0.01} = 2.326$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch6",
+          "title": "专题六：正态抽样分布（$\\chi^2, t, F$）构造与相合性证明",
+          "sections": [
+            {
+              "id": "prob-big-ch6-sec",
+              "title": "专题六：正态抽样分布（$\\chi^2, t, F$）构造与相合性证明",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "三大抽样分布构造“独立性 + 自由度”双核口诀",
+                  "text": "• **$\\chi^2(n)$**：$n$ 个**独立** $N(0,1)$ 平方和；期望 $n$、方差 $2n$；独立可加。\n• **$t(n)$**：$\\frac{N(0,1)}{\\sqrt{\\chi^2(n)/n}}$（分子分母必**独立**！），对称厚尾；$T^2 \\sim F(1, n)$。\n• **$F(n_1, n_2)$**：$\\frac{\\chi^2(n_1)/n_1}{\\chi^2(n_2)/n_2}$（分子分母必**独立**！）；倒数互换自由度 $F_{1-\\alpha}(n_2,n_1) = \\frac{1}{F_\\alpha(n_1,n_2)}$。\n• **费希尔（Fisher）抽样定理**：正态样本 $\\bar{X} \\sim N(\\mu, \\frac{\\sigma^2}{n})$、$\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n-1)$ 且 **$\\bar{X}$ 与 $S^2$ 相互独立**！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/prob/prob-sampling-dists.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：三大抽样分布 $\\chi^2(n)$、$t(n)$、$F(n_1,n_2)$ 概率密度形态及随自由度变化规律对比。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-big-ch7",
+          "title": "专题七：矩估计、极大似然估计、置信区间与假设检验五步法",
+          "sections": [
+            {
+              "id": "prob-big-ch7-sec",
+              "title": "专题七：矩估计、极大似然估计、置信区间与假设检验五步法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "点估计三大高频特殊陷阱（90% 学生中招！）",
+                  "text": "1. **一阶矩失效（偶对称分布如拉普拉斯、$U(-\\theta,\\theta)$）**：$E(X)\\equiv 0$ 不含参数时，立刻升级用二阶原点矩 $E(X^2) = \\frac{1}{n}\\sum X_i^2$！\n2. **支撑域含未知参数（如 $U(0,\\theta)$、移位指数 $x\\ge\\theta$）**：对数似然求导无解！必须列出次序边界约束（$\\theta\\ge X_{(n)}$ 或 $\\theta\\le X_{(1)}$），看单调性直接在端点取 MLE！\n3. **题干给分布函数 $F(x)$ 而非密度 $f(x)$**：第一步先求导 $f(x)=F'(x)$ 再写似然函数，绝不可拿 $F(x_i)$ 连乘！"
+                },
+                {
+                  "type": "h3",
+                  "text": "单正态总体置信区间与假设检验总决策表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "推断目标与已知条件",
+                      "枢轴量 / 检验统计量",
+                      "双侧 $1-\\alpha$ 置信区间",
+                      "双侧拒绝域（水平 $\\alpha$）"
+                    ],
+                    [
+                      "均值 $\\mu$（$\\sigma^2$ 已知）",
+                      "$U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$",
+                      "$\\bar{x}\\pm\\frac{\\sigma}{\\sqrt{n}}u_{\\alpha/2}$",
+                      "$|u| \\ge u_{\\alpha/2}$"
+                    ],
+                    [
+                      "均值 $\\mu$（$\\sigma^2$ 未知）",
+                      "$T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$",
+                      "$\\bar{x}\\pm\\frac{s}{\\sqrt{n}}t_{\\alpha/2}(n-1)$",
+                      "$|t| \\ge t_{\\alpha/2}(n-1)$"
+                    ],
+                    [
+                      "方差 $\\sigma^2$（$\\mu$ 未知）",
+                      "$\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$",
+                      "$\\left[\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right]$",
+                      "$\\chi^2\\ge\\chi^2_{\\alpha/2}$ 或 $\\le\\chi^2_{1-\\alpha/2}$"
+                    ],
+                    [
+                      "方差 $\\sigma^2$（$\\mu$ 已知）",
+                      "$\\chi^2=\\frac{\\sum(X_i-\\mu)^2}{\\sigma_0^2}\\sim\\chi^2(n)$",
+                      "$\\left[\\frac{\\sum(x_i-\\mu)^2}{\\chi^2_{\\alpha/2}(n)},\\ \\frac{\\sum(x_i-\\mu)^2}{\\chi^2_{1-\\alpha/2}(n)}\\right]$",
+                      "自由度用 $n$ 而非 $n-1$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/prob/prob-hypothesis-errors.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：单边假设检验的接受域、拒绝域与第一类错误（弃真 $\\alpha$）、第二类错误（取伪 $\\beta$）面积直观对比。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob-formula-sheet",
+      "fileName": "八大常见分布期望方差与抽样分布估计速查总表.md",
+      "shortLabel": "★ 八大常见分布期望方差与抽样分布/估计速查总表",
+      "role": "公式速查",
+      "resourceType": "sheet",
+      "note": "一页纸囊括八大经典分布期望方差、德摩根与协方差恒等式、大数定律与中心极限定理及常用正态表值、三大抽样分布构造、点估计/置信区间与假设检验全套速查表。",
+      "sizeKB": 16.5,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 5,
+      "sectionCount": 5,
+      "chapters": [
+        {
+          "id": "prob-sheet-ch1",
+          "title": "一、八大常见离散与连续分布期望方差总表",
+          "sections": [
+            {
+              "id": "prob-sheet-ch1-sec",
+              "title": "一、八大常见离散与连续分布期望方差总表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "分布名称与记号",
+                      "分布律 / 概率密度",
+                      "数学期望 $E(X)$",
+                      "方差 $D(X)$",
+                      "核心特性"
+                    ],
+                    [
+                      "$0$-$1$ 分布 $B(1,p)$",
+                      "$P(X=k)=p^k(1-p)^{1-k}\\ (k=0,1)$",
+                      "$p$",
+                      "$p(1-p)$",
+                      "示性变量分解基石"
+                    ],
+                    [
+                      "二项分布 $B(n,p)$",
+                      "$C_n^k p^k(1-p)^{n-k}\\ (k=0,\\dots,n)$",
+                      "$np$",
+                      "$np(1-p)$",
+                      "同 $p$ 独立可加"
+                    ],
+                    [
+                      "泊松分布 $P(\\lambda)$",
+                      "$\\frac{\\lambda^k}{k!}e^{-\\lambda}\\ (k=0,1,\\dots)$",
+                      "$\\lambda$",
+                      "$\\lambda$",
+                      "独立可加 $P(\\lambda_1+\\lambda_2)$"
+                    ],
+                    [
+                      "几何分布 $G(p)$",
+                      "$(1-p)^{k-1}p\\ (k=1,2,\\dots)$",
+                      "$\\frac{1}{p}$",
+                      "$\\frac{1-p}{p^2}$",
+                      "离散唯一无记忆性"
+                    ],
+                    [
+                      "超几何 $H(n,M,N)$",
+                      "$\\frac{C_M^k C_{N-M}^{n-k}}{C_N^n}$",
+                      "$n\\frac{M}{N}$",
+                      "$n\\frac{M}{N}(1-\\frac{M}{N})\\frac{N-n}{N-1}$",
+                      "不放回抽样模型"
+                    ],
+                    [
+                      "均匀分布 $U[a,b]$",
+                      "$\\frac{1}{b-a}\\ (a\\le x\\le b)$",
+                      "$\\frac{a+b}{2}$",
+                      "$\\frac{(b-a)^2}{12}$",
+                      "子区间概率只看长度"
+                    ],
+                    [
+                      "指数分布 $E(\\lambda)$",
+                      "$\\lambda e^{-\\lambda x}\\ (x>0)$",
+                      "$\\frac{1}{\\lambda}$",
+                      "$\\frac{1}{\\lambda^2}$",
+                      "连续无记忆性；$\\min\\sim E(\\sum\\lambda_i)$"
+                    ],
+                    [
+                      "正态分布 $N(\\mu,\\sigma^2)$",
+                      "$\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$",
+                      "$\\mu$",
+                      "$\\sigma^2$",
+                      "独立线性组合仍正态"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-sheet-ch2",
+          "title": "二、概率运算、数字特征与高频恒等式速查",
+          "sections": [
+            {
+              "id": "prob-sheet-ch2-sec",
+              "title": "二、概率运算、数字特征与高频恒等式速查",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "类别",
+                      "必背公式",
+                      "适用条件与秒杀提示"
+                    ],
+                    [
+                      "德摩根律",
+                      "$\\overline{A\\cup B}=\\bar{A}\\bar{B},\\ \\overline{AB}=\\bar{A}\\cup\\bar{B}$",
+                      "条件概率见双杠立刻转补集"
+                    ],
+                    [
+                      "方差计算公式",
+                      "$D(X) = E(X^2) - [E(X)]^2$",
+                      "反求二阶原点矩 $E(X^2) = D(X) + [E(X)]^2$"
+                    ],
+                    [
+                      "线性组合方差",
+                      "$D(aX+bY) = a^2D(X)+b^2D(Y)+2ab\\,\\mathrm{Cov}(X,Y)$",
+                      "注意 $D(X-Y)$ 也有 $+D(Y)$，减号只在交叉项！"
+                    ],
+                    [
+                      "协方差与相关系数",
+                      "$\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$，$\\rho=\\frac{\\mathrm{Cov}}{\\sqrt{D(X)D(Y)}}$",
+                      "$|\\rho|\\le 1$；$Y=aX+b\\ (a\\neq 0) \\iff |\\rho|=1$"
+                    ],
+                    [
+                      "零均值正态绝期",
+                      "$Z\\sim N(0,\\sigma^2)\\implies E(|Z|)=\\sigma\\sqrt{\\frac{2}{\\pi}}$",
+                      "算 $E[\\max(X,Y)]$ 与 $E(|X-Y|)$ 神器"
+                    ],
+                    [
+                      "标准正态偶阶矩",
+                      "$E(Z^2)=1,\\ E(Z^4)=3,\\ E(Z^{2k})=(2k-1)!!$",
+                      "奇数阶中心矩全为 $0$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-sheet-ch3",
+          "title": "三、大数定律、中心极限定理与常用 $\\Phi(x)$ 表值",
+          "sections": [
+            {
+              "id": "prob-sheet-ch3-sec",
+              "title": "三、大数定律、中心极限定理与常用 $\\Phi(x)$ 表值",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "定理名称",
+                      "核心前提",
+                      "极限结论"
+                    ],
+                    [
+                      "切比雪夫不等式",
+                      "方差 $D(X)$ 存在",
+                      "$P(|X-\\mu|\\ge\\varepsilon)\\le\\frac{D(X)}{\\varepsilon^2}$"
+                    ],
+                    [
+                      "切比雪夫大数定律",
+                      "独立，方差一致有界（可不同分布）",
+                      "$\\frac{1}{n}\\sum(X_i-\\mu_i)\\xrightarrow{P} 0$"
+                    ],
+                    [
+                      "辛钦大数定律",
+                      "i.i.d.，期望 $\\mu$ 存在（不需方差）",
+                      "$\\bar{X}\\xrightarrow{P}\\mu$；$\\frac{1}{n}\\sum g(X_i)\\xrightarrow{P} E[g(X)]$"
+                    ],
+                    [
+                      "林德伯格-莱维 CLT",
+                      "i.i.d.，$E=\\mu,\\ D=\\sigma^2>0$",
+                      "$\\frac{\\sum X_i - n\\mu}{\\sqrt{n}\\sigma}\\xrightarrow{d} N(0,1)$"
+                    ],
+                    [
+                      "棣莫弗-拉普拉斯 CLT",
+                      "$X_n\\sim B(n,p)$，$n$ 充分大",
+                      "$\\frac{X_n - np}{\\sqrt{np(1-p)}}\\xrightarrow{d} N(0,1)$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "必背高频标准正态表值",
+                  "text": "$\\Phi(0) = 0.5000$，$\\Phi(1) = 0.8413$，$\\Phi(1.645) = 0.9500$，$\\Phi(1.96) = 0.9750$，$\\Phi(2) = 0.9772$，$\\Phi(2.576) = 0.9950$，$\\Phi(3) = 0.9987$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-sheet-ch4",
+          "title": "四、样本统计量与三大抽样分布速查表",
+          "sections": [
+            {
+              "id": "prob-sheet-ch4-sec",
+              "title": "四、样本统计量与三大抽样分布速查表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "抽样分布",
+                      "定义构造（各分量必独立）",
+                      "期望 / 方差",
+                      "分位数对称 / 倒数性质"
+                    ],
+                    [
+                      "$\\chi^2(n)$",
+                      "$\\sum_{i=1}^n Z_i^2,\\ Z_i\\sim N(0,1)$",
+                      "$E=n,\\ D=2n$",
+                      "非对称右偏，查表需分 $\\chi^2_{\\alpha/2}$ 与 $\\chi^2_{1-\\alpha/2}$"
+                    ],
+                    [
+                      "$t(n)$",
+                      "$\\frac{Z}{\\sqrt{W/n}},\\ W\\sim\\chi^2(n)$",
+                      "$E=0\\ (n>1),\\ D=\\frac{n}{n-2}\\ (n>2)$",
+                      "关于 0 对称：$t_{1-\\alpha}(n) = -t_\\alpha(n)$"
+                    ],
+                    [
+                      "$F(n_1,n_2)$",
+                      "$\\frac{W_1/n_1}{W_2/n_2}$",
+                      "$E=\\frac{n_2}{n_2-2}\\ (n_2>2)$",
+                      "倒数互换：$F_{1-\\alpha}(n_2,n_1) = \\frac{1}{F_\\alpha(n_1,n_2)}$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "样本均值与样本方差必背性质（含非正态与正态）",
+                  "text": "• **任意总体（二阶矩存在）**：$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，$E(\\bar{X}^2)=\\mu^2+\\frac{\\sigma^2}{n}$，$E(S^2)=\\sigma^2$（无偏），$E(M_2^*)=\\frac{n-1}{n}\\sigma^2$（有偏但相合）。\n• **正态总体 $N(\\mu,\\sigma^2)$（费希尔定理）**：$\\bar{X}$ 与 $S^2$ **相互独立**，$\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，从而 $D(S^2)=\\frac{2\\sigma^4}{n-1}$，$D(M_2^*)=\\frac{2(n-1)}{n^2}\\sigma^4$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prob-sheet-ch5",
+          "title": "五、点估计评价标准与单/双边假设检验拒绝域速查",
+          "sections": [
+            {
+              "id": "prob-sheet-ch5-sec",
+              "title": "五、点估计评价标准与单/双边假设检验拒绝域速查",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "检验类型",
+                      "原假设 $H_0$ 与备择假设 $H_1$",
+                      "$U$ 检验拒绝域",
+                      "$t$ 检验拒绝域",
+                      "$\\chi^2$ 检验拒绝域"
+                    ],
+                    [
+                      "双侧检验",
+                      "$H_0:\\theta=\\theta_0,\\ H_1:\\theta\\neq\\theta_0$",
+                      "$|u|\\ge u_{\\alpha/2}$",
+                      "$|t|\\ge t_{\\alpha/2}(n-1)$",
+                      "$\\chi^2\\ge\\chi^2_{\\alpha/2}$ 或 $\\le\\chi^2_{1-\\alpha/2}$"
+                    ],
+                    [
+                      "右侧检验",
+                      "$H_0:\\theta\\le\\theta_0,\\ H_1:\\theta>\\theta_0$",
+                      "$u\\ge u_\\alpha$",
+                      "$t\\ge t_\\alpha(n-1)$",
+                      "$\\chi^2\\ge\\chi^2_\\alpha(n-1)$"
+                    ],
+                    [
+                      "左侧检验",
+                      "$H_0:\\theta\\ge\\theta_0,\\ H_1:\\theta<\\theta_0$",
+                      "$u\\le -u_\\alpha$",
+                      "$t\\le -t_\\alpha(n-1)$",
+                      "$\\chi^2\\le\\chi^2_{1-\\alpha}(n-1)$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "两类错误与点估计三大标准速记",
+                  "text": "• **点估计三大评价标准**：①无偏性 $E(\\hat{\\theta})=\\theta$；②有效性（无偏前提下方差 $D(\\hat{\\theta})$ 越小越有效）；③相合性 $\\hat{\\theta}_n\\xrightarrow{P}\\theta$（切比雪夫充分条件：$E\\to\\theta$ 且 $D\\to 0$）。\n• **两类错误**：第一类错误 $\\alpha = P(\\text{拒绝}H_0\\mid H_0\\text{真})$（弃真）；第二类错误 $\\beta = P(\\text{接受}H_0\\mid H_1\\text{真})$（取伪）。$n$ 固定时 $\\alpha, \\beta$ 此消彼长，唯有增大 $n$ 可同时压低！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1978,6 +1978,411 @@
           ]
         }
       ]
+    },
+    {
+      "id": "algo",
+      "name": "算法分析与设计",
+      "shortName": "算法设计",
+      "guideFile": "/data/course-algo.json",
+      "quizFile": "/data/quizzes-algo.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-algo.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "主定理 / 动态规划 / 矩阵连乘 / LCS / 0-1背包 / 分支限界 / NPC",
+      "defaultGuideCount": 2,
+      "questionCount": 116,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 渐近复杂度证明与递推方程求解",
+          "questionIds": [
+            "algo-ch01-big-01",
+            "algo-ch01-big-02",
+            "algo-ch01-big-03"
+          ],
+          "keywords": [
+            "渐近分析",
+            "Landau",
+            "主定理",
+            "递归树",
+            "替代法",
+            "递推方程"
+          ]
+        },
+        {
+          "label": "2. 分治策略、不平衡划分与线性选择",
+          "questionIds": [
+            "algo-ch02-big-01",
+            "algo-ch02-big-02",
+            "algo-ch02-big-03"
+          ],
+          "keywords": [
+            "快速排序",
+            "1:9",
+            "堆排序",
+            "建堆",
+            "BFPRT",
+            "线性选择",
+            "分治"
+          ]
+        },
+        {
+          "label": "3. 区间与序列动态规划填表（矩阵连乘/LCS/石子合并/编辑距离）",
+          "questionIds": [
+            "algo-ch03-big-01",
+            "algo-ch03-big-02",
+            "algo-ch03-big-05",
+            "algo-ch03-big-07",
+            "algo-ch03-big-08"
+          ],
+          "keywords": [
+            "矩阵连乘",
+            "LCS",
+            "最长公共子序列",
+            "石子合并",
+            "最长回文子序列",
+            "编辑距离"
+          ]
+        },
+        {
+          "label": "4. 背包与树形线性动态规划（0-1背包/钢管切割/OBST）",
+          "questionIds": [
+            "algo-ch03-big-03",
+            "algo-ch03-big-04",
+            "algo-ch03-big-06"
+          ],
+          "keywords": [
+            "0-1背包",
+            "钢管切割",
+            "最优二叉搜索树",
+            "OBST",
+            "填表回溯"
+          ]
+        },
+        {
+          "label": "5. 贪心算法、图论优化与最大流最小割",
+          "questionIds": [
+            "algo-ch04-big-01",
+            "algo-ch04-big-02",
+            "algo-ch04-big-03",
+            "algo-ch04-big-04",
+            "algo-ch04-big-05"
+          ],
+          "keywords": [
+            "哈夫曼",
+            "Dijkstra",
+            "Edmonds-Karp",
+            "最大流",
+            "最小割",
+            "Prim",
+            "Kruskal"
+          ]
+        },
+        {
+          "label": "6. 回溯法与分支限界法解空间树剪枝",
+          "questionIds": [
+            "algo-ch05-big-01",
+            "algo-ch05-big-02",
+            "algo-ch06-big-01",
+            "algo-ch06-big-02"
+          ],
+          "keywords": [
+            "回溯法",
+            "4皇后",
+            "分支限界",
+            "优先队列",
+            "LC",
+            "布线",
+            "TSP"
+          ]
+        },
+        {
+          "label": "7. NP 完全性多项式归约与概率算法",
+          "questionIds": [
+            "algo-ch07-big-01",
+            "algo-ch07-big-02"
+          ],
+          "keywords": [
+            "NP完全",
+            "NPC",
+            "多项式归约",
+            "顶点覆盖",
+            "TSP",
+            "蒙特卡洛",
+            "拉斯维加斯"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob",
+      "name": "概率论与数理统计",
+      "shortName": "概率论",
+      "guideFile": "/data/course-prob.json",
+      "quizFile": "/data/quizzes-prob.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-prob.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "贝叶斯 / 边缘密度 / 期望方差 / 极大似然 / 抽样分布 / 置信区间",
+      "defaultGuideCount": 2,
+      "questionCount": 128,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 全概率公式、贝叶斯逆概率与几何概型",
+          "questionIds": [
+            "prob-ch01-big-01",
+            "prob-ch01-big-02",
+            "prob-ch01-big-03"
+          ],
+          "keywords": [
+            "全概率",
+            "贝叶斯",
+            "后验概率",
+            "假阳性",
+            "几何概型",
+            "码头等待"
+          ]
+        },
+        {
+          "label": "2. 一维随机变量函数、泊松近似与报童最优决策",
+          "questionIds": [
+            "prob-ch02-big-01",
+            "prob-ch02-big-02",
+            "prob-ch02-big-03"
+          ],
+          "keywords": [
+            "Y=X^2",
+            "分布函数法",
+            "泊松近似",
+            "抽检量",
+            "报童模型",
+            "最优进货"
+          ]
+        },
+        {
+          "label": "3. 二维连续边缘密度、独立性与卷积 Z=X+Y",
+          "questionIds": [
+            "prob-ch03-big-01",
+            "prob-ch03-big-02",
+            "prob-ch03-big-03",
+            "prob-ch03-big-04",
+            "prob-ch03-big-05"
+          ],
+          "keywords": [
+            "边缘密度",
+            "卷积公式",
+            "Z=X+Y",
+            "独立性",
+            "最小均方误差",
+            "max/min"
+          ]
+        },
+        {
+          "label": "4. 离散联合分布律、协方差与相关系数综合",
+          "questionIds": [
+            "prob-ch04-big-01",
+            "prob-ch04-big-02",
+            "prob-ch04-big-03",
+            "prob-ch04-big-04"
+          ],
+          "keywords": [
+            "联合分布表",
+            "协方差",
+            "相关系数",
+            "多项分布",
+            "示性变量"
+          ]
+        },
+        {
+          "label": "5. 切比雪夫不等式与中心极限定理样本量/规划",
+          "questionIds": [
+            "prob-ch05-big-01",
+            "prob-ch05-big-02"
+          ],
+          "keywords": [
+            "蒙特卡洛",
+            "切比雪夫",
+            "中心极限定理",
+            "棣莫弗-拉普拉斯",
+            "样本量"
+          ]
+        },
+        {
+          "label": "6. 三大抽样分布构造与样本方差相合性证明",
+          "questionIds": [
+            "prob-ch06-big-01",
+            "prob-ch06-big-02"
+          ],
+          "keywords": [
+            "卡方分布",
+            "t分布",
+            "F分布",
+            "费希尔定理",
+            "相合估计量"
+          ]
+        },
+        {
+          "label": "7. 矩估计、极大似然估计、置信区间与假设检验",
+          "questionIds": [
+            "prob-ch07-big-01",
+            "prob-ch07-big-02",
+            "prob-ch07-big-03",
+            "prob-ch07-big-04",
+            "prob-ch07-big-05",
+            "prob-ch07-big-06",
+            "prob-ch07-big-07"
+          ],
+          "keywords": [
+            "矩估计",
+            "极大似然估计",
+            "边界MLE",
+            "置信区间",
+            "t检验",
+            "卡方检验"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dm",
+      "name": "离散数学",
+      "shortName": "离散数学",
+      "guideFile": "/data/course-dm.json",
+      "quizFile": "/data/quizzes-dm.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-dm.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "主析取范式 / 谓词推理 / 哈斯图 / Warshall / 群论 / 欧拉图",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 主范式计算与命题自然推理",
+          "questionIds": [
+            "dm-ch01-big-01",
+            "dm-ch01-big-02",
+            "dm-ch01-big-03",
+            "dm-ch01-big-04"
+          ],
+          "keywords": [
+            "主析取范式",
+            "主合取范式",
+            "自然推理",
+            "CP规则",
+            "归谬法",
+            "破案推理"
+          ]
+        },
+        {
+          "label": "2. 前束范式与一阶谓词推理",
+          "questionIds": [
+            "dm-ch02-big-01",
+            "dm-ch02-big-02",
+            "dm-ch02-big-03"
+          ],
+          "keywords": [
+            "前束合取范式",
+            "前束析取范式",
+            "变元改名",
+            "US",
+            "ES",
+            "EG",
+            "先ES后US"
+          ]
+        },
+        {
+          "label": "3. Warshall 传递闭包、等价与复合关系证明",
+          "questionIds": [
+            "dm-ch03-big-01",
+            "dm-ch03-big-03",
+            "dm-ch03-big-04",
+            "dm-ch03-big-05",
+            "dm-ch03-big-06"
+          ],
+          "keywords": [
+            "Warshall",
+            "传递闭包",
+            "等价关系",
+            "循环性",
+            "复合关系",
+            "幂等性"
+          ]
+        },
+        {
+          "label": "4. 偏序集哈斯图与八大特殊元素",
+          "questionIds": [
+            "dm-ch03-big-02"
+          ],
+          "keywords": [
+            "哈斯图",
+            "偏序集",
+            "盖住关系",
+            "极大元",
+            "最大元",
+            "上确界",
+            "下确界"
+          ]
+        },
+        {
+          "label": "5. 复合函数单满射与鸽巢原理证明",
+          "questionIds": [
+            "dm-ch04-big-01",
+            "dm-ch04-big-02"
+          ],
+          "keywords": [
+            "复合函数",
+            "单射",
+            "满射",
+            "反例",
+            "鸽巢原理",
+            "互素",
+            "整除"
+          ]
+        },
+        {
+          "label": "6. 子群判定、拉格朗日定理与群同构",
+          "questionIds": [
+            "dm-ch05-big-01",
+            "dm-ch05-big-02",
+            "dm-ch05-big-03",
+            "dm-ch05-big-04",
+            "dm-ch05-big-05"
+          ],
+          "keywords": [
+            "四元数群",
+            "中心化子",
+            "子群判定",
+            "拉格朗日定理",
+            "左陪集",
+            "阿贝尔群",
+            "内自同构"
+          ]
+        },
+        {
+          "label": "7. 最小生成树、欧拉公式与最优二叉树",
+          "questionIds": [
+            "dm-ch06-big-01",
+            "dm-ch06-big-02",
+            "dm-ch06-big-03",
+            "dm-ch06-big-04",
+            "dm-ch06-big-05",
+            "dm-ch06-big-06"
+          ],
+          "keywords": [
+            "Kruskal",
+            "最小生成树",
+            "欧拉公式",
+            "握手定理",
+            "邻接矩阵",
+            "欧拉图",
+            "哈密顿图",
+            "哈夫曼树",
+            "WPL"
+          ]
+        }
+      ]
     }
   ]
 }
