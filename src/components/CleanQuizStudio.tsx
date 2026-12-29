@@ -46,7 +46,7 @@ import {
   stripOptionLetterPrefix,
   WrongBookMap,
 } from '../utils/quizStorage';
-import { renderReadableBlocks } from '../utils/readableText';
+import { renderInlineRichText, renderReadableBlocks } from '../utils/readableText';
 
 export interface QuizJumpOrigin {
   courseId: string;
@@ -1762,7 +1762,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                       <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-semibold mt-0.5 ${badgeClass}`}>
                         {letterLabel}
                       </span>
-                      <span className="leading-relaxed whitespace-pre-wrap break-words">{displayText}</span>
+                      <span className="leading-relaxed whitespace-pre-wrap break-words">
+                        {renderInlineRichText(displayText)}
+                      </span>
                     </div>
                     {chosen !== undefined && isRightOption && <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />}
                     {chosen !== undefined && isSelected && !isRightOption && <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-1" />}

@@ -1,4 +1,18 @@
 import React from 'react';
+import katex from 'katex';
+
+function renderKatexHtml(expr: string, displayMode: boolean): string {
+  try {
+    return katex.renderToString(expr.trim(), {
+      displayMode,
+      throwOnError: false,
+      strict: false,
+      trust: false,
+    });
+  } catch {
+    return expr;
+  }
+}
 
 export interface HighlightOptions {
   query?: string;
@@ -70,6 +84,8 @@ function renderHighlightedLeaf(
 export function stripMarkdownForSnippet(text: string): string {
   if (!text) return '';
   return text
+    .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
+    .replace(/\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$/g, '$1')
     .replace(/\*\*([^*\n]+)\*\*/g, '$1')
     .replace(/`([^`\n]+)`/g, '$1')
     .replace(/\s+/g, ' ')
@@ -77,9 +93,9 @@ export function stripMarkdownForSnippet(text: string): string {
 }
 
 /**
- * Parses lightweight inline markdown (**bold**, `code`) cleanly AND supports
- * simultaneous keyword <mark> highlighting so raw markdown syntax never leaks
- * into student-facing stems, study guides, explanations, or tables.
+ * Parses lightweight inline markdown (**bold**, `code`) AND KaTeX math ($...$, $$...$$)
+ * cleanly AND supports simultaneous keyword <mark> highlighting so raw syntax never leaks
+ * into student-facing stems, options, study guides, explanations, or tables.
  */
 export function renderInlineRichText(
   text: string,
@@ -88,34 +104,51 @@ export function renderInlineRichText(
   if (!text) return null;
   const matcher = buildHighlightMatcher(highlight);
 
-  if (!text.includes('**') && !text.includes('`')) {
+  if (!text.includes('**') && !text.includes('`') && !text.includes('$')) {
     return renderHighlightedLeaf(text, matcher, 'plain');
   }
 
-  const tokens = text.split(/(\*\*(?:[^*\n]|\*(?!\*))+\*\*|`[^`\n]+`)/g);
+  const tokens = text.split(
+    /(\$\$[^$\n]+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|`[^`\n]+`)/g
+  );
   return (
     <>
       {tokens.map((tok, i) => {
         if (!tok) return null;
+        if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
+          const expr = tok.slice(2, -2);
+          return (
+            <span
+              key={`dm-${i}`}
+              className="block my-2 overflow-x-auto text-center"
+              dangerouslySetInnerHTML={{ __html: renderKatexHtml(expr, true) }}
+            />
+          );
+        }
+        if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
+          const expr = tok.slice(1, -1);
+          // Avoid converting literal prices like "$100" when paired accidentally across prose
+          if (/^\d[\d,.]*$/.test(expr.trim())) {
+            return (
+              <React.Fragment key={i}>
+                {renderHighlightedLeaf(tok, matcher, `p${i}`)}
+              </React.Fragment>
+            );
+          }
+          return (
+            <span
+              key={`im-${i}`}
+              className="inline-block align-baseline mx-[1px]"
+              dangerouslySetInnerHTML={{ __html: renderKatexHtml(expr, false) }}
+            />
+          );
+        }
         if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
           const inner = tok.slice(2, -2);
           return (
             <strong key={i} className="font-semibold text-stone-900">
-              {inner.includes('`')
-                ? inner.split(/(`[^`\n]+`)/g).map((sub, si) =>
-                    sub.startsWith('`') && sub.endsWith('`') && sub.length > 2 ? (
-                      <code
-                        key={`bc-${i}-${si}`}
-                        className="font-mono text-[0.9em] bg-stone-100/90 text-stone-900 px-1 py-0.5 rounded border border-stone-200/80"
-                      >
-                        {renderHighlightedLeaf(sub.slice(1, -1), matcher, `bc${i}-${si}`)}
-                      </code>
-                    ) : (
-                      <React.Fragment key={`bt-${i}-${si}`}>
-                        {renderHighlightedLeaf(sub, matcher, `bt${i}-${si}`)}
-                      </React.Fragment>
-                    )
-                  )
+              {inner.includes('`') || inner.includes('$')
+                ? renderInlineRichText(inner, highlight)
                 : renderHighlightedLeaf(inner, matcher, `b${i}`)}
             </strong>
           );
@@ -164,7 +197,8 @@ function replaceOutsideInlineMarkdown(input: string, regex: RegExp): string {
     const before = full.slice(0, offset + p1.length);
     const boldMarks = (before.match(/\*\*/g) || []).length;
     const codeMarks = (before.match(/`/g) || []).length;
-    if (boldMarks % 2 === 1 || codeMarks % 2 === 1) {
+    const singleDollars = (before.replace(/\$\$/g, '').match(/\$/g) || []).length;
+    if (boldMarks % 2 === 1 || codeMarks % 2 === 1 || singleDollars % 2 === 1) {
       return match;
     }
     return `${p1}\n${p2}`;

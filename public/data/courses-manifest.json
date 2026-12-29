@@ -46,6 +46,455 @@
       "searchPlaceholder": "用例图 / DFD / 敏捷",
       "defaultGuideCount": 11,
       "questionCount": 237
+    },
+    {
+      "id": "ds",
+      "name": "数据结构与算法",
+      "shortName": "数据结构",
+      "guideFile": "/data/course-ds.json",
+      "quizFile": "/data/quizzes-ds.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-ds.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "AVL / Dijkstra / 哈夫曼 / 散列 / 快排",
+      "defaultGuideCount": 2,
+      "questionCount": 135,
+      "bigTopicCategories": [
+        {
+          "label": "1. 复杂度分析与递推/矩阵存储",
+          "questionIds": [
+            "ds-ch1-big-01",
+            "ds-ch1-big-02"
+          ],
+          "keywords": [
+            "复杂度",
+            "递推",
+            "主定理",
+            "对称矩阵",
+            "压缩存储"
+          ]
+        },
+        {
+          "label": "2. 栈队列与表达式转换",
+          "questionIds": [
+            "ds-ch3-big-01",
+            "ds-ch3-big-02",
+            "ds-ch3-big-03"
+          ],
+          "keywords": [
+            "中缀",
+            "后缀",
+            "括号匹配",
+            "出栈序列",
+            "双栈"
+          ]
+        },
+        {
+          "label": "3. 二叉树遍历还原与树/森林转换",
+          "questionIds": [
+            "ds-ch4-big-01",
+            "ds-ch4-big-02",
+            "ds-ch4-big-03"
+          ],
+          "keywords": [
+            "先序",
+            "中序",
+            "线索",
+            "森林",
+            "顺序数组存储"
+          ]
+        },
+        {
+          "label": "4. 二叉堆建堆调整与哈夫曼编码",
+          "questionIds": [
+            "ds-ch5-big-01",
+            "ds-ch5-big-02",
+            "ds-ch5-big-03"
+          ],
+          "keywords": [
+            "大根堆",
+            "小根堆",
+            "快速建堆",
+            "哈夫曼",
+            "WPL"
+          ]
+        },
+        {
+          "label": "5. BST / AVL 旋转与 B 树操作",
+          "questionIds": [
+            "ds-ch6-big-01",
+            "ds-ch6-big-02",
+            "ds-ch6-big-03"
+          ],
+          "keywords": [
+            "BST",
+            "AVL",
+            "平衡二叉树",
+            "B 树",
+            "B树"
+          ]
+        },
+        {
+          "label": "6. 散列表构造、冲突处理与 ASL 计算",
+          "questionIds": [
+            "ds-ch7-big-01",
+            "ds-ch7-big-02",
+            "ds-ch7-big-03"
+          ],
+          "keywords": [
+            "散列表",
+            "线性探测",
+            "平方探测",
+            "链地址法",
+            "ASL"
+          ]
+        },
+        {
+          "label": "7. 图遍历、最小生成树与最短路",
+          "questionIds": [
+            "ds-ch8-big-01",
+            "ds-ch8-big-02",
+            "ds-ch8-big-03"
+          ],
+          "keywords": [
+            "Dijkstra",
+            "Floyd",
+            "Prim",
+            "Kruskal",
+            "最小生成树"
+          ]
+        },
+        {
+          "label": "8. 拓扑排序与 AOE 关键路径",
+          "questionIds": [
+            "ds-ch8-big-04",
+            "ds-ch8-big-05"
+          ],
+          "keywords": [
+            "拓扑",
+            "逆拓扑",
+            "AOE",
+            "关键路径"
+          ]
+        },
+        {
+          "label": "9. 排序算法手演与稳定性对比",
+          "questionIds": [
+            "ds-ch9-big-01",
+            "ds-ch9-big-02",
+            "ds-ch9-big-03"
+          ],
+          "keywords": [
+            "插入排序",
+            "冒泡",
+            "希尔",
+            "归并",
+            "快速排序",
+            "堆排序",
+            "基数排序"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "name": "数字逻辑",
+      "shortName": "数字逻辑",
+      "guideFile": "/data/course-dl.json",
+      "quizFile": "/data/quizzes-dl.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-dl.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "卡诺图 / 触发器 / MUX / 计数器 / 状态机",
+      "defaultGuideCount": 2,
+      "questionCount": 115,
+      "bigTopicCategories": [
+        {
+          "label": "数制补码与卡诺图化简",
+          "keywords": [
+            "补码",
+            "进制",
+            "格雷码",
+            "卡诺图",
+            "或-与式",
+            "与非门",
+            "逻辑方程"
+          ]
+        },
+        {
+          "label": "MSI组合设计与竞争冒险",
+          "keywords": [
+            "74LS138",
+            "74LS151",
+            "译码器",
+            "数据选择器",
+            "偶校验",
+            "一致",
+            "竞争-冒险",
+            "竞争冒险"
+          ]
+        },
+        {
+          "label": "触发器波形与功能互换",
+          "keywords": [
+            "波形",
+            "锁存器",
+            "互换",
+            "触发器",
+            "异步置位",
+            "清零"
+          ]
+        },
+        {
+          "label": "同步/异步时序分析与计数器",
+          "keywords": [
+            "时序",
+            "序列检测器",
+            "计数器",
+            "扭环形",
+            "74LS161",
+            "自启动",
+            "可逆"
+          ]
+        },
+        {
+          "label": "Verilog画图与代码设计",
+          "keywords": [
+            "Verilog",
+            "非阻塞",
+            "阻塞",
+            "移位寄存器",
+            "状态机",
+            "FSM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phys1",
+      "name": "大学物理（上）",
+      "shortName": "大学物理上",
+      "guideFile": "/data/course-phys1.json",
+      "quizFile": "/data/quizzes-phys1.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-phys1.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "刚体 / 高斯定理 / 安培环路 / 动生电动势",
+      "defaultGuideCount": 2,
+      "questionCount": 169,
+      "bigTopicCategories": [
+        {
+          "label": "★★ 专项1 · 积分求运动学与自然坐标系",
+          "keywords": [
+            "质点运动学",
+            "曲率半径",
+            "切向",
+            "法向加速度",
+            "分离变量",
+            "靠墙滑杆"
+          ]
+        },
+        {
+          "label": "★ 专项2 · 牛顿运动定律与变力积分",
+          "keywords": [
+            "牛顿运动定律",
+            "非惯性系",
+            "变阻力",
+            "漏斗",
+            "电梯",
+            "攀爬"
+          ]
+        },
+        {
+          "label": "★ 专项3 · 碰撞、动量角动量与功和能",
+          "keywords": [
+            "动量",
+            "冲量",
+            "保守力",
+            "势能",
+            "机械能",
+            "椭圆轨道",
+            "圆锥摆"
+          ]
+        },
+        {
+          "label": "★★ 专项4 · 刚体定轴转动（滑轮耦合与碰撞上摆）",
+          "keywords": [
+            "刚体定轴转动",
+            "转动定律",
+            "滑轮",
+            "滚轮",
+            "细杆",
+            "角动量守恒"
+          ],
+          "questionIds": [
+            "phys1-2023-39",
+            "phys1-2022-39",
+            "phys1-2021-36",
+            "phys1-2020-38",
+            "phys1-2019-40",
+            "phys1-2018-23"
+          ]
+        },
+        {
+          "label": "★★ 专项5 · 带电体微元积分与高斯定理",
+          "keywords": [
+            "静电场",
+            "高斯定理",
+            "微元积分",
+            "非均匀带电球",
+            "半圆环",
+            "挖孔"
+          ],
+          "questionIds": [
+            "phys1-2023-40",
+            "phys1-2018-24"
+          ]
+        },
+        {
+          "label": "★ 专项6 · 导体球壳静电平衡与电容",
+          "keywords": [
+            "静电平衡",
+            "接地",
+            "导体球",
+            "电介质",
+            "电容器",
+            "电位移"
+          ]
+        },
+        {
+          "label": "★★ 专项7 · 毕奥-萨伐尔与安培环路定理",
+          "keywords": [
+            "稳恒磁场",
+            "安培环路",
+            "毕奥-萨伐尔",
+            "螺线管",
+            "霍尔效应",
+            "挖空圆柱"
+          ],
+          "questionIds": [
+            "phys1-2018-25"
+          ]
+        },
+        {
+          "label": "★★ 专项8 · 动生/感生电动势与自感互感",
+          "keywords": [
+            "电磁感应",
+            "动生电动势",
+            "感生电场",
+            "有旋电场",
+            "磁通量",
+            "互感",
+            "位移电流"
+          ],
+          "questionIds": [
+            "phys1-2022-40",
+            "phys1-2021-37",
+            "phys1-2020-39",
+            "phys1-2019-41"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phys2",
+      "name": "大学物理（下）",
+      "shortName": "大学物理下",
+      "guideFile": "/data/course-phys2.json",
+      "quizFile": "/data/quizzes-phys2.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-phys2.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "卡诺循环 / 波动方程 / 牛顿环 / 光栅缺级 / 光电效应",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "bigTopicCategories": [
+        {
+          "label": "气体动理论与速率分布",
+          "keywords": [
+            "气体动理论",
+            "速率分布",
+            "自由程",
+            "麦克斯韦"
+          ]
+        },
+        {
+          "label": "热力学循环与熵变",
+          "keywords": [
+            "热力学循环",
+            "奥托循环",
+            "多方过程",
+            "熵变",
+            "卡诺"
+          ]
+        },
+        {
+          "label": "简谐振动与旋转矢量",
+          "keywords": [
+            "简谐振动",
+            "旋转矢量",
+            "弹簧振子",
+            "振动合成"
+          ]
+        },
+        {
+          "label": "机械波方程、驻波与多普勒",
+          "keywords": [
+            "波动方程",
+            "波形图",
+            "相干波源",
+            "多普勒",
+            "驻波"
+          ]
+        },
+        {
+          "label": "双缝、薄膜、劈尖与牛顿环干涉",
+          "keywords": [
+            "双缝",
+            "薄膜干涉",
+            "劈尖",
+            "牛顿环",
+            "迈克尔逊"
+          ]
+        },
+        {
+          "label": "单缝衍射、瑞利判据与光栅缺级",
+          "keywords": [
+            "单缝衍射",
+            "光栅",
+            "缺级",
+            "瑞利判据"
+          ]
+        },
+        {
+          "label": "马吕斯与布儒斯特偏振",
+          "keywords": [
+            "马吕斯",
+            "偏振片",
+            "布儒斯特",
+            "波片"
+          ]
+        },
+        {
+          "label": "狭义相对论时空与质能碰撞",
+          "keywords": [
+            "洛伦兹",
+            "相对论",
+            "静质量",
+            "质能"
+          ]
+        },
+        {
+          "label": "康普顿、氢原子与无限深势阱",
+          "keywords": [
+            "康普顿",
+            "氢原子",
+            "巴耳末",
+            "无限深势阱",
+            "光电效应"
+          ]
+        }
+      ]
     }
   ]
 }

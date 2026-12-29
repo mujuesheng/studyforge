@@ -1,0 +1,642 @@
+{
+  "courseId": "phys1",
+  "courseName": "大学物理（上）",
+  "docs": [
+    {
+      "id": "phys1-big-guide",
+      "fileName": "大学物理（上）八大计算大题公式与破题套路.md",
+      "shortLabel": "★ 八大计算大题公式与破题套路",
+      "role": "core",
+      "resourceType": "guide",
+      "note": "覆盖力学与电磁学全部八大高频计算母型与历年真题破题模板",
+      "sizeKB": 48.0,
+      "modifiedDate": "06.25",
+      "chapterCount": 8,
+      "sectionCount": 8,
+      "chapters": [
+        {
+          "id": "phys1-big-ch-1",
+          "title": "套路一：积分求运动学与自然坐标系",
+          "sections": [
+            {
+              "id": "phys1-big-ch-1-sec-1",
+              "title": "变加速度分离变量积分与自然坐标系法向/切向加速度",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 三类变加速度微分方程万能破题法"
+                },
+                {
+                  "type": "p",
+                  "text": "大学物理运动学不再局限于匀变速直线运动，看到加速度是时间、速度或坐标的函数时，直接选用对应的微商形式分离变量积分："
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "已知条件类型",
+                      "选用微商形式",
+                      "分离变量与积分套路",
+                      "真题高频实例"
+                    ],
+                    [
+                      "已知 $a = f(t)$",
+                      "$a = \\frac{dv}{dt}$",
+                      "$\\int_{v_0}^v dv = \\int_0^t f(t)\\,dt$",
+                      "已知 $F(t)=4+3t^2$ 求末速度"
+                    ],
+                    [
+                      "已知 $a = f(v)$ 或 $f(v,t)$",
+                      "$a = \\frac{dv}{dt}$",
+                      "$\\int_{v_0}^v \\frac{dv}{f(v)} = \\int_0^t dt$",
+                      "$a=-kv^2 t$、$a=-3v$、$a=A-Bv$"
+                    ],
+                    [
+                      "已知 $a = f(x)$ 或 $F(v)$ 求 $v(x)$",
+                      "$a = v\\frac{dv}{dx}$",
+                      "$\\int_{v_0}^v v\\,dv = \\int_{x_0}^x f(x)\\,dx$",
+                      "$F=-kv^2$ 求 $v(x)=v_0 e^{-\\frac{k}{m}x}$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 自然坐标系与曲率半径速解"
+                },
+                {
+                  "type": "p",
+                  "text": "平面曲线运动中，加速度分解为切向加速度 $a_t = \\frac{dv}{dt} = \\frac{d^2 s}{dt^2}$（改变速率大小）与法向加速度 $a_n = \\frac{v^2}{\\rho} = R\\omega^2$（改变速度方向），总加速度大小 $a = \\sqrt{a_t^2 + a_n^2}$。"
+                },
+                {
+                  "type": "callout",
+                  "title": "高频送分技巧：斜抛最高点曲率半径 & 相对运动",
+                  "text": "• 斜抛运动最高点速度纯水平 $v_P = v_0\\cos\\theta$，重力加速度 $g$ 垂直速度即 $a_n = g$，秒出曲率半径 $\\rho = \\frac{v_0^2\\cos^2\\theta}{g}$。\n• 靠墙滑杆关联速度：设杆与竖直墙夹角 $\\theta$，直接写出 $x_B = L\\sin\\theta,\\; y_A = L\\cos\\theta$ 并对时间求导，绝不靠画图硬猜！\n• 相对速度铁律：$\\vec{v}_{BA} = \\vec{v}_B - \\vec{v}_A$，风向指“风吹来的方向”。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-2",
+          "title": "套路二：牛顿运动定律、非惯性系与变力积分",
+          "sections": [
+            {
+              "id": "phys1-big-ch-2-sec-1",
+              "title": "非惯性系等效重力、临界摩擦与变力动力学",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 三大动力学核心技巧"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典模型",
+                      "破题核心方程",
+                      "高频陷阱提醒"
+                    ],
+                    [
+                      "加速上升电梯内阿特伍德机",
+                      "等效重力 $g' = g + a$，绳张力 $T = \\frac{2m_1 m_2}{m_1+m_2}(g+a)$",
+                      "向上加速用 $g+a$，向下加速用 $g-a$"
+                    ],
+                    [
+                      "旋转圆锥漏斗最大/最小角速度",
+                      "最大 $\\omega$ 时静摩擦沿斜面向下：$N(\\cos\\theta-\\mu_0\\sin\\theta)=mg$，$N(\\sin\\theta+\\mu_0\\cos\\theta)=m\\omega^2 r$",
+                      "分清上滑趋势（最大 $\\omega$，分子加分母减）与下滑趋势（最小 $\\omega$）"
+                    ],
+                    [
+                      "人相对绳攀爬+定滑轮",
+                      "物块下加速 $a_1 \\implies$ 人侧绳上加速 $a_1 \\implies$ 人对地加速度 $a = a_1 + a_0$",
+                      "牛顿第二定律必须代入**对地绝对加速度** $a$！"
+                    ],
+                    [
+                      "变阻力 $F = -kv^2$ 求 $v(x)$",
+                      "$m v\\frac{dv}{dx} = -kv^2 \\implies \\frac{dv}{v} = -\\frac{k}{m}dx \\implies v = v_0 e^{-\\frac{k}{m}x}$",
+                      "题目问 $v(x)$ 就用 $v\\frac{dv}{dx}$，问 $v(t)$ 才用 $\\frac{dv}{dt}$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "牛顿定律适用范围",
+                  "text": "牛顿运动定律仅适用于**惯性参考系**中的**宏观、低速**运动的**质点**。在非惯性系中应用时必须引入惯性力 $\\vec{F}_i = -m\\vec{a}_0$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-3",
+          "title": "套路三：动量、角动量、保守力势能与机械能守恒",
+          "sections": [
+            {
+              "id": "phys1-big-ch-3-sec-1",
+              "title": "三大守恒律判定矩阵与势能梯度计算",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 冲量、角动量与机械能守恒判定表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "物理规律",
+                      "守恒充要条件",
+                      "内力是否影响总量",
+                      "真题必考结论"
+                    ],
+                    [
+                      "动量守恒 $\\sum\\vec{p}=\\text{常矢量}$",
+                      "系统合外力 $\\sum\\vec{F}_外 = \\vec{0}$",
+                      "内力总冲量恒为 $0$，**不影响**",
+                      "斜射子弹击悬木块：仅水平方向守恒；击斜面木块：仅沿斜面方向守恒"
+                    ],
+                    [
+                      "角动量守恒 $\\sum\\vec{L}=\\text{常矢量}$",
+                      "对参考点/轴合外力矩 $\\sum\\vec{M}_外 = \\vec{0}$",
+                      "内力矩总和恒为 $0$，**不影响**",
+                      "有心力（万有引力）对力心守恒；圆锥摆对圆心 $O$ 守恒但对悬点 $A$ 不守恒"
+                    ],
+                    [
+                      "机械能守恒 $E_k+E_p=\\text{常量}$",
+                      "外力总功 + 非保守内力总功 $= 0$",
+                      "保守内力不改机械能，非保守内力（如摩擦、非弹性碰撞）**会改变**",
+                      "卫星椭圆轨道 $E_{k1}-E_{k2}=GMm(\\frac{1}{r_1}-\\frac{1}{r_2})$；圆轨道 $E=-\\frac{k}{2r}$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 保守力与势能互求（必带负号！）"
+                },
+                {
+                  "type": "p",
+                  "text": "由势能求保守力：$\\vec{F} = -\\nabla E_p = -\\frac{\\partial E_p}{\\partial x}\\vec{i} - \\frac{\\partial E_p}{\\partial y}\\vec{j} - \\frac{\\partial E_p}{\\partial z}\\vec{k}$；由保守力求势能：$E_p(r) = \\int_r^{r_0} \\vec{F}\\cdot d\\vec{r}$（从该点积到势能零点 $r_0$，引力势能取 $r_0=a$ 时 $E_p(r) = GMm(\\frac{1}{a}-\\frac{1}{r})$）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "全过程动量定理秒杀技巧",
+                  "text": "• 圆锥摆转一周 / 平抛触地反跳回原高度原速度：始末动量完全相同（$\\Delta\\vec{p}=\\vec{0}$），因此绳子拉力（或地面支持力）的总冲量恰好与重力总冲量等大反向，大小直接等于 $I = mgT$（或 $mgt$）！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-4",
+          "title": "套路四：刚体定轴转动（期末力学第一压轴大题）",
+          "sections": [
+            {
+              "id": "phys1-big-ch-4-sec-1",
+              "title": "转动定律耦合系统 + 碰撞上摆两阶段模板",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 刚体转动核心规律与必背转动惯量表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "匀质刚体（质量 $m$）",
+                      "转轴位置",
+                      "转动惯量 $J$",
+                      "备注"
+                    ],
+                    [
+                      "细圆环 / 薄圆筒",
+                      "过中心垂直环面轴",
+                      "$mR^2$",
+                      "所有质量等距 $R$"
+                    ],
+                    [
+                      "匀质圆盘 / 实心圆柱（定滑轮、滚轮）",
+                      "过中心垂直盘面轴",
+                      "$\\frac{1}{2}mR^2$",
+                      "滑轮/滚轮大题必用"
+                    ],
+                    [
+                      "匀质细杆（长 $L$）",
+                      "过**中心**垂直杆轴",
+                      "$\\frac{1}{12}mL^2$",
+                      "平行轴定理可推端点轴"
+                    ],
+                    [
+                      "匀质细杆（长 $L$）",
+                      "过**一端**垂直杆轴",
+                      "$\\frac{1}{3}mL^2$",
+                      "悬杆碰撞上摆必用"
+                    ],
+                    [
+                      "匀质实心球",
+                      "过球心直径轴",
+                      "$\\frac{2}{5}mR^2$",
+                      "薄球壳为 $\\frac{2}{3}mR^2$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 压轴母型 A：有质量滑轮 / 滚轮与物块耦合（2023 Q39 / 2021 Q36 / 2020 Q38）"
+                },
+                {
+                  "type": "p",
+                  "text": "标准四步法：① 隔离每个平动物块写牛顿第二定律 $\\sum F = ma$（注意叠放物块对桌面的正压力是总重 $(m_A+m_B)g$！）；② 隔离滑轮/滚轮写定轴转动定律 $\\sum M = J\\alpha$（**有质量滑轮两侧绳张力必不等** $F_1 \\neq F_2$！）；③ 补无滑动约束 $a = R\\alpha$；④ 求下落 $h$ 或前进 $L$ 后的 $\\omega$ 时，用系统机械能守恒或 $v^2 = 2aL,\\; v = R\\omega$。"
+                },
+                {
+                  "type": "h3",
+                  "text": "3. 压轴母型 B：子弹/小球撞细杆 + 上摆（2022 Q39 / 2019 Q40 / 2018 Q23）"
+                },
+                {
+                  "type": "p",
+                  "text": "严格按时间轴拆阶段并**写清物理规律名称**（阅卷给分点！）：\n• **阶段 1（杆下摆，若有）**：机械能守恒 $m_1 g\\frac{L}{2} = \\frac{1}{2}J\\omega^2$。\n• **阶段 2（碰撞瞬间）**：系统对转轴 $O$ **角动量守恒**！若嵌入：$mva = (J+ma^2)\\omega$；若同向穿出：$mva = mv'a + J\\omega$；若**反弹回去**：$mva = J\\omega - mv'a$（**反弹必带负号！**）。若题目说**完全弹性碰撞**，必须补写碰撞动能守恒 $\\frac{1}{2}J\\omega^2 = \\frac{1}{2}J\\omega'^2 + \\frac{1}{2}m_2 v^2$！\n• **阶段 3（碰后杆上摆）**：机械能守恒 $\\frac{1}{2}J\\omega^2 = Mg\\frac{L}{2}(1 - \\cos\\theta)$（重力势能按**质心中点 $\\frac{L}{2}$** 计算！）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-5",
+          "title": "套路五：静电场微元积分、挖孔填补与高斯定理",
+          "sections": [
+            {
+              "id": "phys1-big-ch-5-sec-1",
+              "title": "微元法求组合带电体场强电势 + 高斯定理求非均匀带电球",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 组合带电体微元积分模板（2023 Q40 / 2022 Q35）"
+                },
+                {
+                  "type": "p",
+                  "text": "把带电体拆成直线段、圆弧等基本单元：① **求场强 $\\vec{E}$** 先看对称性（如左右对称直线段场强互相抵消为零），再取弧元 $dq = \\lambda R\\,d\\theta$ 或线元 $dq = \\lambda\\,dx$ 按分量积分（记住带电圆弧公式 $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 R}\\sin\\frac{\\alpha}{2}$）；② **求电势 $V$** 直接按标量叠加 $V = \\sum\\int \\frac{dq}{4\\pi\\varepsilon_0 r}$，**对称正电荷的电势绝不抵消**！"
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 高斯定理求球对称非均匀带电体（2018 Q24 / 2021 Q28）"
+                },
+                {
+                  "type": "p",
+                  "text": "看到电荷体密度 $\\rho = kr$ 等球对称分布，标准四步：① 说明球对称性，画半径为 $r$ 的同心球高斯面；② 写出 $E\\cdot 4\\pi r^2 = \\frac{q_内}{\\varepsilon_0}$；③ 用薄球壳体积元 $dV = 4\\pi r'^2\\,dr'$ 积分求 $q_内 = \\int_0^{r\\text{或}R} \\rho(r')\\cdot 4\\pi r'^2\\,dr'$（**球外 $r>R$ 时积分上限必须是 $R$！**）；④ 代入解出 $E(r)$ 并验证边界 $r=R$ 处连续。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys1/phys1_2018_24_ans.png",
+                  "title": "同心球高斯面选取标准答图（2018-2019真题第24题）"
+                },
+                {
+                  "type": "callout",
+                  "title": "挖孔 / 挖球填补叠加法口诀",
+                  "text": "挖去小孔或小球 = 完整带电体（$+\\rho$ 或 $+\\sigma$） + 反向填充物（$-\\rho$ 或 $-\\sigma$）。\n• 球面挖小孔 $\\Delta S$：完整球面内部 $E=0$，内部距孔 $d$ 处 $E = \\frac{\\sigma\\Delta S}{4\\pi\\varepsilon_0 d^2}$。\n• 均匀带电大球挖偏心小球（球心距 $d$、小球半径 $r$）：若待求点在**空腔内**，$E = \\frac{\\rho d}{3\\varepsilon_0}$（匀强）；若待求点是大球心 $O$ 且 **$d > r$（在小球外）**，$E = \\frac{\\rho r^3}{3\\varepsilon_0 d^2}$！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-6",
+          "title": "套路六：导体静电平衡、电介质高斯定理与电容能量",
+          "sections": [
+            {
+              "id": "phys1-big-ch-6-sec-1",
+              "title": "静电平衡三件套与电容器开关状态判断",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 导体静电平衡四大高频结论"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典模型",
+                      "核心结论与公式",
+                      "一眼秒杀依据"
+                    ],
+                    [
+                      "平行导体板系统",
+                      "最外两侧面电荷密度必相等 $\\sigma_1=\\sigma_4=\\frac{Q_总}{2S}$；任一板**接地**则最外两侧均为 $0$；相对两内面等量异号 $\\sigma_2=-\\sigma_3$",
+                      "导体内部 $E=0$ + 电荷守恒"
+                    ],
+                    [
+                      "外匀强场 $E_0$ 中带电导体板",
+                      "左减右加：$\\sigma_1 = \\frac{Q}{2S} - \\varepsilon_0 E_0$，$\\sigma_2 = \\frac{Q}{2S} + \\varepsilon_0 E_0$",
+                      "正电荷顺外场方向被推向右侧"
+                    ],
+                    [
+                      "接地导体球旁放点电荷 $q$（距 $d$）",
+                      "球心电势 $V_O = \\frac{q'}{4\\pi\\varepsilon_0 R} + \\frac{q}{4\\pi\\varepsilon_0 d} = 0 \\implies q' = -\\frac{R}{d}q$",
+                      "接地是 $V=0$ 不是 $q'=0$！与球原带电量无关"
+                    ],
+                    [
+                      "偏心空腔内移动电荷 $q$",
+                      "空腔内表面电荷分布**改变**，外表面分布、腔外电场及导体电势均**不变**",
+                      "静电屏蔽：内移动不影响外"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 电容器局部插介质与能量变化铁律"
+                },
+                {
+                  "type": "p",
+                  "text": "• **平行于极板插入厚度 $d_1$、相对介电常量 $\\varepsilon_r$ 的介质板**：等价于两电容器串联，直接把介质层折算为等效空气厚度 $\\frac{d_1}{\\varepsilon_r}$，总电容 $C = \\frac{\\varepsilon_0 S}{(d - d_1) + d_1/\\varepsilon_r}$。\n• **接电源 vs 断电源**：保持接电源则 **$U$ 不变**，用 $W = \\frac{1}{2}CU^2$；充电后断电源则 **$Q$ 不变**，用 $W = \\frac{Q^2}{2C}$（断电插入介质 $C\\uparrow \\implies W\\downarrow$；断电拉大板距 $C\\downarrow \\implies W\\uparrow$）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-7",
+          "title": "套路七：毕奥-萨伐尔定律与安培环路定理",
+          "sections": [
+            {
+              "id": "phys1-big-ch-7-sec-1",
+              "title": "组合弯曲导线分段叠加 + 螺线管与偏心圆柱磁场",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 折线+圆弧求圆心磁场速查（2022 Q36 / 2021 Q32 / 2020 Q34 / 2018 Q6）"
+                },
+                {
+                  "type": "p",
+                  "text": "把弯曲导线拆为基本段，分别算大小并用右手螺旋定则判方向（向里/向外）做代数加减：\n• 延长线过圆心的直导线：$B = 0$；\n• 半无限长切线直导线（距圆心 $R$）：$B = \\frac{\\mu_0 I}{4\\pi R}$；\n• 半径 $R$、圆心角 $\\theta$ 的圆弧：$B = \\frac{\\mu_0 I \\theta}{4\\pi R}$（半圆为 $\\frac{\\mu_0 I}{4R}$，$\\frac{3}{4}$ 圆为 $\\frac{3\\mu_0 I}{8R}$，整圆为 $\\frac{\\mu_0 I}{2R}$）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 安培环路定理求对称磁场与磁介质（2018 Q25 / 2022 Q22 / 2021 Q33）"
+                },
+                {
+                  "type": "p",
+                  "text": "• **长直螺线管**：作跨管壁矩形回路 $abcda$（管内平行轴线、管外 $B=0$），得 $B\\cdot\\overline{ab} = \\mu_0 n I\\cdot\\overline{ab} \\implies B = \\mu_0 n I$。\n• **磁介质安培环路定理**：先求 $\\oint \\vec{H}\\cdot d\\vec{l} = \\sum I_{内传导}$（只认传导电流，不含 $\\mu_0,\\mu_r$！），再由 $B = \\mu_0\\mu_r H$ 求磁感应强度。\n• **偏心挖空载流圆柱（大柱 $R_1$、小柱 $R_2$、轴距 $a$、电流密度 $j$）**：空腔内部任意点为匀强磁场 $B = \\frac{1}{2}\\mu_0 j a$；大柱轴心 $O_1$（若 $a > R_2$ 在小柱外）处 $B = \\frac{\\mu_0 j R_2^2}{2a}$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys1/phys1_2018_25a_ans.png",
+                  "title": "无限长直螺线管矩形安培环路标准答图（2018-2019真题第25题）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-big-ch-8",
+          "title": "套路八：动生电动势、有旋感生电场与自感互感（电磁学第一压轴）",
+          "sections": [
+            {
+              "id": "phys1-big-ch-8-sec-1",
+              "title": "非均匀磁场动生积分 + 变化磁场有旋电场 + 互感对称法",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "1. 压轴母型 A：长直电流旁运动金属棒的动生电动势（2022 Q40 / 2021 Q37 / 2019 Q41）"
+                },
+                {
+                  "type": "p",
+                  "text": "标准四步法：\n1. 建立从长直电流向右的坐标 $x$（或 $r$），写出 $B(x) = \\frac{\\mu_0 I}{2\\pi x}$ 并由右手螺旋定则标明磁场方向（注意看清电流 $I$ 是向上还是向下！）；\n2. 写出微元线速度 $v(x)$（平动为常数 $v$，斜动取垂直棒分量 $v\\sin\\theta$，绕左端点 $O$ 转动时 $v(r) = (r - R)\\omega$！）；\n3. 沿棒长积分 $\\varepsilon = \\int_{d}^{d+L} (\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}$；\n4. 用右手叉乘判出 $\\vec{v}\\times\\vec{B}$ 的方向——即电动势在棒内部从**低电势指向高电势**的方向！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys1/phys1_2022_40_ans.png",
+                  "title": "长直电流旁斜向平动金属棒建系积分标准答图（2022级真题第40题）"
+                },
+                {
+                  "type": "h3",
+                  "text": "2. 压轴母型 B：变化磁场线框磁通量与有旋感生电场（2020 Q39 / 2018 Q25 / 2022 Q28）"
+                },
+                {
+                  "type": "p",
+                  "text": "• **双平行导线旁矩形线框**：先叠加写出 $B(r)$，注意看清原点位置确定线框积分上下限（如 $[2d, 3d]$），积出 $\\Phi_m$ 后对 $t$ 求导得 $\\varepsilon$，最后用楞次定律判顺/逆时针。\n• **圆柱形变化磁场激发的感生电场 $E_k$**：\n  - 柱内（$r < R$）：$E_k\\cdot 2\\pi r = \\pi r^2\\frac{dB}{dt} \\implies E_k = \\frac{r}{2}\\frac{dB}{dt}$；\n  - 柱外（$r > R$）：$E_k\\cdot 2\\pi r = \\pi R^2\\frac{dB}{dt} \\implies E_k = \\frac{R^2}{2r}\\frac{dB}{dt}$（**磁通面积只能用管内 $\\pi R^2$！**）。\n• **无闭合回路金属杆感生电动势**：连接杆两端与圆心 $O$（径向与 $\\vec{E}_k$ 垂直故电动势为 $0$），直接用扇形/三角形内磁通变化率秒算！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys1/phys1_2018_25b_ans.png",
+                  "title": "螺线管外有旋感生电场方向标准答图（2018-2019真题第25题）"
+                },
+                {
+                  "type": "callout",
+                  "title": "互感对称法 & 螺线管磁能比例速算",
+                  "text": "• 求矩形变化电流在长直导线中的感应电动势：反过来算长直导线对矩形框的互感 $M = \\frac{\\mu_0 l}{2\\pi}\\ln\\frac{a+b}{a}$，再直接乘 $|\\frac{dI}{dt}|$！\n• 长直螺线管自感 $L = \\mu n^2 V = \\mu\\frac{N^2 S}{l}$，磁场能量 $W_m = \\frac{1}{2}LI^2 = \\frac{B^2}{2\\mu}V$，看清题目给的是「总匝数 $N$ 不变」还是「单位长度匝数 $n$ 不变」！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phys1-formula-sheet",
+      "fileName": "大学物理（上）力学与电磁学核心公式速查.md",
+      "shortLabel": "★ 力学与电磁学核心公式速查",
+      "role": "summary",
+      "resourceType": "summary",
+      "note": "力学公式、典型 E/B 分布、电磁定律与四大场性质一页速查",
+      "sizeKB": 32.0,
+      "modifiedDate": "06.25",
+      "chapterCount": 3,
+      "sectionCount": 3,
+      "chapters": [
+        {
+          "id": "phys1-fs-ch-1",
+          "title": "一、力学核心公式与守恒律总表",
+          "sections": [
+            {
+              "id": "phys1-fs-ch-1-sec-1",
+              "title": "运动学、动力学、功和能与刚体转动全表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "模块",
+                      "核心公式",
+                      "物理量含义与考场易错点"
+                    ],
+                    [
+                      "运动学微商",
+                      "$\\vec{v}=\\frac{d\\vec{r}}{dt},\\; \\vec{a}=\\frac{d\\vec{v}}{dt}=v\\frac{dv}{dx}$",
+                      "瞬时速率 $v=\\left|\\frac{d\\vec{r}}{dt}\\right|$；切向 $a_t=\\frac{d^2 s}{dt^2}$；法向 $a_n=\\frac{v^2}{\\rho}=R\\omega^2$"
+                    ],
+                    [
+                      "动量与冲量",
+                      "$\\vec{I}=\\int \\vec{F}\\,dt = \\Delta\\vec{p}$",
+                      "始末速度相同（圆锥摆一周、弹回原位）时 $\\vec{I}_{支持/拉}=-m\\vec{g}t$"
+                    ],
+                    [
+                      "保守力与势能",
+                      "$\\vec{F}=-\\nabla E_p,\\; E_p(r)=\\int_r^{r_0}\\vec{F}\\cdot d\\vec{r}$",
+                      "保守力做正功势能**减少**；闭合路径做功恒为 $0$"
+                    ],
+                    [
+                      "万有引力圆轨道",
+                      "$E_k=\\frac{GMm}{2r},\\; E_p=-\\frac{GMm}{r},\\; E=-\\frac{GMm}{2r}$",
+                      "椭圆轨道：对焦点角动量守恒，机械能守恒，动能不守恒"
+                    ],
+                    [
+                      "刚体转动定律",
+                      "$M=J\\alpha,\\; L=J\\omega,\\; E_k=\\frac{1}{2}J\\omega^2=\\frac{L^2}{2J}$",
+                      "平行轴定理 $J=J_C+md^2$；角动量守恒时 $E_k\\propto 1/J$"
+                    ],
+                    [
+                      "无滑线角关联",
+                      "$v=R\\omega,\\; a=R\\alpha$",
+                      "定滑轮有质量时绳两侧张力必不相等 $T_1\\neq T_2$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-fs-ch-2",
+          "title": "二、典型静电场强 E、电势 V 与磁感应强度 B 分布速查",
+          "sections": [
+            {
+              "id": "phys1-fs-ch-2-sec-1",
+              "title": "常见对称电荷与电流分布公式一键对照",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "带电体 / 载流系统",
+                      "场强 $E$ 或磁感应强度 $B$",
+                      "电势 $V$ 或补充说明"
+                    ],
+                    [
+                      "点电荷 $q$",
+                      "$E = \\frac{q}{4\\pi\\varepsilon_0 r^2}$",
+                      "$V = \\frac{q}{4\\pi\\varepsilon_0 r}$（无穷远为零）"
+                    ],
+                    [
+                      "均匀带电圆弧（半径 $R$、圆心角 $\\alpha$）",
+                      "圆心 $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 R}\\sin\\frac{\\alpha}{2}$",
+                      "圆心 $V = \\frac{\\lambda\\alpha}{4\\pi\\varepsilon_0}$；半圆环 $E=\\frac{\\lambda}{2\\pi\\varepsilon_0 R}$"
+                    ],
+                    [
+                      "无限长均匀带电直线（$\\lambda$）",
+                      "$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$",
+                      "$V_a - V_b = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{r_b}{r_a}$"
+                    ],
+                    [
+                      "无限大均匀带电平面（$\\sigma$）",
+                      "$E = \\frac{\\sigma}{2\\varepsilon_0}$",
+                      "两平行异号板间 $E = \\frac{\\sigma}{\\varepsilon_0}$"
+                    ],
+                    [
+                      "均匀带电球面（$R, Q$）",
+                      "球内 $0$；球外 $\\frac{Q}{4\\pi\\varepsilon_0 r^2}$",
+                      "球内等势 $V=\\frac{Q}{4\\pi\\varepsilon_0 R}$；球外 $\\frac{Q}{4\\pi\\varepsilon_0 r}$"
+                    ],
+                    [
+                      "均匀带电球体（$R, \\rho, Q$）",
+                      "球内 $\\frac{\\rho r}{3\\varepsilon_0}$；球外 $\\frac{Q}{4\\pi\\varepsilon_0 r^2}$",
+                      "相同 $Q,R$ 时球体电场能大于球面"
+                    ],
+                    [
+                      "无限长直电流 $I$",
+                      "$B = \\frac{\\mu_0 I}{2\\pi r}$",
+                      "半无限长（端点垂线上）$B = \\frac{\\mu_0 I}{4\\pi r}$"
+                    ],
+                    [
+                      "圆形/圆弧电流（$R, \\theta$）",
+                      "圆心 $B = \\frac{\\mu_0 I\\theta}{4\\pi R}$",
+                      "整圆 $\\frac{\\mu_0 I}{2R}$；半圆 $\\frac{\\mu_0 I}{4R}$；$\\frac{3}{4}$ 圆 $\\frac{3\\mu_0 I}{8R}$"
+                    ],
+                    [
+                      "均匀载流长直圆柱（$R, j$）",
+                      "柱内 $\\frac{1}{2}\\mu_0 j r$；柱外 $\\frac{\\mu_0 I}{2\\pi r}$",
+                      "偏心挖空空腔内匀强 $B = \\frac{1}{2}\\mu_0 j a$"
+                    ],
+                    [
+                      "无限长直螺线管 / 密绕螺绕环",
+                      "管内 $B = \\mu n I$；环内 $H = \\frac{NI}{2\\pi r}$",
+                      "管外 $B = 0$；$\\mu = \\mu_0\\mu_r$"
+                    ],
+                    [
+                      "无限大均匀载流平面（面电流 $j$）",
+                      "两侧匀强 $B = \\frac{1}{2}\\mu_0 j$",
+                      "两同向平行平面之间磁场相减"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys1-fs-ch-3",
+          "title": "三、电磁学核心定律、霍尔效应与麦克斯韦方程组",
+          "sections": [
+            {
+              "id": "phys1-fs-ch-3-sec-1",
+              "title": "公式汇总与高频选择题排坑清单",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "定律 / 概念",
+                      "标准数学形式",
+                      "物理意义与选择题高频坑"
+                    ],
+                    [
+                      "电介质高斯定理",
+                      "$\\oint_S \\vec{D}\\cdot d\\vec{S} = \\sum q_{自由}$；$\\oint_S \\vec{E}\\cdot d\\vec{S} = \\frac{\\sum(q_{自由}+q')}{\\varepsilon_0}$",
+                      "$\\vec{D}$ 通量只认自由电荷；$\\vec{E}$ 通量认总电荷除以 $\\varepsilon_0$"
+                    ],
+                    [
+                      "电场能量密度",
+                      "$w_e = \\frac{1}{2}\\vec{D}\\cdot\\vec{E} = \\frac{1}{2}\\varepsilon E^2$",
+                      "电容器 $W_e = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$"
+                    ],
+                    [
+                      "安培力与磁力矩",
+                      "$d\\vec{F}=I\\,d\\vec{l}\\times\\vec{B}$；$\\vec{M}=\\vec{m}\\times\\vec{B}=IS\\vec{n}\\times\\vec{B}$",
+                      "线圈**平面**与 $\\vec{B}$ 夹角 $\\theta \\implies M=ISB\\cos\\theta$！"
+                    ],
+                    [
+                      "霍尔效应",
+                      "$U_H = R_H\\frac{IB}{d} = \\frac{1}{nq}\\frac{IB}{d}$",
+                      "半导体 $n$ 小故霍尔效应比金属显著；截面积 $S=bd \\implies R_H=\\frac{U_H S}{IBb}$"
+                    ],
+                    [
+                      "磁介质安培环路",
+                      "$\\oint_L \\vec{H}\\cdot d\\vec{l} = \\sum I_{内传导}$",
+                      "$\\vec{H}$ 环流只看环内传导电流，不含磁化电流；顺磁 $\\mu_r>1$、抗磁 $\\mu_r<1$"
+                    ],
+                    [
+                      "法拉第与感生电场",
+                      "$\\varepsilon = -\\frac{d\\Phi_m}{dt} = \\oint_L \\vec{E}_k\\cdot d\\vec{l} = -\\int_S \\frac{\\partial\\vec{B}}{\\partial t}\\cdot d\\vec{S}$",
+                      "感生电场是**无源有旋场**，右边带**负号**"
+                    ],
+                    [
+                      "安培-麦克斯韦定律",
+                      "$\\oint_L \\vec{H}\\cdot d\\vec{l} = \\int_S \\left(\\vec{j}_c + \\frac{\\partial\\vec{D}}{\\partial t}\\right)\\cdot d\\vec{S}$",
+                      "位移电流是变化的电场，右边带**正号**（与 $\\vec{H}$ 成右手螺旋），不产焦耳热"
+                    ],
+                    [
+                      "自感、互感与磁能",
+                      "$\\varepsilon_1 = -L_1\\frac{di_1}{dt} - M\\frac{di_2}{dt}$；$w_m = \\frac{B^2}{2\\mu}$",
+                      "螺线管 $L=\\mu n^2 V=\\mu\\frac{N^2 S}{l}$，$W_m=\\frac{1}{2}LI^2$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "四大场性质终极速记（必考送分题！）",
+                  "text": "1. **静电场** $\\vec{E}$：$\\oint\\vec{E}\\cdot d\\vec{S}=\\frac{\\sum q}{\\varepsilon_0} \\neq 0$， $\\oint\\vec{E}\\cdot d\\vec{l}=0$ → **有源无旋场**。\n2. **稳恒磁场** $\\vec{B}$：$\\oint\\vec{B}\\cdot d\\vec{S}=0$， $\\oint\\vec{B}\\cdot d\\vec{l}=\\mu_0\\sum I \\neq 0$ → **无源有旋场**。\n3. **感生电场（涡旋电场）** $\\vec{E}_k$：$\\oint\\vec{E}_k\\cdot d\\vec{S}=0$， $\\oint\\vec{E}_k\\cdot d\\vec{l}=-\\frac{d\\Phi_m}{dt} \\neq 0$ → **无源有旋场**。\n4. **静电场强与电势关系**：某单点 $E=0$ 与 $V=0$ 互不推出；但某**区域内** $V=$ 常量 $\\iff$ 该区域内 $\\vec{E}=\\vec{0}$；$\\vec{E}$ 指向电势**减小最快**的方向。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

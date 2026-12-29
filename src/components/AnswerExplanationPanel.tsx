@@ -107,7 +107,7 @@ const FormulaProvenanceCard: React.FC<{
 
       {!compact && (
         <div className="font-mono text-[12.5px] sm:text-[13px] text-stone-900 bg-[#FAF9F6] border border-stone-200/90 rounded-lg px-3.5 py-2.5 whitespace-pre-wrap leading-relaxed overflow-x-auto">
-          {guide.formula}
+          {renderInlineRichText(guide.formula)}
         </div>
       )}
 
@@ -122,13 +122,16 @@ const FormulaProvenanceCard: React.FC<{
               <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                   <span className="shrink-0 font-mono font-semibold text-stone-900 bg-white border border-stone-200 px-1.5 py-0.5 rounded">
-                    {v.symbol}
+                    {renderInlineRichText(v.symbol)}
                   </span>
                   {v.value && (
                     <span className="font-mono font-semibold text-stone-800 bg-stone-100/90 px-1.5 py-0.5 rounded break-all">
-                      {v.value.trim().startsWith('=') || /^[A-Za-z_\u4e00-\u9fff0-9]+\s*=/.test(v.value.trim())
-                        ? v.value.trim()
-                        : `= ${v.value.trim()}`}
+                      {renderInlineRichText(
+                        v.value.trim().startsWith('=') ||
+                          /^[A-Za-z_\u4e00-\u9fff0-9$]+\s*=/.test(v.value.trim())
+                          ? v.value.trim()
+                          : `= ${v.value.trim()}`
+                      )}
                     </span>
                   )}
                 </div>
@@ -294,7 +297,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
               <div className="inline-flex items-center gap-2 shrink-0">
                 <span className="text-xs text-stone-500">答案</span>
                 <span className="px-2.5 py-0.5 rounded-md bg-emerald-700 text-white text-sm font-semibold tracking-wide tabular-nums">
-                  {em.shortAnswer}
+                  {renderInlineRichText(em.shortAnswer)}
                 </span>
               </div>
               {em.oneLineReason && (

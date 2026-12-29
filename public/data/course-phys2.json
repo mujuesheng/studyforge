@@ -1,0 +1,664 @@
+{
+  "courseId": "phys2",
+  "courseName": "大学物理（下）",
+  "docs": [
+    {
+      "id": "phys2-big-guide",
+      "fileName": "大学物理（下）九大计算题型公式与破题套路.md",
+      "shortLabel": "★ 九大计算题型公式与破题套路",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "覆盖热学、振动波动、波动光学、狭义相对论与量子物理九大必考计算大题，零前置铺垫，直接给出考场识别信号、分步解题模板、高清原图与高频避坑红线。",
+      "sizeKB": 24.0,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 9,
+      "sectionCount": 9,
+      "chapters": [
+        {
+          "id": "phys2-big-ch1",
+          "title": "题型一：气体动理论与自定义速率分布计算",
+          "sections": [
+            {
+              "id": "phys2-big-ch1-sec",
+              "title": "题型一：气体动理论与自定义速率分布计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场识别信号与破题 3 步铁律",
+                  "text": "题干出现「压强/密度求方均根速率」「两种气体混合求平衡温度」「分段直线速率分布 $f(v)$」「平均自由程变化」即命中本题型。\n• 步骤 1（选对宏观-微观桥梁）：已知密度 $\\rho$ 用 $p=\\frac{1}{3}\\rho v_{\\mathrm{rms}}^2=\\frac{\\rho}{M}RT$；混合平衡直接列总内能守恒 $\\sum \\frac{i_k}{2}\\nu_k RT_k = (\\sum \\frac{i_k}{2}\\nu_k R)T$。\n• 步骤 2（自定义分布函数）：先由归一化 $\\int_0^\\infty f(v)\\,\\mathrm{d}v = 1$（几何面积=1）定待定常数，再用加权积分算 $\\overline{v}$ 与 $\\overline{v^2}$。\n• 步骤 3（子区间平均陷阱）：求 $[v_1, v_2]$ 内粒子平均速率必须除以该子区间概率 $\\int_{v_1}^{v_2} f(v)\\,\\mathrm{d}v$！"
+                },
+                {
+                  "type": "h3",
+                  "text": "核心公式与典型解题模板"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "子题型",
+                      "必用核心公式",
+                      "秒杀技巧 / 易错红线"
+                    ],
+                    [
+                      "压强与方均根速率",
+                      "$p = \\frac{1}{3}\\rho v_{\\mathrm{rms}}^2 = nkT,\\quad \\overline{\\varepsilon}_t = \\frac{3}{2}kT$",
+                      "摩尔质量 $M$ 必须换算为 $\\mathrm{kg/mol}$（如 $\\mathrm{H}_2$ 取 $2\\times 10^{-3}$）"
+                    ],
+                    [
+                      "绝热混合平衡温度",
+                      "$T = \\frac{\\nu_1 i_1 T_1 + \\nu_2 i_2 T_2}{\\nu_1 i_1 + \\nu_2 i_2}$",
+                      "单原子 $i=3$、刚性双原子 $i=5$、刚性非线性多原子 $i=6$"
+                    ],
+                    [
+                      "双气体同温 $f(v)$ 读图",
+                      "$\\frac{v_p(A)}{v_p(B)} = \\sqrt{\\frac{M_B}{M_A}},\\quad v_{\\mathrm{rms}} = \\sqrt{\\frac{3}{2}}\\,v_p$",
+                      "同温下 $M$ 小者峰右移且宽矮；已知一峰秒求另一气体 $v_p, v_{\\mathrm{rms}}$"
+                    ],
+                    [
+                      "平均自由程与碰撞频率",
+                      "$\\overline{\\lambda} = \\frac{1}{\\sqrt{2}\\pi d^2 n} = \\frac{kT}{\\sqrt{2}\\pi d^2 p},\\quad \\overline{Z} = \\frac{\\overline{v}}{\\overline{\\lambda}}$",
+                      "定量气体看自由程变化，直接盯体积 $\\overline{\\lambda} \\propto V$！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch01-triangle-fv.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：自定义三角形速率分布曲线 $f(v)$——直接由三角形面积 $\\frac{1}{2}v_0(kv_0)=1$ 秒得 $k = \\frac{2}{v_0^2}$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch2",
+          "title": "题型二：热力学循环效率、多方过程与熵变计算",
+          "sections": [
+            {
+              "id": "phys2-big-ch2-sec",
+              "title": "题型二：热力学循环效率、多方过程与熵变计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "热力学大题 4 步标准流水线（绝不漏吸热项）",
+                  "text": "• 步骤 1（节点温度归一化）：用理想气体状态方程 $pV = \\nu RT$ 把循环所有顶点温度统一用同一参考温度（如 $T_A$）表示。\n• 步骤 2（逐段算 $Q$ 并判正负）：等温 $Q=\\nu RT\\ln(V_2/V_1)$、等压 $Q=\\nu C_{p,m}\\Delta T$、等容 $Q=\\nu C_{V,m}\\Delta T$、绝热 $Q=0$；凡 $Q>0$ 全并入总吸热 $Q_1$，凡 $Q<0$ 绝对值全并入总放热 $|Q_2|$。\n• 步骤 3（算效率与制冷系数）：正循环 $\\eta = 1 - \\frac{|Q_2|}{Q_1}$；同循环逆行作制冷机 $w = \\frac{|Q_2|}{Q_1 - |Q_2|} = \\frac{1-\\eta}{\\eta}$。\n• 步骤 4（非标准多方过程与不可逆熵变）：遇 $pV^n=C$ 回归积分 $A=\\int p\\,\\mathrm{d}V$ 与 $Q=\\Delta E+A$；遇不可逆过程算熵变，必构造同始末态可逆路径套 $\\Delta S = \\nu C_{V,m}\\ln\\frac{T_2}{T_1} + \\nu R\\ln\\frac{V_2}{V_1}$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch02-pv-abc-cycle.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 2-1：典型等温-等压-等容循环（单原子气体 $V_A=3\\ \\mathrm{L}, V_B=6\\ \\mathrm{L}$）——注意 $AB$ 和 $CA$ 两段均吸热，$Q_1 = Q_{AB} + Q_{CA}$，切勿漏加 $Q_{CA}$！"
+                },
+                {
+                  "type": "callout",
+                  "title": "高频致命坑点排查",
+                  "text": "1. 只有**可逆卡诺循环**才能用 $\\eta_C = 1 - \\frac{T_2}{T_1}$，奥托循环/三角循环/矩形循环严禁套卡诺公式！\n2. 绝热自由膨胀 $Q=0, A=0, \\Delta E=0, \\Delta T=0$，但过程不可逆，不满足 $pV^\\gamma = C$，且熵增 $\\Delta S = \\nu R\\ln(V_2/V_1) > 0$！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch3",
+          "title": "题型三：简谐振动方程、旋转矢量法与振动合成",
+          "sections": [
+            {
+              "id": "phys2-big-ch3-sec",
+              "title": "题型三：简谐振动方程、旋转矢量法与振动合成",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "旋转矢量法 10 秒定初相与角频率",
+                  "text": "标准余弦式 $x = A\\cos(\\omega t + \\varphi)$ 对应的旋转矢量**逆时针**旋转，投影到水平 $x$ 轴：\n• **看 $v_0$ 定上下半平面**：$v_0 < 0$（向左运动）矢量在上半平面（$\\varphi \\in (0, \\pi)$）；$v_0 > 0$（向右运动）矢量在下半平面（$\\varphi \\in (-\\pi, 0)$）。\n• **看 $x_0$ 定左右半平面**：$x_0 > 0$ 在右半平面，$x_0 < 0$ 在左半平面。\n• **初值解析公式**：$A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$，$\\tan\\varphi = -\\frac{v_0}{\\omega x_0}$（再用 $x_0, v_0$ 符号定象限）。\n• **同向同频合成**：画矢量三角形 $\\vec{A} = \\vec{A}_1 + \\vec{A}_2$，已知任意两长一角用余弦定理一步解出第三边！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch03-shm-curve.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：由 $x$-$t$ 振动曲线求方程——$a$ 点（第一象限 $+\\frac{\\pi}{3}$）经波谷逆时针转到 $b$ 点（第四象限 $\\frac{5\\pi}{3}$），转角 $\\Delta\\phi = \\frac{4\\pi}{3}$，除以 $\\Delta t=2\\ \\mathrm{s}$ 即得 $\\omega = \\frac{2\\pi}{3}\\ \\mathrm{rad/s}$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch4",
+          "title": "题型四：平面简谐波方程、波的干涉、驻波与多普勒效应",
+          "sections": [
+            {
+              "id": "phys2-big-ch4-sec",
+              "title": "题型四：平面简谐波方程、波的干涉、驻波与多普勒效应",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "波形图写波动方程 4 步零错 SOP",
+                  "text": "• 步骤 1（波形带动法定振动方向）：把 $y$-$x$ 波形沿传播方向**微微平移**，立刻看清任意质元下一瞬是向上（$v>0$）还是向下（$v<0$）。\n• 步骤 2（两特征点相位差求 $\\lambda$）：用旋转矢量读出快照时刻 $t_0$ 上两点 $A, B$ 的相位差 $\\Delta\\phi$，由 $\\frac{2\\pi}{\\lambda}\\Delta x = \\Delta\\phi$ 精准求 $\\lambda$。\n• 步骤 3（回推 $t=0$ 初相）：由 $\\omega t_0 + \\varphi_O = \\phi_O(t_0)$ 减去 $\\omega t_0$ 还原 $x=0$ 处的初相 $\\varphi_O$。\n• 步骤 4（写方程并反代验算）：沿 $+x$ 传播配 $-\\frac{2\\pi}{\\lambda}x$，沿 $-x$ 传播配 $+\\frac{2\\pi}{\\lambda}x$；写完立刻把 $t_0$ 和 $A, B$ 坐标代回验算位移与速度正负号！"
+                },
+                {
+                  "type": "h3",
+                  "text": "波的干涉、驻波与多普勒核心公式"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "考点模块",
+                      "核心公式",
+                      "考场防错要点"
+                    ],
+                    [
+                      "相干波干涉",
+                      "$\\Delta\\Phi = (\\varphi_2 - \\varphi_1) - \\frac{2\\pi}{\\lambda}(r_2 - r_1)$",
+                      "偶 $\\pi$ 加强、奇 $\\pi$ 减弱；波源反相时千万别漏写 $\\varphi_2-\\varphi_1=\\pi$！"
+                    ],
+                    [
+                      "驻波方程",
+                      "$y = 2A\\cos\\left(\\frac{2\\pi}{\\lambda}x\\right)\\cos(\\omega t)$",
+                      "相邻波节/波腹距 $\\frac{\\lambda}{2}$；节间同相、跨节反相；波疏→波密反射有半波损失 $\\pi$ 成波节"
+                    ],
+                    [
+                      "多普勒效应",
+                      "$\\nu = \\frac{u \\pm v_O}{u \\mp v_S}\\nu_0$",
+                      "口诀「人上源下，靠近变高」；动源对静壁回声需连用两次：$\\nu = \\frac{u+v}{u-v}\\nu_0$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch04-wave-profile-t05.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：非零时刻（$t=0.5\\ \\mathrm{s}$）波形图母题——先求 $\\Delta\\phi_{AB} = \\frac{7\\pi}{6}$ 得 $\\lambda=12\\ \\mathrm{cm}$，再由 $\\phi_A(0.5)=\\frac{2\\pi}{3}$ 减去 $\\omega t_0=\\frac{\\pi}{2}$ 得初相 $\\varphi_A = \\frac{\\pi}{6}$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch5",
+          "title": "题型五：双缝、薄膜、劈尖、牛顿环与迈克尔逊干涉仪",
+          "sections": [
+            {
+              "id": "phys2-big-ch5-sec",
+              "title": "题型五：双缝、薄膜、劈尖、牛顿环与迈克尔逊干涉仪",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "光的干涉统一灵魂：光程差 $\\delta$ + 半波损失口诀",
+                  "text": "所有光学干涉大题只考一件事——精准写出两束相干光的光程差 $\\delta$：\n• **半波损失铁律（看三层折射率 $n_1, n_2, n_3$）**：单调递增（$n_1<n_2<n_3$）或单调递减（$n_1>n_2>n_3$）→ 反射无附加项（$\\delta = 2n_2 e$）；中间大（$n_1<n_2>n_3$）或中间小（$n_1>n_2<n_3$）→ 必加半波损失（$\\delta = 2n_2 e + \\frac{\\lambda}{2}$）！\n• **透射与反射严格互补**：求透射光显色/加强，直接把反射加强条件改为反射相消条件！\n• **介质片与迈克尔逊**：双缝单侧插片附加光程 $(n-1)e$（零级向插片侧移）；迈克尔逊动镜移 $\\Delta d$ 或单臂插片光走**往返两次**，分别对应 $2\\Delta d = \\Delta N\\lambda$ 与 $2(n-1)e = \\Delta N\\lambda$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch05-air-wedge.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：空气劈尖测微小物直径——由相似关系 $\\frac{D}{L} = \\theta = \\frac{\\lambda}{2n\\Delta l}$ 秒得 $D = \\frac{\\lambda L}{2n\\Delta l}$，数暗纹总数别忘加棱边 $k=0$ 暗纹！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch6",
+          "title": "题型六：夫琅禾费单缝衍射、圆孔瑞利判据与光栅缺级",
+          "sections": [
+            {
+              "id": "phys2-big-ch6-sec",
+              "title": "题型六：夫琅禾费单缝衍射、圆孔瑞利判据与光栅缺级",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "光栅大题 4 步满分解法（含 2 大致命陷阱）",
+                  "text": "• 步骤 1（定光栅常数 $d$）：由已知 $N_0$ 条/$\\mathrm{cm}$ 算 $d=1/N_0$，或由已知某级衍射角代 $d\\sin\\theta = k\\lambda$ 解出 $d$。\n• 步骤 2（定缺级级次）：由单缝暗纹 $a\\sin\\theta = k'\\lambda$ 与光栅主极大重合，凡 $k = \\frac{d}{a}k'\\ (k'=\\pm 1,\\pm 2,\\dots)$ 均发生缺级。\n• 步骤 3（定可见最高级次）：必须满足严格不等式 $|k| < \\frac{d}{\\lambda}$（若 $\\frac{d}{\\lambda}$ 恰为整数，对应 $\\theta=90^\\circ$ 平行光栅面不可见，必须减 1 舍去！）。\n• 步骤 4（求单缝中央明纹内主极大数）：直接套不等式 $|k| < \\frac{d}{a}$，立刻数出所有合法整数 $k$（含 $k=0$）！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch06-single-slit.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：夫琅禾费单缝衍射——两边缘光程差 $BC = a\\sin\\theta$；暗纹 $a\\sin\\theta = \\pm k\\lambda$，明纹近似 $a\\sin\\theta = \\pm(2k+1)\\frac{\\lambda}{2}$，中央明纹宽 $\\Delta x_0 = 2\\frac{f\\lambda}{a}$ 是其余明纹的 2 倍！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch7",
+          "title": "题型七：马吕斯定律、布儒斯特定律与波片偏振计算",
+          "sections": [
+            {
+              "id": "phys2-big-ch7-sec",
+              "title": "题型七：马吕斯定律、布儒斯特定律与波片偏振计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "光的偏振 3 大计算模板",
+                  "text": "• **多片偏振片级联**：先看入射光类型——自然光过第一片先乘 $\\frac{1}{2}$，线偏振光直接乘 $\\cos^2\\alpha_1$；以后每过一片乘 $\\cos^2(\\text{与前一片夹角})$。遇两正交片中间插 $P_2$ 直接化为 $I_3 = \\frac{I_0}{8}\\sin^2(2\\alpha)$（$\\alpha=45^\\circ$ 取最大 $\\frac{I_0}{8}$）。\n• **布儒斯特定律**：$\\tan i_0 = \\frac{n_2}{n_1}$，且 $i_0 + r_0 = 90^\\circ$。反射光为垂直入射面的**完全线偏振光**，折射光为部分偏振光；平行玻璃板下表面自动满足布儒斯特角条件。\n• **波片计算**：$\\frac{1}{4}$ 波片最小厚度 $d = \\frac{\\lambda}{4|n_o-n_e|}$；$\\frac{1}{2}$ 波片最小厚度 $d = \\frac{\\lambda}{2|n_o-n_e|}$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch07-three-polarizers.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：三偏振片马吕斯定律级联光路图——注意每片都按与「紧邻前一片」的夹角投影！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch8",
+          "title": "题型八：狭义相对论洛伦兹变换、时空效应与质能碰撞",
+          "sections": [
+            {
+              "id": "phys2-big-ch8-sec",
+              "title": "题型八：狭义相对论洛伦兹变换、时空效应与质能碰撞",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "相对论避坑 3 条黄金铁律",
+                  "text": "• **铁律 1（何时能偷懒用收缩/延缓，何时必须用洛伦兹变换）**：只有两事件在某一参考系中**同地**（$\\Delta x'=0$）才能套时间延缓 $\\Delta t = \\gamma\\Delta t'$；只有尺子在某系中**静止**才测得原长 $l_0$（原长永远最长）。只要两事件异地先后发生（如火箭掠过流星），必须完整代洛伦兹变换 $\\Delta x = \\gamma(\\Delta x' + v\\Delta t')$ 与 $\\Delta t = \\gamma(\\Delta t' + \\frac{v}{c^2}\\Delta x')$！\n• **铁律 2（熟背三组勾股 $\\gamma$）**：$v=0.6c \\Rightarrow \\gamma = \\frac{5}{4}$；$v=0.8c \\Rightarrow \\gamma = \\frac{5}{3}$；$v=\\frac{\\sqrt{3}}{2}c \\Rightarrow \\gamma = 2$。\n• **铁律 3（高速碰撞）**：静质量不守恒！一律列「相对论总动量守恒 $\\sum\\gamma m_0\\vec{v}=\\text{常量}$」+「相对论总能量守恒 $\\sum\\gamma m_0 c^2 = \\text{常量}$」！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-big-ch9",
+          "title": "题型九：光电效应、康普顿散射、氢原子跃迁与无限深势阱",
+          "sections": [
+            {
+              "id": "phys2-big-ch9-sec",
+              "title": "题型九：光电效应、康普顿散射、氢原子跃迁与无限深势阱",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "量子物理四大压轴计算一键套路",
+                  "text": "• **光电效应**：$h\\nu = \\frac{hc}{\\lambda} = A + E_k = h\\nu_0 + eU_a$；记住速算常量 $hc \\approx 1240\\ \\mathrm{eV\\cdot nm}$。\n• **康普顿散射**：先算 $\\lambda = \\lambda_0 + \\lambda_C(1-\\cos\\varphi)$（$\\lambda_C = 2.43\\times 10^{-3}\\ \\mathrm{nm}$）；反冲动能 $E_k = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda}$；反冲动量画光子矢量三角形 $\\vec{p}_e = \\vec{p}_0 - \\vec{p}$（当 $\\varphi=90^\\circ$ 时直接勾股 $p_e = \\sqrt{p_0^2+p^2}$ 且 $\\tan\\theta = \\lambda_0/\\lambda$）。\n• **氢原子跃迁**：$E_n = -\\frac{13.6}{n^2}\\ \\mathrm{eV}$；看到「巴耳末系 $m$ 条」立刻得最高能级 $n = m + 2$，总谱线数 $C_n^2 = \\frac{n(n-1)}{2}$。\n• **一维无限深势阱**：$E_n = \\frac{n^2 h^2}{8ma^2}$，$\\psi_n(x)=\\sqrt{\\frac{2}{a}}\\sin\\left(\\frac{n\\pi x}{a}\\right)$；算概率用降幂公式 $\\sin^2\\alpha = \\frac{1-\\cos 2\\alpha}{2}$ 积分（若区间恰为整数个 $\\frac{a}{2n}$ 半波包则直接等于 $\\frac{\\Delta x}{a}$）！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/phys2/ch09-infinite-well.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 9-1：一维无限深势阱前 4 个定态的波函数 $\\phi_n(x)$ 与概率密度 $\\rho_n(x)$——基态 $n=1$ 在阱中央概率最大，第一激发态 $n=2$ 在中央 $x=a/2$ 为节点（概率为零）！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phys2-formula-sheet",
+      "fileName": "大学物理（下）热学·振动波动·光学·近代公式速查.md",
+      "shortLabel": "★ 热学/振动波动/光学/近代公式速查",
+      "role": "公式速查",
+      "resourceType": "guide",
+      "note": "考前 10 分钟一页通览：四大热力学过程对比表、半波损失 1 秒口诀、双缝/薄膜/劈尖/牛顿环/单缝/光栅总表、相对论与量子常量速查表。",
+      "sizeKB": 18.0,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 5,
+      "sectionCount": 5,
+      "chapters": [
+        {
+          "id": "phys2-sheet-ch1",
+          "title": "速查表一：气体动理论与四大热力学过程对比总表",
+          "sections": [
+            {
+              "id": "phys2-sheet-ch1-sec",
+              "title": "速查表一：气体动理论与四大热力学过程对比总表",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "气体动理论核心公式速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "物理量",
+                      "公式",
+                      "说明 / 单位注意"
+                    ],
+                    [
+                      "压强与温度",
+                      "$p = nkT = \\frac{1}{3}nm\\overline{v^2} = \\frac{2}{3}n\\overline{\\varepsilon}_t,\\quad \\overline{\\varepsilon}_t = \\frac{3}{2}kT$",
+                      "$k = 1.38\\times 10^{-23}\\ \\mathrm{J/K}$；$\\overline{\\varepsilon}_t$ 只取决于 $T$"
+                    ],
+                    [
+                      "自由度与内能",
+                      "$\\overline{\\varepsilon} = \\frac{i}{2}kT,\\quad E = \\frac{i}{2}\\nu RT = \\frac{i}{2}pV$",
+                      "单原子 $i=3$，刚性双原子 $i=5$，非线性多原子 $i=6$"
+                    ],
+                    [
+                      "三种特征速率",
+                      "$v_p=\\sqrt{\\frac{2RT}{M}} < \\overline{v}=\\sqrt{\\frac{8RT}{\\pi M}} < v_{\\mathrm{rms}}=\\sqrt{\\frac{3RT}{M}}$",
+                      "比例 $\\sqrt{2}:\\sqrt{8/\\pi}:\\sqrt{3}$；$M$ 用 $\\mathrm{kg/mol}$"
+                    ],
+                    [
+                      "平均自由程与碰撞频率",
+                      "$\\overline{\\lambda} = \\frac{1}{\\sqrt{2}\\pi d^2 n} = \\frac{kT}{\\sqrt{2}\\pi d^2 p},\\quad \\overline{Z} = \\frac{\\overline{v}}{\\overline{\\lambda}}$",
+                      "定量气体 $\\overline{\\lambda}\\propto V$；等温时 $\\overline{\\lambda}\\propto 1/p,\\ \\overline{Z}\\propto p$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "四大准静态热力学过程对比总表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "过程名称",
+                      "过程方程",
+                      "做功 $A$",
+                      "内能增量 $\\Delta E$",
+                      "吸热 $Q$",
+                      "熵变 $\\Delta S$"
+                    ],
+                    [
+                      "等容过程",
+                      "$V=\\text{常量}$",
+                      "0",
+                      "$\\nu C_{V,m}\\Delta T$",
+                      "$\\nu C_{V,m}\\Delta T$",
+                      "$\\nu C_{V,m}\\ln\\frac{T_2}{T_1}$"
+                    ],
+                    [
+                      "等压过程",
+                      "$p=\\text{常量}$",
+                      "$p\\Delta V = \\nu R\\Delta T$",
+                      "$\\nu C_{V,m}\\Delta T$",
+                      "$\\nu C_{p,m}\\Delta T$",
+                      "$\\nu C_{p,m}\\ln\\frac{T_2}{T_1}$"
+                    ],
+                    [
+                      "等温过程",
+                      "$pV=\\text{常量}$",
+                      "$\\nu RT\\ln\\frac{V_2}{V_1}$",
+                      "0",
+                      "$\\nu RT\\ln\\frac{V_2}{V_1}$",
+                      "$\\nu R\\ln\\frac{V_2}{V_1}$"
+                    ],
+                    [
+                      "准静态绝热",
+                      "$pV^\\gamma=C,\\ TV^{\\gamma-1}=C$",
+                      "$-\\nu C_{V,m}\\Delta T = \\frac{p_1V_1-p_2V_2}{\\gamma-1}$",
+                      "$\\nu C_{V,m}\\Delta T$",
+                      "0",
+                      "0（可逆绝热）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "热容关系与循环效率速记",
+                  "text": "• 迈耶公式：$C_{V,m} = \\frac{i}{2}R$，$C_{p,m} = C_{V,m} + R = \\frac{i+2}{2}R$，$\\gamma = \\frac{C_{p,m}}{C_{V,m}} = \\frac{i+2}{i}$（单原子 $5/3$，双原子 $7/5=1.4$）。\n• 通用热机效率：$\\eta = \\frac{A}{Q_1} = 1 - \\frac{|Q_2|}{Q_1}$；卡诺效率 $\\eta_C = 1 - \\frac{T_2}{T_1}$；卡诺制冷系数 $w_C = \\frac{T_2}{T_1 - T_2}$。\n• 通用理想气体熵变：$\\Delta S = \\nu C_{V,m}\\ln\\frac{T_2}{T_1} + \\nu R\\ln\\frac{V_2}{V_1} = \\nu C_{p,m}\\ln\\frac{T_2}{T_1} - \\nu R\\ln\\frac{p_2}{p_1}$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-sheet-ch2",
+          "title": "速查表二：简谐振动、机械波、驻波与多普勒效应",
+          "sections": [
+            {
+              "id": "phys2-sheet-ch2-sec",
+              "title": "速查表二：简谐振动、机械波、驻波与多普勒效应",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "物理模块",
+                      "标准公式",
+                      "关键结论 / 速记"
+                    ],
+                    [
+                      "简谐振动方程",
+                      "$x = A\\cos(\\omega t + \\varphi),\\quad a = -\\omega^2 x$",
+                      "弹簧 $\\omega=\\sqrt{k/m}$；单摆 $\\omega=\\sqrt{g/l}$；$v$ 超前 $x$ 为 $\\frac{\\pi}{2}$，$a$ 与 $x$ 反相"
+                    ],
+                    [
+                      "简谐振动能量",
+                      "$E = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2,\\quad \\overline{E}_k = \\overline{E}_p = \\frac{1}{2}E$",
+                      "总能守恒、动势能反相；$E_k=E_p$ 时 $|x|=\\frac{\\sqrt{2}}{2}A$"
+                    ],
+                    [
+                      "同向同频合成",
+                      "$A = \\sqrt{A_1^2+A_2^2+2A_1A_2\\cos(\\varphi_2-\\varphi_1)}$",
+                      "拍频（同向近频）：$\\nu_{\\text{拍}} = |\\nu_2 - \\nu_1|$"
+                    ],
+                    [
+                      "平面简谐波",
+                      "$y = A\\cos\\left[\\omega\\left(t \\mp \\frac{x}{u}\\right) + \\varphi_0\\right]$",
+                      "$t, x$ 异号正向传、同号负向传；$u = \\lambda\\nu = \\omega/k$"
+                    ],
+                    [
+                      "波动能量与波强",
+                      "$\\overline{w} = \\frac{1}{2}\\rho A^2\\omega^2,\\quad I = \\overline{w}u = \\frac{1}{2}\\rho u A^2\\omega^2$",
+                      "行波质元总能不守恒，且瞬时动能恒等于瞬时势能（同相）"
+                    ],
+                    [
+                      "波的干涉与驻波",
+                      "$\\Delta\\Phi=(\\varphi_2-\\varphi_1)-\\frac{2\\pi}{\\lambda}(r_2-r_1)$；$y=2A\\cos(\\frac{2\\pi}{\\lambda}x)\\cos(\\omega t)$",
+                      "驻波相邻波节距 $\\frac{\\lambda}{2}$，疏→密反射有半波损失 $\\pi$ 成波节"
+                    ],
+                    [
+                      "多普勒效应",
+                      "$\\nu = \\frac{u \\pm v_O}{u \\mp v_S}\\nu_0$",
+                      "人上源下、靠近变高；动源对静壁回声 $\\nu = \\frac{u+v}{u-v}\\nu_0$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-sheet-ch3",
+          "title": "速查表三：半波损失口诀与五大光学干涉模型对比总表",
+          "sections": [
+            {
+              "id": "phys2-sheet-ch3-sec",
+              "title": "速查表三：半波损失口诀与五大光学干涉模型对比总表",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "半波损失 1 秒判别口诀",
+                  "text": "看光依次穿过的三层介质折射率 $n_1, n_2, n_3$（垂直或小角入射反射干涉）：\n• **单调阶梯不加半波**（$n_1 < n_2 < n_3$ 两次相抵，或 $n_1 > n_2 > n_3$ 零次）：$\\delta = 2n_2 e$；\n• **中间高或中间低必加半波**（$n_1 < n_2 > n_3$ 如肥皂膜，或 $n_1 > n_2 < n_3$ 如空气劈尖/牛顿环）：$\\delta = 2n_2 e + \\frac{\\lambda}{2}$！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "干涉装置",
+                      "光程差 $\\delta$",
+                      "明纹条件 / 位置",
+                      "暗纹条件 / 位置",
+                      "条纹间距 / 特色"
+                    ],
+                    [
+                      "杨氏双缝",
+                      "$d\\sin\\theta \\approx d\\frac{x}{D}$",
+                      "$x_k = \\pm k\\frac{D\\lambda}{d}$",
+                      "$x_k = \\pm(2k+1)\\frac{D\\lambda}{2d}$",
+                      "等宽 $\\Delta x = \\frac{D\\lambda}{nd}$；单缝插片附加 $(n-1)e$"
+                    ],
+                    [
+                      "平行薄膜（反射）",
+                      "$2n_2 e\\cos\\gamma + \\delta'$",
+                      "$\\delta = k\\lambda$",
+                      "$\\delta = (2k+1)\\frac{\\lambda}{2}$",
+                      "增透膜 $e_{\\min}=\\frac{\\lambda}{4n_2}$；透射与反射严格互补"
+                    ],
+                    [
+                      "空气劈尖",
+                      "$2ne + \\frac{\\lambda}{2}$",
+                      "$e_k = (2k-1)\\frac{\\lambda}{4n}$",
+                      "$e_k = k\\frac{\\lambda}{2n}$",
+                      "棱边 $k=0$ 暗纹；间距 $\\Delta l = \\frac{\\lambda}{2n\\theta}$"
+                    ],
+                    [
+                      "牛顿环（空气/低 $n$ 液）",
+                      "$n\\frac{r^2}{R} + \\frac{\\lambda}{2}$",
+                      "$r_k = \\sqrt{\\frac{(2k-1)R\\lambda}{2n}}$",
+                      "$r_k = \\sqrt{\\frac{kR\\lambda}{n}}$",
+                      "中心暗斑、内疏外密；逐差 $R = \\frac{r_{k+m}^2-r_k^2}{m\\lambda}$"
+                    ],
+                    [
+                      "迈克尔逊干涉仪",
+                      "$2\\Delta d$ 或 $2(n-1)e$",
+                      "$\\Delta d = \\Delta N\\frac{\\lambda}{2}$",
+                      "单臂插片 $2(n-1)e = \\Delta N\\lambda$",
+                      "$M_1\\parallel M_2'$ 等倾圆环；成小角等厚直纹"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-sheet-ch4",
+          "title": "速查表四：光的衍射（单缝/圆孔/光栅）与光的偏振总表",
+          "sections": [
+            {
+              "id": "phys2-sheet-ch4-sec",
+              "title": "速查表四：光的衍射（单缝/圆孔/光栅）与光的偏振总表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "光学现象",
+                      "核心公式",
+                      "高频考点与陷阱提醒"
+                    ],
+                    [
+                      "夫琅禾费单缝衍射",
+                      "暗纹：$a\\sin\\theta = \\pm k\\lambda$；明纹近似：$a\\sin\\theta = \\pm(2k+1)\\frac{\\lambda}{2}$",
+                      "中央明纹宽 $\\Delta x_0 = \\frac{2f\\lambda}{a}$，是其余明纹的 2 倍；双色明纹重合用 $(2k+1)\\frac{\\lambda}{2}$！"
+                    ],
+                    [
+                      "圆孔衍射与瑞利判据",
+                      "最小分辨角 $\\theta_0 = 1.22\\frac{\\lambda}{D}$，分辨本领 $R = \\frac{D}{1.22\\lambda}$",
+                      "口径 $D$ 越大、波长 $\\lambda$ 越短，分辨本领越高"
+                    ],
+                    [
+                      "光栅方程与缺级",
+                      "$d\\sin\\theta = \\pm k\\lambda$；缺级 $k = \\frac{d}{a}k'$",
+                      "可见级次须严格满足 $|k| < \\frac{d}{\\lambda}$；单缝中央明纹内主极大满足 $|k| < \\frac{d}{a}$"
+                    ],
+                    [
+                      "X 射线布拉格衍射",
+                      "$2d\\sin\\theta = k\\lambda\\ (k=1,2,3,\\dots)$",
+                      "$\\theta$ 为掠射角（与晶面夹角），公式含因子 2"
+                    ],
+                    [
+                      "马吕斯定律",
+                      "自然光过首片 $I_1 = \\frac{1}{2}I_0$；偏振光 $I = I_1\\cos^2\\alpha$",
+                      "两正交片间插 $P_2$：$I_3 = \\frac{I_0}{8}\\sin^2(2\\alpha)$，$\\alpha=45^\\circ$ 最大"
+                    ],
+                    [
+                      "布儒斯特定律",
+                      "$\\tan i_0 = \\frac{n_2}{n_1},\\quad i_0 + r_0 = 90^\\circ$",
+                      "反射光为垂直入射面完全线偏振光，$p$ 光入射无反射"
+                    ],
+                    [
+                      "波片厚度公式",
+                      "$\\frac{1}{4}$ 波片：$|n_o-n_e|d = \\frac{\\lambda}{4}$；$\\frac{1}{2}$ 波片：$|n_o-n_e|d = \\frac{\\lambda}{2}$",
+                      "$45^\\circ$ 线偏振光过 $\\frac{1}{4}$ 波片变圆偏振光"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phys2-sheet-ch5",
+          "title": "速查表五：狭义相对论、量子物理核心公式与必背常量",
+          "sections": [
+            {
+              "id": "phys2-sheet-ch5-sec",
+              "title": "速查表五：狭义相对论、量子物理核心公式与必背常量",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "近代物理模块",
+                      "核心公式",
+                      "秒杀速算 / 易错点"
+                    ],
+                    [
+                      "洛伦兹变换",
+                      "$x'=\\gamma(x-vt),\\ t'=\\gamma(t-\\frac{vx}{c^2}),\\ \\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}$",
+                      "逆变换将 $v\\to -v$；$0.6c\\to \\frac{5}{4},\\ 0.8c\\to \\frac{5}{3},\\ \\frac{\\sqrt{3}}{2}c\\to 2$"
+                    ],
+                    [
+                      "相对论时空与速度",
+                      "$\\Delta t = \\gamma\\Delta\\tau_0,\\quad l = \\frac{l_0}{\\gamma},\\quad u_x = \\frac{u_x'+v}{1+vu_x'/c^2}$",
+                      "本征时间最短，本征长度最长；收缩仅沿运动方向"
+                    ],
+                    [
+                      "相对论动力学",
+                      "$m=\\gamma m_0,\\ E=\\gamma m_0 c^2,\\ E_k=(\\gamma-1)m_0 c^2,\\ E^2=p^2c^2+m_0^2c^4$",
+                      "碰撞守恒总动量与总能量，静质量不守恒"
+                    ],
+                    [
+                      "黑体辐射",
+                      "$M(T) = \\sigma T^4,\\quad \\lambda_m T = b$",
+                      "$T$ 加倍 $\\Rightarrow$ 辐出度变 16 倍，峰值波长减半"
+                    ],
+                    [
+                      "光电效应与康普顿",
+                      "$h\\nu = A + eU_a$；$\\Delta\\lambda = \\lambda_C(1-\\cos\\varphi)$",
+                      "$\\lambda_C = 2.43\\times 10^{-3}\\ \\mathrm{nm}$，$\\varphi=\\pi$ 时 $\\Delta\\lambda_{\\max}=2\\lambda_C$"
+                    ],
+                    [
+                      "玻尔氢原子理论",
+                      "$E_n = -\\frac{13.6}{n^2}\\ \\mathrm{eV},\\quad r_n = n^2 r_1,\\quad N_{\\text{总}}=\\frac{n(n-1)}{2}$",
+                      "巴耳末系末态 $n=2$；电子撞击可传部分能量，光子吸收须精确匹配"
+                    ],
+                    [
+                      "物质波与不确定关系",
+                      "$\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2mE_k}}$；$\\Delta x\\Delta p_x \\ge \\frac{\\hbar}{2},\\ \\Delta E\\Delta t \\ge \\frac{\\hbar}{2}$",
+                      "电子加速速算：$\\lambda \\approx \\frac{1.225}{\\sqrt{U(\\mathrm{V})}}\\ \\mathrm{nm}$"
+                    ],
+                    [
+                      "无限深势阱与量子数",
+                      "$E_n = \\frac{n^2 h^2}{8ma^2},\\ \\psi_n = \\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$；$L=\\sqrt{l(l+1)}\\hbar,\\ L_z=m_l\\hbar$",
+                      "$l\\le n-1,\\ |m_l|\\le l$；电子自旋大小 $S=\\frac{\\sqrt{3}}{2}\\hbar$，$S_z=\\pm\\frac{1}{2}\\hbar$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "大物（下）考场必背物理常量速查",
+                  "text": "• 摩尔气体常量 $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$；玻尔兹曼常量 $k = 1.38\\times 10^{-23}\\ \\mathrm{J/K}$；阿伏伽德罗常量 $N_A = 6.02\\times 10^{23}\\ \\mathrm{mol^{-1}}$。\n• 真空光速 $c = 3.00\\times 10^8\\ \\mathrm{m/s}$；普朗克常量 $h = 6.63\\times 10^{-34}\\ \\mathrm{J\\cdot s}$，$\\hbar = \\frac{h}{2\\pi} \\approx 1.055\\times 10^{-34}\\ \\mathrm{J\\cdot s}$。\n• 基本电荷 $e = 1.60\\times 10^{-19}\\ \\mathrm{C}$；电子静质量 $m_e = 9.11\\times 10^{-31}\\ \\mathrm{kg}$；电子静能 $m_e c^2 \\approx 0.511\\ \\mathrm{MeV}$。\n• 速算神级常量：$hc \\approx 1240\\ \\mathrm{eV\\cdot nm}$；电子康普顿波长 $\\lambda_C = 2.43\\times 10^{-3}\\ \\mathrm{nm}$；氢原子基态能 $E_1 = -13.6\\ \\mathrm{eV}$。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
