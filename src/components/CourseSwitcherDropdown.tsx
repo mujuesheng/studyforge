@@ -2,10 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
-  FileCode2,
-  FolderPlus,
-  HardDrive,
-  Library,
   Search,
   X,
 } from 'lucide-react';
@@ -148,9 +144,8 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
             {/* Local Imported Courses Section */}
             <div>
               <div className="flex items-center justify-between px-1 mb-1.5">
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500">
-                  <HardDrive className="w-3 h-3 text-amber-600" />
-                  <span>本地导入课程（{totalLocalCount}）</span>
+                <span className="text-[11px] font-medium text-stone-500">
+                  本地导入（{totalLocalCount}）
                 </span>
                 <button
                   type="button"
@@ -212,9 +207,8 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
             {/* Built-in Courses Section */}
             <div>
               <div className="flex items-center justify-between px-1 mb-1.5">
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500">
-                  <Library className="w-3 h-3 text-stone-500" />
-                  <span>内置学科（{builtIn.length}）</span>
+                <span className="text-[11px] font-medium text-stone-500">
+                  内置学科（{builtIn.length}）
                 </span>
               </div>
               {builtIn.length > 0 ? (
@@ -269,10 +263,9 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
                 setOpen(false);
                 onOpenImportModal('import');
               }}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
             >
-              <FolderPlus className="w-3.5 h-3.5" />
-              <span>一键导入课程包</span>
+              导入课程包
             </button>
             <button
               type="button"
@@ -280,10 +273,9 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
                 setOpen(false);
                 onOpenImportModal('protocol');
               }}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
+              className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
             >
-              <FileCode2 className="w-3.5 h-3.5 text-stone-500" />
-              <span>AI 转换协议</span>
+              转换协议
             </button>
           </div>
         </div>

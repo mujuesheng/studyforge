@@ -1,13 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  CheckSquare,
-  Flame,
-  ListOrdered,
-  Play,
-  Rocket,
-  Shuffle,
-  X,
-} from 'lucide-react';
+import { X } from 'lucide-react';
 import { CourseManifestItem, ExamQuestion, QuestionType } from '../types/study';
 import {
   getNormalizedChapter,
@@ -232,14 +224,11 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
       >
         {/* Clean Editorial Header — Zero Gradient */}
         <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Rocket className="w-4 h-4 text-stone-700 shrink-0" />
-            <div className="min-w-0">
-              <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">自定义模拟检验</h3>
-              <p className="text-[11.5px] text-stone-500">
-                独立场次 · 百分制折算 · 支持暂停续刷
-              </p>
-            </div>
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">自定义模拟检验</h3>
+            <p className="text-[11.5px] text-stone-500">
+              独立场次 · 百分制折算 · 支持暂停续刷
+            </p>
           </div>
           <button
             type="button"
@@ -265,9 +254,8 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
               <button
                 type="button"
                 onClick={onResumePaused}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
+                className="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
               >
-                <Play className="w-3.5 h-3.5" />
                 继续上次检验
               </button>
             </div>
@@ -322,13 +310,12 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                   setSelectedChapters([]);
                   setSelectedTypes([]);
                 }}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer tabular-nums ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer tabular-nums ${
                   onlyWrongBook
                     ? 'bg-rose-700 text-white border-rose-700'
                     : 'bg-rose-50/70 text-rose-800 border-rose-200/80 hover:bg-rose-100/70'
                 }`}
               >
-                <Flame className="w-3.5 h-3.5" />
                 仅刷错题本（{wrongCountInCourses}）
               </button>
             </div>
@@ -376,8 +363,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
           {/* 3. 章节多选 */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-stone-700 flex items-center gap-1.5 tabular-nums">
-                <CheckSquare className="w-3.5 h-3.5 text-stone-400" />
+              <span className="text-xs font-semibold text-stone-700 tabular-nums">
                 3. 章节范围（已选 {selectedChapters.length} 个）
               </span>
               <div className="flex items-center gap-2.5 text-[11px] shrink-0">
@@ -458,25 +444,23 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setOrderMode('sequential')}
-                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
+                  className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     orderMode === 'sequential'
                       ? 'bg-stone-900 text-white border-stone-900'
                       : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   }`}
                 >
-                  <ListOrdered className="w-3.5 h-3.5" />
                   顺序
                 </button>
                 <button
                   type="button"
                   onClick={() => setOrderMode('shuffle')}
-                  className={`flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
+                  className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition ${
                     orderMode === 'shuffle'
                       ? 'bg-stone-900 text-white border-stone-900'
                       : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
                   }`}
                 >
-                  <Shuffle className="w-3.5 h-3.5" />
                   打乱
                 </button>
               </div>

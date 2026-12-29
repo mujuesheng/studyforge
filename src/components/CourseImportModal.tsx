@@ -1,21 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ClipboardCopy,
-  Crop,
-  Download,
-  Eye,
-  FileCode2,
-  FileJson,
-  FolderArchive,
-  HardDrive,
-  Layers,
-  Sparkles,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
 import { LocalCourseRecord } from '../types/study';
@@ -354,12 +341,11 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
         {/* Modal Header */}
         <div className="px-5 py-3.5 border-b border-stone-200/90 bg-[#FAF9F6] flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-stone-700 shrink-0" />
-              <span>开放课程包 · 一键本地导入与管理</span>
+            <h2 className="text-sm sm:text-base font-semibold text-stone-900">
+              导入与管理本地课程
             </h2>
             <p className="text-[11.5px] text-stone-500 mt-0.5">
-              零网站内置 AI、零修改源码：用你本地的任意 AI 按协议生成文件，上传后自动分类并离线保存于本机浏览器。
+              支持导入本地 .json / .zip 课程包，数据仅保存在当前浏览器。
             </p>
           </div>
           <button
@@ -376,13 +362,9 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
         <div className="px-5 pt-3 border-b border-stone-100 flex items-center gap-1.5 bg-white">
           {(
             [
-              { id: 'import', label: '一键导入课程包', icon: <Upload className="w-3.5 h-3.5" /> },
-              { id: 'protocol', label: 'AI 转换协议与提示词', icon: <FileCode2 className="w-3.5 h-3.5" /> },
-              {
-                id: 'manage',
-                label: `管理本地课程 (${localCourses.length})`,
-                icon: <HardDrive className="w-3.5 h-3.5" />,
-              },
+              { id: 'import', label: '导入课程包' },
+              { id: 'protocol', label: 'AI 转换协议' },
+              { id: 'manage', label: `本地课程 (${localCourses.length})` },
             ] as const
           ).map((item) => {
             const active = tab === item.id;
@@ -391,14 +373,13 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer -mb-px ${
+                className={`px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer -mb-px ${
                   active
                     ? 'border-stone-900 text-stone-900'
                     : 'border-transparent text-stone-500 hover:text-stone-800'
                 }`}
               >
-                {item.icon}
-                <span>{item.label}</span>
+                {item.label}
               </button>
             );
           })}
@@ -435,25 +416,21 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                   className="hidden"
                   onChange={(e) => handleFileChange(e.target.files)}
                 />
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-stone-200 text-stone-700 mb-2 shadow-xs">
-                  <FolderArchive className="w-5 h-5" />
-                </div>
                 <div className="text-sm font-medium text-stone-800">
-                  点击选择或拖入课程包文件（支持 <span className="font-mono text-xs">.json</span> /{' '}
+                  点击选择或拖入课程包文件（<span className="font-mono text-xs">.json</span> /{' '}
                   <span className="font-mono text-xs">.zip</span>）
                 </div>
-                <p className="text-xs text-stone-500 mt-1">
-                  单文件 <span className="font-mono">.json</span> 适合纯文字/KaTeX公式课程；
-                  <span className="font-mono">.zip</span> 支持自动解包内嵌高清配图与全套资料题库。
+                <p className="text-xs text-stone-500 mt-1.5">
+                  <span className="font-mono">.json</span> 适合纯文字与公式课程；
+                  <span className="font-mono">.zip</span> 支持解包内嵌配图与完整资料题库。
                 </p>
               </div>
 
               {/* Direct AI Paste Area */}
               <div className="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
-                    <FileJson className="w-3.5 h-3.5 text-stone-500" />
-                    <span>或直接粘贴本地/网页 AI 输出的 JSON（自动剥离代码块与容错修复）</span>
+                  <span className="text-xs font-semibold text-stone-800">
+                    或直接粘贴 AI 输出的 JSON 文本
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -462,17 +439,16 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                         setPasteText(SAMPLE_COURSE_PACKAGE_JSON);
                         void runParse(SAMPLE_COURSE_PACKAGE_JSON);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100/70 transition cursor-pointer"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#FAF9F6] text-stone-700 border border-stone-200 hover:bg-stone-100 hover:text-stone-900 transition cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3" />
-                      <span>试导入示例课（线代）</span>
+                      载入示例课程（线代）
                     </button>
                     <button
                       type="button"
                       onClick={() => setTab('protocol')}
-                      className="text-[11px] font-medium text-stone-600 hover:text-stone-900 underline underline-offset-2 cursor-pointer"
+                      className="text-[11px] font-medium text-stone-500 hover:text-stone-900 underline underline-offset-2 cursor-pointer"
                     >
-                      没文件？去复制 AI 协议提示词
+                      复制 AI 转换提示词
                     </button>
                   </div>
                 </div>
@@ -516,9 +492,8 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
               {preview && !preview.ok && (
                 <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2 text-rose-800 font-semibold text-xs">
-                      <AlertTriangle className="w-4 h-4 shrink-0" />
-                      <span>协议校验未通过（发现 {preview.errors.length} 处错误）</span>
+                    <div className="text-rose-800 font-semibold text-xs">
+                      协议校验未通过（发现 {preview.errors.length} 处错误）
                     </div>
                     {preview.aiFixPrompt && (
                       <button
@@ -527,15 +502,12 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                           void copyText(
                             preview.aiFixPrompt,
                             'fix-prompt',
-                            '已复制报错纠错提示词，直接发给你的 AI 即可秒修！'
+                            '已复制报错纠错提示词，直接发给你的 AI 即可修复'
                           )
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-700 text-white text-[11px] font-medium hover:bg-rose-800 transition cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-rose-700 text-white text-[11px] font-medium hover:bg-rose-800 transition cursor-pointer"
                       >
-                        <ClipboardCopy className="w-3 h-3" />
-                        <span>
-                          {copiedKey === 'fix-prompt' ? '已复制纠错提示词' : '一键复制报错发给 AI 秒修'}
-                        </span>
+                        {copiedKey === 'fix-prompt' ? '已复制纠错提示词' : '复制报错发给 AI 修复'}
                       </button>
                     )}
                   </div>
@@ -551,9 +523,8 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
               {preview && preview.ok && preview.record && preview.stats && (
                 <div className="rounded-xl border border-emerald-200/90 bg-emerald-50/35 p-4 space-y-3.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2 text-emerald-800 font-semibold text-xs">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      <span>校验通过 · 已自动完成章节、题型与大题专项分类</span>
+                    <div className="text-emerald-800 font-semibold text-xs">
+                      校验通过 · 已自动完成章节、题型与大题专项分类
                     </div>
                     <span className="text-[11px] font-mono text-stone-500">
                       ID: {preview.record.id} · {formatBytes(preview.stats.sizeBytes)}
@@ -713,12 +684,9 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowLiveSample((v) => !v)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-800 cursor-pointer"
+                          className="text-xs font-semibold text-stone-800 cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5 text-stone-500" />
-                          <span>
-                            导入前真实排版抽检（核对 KaTeX 公式 + 详解版/速通版双模式）
-                          </span>
+                          导入前排版抽检（核对公式与双模式解析）
                         </button>
                         {previewSampleQuestions.length > 1 && (
                           <div className="inline-flex items-center gap-1">
@@ -869,10 +837,9 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                       type="button"
                       disabled={committing}
                       onClick={() => void handleConfirmImport()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 disabled:opacity-50 transition cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 disabled:opacity-50 transition cursor-pointer"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{committing ? '正在写入本地存储…' : '确认导入并进入学习'}</span>
+                      {committing ? '正在保存…' : '确认导入并进入学习'}
                     </button>
                   </div>
                 </div>
@@ -883,36 +850,19 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
           {/* TAB 2: AI PROTOCOL & PROMPTS */}
           {tab === 'protocol' && (
             <div className="space-y-4">
-              {/* 3-Step Flow */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {[
-                  {
-                    step: '第 1 步',
-                    title: '复制标准转化协议',
-                    desc: '按需选「全套 / 仅题库 / 仅资料」，一键复制提示词或下载协议 .md。',
-                  },
-                  {
-                    step: '第 2 步',
-                    title: '发给你的任意 AI',
-                    desc: '连同 PDF、PPT、真题照片发给 DeepSeek / 豆包 / ChatGPT / 本地模型，生成标准 JSON 或 ZIP。',
-                  },
-                  {
-                    step: '第 3 步',
-                    title: '一键导入自动分类',
-                    desc: '回到「一键导入」上传文件或直接粘贴回复，自动分章节、题型、套卷与压轴大题！',
-                  },
-                ].map((s) => (
-                  <div
-                    key={s.step}
-                    className="rounded-xl border border-stone-200/90 bg-[#FAF9F6] p-3"
-                  >
-                    <span className="inline-block px-1.5 py-0.5 rounded bg-stone-900 text-white text-[10px] font-semibold">
-                      {s.step}
-                    </span>
-                    <div className="text-xs font-semibold text-stone-900 mt-1.5">{s.title}</div>
-                    <p className="text-[11px] text-stone-500 mt-1 leading-relaxed">{s.desc}</p>
-                  </div>
-                ))}
+              {/* Compact Editorial Flow Strip */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5 rounded-lg border border-stone-200/80 bg-[#FAF9F6] text-xs text-stone-600">
+                <span>
+                  <strong className="text-stone-900 font-semibold">1.</strong> 复制下方协议提示词
+                </span>
+                <span className="text-stone-300">→</span>
+                <span>
+                  <strong className="text-stone-900 font-semibold">2.</strong> 连同资料/试卷发给任意 AI 生成文件
+                </span>
+                <span className="text-stone-300">→</span>
+                <span>
+                  <strong className="text-stone-900 font-semibold">3.</strong> 回到「导入课程包」上传或粘贴
+                </span>
               </div>
 
               {/* Prompt Mode Selector + Actions */}
@@ -948,13 +898,12 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                       void copyText(
                         activePromptText,
                         'ai-prompt',
-                        '已复制 AI 转换协议提示词，直接粘贴给你的 AI 并附上课件/真题即可！'
+                        '已复制 AI 转换协议提示词'
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
                   >
-                    <ClipboardCopy className="w-3.5 h-3.5" />
-                    <span>{copiedKey === 'ai-prompt' ? '已复制提示词' : '一键复制提示词'}</span>
+                    {copiedKey === 'ai-prompt' ? '已复制提示词' : '复制提示词'}
                   </button>
                 </div>
               </div>
@@ -989,36 +938,32 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                   <a
                     href={assetUrl('/protocols/course-protocol-v1.md')}
                     download="course-protocol-v1.md"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>下载协议 .md</span>
+                    下载协议 .md
                   </a>
                   <a
                     href={assetUrl('/protocols/course_pack_helper.py')}
                     download="course_pack_helper.py"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition"
                     title="供本地 AI Agent 调用：PDF转图 + 2px防裁切留白裁图 + 协议校验 + 一键打 .zip"
                   >
-                    <FileCode2 className="w-3.5 h-3.5" />
-                    <span>裁图打包脚本 .py</span>
+                    裁图打包脚本 .py
                   </a>
                   <button
                     type="button"
                     onClick={handleDownloadSampleJson}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
                   >
-                    <FileJson className="w-3.5 h-3.5" />
-                    <span>下载示例 .json</span>
+                    下载示例 .json
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDownloadSampleZip()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
                     title="下载包含 manifest/course/quizzes/videos 与 images/*.png 的完整 .zip 模板"
                   >
-                    <FolderArchive className="w-3.5 h-3.5" />
-                    <span>下载示例 .zip</span>
+                    下载示例 .zip
                   </button>
                 </div>
               </div>
@@ -1030,18 +975,16 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
             <div className="space-y-3">
               {localCourses.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-2">
-                  <HardDrive className="w-7 h-7 text-stone-400 mx-auto" />
                   <div className="text-sm font-medium text-stone-700">当前本机还没有导入任何自定义课程</div>
                   <p className="text-xs text-stone-500">
-                    导入后的课程会持久保存在本机浏览器 IndexedDB，支持断网离线学习与导出 .zip 分享。
+                    导入后的课程保存在本机浏览器中，支持离线学习与导出 .zip 分享。
                   </p>
                   <button
                     type="button"
                     onClick={() => setTab('import')}
-                    className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
+                    className="mt-2 px-3.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>去导入第一门课程</span>
+                    导入第一门课程
                   </button>
                 </div>
               ) : (
@@ -1118,22 +1061,20 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                                   onClose();
                                   onOpenFigureCropForCourse(rec.id);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 transition cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 transition cursor-pointer"
                                 title="为本课程题目框选裁剪并绑定原卷配图"
                               >
-                                <Crop className="w-3.5 h-3.5" />
-                                <span>裁切配图</span>
+                                裁切配图
                               </button>
                             )}
                             <button
                               type="button"
                               disabled={exportingId === rec.id}
                               onClick={() => void handleExportZip(rec)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 transition cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 transition cursor-pointer"
                               title="导出为标准 .zip 课程包分享给同学"
                             >
-                              <Download className="w-3.5 h-3.5" />
-                              <span>{exportingId === rec.id ? '打包中…' : '导出 .zip'}</span>
+                              {exportingId === rec.id ? '打包中…' : '导出 .zip'}
                             </button>
                             {confirming ? (
                               <button

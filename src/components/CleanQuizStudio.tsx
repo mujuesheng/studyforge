@@ -1,25 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Crop,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  FileText,
-  Flame,
-  Grid,
-  Layers,
-  MapPin,
-  Play,
-  Presentation,
-  RotateCcw,
-  Target,
   Trash2,
-  Video,
   X,
   XCircle,
 } from 'lucide-react';
@@ -1456,7 +1441,6 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 : 'bg-rose-50/70 text-rose-800 border-rose-200/80 hover:bg-rose-100/70'
             }`}
           >
-            <Flame className="w-3 h-3" />
             错题本 ({totalReviewCount})
           </button>
         </div>
@@ -1556,14 +1540,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           : 'text-stone-800 hover:bg-stone-100/80'
                       }`}
                     >
-                      <span className="inline-flex items-center gap-1.5 min-w-0">
-                        <Target
-                          className={`w-3.5 h-3.5 shrink-0 ${
-                            isTopicSelected ? 'text-stone-300' : 'text-stone-400'
-                          }`}
-                        />
-                        <span className="truncate">{grp.topic}</span>
-                      </span>
+                      <span className="truncate">{grp.topic}</span>
                       <TriCount
                         pass={grp.pass}
                         fail={grp.fail}
@@ -1743,14 +1720,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                               : 'text-stone-800 hover:bg-stone-100/80'
                           }`}
                         >
-                          <span className="inline-flex items-center gap-1.5 min-w-0">
-                            <Layers
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                isGrpSelected ? 'text-stone-300' : 'text-stone-400'
-                              }`}
-                            />
-                            <span className="truncate">{grp.topic}</span>
-                          </span>
+                          <span className="truncate">{grp.topic}</span>
                           <TriCount
                             pass={grp.pass}
                             fail={grp.fail}
@@ -1864,12 +1834,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 </button>
 
                 {sourceTree.map((grp) => {
-                  const isZhs = grp.tag === '智慧树习题';
-                  const isHw = grp.tag === '老师作业原题';
-                  const isScope = grp.tag === '官方考纲母题';
                   const isGroupSelected = selectedSource === grp.tag && selectedKp === '全部';
                   const isExpanded = Boolean(expandedGroups[grp.tag]);
-                  const GroupIcon = isZhs ? Layers : isHw ? FileText : isScope ? Target : BookOpen;
                   return (
                     <div key={grp.tag} className="rounded-lg border border-stone-200/75 bg-[#FAF9F6]/60 overflow-hidden">
                       <div className="flex items-center">
@@ -1888,10 +1854,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                               : 'text-stone-800 hover:bg-stone-100/80'
                           }`}
                         >
-                          <span className="inline-flex items-center gap-1.5 min-w-0">
-                            <GroupIcon className={`w-3.5 h-3.5 shrink-0 ${isGroupSelected ? 'text-stone-300' : 'text-stone-400'}`} />
-                            <span className="truncate">{grp.tag}</span>
-                          </span>
+                          <span className="truncate">{grp.tag}</span>
                           <TriCount pass={grp.pass} fail={grp.fail} total={grp.count} onDark={isGroupSelected} />
                         </button>
                         <button
@@ -2027,10 +1990,9 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenFigureCrop(q.id)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-amber-800 bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200/90 cursor-pointer whitespace-nowrap transition"
+                className="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-700 bg-[#FAF9F6] hover:bg-stone-100 border border-stone-200/90 cursor-pointer whitespace-nowrap transition"
                 title="上传或粘贴原卷截图，框选裁剪并离线绑定到本题"
               >
-                <Crop className="w-3 h-3" />
                 裁切配图
               </button>
             )}
@@ -2052,9 +2014,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   onAddManualWrong(q.id);
                   onNotify('已主动加入错题本（随时可在错题本集中复刷）');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer whitespace-nowrap transition"
+                className="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer whitespace-nowrap transition"
               >
-                <Flame className="w-3 h-3" />
                 加入错题本
               </button>
             )}
@@ -2177,9 +2138,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => handleResetQuestion(q)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 cursor-pointer transition"
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 cursor-pointer transition"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
                     重做
                   </button>
                 </>
@@ -2200,18 +2160,16 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                           onRecordWrong(q.id);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
                       提交多选（{multiDraft.length > 0 ? multiDraft.join('') : '未选'}）
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-700 hover:bg-stone-100 cursor-pointer transition"
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] text-stone-700 hover:bg-stone-100 cursor-pointer transition"
                   >
-                    {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     {isRevealed ? '收起解析' : '查看解析'}
                   </button>
                 </>
@@ -2240,9 +2198,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSubmitFillBlank(q)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
+                    className="px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
                     提交判分
                   </button>
                 </div>
@@ -2274,9 +2231,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                 <button
                   type="button"
                   onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
+                  className="px-4 py-2 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
                 >
-                  {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {isRevealed ? '收起解析' : '展开答案与解析'}
                 </button>
               </div>
@@ -2317,10 +2273,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
         {/* Quiet Source Location & Video Links Row */}
         <div className="flex flex-wrap items-center gap-1.5 pt-3.5 border-t border-stone-100 text-[11.5px]">
-          <span className="inline-flex items-center gap-1 text-stone-400 mr-1">
-            <MapPin className="w-3.5 h-3.5" />
-            原文定位
-          </span>
+          <span className="text-stone-400 mr-1">原文定位</span>
           {q.sourceRef?.pptDeckId && q.sourceRef?.pptLabel && (
             <button
               type="button"
@@ -2344,9 +2297,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   }
                 );
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
+              className="px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
             >
-              <Presentation className="w-3 h-3 text-stone-400" />
               课件 · {q.sourceRef.pptLabel}
             </button>
           )}
@@ -2376,9 +2328,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
                   }
                 );
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
+              className="px-2.5 py-1 rounded-md bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200/80 font-medium cursor-pointer transition"
             >
-              <BookOpen className="w-3 h-3 text-stone-400" />
               宝典 · {q.sourceRef.guideLabel}
             </button>
           )}
@@ -2387,21 +2338,18 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
             target="_blank"
             rel="noreferrer"
             title={`精准检索：${q.videoQuery || `${courseName} ${q.knowledgePoint}`}`}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
+            className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
           >
-            <Video className="w-3 h-3 text-stone-400" />
-            B站
-            <ExternalLink className="w-2.5 h-2.5 text-stone-400" />
+            B站 ↗
           </a>
           <a
             href={`https://www.douyin.com/search/${encodeURIComponent(q.douyinQuery || `${courseName} ${q.knowledgePoint}`)}`}
             target="_blank"
             rel="noreferrer"
             title={`抖音精准检索：${q.douyinQuery || `${courseName} ${q.knowledgePoint}`}`}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
+            className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 font-medium transition"
           >
-            抖音
-            <ExternalLink className="w-2.5 h-2.5 text-stone-400" />
+            抖音 ↗
           </a>
         </div>
 
@@ -2512,31 +2460,28 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
               <button
                 type="button"
                 onClick={onResumePausedExam}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 cursor-pointer whitespace-nowrap shrink-0 tabular-nums transition"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100/80 text-amber-950 border border-amber-300/80 cursor-pointer whitespace-nowrap shrink-0 tabular-nums transition"
                 title={`继续暂停的检验：${pausedSession.title}`}
               >
-                <Play className="w-3.5 h-3.5" />
                 继续检验 ({pausedSession.currentIndex + 1}/{pausedSession.questionIds.length})
               </button>
             )}
             <button
               type="button"
               onClick={onOpenCustomExam}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 cursor-pointer whitespace-nowrap shrink-0 transition"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-[#FAF9F6] hover:bg-stone-100 text-stone-800 cursor-pointer whitespace-nowrap shrink-0 transition"
             >
-              <Target className="w-3.5 h-3.5 text-stone-500" />
               模拟检验
             </button>
             <button
               type="button"
               onClick={() => setSheetOpen((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer whitespace-nowrap shrink-0 ${
                 sheetOpen
                   ? 'bg-stone-900 text-white border-stone-900'
                   : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900'
               }`}
             >
-              <Grid className="w-3.5 h-3.5" />
               答题卡
             </button>
             <div className="inline-flex items-center gap-1 shrink-0">
@@ -2613,8 +2558,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
         {onlyWrong && (
           <div className="bg-white rounded-xl border border-rose-200/80 border-l-2 border-l-rose-600 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-900 tabular-nums">
-                <Flame className="w-3.5 h-3.5 text-rose-600" />
+              <div className="text-xs font-semibold text-stone-900 tabular-nums">
                 {courseName} · 错题本（{totalReviewCount} 题）
               </div>
               <div className="flex items-center gap-1.5">

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, PlayCircle, Search, Video, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { VideoTopicItem } from '../types/study';
 import { renderInlineRichText } from '../utils/readableText';
 
@@ -43,17 +43,14 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
 
   return (
     <div className="space-y-3">
-      <div className="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
-        <div className="flex items-center gap-2">
-          <Video className="w-4 h-4 text-indigo-600" />
-          <div>
-            <h2 className="text-sm sm:text-base font-bold text-slate-900">
-              《{courseName}》单考点专精视频库（共 {allItems.length} 个细分计算 / 画图考点）
-            </h2>
-            <p className="text-[11.5px] text-stone-500">
-              按考点精准检索 B 站 / 抖音讲解视频
-            </p>
-          </div>
+      <div className="bg-white rounded-xl border border-stone-200/90 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <h2 className="text-sm sm:text-[15px] font-semibold text-stone-900">
+            {courseName} · 单考点视频索引（{allItems.length} 组）
+          </h2>
+          <p className="text-[11.5px] text-stone-500 mt-0.5">
+            按考点直达 B 站 / 抖音精讲搜索
+          </p>
         </div>
         <div className="relative min-w-[200px] flex-1 max-w-xs">
           <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -127,20 +124,17 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
                   href={`https://search.bilibili.com/all?keyword=${encodeURIComponent(item.bilibiliQuery)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition"
+                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition"
                 >
-                  <PlayCircle className="w-3.5 h-3.5" />
-                  B 站讲解
-                  <ExternalLink className="w-3 h-3 text-stone-400" />
+                  B 站讲解 ↗
                 </a>
                 <a
                   href={`https://www.douyin.com/search/${encodeURIComponent(item.douyinQuery)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 text-xs font-medium transition"
+                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 text-xs font-medium transition"
                 >
-                  抖音速懂
-                  <ExternalLink className="w-3 h-3 text-stone-400" />
+                  抖音速懂 ↗
                 </a>
               </div>
             </div>

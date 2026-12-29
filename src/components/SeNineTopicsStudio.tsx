@@ -7,7 +7,6 @@ import {
   ExternalLink,
   FileText,
   Image as ImageIcon,
-  Lightbulb,
   Pause,
   PenTool,
   Play,
@@ -1560,8 +1559,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
 
               {/* Plain-Chinese Dissection Anchored to THIS Exact Teacher Slide */}
               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2">
-                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                <div className="text-xs font-bold text-amber-900">
                   照着这张原版课件图怎么看 / 怎么画（P{activeSlide.page} 逐点拆解）：
                 </div>
                 <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-800 leading-relaxed">
@@ -1678,8 +1676,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
 
               {/* Active Step Guide */}
               <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-1.5">
-                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                <div className="text-xs font-bold text-amber-900">
                   第 {step} 步画法详解：{currentStep.title}
                 </div>
                 <p className="text-xs sm:text-[13px] text-slate-800 leading-relaxed">
@@ -1736,8 +1733,7 @@ export const SeNineTopicsStudio: React.FC<SeNineTopicsStudioProps> = ({
 
               {/* Row 2: 标准解题/画图步骤（直接给操作，不废话） */}
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/45 p-4 space-y-2">
-                <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="text-xs font-bold text-emerald-900">
                   ④ 考场标准画图步骤（按顺序一步步操作，直接拿满分）
                 </div>
                 <div className="space-y-1.5">

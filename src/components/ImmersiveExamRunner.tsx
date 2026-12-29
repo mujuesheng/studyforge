@@ -3,14 +3,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  EyeOff,
-  Flag,
-  Flame,
-  Grid,
-  Pause,
-  RotateCcw,
-  Trophy,
   X,
   XCircle,
 } from 'lucide-react';
@@ -178,8 +170,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
           <div className="px-6 py-5 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
-                <Trophy className="w-3.5 h-3.5 text-amber-600" />
+              <div className="text-xs font-medium text-stone-500">
                 模拟检验结算
               </div>
               <h2 className="text-lg sm:text-xl font-semibold text-stone-900">{session.title}</h2>
@@ -242,8 +233,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
             {/* Wrong Questions List */}
             {stats.wrongList.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold text-rose-800 flex items-center gap-1.5 tabular-nums">
-                  <Flame className="w-3.5 h-3.5 text-rose-600" />
+                <h3 className="text-xs font-semibold text-rose-800 tabular-nums">
                   本场错题（{stats.wrongList.length} 题）
                 </h3>
                 <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
@@ -324,18 +314,16 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         updatedAt: now,
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-medium cursor-pointer tabular-nums transition"
+                    className="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-medium cursor-pointer tabular-nums transition"
                   >
-                    <Flame className="w-3.5 h-3.5" />
                     重刷本场错题（{stats.wrongList.length}）
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={onOpenNewSetup}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
+                  className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium cursor-pointer transition"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
                   再组新卷
                 </button>
               </div>
@@ -458,18 +446,16 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
           <button
             type="button"
             onClick={() => setSheetOpen((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer whitespace-nowrap transition"
+            className="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium cursor-pointer whitespace-nowrap transition"
           >
-            <Grid className="w-3.5 h-3.5" />
             答题卡
           </button>
           <button
             type="button"
             onClick={onPauseAndExit}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs font-medium cursor-pointer whitespace-nowrap transition"
+            className="px-2.5 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs font-medium cursor-pointer whitespace-nowrap transition"
             title="保存当前进度并返回日常刷题，下次随时接着刷"
           >
-            <Pause className="w-3.5 h-3.5" />
             暂停
           </button>
           <button
@@ -483,9 +469,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
               }
               onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer whitespace-nowrap transition"
+            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer whitespace-nowrap transition"
           >
-            <Flag className="w-3.5 h-3.5" />
             交卷
           </button>
         </div>
@@ -568,9 +553,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                     onAddManualWrong(q.id);
                     onNotify('已主动加入错题本，随时可在错题本集中复刷');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer transition"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-600 hover:text-rose-700 bg-white hover:bg-rose-50/60 border border-stone-200/90 hover:border-rose-200 cursor-pointer transition"
                 >
-                  <Flame className="w-3 h-3" />
                   加入错题本
                 </button>
               )
@@ -706,9 +690,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       revealedIds: { ...session.revealedIds, [q.id]: true },
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 disabled:opacity-40 cursor-pointer transition"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
                   提交多选（{multiDraft.length > 0 ? multiDraft.join('') : '未选'}）
                 </button>
               ) : null}
@@ -771,9 +754,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         selfGrades: { ...session.selfGrades, [q.id]: ok ? 'mastered' : 'review' },
                       });
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
+                    className="px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium shrink-0 whitespace-nowrap cursor-pointer transition"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
                     提交判分
                   </button>
                 </div>
@@ -811,9 +793,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                       updatedAt: new Date().toISOString(),
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-white hover:bg-stone-800 cursor-pointer transition"
                 >
-                  {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {isRevealed ? '收起解析' : '展开答案与解析'}
                 </button>
               </div>
@@ -909,9 +890,8 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 }
                 onUpdateSession({ ...session, finished: true, updatedAt: new Date().toISOString() });
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs font-medium bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer transition"
+              className="px-5 py-2 rounded-lg text-xs font-medium bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer transition"
             >
-              <Flag className="w-4 h-4" />
               交卷看分
             </button>
           )}

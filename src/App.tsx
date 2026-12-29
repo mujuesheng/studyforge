@@ -1,14 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  FolderPlus,
-  PenTool,
-  Presentation,
-  RefreshCw,
-  Target,
-  Video,
   X,
 } from 'lucide-react';
 import {
@@ -813,31 +805,27 @@ export function App() {
   }, [videoItems]);
 
   const visibleSections = useMemo(() => {
-    const list: { id: MainSection; label: string; icon: React.ReactNode; badge?: number }[] = [
+    const list: { id: MainSection; label: string; badge?: number }[] = [
       {
         id: 'quiz',
         label: '刷题',
-        icon: <Target className="w-3.5 h-3.5 shrink-0" />,
         badge: countByCourse[currentCourse.id],
       },
       {
         id: 'materials',
         label: '资料',
-        icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
       },
     ];
     if (hasVideos) {
       list.push({
         id: 'videos',
         label: '视频',
-        icon: <Video className="w-3.5 h-3.5 shrink-0" />,
       });
     }
     if (hasDrawStudio) {
       list.push({
         id: 'draw',
         label: '画图',
-        icon: <PenTool className="w-3.5 h-3.5 shrink-0" />,
       });
     }
     return list;
@@ -863,17 +851,12 @@ export function App() {
         <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
           {/* Row 1 (Mobile) / Left (Desktop): Brand + Dynamic Multi-Course Switcher + Mobile Utilities */}
           <div className="flex items-center justify-between lg:justify-start gap-1.5 sm:gap-3 min-w-0">
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="w-7 h-7 rounded-lg bg-stone-900 text-[#F7F6F2] inline-flex items-center justify-center">
-                  <BookOpen className="w-3.5 h-3.5" />
-                </span>
-                <span className="font-semibold text-sm tracking-tight text-stone-900 hidden sm:inline whitespace-nowrap">
-                  期末复习站
-                </span>
-              </div>
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <span className="font-semibold text-[14.5px] tracking-tight text-stone-900 whitespace-nowrap shrink-0">
+                期末复习站
+              </span>
 
-              <span className="hidden sm:inline-block h-4 w-px bg-stone-200 shrink-0" />
+              <span className="h-3.5 w-px bg-stone-200 shrink-0" />
 
               <CourseSwitcherDropdown
                 courses={courses}
@@ -886,11 +869,10 @@ export function App() {
               <button
                 type="button"
                 onClick={() => openImportModal('import')}
-                className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
-                title="通过开放课程包协议一键导入本地 AI 生成的资料与题库"
+                className="hidden lg:inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title="导入本地课程包"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-stone-500" />
-                <span>导入课程</span>
+                导入课程
               </button>
             </div>
 
@@ -899,20 +881,18 @@ export function App() {
               <button
                 type="button"
                 onClick={() => openImportModal('import')}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="导入自定义课程包"
               >
-                <FolderPlus className="w-3 h-3 text-stone-500" />
-                <span>导入</span>
+                导入
               </button>
               <button
                 type="button"
                 onClick={() => setSyncModalOpen(true)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
-                title="跨设备备份与同步刷题进度"
+                className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title="备份与同步刷题进度"
               >
-                <RefreshCw className="w-3 h-3 text-stone-500" />
-                <span>同步</span>
+                同步
               </button>
             </div>
           </div>
@@ -933,13 +913,12 @@ export function App() {
                     }
                     setSection(tab.id);
                   }}
-                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-stone-900 !text-white'
                       : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                   }`}
                 >
-                  {tab.icon}
                   <span>{tab.label}</span>
                   {tab.badge !== undefined && tab.badge > 0 && (
                     <span
@@ -960,11 +939,10 @@ export function App() {
             <button
               type="button"
               onClick={() => setSyncModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
-              title="导出或导入本地刷题缓存，方便跨设备同步"
+              className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
+              title="导出或导入本地刷题缓存"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-stone-400" />
-              <span>备份同步</span>
+              备份同步
             </button>
           </div>
         </div>
@@ -1153,7 +1131,6 @@ export function App() {
                       : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span>精讲宝典</span>
                   <span className="text-[11px] text-stone-400 tabular-nums">
                     {`${guideDocCounts[currentCourse.id] ?? currentCourse.defaultGuideCount ?? 0}份`}
@@ -1169,7 +1146,6 @@ export function App() {
                         : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
-                    <Presentation className="w-3.5 h-3.5 shrink-0" />
                     <span>{currentCourse.deckTabLabel || '原版课件'}</span>
                     {currentCourse.deckBadge && (
                       <span className="hidden sm:inline text-[11px] text-stone-400 tabular-nums">
@@ -1487,8 +1463,7 @@ export function App() {
               {videoItems.length > 0 && (
                 <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
-                      <Video className="w-4 h-4 text-stone-500" />
+                    <div className="text-xs sm:text-sm font-semibold text-stone-900">
                       {currentCourse.name}高频计算与画图视频（B 站）
                     </div>
                     <button
@@ -1526,8 +1501,7 @@ export function App() {
               {videoItems.length > 0 && (
                 <div className="bg-white rounded-xl border border-stone-200/90 p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-900">
-                      <Video className="w-4 h-4 text-stone-500" />
+                    <div className="text-xs sm:text-sm font-semibold text-stone-900">
                       {currentCourse.name}高频计算与画图视频（B 站）
                     </div>
                     <button
@@ -1657,8 +1631,8 @@ export function App() {
       })()}
 
       {toast && (
-        <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-stone-900/95 backdrop-blur text-stone-100 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl shadow-lg border border-stone-800 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-stone-900/95 backdrop-blur text-stone-100 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl shadow-lg border border-stone-800 flex items-center gap-2.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
           <span className="leading-snug truncate">{toast}</span>
           <button
             type="button"

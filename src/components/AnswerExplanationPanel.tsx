@@ -1,15 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
-  BookOpen,
-  BookmarkCheck,
-  Calculator,
-  Footprints,
-  Image as ImageIcon,
-  Lightbulb,
-  Target,
   X,
-  Zap,
   ZoomIn,
 } from 'lucide-react';
 import { ExamQuestion, QuizImageItem } from '../types/study';
@@ -45,17 +36,17 @@ export const SOURCE_BADGE_MAP: Record<
   given: {
     label: '题干明给',
     seLabel: '题干明给',
-    className: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
+    className: 'bg-emerald-50/55 text-emerald-800 border-emerald-200/70',
   },
   derived: {
     label: '一步换算',
     seLabel: '一步推导',
-    className: 'bg-amber-50 text-amber-800 border-amber-200/90',
+    className: 'bg-amber-50/55 text-amber-800 border-amber-200/70',
   },
   constant: {
     label: '隐藏常量',
     seLabel: '隐藏规约',
-    className: 'bg-rose-50 text-rose-800 border-rose-200/90',
+    className: 'bg-rose-50/55 text-rose-800 border-rose-200/70',
   },
 };
 
@@ -68,8 +59,7 @@ const FormulaProvenanceCard: React.FC<{
   return (
     <div className="space-y-2.5 pt-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-          <Calculator className="w-3.5 h-3.5 text-stone-400" />
+        <div className="text-xs font-semibold text-stone-700">
           {isSe
             ? compact
               ? '本题画图要素溯源（为什么这样画 & 要素哪来的）'
@@ -80,13 +70,13 @@ const FormulaProvenanceCard: React.FC<{
         </div>
         {hasSourceTags && (
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
-            <span className="px-1.5 py-0.5 rounded border bg-emerald-50 text-emerald-800 border-emerald-200/90">
+            <span className="px-1.5 py-0.5 rounded border bg-emerald-50/55 text-emerald-800 border-emerald-200/70">
               {isSe ? SOURCE_BADGE_MAP.given.seLabel : SOURCE_BADGE_MAP.given.label}
             </span>
-            <span className="px-1.5 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-200/90">
+            <span className="px-1.5 py-0.5 rounded border bg-amber-50/55 text-amber-800 border-amber-200/70">
               {isSe ? SOURCE_BADGE_MAP.derived.seLabel : SOURCE_BADGE_MAP.derived.label}
             </span>
-            <span className="px-1.5 py-0.5 rounded border bg-rose-50 text-rose-800 border-rose-200/90">
+            <span className="px-1.5 py-0.5 rounded border bg-rose-50/55 text-rose-800 border-rose-200/70">
               {isSe ? SOURCE_BADGE_MAP.constant.seLabel : SOURCE_BADGE_MAP.constant.label}
             </span>
           </div>
@@ -94,14 +84,11 @@ const FormulaProvenanceCard: React.FC<{
       </div>
 
       {guide.why && (
-        <div className="border-l-2 border-amber-500 bg-amber-50/55 rounded-r-lg px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed flex items-start gap-2">
-          <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-semibold text-amber-900 mr-1">
-              {isSe ? '为什么这样画/选此法：' : '为什么用这个公式：'}
-            </span>
-            <span>{renderInlineRichText(guide.why)}</span>
-          </div>
+        <div className="border-l-2 border-stone-400 bg-[#FAF9F6] rounded-r-lg px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed">
+          <span className="font-semibold text-stone-900 mr-1">
+            {isSe ? '为什么这样画/选此法：' : '为什么用这个公式：'}
+          </span>
+          <span>{renderInlineRichText(guide.why)}</span>
         </div>
       )}
 
@@ -183,8 +170,7 @@ const AnswerFiguresStrip: React.FC<{
   if (!images || images.length === 0) return null;
   return (
     <div className="space-y-2.5 pt-1">
-      <div className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
-        <ImageIcon className="w-3.5 h-3.5 text-stone-400" />
+      <div className="text-xs font-medium text-stone-500">
         标准答图（点击放大）
       </div>
       <div className="space-y-3">
@@ -248,18 +234,8 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
     <div className="pt-5 border-t border-stone-200/90 space-y-4">
       {/* Clean Editorial Mode Bar — Zero Nested Green Wrapper, Zero Emojis */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-stone-700">
-          {mode === 'exam' ? (
-            <>
-              <Zap className="w-3.5 h-3.5 text-amber-600" />
-              <span>考试速通</span>
-            </>
-          ) : (
-            <>
-              <BookOpen className="w-3.5 h-3.5 text-stone-500" />
-              <span>详细解析</span>
-            </>
-          )}
+        <div className="text-xs font-semibold text-stone-700">
+          {mode === 'exam' ? '考试速通' : '详细解析'}
         </div>
 
         <div className="inline-flex items-center rounded-lg bg-stone-100/90 border border-stone-200/70 p-0.5">
@@ -341,18 +317,15 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             )}
 
             {em.quickTrick && (
-              <div className="border-l-2 border-amber-500 bg-amber-50/60 rounded-r-lg px-4 py-2.5 text-[13px] text-stone-800 leading-relaxed flex items-start gap-2.5">
-                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-stone-900 mr-1.5">速通秘籍</span>
-                  {renderInlineRichText(em.quickTrick)}
-                </div>
+              <div className="border-l-2 border-stone-400 bg-[#FAF9F6] rounded-r-lg px-4 py-2.5 text-[13px] text-stone-800 leading-relaxed">
+                <span className="font-semibold text-stone-900 mr-1.5">速通秘籍 ·</span>
+                {renderInlineRichText(em.quickTrick)}
               </div>
             )}
 
             {em.watchout && (
-              <div className="border-l-2 border-rose-400 bg-rose-50/45 rounded-r-lg px-4 py-2 text-[12.5px] text-rose-950 leading-relaxed flex items-start gap-2.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="border-l-2 border-rose-400 bg-rose-50/35 rounded-r-lg px-4 py-2 text-[12.5px] text-rose-950 leading-relaxed">
+                <span className="font-semibold text-rose-800 mr-1.5">易错提醒 ·</span>
                 <span>{renderInlineRichText(em.watchout)}</span>
               </div>
             )}
@@ -373,8 +346,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
           /* Big / Calculation / PV Code / Fill-Blank / Short-Answer Cram Mode — Answer First */
           <div className="space-y-4">
             <div className="border-l-2 border-emerald-600 bg-[#FAF9F6] rounded-r-lg px-4 py-3 space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                <BookmarkCheck className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="text-xs font-semibold text-emerald-800">
                 {q.type === '简答'
                   ? '标准简练满分答案（直接背诵默写）'
                   : q.type === '填空'
@@ -390,8 +362,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
             {em.triggers && em.triggers.length > 0 && (
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                  <Target className="w-3.5 h-3.5 text-stone-400" />
+                <div className="text-xs font-semibold text-stone-700">
                   题型识别标志
                 </div>
                 <ul className="space-y-1 pl-1 text-[13px] text-stone-700 leading-relaxed">
@@ -407,8 +378,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
             {em.template && (
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                  <Calculator className="w-3.5 h-3.5 text-stone-400" />
+                <div className="text-xs font-semibold text-stone-700">
                   {q.type === '简答'
                     ? '答题框架'
                     : q.type === '填空'
@@ -427,8 +397,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
             {em.steps && em.steps.length > 0 && (
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                  <Footprints className="w-3.5 h-3.5 text-stone-400" />
+                <div className="text-xs font-semibold text-stone-700">
                   {q.type === '简答'
                     ? '关键词提纲'
                     : q.type === '填空'
@@ -449,8 +418,8 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             )}
 
             {em.watchout && (
-              <div className="border-l-2 border-rose-400 bg-rose-50/45 rounded-r-lg px-4 py-2.5 text-[12.5px] text-rose-950 leading-relaxed flex items-start gap-2.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="border-l-2 border-rose-400 bg-rose-50/35 rounded-r-lg px-4 py-2.5 text-[12.5px] text-rose-950 leading-relaxed">
+                <span className="font-semibold text-rose-800 mr-1.5">易错提醒 ·</span>
                 <span>{renderInlineRichText(em.watchout)}</span>
               </div>
             )}
@@ -473,8 +442,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
         <div className="space-y-4">
           <div className="border-l-2 border-emerald-600 bg-[#FAF9F6] rounded-r-lg px-4 py-3 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                <BookmarkCheck className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="text-xs font-semibold text-emerald-800">
                 参考答案
               </div>
               {em?.kind === 'objective' && em.shortAnswer && (
@@ -492,15 +460,14 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
 
           {q.stepByStep && q.stepByStep.length > 0 && !duplicateSteps && (
             <div className="space-y-2 pt-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                <Footprints className="w-3.5 h-3.5 text-stone-400" />
+              <div className="text-xs font-semibold text-stone-700">
                 分步推演
               </div>
               <ol className="space-y-2">
                 {q.stepByStep.map((st, si) => (
                   <li
                     key={si}
-                    className="border-l-2 border-amber-400/80 bg-[#FAF9F6] rounded-r-lg px-3.5 py-2.5"
+                    className="border-l-2 border-stone-300 bg-[#FAF9F6] rounded-r-lg px-3.5 py-2.5"
                   >
                     {renderReadableBlocks(st, 'body')}
                   </li>
@@ -510,8 +477,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
           )}
 
           <div className="space-y-2 pt-3 border-t border-stone-100">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-              <BookOpen className="w-3.5 h-3.5 text-stone-400" />
+            <div className="text-xs font-semibold text-stone-700">
               完整解析
             </div>
             <div>{renderReadableBlocks(q.analysis, 'body')}</div>

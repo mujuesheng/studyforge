@@ -5,9 +5,6 @@ import {
   Play,
   Pause,
   RotateCcw,
-  Sparkles,
-  AlertTriangle,
-  Zap,
 } from 'lucide-react';
 
 interface StepInfo {
@@ -172,18 +169,13 @@ export const TcpCongestionInteractive: React.FC = () => {
     <div className="rounded-xl border border-stone-200/90 bg-white overflow-hidden">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-stone-200/90">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-stone-900 text-white shrink-0">
-            <Sparkles className="w-3.5 h-3.5" />
-          </span>
-          <div>
-            <h4 className="text-sm font-semibold text-stone-900">
-              TCP 拥塞控制曲线分步绘图（cwnd vs RTT）
-            </h4>
-            <p className="text-xs text-stone-500">
-              慢开始、拥塞避免、超时与快恢复 5 步拆解
-            </p>
-          </div>
+        <div>
+          <h4 className="text-sm font-semibold text-stone-900">
+            TCP 拥塞控制曲线分步绘图（cwnd vs RTT）
+          </h4>
+          <p className="text-xs text-stone-500 mt-0.5">
+            慢开始、拥塞避免、超时与快恢复 5 步拆解
+          </p>
         </div>
 
         {/* Control Buttons */}
@@ -804,13 +796,8 @@ export const TcpCongestionInteractive: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <div className="flex items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold border ${accentBadgeClass[currentInfo.accent]}`}
+                className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${accentBadgeClass[currentInfo.accent]}`}
               >
-                {currentInfo.step === 4 ? (
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                ) : currentInfo.step === 5 ? (
-                  <Zap className="w-3.5 h-3.5" />
-                ) : null}
                 STEP {currentInfo.step} / 5
               </span>
               <span className="text-sm font-semibold text-slate-900">{currentInfo.title}</span>

@@ -1,12 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
-  Crop,
-  Image as ImageIcon,
-  RotateCcw,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
 import { ExamQuestion, QuizImageItem } from '../types/study';
@@ -289,12 +283,11 @@ export const LocalFigureCropModal: React.FC<LocalFigureCropModalProps> = ({
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-stone-200/90 bg-[#FAF9F6] flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Crop className="w-4 h-4 text-stone-700 shrink-0" />
-              <span>离线原卷框选裁图器 · {courseName}</span>
+            <h2 className="text-sm sm:text-base font-semibold text-stone-900">
+              原卷裁图器 · {courseName}
             </h2>
             <p className="text-[11.5px] text-stone-500 mt-0.5">
-              上传或直接 <span className="font-mono font-semibold text-stone-700">Ctrl+V</span> 粘贴原卷截图，鼠标框选图形，自动白边留白 + 2px 防裁切检测并离线绑定到题目。
+              选择文件或按 <span className="font-mono font-semibold text-stone-700">Ctrl+V</span> 粘贴截图，框选后自动补白边并做 2px 防截断检测。
             </p>
           </div>
           <button
@@ -379,19 +372,17 @@ export const LocalFigureCropModal: React.FC<LocalFigureCropModalProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-xs font-medium text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-xs font-medium text-stone-700 hover:bg-stone-50 cursor-pointer"
                 >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{sourceUrl ? '换一张截图' : '选择截图文件'}</span>
+                  {sourceUrl ? '换一张截图' : '选择截图文件'}
                 </button>
                 {cropRect && (
                   <button
                     type="button"
                     onClick={() => setCropRect(null)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-stone-200 text-xs text-stone-500 hover:text-stone-800 cursor-pointer"
+                    className="px-2 py-1 rounded-lg border border-stone-200 text-xs text-stone-500 hover:text-stone-800 cursor-pointer"
                   >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>重选</span>
+                    重选
                   </button>
                 )}
                 {sourceUrl && (
@@ -411,12 +402,11 @@ export const LocalFigureCropModal: React.FC<LocalFigureCropModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className="h-[320px] rounded-xl border-2 border-dashed border-stone-300 bg-[#FAF9F6] hover:border-stone-400 flex flex-col items-center justify-center p-6 text-center cursor-pointer transition"
               >
-                <ImageIcon className="w-8 h-8 text-stone-400 mb-2" />
                 <div className="text-sm font-medium text-stone-800">
                   点击选择试卷/教材图片，或直接按 <span className="font-mono">Ctrl+V</span> 粘贴截图
                 </div>
-                <p className="text-xs text-stone-500 mt-1">
-                  支持 PNG / JPG / WebP；无需上传任何服务器，全部在浏览器本地完成裁切。
+                <p className="text-xs text-stone-500 mt-1.5">
+                  支持 PNG / JPG / WebP，裁切完全在本地浏览器完成。
                 </p>
               </div>
             ) : (
@@ -493,19 +483,13 @@ export const LocalFigureCropModal: React.FC<LocalFigureCropModalProps> = ({
                   </div>
 
                   {edgeCheck.clippedEdges.length === 0 ? (
-                    <div className="flex items-center gap-1.5 text-[11.5px] text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-lg px-2.5 py-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>
-                        边缘 2px 检测通过（无切字风险 · 输出 {edgeCheck.paddedWidth}×
-                        {edgeCheck.paddedHeight}px）
-                      </span>
+                    <div className="text-[11.5px] text-emerald-800 bg-emerald-50/70 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 tabular-nums">
+                      边缘 2px 检测通过（无切字风险 · 输出 {edgeCheck.paddedWidth}×
+                      {edgeCheck.paddedHeight}px）
                     </div>
                   ) : (
-                    <div className="flex items-start gap-1.5 text-[11.5px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
-                      <span>
-                        检测到「{edgeCheck.clippedEdges.join('、')}」2px 边缘存在深色线条，建议将选框稍往外拉一点再保存（已自动外扩 {padPx}px 白边）。
-                      </span>
+                    <div className="text-[11.5px] text-amber-900 bg-amber-50/70 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                      检测到「{edgeCheck.clippedEdges.join('、')}」2px 边缘存在深色线条，建议将选框稍往外拉一点再保存（已自动外扩 {padPx}px 白边）。
                     </div>
                   )}
 
@@ -524,14 +508,11 @@ export const LocalFigureCropModal: React.FC<LocalFigureCropModalProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSave()}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 disabled:opacity-50 transition cursor-pointer"
+                    className="w-full px-3.5 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 disabled:opacity-50 transition cursor-pointer"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>
-                      {saving
-                        ? '正在保存至本地 IndexedDB…'
-                        : `保存并绑定为${slot === 'stemImages' ? '题目配图' : '标准答图'}`}
-                    </span>
+                    {saving
+                      ? '正在保存…'
+                      : `保存并绑定为${slot === 'stemImages' ? '题目配图' : '标准答图'}`}
                   </button>
                 </>
               ) : (

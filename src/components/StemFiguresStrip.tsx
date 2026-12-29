@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, X, ZoomIn } from 'lucide-react';
+import { X, ZoomIn } from 'lucide-react';
 import { QuizImageItem } from '../types/study';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -20,8 +20,7 @@ export const StemFiguresStrip: React.FC<{ images?: QuizImageItem[] }> = ({ image
   return (
     <>
       <div className="mt-3 space-y-2.5">
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
-          <ImageIcon className="w-3.5 h-3.5 text-stone-400" />
+        <div className="text-xs font-medium text-stone-500">
           题目附图（点击放大）
         </div>
         <div className="space-y-3">

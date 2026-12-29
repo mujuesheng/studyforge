@@ -10,7 +10,6 @@ import {
   Layers,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
   Info,
 } from 'lucide-react';
 
@@ -469,18 +468,13 @@ export const OsInteractiveStudio: React.FC = () => {
     <div className="rounded-xl border border-stone-200/90 bg-white overflow-hidden">
       {/* Top Studio Header + 2-Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200/90">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white shrink-0">
-            <Sparkles className="w-4 h-4" />
-          </span>
-          <div>
-            <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">
-              操作系统 · 交互画图与填表演练
-            </h3>
-            <p className="text-xs text-stone-500">
-              CPU 调度甘特图与内存页面置换填表分步演示
-            </p>
-          </div>
+        <div>
+          <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900">
+            操作系统 · 交互画图与填表演练
+          </h3>
+          <p className="text-xs text-stone-500 mt-0.5">
+            CPU 调度甘特图与内存页面置换填表分步演示
+          </p>
         </div>
 
         {/* 2-Mode Switcher */}

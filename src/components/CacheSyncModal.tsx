@@ -1,17 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  AlertCircle,
-  Check,
-  CheckCircle2,
-  ClipboardCopy,
-  Download,
-  FileJson,
-  GitMerge,
-  RefreshCw,
-  ShieldCheck,
-  Upload,
-  X,
-} from 'lucide-react';
+import { X } from 'lucide-react';
 import {
   applySnapshotToStorage,
   buildCurrentSnapshot,
@@ -177,16 +165,13 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
       >
         {/* Clean Editorial Header */}
         <div className="px-4 sm:px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <RefreshCw className="w-4 h-4 text-stone-700 shrink-0" />
-            <div className="min-w-0">
-              <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900 truncate">
-                跨设备进度备份与同步
-              </h3>
-              <p className="text-[11.5px] text-stone-500 truncate">
-                支持 JSON 文件或同步口令码 · 可选合并或覆盖
-              </p>
-            </div>
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-[15px] font-semibold text-stone-900 truncate">
+              跨设备进度备份与同步
+            </h3>
+            <p className="text-[11.5px] text-stone-500 truncate">
+              支持 JSON 文件或同步口令码 · 可选合并或覆盖
+            </p>
           </div>
           <button
             type="button"
@@ -204,8 +189,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
           <div className="rounded-lg bg-[#FAF9F6] border border-stone-200/90 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-stone-800">本机当前进度</span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800 bg-emerald-50/70 border border-emerald-200/80 px-2 py-0.5 rounded-md">
-                <ShieldCheck className="w-3 h-3 shrink-0" />
+              <span className="text-[11px] font-medium text-emerald-800 bg-emerald-50/70 border border-emerald-200/80 px-2 py-0.5 rounded-md">
                 不导出个人 API Key
               </span>
             </div>
@@ -239,26 +223,23 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
 
           {/* Section 1: Export */}
           <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
-              <Download className="w-3.5 h-3.5 text-stone-500" />
+            <div className="text-xs font-semibold text-stone-800">
               一、导出本机缓存
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={handleDownloadJson}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 text-xs font-medium transition cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2.5 rounded-lg bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 text-xs font-medium transition cursor-pointer whitespace-nowrap"
               >
-                <FileJson className="w-4 h-4 text-stone-500 shrink-0" />
                 下载 JSON 备份文件
               </button>
               <button
                 type="button"
                 onClick={handleCopySyncCode}
                 disabled={!syncCode}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition cursor-pointer disabled:opacity-50 whitespace-nowrap tabular-nums"
+                className="px-3.5 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition cursor-pointer disabled:opacity-50 whitespace-nowrap tabular-nums"
               >
-                {copied ? <Check className="w-4 h-4 shrink-0" /> : <ClipboardCopy className="w-4 h-4 shrink-0" />}
                 {copied
                   ? '已复制口令码'
                   : `复制同步口令码 (${syncCode ? `${syncCode.length}字` : '生成中'})`}
@@ -272,8 +253,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
           {/* Section 2: Import */}
           <div className="pt-4 border-t border-stone-100 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
-                <Upload className="w-3.5 h-3.5 text-stone-500" />
+              <div className="text-xs font-semibold text-stone-800">
                 二、导入其他设备缓存
               </div>
               <div>
@@ -287,9 +267,8 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200 text-xs font-medium cursor-pointer whitespace-nowrap transition"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200 text-xs font-medium cursor-pointer whitespace-nowrap transition"
                 >
-                  <FileJson className="w-3.5 h-3.5 text-stone-500 shrink-0" />
                   选择 .json 文件
                 </button>
               </div>
@@ -325,9 +304,8 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
             />
 
             {parseError && (
-              <div className="rounded-lg bg-rose-50/70 border border-rose-200 px-3 py-2 text-xs text-rose-800 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <span>{parseError}</span>
+              <div className="rounded-lg bg-rose-50/70 border border-rose-200 px-3 py-2 text-xs text-rose-800">
+                {parseError}
               </div>
             )}
 
@@ -347,8 +325,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                       : 'bg-white border-stone-200 text-stone-600 hover:bg-[#FAF9F6]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold">
-                    <GitMerge className="w-3.5 h-3.5 text-stone-700 shrink-0" />
+                  <div className="text-xs font-semibold">
                     合并（推荐）
                   </div>
                   <div className="text-[11px] text-stone-500 mt-0.5 leading-relaxed">
@@ -367,8 +344,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
                       : 'bg-white border-stone-200 text-stone-600 hover:bg-[#FAF9F6]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold">
-                    <RefreshCw className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                  <div className="text-xs font-semibold">
                     覆盖
                   </div>
                   <div className="text-[11px] text-stone-500 mt-0.5 leading-relaxed">
@@ -382,10 +358,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
             {parsedImport && importSummary && (
               <div className="border-l-2 border-emerald-600 bg-emerald-50/45 rounded-r-lg p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold text-emerald-900">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                    校验通过，待导入内容
-                  </span>
+                  <span>校验通过，待导入内容</span>
                   <span className="text-[10.5px] font-normal text-stone-500 font-mono tabular-nums">
                     {new Date(parsedImport.exportedAt).toLocaleString('zh-CN')}
                   </span>
@@ -415,11 +388,8 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
               </div>
             )}
             {confirmOverwriteArmed && importMode === 'overwrite' && (
-              <div className="border-l-2 border-rose-500 bg-rose-50/60 rounded-r-lg px-3 py-2 text-xs text-rose-900 flex items-center gap-2 tabular-nums">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                <span>
-                  即将覆盖本机现有的 <strong>{localSummary.answeredCount}</strong> 道已刷题与 <strong>{localSummary.wrongBookCount}</strong> 道错题，请再次点击确认按钮。
-                </span>
+              <div className="border-l-2 border-rose-500 bg-rose-50/60 rounded-r-lg px-3 py-2 text-xs text-rose-900 tabular-nums">
+                即将覆盖本机现有的 <strong>{localSummary.answeredCount}</strong> 道已刷题与 <strong>{localSummary.wrongBookCount}</strong> 道错题，请再次点击确认按钮。
               </div>
             )}
           </div>
@@ -438,13 +408,12 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
             type="button"
             disabled={!parsedImport}
             onClick={handleConfirmImport}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
               importMode === 'overwrite'
                 ? 'bg-rose-700 hover:bg-rose-800'
                 : 'bg-stone-900 hover:bg-stone-800'
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5" />
             {importMode === 'overwrite'
               ? confirmOverwriteArmed
                 ? '再次点击确认覆盖'
