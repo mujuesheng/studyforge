@@ -1,0 +1,421 @@
+{
+  "courseId": "cpp",
+  "courseName": "C++ 程序设计基础",
+  "docs": [
+    {
+      "id": "cpp-big-guide",
+      "fileName": "C++读程序写结果与面向对象指针编程大题通关指南.md",
+      "shortLabel": "★ C++ 读程序写结果与面向对象/指针编程大题通关指南",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "紧扣 C++ 程序设计七大高频综合大题（读程序写输出、内存安全纠错、单链表、深拷贝三法则、继承多态/虚基类、运算符重载与模板 STL），直给考场追踪表、满分代码模板与致命避坑红线。",
+      "sizeKB": 24.8,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "cpp-big-ch-1",
+          "title": "专题一：运算符陷阱、流缓冲与流程控制追踪",
+          "sections": [
+            {
+              "id": "cpp-big-ch-1-sec-1",
+              "title": "短路求值、switch 穿透、流缓冲排错与基础数论模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场读程序四步零错追踪法",
+                  "text": "• 步 1（画变量状态表）：每执行一条语句在草稿纸更新变量最新值，严禁脑内记忆超过 3 个变量。\n• 步 2（标出所有短路与穿透）：见 `&&` 左侧为假立刻划掉右侧，见 `||` 左侧为真立刻划掉右侧；见 `switch` 立即用箭头标出所有缺少 `break` 的 `case`！\n• 步 3（后置自增拆两步）：`a++ > 3` 先用旧 `a` 参与比较，子表达式结束后立刻在表中把 `a` 加 1。\n• 步 4（区分 `break` 归属）：`switch` 内的 `break` 只跳出 `switch`，不跳出外层循环！"
+                },
+                {
+                  "type": "h3",
+                  "text": "基础程序改错五大高危扫描清单"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["高危陷阱位置", "典型错误写法", "标准修复方案"],
+                    ["输入缓冲残留", "`cin >> n; getline(cin, s);`（读到空串）", "中间插入 `cin.ignore();` 吞掉残留 `'\\n'`"],
+                    ["整数除法截断", "`double avg = (a + b + c) / 3;`", "改为 `(a + b + c) / 3.0` 或 `static_cast<double>`"],
+                    ["赋值/浮点判等", "`if (avg = 60.0)` 或 `if (avg == 60.0)`", "改为 `if (fabs(avg - 60.0) < 1e-6)`"],
+                    ["小数位数控制", "`cout << setprecision(2) << x;`", "必配 `fixed`：`cout << fixed << setprecision(2) << x;`"],
+                    ["有符号/无符号混算", "`int a = -1; unsigned b = 1; a < b`", "结果为 `false`（`-1` 转 `UINT_MAX`），先统一转有符号"]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "基础编程压轴三件套模板：\n1. 欧几里得最大公约数：`while (b != 0) { long long r = a % b; a = b; b = r; } return a;`，最小公倍数先除后乘防溢出：`a / gcd(a, b) * b`。\n2. $O(\\sqrt{n})$ 素数判定：首行必判 `if (n < 2) return false;`，循环条件写 `for (int i = 2; i <= n / i; i++)` 防 `i * i` 溢出。\n3. 阶乘和递推：使用 `long long fact = 1, sum = 0;`，单层循环 `fact *= i; sum += fact;`（$N \\le 20$ 绝不溢出）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-2",
+          "title": "专题二：作用域、static 与递归调用栈追踪",
+          "sections": [
+            {
+              "id": "cpp-big-ch-2-sec-1",
+              "title": "静态变量追踪表与递归树/调用次数递推公式",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "作用域 + static + 递归读程序黄金法则",
+                  "text": "• `static` 局部变量只初始化一次：第二次及以后进入函数直接跳过初始化语句，沿用上次离开时的值！\n• 局部屏蔽全局：只要块/函数内定义了同名变量 `g`，不带前缀的 `g` 永远指局部变量，只有 `::g` 才访问全局变量。\n• 递归打印顺序定律：输出语句写在递归调用**之前**是正序，写在递归调用**之后**（回推阶段）是逆序（如十进制转二进制）！\n• 统计递归总调用次数 `cnt`：直接列递推式 $T(n) = \\sum T(\\text{子调用}) + 1$，比手数树节点快且零漏算！"
+                },
+                {
+                  "type": "h3",
+                  "text": "参数传递与变量生存期对照表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["机制/变量类别", "内存位置 / 传递实质", "对实参或状态的影响", "考场高频陷阱"],
+                    ["值传递 `int a`", "栈区新建副本", "绝不改变外部实参", "大对象会触发拷贝构造"],
+                    ["引用传递 `int &b`", "实参别名（零拷贝）", "直接修改外部实参", "非 `const` 引用不能绑字面量"],
+                    ["指针传递 `int *c`", "传递地址副本", "`*c = ...` 改实参；`c = ...` 不改外指针", "想改外指针须传 `int *&` 或 `int **`"],
+                    ["`static` 局部变量", "全局/静态区（初值默认 0）", "退出函数不销毁、跨调用累积", "作用域仍在函数内，类外不可见"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-3",
+          "title": "专题三：指针算术、二维数组与动态内存排错",
+          "sections": [
+            {
+              "id": "cpp-big-ch-3-sec-1",
+              "title": "复杂指针声明解读、二维数组步长与内存安全审计",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "复杂指针一眼识破口诀",
+                  "text": "• `const` 修饰指针——**左定值、右定向**：`const int *p` 锁 `*p`（不可改值可改指向）；`int *const p` 锁 `p`（不可改指向可改值）。\n• 指针数组 vs 数组指针——看 `[]` 优先级高于 `*`：`int *p[4]` 是存 4 个指针的数组；`int (*p)[4]` 是指向 4 元一维数组的单个指针（专接二维数组行地址 `m`）。\n• 指针自增组合——看 `++` 挨着谁：`*p++`（取旧值再移 `p`）、`*++p`（先移 `p` 再取值）、`++*p`（当前元素值加 1，`p` 不动）！"
+                },
+                {
+                  "type": "h3",
+                  "text": "动态内存纠错四步审计清单"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["内存缺陷类型", "典型反例代码", "危害与标准修复"],
+                    ["返回栈地址（悬空）", "`int* f() { int x = 1; return &x; }`", "返回后栈帧销毁 -> 改返回值或堆对象"],
+                    ["越界写（Buffer Overflow）", "`int *a = new int[5]; a[5] = 0;`", "踩踏相邻堆元数据 -> 严格 `0 <= i < 5`"],
+                    ["覆盖指针（Memory Leak）", "`p = new int(1); p = q;`", "旧块永失地址 -> 改指向前先 `delete p;`"],
+                    ["释放不配对 / 二次释放", "`new int[5]` 配 `delete a;`", "漏调析构/堆损坏 -> `delete[] a; a = nullptr;`"]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "动态二维数组 `R × C` 分配与逆序释放标准写法：\n```cpp\nint **mat = new int*[R];\nfor (int i = 0; i < R; i++) mat[i] = new int[C];\n// 释放严格先内后外！\nfor (int i = 0; i < R; i++) delete[] mat[i];\ndelete[] mat;\nmat = nullptr;\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-4",
+          "title": "专题四：结构体对齐、单链表操作与文件流编程",
+          "sections": [
+            {
+              "id": "cpp-big-ch-4-sec-1",
+              "title": "sizeof 对齐计算、链表增删释模板与 fstream 避坑",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "内存对齐三铁律与单链表指针口诀",
+                  "text": "• 结构体对齐：① 每个成员起始偏移是自身对齐数的整数倍；② 嵌套结构体的对齐数等于其内部**最大基本成员**的对齐数；③ 总大小向上圆整到最大对齐数的整数倍（`union` 为 `max(成员大小)` 向上圆整）。\n• 单链表插入口诀：**「先连后、再断前」**（`p->next = q->next; q->next = p;`）；无头链表必须特判 `head == nullptr` 与头插情况！\n• 单链表遍历防崩溃：`while (q->next != nullptr && q->next->val < x)` 务必把判空写在 `&&` 左侧！\n• 文件流循环读取：严禁 `while (!fin.eof())`（末行重复读），一律写 `while (fin >> x)` 或 `while (getline(fin, line))`！"
+                },
+                {
+                  "type": "h3",
+                  "text": "无头单链表有序插入与安全释放满分代码"
+                },
+                {
+                  "type": "p",
+                  "text": "```cpp\nNode* insertSorted(Node *head, Node *p) {\n    if (!head || p->val < head->val) { p->next = head; return p; }\n    Node *q = head;\n    while (q->next && q->next->val <= p->val) q = q->next;\n    p->next = q->next;\n    q->next = p;\n    return head;\n}\nvoid freeList(Node *&head) {\n    while (head) { Node *nxt = head->next; delete head; head = nxt; }\n}\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-5",
+          "title": "专题五：构造析构、深拷贝三法则与静态/友元设计",
+          "sections": [
+            {
+              "id": "cpp-big-ch-5-sec-1",
+              "title": "组合类生命周期追踪与 MyString 深拷贝三法则手写",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "对象生命周期与深拷贝得分铁律",
+                  "text": "• 组合类构造顺序：先按**类内声明顺序**构造内嵌成员对象，再执行外层类构造函数体；析构严格全镜像逆序（先外层析构体，再逆序析构成员对象）。\n• 拷贝构造 vs 赋值重载：新对象诞生（`T b = a;` / `T b(a);` / 值传参）走**拷贝构造**；已有对象改值（`b = a;`）走 **`operator=`**！\n• 三法则（Rule of Three）：类内只要持有 `new` 申请的堆指针，必须手写 `~T()`、`T(const T&)`、`T& operator=(const T&)`，且赋值重载四步一步不可少：① 判自赋值 `if (this == &other) return *this;`；② `delete[] data;`；③ 新开堆块深拷贝；④ `return *this;`！"
+                },
+                {
+                  "type": "h3",
+                  "text": "静态成员与双类友元编程防扣分要点"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["核心语法点", "标准写法", "最常见编译/逻辑失分"],
+                    ["静态数据成员初始化", "类外 `int Account::cnt = 0;`", "漏写类外定义（链接报错）或类外误加 `static`"],
+                    ["静态成员函数", "`static int getCnt() { return cnt; }`", "试图直接访问非静态成员（无 `this` 指针！）"],
+                    ["跨类友元函数", "先写前向声明 `class Car;`，两类内 `friend`", "漏前向声明或类外定义误加 `friend` / `类名::`"],
+                    ["初始化列表顺序", "按类内成员变量声明顺序书写", "后声明成员排在前面误用未初始化变量"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-6",
+          "title": "专题六：继承多态、虚基类与运算符重载",
+          "sections": [
+            {
+              "id": "cpp-big-ch-6-sec-1",
+              "title": "多态绑定判定、菱形虚继承构造链与运算符重载模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "继承与多态压轴大题四条黄金定理",
+                  "text": "• 构造总排序（析构严格全逆序）：**① 虚基类（由最派生类唯一初始化，中间类调用全忽略！）→ ② 普通基类（按派生列表顺序）→ ③ 成员对象（按类内声明顺序）→ ④ 派生类体**。\n• 动态绑定三要素：基类 `virtual` + 派生类同签名 `override` + 经**基类指针或引用**调用；若按值拷贝到基类对象（`Base obj = derived;`）则发生**对象切片**，彻底丧失多态！\n• 基类析构函数必须加 `virtual`：否则 `delete basePtr;` 只调 `~Base()`，跳过 `~Derived()` 导致派生堆资源泄漏！\n• 运算符重载：5 个禁重载（`::`, `.`, `.*`, `?:`, `sizeof`）；`<<`/`>>` 必须写友元函数并返回流引用；后置 `operator++(int)` 存旧值、复用 `++(*this)`、按值返回旧副本！"
+                },
+                {
+                  "type": "h3",
+                  "text": "前置/后置自增与流插入运算符满分模板"
+                },
+                {
+                  "type": "p",
+                  "text": "```cpp\nMyTime &operator++() { /* 进位逻辑 */ return *this; }\nMyTime operator++(int) { MyTime old(*this); ++(*this); return old; }\nfriend ostream &operator<<(ostream &out, const MyTime &t) {\n    return out << t.h << \":\" << t.m << \":\" << t.s;\n}\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-big-ch-7",
+          "title": "专题七：函数/类模板与 STL 容器综合编程",
+          "sections": [
+            {
+              "id": "cpp-big-ch-7-sec-1",
+              "title": "手写泛型 Vector<T> 与 map+vector+sort 词频排名范式",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "模板与 STL 编程考场避坑红线",
+                  "text": "• 手写类模板 `Vector<T>`：扩容 `grow()` 必须用 `for` 循环逐元素赋值 `p[i] = data[i]`，**严禁对泛型 `T` 用 `memcpy`**（遇到 `std::string` 会立刻崩溃）；`operator[]` 返回 `T&`。\n• `map[key]` 试探陷阱：键不存在会自动插入默认值！查存在一律用 `mp.count(k)` 或 `mp.find(k) != mp.end()`。\n• `std::sort` 严格弱序：自定义比较器相等时必须返回 `false`，严禁写 `<=` 或 `>=`！\n• 按 `map` 的 value 排序：先转 `vector<pair<K, V>> v(mp.begin(), mp.end());` 再用 `std::sort` 多关键字 Lambda 排序！"
+                },
+                {
+                  "type": "h3",
+                  "text": "常用 STL 容器核心操作速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    ["容器", "底层结构", "高频接口", "关键避坑点"],
+                    ["`vector<T>`", "动态连续数组", "`push_back`, `size`, `[]`, `sort`", "扩容会使已有指针/迭代器全部失效"],
+                    ["`string`", "动态字符序列", "`substr(pos, len)`, `find`, `npos`", "`substr` 第二参是**长度**而非结束下标！"],
+                    ["`map<K,V>` / `set<K>`", "红黑树（有序 $O(\\log n)$）", "`insert`, `find`, `count`, `erase`", "`map[k]` 不存在时会自动插入默认值"],
+                    ["`stack` / `queue`", "容器适配器", "`push`, `pop`, `top`/`front`, `empty`", "`pop()` 返回 `void`，先读再弹出！"]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpp-obj-handbook",
+      "fileName": "C++全章高频易错语法指针与STL速查手册.md",
+      "shortLabel": "★ 全章高频易错语法、指针与 STL 速查手册",
+      "role": "速查手册",
+      "resourceType": "guide",
+      "note": "严格对应第1章至第8章全部客观题与简答题高频考点，每章提炼一页可背诵的易错红线、对照表与口诀，考前 20 分钟速刷提分。",
+      "sizeKB": 21.6,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 8,
+      "sectionCount": 8,
+      "chapters": [
+        {
+          "id": "cpp-obj-ch-1",
+          "title": "第1章 数据类型、运算符与表达式",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-1-sec-1",
+              "title": "标识符、算术转换、短路求值、位运算与 sizeof",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    ["高频考点", "核心规则 / 结论", "典型踩坑反例"],
+                    ["标识符", "字母、数字、`_`，不能数字开头、不能含 `-` 与关键字", "`my-var`、`2num` 均非法"],
+                    ["整除与取模", "C++11 整除向零截断，余数与被除数同号", "`-7/3 == -2`, `-7%3 == -1`"],
+                    ["有/无符号比较", "`int` 与 `unsigned int` 混算，有符号转为无符号", "`-1 < 1u` 结果为 `false`"],
+                    ["短路求值", "`0 && X` 跳过 `X`；`非0 || Y` 跳过 `Y`", "`(a++ && ++b)` 当 `a=0` 时不执行 `++b`"],
+                    ["优先级易错点", "单目 > 算术 > 移位 > 关系 > 判等 > 位与/异或/或 > 逻辑 > 条件 > 赋值 > 逗号", "`y = x + 1, x = 10` 等价于 `(y=x+1), (x=10)`"],
+                    ["`sizeof` 特性", "编译期求值不执行副作用；字符串字面量含 `'\\0'`", "`sizeof(a++)` 不加 `a`；`sizeof(\"abc\\n\") == 5`"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-2",
+          "title": "第2章 流程控制与循环结构",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-2-sec-1",
+              "title": "悬空 else、switch 穿透与循环控制差异",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第2章五条考前必记铁律",
+                  "text": "1. 悬空 `else` 无视缩进，永远与最近的未配对 `if` 匹配。\n2. `switch (expr)` 仅限整型/字符/枚举，`case` 必须是唯一整型常量，命中后若无 `break` 一路穿透执行。\n3. `while (m = 0)` 是赋值（值 0 假，0 次执行）；`for (i=0,j=10; i=j=10; ...)` 条件恒为 10 是死循环。\n4. `do-while` 至少执行 1 次循环体。\n5. `break` 仅跳出最内层单层循环或 `switch`；`for` 中 `continue` 会执行步进表达式，`while` 中 `continue` 直接回条件判断（小心死循环）！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-3",
+          "title": "第3章 函数、作用域与递归",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-3-sec-1",
+              "title": "参数传递、默认参数、重载、static 与递归",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    ["考点", "核心规则", "高危红线"],
+                    ["函数嵌套", "普通函数定义不可嵌套，调用可任意嵌套", "不可在 `main` 内再写普通函数定义"],
+                    ["默认参数", "从右向左连续设置；声明与定义不可重复给默认值", "`fun(2, , 3)` 非法"],
+                    ["函数重载", "同作用域、同名、形参个数/类型/顺序不同", "仅返回值不同不构成重载（报错）！"],
+                    ["`inline` 内联", "只是对编译器的优化建议，非强制命令", "递归/大循环会被编译器忽略内联"],
+                    ["`static` 局部", "静态区存储、全程序生存期、默认清零、仅初始化一次", "作用域仍在函数内，外部不可直接访问"],
+                    ["作用域分辨符", "`::x` 直接访问被局部变量屏蔽的全局变量 `x`", "无 `::` 时内层同名变量屏蔽外层"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-4",
+          "title": "第4章 数组、字符串与指针",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-4-sec-1",
+              "title": "数组退化、指针运算、const 指针与动态内存",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    ["考点", "核心规则", "高危红线"],
+                    ["数组退化", "数组作形参 `void f(int a[10])` 退化为 `int *a`", "函数内 `sizeof(a)` 为指针字节数（64位为 8）"],
+                    ["数组名常量性", "一维数组名是不可修改的地址常量", "`a++` 和 `s1 = s2` 均编译报错"],
+                    ["指针运算", "同数组指针可比较、可相减（得元素个数）", "严禁两指针相加 `p + q`！"],
+                    ["`const` 指针", "`const int *p` 禁改 `*p`；`int *const p` 禁改 `p`", "口诀：左定值，右定向"],
+                    ["指针数组 vs 数组指针", "`int *p[4]` 指针数组；`int (*p)[4]` 数组指针", "二维数组名 `a[3][4]` 只能赋给 `int (*)[4]`"],
+                    ["动态内存", "`new`/`delete`、`new[]`/`delete[]` 严格成对", "`delete nullptr` 安全；释放后必写 `p = nullptr`"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-5",
+          "title": "第5章 结构体、链表与文件流",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-5-sec-1",
+              "title": "对齐规则、union/enum、typedef、链表与文件流",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第5章核心考点速记",
+                  "text": "• 成员访问优先级：`.` 高于 `*`，故 `*p.score` 非法，必写 `(*p).score` 或 `p->score`。\n• 结构体对齐：按各成员自身对齐数排偏移，总大小对齐最大对齐数；`union` 所有成员共享内存，大小 $\\ge$ 最大成员且按最大基本对齐数圆整。\n• `typedef int* IntPtr;` 声明两个指针安全；`#define IntPtr int*` 文本替换会导致 `IntPtr p1, p2;` 中 `p2` 沦为普通 `int`！\n• 文件流模式：`ofstream` 默认 `ios::trunc` 清空原文件，追加须加 `ios::app`；二进制读写用 `ios::binary` 与 `read/write` 配合 `reinterpret_cast<char*>(&obj)`。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-6",
+          "title": "第6章 类、对象与封装",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-6-sec-1",
+              "title": "构造析构、拷贝构造、const、static 与 friend",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    ["考点", "核心规则", "高危红线"],
+                    ["默认权限", "`class` 默认 `private`，`struct` 默认 `public`", "类外对象仅可访问 `public` 成员"],
+                    ["构造与析构", "构造无返回值可重载；析构无参无返回仅 1 个不可重载", "自定义任意构造后默认无参构造被抑制，`new A[2]` 报错"],
+                    ["拷贝构造", "形参必为引用 `const T&`；触发：初始化/值传参/值返回", "已有对象 `a = b;` 走 `operator=` 而非拷贝构造！"],
+                    ["常对象与常函数", "常对象只能调 `const` 成员函数；普通对象皆可调", "`const` 函数不能改普通成员（`mutable` 除外）"],
+                    ["`static` 成员", "全类共享、类外初始化；静态函数无 `this` 指针", "静态成员函数不能直接访问非静态成员"],
+                    ["`friend` 友元", "非成员函数/友元类；单向、不传递、不继承", "友元破坏部分封装但提高跨类协作效率"]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-7",
+          "title": "第7章 继承、多态与运算符重载",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-7-sec-1",
+              "title": "继承权限表、重载/重写/隐藏、虚函数与运算符重载",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    ["基类成员权限", "public 继承", "protected 继承", "private 继承"],
+                    ["`public`", "`public`", "`protected`", "`private`"],
+                    ["`protected`", "`protected`", "`protected`", "`private`"],
+                    ["`private`", "不可访问", "不可访问", "不可访问"]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "多态与运算符重载考前必背",
+                  "text": "• 重载（同域不同参，静态） vs 重写（父子域 + 基类 `virtual` + 同签名，动态） vs 隐藏（父子域同名非重写，屏蔽基类）。\n• 抽象类：含至少 1 个纯虚函数（`= 0`），不能实例化对象，可定义指针/引用；派生类未全部重写纯虚函数时仍是抽象类。\n• 虚析构函数：基类指针 `delete` 派生对象防内存泄漏；构造函数不能是虚函数（`vptr` 尚未初始化）。\n• 5 个绝对不能重载的运算符：`::`、`.`、`.*`、`?:`、`sizeof`；重载不得改变优先级、结合性与操作数个数。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpp-obj-ch-8",
+          "title": "第8章 模板与 STL 常用容器",
+          "sections": [
+            {
+              "id": "cpp-obj-ch-8-sec-1",
+              "title": "模板推导、常用容器特性、sort 与异常处理",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第8章考前速刷清单",
+                  "text": "• 函数模板自动推导不发生隐式类型转换：`add(3, 2.5)` 冲突报错，须显式 `add<double>(3, 2.5)`；模板按需实例化，声明与实现通常同放头文件。\n• `string::find` 失败返回 `string::npos`；`string::substr(pos, len)` 第二参为长度。\n• `vector::clear()` 不减少 `capacity()`；扩容会令所有旧指针、引用和迭代器失效。\n• `map`/`set` 底层红黑树有序 $O(\\log n)$，`unordered_map` 底层哈希表无序均摊 $O(1)$；`map[k]` 查不存在键会自动插入默认值。\n• `try-catch` 匹配顺序：派生具体异常在前，基类 `const std::exception&` 在后，兜底 `catch(...)` 放最后。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

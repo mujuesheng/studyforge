@@ -1,0 +1,177 @@
+{
+  "courseId": "cpp",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 数据类型、运算符与表达式",
+      "tag": "语法专题 01",
+      "title": "整型提升、自增自减、短路求值、位运算与 cin/getline 缓冲区避坑",
+      "keywords": [
+        "短路求值",
+        "自增自减",
+        "位运算",
+        "整型提升",
+        "getline缓冲区"
+      ],
+      "bilibiliQuery": "C++ 运算符优先级 短路求值 位运算 整型提升 黑马程序员",
+      "douyinQuery": "C++ 自增自减 短路求值 位运算 易错题",
+      "tip": "逻辑与 && 左侧为假、逻辑或 || 左侧为真时右侧完全不执行！cin >> 后接 getline 务必先 cin.ignore() 清掉残留换行符！"
+    },
+    {
+      "chapter": "第2章 流程控制与循环结构",
+      "tag": "流程专题 02",
+      "title": "switch 穿透机制、悬空 else 配对、break/continue 追踪与嵌套循环",
+      "keywords": [
+        "switch穿透",
+        "悬空else",
+        "break与continue",
+        "嵌套循环追踪"
+      ],
+      "bilibiliQuery": "C++ switch case 穿透 break continue 循环嵌套 翁恺 黑马程序员",
+      "douyinQuery": "C++ switch没有break 读程序写输出 循环追踪",
+      "tip": "switch 命中某个 case 后若无 break 会一路向下执行所有后续分支；for 中的 continue 会执行步进表达式，while 中则直接回条件判断！"
+    },
+    {
+      "chapter": "第3章 函数、作用域与递归",
+      "tag": "函数专题 03",
+      "title": "值传递/引用传递/指针传递对比、默认参数、函数重载与 static 局部变量",
+      "keywords": [
+        "引用传递",
+        "函数重载",
+        "默认参数",
+        "static局部变量"
+      ],
+      "bilibiliQuery": "C++ 函数 引用传递 函数重载 默认参数 static局部变量 黑马程序员",
+      "douyinQuery": "C++ static局部变量 引用传递 函数重载 易错点",
+      "tip": "static 局部变量只在首次进入函数时初始化一次，函数结束后内存不释放；返回值类型不同不能构成函数重载！"
+    },
+    {
+      "chapter": "第3章 函数、作用域与递归",
+      "tag": "递归专题 04",
+      "title": "递归调用栈帧展开画树法、汉诺塔与数制转换递归追踪",
+      "keywords": [
+        "递归调用树",
+        "递归终止条件",
+        "栈帧回溯",
+        "递推与回推"
+      ],
+      "bilibiliQuery": "C++ 递归函数 调用栈 读程序写结果 翁恺 黑马程序员",
+      "douyinQuery": "C++ 递归 读程序写输出 画递归树 技巧",
+      "tip": "读递归题千万别脑内硬模拟！按「递推压栈 → 触底返回 → 回推打印」画出调用树，输出写在递归调用前是正序、写在递归调用后是逆序！"
+    },
+    {
+      "chapter": "第4章 数组、字符串与指针",
+      "tag": "指针专题 05",
+      "title": "指针算术、指针数组 vs 数组指针、const 修饰指针与二维数组内存映像",
+      "keywords": [
+        "指针数组与数组指针",
+        "const指针",
+        "指针算术",
+        "二维数组指针"
+      ],
+      "bilibiliQuery": "C++ 指针数组 数组指针 const修饰指针 二维数组指针 翁恺 黑马程序员",
+      "douyinQuery": "C++ 指针数组和数组指针的区别 const指针 左定值右定向",
+      "tip": "记住「左定值、右定向」：const 在 * 左边不能改指向的值，在 * 右边不能改指针指向；同数组两指针相减得元素个数，两指针严禁相加！"
+    },
+    {
+      "chapter": "第4章 数组、字符串与指针",
+      "tag": "内存专题 06",
+      "title": "C 风格字符串函数陷阱、new/delete[] 动态内存管理与内存泄漏排错",
+      "keywords": [
+        "new与delete[]",
+        "内存泄漏",
+        "悬空指针",
+        "strcpy与strlen"
+      ],
+      "bilibiliQuery": "C++ new delete 动态内存分配 内存泄漏 悬空指针 黑马程序员",
+      "douyinQuery": "C++ new和delete配对 悬空指针 内存泄漏",
+      "tip": "new 配 delete、new[] 必配 delete[]！释放后立刻置 nullptr 防悬空指针；绝不能返回函数内普通局部变量的地址！"
+    },
+    {
+      "chapter": "第5章 结构体、链表与文件流",
+      "tag": "结构专题 07",
+      "title": "结构体内存对齐计算 sizeof、联合体 union 与单链表插入/删除完整图解",
+      "keywords": [
+        "结构体内存对齐",
+        "sizeof计算",
+        "单链表插入删除",
+        "union联合体"
+      ],
+      "bilibiliQuery": "C++ 结构体内存对齐 sizeof计算 单链表插入删除 黑马程序员",
+      "douyinQuery": "C++ 结构体内存对齐 怎么算 单链表插入节点",
+      "tip": "结构体对齐两条铁律：每个成员偏移量是自身大小的整数倍，总大小是最大基本成员对齐数的整数倍！链表插入口诀：先连后、再断前！"
+    },
+    {
+      "chapter": "第5章 结构体、链表与文件流",
+      "tag": "文件专题 08",
+      "title": "C++ 文件流 ifstream/ofstream 文本与二进制读写及 eof 循环防坑",
+      "keywords": [
+        "ifstream",
+        "ofstream",
+        "ios::binary",
+        "eof陷阱"
+      ],
+      "bilibiliQuery": "C++ 文件操作 fstream ifstream ofstream 文本文件 二进制文件 黑马程序员",
+      "douyinQuery": "C++ 文件读写 ifstream ofstream 二进制读写",
+      "tip": "循环读文件千万别写 while(!fin.eof())（末行会多读一次！），标准写法是 while(fin >> x) 或 while(getline(fin, line))！"
+    },
+    {
+      "chapter": "第6章 类、对象与封装",
+      "tag": "类对象专题 09",
+      "title": "初始化列表顺序、拷贝构造三大时机、深拷贝三法则、static 与 friend",
+      "keywords": [
+        "拷贝构造函数",
+        "深拷贝与浅拷贝",
+        "初始化列表",
+        "static成员",
+        "友元friend"
+      ],
+      "bilibiliQuery": "C++ 拷贝构造函数 深拷贝浅拷贝 初始化列表 static 友元 黑马程序员 侯捷",
+      "douyinQuery": "C++ 深拷贝和浅拷贝 拷贝构造什么时候调用",
+      "tip": "拷贝构造只在新对象诞生时触发（初始化/值传参/值返回），已有对象赋值走 operator=！含堆指针成员必须手写三法则（析构+拷贝构造+赋值运算符）！"
+    },
+    {
+      "chapter": "第7章 继承、多态与运算符重载",
+      "tag": "继承多态 10",
+      "title": "派生类构造/析构顺序、虚函数动态绑定、纯虚函数抽象类、虚析构与虚基类",
+      "keywords": [
+        "虚函数多态",
+        "动态绑定",
+        "虚析构函数",
+        "虚基类菱形继承",
+        "纯虚函数"
+      ],
+      "bilibiliQuery": "C++ 继承 多态 虚函数 虚析构函数 菱形继承 虚基类 侯捷 黑马程序员",
+      "douyinQuery": "C++ 虚函数 多态 虚析构函数 菱形继承",
+      "tip": "构造顺「虚基类 → 基类 → 成员对象 → 派生类」，析构严格全逆序！通过基类指针 delete 派生对象，基类析构函数必须加 virtual！"
+    },
+    {
+      "chapter": "第7章 继承、多态与运算符重载",
+      "tag": "重载专题 11",
+      "title": "运算符重载黄金规范：复数运算、前置/后置 ++ 区分与流运算符 << >> 友元实现",
+      "keywords": [
+        "运算符重载",
+        "前置后置自增",
+        "流运算符重载",
+        "不可重载运算符"
+      ],
+      "bilibiliQuery": "C++ 运算符重载 左移运算符 前置后置递增 赋值运算符 黑马程序员 侯捷",
+      "douyinQuery": "C++ 运算符重载 前置++和后置++ 流运算符重载",
+      "tip": "5 个运算符绝不可重载：::、.、.*、?:、sizeof；<< 和 >> 左操作数是流对象故必须写为友元函数；后置 ++ 用哑元 (int) 区分且返回值！"
+    },
+    {
+      "chapter": "第8章 模板与 STL 常用容器",
+      "tag": "模板STL 12",
+      "title": "函数/类模板泛型编程与 STL 核心容器 vector/string/map/set/sort 实战",
+      "keywords": [
+        "函数模板与类模板",
+        "vector扩容",
+        "map与set",
+        "sort自定义比较器"
+      ],
+      "bilibiliQuery": "C++ 模板 STL vector map set sort自定义排序 侯捷 黑马程序员",
+      "douyinQuery": "C++ STL 常用容器 vector map set sort 速成",
+      "tip": "map[key] 查询不存在的键会自动插入默认值（查存在请用 find/count）；sort 比较器必须满足严格弱序（相等时必须返回 false，严禁写 <=）！"
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "courseId": "java",
+  "courseName": "Java 程序开发",
+  "docs": [
+    {
+      "id": "java-big-guide",
+      "fileName": "Java核心语法、面向对象与多线程及Web必考大题通关指南.md",
+      "shortLabel": "★ Java 核心语法、面向对象与多线程/Web 必考大题通关指南",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "紧扣 Java SE 到 Java Web 七大必考读代码与编程压轴题型，直给考场 3 秒破题信号、经 JDK 17 实测验证的执行规律、标准手写满分代码模板与致命失分红线。",
+      "sizeKB": 29.6,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "java-big-ch1",
+          "title": "专题一：内存模型、自动装箱缓存与 String 常量池读代码追踪",
+          "sections": [
+            {
+              "id": "java-big-ch1-sec",
+              "title": "专题一：内存模型、自动装箱缓存与 String 常量池读代码追踪",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒破题铁律（Integer + String + 初始化 + 值传递）",
+                  "text": "• `Integer` 判等三步：`[-128, 127]` 命中 `IntegerCache` 缓存池 `==` 为 `true`；超范围各自在堆 `new` 新对象 `==` 为 `false`；只要有一侧是基本类型 `int`，立刻触发自动拆箱按数值比较！\n• `String` 拼接三态：纯字面量（或 `final` 常量）相加触发编译期常量折叠走常量池；`new String(...)` 或含普通变量相加在运行期堆中建新对象；调用 `intern()` 返回常量池规范引用。\n• 单类初始化顺序：静态变量赋值与 `static{}` 按源码书写顺序执行（仅 1 次）→ 实例变量赋值与 `{}` 按源码书写顺序执行 → 最后执行构造方法。\n• Java 永远只有「值传递」：传递对象/数组时传的是引用地址拷贝，修改数组元素/对象属性外部可见，重新给形参赋值新对象外部不可见！"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频内存模型陷阱速查对照表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "代码写法",
+                      "执行结果 / 编译状态",
+                      "底层原理与避坑红线"
+                    ],
+                    [
+                      "`Integer a=100, b=100; a==b`",
+                      "`true`",
+                      "命中 `IntegerCache` `[-128, 127]` 缓存池同一对象"
+                    ],
+                    [
+                      "`Integer c=200, d=200; c==d`",
+                      "`false`",
+                      "超缓存范围各建堆对象；比较内容一律用 `equals()`"
+                    ],
+                    [
+                      "`String s=\"ja\"+\"va\"; s==\"java\"`",
+                      "`true`",
+                      "编译期常量折叠直接指向常量池同一对象"
+                    ],
+                    [
+                      "`String x=\"ja\"; (x+\"va\")==\"java\"`",
+                      "`false`",
+                      "含非 `final` 变量运行期在堆建新对象；加 `.intern()` 才变 `true`"
+                    ],
+                    [
+                      "`short s=1; s=s+1;` vs `s+=1;`",
+                      "前者编译报错，后者合法",
+                      "`byte/short/char` 运算自动升 `int`，`+=` 自带隐式强转"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "排查 `final` 修饰引用变量时务必分清：锁死的是「引用变量保存的地址不可再改」，而不是「堆中对象内部的可变状态」，例如 `final StringBuilder sb = new StringBuilder(); sb.append(\"ok\");` 完全合法。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch2",
+          "title": "专题二：继承初始化顺序、多态动态分派与接口 Lambda 设计",
+          "sections": [
+            {
+              "id": "java-big-ch2-sec",
+              "title": "专题二：继承初始化顺序、多态动态分派与接口 Lambda 设计",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "继承多态压轴题三大杀手锏公式",
+                  "text": "• 继承初始化 6 步口诀：**父静 → 子静 → 父字段/父块 → 父构 → 子字段/子块 → 子构**。\n• 父类构造器调用被重写方法的死亡陷阱：动态分派会进入**子类重写方法**，此时子类实例字段赋值语句尚未执行，故子类字段全部处于默认零值（`0` / `null` / `false`）！\n• 多态绑定口诀：编译看左边，运行——**普通实例方法看右边（实际类型），成员变量与静态方法看左边（声明类型）**！\n• 多级继承重载+重写四级分派优先级：`this.show(O)` > `super.show(O)` > `this.show((super)O)` > `super.show((super)O)`（先按引用声明类型定唯一签名，再按运行期实际类型看是否重写！）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "方法重载、方法重写与接口设计核心约束"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "严格规范 / 破题结论",
+                      "考场失分红线"
+                    ],
+                    [
+                      "方法重载 (Overload)",
+                      "同类同名、参数列表不同（个数/类型/顺序）",
+                      "仅返回值不同直接编译报错！"
+                    ],
+                    [
+                      "方法重写 (Override)",
+                      "两同（名、参）两小（协变返回、更小受检异常）一大（更宽权限）",
+                      "`private/static/final` 方法不可重写"
+                    ],
+                    [
+                      "`this(...)` 与 `super(...)`",
+                      "都必须独占构造方法第 1 行，二者互斥",
+                      "父类无无参构造时，子类必显式 `super(参)`"
+                    ],
+                    [
+                      "`instanceof` vs `getClass()`",
+                      "`instanceof` 含父类/接口；`getClass()` 只认精确运行期类",
+                      "向下转型前必先 `instanceof` 防 `ClassCastException`"
+                    ],
+                    [
+                      "JDK 8 函数式接口",
+                      "有且仅有 1 个抽象方法，允许含 `default`/`static` 方法",
+                      "四大接口：`Supplier/Consumer/Predicate/Function`"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "面向接口策略设计题高分模板：声明 `@FunctionalInterface` 策略接口（可附 `default` 描述方法）→ 业务类形参接收接口实现开闭原则 → 调用方灵活传入具体实现类对象或 Lambda 表达式（如 `price -> price * 0.8`）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch3",
+          "title": "专题三：try-catch-finally 返回陷阱、泛型 Stream 与反射编程",
+          "sections": [
+            {
+              "id": "java-big-ch3-sec",
+              "title": "专题三：try-catch-finally 返回陷阱、泛型 Stream 与反射编程",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "finally 与 return 执行机制四步秒判",
+                  "text": "• 情况 1（`finally` 中写了 `return`）：直接覆盖 `try/catch` 的返回值（甚至吞掉异常），永远以 `finally` 返回值为准。\n• 情况 2（无 `return`，返回基本类型或不可变 `String`）：`try/catch` 先把待返回值拷贝暂存，`finally` 修改局部基本变量**不影响**已暂存返回值！\n• 情况 3（无 `return`，返回可变对象如 `StringBuilder`/数组）：`try` 暂存对象引用地址，`finally` 修改堆中对象内部内容**会生效**！\n• 情况 4（`println(\"t=\" + foo())`）：实参 `foo()` 必须先完整执行（包括 `finally` 中的打印），最后外层 `println` 才打印拼接字符串！"
+                },
+                {
+                  "type": "h3",
+                  "text": "异常体系、泛型擦除、Stream 与反射速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "模块",
+                      "核心机制 / 标准写法",
+                      "高频踩坑提醒"
+                    ],
+                    [
+                      "异常分类",
+                      "`Throwable` → `Error` + `Exception`（`RuntimeException` 非受检 + Checked 受检）",
+                      "多 `catch` 必先子类后父类；`System.exit(0)` 不跑 `finally`"
+                    ],
+                    [
+                      "自动关闭",
+                      "`try (Res r = ...) {}` 要求实现 `AutoCloseable`",
+                      "多个资源按声明的「逆序」自动 `close()`"
+                    ],
+                    [
+                      "泛型擦除",
+                      "编译期检查、字节码擦除为 `Object`/上界，同类 `getClass()` 相等",
+                      "禁基本类型（`List<int>` 错）；PECS：`? extends` 读、`? super` 写"
+                    ],
+                    [
+                      "Stream 流水线",
+                      "中间操作（`filter/distinct/sorted/map`）惰性，终结操作（`collect/reduce/forEach`）触发",
+                      "无终结操作则整条管道不执行；Stream 不可二次消费"
+                    ],
+                    [
+                      "反射 API",
+                      "`Class.forName` → `getDeclaredField` + `setAccessible(true)` → `Method.invoke`",
+                      "目标方法抛异常会被包成 `InvocationTargetException`，用 `getCause()` 解包"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch4",
+          "title": "专题四：HashMap 原理、equals/hashCode 契约与集合排序 Top-K",
+          "sections": [
+            {
+              "id": "java-big-ch4-sec",
+              "title": "专题四：HashMap 原理、equals/hashCode 契约与集合排序 Top-K",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "集合综合大题三大必考模板",
+                  "text": "• 哈希去重排错：自定义类放入 `HashSet` 或作 `HashMap` 键时，只重写 `equals()` 漏重写 `hashCode()` → 两个逻辑相等新对象算出不同哈希分落不同桶，去重彻底失效！必须同时重写两者。\n• 安全遍历删除：增强 `for` 中直接 `list.remove()` 必触发 fail-fast 抛 `ConcurrentModificationException`！正确三法：`Iterator.remove()`、`list.removeIf(...)` 或倒序下标 `for` 循环。\n• 词频统计 + Top-K 万能四步：`map.put(w, map.getOrDefault(w, 0) + 1)` → `new ArrayList<>(map.entrySet())` → `entries.sort((a,b) -> ...)`（值降键升用 `Integer.compare` 防溢出！）→ 循环 `Math.min(k, entries.size())` 输出。"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频集合底层结构与关键参数对照"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "集合类",
+                      "底层数据结构与核心参数",
+                      "线程安全 / 空值 / 避坑要点"
+                    ],
+                    [
+                      "`ArrayList`",
+                      "动态数组，首次扩 10，此后 1.5 倍扩容；随机访问 $O(1)$",
+                      "非线程安全；`Arrays.asList` 返回定长视图禁 `add/remove`"
+                    ],
+                    [
+                      "`LinkedList`",
+                      "双向链表，同时实现 `List` 和 `Deque`；头尾增删 $O(1)$",
+                      "随机下标访问 $O(n)$；做栈/队列更推荐 `ArrayDeque`"
+                    ],
+                    [
+                      "`HashMap` (JDK 8)",
+                      "数组+链表+红黑树；初容 16、因子 0.75、阈值 12、2 倍扩容",
+                      "树化双条件：链长 > 8 且容量 >= 64；允许 1 个 `null` 键"
+                    ],
+                    [
+                      "`ConcurrentHashMap`",
+                      "JDK 8：Node 数组 + CAS + 桶头节点 `synchronized`",
+                      "高并发线程安全；严禁 `null` 键和 `null` 值"
+                    ],
+                    [
+                      "`Comparable` vs `Comparator`",
+                      "内部 `compareTo(o)` 自然序 vs 外部 `compare(o1, o2)` 定制序",
+                      "`this - o` 升序、`o - this` 降序；推荐 `Integer.compare`"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch5",
+          "title": "专题五：字符缓冲流拷贝、对象序列化与多线程 TCP Socket 编程",
+          "sections": [
+            {
+              "id": "java-big-ch5-sec",
+              "title": "专题五：字符缓冲流拷贝、对象序列化与多线程 TCP Socket 编程",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "I/O 与网络编程大题满分防呆模板",
+                  "text": "• 文本按行过滤拷贝：转换流 `InputStreamReader/OutputStreamWriter` 显式指定 `StandardCharsets.UTF_8` → 包装 `BufferedReader/BufferedWriter` → `try-with-resources` 自动关流 → `while ((line = br.readLine()) != null)` + `bw.write(...)` + `bw.newLine()`。\n• 二进制字节拷贝：必须 `while ((len = fis.read(buf)) != -1) { fos.write(buf, 0, len); }`，绝不能漏写 `0, len` 写入脏字节！\n• 对象序列化读代码：普通实例字段恢复原值；`transient` 字段不序列化、反序列化变类型默认值（`null/0/false`）；`static` 字段属于类根本不序列化、读取时刻取 JVM 方法区最新值！\n• 多线程 TCP 服务端：主线程 `while(true) { Socket s = server.accept(); pool.submit(() -> handle(s)); }`；发完数据务必 `bw.newLine(); bw.flush();`；客户端发完等回执必须调用 `socket.shutdownOutput()` 半关闭而非 `socket.close()`！"
+                },
+                {
+                  "type": "h3",
+                  "text": "I/O 流与网络通信核心 API 速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "场景",
+                      "标准 API / 类名",
+                      "致命避坑红线"
+                    ],
+                    [
+                      "纯文本防乱码读写",
+                      "`BufferedReader(new InputStreamReader(fis, UTF_8))`",
+                      "`readLine()` 读到末尾返回 `null` 且不含换行符"
+                    ],
+                    [
+                      "对象序列化",
+                      "`ObjectOutputStream` + `implements Serializable`",
+                      "显式写 `serialVersionUID = 1L` 防 `InvalidClassException`"
+                    ],
+                    [
+                      "TCP 通信",
+                      "服务端 `ServerSocket.accept()` + 客户端 `Socket`",
+                      "无消息边界；客户端等回执用 `shutdownOutput()`"
+                    ],
+                    [
+                      "UDP 通信",
+                      "收发双方均用 `DatagramSocket` + `DatagramPacket`",
+                      "无连接有消息边界，可能丢包或乱序"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch6",
+          "title": "专题六：多线程并发安全（锁/CAS）、生产者消费者与线程池",
+          "sections": [
+            {
+              "id": "java-big-ch6-sec",
+              "title": "专题六：多线程并发安全（锁/CAS）、生产者消费者与线程池",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "并发大题三大标准手写范式",
+                  "text": "• 生产者-消费者模型（`synchronized` 版）：`put/take` 均用 `synchronized` 锁同一共享监视器 → 判断满/空条件**必须用 `while` 循环**防虚假唤醒 → 调用 `wait()` 释放锁等待 → 操作队列后调 `notifyAll()` 唤醒全部（防 `notify()` 只唤醒同类导致假死锁）！\n• 秒杀超卖 `ReentrantLock` 版：`lock.lock(); try { if (count > 0) count--; } finally { lock.unlock(); }`（`unlock()` 必须写在 `finally` 第一行防死锁！）。\n• 秒杀超卖 `AtomicInteger` CAS 版：`while (true) { int c = count.get(); if (c <= 0) break; if (count.compareAndSet(c, c - 1)) break; }`（绝不可拆成 `get()>0` 再 `decrementAndGet()`！）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "并发核心易错点与线程池执行链"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "考点",
+                      "标准结论",
+                      "高频失分雷区"
+                    ],
+                    [
+                      "`start()` vs `run()`",
+                      "`start()` 开新线程异步跑（仅可调 1 次）；`run()` 在当前线程同步跑",
+                      "重复调 `start()` 抛 `IllegalThreadStateException`"
+                    ],
+                    [
+                      "`sleep()` vs `wait()`",
+                      "`sleep()` 不释放锁（`TIMED_WAITING`）；`wait()` 释放锁（`WAITING`）",
+                      "`wait/notify` 必须在对应 `synchronized` 块内调用"
+                    ],
+                    [
+                      "`synchronized` 锁对象",
+                      "实例方法锁 `this`，静态方法锁 `类.class`，代码块锁共享对象",
+                      "锁方法内局部变量 `new Object()` 彻底失效！"
+                    ],
+                    [
+                      "`ThreadPoolExecutor`",
+                      "提交严格 4 步：核心线程 → `workQueue` 队列 → 最大线程 → 拒绝策略",
+                      "切勿把「入队」和「扩最大线程」顺序写反！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-big-ch7",
+          "title": "专题七：JDBC 事务编程、Servlet/Filter 鉴权与 Spring Boot 三层开发",
+          "sections": [
+            {
+              "id": "java-big-ch7-sec",
+              "title": "专题七：JDBC 事务编程、Servlet/Filter 鉴权与 Spring Boot 三层开发",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Java Web 编程大题考场 30 秒套壳通关法",
+                  "text": "• **JDBC 五步曲 + 手动事务**：`static` 块 `Class.forName(\"com.mysql.cj.jdbc.Driver\")` → `DriverManager.getConnection` → `PreparedStatement`（**`?` 占位符索引从 `1` 开始！**）→ 查用 `executeQuery()` + `if/while (rs.next())`，增删改用 `executeUpdate()` → 事务把 `conn` 放 `try` 外：`conn.setAutoCommit(false)` → 执行多条 SQL（扣款必加 `AND balance >= ?`！）→ `conn.commit()` → `catch` 中 `conn.rollback()` → `finally` 关 `conn`。\n• **Servlet + Filter 登录鉴权**：`@WebServlet(\"/login\")` 登录成功存 `Session` 并 `forward` 进 `/WEB-INF/home.jsp`，失败 `sendRedirect` 回登录页；`@WebFilter(\"/*\")` 设 UTF-8 编码 → **先放行 `/login`、`/login.jsp` 白名单（防无限重定向！）** → 检 `req.getSession(false)` → 已登录 `chain.doFilter(req, resp)`。\n• **Spring Boot + JPA 满分四件套**：① Entity（`@Data @Entity @Table @Id @GeneratedValue(strategy = GenerationType.IDENTITY)`）→ ② Repository（`extends JpaRepository<T, Long>` + 方法名派生查询）→ ③ Service（`@Service` + `@Autowired` + 写方法 `@Transactional`）→ ④ Controller（`@RestController @RequestMapping` + `ResponseEntity` 返回 `201/200/404/204`）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "Java Web 与 Spring 全家桶核心对照表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "考点模块",
+                      "核心规则 / 注解写法",
+                      "致命避坑红线"
+                    ],
+                    [
+                      "转发 vs 重定向",
+                      "转发：服务端 1 次、地址不变、共享 `request`、可进 `WEB-INF`；重定向：302 发 2 次、地址变",
+                      "重定向路径以 `/` 开头需拼 `request.getContextPath()`"
+                    ],
+                    [
+                      "Filter vs Interceptor",
+                      "执行链：Filter前 → DS → preHandle → Controller → postHandle → 渲染 → afterCompletion → Filter后",
+                      "Filter 管全局静态+动态；Interceptor 仅管 Controller 且可注入 Bean"
+                    ],
+                    [
+                      "Spring MVC 参数注解",
+                      "路径 `/{id}` → `@PathVariable`；`?k=v` → `@RequestParam`；JSON 体 → `@RequestBody`",
+                      "`@RequestBody` 必须 POST/PUT 且 `application/json`"
+                    ],
+                    [
+                      "JPA / MyBatis 避坑",
+                      "JPA 更新 `@Query` 必加 `@Modifying + @Transactional`；MyBatis 防注入必用 `#{}`",
+                      "`findById` 返回 `Optional`，记得 `.orElse(null)`！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-obj-handbook",
+      "fileName": "Java与JavaWeb全章易混概念与随堂测验速查手册.md",
+      "shortLabel": "★ Java & Java Web 全章易混概念与随堂测验速查手册",
+      "role": "速查手册",
+      "resourceType": "sheet",
+      "note": "按第 1～7 章完整提炼选择、多选、判断、填空与高频简答必背考点，专为考前 30 分钟速刷易混概念、扫清全部客观题盲区而编写。",
+      "sizeKB": 24.8,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "java-obj-ch1",
+          "title": "第1章 Java 基础与内存模型",
+          "sections": [
+            {
+              "id": "java-obj-ch1-sec",
+              "title": "第1章 Java 基础与内存模型",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "JDK / JRE / JVM",
+                      "JDK ⊃ JRE ⊃ JVM；`javac Hello.java` 编译字节码，`java Hello`（不带 `.class`）运行；堆存对象数组，方法区存类元信息/常量/静态变量，栈存局部变量帧"
+                    ],
+                    [
+                      "八大基本类型与提升",
+                      "`byte(1)/short(2)/int(4)/long(8)/float(4)/double(8)/char(2)/boolean`；`byte/short/char` 运算升 `int`；`s += 1` 隐式强转合法；`boolean` 不能与 `0/1` 互转"
+                    ],
+                    [
+                      "装箱拆箱缓存池",
+                      "`IntegerCache` 默认缓存 `[-128, 127]`；区间内 `==` 为 `true`，区间外 `false`；与基本类型 `int` 用 `==` 自动拆箱比值"
+                    ],
+                    [
+                      "`==` / `equals()` / 字符串三类",
+                      "`==` 基本比值、引用比地址；`Object.equals()` 默认比地址、`String` 重写比内容；`String` 不可变、`StringBuilder` 无锁最快、`StringBuffer` 同步安全"
+                    ],
+                    [
+                      "`final` / `static` / 变量",
+                      "`final` 类不可继承、方法不可重写、引用只锁地址不锁内部；`static` 方法禁 `this/super` 与直访实例成员；成员变量有默认值，局部变量必显式初始化"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch2",
+          "title": "第2章 面向对象核心特性",
+          "sections": [
+            {
+              "id": "java-obj-ch2-sec",
+              "title": "第2章 面向对象核心特性",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "四级访问权限",
+                      "`public` > `protected`（本类+同包+异包子类） > 缺省（本类+同包） > `private`（仅本类）"
+                    ],
+                    [
+                      "构造器与 `super`/`this`",
+                      "构造方法不能被继承；`this(...)` 与 `super(...)` 均须首行且互斥；父类无无参构造时子类必显式 `super(参数)`"
+                    ],
+                    [
+                      "重载 vs 重写",
+                      "重载（编译多态）：同名不同参（与返回值无关）；重写（运行多态）：两同两小一大（协变返回、异常不扩大、权限不缩小）；`private/static/final` 不可重写"
+                    ],
+                    [
+                      "多态绑定规则",
+                      "普通实例方法看运行期实际类型（右）；成员变量与静态方法看编译期声明类型（左）；向下转型前用 `instanceof` 防 `ClassCastException`"
+                    ],
+                    [
+                      "抽象类 vs 接口 & Lambda",
+                      "抽象类有构造器/普通字段/单继承（`is-a`）；接口无构造器/仅常量/多实现（`can-do`），JDK 8 新增 `default`（可重写）与 `static`（仅接口名调用）方法；四大函数式接口 `Supplier/Consumer/Predicate/Function`"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch3",
+          "title": "第3章 异常处理与常用标准类库",
+          "sections": [
+            {
+              "id": "java-obj-ch3-sec",
+              "title": "第3章 异常处理与常用标准类库",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "异常层次分类",
+                      "顶层 `Throwable` 分 `Error`（OOM/栈溢出，不捕获）与 `Exception`；`RuntimeException`（NPE/越界/除零/强转）非受检，`IOException/SQLException/ClassNotFoundException` 受检强制处理"
+                    ],
+                    [
+                      "`throw` / `throws` / `catch`",
+                      "`throw` 在方法体抛具体对象，`throws` 在方法头声明异常类；多 `catch` 必须子类在前、父类在后；自定义受检继承 `Exception`，非受检继承 `RuntimeException`"
+                    ],
+                    [
+                      "`try-with-resources`",
+                      "资源须实现 `AutoCloseable`/`Closeable`，退出 `try` 时按声明逆序自动调用 `close()`"
+                    ],
+                    [
+                      "泛型与类型擦除",
+                      "伪泛型编译期检查、运行期擦除为 `Object` 或上界（同类 `getClass()` 相同）；禁基本类型、禁 `new T()`；PECS：`? extends T` 只读、`? super T` 可写"
+                    ],
+                    [
+                      "反射、注解与 `java.time`",
+                      "获取 `Class` 三法：`obj.getClass()` / `类.class` / `Class.forName()`；访问私有必用 `getDeclaredField` + `setAccessible(true)`；运行期读注解必加 `@Retention(RUNTIME)`；JDK 8 `LocalDateTime`/`DateTimeFormatter` 线程安全"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch4",
+          "title": "第4章 集合框架",
+          "sections": [
+            {
+              "id": "java-obj-ch4-sec",
+              "title": "第4章 集合框架",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "双根接口体系",
+                      "`Collection`（单列：`List` 有序可重 / `Set` 无重 / `Queue` 队列）与 `Map`（双列键值对）平级互不继承；`ArrayDeque` 推荐替代 `Stack`"
+                    ],
+                    [
+                      "`ArrayList` vs `LinkedList`",
+                      "`ArrayList` 动态数组（初扩 10，1.5 倍扩容，随机查 $O(1)$）；`LinkedList` 双向链表（实现 `List`+`Deque`，头尾 $O(1)$，随机查 $O(n)$）；`Arrays.asList` 为定长视图禁增删"
+                    ],
+                    [
+                      "`HashMap` (JDK 8)",
+                      "数组+链表+红黑树；初容 16、负载因子 0.75、阈值 12、扩容 2 倍；树化须「链长 > 8 且容量 >= 64」；允许 1 个 `null` 键；遍历首选 `entrySet()`"
+                    ],
+                    [
+                      "并发 Map 与空值",
+                      "`Hashtable` 全表同步性能差；`ConcurrentHashMap`（JDK 8：CAS + 桶头 `synchronized`）高并发安全；`Hashtable`/`ConcurrentHashMap`/`TreeMap` 均禁 `null` 键"
+                    ],
+                    [
+                      "去重、迭代与排序",
+                      "`HashSet`/`HashMap` 键须同时重写 `equals` 和 `hashCode` 且推荐不可变类；安全删除用 `Iterator.remove()` 或 `removeIf()` 防 fail-fast；`Comparable` 内部自然序，`Comparator` 外部定制序"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch5",
+          "title": "第5章 输入输出 I/O 与网络编程",
+          "sections": [
+            {
+              "id": "java-obj-ch5-sec",
+              "title": "第5章 输入输出 I/O 与网络编程",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "字节流 vs 字符流",
+                      "字节流（`InputStream/OutputStream`）以 8 bit 为单位通吃二进制；字符流（`Reader/Writer`）按字符集编解码专攻文本；`FileOutputStream(..., true)` 追加写；`write(int)` 只写低 8 位"
+                    ],
+                    [
+                      "缓冲流与转换流",
+                      "装饰器模式；缓冲流靠内存缓冲区减磁盘系统调用；`BufferedReader.readLine()` 到尾返 `null` 且不含换行；输出必 `flush()`/`close()`；转换流 `InputStreamReader/OutputStreamWriter` 显式定编码防乱码"
+                    ],
+                    [
+                      "`File` 类操作",
+                      "仅封装路径抽象，建文件需 `createNewFile()`、建多级目录用 `mkdirs()`、`delete()` 不能直接删非空目录"
+                    ],
+                    [
+                      "对象序列化",
+                      "实现 `Serializable` 标记接口；显式声明 `serialVersionUID`；`transient` 与 `static` 字段均不参与序列化"
+                    ],
+                    [
+                      "TCP vs UDP 网络编程",
+                      "TCP 面向连接可靠字节流无边界（`ServerSocket.accept()` + `Socket`，发完等回执用 `shutdownOutput()`）；UDP 无连接不可靠数据报有边界（`DatagramSocket` + `DatagramPacket`）；端口避开 0~1023"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch6",
+          "title": "第6章 多线程与并发基础",
+          "sections": [
+            {
+              "id": "java-obj-ch6-sec",
+              "title": "第6章 多线程与并发基础",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "创建线程与 `start/run`",
+                      "继承 `Thread`、实现 `Runnable`、实现 `Callable<V>`（有返回值可抛受检异常，配 `FutureTask`）；`start()` 启动新线程（仅能调 1 次），直接 `run()` 是同步普通调用"
+                    ],
+                    [
+                      "6 种生命周期状态",
+                      "`NEW`、`RUNNABLE`、`BLOCKED`（等 `synchronized` 锁）、`WAITING`（无参 `wait/join`）、`TIMED_WAITING`（`sleep(ms)/wait(ms)`）、`TERMINATED`；优先级（1~10，默认 5）仅影响概率"
+                    ],
+                    [
+                      "锁与无锁原子类",
+                      "`synchronized` 可重入自动释放（实例锁 `this`/静态锁 `类.class`/块锁共享对象）；`ReentrantLock` 须 `finally` 手动 `unlock()`；`AtomicInteger` 基于无锁 CAS（`compareAndSet`）"
+                    ],
+                    [
+                      "`sleep/wait` 与 `volatile`",
+                      "`sleep` 抱锁睡不放锁、`wait` 释放锁须在 `synchronized` 内调且外层用 `while` 防虚假唤醒；`volatile` 保可见性与防指令重排，**不保 `count++` 原子性**"
+                    ],
+                    [
+                      "线程池 `ThreadPoolExecutor`",
+                      "任务提交 4 步：核心线程未满建核心 → 满则入 `workQueue` → 队列满且未达 `max` 建临时线程 → 全满走拒绝策略（默认 `AbortPolicy`）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "java-obj-ch7",
+          "title": "第7章 Java Web 核心考点",
+          "sections": [
+            {
+              "id": "java-obj-ch7-sec",
+              "title": "第7章 Java Web 核心考点",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背要点"
+                    ],
+                    [
+                      "HTTP 状态码与 RESTful",
+                      "200 正常 / 201 创建 / 204 删除无体 / 302 重定向 / 400 参错 / 401 未认证 / 403 无权限 / 404 不存在 / 405 方法错 / 500 服务端异常；REST 以资源 URI 为中心配合 GET/POST/PUT/DELETE"
+                    ],
+                    [
+                      "Servlet / JSP / Tomcat",
+                      "Servlet 单例多线程：`init`(1次) → `service(doGet/doPost)` → `destroy`(1次)；JSP 9 大内置对象免 `new`；`WEB-INF` 禁止浏览器直访；WAR 放 `webapps/` 启动"
+                    ],
+                    [
+                      "转发 / 重定向 / 会话 / JWT",
+                      "转发服务端 1 次不变 URL 共享 `request`；重定向 302 客户端 2 次变 URL；Cookie 存浏览器、Session 存服务器；JWT `Header.Payload.Signature` 无状态，Payload 仅 Base64 严禁放密码"
+                    ],
+                    [
+                      "JDBC 与防注入事务",
+                      "5 步曲：驱动 → 连接 → `PreparedStatement`（预编译防注入、索引从 `1` 起）→ `executeQuery/executeUpdate` → 关资源；手动事务：`setAutoCommit(false)` / `commit()` / `rollback()`"
+                    ],
+                    [
+                      "Spring / MVC / Boot / 持久层",
+                      "IoC 控制反转 + DI 依赖注入 + AOP 动态代理；Bean 默认 `singleton`；`@Autowired`(byType)+`@Qualifier` vs `@Resource`(byName)；Spring MVC 5 组件 6 步；Boot `@SpringBootApplication` 三注解 + `@ConditionalOnMissingBean` 自动配置；MyBatis `#{}` 预编译防注入"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

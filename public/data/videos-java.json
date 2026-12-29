@@ -1,0 +1,174 @@
+{
+  "courseId": "java",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 Java 基础与内存模型",
+      "tag": "基础内存 01",
+      "title": "JVM 运行时数据区、自动装箱缓存池（-128~127）与 String 常量池精讲",
+      "keywords": [
+        "JVM内存模型",
+        "Integer缓存池",
+        "String常量池",
+        "值传递"
+      ],
+      "bilibiliQuery": "Java Integer 缓存池 -128 127 String 常量池 intern 原理 黑马 尚硅谷",
+      "douyinQuery": "Java Integer 127 128 相等 String常量池 面试题",
+      "tip": "牢记 [-128,127] 走缓存池、字面量拼接编译折叠、含变量拼接堆新建，以及 Java 永远只有值传递！"
+    },
+    {
+      "chapter": "第1章 Java 基础与内存模型",
+      "tag": "语法陷阱 02",
+      "title": "final、static 关键字语义及单类/继承类加载初始化全流程追踪",
+      "keywords": [
+        "final修饰引用",
+        "static静态块",
+        "类加载顺序",
+        "StringBuilder"
+      ],
+      "bilibiliQuery": "Java static final 关键字 静态代码块 初始化顺序 读代码",
+      "douyinQuery": "Java 静态代码块 构造代码块 执行顺序 面试",
+      "tip": "单类顺序：静态（按声明序）→ 实例（按声明序）→ 构造方法；final 修饰引用只锁地址不锁对象内部！"
+    },
+    {
+      "chapter": "第2章 面向对象核心特性",
+      "tag": "面向对象 03",
+      "title": "继承初始化 6 步顺序、多态动态分派（字段隐藏 vs 方法重写）与经典分派大题",
+      "keywords": [
+        "多态动态分派",
+        "父静子静",
+        "方法重写",
+        "字段隐藏"
+      ],
+      "bilibiliQuery": "Java 多态 动态分派 父类子类 初始化顺序 A and D 经典题",
+      "douyinQuery": "Java 多态 编译看左运行看右 静态方法 成员变量",
+      "tip": "普通方法看右边实际类型，字段与静态方法看左边声明类型；父类构造调重写方法时子类字段仍为默认 0！"
+    },
+    {
+      "chapter": "第2章 面向对象核心特性",
+      "tag": "面向对象 04",
+      "title": "抽象类 vs 接口（含 JDK 8 default/static 方法）与 Lambda 函数式接口",
+      "keywords": [
+        "抽象类与接口区别",
+        "default默认方法",
+        "Lambda表达式",
+        "四大函数式接口"
+      ],
+      "bilibiliQuery": "Java 抽象类和接口的区别 JDK8 default Lambda 函数式接口 尚硅谷",
+      "douyinQuery": "Java 抽象类和接口区别 Lambda 表达式 怎么用",
+      "tip": "抽象类 is-a 有构造器单继承；接口 can-do 无构造器多实现；四大接口记住供(Supplier)消(Consumer)断(Predicate)转(Function)！"
+    },
+    {
+      "chapter": "第3章 异常处理与常用标准类库",
+      "tag": "异常与反射 05",
+      "title": "Checked vs Unchecked 异常体系与 try-catch-finally 含 return 四大陷阱",
+      "keywords": [
+        "受检异常",
+        "RuntimeException",
+        "finally return陷阱",
+        "try-with-resources"
+      ],
+      "bilibiliQuery": "Java 异常体系 try catch finally return 执行顺序 面试真题",
+      "douyinQuery": "Java try catch finally return 返回值 陷阱",
+      "tip": "finally 无 return 时不改已暂存的基本类型返回值，但会改可变对象内部内容；有 return 直接覆盖！"
+    },
+    {
+      "chapter": "第3章 异常处理与常用标准类库",
+      "tag": "泛型与Stream 06",
+      "title": "Java 泛型类型擦除、反射机制（Class/Field/Method）与 Stream 流式操作",
+      "keywords": [
+        "泛型类型擦除",
+        "PECS通配符",
+        "反射invoke",
+        "Stream流水线"
+      ],
+      "bilibiliQuery": "Java 泛型类型擦除 反射机制 Class forName Stream流 黑马",
+      "douyinQuery": "Java 反射原理 setAccessible Stream filter map reduce",
+      "tip": "反射操作私有字段必先 getDeclaredField + setAccessible(true)；Stream 中间操作全惰性，遇终结操作才执行！"
+    },
+    {
+      "chapter": "第4章 集合框架",
+      "tag": "集合框架 07",
+      "title": "JDK 8 HashMap 底层数组+链表+红黑树、哈希冲突、扩容与 ConcurrentHashMap",
+      "keywords": [
+        "HashMap底层原理",
+        "红黑树化条件",
+        "2倍扩容",
+        "ConcurrentHashMap"
+      ],
+      "bilibiliQuery": "JDK8 HashMap 底层原理 扩容 红黑树 ConcurrentHashMap 面试精讲",
+      "douyinQuery": "HashMap 为什么16 0.75 红黑树 8 64 原理",
+      "tip": "必背数字：初容 16、负载因子 0.75、阈值 12、2 倍扩容、树化双条件「链长 > 8 且容量 >= 64」！"
+    },
+    {
+      "chapter": "第4章 集合框架",
+      "tag": "集合实战 08",
+      "title": "equals/hashCode 契约、fail-fast 安全删除与 Comparable/Comparator 排序",
+      "keywords": [
+        "hashCode与equals",
+        "fail-fast异常",
+        "Comparable",
+        "Comparator排序"
+      ],
+      "bilibiliQuery": "Java HashSet equals hashCode 契约 Iterator remove Comparable Comparator",
+      "douyinQuery": "Java 遍历集合删除元素 报错 ConcurrentModificationException",
+      "tip": "重写 equals 必重写 hashCode；边遍历边删用 Iterator.remove() 或 removeIf()；词频 Top-K 必会 entrySet 排序！"
+    },
+    {
+      "chapter": "第5章 输入输出 I/O 与网络编程",
+      "tag": "IO与网络 09",
+      "title": "字节流/字符流/缓冲流装饰器模式、对象序列化（transient）与 TCP/UDP Socket",
+      "keywords": [
+        "字节流字符流",
+        "转换流UTF-8",
+        "Serializable序列化",
+        "TCP多线程Socket"
+      ],
+      "bilibiliQuery": "Java IO流 缓冲流 转换流 序列化 transient Socket TCP多线程 黑马",
+      "douyinQuery": "Java IO流 怎么选 序列化 transient TCP shutdownOutput",
+      "tip": "二进制拷贝不忘 write(buf, 0, len)；序列化跳过 transient 与 static；TCP 客户端等回执必调 shutdownOutput()！"
+    },
+    {
+      "chapter": "第6章 多线程与并发基础",
+      "tag": "多线程并发 10",
+      "title": "线程 6 状态、synchronized/ReentrantLock/AtomicInteger(CAS) 与生产者-消费者",
+      "keywords": [
+        "线程生命周期",
+        "sleep与wait区别",
+        "ReentrantLock",
+        "生产者消费者"
+      ],
+      "bilibiliQuery": "Java 多线程 6种状态 synchronized ReentrantLock CAS 生产者消费者 黑马",
+      "douyinQuery": "Java sleep和wait区别 生产者消费者 while 虚假唤醒 线程池",
+      "tip": "sleep 不放锁、wait 放锁且外层必须套 while 防虚假唤醒；ReentrantLock 必在 finally 里 unlock()！"
+    },
+    {
+      "chapter": "第7章 Java Web 核心考点",
+      "tag": "JavaWeb 11",
+      "title": "HTTP 状态码、Servlet 生命周期、转发 vs 重定向、Cookie/Session/JWT 与 Filter",
+      "keywords": [
+        "Servlet生命周期",
+        "forward与redirect",
+        "Cookie与Session",
+        "JWT与Filter"
+      ],
+      "bilibiliQuery": "JavaWeb Servlet 生命周期 请求转发 重定向 Cookie Session Filter JWT 黑马",
+      "douyinQuery": "Servlet 转发和重定向区别 Filter和Interceptor区别 JWT原理",
+      "tip": "转发 1 次不变 URL 共享 request；Filter 鉴权必先放行登录白名单防死循环；JWT Payload 仅 Base64 禁放密码！"
+    },
+    {
+      "chapter": "第7章 Java Web 核心考点",
+      "tag": "JDBC与Spring 12",
+      "title": "JDBC PreparedStatement 防注入与事务、Spring IoC/MVC 流程与 Spring Boot JPA/MyBatis",
+      "keywords": [
+        "JDBC事务",
+        "Spring IoC AOP",
+        "Spring MVC流程",
+        "SpringBoot JPA MyBatis"
+      ],
+      "bilibiliQuery": "JDBC PreparedStatement 事务 Spring IoC AOP SpringMVC工作流程 SpringBoot JPA MyBatis",
+      "douyinQuery": "JDBC 防止SQL注入 SpringMVC执行流程 Autowired和Resource区别",
+      "tip": "JDBC 问号索引从 1 开始！Spring MVC 记住 5 大组件 6 步链；Spring Boot 编程题优先用 JPA 零 SQL 三层模板！"
+    }
+  ]
+}

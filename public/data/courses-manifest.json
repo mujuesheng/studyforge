@@ -1427,6 +1427,557 @@
           ]
         }
       ]
+    },
+    {
+      "id": "la",
+      "name": "线性代数",
+      "shortName": "线性代数",
+      "guideFile": "/data/course-la.json",
+      "quizFile": "/data/quizzes-la.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-la.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "行列式 / 伴随矩阵 / 秩 / 特征值 / 正交对角化 / 二次型",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 高阶行列式与代数余子式综合计算",
+          "questionIds": [
+            "la-ch01-big-01",
+            "la-ch01-big-02",
+            "la-ch01-big-03",
+            "la-ch01-big-04",
+            "la-ch01-big-05"
+          ],
+          "keywords": [
+            "行列式",
+            "代数余子式",
+            "爪形",
+            "范德蒙",
+            "三对角",
+            "递推"
+          ]
+        },
+        {
+          "label": "2. 矩阵方程、伴随逆矩阵与正交阵证明",
+          "questionIds": [
+            "la-ch02-big-01",
+            "la-ch02-big-02",
+            "la-ch02-big-03",
+            "la-ch02-big-04",
+            "la-ch02-big-05"
+          ],
+          "keywords": [
+            "矩阵方程",
+            "伴随矩阵",
+            "逆矩阵",
+            "正交矩阵",
+            "高次幂",
+            "初等变换"
+          ]
+        },
+        {
+          "label": "3. 向量组相关性证明、极大无关组与过渡矩阵",
+          "questionIds": [
+            "la-ch03-big-01",
+            "la-ch03-big-02",
+            "la-ch03-big-03",
+            "la-ch03-big-04"
+          ],
+          "keywords": [
+            "线性相关",
+            "线性无关",
+            "极大线性无关组",
+            "线性表出",
+            "过渡矩阵",
+            "坐标变换"
+          ]
+        },
+        {
+          "label": "4. 含参数线性方程组、公共解与解结构证明",
+          "questionIds": [
+            "la-ch04-big-01",
+            "la-ch04-big-02",
+            "la-ch04-big-03",
+            "la-ch04-big-04",
+            "la-ch04-big-05"
+          ],
+          "keywords": [
+            "线性方程组",
+            "含参数",
+            "通解",
+            "基础解系",
+            "公共解",
+            "解结构"
+          ]
+        },
+        {
+          "label": "5. 特征值、相似对角化与反求矩阵 A",
+          "questionIds": [
+            "la-ch05-big-01",
+            "la-ch05-big-02",
+            "la-ch05-big-03",
+            "la-ch05-big-04",
+            "la-ch05-big-05"
+          ],
+          "keywords": [
+            "特征值",
+            "特征向量",
+            "施密特正交化",
+            "相似对角化",
+            "实对称矩阵",
+            "反求矩阵"
+          ]
+        },
+        {
+          "label": "6. 正交变换与配方法化二次型标准形",
+          "questionIds": [
+            "la-ch06-big-01",
+            "la-ch06-big-02",
+            "la-ch06-big-03"
+          ],
+          "keywords": [
+            "二次型",
+            "正交变换",
+            "配方法",
+            "标准形",
+            "规范形"
+          ]
+        },
+        {
+          "label": "7. 正定二次型证明与等价/合同/相似综合",
+          "questionIds": [
+            "la-ch06-big-04",
+            "la-ch06-big-05"
+          ],
+          "keywords": [
+            "正定",
+            "半正定",
+            "顺序主子式",
+            "惯性指数",
+            "合同",
+            "相似",
+            "等价"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++ 程序设计基础",
+      "shortName": "C++",
+      "guideFile": "/data/course-cpp.json",
+      "quizFile": "/data/quizzes-cpp.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-cpp.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "指针与引用 / 拷贝构造 / 虚函数多态 / 递归 / STL / 读程序",
+      "defaultGuideCount": 2,
+      "questionCount": 124,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 运算符陷阱、流缓冲与流程控制追踪",
+          "questionIds": [
+            "cpp-ch01-big-01",
+            "cpp-ch01-big-02",
+            "cpp-ch02-big-01",
+            "cpp-ch02-big-02"
+          ],
+          "keywords": [
+            "短路求值",
+            "自增自减",
+            "位运算",
+            "switch穿透",
+            "continue",
+            "getline",
+            "辗转相除"
+          ]
+        },
+        {
+          "label": "2. 作用域、static 与递归调用栈追踪",
+          "questionIds": [
+            "cpp-ch03-big-01",
+            "cpp-ch03-big-02"
+          ],
+          "keywords": [
+            "static局部变量",
+            "引用传递",
+            "作用域屏蔽",
+            "递归追踪",
+            "递归栈帧"
+          ]
+        },
+        {
+          "label": "3. 指针算术、二维数组与动态内存排错",
+          "questionIds": [
+            "cpp-ch04-big-01",
+            "cpp-ch04-big-02",
+            "cpp-ch04-big-03"
+          ],
+          "keywords": [
+            "指针算术",
+            "指针数组",
+            "数组指针",
+            "const指针",
+            "内存泄漏",
+            "new/delete",
+            "双指针"
+          ]
+        },
+        {
+          "label": "4. 结构体对齐、单链表操作与文件流编程",
+          "questionIds": [
+            "cpp-ch05-big-01",
+            "cpp-ch05-big-02",
+            "cpp-ch05-big-03"
+          ],
+          "keywords": [
+            "内存对齐",
+            "sizeof",
+            "union",
+            "单链表插入",
+            "链表删除",
+            "ifstream",
+            "ofstream",
+            "二进制文件"
+          ]
+        },
+        {
+          "label": "5. 构造析构、深拷贝三法则与静态/友元设计",
+          "questionIds": [
+            "cpp-ch06-big-01",
+            "cpp-ch06-big-02",
+            "cpp-ch06-big-03"
+          ],
+          "keywords": [
+            "组合类构造",
+            "拷贝构造",
+            "深拷贝",
+            "三法则",
+            "operator=",
+            "static成员",
+            "友元函数"
+          ]
+        },
+        {
+          "label": "6. 继承多态、虚基类与运算符重载",
+          "questionIds": [
+            "cpp-ch07-big-01",
+            "cpp-ch07-big-02",
+            "cpp-ch07-big-03"
+          ],
+          "keywords": [
+            "虚函数",
+            "动态绑定",
+            "对象切片",
+            "虚析构",
+            "虚基类",
+            "菱形继承",
+            "纯虚函数",
+            "运算符重载"
+          ]
+        },
+        {
+          "label": "7. 函数/类模板与 STL 容器综合编程",
+          "questionIds": [
+            "cpp-ch08-big-01",
+            "cpp-ch08-big-02"
+          ],
+          "keywords": [
+            "函数模板",
+            "类模板",
+            "Vector",
+            "map",
+            "set",
+            "sort自定义比较器",
+            "迭代器"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java 程序开发",
+      "shortName": "Java",
+      "guideFile": "/data/course-java.json",
+      "quizFile": "/data/quizzes-java.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-java.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "多态重写 / 集合HashMap / 异常finally / 多线程 / Servlet / JDBC",
+      "defaultGuideCount": 2,
+      "questionCount": 120,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 内存模型、装箱缓存、String 常量池与值传递追踪",
+          "questionIds": [
+            "java-ch01-big-01",
+            "java-ch01-big-02"
+          ],
+          "keywords": [
+            "Integer缓存池",
+            "String常量池",
+            "intern",
+            "静态代码块",
+            "初始化顺序",
+            "值传递"
+          ]
+        },
+        {
+          "label": "2. 继承初始化、多态动态分派与接口 Lambda 设计",
+          "questionIds": [
+            "java-ch02-big-01",
+            "java-ch02-big-02",
+            "java-ch02-big-03"
+          ],
+          "keywords": [
+            "继承顺序",
+            "动态分派",
+            "字段隐藏",
+            "方法重写",
+            "函数式接口",
+            "Lambda",
+            "策略模式"
+          ]
+        },
+        {
+          "label": "3. finally 返回陷阱、泛型 Stream 与反射自定义异常",
+          "questionIds": [
+            "java-ch03-big-01",
+            "java-ch03-big-02",
+            "java-ch03-big-03"
+          ],
+          "keywords": [
+            "try-catch-finally",
+            "return陷阱",
+            "泛型类型擦除",
+            "Stream",
+            "自定义异常",
+            "反射invoke",
+            "InvocationTargetException"
+          ]
+        },
+        {
+          "label": "4. HashSet/HashMap 去重、安全删除与多条件排序 Top-K",
+          "questionIds": [
+            "java-ch04-big-01",
+            "java-ch04-big-02",
+            "java-ch04-big-03"
+          ],
+          "keywords": [
+            "HashSet",
+            "equals",
+            "hashCode",
+            "Iterator.remove",
+            "Comparable",
+            "Comparator",
+            "HashMap词频TopK"
+          ]
+        },
+        {
+          "label": "5. 缓冲流拷贝、对象序列化与多线程 TCP 网络编程",
+          "questionIds": [
+            "java-ch05-big-01",
+            "java-ch05-big-02",
+            "java-ch05-big-03"
+          ],
+          "keywords": [
+            "BufferedReader",
+            "try-with-resources",
+            "Serializable",
+            "transient",
+            "ServerSocket",
+            "Socket",
+            "shutdownOutput"
+          ]
+        },
+        {
+          "label": "6. 生产者-消费者、秒杀超卖锁/CAS 重构与线程排错",
+          "questionIds": [
+            "java-ch06-big-01",
+            "java-ch06-big-02",
+            "java-ch06-big-03"
+          ],
+          "keywords": [
+            "生产者消费者",
+            "wait/notifyAll",
+            "虚假唤醒",
+            "ReentrantLock",
+            "AtomicInteger",
+            "CAS",
+            "join",
+            "锁失效"
+          ]
+        },
+        {
+          "label": "7. JDBC 事务编程、Servlet/Filter 鉴权与 Spring Boot 三层实现",
+          "questionIds": [
+            "java-ch07-big-01",
+            "java-ch07-big-02",
+            "java-ch07-big-03"
+          ],
+          "keywords": [
+            "JDBC",
+            "PreparedStatement",
+            "事务回滚",
+            "Servlet登录",
+            "Filter鉴权",
+            "Spring Boot",
+            "Spring Data JPA",
+            "RESTful"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marx",
+      "name": "马克思主义基本原理",
+      "shortName": "马原",
+      "guideFile": "/data/course-marx.json",
+      "quizFile": "/data/quizzes-marx.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-marx.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "对立统一 / 实践与认识 / 生产力生产关系 / 劳动二重性 / 剩余价值",
+      "defaultGuideCount": 2,
+      "questionCount": 124,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 导论：马克思主义当代价值与“两个结合”",
+          "questionIds": [
+            "marx-ch0-big-01"
+          ],
+          "keywords": [
+            "马克思主义当代价值",
+            "两个结合",
+            "鲜明特征",
+            "教条主义",
+            "过时论"
+          ]
+        },
+        {
+          "label": "2. 辩证唯物论：客观规律与主观能动性、人与自然和谐",
+          "questionIds": [
+            "marx-ch1-big-01"
+          ],
+          "keywords": [
+            "客观规律性",
+            "主观能动性",
+            "塞罕坝",
+            "人与自然和谐共生",
+            "正确实践观"
+          ]
+        },
+        {
+          "label": "3. 唯物辩证法：对立统一、质量互变与否定之否定",
+          "questionIds": [
+            "marx-ch1-big-02",
+            "marx-ch1-big-03"
+          ],
+          "keywords": [
+            "对立统一",
+            "同一性与斗争性",
+            "两点论重点论",
+            "量变质变",
+            "辩证否定",
+            "扬弃",
+            "前进性与曲折性"
+          ]
+        },
+        {
+          "label": "4. 认识论：实践与认识、真理绝对相对与真理价值统一",
+          "questionIds": [
+            "marx-ch2-big-01",
+            "marx-ch2-big-02",
+            "marx-ch2-big-03"
+          ],
+          "keywords": [
+            "实践决定认识",
+            "两次飞跃",
+            "反复性无限性",
+            "绝对真理",
+            "相对真理",
+            "真理尺度",
+            "价值尺度",
+            "科技向善"
+          ]
+        },
+        {
+          "label": "5. 唯物史观：社会基本矛盾、文化自信与人民群众创造历史",
+          "questionIds": [
+            "marx-ch3-big-01",
+            "marx-ch3-big-02",
+            "marx-ch3-big-03"
+          ],
+          "keywords": [
+            "新质生产力",
+            "全面深化改革",
+            "生产力生产关系",
+            "经济基础上层建筑",
+            "社会存在与社会意识",
+            "文化自信",
+            "人民群众",
+            "群众路线"
+          ]
+        },
+        {
+          "label": "6. 政治经济学计算：剩余价值率、利润率与资本周转综合计算",
+          "questionIds": [
+            "marx-ch4-big-01",
+            "marx-ch4-big-02"
+          ],
+          "keywords": [
+            "剩余价值率",
+            "利润率",
+            "资本有机构成",
+            "绝对剩余价值",
+            "相对剩余价值",
+            "资本周转",
+            "固定资本",
+            "流动资本",
+            "年剩余价值率"
+          ]
+        },
+        {
+          "label": "7. 政治经济学分析：当代劳动价值论与垄断资本主义矛盾",
+          "questionIds": [
+            "marx-ch4-big-03",
+            "marx-ch5-big-01"
+          ],
+          "keywords": [
+            "劳动价值论",
+            "复杂劳动",
+            "总体劳动者",
+            "超额剩余价值",
+            "价值规律",
+            "金融垄断",
+            "脱实向虚",
+            "资本主义基本矛盾"
+          ]
+        },
+        {
+          "label": "8. 科学社会主义与共产主义：道路多样性与“两个必然/决不会”",
+          "questionIds": [
+            "marx-ch6-big-01",
+            "marx-ch7-big-01"
+          ],
+          "keywords": [
+            "社会主义发展道路多样性",
+            "中国式现代化",
+            "历史终结论",
+            "两个必然",
+            "两个决不会",
+            "共产主义渺茫论",
+            "远大理想",
+            "共同理想"
+          ]
+        }
+      ]
     }
   ]
 }
