@@ -1,0 +1,663 @@
+{
+  "courseId": "bd",
+  "courseName": "大数据技术与架构",
+  "docs": [
+    {
+      "id": "bd-big-guide",
+      "fileName": "大数据核心架构与 MapReduce/Spark/HBase 大题通关指南.md",
+      "shortLabel": "★ 大数据核心架构与 MapReduce/Spark/HBase 大题通关指南",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "紧扣七大核心压轴大题（HDFS 读写与机架容错、MapReduce Shuffle 与经典算法伪代码、Spark DAG 宽窄依赖与 Flink 水位线、HBase LSM 读写与 RowKey 设计、向量检索 HNSW 与数据挖掘计算），提供考场 3 秒定型信号、满分答题模板与高清架构图。",
+      "sizeKB": 34.2,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "bd-big-ch1",
+          "title": "专题一：大数据架构理论（CAP/BASE、数据仓库 vs 数据湖与架构选型）",
+          "sections": [
+            {
+              "id": "bd-big-ch1-sec",
+              "title": "专题一：大数据架构理论（CAP/BASE、数据仓库 vs 数据湖与架构选型）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒定型与架构选型黄金口诀",
+                  "text": "• CAP 定理铁律：分布式系统中网络分区（P）必然存在，工程上只能在 **CP（强一致性，如 ZooKeeper、HBase）** 与 **AP（高可用性 + 最终一致性，如 Cassandra、Dynamo）** 之间权衡，不存在同时满足 C、A、P 三者的分布式系统。\n• BASE 理论（AP 派的工程落地）：**Basically Available（基本可用）** + **Soft State（软状态/中间态）** + **Eventually Consistent（最终一致性）**，是对传统关系型数据库 ACID 强一致性的柔性放宽。\n• 批处理 vs 流处理选型：离线 T+1 报表、PB 级全量扫描与模型训练选 **MapReduce / Spark 批处理**（追求高吞吐）；实时风控、秒级告警、在线推荐选 **Flink 真流处理**（追求低延迟与事件时间乱序容错）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "数据仓库 vs 数据湖 vs 湖仓一体核心对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比维度",
+                      "数据仓库（Data Warehouse）",
+                      "数据湖（Data Lake）",
+                      "湖仓一体（Lakehouse）"
+                    ],
+                    [
+                      "数据类型",
+                      "仅结构化数据（清洗建模后）",
+                      "结构化、半结构化、非结构化原始数据",
+                      "全类型数据统一存储与治理"
+                    ],
+                    [
+                      "模式约束",
+                      "写时模式（Schema-on-Write）",
+                      "读时模式（Schema-on-Read）",
+                      "开放表格式支持 Schema 演化与约束"
+                    ],
+                    [
+                      "典型代表",
+                      "Hive、Snowflake、ClickHouse",
+                      "HDFS、Amazon S3、OSS",
+                      "Delta Lake、Apache Iceberg、Hudi"
+                    ],
+                    [
+                      "典型场景",
+                      "BI 固定报表、OLAP 多维分析",
+                      "大数据归档、AI/ML 原始特征探索",
+                      "同一份数据同时支撑 BI 与 AI 训练"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch2",
+          "title": "专题二：数据清洗、规范化、相似度度量与采集可视化设计",
+          "sections": [
+            {
+              "id": "bd-big-ch2-sec",
+              "title": "专题二：数据清洗、规范化、相似度度量与采集可视化设计",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "预处理计算大题四套必背公式",
+                  "text": "• IQR 箱线图异常值检测：先升序排定四分位数 $Q_1, Q_3$，算 $\\mathrm{IQR} = Q_3 - Q_1$，正常区间为 $[Q_1 - 1.5\\,\\mathrm{IQR},\\; Q_3 + 1.5\\,\\mathrm{IQR}]$，越界即判为异常值（但注意：欺诈检测、入侵检测等场景中异常值正是核心信号，**绝不可盲目删除**！）。\n• 三种规范化公式：\n  1. Min-Max：$v' = \\frac{v - \\min_A}{\\max_A - \\min_A}(\\text{new\\_max} - \\text{new\\_min}) + \\text{new\\_min}$（易受极端异常值压缩）；\n  2. Z-score：$v' = \\frac{v - \\mu_A}{\\sigma_A}$（均值 $0$、标准差 $1$，对异常值更稳健）；\n  3. 小数定标：$v' = \\frac{v}{10^j}$，取使 $\\max(|v'|) < 1$ 的最小正整数 $j$。\n• 二元属性相似度：对称二元用 $\\mathrm{SMC} = \\frac{a+d}{a+b+c+d}$；非对称二元（如购物篮、词袋）忽略共同为 0 的 $d$，必用 $\\mathrm{Jaccard} = \\frac{a}{a+b+c}$。\n• 向量语义相似度：$\\cos(\\mathbf{x}, \\mathbf{y}) = \\frac{\\mathbf{x}\\cdot\\mathbf{y}}{\\|\\mathbf{x}\\|\\|\\mathbf{y}\\|}$，只看方向不看模长，最适合不同长度文档的语义比对。"
+                },
+                {
+                  "type": "h3",
+                  "text": "数据采集组件与可视化图表选型速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "业务场景",
+                      "首选组件 / 图表",
+                      "核心得分理由与避坑点"
+                    ],
+                    [
+                      "大规模分布式网页爬取",
+                      "Scrapy-Redis（Redis List 队列 + Set 去重）",
+                      "多机共享待爬队列与去重指纹，支持断点续爬"
+                    ],
+                    [
+                      "高可靠日志收集 + 削峰解耦",
+                      "Flume（File Channel）+ Kafka + Flink/HDFS",
+                      "Memory Channel 快但宕机丢数；File Channel 落盘防丢"
+                    ],
+                    [
+                      "物联网传感器低功耗传输",
+                      "MQTT（基于 TCP，QoS 0/1/2）或 CoAP（基于 UDP）",
+                      "MQTT 最小报文 2 字节发布/订阅；时序数据存 InfluxDB/TDengine"
+                    ],
+                    [
+                      "类别数值精确对比",
+                      "柱状图 / 横向条形图（Y 轴必须从 0 开始）",
+                      "遵循 Mackinlay 排序：位置 > 长度 > 角度 > 面积；严禁截断 Y 轴或滥用 3D"
+                    ],
+                    [
+                      "时间序列趋势 / 两变量相关",
+                      "折线图（时间趋势）/ 散点图（相关与异常）",
+                      "饼图仅限 $\\le 6$ 类占比展示；连续频数分布用柱间无间隔的直方图"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch3",
+          "title": "专题三：HDFS 读写流程、机架感知放置、元数据容量与容错机制",
+          "sections": [
+            {
+              "id": "bd-big-ch3-sec",
+              "title": "专题三：HDFS 读写流程、机架感知放置、元数据容量与容错机制",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "HDFS 大题满分答题四板斧",
+                  "text": "• 大块（默认 $128\\text{MB}$）两大核心原因：① **最小化寻址时间占比**（寻址 $10\\text{ms}$、传速 $100\\text{MB/s}$ 时需约 $100\\text{MB}$ 才使寻址占比降至 $1\\%$，让大文件吞吐逼近磁盘连续带宽）；② **减少 NameNode 内存元数据条目**（每个文件/目录/Block 约占 $150\\text{B}$ 内存）。同时解释「为何不能无限大」：块过大将降低 MapReduce 并行度，且单块失败重传代价高。\n• 默认 3 副本机架感知放置策略：**副本 1** 放上传客户端本地节点（集群外则随机挑空闲节点）→ **副本 2** 放不同机架的随机节点（防单机架断电/交换机故障）→ **副本 3** 放与副本 2 相同机架的不同节点（节省二次跨机架写带宽）。\n• 写入管线（Pipeline）：Client 先通过 RPC 向 NameNode 建文件并获 DN 列表，随后按 $64\\text{KB}$ Packet 传给 DN1，由 DN1→DN2→DN3 管线逐级转发，确认包 ACK 逆向回传；**NameNode 全程只管元数据不经手真实数据流**！\n• SecondaryNameNode vs HA 高可用：**SecondaryNameNode 不是 NameNode 的热备**，仅定期合并 FsImage 与 EditLog 生成检查点（Checkpoint）以防 EditLog 无限膨胀；消除单点故障（SPOF）必须用 **Active/Standby NameNode + JournalNode（QJM 共享编辑日志）+ ZooKeeper（ZKFC 自动故障转移）**。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/bd/bd-hdfs-rack-pipeline.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：HDFS 文件写入管线（Pipeline）与三副本机架感知放置策略及网络拓扑距离示意。"
+                },
+                {
+                  "type": "h3",
+                  "text": "HDFS 核心量化计算公式速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "计算题型",
+                      "核心公式与默认参数",
+                      "避坑要点"
+                    ],
+                    [
+                      "文件切块数",
+                      "$N_{\\text{block}} = \\lceil \\text{文件大小} / 128\\text{MB} \\rceil$",
+                      "最后一块按实际剩余字节占磁盘，不占满 $128\\text{MB}$！"
+                    ],
+                    [
+                      "NameNode 内存估算",
+                      "每条文件/目录/Block 元数据约 $150\\text{B}$；$100$ 万个 $1$ 块小文件约占 $300\\text{MB}$",
+                      "海量小文件会撑爆 NameNode 内存（合并用 HAR / CombineFileInputFormat）"
+                    ],
+                    [
+                      "存储开销：3 副本 vs 纠删码",
+                      "Hadoop 2.x 3 副本存储开销 $200\\%$（总占 $3\\times$）；Hadoop 3.x RS(6,3) 纠删码开销仅 $50\\%$（$6$ 数据块 + $3$ 校验块，容忍任意 $3$ 块丢失）",
+                      "纠删码省空间但重建需跨节点拉多块计算，适合冷数据"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch4",
+          "title": "专题四：YARN 资源调度、MapReduce Shuffle 与经典算法伪代码设计",
+          "sections": [
+            {
+              "id": "bd-big-ch4-sec",
+              "title": "专题四：YARN 资源调度、MapReduce Shuffle 与经典算法伪代码设计",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "MapReduce Shuffle 六步满分背诵模板",
+                  "text": "Shuffle 是连接 Map 输出与 Reduce 输入的「心脏」，考场必须按 Map 端与 Reduce 端分步写清：\n1. **环形内存缓冲与溢写**：Map 输出 `<k2, v2>` 先写进默认 $100\\text{MB}$ 环形内存缓冲区；当占用率达到阈值 **$80\\%$** 时，后台线程锁定并溢写（Spill）到本地磁盘。\n2. **分区与排序**：溢写前先按默认 `HashPartitioner` 计算分区号（决定去哪个 Reduce），并在每个分区内按 Key 做快速排序（QuickSort）。\n3. **可选 Combiner 局部聚合**：排序后若配置了 Combiner，在 Map 端对同 Key 做局部归约，显著压缩溢写与跨网流量（**前提：运算满足结合律与交换律，如 Sum/Count/Max；求平均不可直接复用 Reduce 逻辑！**）。\n4. **Map 端多路归并（Merge）**：Map 结束前将多次溢写的小文件归并成一个按分区和 Key 有序的大文件（若溢写文件 $\\ge 3$ 个可再次触发 Combiner）。\n5. **Reduce 端拉取（Copy）**：当一定比例（默认 $5\\%$）Map 完成后，Reduce 经 HTTP 并发从各 Map 节点拉取属于自己分区的数据段。\n6. **Reduce 端归并、分组与输出**：将来自多台 Map 的分区段在内存/磁盘归并排序，按相同 Key 聚合成 `<k2, List(v2)>` 迭代器送入 `reduce()`，最终写出 `<k3, v3>` 到 HDFS。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/bd/bd-mr-shuffle-flow.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：MapReduce Shuffle 全链路图（Map 端环形缓冲/80%溢写/分区排序/Combiner 归并 → Reduce 端 HTTP 拉取/归并分组）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "四大高频 MapReduce 算法设计模板"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典算法",
+                      "Map 输入 / 输出 `<k2, v2>`",
+                      "Reduce 输入 / 输出 `<k3, v3>` 与关键技巧"
+                    ],
+                    [
+                      "WordCount 词频统计",
+                      "`<行偏移, 行文本>` → `<word, 1>`",
+                      "`<word, [1,1,...]>` → `<word, sum>`；可直接加 Combiner"
+                    ],
+                    [
+                      "倒排索引 Inverted Index",
+                      "`<偏移, 行文本>` → `<word#docID, 1>`（或 `<word, docID:1>`）",
+                      "先 Combiner 统计单文档词频，Reduce 聚合输出 `<word, \"doc1:3;doc2:1\">`"
+                    ],
+                    [
+                      "Reduce-Side 自然连接（Join）",
+                      "两表均以连接键 `joinKey` 作 Key，Value 打上来源表标签：`<orderId, \"Order#a,d1\">` 与 `<orderId, \"Item#10,1\">`",
+                      "Reduce 将同一 Key 下的 Value 拆入 `orderList` 与 `itemList` 做笛卡尔积拼接输出"
+                    ],
+                    [
+                      "全局 Top-$K$ 排行",
+                      "各 Map 维护大小为 $K$ 的局部小根堆，`cleanup()` 输出 `<NullWritable, 局部TopK>`",
+                      "设 `numReduceTasks = 1`，单 Reduce 归并所有局部 Top-$K$ 得出全局 Top-$K$"
+                    ],
+                    [
+                      "矩阵乘法 $C = A_{m\\times n} B_{n\\times p}$",
+                      "对 $A_{i,k}$ 发 $p$ 份 `<(i,j), (A, k, a_{ik})>`；对 $B_{k,j}$ 发 $m$ 份 `<(i,j), (B, k, b_{kj})>`",
+                      "Reduce 收到同一 `(i,j)`，按相同中间下标 $k$ 配对相乘再求和得 $C_{i,j} = \\sum_k a_{ik} b_{kj}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch5",
+          "title": "专题五：Spark RDD DAG 切分、Flink 水位线与 Lambda/Kappa 架构",
+          "sections": [
+            {
+              "id": "bd-big-ch5-sec",
+              "title": "专题五：Spark RDD DAG 切分、Flink 水位线与 Lambda/Kappa 架构",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Spark 提速本质与 Stage 切分铁律",
+                  "text": "• Spark 比 MapReduce 快 10–100 倍的三大本质原因：① **基于内存计算**：中间结果优先保存在内存，免去 MapReduce 每次 Job 必落盘 HDFS 的海量磁盘 I/O（迭代算法收益最大）；② **DAG 有向无环图全局优化**：将连续窄依赖算子合并进同一 Stage 流水线执行（Pipelining），免除无意义中间落盘；③ **轻量线程池复用**：Task 以线程跑在常驻 Executor JVM 中，避免 MapReduce 频繁启停 JVM 进程开销。\n• 宽依赖 vs 窄依赖与 Stage 切分：**窄依赖**（父 RDD 每个分区最多被子 RDD 一个分区使用，如 `map/filter/flatMap/union`）可合并流水线；**宽依赖**（父 RDD 一个分区被子 RDD 多个分区依赖，如 `reduceByKey/groupByKey/join/repartition`）必须跨节点 Shuffle。\n• DAGScheduler 切分算法：**从末端 Action 算子反向回溯血缘（Lineage）——遇窄依赖继续合并入当前 Stage，遇宽依赖立刻切开划出新 Stage！**（记住：`Stage 总数 = 宽依赖个数 + 1`！）"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/bd/bd-spark-dag-stages.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：Spark RDD DAG 血缘图、窄依赖流水线合并与宽依赖（Shuffle）Stage 切分示意图。"
+                },
+                {
+                  "type": "h3",
+                  "text": "Spark Streaming vs Flink 与 Lambda vs Kappa 速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比模块",
+                      "方案 A",
+                      "方案 B",
+                      "考场必背核心区别"
+                    ],
+                    [
+                      "流计算引擎",
+                      "Spark Streaming（微批 DStream，秒级延迟）",
+                      "Apache Flink（事件驱动真流，毫秒级延迟）",
+                      "Flink 原生支持 EventTime + Watermark 乱序处理与轻量级 Chandy-Lamport Checkpoint"
+                    ],
+                    [
+                      "时间语义",
+                      "Processing Time（机器处理时间）",
+                      "Event Time（事件真实产生时间）",
+                      "乱序/网络抖动必选 Event Time，配合 $\\text{Watermark} = T_{\\max} - \\text{允许迟到时长}$ 触发窗口"
+                    ],
+                    [
+                      "状态快照",
+                      "Checkpoint（框架自动周期快照，故障恢复）",
+                      "Savepoint（用户手动触发，版本升级/迁移）",
+                      "Checkpoint 轻量自动随作业消亡；Savepoint 二进制兼容持久保存"
+                    ],
+                    [
+                      "流批架构",
+                      "Lambda（Batch + Speed + Serving 三层）",
+                      "Kappa（统一流引擎 + Kafka 历史重放）",
+                      "Lambda 需维护流批两套代码易不一致；Kappa 一套流代码统一历史回溯与实时计算"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch6",
+          "title": "专题六：HBase 四维坐标、RowKey 设计、三级寻址与 LSM-Tree 读写路径",
+          "sections": [
+            {
+              "id": "bd-big-ch6-sec",
+              "title": "专题六：HBase 四维坐标、RowKey 设计、三级寻址与 LSM-Tree 读写路径",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "HBase LSM-Tree 写路径与 RowKey 防热点铁律",
+                  "text": "• 四维坐标定位唯一单元格：`(RowKey, ColumnFamily, ColumnQualifier, Timestamp) → byte[]`（底层无数据类型，全是字节数组，更新不覆盖旧值而是追加新时间戳版本，契合 HDFS 只追加不可改特性）。\n• LSM-Tree 写路径（高吞吐顺序写核心）：Client 经 ZooKeeper 查 meta 定位 RegionServer → **① 先顺序追加写 HLog（WAL 预写日志）落盘防丢数** → **② 再写入对应列族 Store 的内存写缓存 MemStore（按 RowKey 有序）并立刻返回成功** → **③ MemStore 达阈值（如 $128\\text{MB}$）异步 Flush 成不可变只读 StoreFile（HFile）存入 HDFS** → **④ HFile 过多时触发 Compaction 合并加速读，单个 Region 过大时触发 Split 一分为二水平扩容**。\n• RowKey 三大设计原则（防写入热点）：**唯一性、长度原则（建议 $10\\sim 100\\text{B}$）、散列原则**——严禁直接使用单调递增时间戳或自增 ID 做前缀（会打爆单个 RegionServer 形成热点！），必须通过 **加盐（Salting 随机前缀）、哈希（MD5/Hash 前几位）或字段反转（Reverse）** 打散分布！\n• 列族（ColumnFamily）数量严控（建议 $1\\sim 3$ 个）：因每个列族独立对应一个 Store，Flush 和 Compaction 以 Region 为粒度联动触发，列族过多会导致小文件暴增与频繁 I/O 抖动。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/bd/bd-hbase-lsm-write.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：HBase 分布式架构与 RegionServer LSM-Tree 读写路径（WAL + MemStore + HFile + Compaction/Split）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-big-ch7",
+          "title": "专题七：向量数据库 RAG / HNSW 与经典数据挖掘算法计算",
+          "sections": [
+            {
+              "id": "bd-big-ch7-sec",
+              "title": "专题七：向量数据库 RAG / HNSW 与经典数据挖掘算法计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "向量数据库 RAG 与数据挖掘大题破题公式",
+                  "text": "• RAG（检索增强生成）全链路：离线阶段「文档加载 → 语义分块（$300\\sim 500$ 字，重叠 $10\\%\\sim 20\\%$）→ Embedding 向量化（L2 归一化）→ 存入向量库并建 HNSW 索引」；在线阶段「Query 向量化 → 混合检索（向量 + BM25）→ Reranker 重排序取 Top-$K$ → 拼入 Prompt 交 LLM 生成带引用回答」，显著降低大模型幻觉。\n• HNSW 索引原理：构建多层跳表式邻近图——**上层稀疏图做高速长距离跳跃定位大致区域，逐层下降至底层（Layer 0）稠密图做局部精细近邻搜索**；核心参数 $M$（节点最大连接数，影响图密度与内存）与 `ef`（搜索宽度，权衡召回率与延迟）。\n• Apriori 关联规则三指标（设总事务数 $N$）：\n  1. 支持度 $\\mathrm{Support}(X \\Rightarrow Y) = P(X \\cup Y) = \\frac{\\mathrm{count}(X \\cup Y)}{N}$；\n  2. 置信度 $\\mathrm{Confidence}(X \\Rightarrow Y) = P(Y \\mid X) = \\frac{\\mathrm{count}(X \\cup Y)}{\\mathrm{count}(X)}$；\n  3. 提升度 $\\mathrm{Lift}(X \\Rightarrow Y) = \\frac{\\mathrm{Confidence}(X \\Rightarrow Y)}{\\mathrm{Support}(Y)}$（$\\mathrm{Lift} > 1$ 为正相关，$\\mathrm{Lift}=1$ 独立，$<1$ 负相关）。\n  剪枝性质：**频繁项集的非空子集必频繁；非频繁项集的超集必非频繁**。\n• K-Means 迭代两步：① 按最近质心（欧氏距离）重新分配样本簇；② 以簇内各维算术均值更新质心，直至质心不再变化。"
+                },
+                {
+                  "type": "h3",
+                  "text": "向量索引算法选型与数据质量影响排障表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "索引算法 / 排障项",
+                      "核心原理与特征",
+                      "典型适用规模与调优动作"
+                    ],
+                    [
+                      "FLAT（暴力精确检索）",
+                      "逐一计算查询向量与全库距离，Recall $= 100\\%$",
+                      "$< 10$ 万条小规模或召回率基准评测"
+                    ],
+                    [
+                      "IVF / IVF-PQ（倒排+乘积量化）",
+                      "K-Means 聚为 `nlist` 桶，仅搜最近 `nprobe` 桶；PQ 切分子空间量化压缩 $10\\sim 50\\times$",
+                      "十亿级且内存受限场景（如电商 5000 万商品召回）"
+                    ],
+                    [
+                      "HNSW（层次可导航小世界）",
+                      "多层图贪心检索，亿级毫秒响应、召回率 $>95\\%$、支持增量插入",
+                      "十万至亿级内存充足的通用首选（配 $M=16\\sim 32$）"
+                    ],
+                    [
+                      "RAG 检索召回骤降排障优先级",
+                      "嵌入模型语言不匹配（影响最大，Recall 可跌近 $30\\%$）> 重复数据 > 噪声 > 分块不当 > 索引参数",
+                      "先换语言匹配模型（如 BGE-M3）+ SimHash/MinHash 去重 + 混合检索与 Reranker"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-obj-handbook",
+      "fileName": "全章概念对比、生态组件与高频简答速查手册.md",
+      "shortLabel": "★ 全章概念对比、生态组件与高频简答速查手册",
+      "role": "高频速查",
+      "resourceType": "guide",
+      "note": "覆盖全书七章客观题秒杀结论、Hadoop/Spark/Flink/HBase/向量库组件职责对照与高频简答必背关键词。",
+      "sizeKB": 24.8,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "bd-obj-ch1",
+          "title": "第1章 大数据概述与特征",
+          "sections": [
+            {
+              "id": "bd-obj-ch1-sec",
+              "title": "第1章 大数据概述与特征",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "大数据 4V / 5V 特征",
+                      "Volume（体量庞大）、Velocity（高速产生与实时处理）、Variety（类型多样：结构化/半结构化/非结构化）、Value（价值密度低、商业价值高）；第 5V 为 Veracity（真实性/质量参差）"
+                    ],
+                    [
+                      "大数据思维三大转变",
+                      "① 样本从抽样转向**全体数据**；② 从追求绝对精确转向**允许混杂容错**；③ 从追问因果关系转向关注**相关性分析**（如啤酒与尿布）"
+                    ],
+                    [
+                      "Hadoop 生态核心组件",
+                      "HDFS（存储）、YARN（资源调度）、MapReduce/Spark（计算）、HBase（列族 NoSQL）、Hive（SQL 数据仓库）、Sqoop（RDBMS 互导）、Flume（日志采集）、Kafka（高吞吐消息队列）、ZooKeeper（分布式协调）"
+                    ],
+                    [
+                      "CAP 与 BASE 理论",
+                      "CAP（一致性 C、可用性 A、分区容错性 P）三者不可兼得；分布式必保 P，故只能在 CP（强一致）与 AP（高可用+BASE 最终一致）间折中"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch2",
+          "title": "第2章 数据采集、预处理与可视化",
+          "sections": [
+            {
+              "id": "bd-obj-ch2-sec",
+              "title": "第2章 数据采集、预处理与可视化",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "数据采集技术栈",
+                      "爬虫：Scrapy 五大组件 + Scrapy-Redis（List 队列 + Set 去重）；日志：Flume（Source/Channel/Sink）、EFK（Filebeat 轻量替 Logstash）；消息削峰：Kafka；物联网：MQTT（TCP，QoS 0/1/2）与 CoAP（UDP）"
+                    ],
+                    [
+                      "数据质量六大维度与属性尺度",
+                      "六维度：准确性、完整性、一致性、时效性、唯一性、规范性（有效性）；Stevens 四尺度：标称（仅分类）< 序数（有顺序）< 区间（有差值无真零，如摄氏温度）< 比率（有真零可算比值，如身高收入）"
+                    ],
+                    [
+                      "数据清洗、规范化与降维",
+                      "缺失值（忽略/常量/均值/同类均值/模型预测）；异常值（$3\\sigma$、IQR、LOF、孤立森林）；规范化（Min-Max、Z-score、小数定标）；降维（PCA 无监督最大方差、LDA 有监督最多 $c-1$ 维、t-SNE/UMAP 非线性流形可视化）"
+                    ],
+                    [
+                      "可视化视觉通道与误区",
+                      "Mackinlay 定量精度：位置 > 长度 > 角度 > 面积 > 体积 > 亮度；Anscombe 四重奏证明统计量相同但分布可能迥异；Tufte 数据墨水比原则，忌 3D 扭曲、Y 轴截断、饼图超 6 类"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch3",
+          "title": "第3章 HDFS 分布式文件系统",
+          "sections": [
+            {
+              "id": "bd-obj-ch3-sec",
+              "title": "第3章 HDFS 分布式文件系统",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "HDFS 适用与不适用场景",
+                      "适合：超大文件（GB/TB）、流式「一次写入、多次读取」、廉价商用硬件；**不适合**：低延迟随机访问、海量小文件（撑爆 NameNode 内存）、多用户并发随机修改"
+                    ],
+                    [
+                      "NameNode 与 DataNode 职责",
+                      "NameNode 存全局命名空间元数据（FsImage + EditLog，块位置映射不落盘、启动时由 DataNode 块汇报重建）；DataNode 存本地块文件，每 $3\\text{s}$ 发心跳（Heartbeat），每 $10$ 次发块报告"
+                    ],
+                    [
+                      "128MB 块与 3 副本策略",
+                      "Hadoop 2.x/3.x 默认块 $128\\text{MB}$（1.x 为 $64\\text{MB}$）；3 副本：本节点 → 不同机架节点 → 副本 2 同机架另一节点；拓扑距离：同节点 0、同架 2、跨架 4、跨中心 6"
+                    ],
+                    [
+                      "容错、HA 与纠删码",
+                      "校验和（MD5/SHA1/CRC）防静默损坏；节点宕机自动补副本；SecondaryNameNode 仅定期合并检查点非热备；HA 用 Active/Standby NN + QJM + ZK；Hadoop 3.x 纠删码降存储开销至 $50\\%$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch4",
+          "title": "第4章 YARN 资源调度与 MapReduce 编程模型",
+          "sections": [
+            {
+              "id": "bd-obj-ch4-sec",
+              "title": "第4章 YARN 资源调度与 MapReduce 编程模型",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "YARN 四大组件",
+                      "ResourceManager（全局资源调度）、NodeManager（单节点资源与容器启停）、ApplicationMaster（单作业专属管理与容错）、Container（封装 CPU+内存的动态资源抽象，取代 1.x 静态 Slot）"
+                    ],
+                    [
+                      "YARN 三大调度器",
+                      "FIFO（先进先出，大作业阻塞小作业）、Capacity（容量调度器，多队列预留保小作业，Hadoop 默认）、Fair（公平调度器，动态均分资源兼顾利用率与小作业）"
+                    ],
+                    [
+                      "Split 与 Block、数据本地性",
+                      "Block 是 HDFS 物理切块，Split 是 MapReduce 逻辑分片（默认 $1:1$，但按行不截断记录）；「移动计算比移动数据更划算」：优先 Data-Local → Rack-Local → 跨机架"
+                    ],
+                    [
+                      "MapReduce 故障与 Shuffle 要点",
+                      "Map 默认 $100\\text{MB}$ 缓冲 $80\\%$ 溢写；任务超时 $10\\text{min}$ 判挂起、默认重试 $4$ 次；单 NM 失败超 $3$ 次拉黑；AM 默认重试 $2$ 次"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch5",
+          "title": "第5章 Spark 与流式计算基础",
+          "sections": [
+            {
+              "id": "bd-obj-ch5-sec",
+              "title": "第5章 Spark 与流式计算基础",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "RDD 五大特性与容错",
+                      "只读、可分区、并行分布式数据集；靠血缘（Lineage）局部重算容错，无需像 HDFS 那样多副本写盘；长血缘可配合 `cache()/persist()` 或 `checkpoint()` 截断"
+                    ],
+                    [
+                      "Transformation vs Action",
+                      "Transformation（`map/filter/flatMap/reduceByKey/join`）惰性求值，只建 DAG 不触发计算；Action（`collect/count/reduce/saveAsTextFile/foreach`）触发 Job 真正提交执行"
+                    ],
+                    [
+                      "宽依赖 vs 窄依赖与性能优化",
+                      "窄依赖（`map/filter/union`）1对1/多对1 无 Shuffle；宽依赖（`groupByKey/reduceByKey/join`）1对多触发 Shuffle 并切分 Stage；优先用 `reduceByKey`（Map 端预聚合）替代 `groupByKey`"
+                    ],
+                    [
+                      "Flink 流计算核心机制",
+                      "真流逐条处理（毫秒延迟）；三类窗口（滚动 Tumbling、滑动 Sliding、会话 Session）；EventTime + Watermark 处理乱序；State TTL 防状态无限膨胀；Chandy-Lamport Checkpoint 保 Exactly-Once"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch6",
+          "title": "第6章 NoSQL 与 HBase 分布式数据库",
+          "sections": [
+            {
+              "id": "bd-obj-ch6-sec",
+              "title": "第6章 NoSQL 与 HBase 分布式数据库",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "四大 NoSQL 类型与代表",
+                      "键值型（Redis）、列族型（HBase / Cassandra）、文档型（MongoDB，存 JSON/BSON）、图数据库（Neo4j，擅长社交/知识图谱多跳查询）"
+                    ],
+                    [
+                      "HBase vs Google 三驾马车",
+                      "HBase ↔ BigTable、HDFS ↔ GFS、Hadoop MapReduce ↔ MapReduce、ZooKeeper ↔ Chubby"
+                    ],
+                    [
+                      "HBase 数据模型与物理存储",
+                      "稀疏多维有序映射表；按 RowKey 字典序排序；四维坐标 `(RowKey, CF, Qualifier, Timestamp)`；不同列族物理分离存储；更新追加新版本不覆盖旧值；不支持复杂多表 Join 与二级索引"
+                    ],
+                    [
+                      "HBase 寻址与组件职责",
+                      "Client 经 ZooKeeper 查 `hbase:meta`（传统三级寻址：ZK → `-ROOT-` → `.META.`，每层 $128\\text{MB}/1\\text{KB}=2^{17}$，共可管 $2^{34}$ Region）后直连 RegionServer；HMaster 只管建删表与负载均衡，不经手数据读写"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bd-obj-ch7",
+          "title": "第7章 高质量数据集、向量数据库与数据挖掘",
+          "sections": [
+            {
+              "id": "bd-obj-ch7-sec",
+              "title": "第7章 高质量数据集、向量数据库与数据挖掘",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高频考点",
+                      "核心结论与必背关键词"
+                    ],
+                    [
+                      "大模型高质量数据工程",
+                      "预训练（万亿 Token，CCNet 语言识别→困惑度过滤→MinHash/SimHash 去重→毒性过滤）、SFT（指令对）、RLHF（偏好排序）；多人标注一致性用 Cohen's $\\kappa$ / Fleiss' $\\kappa$；主动学习选最不确定样本降本 $50\\%\\sim 80\\%$"
+                    ],
+                    [
+                      "向量数据库核心原理",
+                      "存高维 Embedding 做毫秒级 ANN 近似最近邻检索；文本常用余弦相似度（L2 归一化后等价于点积）；主流库：Milvus（分布式云原生）、Qdrant（Rust 高性能）、Chroma（轻量原型）、Pinecone（闭源全托管）、Faiss（底层检索库非数据库）"
+                    ],
+                    [
+                      "混合查询过滤与 RAG 提效",
+                      "标量+向量混合过滤：前置过滤（准但慢）、后置过滤（快但可能不足 Top-$K$）、单阶段过滤（最佳）；RAG 生产标配：语义分块 + 向量/BM25 混合（RRF 融合）+ Reranker 重排序"
+                    ],
+                    [
+                      "数据挖掘四大经典任务",
+                      "分类（朴素贝叶斯/SVM/决策树）、聚类（K-Means/DBSCAN）、关联规则（Apriori 剪枝/FP-Growth）、推荐协同过滤（User/Item-CF 与 ALS 交替最小二乘矩阵分解 $A \\approx U M^\\top$）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

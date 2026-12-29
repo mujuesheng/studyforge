@@ -2383,6 +2383,419 @@
           ]
         }
       ]
+    },
+    {
+      "id": "circ",
+      "name": "电路原理",
+      "shortName": "电路原理",
+      "guideFile": "/data/course-circ.json",
+      "quizFile": "/data/quizzes-circ.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-circ.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "节点电压 / 戴维南 / 三要素法 / 相量功率 / 谐振 / 三相 / 二端口",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 功率平衡与含受控源入端电阻",
+          "questionIds": [
+            "circ-ch01-big-01",
+            "circ-ch01-big-02"
+          ],
+          "keywords": [
+            "关联参考方向",
+            "功率平衡",
+            "KCL",
+            "KVL",
+            "外加电源法",
+            "受控源"
+          ]
+        },
+        {
+          "label": "2. 节点电压法、网孔电流法与 Y-Δ 等效",
+          "questionIds": [
+            "circ-ch02-big-01",
+            "circ-ch02-big-02",
+            "circ-ch02-big-03",
+            "circ-ch02-big-04"
+          ],
+          "keywords": [
+            "节点电压法",
+            "无伴电压源",
+            "补充方程",
+            "网孔电流法",
+            "Y-Δ变换",
+            "平衡电桥"
+          ]
+        },
+        {
+          "label": "3. 叠加、戴维南/诺顿等效与最大功率传输",
+          "questionIds": [
+            "circ-ch03-big-01",
+            "circ-ch03-big-02",
+            "circ-ch03-big-03",
+            "circ-ch03-big-04",
+            "circ-ch03-big-05"
+          ],
+          "keywords": [
+            "叠加定理",
+            "戴维南定理",
+            "诺顿定理",
+            "最大功率传输",
+            "互易定理",
+            "特勒根定理"
+          ]
+        },
+        {
+          "label": "4. 一阶三要素法、双一阶解耦与二阶 RLC 阻尼",
+          "questionIds": [
+            "circ-ch04-big-01",
+            "circ-ch04-big-02",
+            "circ-ch04-big-03",
+            "circ-ch04-big-04"
+          ],
+          "keywords": [
+            "三要素法",
+            "换路定则",
+            "时间常数",
+            "零输入",
+            "零状态",
+            "二阶RLC",
+            "过阻尼"
+          ]
+        },
+        {
+          "label": "5. 正弦相量法、复功率、电容补偿与 RLC 谐振",
+          "questionIds": [
+            "circ-ch05-big-01",
+            "circ-ch05-big-02",
+            "circ-ch05-big-03",
+            "circ-ch05-big-04"
+          ],
+          "keywords": [
+            "相量图",
+            "复功率",
+            "功率因数提高",
+            "并联电容",
+            "相量节点法",
+            "串联谐振",
+            "品质因数"
+          ]
+        },
+        {
+          "label": "6. 耦合电感去耦、理想变压器与对称三相电路",
+          "questionIds": [
+            "circ-ch06-big-01",
+            "circ-ch06-big-02",
+            "circ-ch06-big-03",
+            "circ-ch06-big-04"
+          ],
+          "keywords": [
+            "同名端",
+            "T形去耦",
+            "理想变压器",
+            "阻抗匹配",
+            "对称三相",
+            "Y-Δ",
+            "二瓦计法"
+          ]
+        },
+        {
+          "label": "7. 非正弦谐波、拉普拉斯运算法与二端口网络",
+          "questionIds": [
+            "circ-ch07-big-01",
+            "circ-ch07-big-02",
+            "circ-ch07-big-03",
+            "circ-ch07-big-04"
+          ],
+          "keywords": [
+            "非正弦周期",
+            "谐波分析",
+            "拉普拉斯变换",
+            "s域运算电路",
+            "二端口",
+            "Z参数",
+            "Y参数",
+            "T参数",
+            "H参数"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd",
+      "name": "大数据技术与架构",
+      "shortName": "大数据",
+      "guideFile": "/data/course-bd.json",
+      "quizFile": "/data/quizzes-bd.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-bd.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "HDFS / MapReduce / YARN / Spark RDD / HBase / 向量数据库",
+      "defaultGuideCount": 2,
+      "questionCount": 114,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 大数据架构理论（CAP/BASE 与批流架构）",
+          "questionIds": [
+            "bd-ch01-big-01"
+          ],
+          "keywords": [
+            "CAP",
+            "BASE",
+            "5V",
+            "批处理",
+            "流处理",
+            "数据湖",
+            "数据仓库"
+          ]
+        },
+        {
+          "label": "2. 数据清洗、规范化、相似度与采集可视化设计",
+          "questionIds": [
+            "bd-ch02-big-01",
+            "bd-ch02-big-02",
+            "bd-ch02-big-03"
+          ],
+          "keywords": [
+            "IQR",
+            "异常值",
+            "Min-Max",
+            "Z-score",
+            "分箱平滑",
+            "Jaccard",
+            "余弦相似度",
+            "Flume",
+            "Kafka",
+            "ECharts",
+            "视觉通道"
+          ]
+        },
+        {
+          "label": "3. HDFS 读写流程、机架感知、元数据与容错计算",
+          "questionIds": [
+            "bd-ch03-big-01",
+            "bd-ch03-big-02",
+            "bd-ch03-big-03"
+          ],
+          "keywords": [
+            "HDFS",
+            "NameNode",
+            "DataNode",
+            "SecondaryNameNode",
+            "机架感知",
+            "128MB",
+            "纠删码",
+            "HA",
+            "FsImage",
+            "EditLog"
+          ]
+        },
+        {
+          "label": "4. YARN 调度与 MapReduce Shuffle / 经典算法设计",
+          "questionIds": [
+            "bd-ch04-big-01",
+            "bd-ch04-big-02",
+            "bd-ch04-big-03",
+            "bd-ch04-big-04",
+            "bd-ch04-big-05"
+          ],
+          "keywords": [
+            "MapReduce",
+            "Shuffle",
+            "Combiner",
+            "WordCount",
+            "自然连接",
+            "倒排索引",
+            "TopN",
+            "矩阵乘法",
+            "YARN",
+            "ResourceManager"
+          ]
+        },
+        {
+          "label": "5. Spark RDD DAG Stage 切分与 Flink 流式计算架构",
+          "questionIds": [
+            "bd-ch05-big-01",
+            "bd-ch05-big-02",
+            "bd-ch05-big-03"
+          ],
+          "keywords": [
+            "Spark",
+            "RDD",
+            "窄依赖",
+            "宽依赖",
+            "DAG",
+            "Stage",
+            "Flink",
+            "Watermark",
+            "EventTime",
+            "Lambda",
+            "Kappa"
+          ]
+        },
+        {
+          "label": "6. HBase RowKey 设计、三级寻址与 LSM-Tree 读写路径",
+          "questionIds": [
+            "bd-ch06-big-01",
+            "bd-ch06-big-02"
+          ],
+          "keywords": [
+            "HBase",
+            "RowKey",
+            "列族",
+            "LSM-Tree",
+            "WAL",
+            "HLog",
+            "MemStore",
+            "HFile",
+            "Region",
+            "ZooKeeper"
+          ]
+        },
+        {
+          "label": "7. 向量数据库 RAG / HNSW 与经典数据挖掘算法计算",
+          "questionIds": [
+            "bd-ch07-big-01",
+            "bd-ch07-big-02",
+            "bd-ch07-big-03"
+          ],
+          "keywords": [
+            "向量数据库",
+            "RAG",
+            "HNSW",
+            "ANN",
+            "Apriori",
+            "支持度",
+            "置信度",
+            "K-Means",
+            "协同过滤",
+            "ALS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mao",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "shortName": "毛概",
+      "guideFile": "/data/course-mao.json",
+      "quizFile": "/data/quizzes-mao.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-mao.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "活的灵魂 / 三大法宝 / 一化三改 / 社会主义本质 / 科学发展观",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 马克思主义中国化时代化与实事求是思想路线",
+          "questionIds": [
+            "mao-ch0-big-01",
+            "mao-ch5-big-01"
+          ],
+          "keywords": [
+            "马克思主义中国化时代化",
+            "两个结合",
+            "时代课题",
+            "实事求是",
+            "解放思想",
+            "与时俱进",
+            "求真务实"
+          ]
+        },
+        {
+          "label": "2. 毛泽东思想科学体系与科学评价毛泽东",
+          "questionIds": [
+            "mao-ch1-big-01"
+          ],
+          "keywords": [
+            "毛泽东思想",
+            "活的灵魂",
+            "科学评价毛泽东",
+            "两个凡是",
+            "晚年错误"
+          ]
+        },
+        {
+          "label": "3. 新民主主义革命领导权、革命道路与三大法宝",
+          "questionIds": [
+            "mao-ch2-big-01",
+            "mao-ch2-big-02"
+          ],
+          "keywords": [
+            "革命领导权",
+            "独立自主",
+            "统一战线",
+            "农村包围城市",
+            "工农武装割据",
+            "三大法宝"
+          ]
+        },
+        {
+          "label": "4. 过渡时期总路线与社会主义改造和平赎买",
+          "questionIds": [
+            "mao-ch3-big-01",
+            "mao-ch3-big-02"
+          ],
+          "keywords": [
+            "一化三改",
+            "三大改造",
+            "和平赎买",
+            "民族资产阶级",
+            "四马分肥",
+            "定股定息"
+          ]
+        },
+        {
+          "label": "5. 初步探索、两类矛盾与两个历史时期关系",
+          "questionIds": [
+            "mao-ch4-big-01",
+            "mao-ch4-big-02"
+          ],
+          "keywords": [
+            "论十大关系",
+            "人民内部矛盾",
+            "两类不同性质矛盾",
+            "两个不能否定",
+            "初步探索"
+          ]
+        },
+        {
+          "label": "6. 邓小平社会主义本质、改革开放与市场经济",
+          "questionIds": [
+            "mao-ch6-big-01",
+            "mao-ch6-big-02",
+            "mao-ch6-big-03"
+          ],
+          "keywords": [
+            "社会主义本质",
+            "第二次革命",
+            "社会主义基本矛盾",
+            "社会主义市场经济",
+            "改革发展稳定"
+          ]
+        },
+        {
+          "label": "7. “三个代表”重要思想与科学发展观综合应用",
+          "questionIds": [
+            "mao-ch7-big-01",
+            "mao-ch8-big-01"
+          ],
+          "keywords": [
+            "三个代表",
+            "执政兴国第一要务",
+            "党建伟大工程",
+            "科学发展观",
+            "以人为本",
+            "社会主义和谐社会"
+          ]
+        }
+      ]
     }
   ]
 }

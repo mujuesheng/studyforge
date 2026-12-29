@@ -1,0 +1,174 @@
+{
+  "courseId": "bd",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 大数据概述与特征",
+      "tag": "架构导论 01",
+      "title": "大数据 4V/5V 特征、Hadoop 生态全景与 CAP/BASE 理论精讲",
+      "keywords": [
+        "大数据5V",
+        "Hadoop生态",
+        "CAP定理",
+        "BASE理论"
+      ],
+      "bilibiliQuery": "大数据技术 5V特征 Hadoop生态 CAP BASE 理论精讲",
+      "douyinQuery": "大数据 CAP定理 BASE理论 通俗讲解",
+      "tip": "分布式网络分区（P）不可避免，工程实质是在 CP（强一致，如 ZooKeeper/HBase）与 AP（高可用+最终一致，如 Cassandra）间权衡！"
+    },
+    {
+      "chapter": "第2章 数据采集、预处理与可视化",
+      "tag": "采集链路 02",
+      "title": "Scrapy-Redis 分布式爬虫、Flume 日志采集与 Kafka 消息队列架构",
+      "keywords": [
+        "Scrapy-Redis",
+        "Flume三组件",
+        "Kafka分区",
+        "MQTT协议"
+      ],
+      "bilibiliQuery": "大数据采集 Flume Source Channel Sink Kafka 架构原理",
+      "douyinQuery": "Flume Kafka 区别 日志采集架构",
+      "tip": "Flume 牢记 Source→Channel→Sink（Memory 快易丢、File 稳防丢）；Kafka 靠 Partition 并行与顺序写盘扛高吞吐削峰填谷！"
+    },
+    {
+      "chapter": "第2章 数据采集、预处理与可视化",
+      "tag": "预处理与可视化 03",
+      "title": "数据清洗 IQR 异常值、Min-Max/Z-score 规范化、相似度度量与 ECharts 选型",
+      "keywords": [
+        "IQR箱线图",
+        "Z-score标准化",
+        "余弦相似度",
+        "Mackinlay视觉通道"
+      ],
+      "bilibiliQuery": "数据预处理 缺失值 异常值IQR 归一化 标准化 余弦相似度",
+      "douyinQuery": "归一化 标准化 区别 IQR异常值计算",
+      "tip": "Min-Max 映射到 [0,1] 怕异常值，Z-score 化为均值 0 标准差 1 更稳健；比较大小优先柱状图（长度），趋势用折线图，文本语义用余弦！"
+    },
+    {
+      "chapter": "第3章 HDFS 分布式文件系统",
+      "tag": "HDFS核心 04",
+      "title": "HDFS 架构、128MB 块设计、三副本机架感知策略与读写全流程",
+      "keywords": [
+        "NameNode",
+        "128MB Block",
+        "机架感知",
+        "Pipeline写入"
+      ],
+      "bilibiliQuery": "HDFS 读写流程 NameNode DataNode 机架感知 副本放置 尚硅谷",
+      "douyinQuery": "HDFS 读写流程 机架感知 三副本 面试",
+      "tip": "三副本口诀：「一本地、二跨架、三同二架异节点」；NameNode 只管元数据不经手数据流，数据经 Pipeline 逐级转发并逆向 ACK！"
+    },
+    {
+      "chapter": "第3章 HDFS 分布式文件系统",
+      "tag": "HDFS高可用 05",
+      "title": "FsImage 与 EditLog 检查点合并、SecondaryNameNode 误区与 HA 高可用",
+      "keywords": [
+        "FsImage",
+        "EditLog",
+        "SecondaryNameNode",
+        "HDFS HA QJM"
+      ],
+      "bilibiliQuery": "HDFS SecondaryNameNode FsImage EditLog HA高可用 JournalNode",
+      "douyinQuery": "SecondaryNameNode不是热备 HDFS HA 原理",
+      "tip": "高频必考陷阱：SecondaryNameNode 绝不是 NameNode 的故障热备！高可用必须靠 Active/Standby NN + QJM JournalNode + ZooKeeper！"
+    },
+    {
+      "chapter": "第4章 YARN 资源调度与 MapReduce 编程模型",
+      "tag": "YARN调度 06",
+      "title": "YARN 四大组件（RM/NM/AM/Container）、作业提交流程与三大调度器对比",
+      "keywords": [
+        "ResourceManager",
+        "ApplicationMaster",
+        "Container",
+        "Capacity/Fair调度器"
+      ],
+      "bilibiliQuery": "YARN 架构原理 工作流程 FIFO Capacity Fair 调度器 尚硅谷",
+      "douyinQuery": "YARN 工作流程 RM NM AM Container",
+      "tip": "YARN 解决 Hadoop 1.x JobTracker 单点瓶颈的核心是「资源调度（RM）与作业监控（AM）解耦」，用动态 Container 替代静态 Map/Reduce Slot！"
+    },
+    {
+      "chapter": "第4章 YARN 资源调度与 MapReduce 编程模型",
+      "tag": "MapReduce精讲 07",
+      "title": "MapReduce 执行流程、Shuffle 环形缓冲溢写归并与 Combiner/Join/TopN 设计",
+      "keywords": [
+        "MapReduce Shuffle",
+        "环形缓冲区80%",
+        "Combiner适用条件",
+        "ReduceSideJoin"
+      ],
+      "bilibiliQuery": "MapReduce Shuffle机制 环形缓冲区 Combiner WordCount Join 尚硅谷",
+      "douyinQuery": "MapReduce Shuffle过程 面试必背",
+      "tip": "Map 端默认 100MB 环形缓冲达 80% 溢写并按分区+Key 排序；Combiner 只适合满足结合律的运算（求和/计数/最值），求平均严禁直接复用！"
+    },
+    {
+      "chapter": "第5章 Spark 与流式计算基础",
+      "tag": "Spark核心 08",
+      "title": "Spark RDD 特性、惰性求值、宽窄依赖判定与 DAG Stage 切分实战",
+      "keywords": [
+        "Spark RDD",
+        "宽依赖窄依赖",
+        "DAG Stage划分",
+        "Lineage血缘容错"
+      ],
+      "bilibiliQuery": "Spark RDD 宽依赖 窄依赖 Stage划分 DAG 调度原理 尚硅谷",
+      "douyinQuery": "Spark 为什么比MapReduce快 宽窄依赖 Stage划分",
+      "tip": "DAGScheduler 从末端 Action 往回溯：遇窄依赖合并进同一 Stage 流水线执行，遇宽依赖（Shuffle）立刻断开切出新 Stage！"
+    },
+    {
+      "chapter": "第5章 Spark 与流式计算基础",
+      "tag": "流式计算 09",
+      "title": "Spark Streaming 微批 vs Flink 真流、EventTime/Watermark 与 Lambda/Kappa 架构",
+      "keywords": [
+        "Flink Watermark",
+        "EventTime",
+        "Checkpoint与Savepoint",
+        "Lambda与Kappa"
+      ],
+      "bilibiliQuery": "Flink Watermark 事件时间 窗口 Checkpoint Lambda Kappa 架构对比",
+      "douyinQuery": "Flink Watermark 乱序处理 Lambda Kappa 区别",
+      "tip": "Watermark = 当前最大事件时间 - 允许最大迟到时间；当 Watermark ≥ 窗口结束时间即触发窗口计算，迟到数据可走 Side Output 侧输出！"
+    },
+    {
+      "chapter": "第6章 NoSQL 与 HBase 分布式数据库",
+      "tag": "HBase核心 10",
+      "title": "NoSQL 四大类型、HBase 四维坐标、RowKey 防热点设计与 LSM-Tree 读写路径",
+      "keywords": [
+        "HBase四维坐标",
+        "RowKey散列加盐",
+        "LSM-Tree",
+        "WAL MemStore HFile"
+      ],
+      "bilibiliQuery": "HBase 架构原理 读写流程 LSM树 WAL MemStore HFile RowKey设计 尚硅谷",
+      "douyinQuery": "HBase 写入流程 WAL MemStore HFile 面试",
+      "tip": "HBase 写路径「先顺序写 HLog(WAL) 再写内存 MemStore」，满阈值 Flush 成不可变 HFile 落盘 HDFS；防写热点靠加盐/哈希/反转 RowKey！"
+    },
+    {
+      "chapter": "第7章 高质量数据集、向量数据库与数据挖掘",
+      "tag": "向量库与RAG 11",
+      "title": "向量嵌入、ANN 检索（HNSW/IVF-PQ）、RAG 全链路与大模型数据清洗去重",
+      "keywords": [
+        "向量数据库",
+        "HNSW多层图",
+        "RAG检索增强",
+        "MinHash/SimHash去重"
+      ],
+      "bilibiliQuery": "向量数据库 原理 HNSW IVF-PQ Milvus RAG 检索增强生成 教程",
+      "douyinQuery": "向量数据库 HNSW 原理 RAG 怎么工作",
+      "tip": "HNSW 上层稀疏图高速长距跳跃定位区域，下层稠密图精细近邻搜索；RAG 生产标配「语义分块 + 向量/BM25 混合检索 + Reranker 重排序」！"
+    },
+    {
+      "chapter": "第7章 高质量数据集、向量数据库与数据挖掘",
+      "tag": "数据挖掘 12",
+      "title": "Apriori 关联规则（支持度/置信度/提升度）、K-Means 聚类与 ALS 协同过滤计算",
+      "keywords": [
+        "Apriori支持度置信度",
+        "K-Means迭代",
+        "协同过滤",
+        "ALS矩阵分解"
+      ],
+      "bilibiliQuery": "数据挖掘 Apriori关联规则 支持度 置信度 K-Means 协同过滤 ALS 例题",
+      "douyinQuery": "Apriori 支持度 置信度 例题计算 KMeans步骤",
+      "tip": "Apriori 剪枝铁律「频繁项集的子集必频繁，非频繁项集的超集必非频繁」；提升度 Lift > 1 才表示真正正相关！"
+    }
+  ]
+}
