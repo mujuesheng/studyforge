@@ -1,9 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCopy,
+  Crop,
   Download,
+  Eye,
   FileCode2,
   FileJson,
   FolderArchive,
@@ -25,6 +29,8 @@ import {
   SAMPLE_COURSE_PACKAGE_JSON,
 } from '../utils/coursePackageImporter';
 import { exportLocalCourseAsZip, formatBytes } from '../utils/localCourseStore';
+import { renderInlineRichText } from '../utils/readableText';
+import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
 
 export type ImportModalTab = 'import' | 'protocol' | 'manage';
 
@@ -37,6 +43,7 @@ export interface CourseImportModalProps {
   onClose: () => void;
   onCommitCourse: (record: LocalCourseRecord, mode: 'create' | 'overwrite' | 'merge') => Promise<void>;
   onDeleteLocalCourse: (courseId: string) => Promise<void>;
+  onOpenFigureCropForCourse?: (courseId: string) => void;
   onSelectCourse: (courseId: string) => void;
   onNotify: (msg: string) => void;
 }
@@ -52,6 +59,7 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
   onClose,
   onCommitCourse,
   onDeleteLocalCourse,
+  onOpenFigureCropForCourse,
   onSelectCourse,
   onNotify,
 }) => {
@@ -64,6 +72,9 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
   const [customName, setCustomName] = useState('');
   const [customShortName, setCustomShortName] = useState('');
   const [conflictMode, setConflictMode] = useState<ConflictResolution>('merge');
+  const [sampleIdx, setSampleIdx] = useState(0);
+  const [sampleMode, setSampleMode] = useState<AnswerDisplayMode>('exam');
+  const [showLiveSample, setShowLiveSample] = useState(true);
 
   // Protocol tab state
   const [promptMode, setPromptMode] = useState<AiPromptMode>('full');
@@ -91,6 +102,21 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
+  const previewSampleQuestions = useMemo(() => {
+    if (!preview?.ok || !preview.record) return [];
+    const qs = preview.record.questions || [];
+    if (qs.length === 0) return [];
+    const firstObj = qs.find((q) => q.type !== '综合大题' && q.type !== '简答');
+    const firstBig = qs.find((q) => q.type === '综合大题' || q.type === '简答');
+    const ordered: typeof qs = [];
+    if (firstObj) ordered.push(firstObj);
+    if (firstBig && firstBig.id !== firstObj?.id) ordered.push(firstBig);
+    qs.forEach((q) => {
+      if (ordered.length < 6 && !ordered.some((o) => o.id === q.id)) ordered.push(q);
+    });
+    return ordered;
+  }, [preview]);
+
   if (!open) return null;
 
   const copyText = async (text: string, key: string, toastMsg: string) => {
@@ -113,6 +139,9 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
         setCustomName(result.record.manifest.name);
         setCustomShortName(result.record.manifest.shortName || result.record.manifest.name);
         setConflictMode(result.conflictingLocalCourse ? 'merge' : 'overwrite');
+        setSampleIdx(0);
+        setSampleMode('exam');
+        setShowLiveSample(true);
       }
     } finally {
       setParsing(false);
@@ -225,6 +254,8 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
       setExportingId(null);
     }
   };
+
+  const activeSampleQuestion = previewSampleQuestions[sampleIdx] || previewSampleQuestions[0] || null;
 
   const activePromptText = buildExternalAiPrompt(promptMode);
 
@@ -558,7 +589,115 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                         ))}
                       </div>
                     )}
+
+                    {/* Dual-Mode Answer & Formula Quality Health */}
+                    {preview.stats.totalQuestions > 0 && (
+                      <div className="pt-1.5 border-t border-stone-100 flex flex-wrap items-center gap-2 text-[11px]">
+                        <span className="text-stone-500 font-medium">质量体检：</span>
+                        {preview.stats.quality.objTotal > 0 && (
+                          <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-700 tabular-nums">
+                            选填逐项判定 {preview.stats.quality.objWithOptionReasons}/
+                            {preview.stats.quality.objTotal}
+                          </span>
+                        )}
+                        {preview.stats.quality.bigTotal > 0 && (
+                          <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-700 tabular-nums">
+                            大题取数溯源卡 {preview.stats.quality.bigWithFormulaGuide}/
+                            {preview.stats.quality.bigTotal} · 速通模板{' '}
+                            {preview.stats.quality.bigWithTemplateOrSteps}/
+                            {preview.stats.quality.bigTotal}
+                          </span>
+                        )}
+                        <span
+                          className={`px-2 py-0.5 rounded tabular-nums ${
+                            preview.stats.quality.unbalancedMathIds.length === 0
+                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/70'
+                              : 'bg-amber-50 text-amber-900 border border-amber-200'
+                          }`}
+                        >
+                          {preview.stats.quality.unbalancedMathIds.length === 0
+                            ? 'KaTeX 公式定界符 100% 闭合'
+                            : `未闭合 $：${preview.stats.quality.unbalancedMathIds.length} 题`}
+                        </span>
+                      </div>
+                    )}
                   </div>
+
+                  {/* Live Dual-Mode KaTeX Visual Spot-Check */}
+                  {activeSampleQuestion && (
+                    <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+                      <div className="px-3.5 py-2 bg-[#FAF9F6] border-b border-stone-100 flex items-center justify-between gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setShowLiveSample((v) => !v)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-800 cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-stone-500" />
+                          <span>
+                            导入前真实排版抽检（核对 KaTeX 公式 + 详解版/速通版双模式）
+                          </span>
+                        </button>
+                        {previewSampleQuestions.length > 1 && (
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSampleIdx(
+                                  (i) =>
+                                    (i - 1 + previewSampleQuestions.length) %
+                                    previewSampleQuestions.length
+                                )
+                              }
+                              className="p-1 rounded border border-stone-200 bg-white text-stone-600 hover:bg-stone-100 cursor-pointer"
+                              aria-label="上一抽检题"
+                            >
+                              <ChevronLeft className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="text-[11px] font-mono text-stone-500 px-1 tabular-nums">
+                              {sampleIdx + 1}/{previewSampleQuestions.length}（{activeSampleQuestion.type}）
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSampleIdx((i) => (i + 1) % previewSampleQuestions.length)
+                              }
+                              className="p-1 rounded border border-stone-200 bg-white text-stone-600 hover:bg-stone-100 cursor-pointer"
+                              aria-label="下一抽检题"
+                            >
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                      {showLiveSample && (
+                        <div className="p-3.5 space-y-3 max-h-[320px] overflow-y-auto">
+                          <div className="text-[13px] font-medium text-stone-900 leading-relaxed">
+                            <span className="inline-block mr-1.5 px-1.5 py-0.2 rounded bg-stone-900 text-white text-[10.5px] font-medium">
+                              {activeSampleQuestion.type}
+                            </span>
+                            {renderInlineRichText(activeSampleQuestion.stem)}
+                          </div>
+                          {activeSampleQuestion.options && activeSampleQuestion.options.length > 0 && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                              {activeSampleQuestion.options.map((opt, oi) => (
+                                <div
+                                  key={oi}
+                                  className="px-2.5 py-1.5 rounded-lg border border-stone-200/80 bg-[#FAF9F6] text-xs text-stone-800"
+                                >
+                                  {renderInlineRichText(opt)}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          <AnswerExplanationPanel
+                            question={activeSampleQuestion}
+                            mode={sampleMode}
+                            onChangeMode={setSampleMode}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Auto-fixes & Warnings */}
                   {preview.autoFixes.length > 0 && (
@@ -747,7 +886,7 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                     <span className="font-mono">images/*.png</span> 配图）。
                   </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 flex-wrap shrink-0">
                   <a
                     href={assetUrl('/protocols/course-protocol-v1.md')}
                     download="course-protocol-v1.md"
@@ -755,6 +894,15 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>下载协议 .md</span>
+                  </a>
+                  <a
+                    href={assetUrl('/protocols/course_pack_helper.py')}
+                    download="course_pack_helper.py"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition"
+                    title="供本地 AI Agent 调用：PDF转图 + 2px防裁切留白裁图 + 协议校验 + 一键打 .zip"
+                  >
+                    <FileCode2 className="w-3.5 h-3.5" />
+                    <span>裁图打包脚本 .py</span>
                   </a>
                   <button
                     type="button"
@@ -842,7 +990,7 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1.5 shrink-0">
+                          <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                             {!isCurrent && (
                               <button
                                 type="button"
@@ -853,6 +1001,20 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                                 className="px-2.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 transition cursor-pointer"
                               >
                                 进入
+                              </button>
+                            )}
+                            {onOpenFigureCropForCourse && rec.questions.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onClose();
+                                  onOpenFigureCropForCourse(rec.id);
+                                }}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 transition cursor-pointer"
+                                title="为本课程题目框选裁剪并绑定原卷配图"
+                              >
+                                <Crop className="w-3.5 h-3.5" />
+                                <span>裁切配图</span>
                               </button>
                             )}
                             <button

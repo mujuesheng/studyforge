@@ -26,6 +26,7 @@ import { CourseImportModal, ImportModalTab } from './components/CourseImportModa
 import { CourseSwitcherDropdown } from './components/CourseSwitcherDropdown';
 import { CustomExamModal } from './components/CustomExamModal';
 import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
+import { LocalFigureCropModal } from './components/LocalFigureCropModal';
 import { RealStudyReader } from './components/RealStudyReader';
 import {
   deleteLocalCourse,
@@ -181,6 +182,9 @@ export function App() {
   const [defaultManifestCourseId, setDefaultManifestCourseId] = useState<string>('os');
   const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
   const [importModalTab, setImportModalTab] = useState<ImportModalTab>('import');
+  const [cropTarget, setCropTarget] = useState<{ courseId: string; questionId: string } | null>(
+    null
+  );
   const [courseId, setCourseId] = useState<string>(initialNav.courseId);
   const [section, setSection] = useState<MainSection>(initialNav.section);
   const [materialMode, setMaterialMode] = useState<MaterialMode>(initialNav.materialMode);
@@ -424,6 +428,83 @@ export function App() {
       notify(`已删除本地课程《${target?.manifest.name || targetId}》`);
     },
     [localCourseRecords, courseId, defaultManifestCourseId, builtInCourses, notify]
+  );
+
+  const handleSaveLocalCroppedFigure = useCallback(
+    async (
+      targetCourseId: string,
+      questionId: string,
+      slot: 'stemImages' | 'answerImages',
+      blob: Blob,
+      filename: string,
+      caption: string
+    ) => {
+      const existing = localCourseRecords.find((r) => r.id === targetCourseId);
+      if (!existing) return;
+      const relKey = `images/${filename}`;
+      const nextImages: Record<string, Blob> = {
+        ...(existing.images || {}),
+        [relKey]: blob,
+      };
+      const nextQuestions = existing.questions.map((q) => {
+        if (q.id !== questionId) return q;
+        const curList = q[slot] || [];
+        return {
+          ...q,
+          [slot]: [...curList, { src: relKey, caption: caption || undefined }],
+        };
+      });
+      const now = new Date().toISOString();
+      const updated: LocalCourseRecord = {
+        ...existing,
+        questions: nextQuestions,
+        images: nextImages,
+        updatedAt: now,
+        sizeBytes: existing.sizeBytes + blob.size,
+      };
+      await saveLocalCourse(updated);
+      const rt = resolveLocalCourseRuntime(updated);
+      setLocalCourseRecords((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+      setLocalRuntimeByCourse((prev) => ({ ...prev, [updated.id]: rt }));
+      setQuizByCourse((prev) => ({ ...prev, [updated.id]: rt.questions }));
+      notify(
+        `已裁切并绑定${slot === 'stemImages' ? '题目配图' : '标准答图'}（已离线存入本地，导出 .zip 自动附带）`
+      );
+    },
+    [localCourseRecords, notify]
+  );
+
+  const handleRemoveLocalFigure = useCallback(
+    async (
+      targetCourseId: string,
+      questionId: string,
+      slot: 'stemImages' | 'answerImages',
+      index: number
+    ) => {
+      const existing = localCourseRecords.find((r) => r.id === targetCourseId);
+      if (!existing) return;
+      const nextQuestions = existing.questions.map((q) => {
+        if (q.id !== questionId) return q;
+        const curList = [...(q[slot] || [])];
+        curList.splice(index, 1);
+        return {
+          ...q,
+          [slot]: curList.length > 0 ? curList : undefined,
+        };
+      });
+      const updated: LocalCourseRecord = {
+        ...existing,
+        questions: nextQuestions,
+        updatedAt: new Date().toISOString(),
+      };
+      await saveLocalCourse(updated);
+      const rt = resolveLocalCourseRuntime(updated);
+      setLocalCourseRecords((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+      setLocalRuntimeByCourse((prev) => ({ ...prev, [updated.id]: rt }));
+      setQuizByCourse((prev) => ({ ...prev, [updated.id]: rt.questions }));
+      notify('已移除该配图');
+    },
+    [localCourseRecords, notify]
   );
 
   // Keep browser document.title dynamically synced with registered courses
@@ -935,6 +1016,10 @@ export function App() {
               courseName={currentCourse.name}
               bigTopicCategories={currentCourse.bigTopicCategories}
               defaultGroupMode={currentCourse.defaultGroupMode}
+              isLocalCourse={Boolean(currentCourse.isLocal)}
+              onOpenFigureCrop={(qid) =>
+                setCropTarget({ courseId: currentCourse.id, questionId: qid })
+              }
               examBank={examBank}
               wrongBook={wrongBook}
               answerMode={answerMode}
@@ -1516,9 +1601,60 @@ export function App() {
         onClose={() => setImportModalOpen(false)}
         onCommitCourse={handleCommitLocalCourse}
         onDeleteLocalCourse={handleDeleteLocalCourse}
+        onOpenFigureCropForCourse={(cid) => {
+          const rec = localCourseRecords.find((r) => r.id === cid);
+          const firstQ = rec?.questions?.[0];
+          if (rec && firstQ) {
+            setCourseId(cid);
+            setSection('quiz');
+            setCropTarget({ courseId: cid, questionId: firstQ.id });
+          }
+        }}
         onSelectCourse={handleSwitchCourse}
         onNotify={notify}
       />
+
+      {(() => {
+        const cropCourseRecord = cropTarget
+          ? localCourseRecords.find((r) => r.id === cropTarget.courseId) || null
+          : null;
+        const cropRuntimeQuestions = cropTarget
+          ? localRuntimeByCourse[cropTarget.courseId]?.questions || []
+          : [];
+        const cropQuestion = cropTarget
+          ? cropRuntimeQuestions.find((q) => q.id === cropTarget.questionId) ||
+            cropRuntimeQuestions[0] ||
+            null
+          : null;
+        return (
+          <LocalFigureCropModal
+            open={Boolean(cropTarget && cropCourseRecord && cropQuestion)}
+            courseName={cropCourseRecord?.manifest.name || ''}
+            question={cropQuestion}
+            questions={cropRuntimeQuestions}
+            onSelectQuestion={(qid) =>
+              cropTarget && setCropTarget({ courseId: cropTarget.courseId, questionId: qid })
+            }
+            onSaveCroppedFigure={async (qid, slot, blob, filename, cap) => {
+              if (!cropTarget) return;
+              await handleSaveLocalCroppedFigure(
+                cropTarget.courseId,
+                qid,
+                slot,
+                blob,
+                filename,
+                cap
+              );
+            }}
+            onRemoveFigure={async (qid, slot, idx) => {
+              if (!cropTarget) return;
+              await handleRemoveLocalFigure(cropTarget.courseId, qid, slot, idx);
+            }}
+            onClose={() => setCropTarget(null)}
+            onNotify={notify}
+          />
+        );
+      })()}
 
       {toast && (
         <div className="fixed bottom-5 right-4 sm:right-6 z-50 max-w-[90vw] sm:max-w-md pointer-events-none bg-stone-900/95 backdrop-blur text-stone-100 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl shadow-lg border border-stone-800 flex items-center gap-2">

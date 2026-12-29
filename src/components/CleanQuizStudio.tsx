@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Crop,
   ExternalLink,
   Eye,
   EyeOff,
@@ -61,6 +62,8 @@ export interface CleanQuizStudioProps {
   courseName: string;
   bigTopicCategories?: BigTopicCategoryRule[];
   defaultGroupMode?: 'chapter' | 'paper' | 'source';
+  isLocalCourse?: boolean;
+  onOpenFigureCrop?: (questionId: string) => void;
   examBank: ExamQuestion[];
   wrongBook: WrongBookMap;
   answerMode: AnswerDisplayMode;
@@ -666,6 +669,8 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseName,
   bigTopicCategories,
   defaultGroupMode,
+  isLocalCourse,
+  onOpenFigureCrop,
   examBank,
   wrongBook,
   answerMode,
@@ -938,8 +943,12 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
 
   const hasPaperMode = useMemo(() => {
     const realPaperGroups = paperAllTree.filter((g) => g.topic !== '教材与考纲专项母题');
-    return realPaperGroups.length >= 2 || (realPaperGroups.length === 1 && realPaperGroups[0].count >= 10);
-  }, [paperAllTree]);
+    return (
+      realPaperGroups.length >= 2 ||
+      (realPaperGroups.length === 1 &&
+        (realPaperGroups[0].count >= 10 || defaultGroupMode === 'paper' || Boolean(isLocalCourse)))
+    );
+  }, [paperAllTree, defaultGroupMode, isLocalCourse]);
 
   const effectiveAllGroupMode: AllGroupMode =
     allGroupMode === 'paper' && !hasPaperMode ? 'chapter' : allGroupMode;
@@ -2013,6 +2022,17 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {isLocalCourse && onOpenFigureCrop && (
+              <button
+                type="button"
+                onClick={() => onOpenFigureCrop(q.id)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium text-amber-800 bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200/90 cursor-pointer whitespace-nowrap transition"
+                title="上传或粘贴原卷截图，框选裁剪并离线绑定到本题"
+              >
+                <Crop className="w-3 h-3" />
+                裁切配图
+              </button>
+            )}
             {isInWrongBook(q) ? (
               <button
                 type="button"

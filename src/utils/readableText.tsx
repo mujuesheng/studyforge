@@ -90,6 +90,8 @@ function renderHighlightedLeaf(
 export function stripMarkdownForSnippet(text: string): string {
   if (!text) return '';
   let s = text
+    .replace(/\\\[([\s\S]+?)\\\]/g, '$1')
+    .replace(/\\\((.+?)\\\)/g, '$1')
     .replace(/\*\*([^*\n]+)\*\*/g, '$1')
     .replace(/``\s*([^`\n]+?)\s*``/g, '$1')
     .replace(/`([^`\n]+)`/g, '$1')
@@ -202,11 +204,19 @@ export function renderInlineRichText(
   if (!text) return null;
   const matcher = buildHighlightMatcher(highlight);
 
-  if (!text.includes('**') && !text.includes('`') && !text.includes('$')) {
-    return renderHighlightedLeaf(text, matcher, 'plain');
+  // Normalize LaTeX \(...\) and \[...\] delimiters (commonly emitted by external AIs) into $...$ / $$...$$
+  const normalized =
+    text.includes('\\(') || text.includes('\\[')
+      ? text
+          .replace(/\\\[([\s\S]+?)\\\]/g, (_, inner: string) => `$$${inner.trim()}$$`)
+          .replace(/\\\(([^\n]+?)\\\)/g, (_, inner: string) => `$${inner.trim()}$`)
+      : text;
+
+  if (!normalized.includes('**') && !normalized.includes('`') && !normalized.includes('$')) {
+    return renderHighlightedLeaf(normalized, matcher, 'plain');
   }
 
-  const tokens = text.split(
+  const tokens = normalized.split(
     /(\$\$[^$\n]+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|``[^`\n]+``|`[^`\n]+`)/g
   );
   return (

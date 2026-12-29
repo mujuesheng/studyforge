@@ -18,6 +18,17 @@ export interface CourseImportIssue {
   message: string;
 }
 
+export interface DualModeQualityMetrics {
+  objTotal: number;
+  objWithOptionReasons: number;
+  objWithQuickTrick: number;
+  bigTotal: number;
+  bigWithFormulaGuide: number;
+  bigWithTemplateOrSteps: number;
+  repairedLatexCount: number;
+  unbalancedMathIds: string[];
+}
+
 export interface CourseImportStats {
   totalQuestions: number;
   byType: Record<string, number>;
@@ -31,6 +42,7 @@ export interface CourseImportStats {
   imageCount: number;
   detectedGroupMode: 'chapter' | 'paper';
   sizeBytes: number;
+  quality: DualModeQualityMetrics;
 }
 
 export interface CourseImportPreview {
@@ -105,16 +117,123 @@ function normalizeSourceTag(raw: unknown): ExamQuestion['sourceTag'] {
 }
 
 /**
+ * Pre-parse rescuer for external AI JSON strings that forgot to double-escape LaTeX backslashes
+ * (e.g. "\frac{1}{2}", "\sqrt{x}", "\times", "\theta", "\beta", "\right", "\(", "\[").
+ * Walks JSON string literals char-by-char so valid JSON escapes (`\"`, `\\`, `\/`, `\uXXXX`,
+ * real `\n` newlines between lines) are preserved while unescaped LaTeX commands are rescued.
+ */
+function rescueUnescapedLatexInJson(raw: string): { text: string; rescued: number } {
+  const LATEX_STARTS_WITH_VALID_ESCAPE = /^(?:frac|forall|flat|times|theta|text|tan|tau|tfrac|tilde|to(?![A-Za-z])|top|triangle|beta|begin|bar|big|Big|bigg|Bigg|binom|boldsymbol|bot|bmod|right|rho|rightarrow|Rightarrow|rangle|rceil|rfloor|nabla|neq|ne(?![A-Za-z])|nu(?![A-Za-z])|not(?![A-Za-z])|notin|natural)/;
+  let out = '';
+  let inString = false;
+  let rescued = 0;
+
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (!inString) {
+      out += ch;
+      if (ch === '"') inString = true;
+      continue;
+    }
+    if (ch === '"') {
+      out += ch;
+      inString = false;
+      continue;
+    }
+    if (ch !== '\\') {
+      out += ch;
+      continue;
+    }
+    // We saw a backslash inside a JSON string literal
+    const next = raw[i + 1];
+    if (next === undefined) {
+      out += '\\\\';
+      rescued++;
+      continue;
+    }
+    if (next === '\\' || next === '"' || next === '/') {
+      // Valid JSON escape pair (consume both)
+      out += ch + next;
+      i++;
+      continue;
+    }
+    if (next === 'u' && /^[0-9a-fA-F]{4}/.test(raw.slice(i + 2, i + 6))) {
+      out += raw.slice(i, i + 6);
+      i += 5;
+      continue;
+    }
+    if ('bfnrt'.includes(next)) {
+      // Could be a real JSON escape (\n, \t) OR a LaTeX command (\frac, \times, \beta, \right, \nabla, \neq)!
+      const rest = raw.slice(i + 1, i + 16);
+      if (LATEX_STARTS_WITH_VALID_ESCAPE.test(rest)) {
+        out += '\\\\' + next;
+        rescued++;
+        i++;
+        continue;
+      }
+      out += ch + next;
+      i++;
+      continue;
+    }
+    // Any other backslash inside JSON string (\s, \l, \p, \i, \(, \), \[, \], \{, \}, etc.) is INVALID JSON!
+    out += '\\\\' + next;
+    rescued++;
+    i++;
+  }
+  return { text: out, rescued };
+}
+
+/**
+ * Post-parse cleaner: restores any control characters that JSON.parse silently ate
+ * from unescaped LaTeX (e.g. \x0crac -> \frac, \x09imes -> \times, \x08eta -> \beta, \x0dight -> \right)
+ * AND converts \(...\) / \[...\] into standard $...$ / $$...$$ for KaTeX.
+ */
+function repairLatexText(raw: string, counter: { count: number }): string {
+  if (!raw) return raw;
+  let s = raw;
+  const before = s;
+
+  // 1. Restore silently swallowed JSON control characters before known LaTeX command stems
+  s = s
+    .replace(/\f(rac|orall|lat)/g, '\\f$1')
+    .replace(/\t(imes|heta|ext|an|au|frac|ilde|o(?![A-Za-z])|op|riangle)/g, '\\t$1')
+    .replace(/\x08(eta|egin|ar|ig|ig[gl]?|inom|oldsymbol|ot|mod)/g, '\\b$1')
+    .replace(/\r(ight|ho|ightarrow|angle|ceil|floor)/g, '\\r$1')
+    .replace(/\n(abla|eq(?![A-Za-z])|u(?![A-Za-z])|otin|atural)/g, '\\n$1');
+
+  // 2. Convert \[...\] and \(...\) delimiters to $$...$$ and $...$
+  if (s.includes('\\(') || s.includes('\\[')) {
+    s = s
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, inner: string) => `$$${inner.trim()}$$`)
+      .replace(/\\\(([^\n]+?)\\\)/g, (_, inner: string) => `$${inner.trim()}$`);
+  }
+
+  if (s !== before) counter.count += 1;
+  return s;
+}
+
+function hasUnbalancedDollar(text: string): boolean {
+  if (!text || !text.includes('$')) return false;
+  const cleaned = text.replace(/\\\$/g, '').replace(/\$\$[\s\S]*?\$\$/g, '');
+  const count = (cleaned.match(/\$/g) || []).length;
+  return count % 2 !== 0;
+}
+
+/**
  * Tolerantly extract JSON text from raw AI output (strips ```json fences, leading/trailing prose,
- * and minor trailing commas).
+ * trailing commas, AND rescues unescaped LaTeX backslashes).
  */
 export function extractJsonFromAiText(
   rawText: string,
   autoFixes: string[]
-): { parsed: unknown | null; parseError: string | null } {
+): { parsed: unknown | null; parseError: string | null; rescuedBackslashes: number } {
   let text = String(rawText || '').replace(/^\uFEFF/, '').trim();
   if (!text) {
-    return { parsed: null, parseError: '输入内容为空，请上传文件或粘贴 AI 生成的 JSON 文本。' };
+    return {
+      parsed: null,
+      parseError: '输入内容为空，请上传文件或粘贴 AI 生成的 JSON 文本。',
+      rescuedBackslashes: 0,
+    };
   }
 
   // 1. Extract ```json ... ``` fenced block if present
@@ -138,26 +257,28 @@ export function extractJsonFromAiText(
     }
   }
 
-  // 2. Direct parse first
+  // 2. Direct parse first (still run swallowed-control-char check post-parse!)
   try {
-    return { parsed: JSON.parse(text), parseError: null };
+    return { parsed: JSON.parse(text), parseError: null, rescuedBackslashes: 0 };
   } catch (err1) {
-    // 3. Safe minor repair: remove trailing commas before } or ]
-    const repaired = text.replace(/,\s*([}\]])/g, '$1');
-    if (repaired !== text) {
-      try {
-        const parsed = JSON.parse(repaired);
-        autoFixes.push('已自动修复 JSON 末尾多余逗号');
-        return { parsed, parseError: null };
-      } catch {
-        // fall through to original error
+    // 3. Rescue trailing commas + unescaped LaTeX backslashes
+    const noTrailing = text.replace(/,\s*([}\]])/g, '$1');
+    const { text: rescuedText, rescued } = rescueUnescapedLatexInJson(noTrailing);
+    try {
+      const parsed = JSON.parse(rescuedText);
+      if (noTrailing !== text) autoFixes.push('已自动修复 JSON 末尾多余逗号');
+      if (rescued > 0) {
+        autoFixes.push(`已自动抢救 ${rescued} 处未双写的 LaTeX 反斜杠（如 \\frac / \\times / \\sqrt 等）`);
       }
+      return { parsed, parseError: null, rescuedBackslashes: rescued };
+    } catch {
+      const msg = err1 instanceof Error ? err1.message : String(err1);
+      return {
+        parsed: null,
+        parseError: `JSON 语法解析失败：${msg}（常见原因：AI 输出被截断未闭合大括号，或双引号未转义）`,
+        rescuedBackslashes: 0,
+      };
     }
-    const msg = err1 instanceof Error ? err1.message : String(err1);
-    return {
-      parsed: null,
-      parseError: `JSON 语法解析失败：${msg}（常见原因：LaTeX 公式反斜杠未双写如 "\\frac" 应写成 "\\\\frac"，或输出被截断未闭合括号）`,
-    };
   }
 }
 
@@ -486,12 +607,52 @@ function buildAiFixPrompt(errors: string[]): string {
   ].join('\n');
 }
 
-function computeStats(record: LocalCourseRecord): CourseImportStats {
+function computeStats(
+  record: LocalCourseRecord,
+  repairedLatexCount: number
+): CourseImportStats {
   const byType: Record<string, number> = {};
   const chapterMap = new Map<string, number>();
+  let objTotal = 0;
+  let objWithOptionReasons = 0;
+  let objWithQuickTrick = 0;
+  let bigTotal = 0;
+  let bigWithFormulaGuide = 0;
+  let bigWithTemplateOrSteps = 0;
+  const unbalancedMathIds: string[] = [];
+
   record.questions.forEach((q) => {
     byType[q.type] = (byType[q.type] || 0) + 1;
     chapterMap.set(q.chapter, (chapterMap.get(q.chapter) || 0) + 1);
+    if (q.type === '综合大题' || q.type === '简答') {
+      bigTotal++;
+      if (q.formulaGuide?.formula && (q.formulaGuide.variables?.length || 0) > 0) {
+        bigWithFormulaGuide++;
+      }
+      if (q.examMode?.template || (q.examMode?.steps && q.examMode.steps.length > 0)) {
+        bigWithTemplateOrSteps++;
+      }
+    } else {
+      objTotal++;
+      if (q.examMode?.optionReasons && q.examMode.optionReasons.length > 0) {
+        objWithOptionReasons++;
+      }
+      if (q.examMode?.quickTrick) {
+        objWithQuickTrick++;
+      }
+    }
+    const textsToCheck = [
+      q.stem,
+      q.correctAnswer,
+      q.analysis,
+      ...(q.options || []),
+      q.examMode?.shortAnswer || '',
+      q.examMode?.oneLineReason || '',
+      q.examMode?.template || '',
+    ];
+    if (textsToCheck.some((t) => hasUnbalancedDollar(t))) {
+      unbalancedMathIds.push(q.id);
+    }
   });
 
   const chapters = Array.from(chapterMap.entries()).map(([name, count]) => ({ name, count }));
@@ -529,6 +690,16 @@ function computeStats(record: LocalCourseRecord): CourseImportStats {
     imageCount: Object.keys(record.images || {}).length,
     detectedGroupMode: record.manifest.defaultGroupMode === 'paper' ? 'paper' : 'chapter',
     sizeBytes: record.sizeBytes,
+    quality: {
+      objTotal,
+      objWithOptionReasons,
+      objWithQuickTrick,
+      bigTotal,
+      bigWithFormulaGuide,
+      bigWithTemplateOrSteps,
+      repairedLatexCount,
+      unbalancedMathIds,
+    },
   };
 }
 
@@ -545,6 +716,8 @@ export async function parseCourseImportInput(
   const warnings: string[] = [];
   const autoFixes: string[] = [];
   const images: Record<string, Blob> = {};
+  const latexRepairCounter = { count: 0 };
+  let preParseRescued = 0;
 
   let rawManifest: Record<string, unknown> = {};
   let rawGuides: unknown = [];
@@ -587,7 +760,8 @@ export async function parseCourseImportInput(
           images[`images/${base}`] = typedBlob;
         } else if (/\.json$/i.test(cleanRel)) {
           const txt = await entry.async('string');
-          const { parsed, parseError } = extractJsonFromAiText(txt, autoFixes);
+          const { parsed, parseError, rescuedBackslashes } = extractJsonFromAiText(txt, autoFixes);
+          preParseRescued += rescuedBackslashes;
           if (parseError) {
             errors.push(`压缩包内文件 ${cleanRel} ${parseError}`);
           } else {
@@ -648,7 +822,8 @@ export async function parseCourseImportInput(
     } else {
       text = input;
     }
-    const { parsed, parseError } = extractJsonFromAiText(text, autoFixes);
+    const { parsed, parseError, rescuedBackslashes } = extractJsonFromAiText(text, autoFixes);
+    preParseRescued += rescuedBackslashes;
     if (parseError || !parsed) {
       errors.push(parseError || '无法识别输入内容');
     } else if (Array.isArray(parsed)) {
@@ -715,7 +890,7 @@ export async function parseCourseImportInput(
     }
     const q = item as Record<string, unknown>;
     const idxLabel = `第 ${idx + 1} 题`;
-    const stem = String(q.stem || q.question || '').trim();
+    const stem = repairLatexText(String(q.stem || q.question || '').trim(), latexRepairCounter);
     if (!stem) {
       errors.push(`${idxLabel} 缺少必填字段 stem（题干）`);
       return;
@@ -738,8 +913,23 @@ export async function parseCourseImportInput(
     }
     usedIds.add(qid);
 
+    const repairedQ: Record<string, unknown> = {
+      ...q,
+      options: Array.isArray(q.options)
+        ? q.options.map((o) => repairLatexText(String(o ?? ''), latexRepairCounter))
+        : q.options,
+      correctAnswer:
+        q.correctAnswer !== undefined
+          ? repairLatexText(String(q.correctAnswer), latexRepairCounter)
+          : q.correctAnswer,
+      answer:
+        q.answer !== undefined
+          ? repairLatexText(String(q.answer), latexRepairCounter)
+          : q.answer,
+    };
+
     const { options, correctAnswer, shortAnswer } = normalizeOptionsAndAnswer(
-      q,
+      repairedQ,
       type,
       autoFixes,
       warnings,
@@ -751,30 +941,77 @@ export async function parseCourseImportInput(
       return;
     }
 
-    const analysis = String(q.analysis || q.explanation || `参考答案：${correctAnswer}`).trim();
+    const analysis = repairLatexText(
+      String(q.analysis || q.explanation || `参考答案：${correctAnswer}`).trim(),
+      latexRepairCounter
+    );
 
-    // Normalize examMode
+    // Normalize examMode (repair LaTeX inside every text field!)
     const rawExamMode = q.examMode && typeof q.examMode === 'object' ? (q.examMode as Record<string, unknown>) : null;
     const isBig = type === '综合大题' || type === '简答';
     const examMode: ExamQuestion['examMode'] = rawExamMode
       ? {
           kind: rawExamMode.kind === 'big' || isBig ? 'big' : 'objective',
-          shortAnswer: String(rawExamMode.shortAnswer || shortAnswer),
-          oneLineReason: rawExamMode.oneLineReason ? String(rawExamMode.oneLineReason) : undefined,
-          quickTrick: rawExamMode.quickTrick ? String(rawExamMode.quickTrick) : undefined,
-          optionReasons: Array.isArray(rawExamMode.optionReasons)
-            ? (rawExamMode.optionReasons as ExamQuestion['examMode'] extends { optionReasons?: infer R } ? R : never)
+          shortAnswer: repairLatexText(String(rawExamMode.shortAnswer || shortAnswer), latexRepairCounter),
+          oneLineReason: rawExamMode.oneLineReason
+            ? repairLatexText(String(rawExamMode.oneLineReason), latexRepairCounter)
             : undefined,
-          triggers: Array.isArray(rawExamMode.triggers) ? rawExamMode.triggers.map(String) : undefined,
-          steps: Array.isArray(rawExamMode.steps) ? rawExamMode.steps.map(String) : undefined,
-          template: rawExamMode.template ? String(rawExamMode.template) : undefined,
-          watchout: rawExamMode.watchout ? String(rawExamMode.watchout) : undefined,
+          quickTrick: rawExamMode.quickTrick
+            ? repairLatexText(String(rawExamMode.quickTrick), latexRepairCounter)
+            : undefined,
+          optionReasons: Array.isArray(rawExamMode.optionReasons)
+            ? rawExamMode.optionReasons
+                .filter((or): or is Record<string, unknown> => !!or && typeof or === 'object')
+                .map((or) => ({
+                  letter: String(or.letter || '').trim(),
+                  isCorrect: Boolean(or.isCorrect),
+                  reason: repairLatexText(String(or.reason || ''), latexRepairCounter),
+                }))
+            : undefined,
+          triggers: Array.isArray(rawExamMode.triggers)
+            ? rawExamMode.triggers.map((t) => repairLatexText(String(t), latexRepairCounter))
+            : undefined,
+          steps: Array.isArray(rawExamMode.steps)
+            ? rawExamMode.steps.map((s) => repairLatexText(String(s), latexRepairCounter))
+            : undefined,
+          template: rawExamMode.template
+            ? repairLatexText(String(rawExamMode.template), latexRepairCounter)
+            : undefined,
+          watchout: rawExamMode.watchout
+            ? repairLatexText(String(rawExamMode.watchout), latexRepairCounter)
+            : undefined,
         }
       : {
           kind: isBig ? 'big' : 'objective',
           shortAnswer,
           oneLineReason: analysis.slice(0, 90),
         };
+
+    // Normalize formulaGuide (repair LaTeX inside why / formula / variables!)
+    let formulaGuide: ExamQuestion['formulaGuide'] = undefined;
+    if (q.formulaGuide && typeof q.formulaGuide === 'object') {
+      const fg = q.formulaGuide as Record<string, unknown>;
+      const vars = Array.isArray(fg.variables)
+        ? fg.variables
+            .filter((v): v is Record<string, unknown> => !!v && typeof v === 'object')
+            .map((v) => ({
+              symbol: repairLatexText(String(v.symbol || ''), latexRepairCounter),
+              value: v.value ? repairLatexText(String(v.value), latexRepairCounter) : undefined,
+              source:
+                v.source === 'given' || v.source === 'derived' || v.source === 'constant'
+                  ? (v.source as 'given' | 'derived' | 'constant')
+                  : undefined,
+              meaning: repairLatexText(String(v.meaning || ''), latexRepairCounter),
+            }))
+        : [];
+      if (fg.formula) {
+        formulaGuide = {
+          why: fg.why ? repairLatexText(String(fg.why), latexRepairCounter) : undefined,
+          formula: repairLatexText(String(fg.formula), latexRepairCounter),
+          variables: vars,
+        };
+      }
+    }
 
     const normalizeImgs = (arr: unknown) =>
       Array.isArray(arr)
@@ -805,18 +1042,44 @@ export async function parseCourseImportInput(
       answerImages: answerImages && answerImages.length > 0 ? answerImages : undefined,
       videoQuery: q.videoQuery ? stripHeadingJunk(String(q.videoQuery)) : `${rawName} ${knowledgePoint}`,
       douyinQuery: q.douyinQuery ? stripHeadingJunk(String(q.douyinQuery)) : undefined,
-      formulaGuide:
-        q.formulaGuide && typeof q.formulaGuide === 'object'
-          ? (q.formulaGuide as ExamQuestion['formulaGuide'])
-          : undefined,
-      stepByStep: Array.isArray(q.stepByStep) ? q.stepByStep.map(String) : undefined,
+      formulaGuide,
+      stepByStep: Array.isArray(q.stepByStep)
+        ? q.stepByStep.map((s) => repairLatexText(String(s), latexRepairCounter))
+        : undefined,
       examMode,
     });
   });
 
-  // Step 4: Normalize Guides & Videos
-  const docs = normalizeGuideDocs(rawGuides, courseId, rawName);
+  // Step 4: Normalize Guides (and repair swallowed LaTeX / \(...\) inside guide blocks!) & Videos
+  const docs = normalizeGuideDocs(rawGuides, courseId, rawName).map((doc) => ({
+    ...doc,
+    chapters: doc.chapters.map((ch) => ({
+      ...ch,
+      sections: ch.sections.map((sec) => ({
+        ...sec,
+        blocks: sec.blocks.map((b) => {
+          if (b.type === 'table' && b.rows) {
+            return {
+              ...b,
+              rows: b.rows.map((r) => r.map((c) => repairLatexText(c, latexRepairCounter))),
+            };
+          }
+          return {
+            ...b,
+            title: b.title ? repairLatexText(b.title, latexRepairCounter) : b.title,
+            text: b.text ? repairLatexText(b.text, latexRepairCounter) : b.text,
+          };
+        }),
+      })),
+    })),
+  }));
   const videos = normalizeVideos(rawVideos);
+
+  if (latexRepairCounter.count > 0) {
+    autoFixes.push(
+      `已自动兼容并修复 ${latexRepairCounter.count} 处公式定界符（\\(...\\)→$...$）或被吞掉的 LaTeX 转义字符`
+    );
+  }
 
   if (normalizedQuestions.length === 0 && docs.length === 0) {
     errors.push('课程包中既没有有效题目（questions），也没有有效资料（guides），无法导入。');
@@ -932,10 +1195,17 @@ export async function parseCourseImportInput(
   const conflictingLocalCourse =
     existingLocalCourses.find((c) => c.id === courseId) || null;
 
+  const stats = computeStats(record, preParseRescued + latexRepairCounter.count);
+  if (stats.quality.unbalancedMathIds.length > 0) {
+    warnings.push(
+      `检测到 ${stats.quality.unbalancedMathIds.length} 道题存在未闭合的 $ 公式符号（${stats.quality.unbalancedMathIds.slice(0, 3).join('、')}），请在下方「真实排版抽检」核对渲染效果`
+    );
+  }
+
   return {
     ok: true,
     record,
-    stats: computeStats(record),
+    stats,
     errors: [],
     warnings,
     autoFixes,
@@ -1042,9 +1312,9 @@ export type AiPromptMode = 'full' | 'quizzes' | 'guides';
 
 export function buildExternalAiPrompt(mode: AiPromptMode): string {
   if (mode === 'quizzes') {
-    return `请把我发给你的资料/真题整理成可直接导入复习站的【开放课程包协议 v1】纯 JSON（只输出合法 JSON，不要多余解释）。
+    return `请把我发给你的资料/真题整理成可直接导入复习站的【开放课程包协议 v1.1】纯 JSON（只输出合法 JSON，不要多余解释）。
 
-硬性要求：
+关键要求（必须生成「详解版 + 速通版」双模式完整答案）：
 1. 顶层结构：
 {
   "protocol": "study-course-package/v1",
@@ -1054,31 +1324,68 @@ export function buildExternalAiPrompt(mode: AiPromptMode): string {
       "id": "la-ch01-01",
       "chapter": "第1章 章节名",
       "knowledgePoint": "简短考点名（不含#或**）",
-      "type": "单选 | 多选 | 填空 | 判断 | 简答 | 综合大题",
+      "type": "单选",
       "sourceTag": "往年真题专栏 | 官方考纲母题 | 经典教材母题 | 老师作业原题 | 考点模拟练习",
-      "schoolBadge": "若是真题请带年份如 2023-2024 真题 · 第1题，系统会自动按套卷分类",
-      "stem": "题干（公式用 $...$ 或 $$...$$，JSON中反斜杠必须双写如 \\\\frac{1}{2}）",
+      "schoolBadge": "若是真题请带年份如 2023-2024 真题 · 第1题，系统会自动开启按套卷视图",
+      "stem": "题干（数学公式统一用 $...$ 或 $$...$$，JSON中反斜杠必须双写如 \\\\frac{1}{2}）",
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
       "correctAnswer": "与选项完全一致的正确答案文本",
-      "analysis": "零跳步详细解析（支持 $...$ 与 $$...$$）",
+      "analysis": "【详解版】零跳步保姆级推导，说清每一步为什么这样算",
       "examMode": {
-        "kind": "objective（选填判断）或 big（大题简答）",
-        "shortAnswer": "单选填字母A/B/C/D，填空填最终结果，大题填核心结论",
-        "oneLineReason": "一句话速记理由",
-        "quickTrick": "考场秒杀技巧/避坑提醒"
+        "kind": "objective",
+        "shortAnswer": "A/B/C/D（填空填最终值）",
+        "oneLineReason": "【速通版】一句话秒杀理由",
+        "optionReasons": [
+          { "letter": "A", "isCorrect": false, "reason": "为什么错" },
+          { "letter": "B", "isCorrect": true, "reason": "为什么对" },
+          { "letter": "C", "isCorrect": false, "reason": "为什么错" },
+          { "letter": "D", "isCorrect": false, "reason": "为什么错" }
+        ],
+        "quickTrick": "考场速解口诀/秒杀技巧",
+        "watchout": "高频易错坑点"
+      }
+    },
+    {
+      "id": "la-ch02-big-01",
+      "chapter": "第2章 章节名",
+      "knowledgePoint": "压轴大题考点名",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2023-2024 真题 · 第15题",
+      "stem": "大题题干",
+      "correctAnswer": "最终标准答案",
+      "analysis": "【详解版】零跳步完整解答过程",
+      "formulaGuide": {
+        "why": "为什么选这个公式/方法（点明题干触发词）",
+        "formula": "$$核心主公式$$",
+        "variables": [
+          { "symbol": "$A$", "value": "具体数值", "source": "given", "meaning": "题干明给条件说明" },
+          { "symbol": "$\\lambda$", "value": "由特征方程算出", "source": "derived", "meaning": "一步换算说明" },
+          { "symbol": "$n$", "value": "3", "source": "constant", "meaning": "隐藏常量/阶数" }
+        ]
+      },
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "最终核心结论",
+        "oneLineReason": "一句话破题思路",
+        "triggers": ["题干识别信号1", "题干识别信号2"],
+        "steps": ["步骤1：写公式定参数", "步骤2：代入化简", "步骤3：验算写结论"],
+        "template": "考场可直接照抄的精简答题模板",
+        "watchout": "阅卷扣分红线/最容易漏写的条件"
       }
     }
   ]
 }
-2. 所有数学公式必须用 $...$ 包裹，且 JSON 中每个反斜杠必须双写（\\\\frac、\\\\sum、\\\\int）。
-3. 每道计算题务必代入验算，确保唯一正确答案与解析零矛盾。
-4. 若题量太大可分批生成（保持相同的 course.id），我在网站导入时选「合并追加」即可自动归类。
+2. 公式与转义铁律：行内用 $...$，独立公式用 $$...$$，JSON 字符串中反斜杠务必双写（\\\\frac、\\\\sum、\\\\int、\\\\times）；
+3. 每道计算题务必代入验算，确保唯一正确答案与解析零矛盾；
+4. 配图说明：若题目含图，在对应题加 "stemImages": [{"src": "images/fig1.png", "caption": "图注"}]；纯文字导入后亦可在网站内直接用「裁切配图」框选原卷截图绑定；
+5. 若题量太大可分批生成（保持相同 course.id），导入时选「合并追加」自动归类。
 
 下面是我提供的原始资料/真题：`;
   }
 
   if (mode === 'guides') {
-    return `请把我发给你的笔记/课件整理成可直接导入复习站的【开放课程包协议 v1】精讲资料 JSON（只输出合法 JSON，不要多余解释）。
+    return `请把我发给你的笔记/课件整理成可直接导入复习站的【开放课程包协议 v1.1】精讲资料 JSON（只输出合法 JSON，不要多余解释）。
 
 硬性要求：
 1. 顶层结构：
@@ -1118,9 +1425,9 @@ export function buildExternalAiPrompt(mode: AiPromptMode): string {
 下面是我提供的课件/笔记内容：`;
   }
 
-  return `请把我发给你的课件、笔记或真题整理为【开放课程包协议 v1（study-course-package/v1）】标准 JSON，方便我直接一键导入复习站并自动按章节、题型、套卷、大题专项分类（只输出合法 JSON，不要多余废话）。
+  return `请把我发给你的课件、笔记或真题整理为【开放课程包协议 v1.1（study-course-package/v1）】标准 JSON，方便我直接一键导入复习站并自动按章节、题型、套卷、压轴大题分类（只输出合法 JSON，不要多余废话）。
 
-完整 JSON 结构模板：
+完整 JSON 结构模板（必须按规范生成「详解版 + 速通版」双模式答案）：
 {
   "protocol": "study-course-package/v1",
   "course": {
@@ -1158,18 +1465,50 @@ export function buildExternalAiPrompt(mode: AiPromptMode): string {
       "id": "q-01",
       "chapter": "第1章 章节名",
       "knowledgePoint": "考点名（纯文本不含#或**）",
-      "type": "单选 | 多选 | 填空 | 判断 | 简答 | 综合大题",
+      "type": "单选",
       "sourceTag": "往年真题专栏 | 官方考纲母题 | 经典教材母题 | 老师作业原题 | 考点模拟练习",
-      "schoolBadge": "真题可带年份如 2023-2024 真题 · 第1题（自动归入按套卷分类）",
+      "schoolBadge": "真题请带年份如 2023-2024 真题 · 第1题（自动归入按套卷分类）",
       "stem": "题干",
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
-      "correctAnswer": "标准答案（单选题与options对应项一致）",
-      "analysis": "零跳步详细解析",
+      "correctAnswer": "与选项完全一致的标准答案",
+      "analysis": "【详解版】零跳步详细推导",
       "examMode": {
-        "kind": "objective 或 big",
-        "shortAnswer": "单选填A/B/C/D；填空和大题填最终结果",
-        "oneLineReason": "一句话结论",
-        "quickTrick": "考场速解技巧"
+        "kind": "objective",
+        "shortAnswer": "A/B/C/D（填空填最终结果）",
+        "oneLineReason": "【速通版】一句话结论",
+        "optionReasons": [
+          { "letter": "A", "isCorrect": true, "reason": "判定理由" },
+          { "letter": "B", "isCorrect": false, "reason": "错因" }
+        ],
+        "quickTrick": "考场速解口诀",
+        "watchout": "避坑提醒"
+      }
+    },
+    {
+      "id": "q-big-01",
+      "chapter": "第1章 章节名",
+      "knowledgePoint": "压轴大题考点名",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2023-2024 真题 · 第15题",
+      "stem": "大题题干",
+      "correctAnswer": "标准答案",
+      "analysis": "【详解版】零跳步完整解答",
+      "formulaGuide": {
+        "why": "为什么选这个公式/解法",
+        "formula": "$$核心公式$$",
+        "variables": [
+          { "symbol": "$x$", "value": "数值", "source": "given | derived | constant", "meaning": "含义与来源" }
+        ]
+      },
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "最终核心结论",
+        "oneLineReason": "一句话思路",
+        "triggers": ["识别信号1", "识别信号2"],
+        "steps": ["步骤1", "步骤2", "步骤3"],
+        "template": "考场精简模板",
+        "watchout": "阅卷易丢分红线"
       }
     }
   ],
@@ -1187,10 +1526,10 @@ export function buildExternalAiPrompt(mode: AiPromptMode): string {
 }
 
 注意红线：
-1. JSON 字符串中所有 LaTeX 反斜杠必须双写（如 "\\\\frac{1}{2}"、"\\\\det(A)"）；
-2. guides、questions、videos 可按需省略任意两项（至少保留 guides 或 questions 其一）；
+1. JSON 字符串中所有 LaTeX 反斜杠必须双写（如 "\\\\frac{1}{2}"、"\\\\det(A)"），数学公式用 $...$ / $$...$$；
+2. 客观题必须尽量提供 optionReasons（逐项 ✓/✗）与 quickTrick；综合大题必须尽量提供 formulaGuide（取数溯源卡）与 triggers/steps/template；
 3. 综合大题无需手写 bigTopicCategories，系统导入时会自动按章节聚类成压轴大题专项；
-4. 所有计算题请先自行逐步验算再输出。
+4. 所有计算题请先自行逐步验算再输出；若需配图，可由本地 Agent 运行配套脚本裁图打 .zip，或导入后在网站内直接框选原卷截图绑定。
 
 下面是我提供的课程资料与题目：`;
 }
@@ -1273,7 +1612,14 @@ export const SAMPLE_COURSE_PACKAGE_JSON = JSON.stringify(
           kind: 'objective',
           shortAnswer: 'C',
           oneLineReason: '$|2A^*| = 2^3 |A^*| = 8 |A|^2 = 8 \\times 4 = 32$。',
+          optionReasons: [
+            { letter: 'A', isCorrect: false, reason: '把 $2$ 直接提到外面当成 $2|A|^2 = 8$，忘了 $3$ 阶方阵每行都要提一个 $2$！' },
+            { letter: 'B', isCorrect: false, reason: '算成 $2^3 \\times |A| = 16$，错把 $|A^*|$ 当成 $|A|$。' },
+            { letter: 'C', isCorrect: true, reason: '$|2A^*| = 2^3 |A|^{3-1} = 8 \\times 2^2 = 32$，完全正确。' },
+            { letter: 'D', isCorrect: false, reason: '把 $|A^*|$ 错记成 $|A|^3 = 8$，导致 $8 \\times 8 = 64$。' },
+          ],
           quickTrick: '先提常数 $k^n$，再换伴随 $|A|^{n-1}$！',
+          watchout: '看到 $|kA^*|$ 第一秒圈出阶数 $n$，绝不把 $k^n$ 漏成 $k$！',
         },
       },
       {
@@ -1292,6 +1638,7 @@ export const SAMPLE_COURSE_PACKAGE_JSON = JSON.stringify(
           shortAnswer: '$54$',
           oneLineReason: '特征值映射为 $3, 6, 3$，乘积即行列式 $3\\times 6\\times 3 = 54$。',
           quickTrick: '见到 $|f(A)|$ 绝不硬算矩阵，直接把特征值代进 $f(\\lambda)$ 相乘！',
+          watchout: '常数项 $2E$ 对应加 $2$，不是加 $2\\lambda$！',
         },
       },
       {
@@ -1305,10 +1652,25 @@ export const SAMPLE_COURSE_PACKAGE_JSON = JSON.stringify(
         correctAnswer: '$\\Lambda = \\operatorname{diag}(3, 1)$，$Q = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$',
         analysis:
           '第一步：求特征多项式 $|\\lambda E - A| = (\\lambda - 2)^2 - 1 = (\\lambda - 3)(\\lambda - 1) = 0$，得 $\\lambda_1 = 3, \\lambda_2 = 1$。\n第二步：求特征向量：\n• $\\lambda_1 = 3$ 时，$(3E-A)x=0 \\Rightarrow \\alpha_1 = (1, 1)^T$，单位化得 $q_1 = \\frac{1}{\\sqrt{2}}(1, 1)^T$；\n• $\\lambda_2 = 1$ 时，$(E-A)x=0 \\Rightarrow \\alpha_2 = (1, -1)^T$，单位化得 $q_2 = \\frac{1}{\\sqrt{2}}(1, -1)^T$。\n第三步：不同特征值对应特征向量已正交，直接拼成 $Q = (q_1, q_2) = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$，满足 $Q^T A Q = \\operatorname{diag}(3, 1)$。',
+        formulaGuide: {
+          why: '题干明确给定实对称矩阵 $A$ 并要求正交矩阵 $Q$ 使 $Q^T A Q = \\Lambda$，直接套实对称矩阵正交相似对角化四步法。',
+          formula: '$$|\\lambda E - A| = 0 \\implies (\\lambda_i E - A)x = 0 \\implies q_i = \\frac{\\alpha_i}{\\|\\alpha_i\\|}$$',
+          variables: [
+            { symbol: '$A$', value: '$\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$', source: 'given', meaning: '题干明给 $2$ 阶实对称矩阵（$A^T=A$）' },
+            { symbol: '$\\lambda_1, \\lambda_2$', value: '$3,\\ 1$', source: 'derived', meaning: '由 $|\\lambda E-A|=(\\lambda-2)^2-1=0$ 一步求出' },
+            { symbol: '$q_1 \\perp q_2$', value: '$\\alpha_1^T \\alpha_2 = 0$', source: 'constant', meaning: '实对称矩阵不同特征值的特征向量天然正交，无需施密特正交化' },
+          ],
+        },
         examMode: {
           kind: 'big',
           shortAnswer: '$\\Lambda = \\operatorname{diag}(3, 1)$，$Q = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$',
           oneLineReason: '求特征值 3,1 → 求特征向量 → 单位化拼成正交阵 Q。',
+          triggers: ['实对称矩阵', '求正交矩阵 Q', 'Q^T A Q = 对角阵'],
+          steps: [
+            '解特征方程 $|\\lambda E - A| = 0$ 得 $\\lambda_1 = 3, \\lambda_2 = 1$',
+            '分别解 $(3E-A)x=0$ 与 $(E-A)x=0$ 得基础解系 $(1,1)^T$ 与 $(1,-1)^T$',
+            '两特征向量已正交，分别除以 $\\sqrt{2}$ 单位化并按列拼成 $Q$',
+          ],
           template: '① 算 $|\\lambda E-A|=0$ 得特征值；② 解齐次方程得基础解系；③ 重根施密特正交化；④ 全部单位化按列拼 $Q$。',
           watchout: '最终 $Q$ 的列顺序必须与对角阵 $\\Lambda$ 的特征值顺序严格一一对应！',
         },
