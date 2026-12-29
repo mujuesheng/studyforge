@@ -886,7 +886,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => openImportModal('import')}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="通过开放课程包协议一键导入本地 AI 生成的资料与题库"
               >
                 <FolderPlus className="w-3.5 h-3.5 text-stone-500" />
