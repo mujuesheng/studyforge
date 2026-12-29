@@ -959,17 +959,17 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
               </pre>
 
               {/* Downloads & ZIP Spec Note */}
-              <div className="rounded-xl border border-stone-200 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="rounded-xl border border-stone-200 bg-white p-3.5 flex flex-col gap-2.5">
                 <div className="text-xs text-stone-600 leading-relaxed">
                   <div className="font-semibold text-stone-800">
                     需要带配图或交给本地 AI Agent 批量打包？
                   </div>
                   <div className="text-[11px] text-stone-500 mt-0.5">
-                    下载完整协议文档喂给本地 Agent（支持 <span className="font-mono">.zip</span> 内嵌{' '}
+                    下载完整协议文档、配套裁图打包脚本或示例模板喂给本地 Agent（支持 <span className="font-mono">.zip</span> 内嵌{' '}
                     <span className="font-mono">images/*.png</span> 配图）。
                   </div>
                 </div>
-                <div className="flex items-center gap-2 flex-wrap shrink-0">
+                <div className="flex items-center gap-2 flex-wrap">
                   <a
                     href={assetUrl('/protocols/course-protocol-v1.md')}
                     download="course-protocol-v1.md"
