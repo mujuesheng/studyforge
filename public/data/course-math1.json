@@ -1,0 +1,702 @@
+{
+  "courseId": "math1",
+  "courseName": "高等数学（上）",
+  "docs": [
+    {
+      "id": "math1-big-guide",
+      "fileName": "高等数学（上）八大计算与证明题型通关指南.md",
+      "shortLabel": "★ 八大计算与证明题型通关指南",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "紧扣微积分上册七大核心章节与八大高频压轴大题，零废话直给考场识别信号、分步标准解题模板、高清示意图与致命避坑红线。",
+      "sizeKB": 26.5,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 8,
+      "sectionCount": 8,
+      "chapters": [
+        {
+          "id": "math1-big-ch1",
+          "title": "题型一：极限计算七大武器与泰勒秒杀",
+          "sections": [
+            {
+              "id": "math1-big-ch1-sec",
+              "title": "题型一：极限计算七大武器与泰勒秒杀",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒定型与破题优先级",
+                  "text": "拿到极限先判定型态，按以下顺序降维打击：\n• 优先 1（乘除因子先等价替换）：凡乘除因子先换为最简幂次，非零常数因子立刻先算出提出来！\n• 优先 2（$1^\\infty$ 幂指函数三步法）：$\\lim [1+\\alpha(x)]^{\\beta(x)} = e^{\\lim \\alpha(x)\\beta(x)}$；一般 $0^0, \\infty^0$ 一律写 $e^{v\\ln u}$。\n• 优先 3（高阶 $0/0$ 加减抵消必用泰勒）：分母是 $x^k$，分子各项一律「上下同阶」展到 $x^k + o(x^k)$，比反复洛必达快 5 倍且零算错！\n• 优先 4（递推数列极限）：先证有界（均值不等式/归纳法），再证单调（作差或作商），引单调有界准则设极限 $A$ 解方程。"
+                },
+                {
+                  "type": "h3",
+                  "text": "七大未定式与间断点速判对照"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "极限 / 连续题型",
+                      "核心破题套路",
+                      "高频致命避坑红线"
+                    ],
+                    [
+                      "高阶 $0/0$ 型（分母 $x^3, x^4$）",
+                      "分母先等价为 $c x^k$，分子逐项麦克劳林展到 $x^k$",
+                      "加减法中若低阶项抵消，严禁盲目等价替换！"
+                    ],
+                    [
+                      "$1^\\infty$ 型幂指函数",
+                      "直接算指数极限 $A = \\lim [u(x)-1]v(x)$，答案为 $e^A$",
+                      "注意 $\\cos x - 1 \\sim -\\frac{1}{2}x^2$，切勿丢负号"
+                    ],
+                    [
+                      "含 $x^k\\sin\\frac{1}{x}$ 或 $x+\\sin x$",
+                      "同除主部凑「无穷小 × 有界 = 0」，绝不硬套洛必达",
+                      "洛必达求导后极限不存在，不代表原极限不存在！"
+                    ],
+                    [
+                      "已知极限反求参数 $a, b$",
+                      "分子展到与分母同阶，令低阶系数全为 $0$、同阶系数等于极限值",
+                      "若用洛必达，必先写「分母 $\\to 0$ 且极限存在故分子 $\\to 0$」"
+                    ],
+                    [
+                      "四类间断点判定",
+                      "左右极限均存在：相等为可去、不等为跳跃；至少一侧不存在：无穷或振荡",
+                      "见 $e^{1/x},\\ \\arctan\\frac{1}{x},\\ \\frac{|x|}{x}$ 必须分左右极限！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math1/m1-discontinuity-types.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：函数四类典型间断点图像对比（第一类：可去、跳跃；第二类：无穷、振荡）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch2",
+          "title": "题型二：隐函数、参数方程与莱布尼茨高阶导数",
+          "sections": [
+            {
+              "id": "math1-big-ch2-sec",
+              "title": "题型二：隐函数、参数方程与莱布尼茨高阶导数",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "四类求导大题黄金模板",
+                  "text": "• 隐函数求某点一二阶导：方程两边对 $x$ 求导后**立刻代入具体点 $(x_0, y_0)$** 算出 $y'_0$；再对一阶导恒等式继续求导，代入 $(x_0, y_0, y'_0)$ 秒解 $y''_0$，绝不硬解复杂分式 $y'$！\n• 参数方程二阶导：$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{y'(t)}{x'(t)}$，$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) \\div x'(t)$（千万别漏除以 $x'(t)$！）。\n• 对数求导法：见多因式连乘除开根号或幂指函数 $u(x)^{v(x)}$，先取 $\\ln y$ 化为加减乘，求导后再把原式 $y$ 乘回右侧。\n• 莱布尼茨公式求 $n$ 阶导：多项式 $x^m$ 永远充当 $u$，展开式在 $k = m$ 处截断，仅剩 $m+1$ 项！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "求导类型",
+                      "必背核心公式",
+                      "考场失分红线"
+                    ],
+                    [
+                      "分段点可导性",
+                      "$f'_-(x_0) = f'_+(x_0)$ 且先保证连续 $f(x_0^-)=f(x_0^+)=f(x_0)$",
+                      "含 $x^\\alpha\\sin\\frac{1}{x}$ 分段点必须用导数定义求 $f'(0)$"
+                    ],
+                    [
+                      "参数方程二阶导",
+                      "$\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} = \\frac{x'(t)y''(t) - x''(t)y'(t)}{[x'(t)]^3}$",
+                      "最常见扣分：对 $y'_x$ 关于 $t$ 求导后忘了再除以 $x'(t)$！"
+                    ],
+                    [
+                      "有理分式 $n$ 阶导",
+                      "先部分分式拆成 $\\frac{A}{x-a}$，再套 $\\left(\\frac{1}{x-a}\\right)^{(n)} = \\frac{(-1)^n n!}{(x-a)^{n+1}}$",
+                      "写完公式后必代 $n=1, 2$ 核对 $(-1)^n$ 与 $n!$ 符号"
+                    ],
+                    [
+                      "莱布尼茨高阶导",
+                      "$(uv)^{(n)} = \\sum_{k=0}^n C_n^k u^{(k)} v^{(n-k)}$",
+                      "若只求 $x=0$ 处 $n$ 阶导，也可借麦克劳林展开 $x^n$ 系数 $\\times n!$ 验算"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch3",
+          "title": "题型三：微分中值定理辅助函数构造与不等式证明",
+          "sections": [
+            {
+              "id": "math1-big-ch3-sec",
+              "title": "题型三：微分中值定理辅助函数构造与不等式证明",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "中值定理「看结论选定理」决策树",
+                  "text": "1. 结论**不含导数**（如 $f(\\xi + \\frac{1}{2}) = f(\\xi)$）：闭区间连续函数零点定理 / 介值定理，移项构造差函数 $F(x)$。\n2. 结论含**单中值 $\\xi$ 与一阶导 $f'(\\xi)$**：\n   • 出现 $f'(\\xi) + p(\\xi)f(\\xi) = 0$ $\\Rightarrow$ 积分因子法构造 $F(x) = e^{\\int p(x)\\,\\mathrm{d}x}f(x)$ 套罗尔定理！\n   • 出现 $\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f'(\\xi)}{g'(\\xi)}$ $\\Rightarrow$ 柯西中值定理（务必写明 $g'(x)\\neq 0$）。\n3. 结论含**双边不等式** $m(b-a) < f(b)-f(a) < M(b-a)$ $\\Rightarrow$ 拉格朗日中值定理配 $a < \\xi < b$ 放缩。\n4. 结论含**二阶导定量下界**（如 $f''(\\xi) \\ge M$）$\\Rightarrow$ 二阶拉格朗日余项泰勒公式，选驻点或区间中点向两端展开！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "待证含 $\\xi$ 结论形态",
+                      "秒杀辅助函数 $F(x)$",
+                      "所用定理"
+                    ],
+                    [
+                      "$f'(\\xi) + k f(\\xi) = 0$",
+                      "$F(x) = e^{kx} f(x)$",
+                      "罗尔定理"
+                    ],
+                    [
+                      "$f'(\\xi)g(\\xi) + f(\\xi)g'(\\xi) = 0$",
+                      "$F(x) = f(x)g(x)$",
+                      "罗尔定理"
+                    ],
+                    [
+                      "$f'(\\xi)g(\\xi) - f(\\xi)g'(\\xi) = 0$",
+                      "$F(x) = \\frac{f(x)}{g(x)}$",
+                      "罗尔定理"
+                    ],
+                    [
+                      "$\\xi f'(\\xi) + n f(\\xi) = 0$",
+                      "$F(x) = x^n f(x)$",
+                      "罗尔定理"
+                    ],
+                    [
+                      "$\\frac{f(b)-f(a)}{b^2-a^2} = \\frac{f'(\\xi)}{2\\xi}$",
+                      "配对 $g(x) = x^2$",
+                      "柯西中值定理"
+                    ],
+                    [
+                      "$f(x) > g(x)\\ (x > a)$",
+                      "$F(x) = f(x) - g(x)$（证 $F(a)=0,\\ F'>0$）",
+                      "导数单调性"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch4",
+          "title": "题型四：极值、凹凸拐点与渐近线作图",
+          "sections": [
+            {
+              "id": "math1-big-ch4-sec",
+              "title": "题型四：极值、凹凸拐点与渐近线作图",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "函数性态五步标准流水线（满分无漏项）",
+                  "text": "• 步骤 1（定义域与对称性）：先标清所有无定义点（铅直渐近线候选点）。\n• 步骤 2（渐近线三查）：① 铅直（无定义点极限 $\\infty$）；② $x\\to +\\infty$ 查水平或斜渐近线；③ $x\\to -\\infty$ 单独再查水平或斜渐近线（遇 $\\arctan x, e^x, \\sqrt{x^2+1}$ 必须分两侧！）。\n• 步骤 3（一阶导定单调与极值）：找齐「驻点 $f'=0$」与「定义域内不可导点」，列表判号。\n• 步骤 4（二阶导定凹凸与拐点）：找齐「$f''=0$」与「不可导点」，左右变号且在定义域内才是拐点（务必写出完整坐标 $(x_0, y_0)$！）。\n• 步骤 5（最值应用题）：消元成单变量，找唯一驻点后必写 $f''(x_0) > 0$（或 $<0$）确认全局最值。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math1/m1-asymptote-inflection.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：典型函数性态分析对比——左：$y=xe^{-x}$ 的极大值、拐点与水平渐近线；右：$y=x+\\frac{1}{x}$ 的斜渐近线、铅直渐近线与极值。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch5",
+          "title": "题型五：不定积分换元、分部与有理函数拆解",
+          "sections": [
+            {
+              "id": "math1-big-ch5-sec",
+              "title": "题型五：不定积分换元、分部与有理函数拆解",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "不定积分 5 级破题顺序（从快到慢）",
+                  "text": "1. 凑微分（第一换元）：扫一眼被积式里是否藏着 $\\frac{1}{x}\\mathrm{d}x=\\mathrm{d}(\\ln x)$、$\\frac{\\mathrm{d}x}{1+x^2}=\\mathrm{d}(\\arctan x)$、$\\sec^2 x\\,\\mathrm{d}x=\\mathrm{d}(\\tan x)$。\n2. 分部积分（「反对幂指三」排 $u$）：靠前的留作 $u$ 求导，靠后的凑入 $\\mathrm{d}v$ 积分；「多项式×指数/三角」用表格法；「指数×三角」两次同向分部移项解 $I$！\n3. 根式与三角代换：$\\sqrt{a^2-x^2}\\to a\\sin t$、$\\sqrt{a^2+x^2}\\to a\\tan t$、$\\sqrt{x^2-a^2}\\to a\\sec t$；遇 $\\cos\\sqrt{x}, e^{\\sqrt{x}}$ 先令 $t=\\sqrt{x}$ 再分部！\n4. 有理函数积分：假分式先长除化真分式；分母因式分解后裂项；不可约二次分母分子配「分母导数 $\\ln$ + 常数 $\\arctan$」。\n5. 三角有理式：齐次偶次同除 $\\cos^2 x$ 凑 $\\mathrm{d}(\\tan x)$；$\\frac{1}{1\\pm\\sin x}$ 优先乘共轭；万能代换 $t=\\tan\\frac{x}{2}$ 保底兜底。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典积分结构",
+                      "一击必杀手法",
+                      "结果校验要点"
+                    ],
+                    [
+                      "$\\int e^{ax}\\cos bx\\,\\mathrm{d}x$",
+                      "两次同向分部移项解 $I$",
+                      "速验 $\\frac{e^{ax}(a\\cos bx+b\\sin bx)}{a^2+b^2}+C$"
+                    ],
+                    [
+                      "$\\int\\frac{Ax+B}{x^2+px+q}\\,\\mathrm{d}x\\ (\\Delta<0)$",
+                      "分子拆 $k(2x+p)+m$，分母配方",
+                      "必出 $\\ln(x^2+px+q)$ 与 $\\arctan$ 两项"
+                    ],
+                    [
+                      "$\\int\\frac{\\mathrm{d}x}{e^x+1}$",
+                      "裂项 $1 - \\frac{e^x}{e^x+1}$ 或同乘 $e^{-x}$",
+                      "得 $x - \\ln(e^x+1) + C$"
+                    ],
+                    [
+                      "$\\int x^k\\ln^n x\\,\\mathrm{d}x$",
+                      "幂函数凑入 $\\mathrm{d}$，分部逐次降 $\\ln x$ 次数",
+                      "所有不定积分务必补 $+C$ 且求导验算！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch6",
+          "title": "题型六：变限积分求导、对称点火与反常积分",
+          "sections": [
+            {
+              "id": "math1-big-ch6-sec",
+              "title": "题型六：变限积分求导、对称点火与反常积分",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "定积分与反常积分四大核心杀招",
+                  "text": "• 变限积分求导：$\\left(\\int_{\\psi(x)}^{\\varphi(x)} f(t)\\,\\mathrm{d}t\\right)' = f(\\varphi(x))\\varphi'(x) - f(\\psi(x))\\psi'(x)$。若被积函数含 $x$（如 $(x-t)f(t)$ 或 $f(x-t)$），**严禁直接求导**，必须先拆分提 $x$ 或换元 $u=x-t$ 把 $x$ 赶出积分号！\n• 对称区间与消 $x$ 公式：$[-a, a]$ 先砍奇函数；$[0, \\pi]$ 遇 $x f(\\sin x)$ 用 $t=\\pi-x$ 化为 $\\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,\\mathrm{d}x$；$[0, \\frac{\\pi}{2}]$ 遇 $\\sin^n x$ 直接套华莱士点火公式！\n• 内部瑕点警报：算定积分先扫一眼分母在区间内有无零点！一旦有瑕点必须拆分判敛散，绝不能硬套 N-L 公式。\n• 积分条件证明题：见到 $\\int_a^b f(x)\\,\\mathrm{d}x = 0$，立刻构造 $F(x)=\\int_a^x f(t)\\,\\mathrm{d}t$ 套罗尔定理锁开区间 $(a,b)$ 内零点！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch7",
+          "title": "题型七：定积分几何应用（面积、旋转体体积与弧长）",
+          "sections": [
+            {
+              "id": "math1-big-ch7-sec",
+              "title": "题型七：定积分几何应用（面积、旋转体体积与弧长）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "微元法几何与物理应用统一模板",
+                  "text": "• 平面面积：画草图求交点，选「不需要分段」的变量积分（对 $x$ 上减下，对 $y$ 右减左）；极坐标用 $S = \\frac{1}{2}\\int_\\alpha^\\beta r^2(\\theta)\\,\\mathrm{d}\\theta$。\n• 旋转体体积双法：绕 $x$ 轴用圆盘/垫圈法 $V_x = \\pi\\int_a^b (y_{\\text{外}}^2 - y_{\\text{内}}^2)\\,\\mathrm{d}x$；绕 $y$ 轴优先用**圆柱壳法** $V_y = 2\\pi\\int_a^b x|y_{\\text{上}}-y_{\\text{下}}|\\,\\mathrm{d}x$（免反解 $x$！）；绕 $y=c$ 半径用 $|y-c|$。\n• 平面曲线弧长：直角 $\\sqrt{1+y'^2}\\,\\mathrm{d}x$、参数 $\\sqrt{x'^2+y'^2}\\,\\mathrm{d}t$、极坐标 $\\sqrt{r^2+r'^2}\\,\\mathrm{d}\\theta$；**开根号必加绝对值**或借对称性缩区间！\n• 抽水做功与水压力：一律以水面为原点 $x=0$ **向下建轴**，深度即坐标 $x$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math1/m1-area-parabola-line.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：直角坐标平面面积微元示意图（$y=x^2$ 与 $y=x+2$，交点 $(-1,1)$、$(2,4)$，面积 $S=\\frac{9}{2}$）。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math1/m1-polar-cardioid.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-2：极坐标心形线 $r = a(1+\\cos\\theta)$——利用极轴对称在 $[0,\\pi]$ 上乘 $2$，面积 $S=\\frac{3}{2}\\pi a^2$、弧长 $L=8a$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math1/m1-solid-revolution.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-3：旋转体体积双法对比——绕 $x$ 轴用圆盘法 $V_x=\\frac{\\pi^2}{2}$，绕 $y$ 轴用圆柱壳法 $V_y=2\\pi^2$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-big-ch8",
+          "title": "题型八：一阶与二阶常系数微分方程全套解法",
+          "sections": [
+            {
+              "id": "math1-big-ch8-sec",
+              "title": "题型八：一阶与二阶常系数微分方程全套解法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "微分方程 10 秒定型与求解总表",
+                  "text": "• 一阶方程按序辨型：① 可分离变量 $\\to$ 两边直接积分；② 齐次 $y'=f(y/x) \\to$ 令 $u=y/x$；③ 一阶线性 $y'+P(x)y=Q(x) \\to$ 先化首一再套通解公式；④ 伯努利 $y'+Py=Qy^n \\to$ 令 $z=y^{1-n}$ 化线性。\n• 可降阶二阶方程：缺 $y$ 令 $p=y',\\ y''=p'_x$；缺 $x$ 令 $p=y',\\ y''=p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$。\n• 二阶常系数非齐次：先解特征方程定齐次通解 $Y$，再用共振重数 $k\\in\\{0,1,2\\}$ 设特解 $y^*$（多类自由项用叠加原理分拆），**拼出全通解 $y=Y+y^*$ 后最后一步再代初值**！\n• 积分方程转 ODE：先令 $x=a$ 抓隐含初值 $f(a)$，再两边求导化微分方程求解！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "方程类型",
+                      "核心解法 / 特解设定",
+                      "致命避坑红线"
+                    ],
+                    [
+                      "一阶线性 $y'+Py=Q$",
+                      "$y = e^{-\\int P\\mathrm{d}x}\\left(\\int Q e^{\\int P\\mathrm{d}x}\\mathrm{d}x + C\\right)$",
+                      "必先将 $y'$ 系数化为 $1$；积分因子正负号勿反！"
+                    ],
+                    [
+                      "伯努利 $y'+Py=Qy^n$",
+                      "令 $z = y^{1-n}$ 得 $z'+(1-n)Pz=(1-n)Q$",
+                      "系数 $(1-n)$ 必须同时乘 $P$ 和 $Q$，别漏平凡解 $y\\equiv 0$"
+                    ],
+                    [
+                      "右端 $P_m(x)e^{\\lambda x}$",
+                      "$y^* = x^k Q_m(x) e^{\\lambda x}$（$k$ 为 $\\lambda$ 的特征根重数）",
+                      "$Q_m(x)$ 必须设完整 $m$ 次多项式；推荐设 $y^*=u(x)e^{\\lambda x}$ 消 $e^{\\lambda x}$"
+                    ],
+                    [
+                      "右端 $e^{\\alpha x}(P_l\\cos\\beta x + P_n\\sin\\beta x)$",
+                      "$y^* = x^k e^{\\alpha x}(R_m\\cos\\beta x + S_m\\sin\\beta x)$，$m=\\max(l,n)$",
+                      "右端哪怕只有 $\\cos\\beta x$，特解也必须配齐 $\\cos$ 与 $\\sin$ 两项！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math1-formula-sheet",
+      "fileName": "高等数学（上）核心公式、等价无穷小与积分表速查.md",
+      "shortLabel": "★ 高数上核心公式、等价无穷小与积分表速查",
+      "role": "公式速查",
+      "resourceType": "sheet",
+      "note": "一页纸涵盖高数上全册 12 组等价无穷小、8 大麦克劳林展开（至 x^5）、基本与高阶求导公式、30 组高频积分与点火公式、中值构造表及微分方程速查表。",
+      "sizeKB": 18.0,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 5,
+      "sectionCount": 5,
+      "chapters": [
+        {
+          "id": "math1-sheet-ch1",
+          "title": "速查表一：12 组等价无穷小与 8 大麦克劳林展开",
+          "sections": [
+            {
+              "id": "math1-sheet-ch1-sec",
+              "title": "速查表一：12 组等价无穷小与 8 大麦克劳林展开",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "12 组必背等价无穷小（$x \\to 0$）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "阶数",
+                      "等价无穷小组（$x \\to 0$）",
+                      "高频使用提示"
+                    ],
+                    [
+                      "1 阶（基础六联）",
+                      "$\\sin x \\sim \\tan x \\sim \\arcsin x \\sim \\arctan x \\sim e^x - 1 \\sim \\ln(1+x) \\sim x$",
+                      "乘除因子直接替换；广义化 $u\\to 0$ 均成立"
+                    ],
+                    [
+                      "1 阶（幂指对）",
+                      "$a^x - 1 \\sim x\\ln a$；$(1+x)^\\alpha - 1 \\sim \\alpha x$；$\\log_a(1+x) \\sim \\frac{x}{\\ln a}$",
+                      "根式 $\\sqrt[n]{1+x}-1 \\sim \\frac{1}{n}x$"
+                    ],
+                    [
+                      "2 阶（高频三组）",
+                      "$1 - \\cos x \\sim \\frac{1}{2}x^2$；$x - \\ln(1+x) \\sim \\frac{1}{2}x^2$；$e^x - 1 - x \\sim \\frac{1}{2}x^2$",
+                      "注意 $\\cos x - 1 \\sim -\\frac{1}{2}x^2$ 带负号"
+                    ],
+                    [
+                      "3 阶（绝杀四组）",
+                      "$x - \\sin x \\sim \\frac{1}{6}x^3$；$\\arcsin x - x \\sim \\frac{1}{6}x^3$；$\\tan x - x \\sim \\frac{1}{3}x^3$；$x - \\arctan x \\sim \\frac{1}{3}x^3$",
+                      "记住口诀：「正弦反弦都是六分之一，正切反切都是三分之一」"
+                    ],
+                    [
+                      "3 阶（组合差）",
+                      "$\\tan x - \\sin x \\sim \\frac{1}{2}x^3$；$\\arcsin x - \\arctan x \\sim \\frac{1}{2}x^3$",
+                      "即 $\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "8 大常用麦克劳林展开式（精确至 $x^5$ 项）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "函数",
+                      "麦克劳林展开（$x \\to 0$）",
+                      "通项与符号规律"
+                    ],
+                    [
+                      "$e^x$",
+                      "$1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\frac{x^4}{4!} + \\frac{x^5}{5!} + o(x^5)$",
+                      "全正，分母 $n!$"
+                    ],
+                    [
+                      "$\\sin x$",
+                      "$x - \\frac{x^3}{3!} + \\frac{x^5}{5!} + o(x^5)$",
+                      "奇函数，正负交替，分母奇数阶乘"
+                    ],
+                    [
+                      "$\\cos x$",
+                      "$1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} + o(x^5)$",
+                      "偶函数，正负交替，分母偶数阶乘"
+                    ],
+                    [
+                      "$\\ln(1+x)$",
+                      "$x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\frac{x^4}{4} + \\frac{x^5}{5} + o(x^5)$",
+                      "正负交替，分母为 $n$（**无阶乘！**）"
+                    ],
+                    [
+                      "$\\frac{1}{1-x}$",
+                      "$1 + x + x^2 + x^3 + x^4 + x^5 + o(x^5)$",
+                      "等比级数全正，换 $x\\to -x$ 得 $\\frac{1}{1+x}$"
+                    ],
+                    [
+                      "$(1+x)^\\alpha$",
+                      "$1 + \\alpha x + \\frac{\\alpha(\\alpha-1)}{2!}x^2 + \\frac{\\alpha(\\alpha-1)(\\alpha-2)}{3!}x^3 + o(x^3)$",
+                      "根式展开基石（$\\alpha=\\pm\\frac{1}{2}$ 最常用）"
+                    ],
+                    [
+                      "$\\tan x$",
+                      "$x + \\frac{1}{3}x^3 + \\frac{2}{15}x^5 + o(x^5)$",
+                      "奇函数全正，记住 $\\frac{1}{3}$ 与 $\\frac{2}{15}$"
+                    ],
+                    [
+                      "$\\arctan x$",
+                      "$x - \\frac{1}{3}x^3 + \\frac{1}{5}x^5 + o(x^5)$",
+                      "由 $\\frac{1}{1+x^2}$ 逐项积分秒得（无阶乘）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-sheet-ch2",
+          "title": "速查表二：基本求导、高阶导数与曲率公式",
+          "sections": [
+            {
+              "id": "math1-sheet-ch2-sec",
+              "title": "速查表二：基本求导、高阶导数与曲率公式",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "函数类别",
+                      "一阶导数公式",
+                      "常用 $n$ 阶导数公式"
+                    ],
+                    [
+                      "幂 / 指数",
+                      "$(x^\\alpha)' = \\alpha x^{\\alpha-1}$；$(a^x)' = a^x\\ln a$",
+                      "$(e^{ax})^{(n)} = a^n e^{ax}$；$(a^x)^{(n)} = a^x(\\ln a)^n$"
+                    ],
+                    [
+                      "对数 / 分式",
+                      "$(\\ln|x|)' = \\frac{1}{x}$；$(\\log_a x)' = \\frac{1}{x\\ln a}$",
+                      "$[\\ln(ax+b)]^{(n)} = (-1)^{n-1}\\frac{a^n(n-1)!}{(ax+b)^n}$；$\\left(\\frac{1}{ax+b}\\right)^{(n)} = \\frac{(-1)^n a^n n!}{(ax+b)^{n+1}}$"
+                    ],
+                    [
+                      "正余弦",
+                      "$(\\sin x)' = \\cos x$；$(\\cos x)' = -\\sin x$",
+                      "$(\\sin ax)^{(n)} = a^n\\sin\\left(ax+\\frac{n\\pi}{2}\\right)$；$(\\cos ax)^{(n)} = a^n\\cos\\left(ax+\\frac{n\\pi}{2}\\right)$"
+                    ],
+                    [
+                      "正余切 / 割",
+                      "$(\\tan x)'=\\sec^2 x,\\ (\\cot x)'=-\\csc^2 x,\\ (\\sec x)'=\\sec x\\tan x,\\ (\\csc x)'=-\\csc x\\cot x$",
+                      "记住「带 co 的导数全带负号」！"
+                    ],
+                    [
+                      "反三角",
+                      "$(\\arcsin x)' = \\frac{1}{\\sqrt{1-x^2}}$；$(\\arctan x)' = \\frac{1}{1+x^2}$",
+                      "$(\\arccos x)' = -(\\arcsin x)'$；$(\\operatorname{arccot} x)' = -(\\arctan x)'$"
+                    ],
+                    [
+                      "曲率与曲率半径",
+                      "直角 $K = \\frac{|y''|}{(1+y'^2)^{3/2}}$；参数 $K = \\frac{|x'y'' - x''y'|}{(x'^2 + y'^2)^{3/2}}$",
+                      "曲率半径 $R = \\frac{1}{K}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-sheet-ch3",
+          "title": "速查表三：核心 30 组高频积分表与华莱士点火公式",
+          "sections": [
+            {
+              "id": "math1-sheet-ch3-sec",
+              "title": "速查表三：核心 30 组高频积分表与华莱士点火公式",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "编号",
+                      "高频不定积分公式（右侧均略 $+C$）",
+                      "核心推导 / 记法"
+                    ],
+                    [
+                      "1–4",
+                      "$\\int x^\\alpha\\mathrm{d}x=\\frac{x^{\\alpha+1}}{\\alpha+1}\\ (\\alpha\\neq -1)$；$\\int\\frac{\\mathrm{d}x}{x}=\\ln|x|$；$\\int a^x\\mathrm{d}x=\\frac{a^x}{\\ln a}$；$\\int e^x\\mathrm{d}x=e^x$",
+                      "幂指对最基础四条"
+                    ],
+                    [
+                      "5–8",
+                      "$\\int\\sin x\\mathrm{d}x=-\\cos x$；$\\int\\cos x\\mathrm{d}x=\\sin x$；$\\int\\sec^2 x\\mathrm{d}x=\\tan x$；$\\int\\csc^2 x\\mathrm{d}x=-\\cot x$",
+                      "与求导互逆，盯紧负号"
+                    ],
+                    [
+                      "9–12",
+                      "$\\int\\tan x\\mathrm{d}x=-\\ln|\\cos x|$；$\\int\\cot x\\mathrm{d}x=\\ln|\\sin x|$；$\\int\\sec x\\mathrm{d}x=\\ln|\\sec x+\\tan x|$；$\\int\\csc x\\mathrm{d}x=\\ln|\\csc x-\\cot x|$",
+                      "必背三角对数四大天王！"
+                    ],
+                    [
+                      "13–16",
+                      "$\\int\\sec x\\tan x\\mathrm{d}x=\\sec x$；$\\int\\csc x\\cot x\\mathrm{d}x=-\\csc x$；$\\int\\tan^2 x\\mathrm{d}x=\\tan x - x$；$\\int\\cot^2 x\\mathrm{d}x=-\\cot x - x$",
+                      "用 $\\tan^2 x = \\sec^2 x - 1$ 秒出"
+                    ],
+                    [
+                      "17–20",
+                      "$\\int\\frac{\\mathrm{d}x}{a^2+x^2}=\\frac{1}{a}\\arctan\\frac{x}{a}$；$\\int\\frac{\\mathrm{d}x}{x^2-a^2}=\\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right|$；$\\int\\frac{\\mathrm{d}x}{a^2-x^2}=\\frac{1}{2a}\\ln\\left|\\frac{a+x}{a-x}\\right|$；$\\int\\frac{\\mathrm{d}x}{\\sqrt{a^2-x^2}}=\\arcsin\\frac{x}{a}$",
+                      "平方和差四大天王：前三个系数带 $\\frac{1}{a}$ 或 $\\frac{1}{2a}$，最后一个无 $\\frac{1}{a}$！"
+                    ],
+                    [
+                      "21–24",
+                      "$\\int\\frac{\\mathrm{d}x}{\\sqrt{x^2\\pm a^2}}=\\ln\\left|x+\\sqrt{x^2\\pm a^2}\\right|$；$\\int\\sqrt{a^2-x^2}\\mathrm{d}x=\\frac{x}{2}\\sqrt{a^2-x^2}+\\frac{a^2}{2}\\arcsin\\frac{x}{a}$；$\\int\\sqrt{x^2\\pm a^2}\\mathrm{d}x=\\frac{x}{2}\\sqrt{x^2\\pm a^2}\\pm\\frac{a^2}{2}\\ln\\left|x+\\sqrt{x^2\\pm a^2}\\right|$",
+                      "含根号高阶必备（分子根号=半个 $x$ 乘根号 $\\pm \\frac{a^2}{2}$ 乘倒数积分）"
+                    ],
+                    [
+                      "25–28",
+                      "$\\int\\ln x\\mathrm{d}x=x\\ln x-x$；$\\int\\arctan x\\mathrm{d}x=x\\arctan x-\\frac{1}{2}\\ln(1+x^2)$；$\\int\\arcsin x\\mathrm{d}x=x\\arcsin x+\\sqrt{1-x^2}$；$\\int\\frac{\\mathrm{d}x}{e^x+1}=x-\\ln(e^x+1)$",
+                      "高频分部与裂项成品直接背"
+                    ],
+                    [
+                      "29–30",
+                      "$\\int e^{ax}\\sin bx\\mathrm{d}x=\\frac{e^{ax}(a\\sin bx-b\\cos bx)}{a^2+b^2}$；$\\int e^{ax}\\cos bx\\mathrm{d}x=\\frac{e^{ax}(a\\cos bx+b\\sin bx)}{a^2+b^2}$",
+                      "循环分部快速核对利器"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "华莱士点火公式 & 反常积分敛散分水岭",
+                  "text": "• 点火公式：$\\int_0^{\\pi/2}\\sin^n x\\,\\mathrm{d}x = \\int_0^{\\pi/2}\\cos^n x\\,\\mathrm{d}x = \\begin{cases} \\frac{n-1}{n}\\cdot\\frac{n-3}{n-2}\\cdots\\frac{1}{2}\\cdot\\frac{\\pi}{2}, & n \\text{ 为正偶数} \\\\ \\frac{n-1}{n}\\cdot\\frac{n-3}{n-2}\\cdots\\frac{2}{3}\\cdot 1, & n \\text{ 为大于 1 奇数} \\end{cases}$\n• 伽马公式：$\\int_0^{+\\infty} x^n e^{-x}\\,\\mathrm{d}x = n!$；概率积分 $\\int_0^{+\\infty} e^{-x^2}\\,\\mathrm{d}x = \\frac{\\sqrt{\\pi}}{2}$。\n• 反常积分分水岭：$\\int_a^{+\\infty}\\frac{\\mathrm{d}x}{x^p}$ 及 $\\int_a^{+\\infty}\\frac{\\mathrm{d}x}{x\\ln^p x}$ 均为 $p > 1$ 收敛、$p \\le 1$ 发散；瑕积分 $\\int_a^b\\frac{\\mathrm{d}x}{(x-a)^p}$ 为 $p < 1$ 收敛、$p \\ge 1$ 发散！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-sheet-ch4",
+          "title": "速查表四：几何应用与中值定理构造速查",
+          "sections": [
+            {
+              "id": "math1-sheet-ch4-sec",
+              "title": "速查表四：几何应用与中值定理构造速查",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "几何应用项目",
+                      "标准积分公式",
+                      "必背经典曲线结果"
+                    ],
+                    [
+                      "直角 / 极坐标面积",
+                      "$S = \\int_a^b |f(x)-g(x)|\\mathrm{d}x$；$S = \\frac{1}{2}\\int_\\alpha^\\beta r^2(\\theta)\\mathrm{d}\\theta$",
+                      "心形线 $r=a(1+\\cos\\theta)$ 面积 $\\frac{3}{2}\\pi a^2$；摆线一拱 $3\\pi a^2$"
+                    ],
+                    [
+                      "旋转体体积",
+                      "绕 $x$ 轴 $V_x=\\pi\\int_a^b y^2\\mathrm{d}x$；绕 $y$ 轴柱壳法 $V_y=2\\pi\\int_a^b x|y|\\mathrm{d}x$",
+                      "椭圆绕 $x$ 轴 $\\frac{4}{3}\\pi ab^2$；$y=\\sin x\\,[0,\\pi]$ 绕 $x$ 轴 $\\frac{\\pi^2}{2}$、绕 $y$ 轴 $2\\pi^2$"
+                    ],
+                    [
+                      "平面曲线弧长",
+                      "直角 $\\int\\sqrt{1+y'^2}\\mathrm{d}x$；参数 $\\int\\sqrt{x'^2+y'^2}\\mathrm{d}t$；极坐标 $\\int\\sqrt{r^2+r'^2}\\mathrm{d}\\theta$",
+                      "星形线全长 $6a$；心形线全长 $8a$；摆线一拱 $8a$"
+                    ],
+                    [
+                      "旋转体侧面积",
+                      "$S_{\\text{侧}} = 2\\pi\\int_a^b |y(x)|\\sqrt{1+y'^2(x)}\\,\\mathrm{d}x$",
+                      "微元即「圆周长 $2\\pi|y| \\times$ 弧微元 $\\mathrm{d}s$」"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math1-sheet-ch5",
+          "title": "速查表五：常微分方程通解与特解设定总表",
+          "sections": [
+            {
+              "id": "math1-sheet-ch5-sec",
+              "title": "速查表五：常微分方程通解与特解设定总表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "微分方程类型",
+                      "通解 / 降阶公式",
+                      "说明与注意事项"
+                    ],
+                    [
+                      "可分离变量 $f(y)\\mathrm{d}y = g(x)\\mathrm{d}x$",
+                      "$\\int f(y)\\mathrm{d}y = \\int g(x)\\mathrm{d}x + C$",
+                      "别漏检验被除掉的常数解（如 $y=0$）"
+                    ],
+                    [
+                      "齐次方程 $y' = \\varphi(y/x)$",
+                      "令 $u = y/x \\Rightarrow x u' + u = \\varphi(u)$",
+                      "分离为 $\\frac{\\mathrm{d}u}{\\varphi(u)-u} = \\frac{\\mathrm{d}x}{x}$"
+                    ],
+                    [
+                      "一阶线性 $y'+P(x)y=Q(x)$",
+                      "$y = e^{-\\int P\\mathrm{d}x}\\left(\\int Q e^{\\int P\\mathrm{d}x}\\mathrm{d}x + C\\right)$",
+                      "积分 $\\int P\\mathrm{d}x$ 不加常数 $C$"
+                    ],
+                    [
+                      "伯努利 $y'+P(x)y=Q(x)y^n$",
+                      "令 $z = y^{1-n}$ 化为 $z'+(1-n)Pz=(1-n)Q$",
+                      "先化线性解 $z$，最后回代 $y^{1-n}=z$"
+                    ],
+                    [
+                      "可降阶二阶方程",
+                      "缺 $y$：$p=y',\\ y''=p'_x$；缺 $x$：$p=y',\\ y''=p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$",
+                      "两次积分产生两个任意常数 $C_1, C_2$"
+                    ],
+                    [
+                      "二阶常系数齐次 $y''+py'+qy=0$",
+                      "特征根 $r_1\\neq r_2$: $C_1e^{r_1x}+C_2e^{r_2x}$；重根 $r$: $(C_1+C_2x)e^{rx}$；复根 $\\alpha\\pm\\beta i$: $e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+                      "特征方程 $r^2+pr+q=0$"
+                    ],
+                    [
+                      "二阶常系数非齐次特解 $y^*$",
+                      "对 $P_m(x)e^{\\lambda x}$ 设 $x^k Q_m(x)e^{\\lambda x}$；对 $e^{\\alpha x}(P_l\\cos\\beta x+P_n\\sin\\beta x)$ 设 $x^k e^{\\alpha x}(R_m\\cos\\beta x+S_m\\sin\\beta x)$",
+                      "$k$ 为 $\\lambda$（或 $\\alpha\\pm\\beta i$）在特征方程中的重数"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

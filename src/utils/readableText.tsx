@@ -100,13 +100,24 @@ export function stripMarkdownForSnippet(text: string): string {
   // Humanize common LaTeX tokens if present (use (?![A-Za-z]) so subscripted tokens like \mu_0, \oint_S, \varepsilon_r match!)
   if (s.includes('\\') || s.includes('^') || s.includes('_')) {
     s = s
-      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+      .replace(/\\\{/g, '\uE001')
+      .replace(/\\\}/g, '\uE002')
+      .replace(/\\begin\{cases\}[\s\S]*?\\end\{cases\}/g, '分段函数')
+      .replace(/\\begin\{[a-zA-Z*]+\}|\\end\{[a-zA-Z*]+\}/g, ' ')
+      .replace(/\\(?:displaystyle|textstyle|scriptstyle|limits|nolimits)(?![A-Za-z])/g, '')
+      .replace(/\\(?:left|right|big|Big|bigg|Bigg)(?![A-Za-z])/g, '')
+      .replace(/\\(?:text|mathrm|mathbf|mathbb|mathcal|boldsymbol|vec|hat|tilde|bar)\{([^{}]+)\}/g, '$1')
       .replace(/\\overline\{([^{}]+)\}/g, "$1'")
-      .replace(/\\vec\{([^{}]+)\}/g, '$1')
-      .replace(/\\text\{([^{}]+)\}/g, '$1')
-      .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
-      .replace(/\\mathbf\{([^{}]+)\}/g, '$1')
-      .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+      .replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, '$1次根号($2)')
+      .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)');
+    // Convert simple ^{...} / _{...} first so nested \frac{1}{1+e^{1/x}} unwraps cleanly
+    for (let pass = 0; pass < 2; pass++) {
+      s = s
+        .replace(/\^\{([^{}]+)\}/g, '^($1)')
+        .replace(/_\{([^{}]+)\}/g, '_$1')
+        .replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)');
+    }
+    s = s
       .replace(/\\lfloor\s*/g, '⌊')
       .replace(/\\rfloor\s*/g, '⌋')
       .replace(/\\lceil\s*/g, '⌈')
@@ -114,19 +125,34 @@ export function stripMarkdownForSnippet(text: string): string {
       .replace(/\\times(?![A-Za-z])/g, '×')
       .replace(/\\cdot(?![A-Za-z])/g, '·')
       .replace(/\\pm(?![A-Za-z])/g, '±')
+      .replace(/\\mp(?![A-Za-z])/g, '∓')
       .replace(/\\leq?(?![A-Za-z])/g, '≤')
       .replace(/\\geq?(?![A-Za-z])/g, '≥')
       .replace(/\\neq?(?![A-Za-z])/g, '≠')
       .replace(/\\approx(?![A-Za-z])/g, '≈')
+      .replace(/\\equiv(?![A-Za-z])/g, '≡')
+      .replace(/\\sim(?![A-Za-z])/g, '~')
       .replace(/\\infty(?![A-Za-z])/g, '∞')
       .replace(/\\(?:rightarrow|to)(?![A-Za-z])/g, '→')
       .replace(/\\Rightarrow(?![A-Za-z])/g, '⇒')
+      .replace(/\\Leftrightarrow(?![A-Za-z])/g, '⇔')
+      .replace(/\\forall(?![A-Za-z])/g, '∀')
+      .replace(/\\exists(?![A-Za-z])/g, '∃')
+      .replace(/\\in(?![A-Za-z])/g, '∈')
+      .replace(/\\mid(?![A-Za-z])/g, '|')
+      .replace(/\\parallel(?![A-Za-z])/g, '∥')
+      .replace(/\\perp(?![A-Za-z])/g, '⊥')
       .replace(/\\partial(?![A-Za-z])/g, '∂')
       .replace(/\\nabla(?![A-Za-z])/g, '∇')
       .replace(/\\oint(?![A-Za-z])/g, '∮')
+      .replace(/\\iiint(?![A-Za-z])/g, '∭')
       .replace(/\\iint(?![A-Za-z])/g, '∬')
       .replace(/\\int(?![A-Za-z])/g, '∫')
       .replace(/\\sum(?![A-Za-z])/g, 'Σ')
+      .replace(/\\prod(?![A-Za-z])/g, '∏')
+      .replace(/\\Sigma(?![A-Za-z])/g, 'Σ')
+      .replace(/\\Gamma(?![A-Za-z])/g, 'Γ')
+      .replace(/\\Pi(?![A-Za-z])/g, 'Π')
       .replace(/\\pi(?![A-Za-z])/g, 'π')
       .replace(/\\omega(?![A-Za-z])/g, 'ω')
       .replace(/\\Omega(?![A-Za-z])/g, 'Ω')
@@ -143,13 +169,23 @@ export function stripMarkdownForSnippet(text: string): string {
       .replace(/\\rho(?![A-Za-z])/g, 'ρ')
       .replace(/\\sigma(?![A-Za-z])/g, 'σ')
       .replace(/\\tau(?![A-Za-z])/g, 'τ')
+      .replace(/\\xi(?![A-Za-z])/g, 'ξ')
+      .replace(/\\eta(?![A-Za-z])/g, 'η')
       .replace(/\\(?:varepsilon|epsilon)(?![A-Za-z])/g, 'ε')
       .replace(/\^\\circ/g, '°')
       .replace(/\\circ(?![A-Za-z])/g, '°')
-      .replace(/\\(log|ln|sin|cos|tan)(?![A-Za-z])/g, '$1')
-      .replace(/\\(?:left|right)(?![A-Za-z])/g, '')
-      .replace(/\\[,;:!]/g, ' ')
-      .replace(/[{}]/g, '');
+      .replace(/\\(?:cdots|ldots|dots)(?![A-Za-z])/g, '…')
+      .replace(/\\(?:quad|qquad)(?![A-Za-z])/g, ' ')
+      .replace(
+        /\\(lim|max|min|sup|inf|log|ln|lg|exp|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|sinh|cosh|tanh)(?![A-Za-z])/g,
+        '$1'
+      )
+      .replace(/\\[,;:!\s]/g, ' ')
+      // Final safety net: strip any remaining unknown backslash command markers
+      .replace(/\\([A-Za-z]+)/g, '$1')
+      .replace(/[{}]/g, '')
+      .replace(/\uE001/g, '{')
+      .replace(/\uE002/g, '}');
   }
   return s.replace(/\s+/g, ' ').trim();
 }
@@ -189,14 +225,6 @@ export function renderInlineRichText(
         }
         if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
           const expr = tok.slice(1, -1);
-          // Avoid converting literal prices like "$100" when paired accidentally across prose
-          if (/^\d[\d,.]*$/.test(expr.trim())) {
-            return (
-              <React.Fragment key={i}>
-                {renderHighlightedLeaf(tok, matcher, `p${i}`)}
-              </React.Fragment>
-            );
-          }
           return (
             <span
               key={`im-${i}`}

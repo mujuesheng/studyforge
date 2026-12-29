@@ -475,8 +475,8 @@ function getSeBigTopic(q: ExamQuestion): SeBigTopicName {
 type AllGroupMode = 'chapter' | 'paper' | 'source';
 
 function getDefaultAllGroupMode(courseId: string): AllGroupMode {
-  if (courseId === 'phys1') return 'paper';
-  if (courseId === 'ds' || courseId === 'dl' || courseId === 'phys2') return 'chapter';
+  if (courseId === 'phys1' || courseId === 'math2') return 'paper';
+  if (courseId === 'ds' || courseId === 'dl' || courseId === 'phys2' || courseId === 'math1') return 'chapter';
   return 'source';
 }
 

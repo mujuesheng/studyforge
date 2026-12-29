@@ -517,6 +517,355 @@
           ]
         }
       ]
+    },
+    {
+      "id": "math1",
+      "name": "高等数学（上）",
+      "shortName": "高数上",
+      "guideFile": "/data/course-math1.json",
+      "quizFile": "/data/quizzes-math1.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-math1.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "泰勒展开 / 洛必达 / 中值定理 / 分部积分 / 微分方程",
+      "defaultGuideCount": 2,
+      "questionCount": 138,
+      "bigTopicCategories": [
+        {
+          "label": "1. 极限计算、泰勒展开与连续性证明",
+          "questionIds": [
+            "math1-ch01-big-01",
+            "math1-ch01-big-02",
+            "math1-ch01-big-03",
+            "math1-ch01-big-04",
+            "math1-ch01-big-05"
+          ],
+          "keywords": [
+            "极限",
+            "泰勒",
+            "幂指",
+            "单调有界",
+            "零点定理"
+          ]
+        },
+        {
+          "label": "2. 隐函数、参数方程与莱布尼茨高阶导数",
+          "questionIds": [
+            "math1-ch02-big-01",
+            "math1-ch02-big-02",
+            "math1-ch02-big-03",
+            "math1-ch02-big-04",
+            "math1-ch02-big-05"
+          ],
+          "keywords": [
+            "隐函数",
+            "参数方程",
+            "对数求导",
+            "莱布尼茨",
+            "高阶导数"
+          ]
+        },
+        {
+          "label": "3. 微分中值定理证明与不等式构造",
+          "questionIds": [
+            "math1-ch03-big-01",
+            "math1-ch03-big-02",
+            "math1-ch03-big-03",
+            "math1-ch03-big-04",
+            "math1-ch03-big-05"
+          ],
+          "keywords": [
+            "罗尔",
+            "拉格朗日",
+            "柯西",
+            "中值定理",
+            "不等式"
+          ]
+        },
+        {
+          "label": "4. 单调极值、凹凸拐点与渐近线综合",
+          "questionIds": [
+            "math1-ch03-big-06",
+            "math1-ch03-big-07",
+            "math1-ch03-big-08",
+            "math1-ch03-big-09",
+            "math1-ch03-big-10"
+          ],
+          "keywords": [
+            "极值",
+            "拐点",
+            "凹凸",
+            "渐近线",
+            "最值应用"
+          ]
+        },
+        {
+          "label": "5. 不定积分换元、分部与有理函数拆解",
+          "questionIds": [
+            "math1-ch04-big-01",
+            "math1-ch04-big-02",
+            "math1-ch04-big-03",
+            "math1-ch04-big-04",
+            "math1-ch04-big-05"
+          ],
+          "keywords": [
+            "不定积分",
+            "分部积分",
+            "有理函数",
+            "三角代换",
+            "万能代换"
+          ]
+        },
+        {
+          "label": "6. 变限积分求导、对称点火与反常积分",
+          "questionIds": [
+            "math1-ch05-big-01",
+            "math1-ch05-big-02",
+            "math1-ch05-big-03",
+            "math1-ch05-big-04",
+            "math1-ch05-big-05"
+          ],
+          "keywords": [
+            "变限积分",
+            "点火公式",
+            "区间再现",
+            "反常积分",
+            "瑕积分"
+          ]
+        },
+        {
+          "label": "7. 定积分几何与物理应用（面积、旋转体与弧长）",
+          "questionIds": [
+            "math1-ch06-big-01",
+            "math1-ch06-big-02",
+            "math1-ch06-big-03",
+            "math1-ch06-big-04",
+            "math1-ch06-big-05"
+          ],
+          "keywords": [
+            "平面图形面积",
+            "心形线",
+            "旋转体",
+            "弧长",
+            "抽水做功"
+          ]
+        },
+        {
+          "label": "8. 一阶与二阶常系数微分方程综合求解",
+          "questionIds": [
+            "math1-ch07-big-01",
+            "math1-ch07-big-02",
+            "math1-ch07-big-03",
+            "math1-ch07-big-04",
+            "math1-ch07-big-05"
+          ],
+          "keywords": [
+            "微分方程",
+            "一阶线性",
+            "伯努利",
+            "常系数",
+            "积分方程"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math2",
+      "name": "高等数学（下）",
+      "shortName": "高数下",
+      "guideFile": "/data/course-math2.json",
+      "quizFile": "/data/quizzes-math2.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-math2.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "格林公式 / 高斯公式 / 极坐标 / 幂级数 / 微分方程",
+      "defaultGuideCount": 2,
+      "questionCount": 157,
+      "bigTopicCategories": [
+        {
+          "label": "1. 空间平面直线与切平面法线",
+          "questionIds": [
+            "math2-p1-q13",
+            "math2-p2-q13",
+            "math2-p3-q13",
+            "math2-p4-q13",
+            "math2-p5-q13",
+            "math2-p6-q13",
+            "math2-p7-q13",
+            "math2-p8-q13"
+          ],
+          "keywords": [
+            "切平面",
+            "法线",
+            "切线",
+            "法平面",
+            "平面方程",
+            "截距",
+            "交点"
+          ]
+        },
+        {
+          "label": "2. 多元隐函数与复合函数求导",
+          "questionIds": [
+            "math2-p1-q15",
+            "math2-p2-q14",
+            "math2-p4-q17",
+            "math2-p5-q16",
+            "math2-p6-q16"
+          ],
+          "keywords": [
+            "隐函数",
+            "复合函数",
+            "全微分",
+            "拉普拉斯",
+            "偏微分方程"
+          ]
+        },
+        {
+          "label": "3. 多元极值、闭区域最值与拉格朗日",
+          "questionIds": [
+            "math2-p3-q14",
+            "math2-p4-q16",
+            "math2-p6-q14",
+            "math2-p8-q17"
+          ],
+          "keywords": [
+            "极值",
+            "最值",
+            "拉格朗日",
+            "闭区域",
+            "驻点"
+          ]
+        },
+        {
+          "label": "4. 二重积分换序、极坐标与几何物理应用",
+          "questionIds": [
+            "math2-p1-q14",
+            "math2-p3-q20",
+            "math2-p4-q15",
+            "math2-p5-q15",
+            "math2-p6-q15",
+            "math2-p7-q14",
+            "math2-p8-q15"
+          ],
+          "keywords": [
+            "二重积分",
+            "交换积分次序",
+            "形心",
+            "转动惯量",
+            "极坐标",
+            "封闭立体体积"
+          ]
+        },
+        {
+          "label": "5. 三重积分柱面与球面坐标",
+          "questionIds": [
+            "math2-p1-q16",
+            "math2-p5-q20",
+            "math2-p8-q16",
+            "math2-comp-big01"
+          ],
+          "keywords": [
+            "三重积分",
+            "球面坐标",
+            "柱面坐标",
+            "偏心球",
+            "质心",
+            "圆锥"
+          ]
+        },
+        {
+          "label": "6. 曲线积分、格林挖洞法与斯托克斯公式",
+          "questionIds": [
+            "math2-p1-q17",
+            "math2-p2-q20",
+            "math2-p3-q15",
+            "math2-p5-q17",
+            "math2-p5-q19",
+            "math2-p6-q17",
+            "math2-p7-q20"
+          ],
+          "keywords": [
+            "曲线积分",
+            "格林公式",
+            "挖洞",
+            "路径无关",
+            "斯托克斯",
+            "做功"
+          ]
+        },
+        {
+          "label": "7. 曲面积分与高斯公式补面法",
+          "questionIds": [
+            "math2-p2-q15",
+            "math2-p2-q18",
+            "math2-p3-q18",
+            "math2-p4-q18",
+            "math2-p5-q18",
+            "math2-p6-q20",
+            "math2-p7-q18"
+          ],
+          "keywords": [
+            "曲面积分",
+            "高斯公式",
+            "补面",
+            "补底面",
+            "补顶面",
+            "通量"
+          ]
+        },
+        {
+          "label": "8. 常数项级数审敛证明与幂级数求和",
+          "questionIds": [
+            "math2-p1-q18",
+            "math2-p1-q19",
+            "math2-p2-q16",
+            "math2-p2-q17",
+            "math2-p2-q19",
+            "math2-p3-q16",
+            "math2-p3-q19",
+            "math2-p4-q19",
+            "math2-p5-q14",
+            "math2-p6-q18",
+            "math2-p6-q19",
+            "math2-p7-q15",
+            "math2-p7-q17",
+            "math2-p7-q19",
+            "math2-p8-q18"
+          ],
+          "keywords": [
+            "幂级数",
+            "收敛域",
+            "和函数",
+            "审敛",
+            "条件收敛",
+            "级数证明",
+            "数项级数"
+          ]
+        },
+        {
+          "label": "9. 微分方程求解、建模与傅里叶级数",
+          "questionIds": [
+            "math2-p1-q20",
+            "math2-p3-q17",
+            "math2-p4-q14",
+            "math2-p4-q20",
+            "math2-p7-q16",
+            "math2-p8-q14",
+            "math2-p8-q20",
+            "math2-comp-big02"
+          ],
+          "keywords": [
+            "微分方程",
+            "一阶线性",
+            "二阶常系数",
+            "特解",
+            "傅里叶级数",
+            "Logistic",
+            "阻力"
+          ]
+        }
+      ]
     }
   ]
 }

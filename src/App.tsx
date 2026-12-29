@@ -642,7 +642,7 @@ export function App() {
                       key={c.id}
                       type="button"
                       onClick={() => handleSwitchCourse(c.id)}
-                      className={`px-2 sm:px-3 py-1 rounded-md text-[11.5px] sm:text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`px-2 sm:px-2.5 py-1 rounded-md text-[11.5px] sm:text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
                         active
                           ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
                           : 'text-stone-500 hover:text-stone-900'

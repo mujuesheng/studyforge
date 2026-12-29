@@ -1,0 +1,719 @@
+{
+  "courseId": "math2",
+  "courseName": "高等数学（下）",
+  "docs": [
+    {
+      "id": "math2-big-guide",
+      "fileName": "高等数学（下）九大压轴计算题型破题套路.md",
+      "shortLabel": "★ 九大压轴计算题型破题套路",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "直击高数下期末九大必考计算与证明大题：空间几何、多元隐复合求导、多元极值与拉格朗日、二重积分换序与极坐标、三重积分柱球坐标、格林挖洞法、高斯补面法、级数审敛求和及微分方程与傅里叶级数。",
+      "sizeKB": 26.5,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 9,
+      "sectionCount": 9,
+      "chapters": [
+        {
+          "id": "math2-big-ch1",
+          "title": "题型一：空间平面直线与位置关系",
+          "sections": [
+            {
+              "id": "math2-big-ch1-sec",
+              "title": "题型一：空间平面直线与位置关系",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场识别信号与破题 3 步铁律",
+                  "text": "题干出现「过直线且垂直已知平面」「曲面切平面平行/垂直已知平面或直线」「空间曲线切线与法平面」「点到切平面距离」即命中本题型。\n• 步骤 1（定向量：点积判垂直，叉积找公垂）：两已知向量 $\\vec{u}, \\vec{v}$ 的公垂方向一律用叉积 $\\vec{n} = \\vec{u}\\times\\vec{v}$ 一步求出；一般式直线/曲线先由两曲面法向量叉乘得方向/切向量。\n• 步骤 2（切点未知先设参数 $t$）：求曲面 $F(x,y,z)=0$ 上平行于 $\\vec{n}_0=(A,B,C)$ 的切平面时，令 $\\frac{F_x}{A}=\\frac{F_y}{B}=\\frac{F_z}{C}=t$，用 $t$ 表示 $(x_0,y_0,z_0)$ 代回曲面方程解出 $t$（常有对称两解！）。\n• 步骤 3（写方程并验算夹角/距离）：切平面用点法式 $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$；切线/法线用对称式；线面夹角用正弦 $\\sin\\theta = \\frac{|\\vec{s}\\cdot\\vec{n}|}{|\\vec{s}||\\vec{n}|}$，线线/面面夹角用余弦！"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频几何子题型速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "子题型",
+                      "核心公式 / 向量构造",
+                      "高频失分红线"
+                    ],
+                    [
+                      "过直线 $L$ 且垂直平面 $\\Pi$",
+                      "法向量 $\\vec{n} = \\vec{s}_L \\times \\vec{n}_\\Pi$，再过 $L$ 上一点 $M_0$",
+                      "先确认 $M_0$ 确实在 $L$ 上，叉乘时注意中间分量带负号"
+                    ],
+                    [
+                      "曲面 $F(x,y,z)=0$ 切平面与法线",
+                      "法向量 $\\vec{n} = (F_x, F_y, F_z)|_{P_0}$",
+                      "显式曲面 $z=f(x,y)$ 化为 $F=f(x,y)-z=0$，法向量 $(f_x, f_y, -1)$"
+                    ],
+                    [
+                      "交线曲面 $F=0, G=0$ 切线与法平面",
+                      "切向量 $\\vec{\\tau} = \\nabla F(P_0) \\times \\nabla G(P_0)$",
+                      "先把切点坐标代入梯度算出具体数值再做叉积，切忌带符号硬叉"
+                    ],
+                    [
+                      "点 $P(x_0,y_0,z_0)$ 到平面距离",
+                      "$d = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$",
+                      "平面方程须化为右侧为 $0$ 的一般式再代常数项 $D$"
+                    ],
+                    [
+                      "截距相等平面方程",
+                      "设 $\\frac{x}{a}+\\frac{y}{a}+\\frac{z}{a}=1$ 即 $x+y+z=a$",
+                      "若过原点还可能存在截距全为 $0$ 的情况，但不过原点时 $x+y+z=a$ 唯一"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch2",
+          "title": "题型二：多元隐函数与复合函数求导",
+          "sections": [
+            {
+              "id": "math2-big-ch2-sec",
+              "title": "题型二：多元隐函数与复合函数求导",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "多元求导 3 大标准流水线（绝不漏链式项）",
+                  "text": "• 流水线 1（隐函数求偏导与全微分）：构造 $F(x,y,z)=0$，直接套 $\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z},\\ \\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}$；若只求某特定点 $(x_0,y_0)$ 处的全微分 $\\mathrm{d}z|_{(x_0,y_0)}$，先代入求 $z_0$，再对方程两边直接求微分并代数值，比先求通式快 3 倍！\n• 流水线 2（抽象复合函数二阶偏导）：画变量树状图，统一用下标 $f_1', f_2', f_{11}'', f_{12}''$ 区分对第 1、第 2 变量的偏导；求二阶偏导时，每个 $f_i'$ 仍是原中间变量的复合函数，必须再次套链式法则与乘积求导法则！\n• 流水线 3（二阶偏微分方程反求 $f(u)$）：如 $z=f(e^y\\sin x)$ 或 $u=f(\\sqrt{x^2+y^2+z^2})$ 满足拉普拉斯方程 $\\Delta u = 0$，依次算 $z_{xx}, z_{yy}$ 代入后，含 $x,y$ 的三角或坐标项必能消去，化为关于 $u$ 的常微分方程再积分定 $f(u)$！"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频求导与可微判定要点"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "考点",
+                      "核心公式与判定",
+                      "易错坑点"
+                    ],
+                    [
+                      "连续、可偏导与可微关系",
+                      "偏导连续 $\\Rightarrow$ 可微 $\\Rightarrow$ 连续且偏导存在",
+                      "偏导存在推不出连续（反例 $\\frac{xy}{x^2+y^2}$）；连续也推不出偏导存在（反例 $\\sqrt{x^2+y^2}$）"
+                    ],
+                    [
+                      "可微定义速判",
+                      "$\\lim_{\\rho\\to 0}\\frac{f(x,y)-f(0,0)-Ax-By}{\\sqrt{x^2+y^2}}=0 \\Rightarrow \\mathrm{d}z|_{(0,0)}=A\\mathrm{d}x+B\\mathrm{d}y$",
+                      "分母必须是 $\\sqrt{x^2+y^2}$ 而非 $x^2+y^2$"
+                    ],
+                    [
+                      "方向导数与梯度",
+                      "$\\frac{\\partial f}{\\partial l} = \\nabla f\\cdot\\vec{e}_l$；最大方向导数为 $|\\nabla f|$",
+                      "方向向量 $\\vec{l}$ 必须先单位化 $\\vec{e}_l = \\frac{\\vec{l}}{|\\vec{l}|}$！"
+                    ],
+                    [
+                      "球对称拉普拉斯方程",
+                      "$u=f(r)\\ (r=\\sqrt{x^2+y^2+z^2}) \\Rightarrow \\Delta u = f''(r)+\\frac{2}{r}f'(r)$",
+                      "二维极对称 $r=\\sqrt{x^2+y^2}$ 时系数为 $\\frac{1}{r}$ 而非 $\\frac{2}{r}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch3",
+          "title": "题型三：多元极值与拉格朗日乘数法",
+          "sections": [
+            {
+              "id": "math2-big-ch3-sec",
+              "title": "题型三：多元极值与拉格朗日乘数法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "无条件极值、闭区域最值与条件极值 3 步通杀",
+                  "text": "• 无条件极值（$AC-B^2$ 判别法）：① 解驻点方程组 $f_x=0, f_y=0$（切勿漏根！）；② 算二阶偏导 $A=f_{xx}, B=f_{xy}, C=f_{yy}$；③ 判 $\\Delta = AC - B^2$：$\\Delta>0$ 时有极值（$A<0$ 极大，$A>0$ 极小），$\\Delta<0$ 非极值，$\\Delta=0$ 需用定义另判。\n• 有界闭区域最值：必须「内部 + 边界」两手抓！① 找内部全部驻点算函数值；② 在边界上优先用代入消元（如由 $\\frac{x^2}{9}+\\frac{y^2}{4}=1$ 消去 $y^2$ 化为一元函数并注意 $x\\in[-3,3]$ 端点！）或拉格朗日乘数法求边界极值点；③ 将所有候选点函数值统一比大小。\n• 条件极值与几何应用（拉格朗日乘数法）：构造 $L(x,y,\\lambda)=f(x,y)+\\lambda\\varphi(x,y)$，联立 $L_x=0, L_y=0, L_\\lambda=0$；对几何实际问题（如斜边固定求周长最大、体积固定求表面积最小），在定义域内若有唯一驻点，直接判定为最值点！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "极值类型",
+                      "关键步骤",
+                      "秒杀技巧 / 避坑红线"
+                    ],
+                    [
+                      "含指数因子 $e^{x+y}$ 或 $e^{-(x^2+y^2)/2}$ 的极值",
+                      "提取公因子 $e^{(\\cdot)}>0$，仅对括号内多项式求根",
+                      "算 $AC-B^2$ 时指数平方后幂次加倍，切勿漏乘 $2$"
+                    ],
+                    [
+                      "线性目标 + 圆约束 $\\max(ax+by+c)$ on $x^2+y^2=R^2$",
+                      "柯西不等式 $|ax+by|\\le \\sqrt{a^2+b^2}\\,R$",
+                      "填空选择题直接 3 秒出答案 $\\pm R\\sqrt{a^2+b^2}+c$"
+                    ],
+                    [
+                      "椭圆闭区域 $z=x^2+3y^2-2x$ 最值",
+                      "边界代入 $y^2=4(1-x^2/9)$ 化为一元二次函数求 $[-3,3]$ 最值",
+                      "代入消元后务必检查自变量取值范围的闭区间端点！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch4",
+          "title": "题型四：二重积分换序、对称性与极坐标",
+          "sections": [
+            {
+              "id": "math2-big-ch4-sec",
+              "title": "题型四：二重积分换序、对称性与极坐标",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "二重积分 4 大高频破题武器",
+                  "text": "• 武器 1（换序破局）：见到 $\\frac{\\sin y}{y}, e^{y^2}, \\frac{e^x}{x}$ 等原函数非初等函数的累次积分，立即画草图把 $X$-型区域改写为 $Y$-型区域（或反之），先积另一变量必消去麻烦分母或凑出微分！\n• 武器 2（奇偶与轮换对称）：关于 $x/y$ 轴对称遇奇函数直接归零；关于 $y=x$ 对称则 $\\iint_D f(x,y)\\,\\mathrm{d}\\sigma = \\iint_D f(y,x)\\,\\mathrm{d}\\sigma$，专杀 $\\iint_D \\frac{af(x)+bf(y)}{f(x)+f(y)}\\,\\mathrm{d}\\sigma = \\frac{a+b}{2}S_D$！\n• 武器 3（形心公式秒杀线性项）：对圆域 $(x-a)^2+(y-b)^2\\le R^2$，直接用 $\\iint_D x\\,\\mathrm{d}\\sigma = \\bar{x}S_D = a\\cdot\\pi R^2$，一步秒算！\n• 武器 4（极坐标定限）：域为圆、扇形或被积函数含 $x^2+y^2$ 时换极坐标 $\\mathrm{d}x\\mathrm{d}y = r\\,\\mathrm{d}r\\mathrm{d}\\theta$，偏心圆 $x^2+y^2\\le 2ax$ 化为 $0\\le r\\le 2a\\cos\\theta,\\ -\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2}$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-swap-order.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：二重积分换序典例（$\\int_0^1\\mathrm{d}x\\int_x^{\\sqrt{x}}\\frac{\\sin y}{y}\\,\\mathrm{d}y$）——横穿改写为 $Y$-型区域后，先对 $x$ 积分产生因子 $(y-y^2)$ 完美消去分母 $y$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-diamond-domain.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-2：菱形区域 $D:|x|+|y|\\le 1$ 既关于坐标轴对称又关于 $y=x$ 轮换对称，面积 $S_D=2$，是期末选择/填空与格林公式挖洞题的高频常客。"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-polar-eccentric.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-3：左为偏心圆 $x^2+y^2\\le -2x$ 极坐标定限（$\\theta\\in[\\frac{\\pi}{2},\\frac{3\\pi}{2}], r\\le -2\\cos\\theta$）；右为偏心圆 $x^2+y^2\\le x+y+1$ 用形心 $(\\frac{1}{2},\\frac{1}{2})$ 秒算 $\\iint_D x\\,\\mathrm{d}\\sigma$。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch5",
+          "title": "题型五：三重积分柱面与球面坐标",
+          "sections": [
+            {
+              "id": "math2-big-ch5-sec",
+              "title": "题型五：三重积分柱面与球面坐标",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "坐标系选型 3 秒决策树",
+                  "text": "• 选直角坐标（先一后二/先二后一）：积分域由平面围成（如四面体）或需写出直角累次积分；穿线法先定 $z$ 上下界，再把交线投影到 $xOy$ 面定 $x,y$。\n• 选柱面坐标（$\\mathrm{d}V = \\rho\\,\\mathrm{d}\\rho\\mathrm{d}\\theta\\mathrm{d}z$）：边界出现旋转抛物面 $z=x^2+y^2$、圆柱面 $x^2+y^2=R^2$ 或被积函数含 $x^2+y^2$。\n• 选球面坐标（$\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$）：边界出现球面 $x^2+y^2+z^2=R^2$（或偏心球 $x^2+y^2+z^2=2Rz \\Leftrightarrow r=2R\\cos\\varphi$）、圆锥面 $z=\\sqrt{k(x^2+y^2)}$（$\\tan\\varphi=\\frac{1}{\\sqrt{k}}$ 为常数！）或被积函数含 $\\sqrt{x^2+y^2+z^2}$。\n• 必用空间轮换对称：球域 $x^2+y^2+z^2\\le R^2$ 上所有交叉项 $xy, yz, zx$ 积分为 $0$，且 $\\iiint x^2\\,\\mathrm{d}V = \\iiint y^2\\,\\mathrm{d}V = \\iiint z^2\\,\\mathrm{d}V = \\frac{1}{3}\\iiint r^2\\,\\mathrm{d}V$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-3d-paraboloid-cone.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：左为球面 $x^2+y^2+z^2\\le 1$ 与圆锥 $z=\\sqrt{3(x^2+y^2)}$ 围成的球锥体（球面坐标 $0\\le\\varphi\\le\\frac{\\pi}{6}$）；右为旋转抛物面 $z=x^2+y^2$ 与 $z=1$ 围成的立体（柱面坐标与穿线法经典模型）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "常见立体模型",
+                      "最优坐标系",
+                      "定限模板与必背结论"
+                    ],
+                    [
+                      "球面 $x^2+y^2+z^2\\le R^2$",
+                      "球面坐标 + 轮换对称",
+                      "$0\\le\\theta\\le 2\\pi,\\ 0\\le\\varphi\\le\\pi,\\ 0\\le r\\le R$；体积 $\\frac{4}{3}\\pi R^3$"
+                    ],
+                    [
+                      "圆锥 $z=\\sqrt{k(x^2+y^2)}$ 与单位球",
+                      "球面坐标",
+                      "$\\cot\\varphi = \\sqrt{k}$（$k=1\\Rightarrow\\frac{\\pi}{4}$，$k=3\\Rightarrow\\frac{\\pi}{6}$），$0\\le r\\le 1$"
+                    ],
+                    [
+                      "偏心球 $x^2+y^2+z^2\\le 2Rz$",
+                      "球面坐标",
+                      "$0\\le\\theta\\le 2\\pi,\\ 0\\le\\varphi\\le\\frac{\\pi}{2},\\ 0\\le r\\le 2R\\cos\\varphi$"
+                    ],
+                    [
+                      "抛物面 $z=x^2+y^2$ 与 $z=h$",
+                      "柱面坐标",
+                      "$0\\le\\theta\\le 2\\pi,\\ 0\\le\\rho\\le\\sqrt{h},\\ \\rho^2\\le z\\le h$；均匀质心 $\\bar{z}=\\frac{2}{3}h$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch6",
+          "title": "题型六：两类曲线积分与格林公式补线法",
+          "sections": [
+            {
+              "id": "math2-big-ch6-sec",
+              "title": "题型六：两类曲线积分与格林公式补线法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "曲线积分破题 4 连招（先判类型，再看奇点！）",
+                  "text": "• 连招 1（第一类曲线积分 $\\int_L f\\,\\mathrm{d}s$）：无方向性！先把曲线方程直接代入被积函数（如圆周上 $x^2+y^2=R^2$），再用对称性消奇项/轮换对称；无法化简则参数化 $\\mathrm{d}s = \\sqrt{x'^2+y'^2}\\,\\mathrm{d}t$。\n• 连招 2（第二类闭曲线无奇点）：直接套格林公式 $\\oint_{L^+} P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y = \\iint_D \\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y$；若 $L$ 为**顺时针**，结果务必加负号！\n• 连招 3（第二类闭曲线含奇点——挖洞法）：分母含 $x^2+y^2$ 或 $x^2+2y^2$ 且验证 $\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}$ 时，先检查奇点 $(0,0)$ 是否在 $L$ 内部！若在内部，作逆时针小圆 $L_\\varepsilon^+$（或小椭圆 $x^2+2y^2=\\varepsilon^2$）把积分等价转移到 $L_\\varepsilon^+$ 上再参数化秒算！\n• 连招 4（非闭合路径无关与空间环路）：平面非闭合曲线先查 $\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}$，相等就走折线或找原函数 $U(B)-U(A)$；空间闭曲线（如平面截球或坐标面三角形）果断用斯托克斯公式转成面积积分！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-green-hole.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：格林公式「挖洞法」标准流程——奇点 $(0,0)$ 位于闭曲线 $L:(x-1)^2+y^2=2$ 内部，挖去顺时针小圆 $L_\\varepsilon^-$ 后，复连通域内满足 $\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}$，立即等价转化为沿小圆逆时针的极坐标积分！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch7",
+          "title": "题型七：两类曲面积分与高斯公式补面法",
+          "sections": [
+            {
+              "id": "math2-big-ch7-sec",
+              "title": "题型七：两类曲面积分与高斯公式补面法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "曲面积分「补面法」5 步满分模板",
+                  "text": "• 步骤 1（辨类别）：第一类 $\\iint_\\Sigma f\\,\\mathrm{d}S$ 无方向性，先代入曲面方程 + 轮换对称（球面上 $\\iint x^2\\,\\mathrm{d}S = \\frac{1}{3}R^2\\cdot 4\\pi R^2$），再投影 $\\mathrm{d}S = \\sqrt{1+z_x^2+z_y^2}\\,\\mathrm{d}x\\mathrm{d}y$；第二类 $\\iint_\\Sigma P\\,\\mathrm{d}y\\mathrm{d}z+Q\\,\\mathrm{d}z\\mathrm{d}x+R\\,\\mathrm{d}x\\mathrm{d}y$ 有方向性，优先考虑高斯公式！\n• 步骤 2（验封闭与补面）：曲面不封闭时（如上半球面、开口抛物面），补一块平面圆盘 $\\Sigma_1$（如 $z=0$ 或 $z=h$）使其封闭，**方向必须与原曲面 $\\Sigma$ 拼成统一的外侧（或统一的内侧）**。\n• 步骤 3（算散度套高斯）：$\\iint_{\\Sigma+\\Sigma_1} = \\pm\\iiint_\\Omega \\left(\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\\right)\\mathrm{d}V$（外侧取正，内侧取负！）。\n• 步骤 4（扣除补面积分）：在水平补面 $z=c$ 上 $\\mathrm{d}z=0$，故 $\\mathrm{d}y\\mathrm{d}z=\\mathrm{d}z\\mathrm{d}x=0$，只剩 $\\iint_{\\Sigma_1} R(x,y,c)\\,\\mathrm{d}x\\mathrm{d}y$，上侧取 $+\\mathrm{d}x\\mathrm{d}y$、下侧取 $-\\mathrm{d}x\\mathrm{d}y$！\n• 步骤 5（相减得答案）：$I = \\iint_{\\Sigma+\\Sigma_1} - \\iint_{\\Sigma_1}$，切勿把减号和补面法向负号抵消算错！"
+                },
+                {
+                  "type": "img",
+                  "src": "/quiz-images/math2/math2-gauss-cap.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：高斯公式「补面法」经典模型——开口抛物面 $\\Sigma: z=1-x^2-y^2\\ (z\\ge 0)$ 取上侧（外侧），补底面 $\\Sigma_1: z=0\\ (x^2+y^2\\le 1)$ 必须取**下侧**，再从三重积分中减去 $\\iint_{\\Sigma_1}$。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "常见曲面定向陷阱",
+                      "法向量方向",
+                      "符号处理"
+                    ],
+                    [
+                      "闭球面内侧",
+                      "指向球心（内侧）",
+                      "高斯公式整体前加负号：$-\\iiint_\\Omega \\mathrm{div}\\,\\vec{F}\\,\\mathrm{d}V$"
+                    ],
+                    [
+                      "抛物面 $z=x^2+y^2$ 法向量与 $+z$ 轴成锐角",
+                      "向上（即封闭体的**内侧**！）",
+                      "补顶面 $z=1$ 取**下侧**凑成统一内侧，高斯公式前加负号"
+                    ],
+                    [
+                      "圆锥面 $z=\\sqrt{x^2+y^2}$ 外侧（直接投影法）",
+                      "$(2x,2y,-2z)$（法向向下外倾）",
+                      "向 $xOy$ 投影时 $\\mathrm{d}x\\mathrm{d}y$ 前带负号，或用合一公式 $\\vec{F}\\cdot\\vec{n}_e\\,\\mathrm{d}S$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch8",
+          "title": "题型八：常数项级数审敛与幂级数收敛域求和",
+          "sections": [
+            {
+              "id": "math2-big-ch8-sec",
+              "title": "题型八：常数项级数审敛与幂级数收敛域求和",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "级数审敛与幂级数求和 4 步得分铁律",
+                  "text": "• 常数项级数审敛顺序：① 先看必要条件 $\\lim u_n = 0$（不为 0 直接发散）；② 含 $n!, a^n, n^n$ 用比值/根值法；③ 含等价无穷小（如 $e^{1/n}-1-\\frac{1}{n} \\sim \\frac{1}{2n^2}$）用极限形式比较判别法对标 $p$-级数；④ 交错级数 $\\sum (-1)^n u_n$ 先用莱布尼茨判原级数，再加绝对值判绝对/条件收敛！\n• 幂级数收敛域（绝不漏端点！）：用比值法 $\\rho = \\lim\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1$（缺项幂级数如 $x^{2n}$ 直接连同 $x$ 一起算比值！）定出开区间，**然后必须分别把两个端点代入原级数单独判敛**。\n• 幂级数求和与展开：记住「分子含 $n$ 先积分后求导，分母含 $n$ 先求导后积分」，把系数里的 $n$ 消掉后立刻化为几何级数 $\\frac{1}{1-q}$ 或 $e^x$！若求和后含 $\\frac{1}{x}$，务必单独写出 $x=0$ 处的分段定义值。\n• 数项级数求和与级数证明：数项级数（如 $\\sum \\frac{(-1)^n(n^2-n+1)}{2^n}$）先构造对应幂级数 $S(x)$ 求出和函数，再代入特值 $x=-\\frac{1}{2}$；级数证明题高频套路为不等式放缩（$\\sqrt{u_n v_n}\\le \\frac{1}{2}(u_n+v_n)$）、裂项部分和极限与单调有界准则。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "题型",
+                      "关键操作",
+                      "高频失分红线"
+                    ],
+                    [
+                      "求幂级数收敛域",
+                      "比值定开区间 + 代入左右端点分别检验",
+                      "题目问「收敛域」必须带端点讨论；问「收敛区间」不含端点"
+                    ],
+                    [
+                      "阿贝尔定理与缺项/复合幂级数",
+                      "条件收敛点必为端点 $\\Rightarrow R = |x_0 - a|$；$\\sum a_n(x^2+2x)^n$ 直接令 $-3<x^2+2x\\le 3$",
+                      "若 $\\sum a_n$ 发散而 $\\sum (-1)^{n-1}a_n$ 收敛，对 $\\sum a_n 2^n x^{2n}$ 端点 $2x^2=1$ 恒取正号故两端均发散"
+                    ],
+                    [
+                      "先导后积 / 先积后导求和",
+                      "提取公共 $x^k$ 使幂次与系数 $n$ 对齐再逐项微积分",
+                      "每次积分务必检查下限 $x=0$ 处的初值 $S(0)$；分母出现 $x$ 时分段补充 $x=0$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-big-ch9",
+          "title": "题型九：微分方程通解特解与傅里叶级数",
+          "sections": [
+            {
+              "id": "math2-big-ch9-sec",
+              "title": "题型九：微分方程通解特解与傅里叶级数",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "微分方程与傅里叶级数必拿分套路",
+                  "text": "• 一阶线性微分方程 $y'+P(x)y=Q(x)$：直接套公式 $y = e^{-\\int P(x)\\mathrm{d}x}\\left(\\int Q(x)e^{\\int P(x)\\mathrm{d}x}\\mathrm{d}x + C\\right)$，算完用 5 秒求导代回原方程验算正负号！\n• 二阶常系数非齐次 $y''+py'+qy = f(x)$：① 解特征方程 $r^2+pr+q=0$ 得齐次通解 $Y$；② 看自由项形式设特解 $y^* = x^k Q_m(x)e^{\\lambda x}$（$k$ 为 $\\lambda$ 作为特征根的重数：$0,1,2$）；若右端为多项式加三角函数之和，用叠加原理拆成两块分别设特解！\n• 几何/积分方程/物理建模转 ODE：见到旋转体体积方程或含二重积分的函数方程 $f(t)=e^{4\\pi t^2}+\\iint_{x^2+y^2\\le 4t^2} f(\\frac{1}{2}\\sqrt{x^2+y^2})\\,\\mathrm{d}x\\mathrm{d}y$，先极坐标化为变上限一维积分，再两边对 $t$ 求导得一阶 ODE，同时令 $t=0$（或 $t=1$）自动提取初始条件！\n• 傅里叶级数收敛值秒杀（狄利克雷定理）：不求系数直接求 $S(x_0)$ 时，① 先用周期性 $T=2l$ 把 $x_0$ 平移回主周期 $[-l,l]$；② 按奇延拓（正弦级数）或偶延拓（余弦级数）折算到 $[0,l]$；③ 连续点取 $f(x_0)$，间断点取左右极限均值 $\\frac{f(x_0^-)+f(x_0^+)}{2}$！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "方程 / 级数类型",
+                      "核心公式",
+                      "致命易错提醒"
+                    ],
+                    [
+                      "可降阶二阶方程",
+                      "缺 $y$ 令 $y'=p(x)$；缺 $x$ 令 $y'=p(y),\\ y''=p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$",
+                      "如 $yy''+(y')^2=0$ 可一眼凑全导数 $(yy')'=0$"
+                    ],
+                    [
+                      "特征方程复根 $r=\\alpha\\pm\\beta i$",
+                      "$Y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$",
+                      "高阶如 $y'''-2y''+5y'=0$ 别漏实根 $r=0$ 对应的常数项 $C_1$"
+                    ],
+                    [
+                      "全微分方程判别",
+                      "$M\\,\\mathrm{d}x+N\\,\\mathrm{d}y=0$ 充要条件 $\\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}$",
+                      "与平面第二类曲线积分路径无关条件完全同构"
+                    ],
+                    [
+                      "傅里叶系数与奇偶性",
+                      "偶函数展开为余弦级数（$b_n=0$），奇函数展开为正弦级数（$a_n=0$）",
+                      "正弦级数在端点 $x=0, \\pm l$ 处恒收敛于 $0$；余弦级数常数项为 $\\frac{a_0}{2}$ 别漏除以 $2$！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math2-formula-sheet",
+      "fileName": "高等数学（下）核心公式与级数展开速查表.md",
+      "shortLabel": "★ 高数下核心公式与级数展开速查表",
+      "role": "考前速查",
+      "resourceType": "guide",
+      "note": "零废话纯干货速查表：涵盖第7章至第12章全部核心公式、柱面与球面坐标雅可比、格林/高斯/斯托克斯三大定理、八大麦克劳林展开式、狄利克雷收敛定理及二阶常系数微分方程特解速查。",
+      "sizeKB": 18.2,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 4,
+      "sectionCount": 4,
+      "chapters": [
+        {
+          "id": "math2-sheet-ch1",
+          "title": "速查表一：第7章 微分方程与第8章 空间解析几何核心公式",
+          "sections": [
+            {
+              "id": "math2-sheet-ch1-sec",
+              "title": "速查表一：第7章 微分方程与第8章 空间解析几何核心公式",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "知识模块",
+                      "标准公式",
+                      "备注 / 速记口诀"
+                    ],
+                    [
+                      "一阶线性微分方程",
+                      "$y'+P(x)y=Q(x) \\Rightarrow y=e^{-\\int P\\,\\mathrm{d}x}\\left(\\int Q e^{\\int P\\,\\mathrm{d}x}\\,\\mathrm{d}x + C\\right)$",
+                      "先化标准型使 $y'$ 系数为 $1$，紧盯 $P(x)$ 符号"
+                    ],
+                    [
+                      "二阶常系数齐次通解",
+                      "两不等实根：$C_1e^{r_1 x}+C_2e^{r_2 x}$；重根：$(C_1+C_2x)e^{rx}$；复根 $\\alpha\\pm\\beta i$：$e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+                      "由特征方程 $r^2+pr+q=0$ 直接写出"
+                    ],
+                    [
+                      "二阶非齐次特解设法",
+                      "$f(x)=P_m(x)e^{\\lambda x} \\Rightarrow y^*=x^k Q_m(x)e^{\\lambda x}$；$f(x)=e^{\\lambda x}[P_l\\cos\\omega x+P_n\\sin\\omega x] \\Rightarrow y^*=x^k e^{\\lambda x}[R_m^{(1)}\\cos\\omega x+R_m^{(2)}\\sin\\omega x]$",
+                      "$k$ 为 $\\lambda$（或 $\\lambda\\pm i\\omega$）作为特征根的重数（$0,1,2$）"
+                    ],
+                    [
+                      "向量点积与叉积",
+                      "$\\vec{a}\\cdot\\vec{b}=|\\vec{a}||\\vec{b}|\\cos\\theta$；$|\\vec{a}\\times\\vec{b}|=|\\vec{a}||\\vec{b}|\\sin\\theta$；$\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$",
+                      "$\\vec{a}\\perp\\vec{b}\\Leftrightarrow\\vec{a}\\cdot\\vec{b}=0$；叉积求公垂向量与三角形面积"
+                    ],
+                    [
+                      "平面、直线与夹角距离",
+                      "线线 $\\cos\\theta=\\frac{|\\vec{s}_1\\cdot\\vec{s}_2|}{|\\vec{s}_1||\\vec{s}_2|}$；线面 $\\sin\\theta=\\frac{|\\vec{s}\\cdot\\vec{n}|}{|\\vec{s}||\\vec{n}|}$；点到面 $d=\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$",
+                      "记死：线面夹角用 $\\sin$，其余全用 $\\cos$"
+                    ],
+                    [
+                      "曲面切平面与空间曲线切线",
+                      "曲面法向 $\\vec{n}=(F_x,F_y,F_z)$；参数曲线切向 $\\vec{\\tau}=(x',y',z')$；交线切向 $\\vec{\\tau}=\\nabla F\\times\\nabla G$",
+                      "旋转曲面：曲线 $f(y,z)=0, x=0$ 绕 $z$ 轴旋转把 $y$ 换为 $\\pm\\sqrt{x^2+y^2}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-sheet-ch2",
+          "title": "速查表二：第9章 多元函数微分学与第10章 重积分雅可比总表",
+          "sections": [
+            {
+              "id": "math2-sheet-ch2-sec",
+              "title": "速查表二：第9章 多元函数微分学与第10章 重积分雅可比总表",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "知识模块",
+                      "核心公式",
+                      "高频考点与陷阱"
+                    ],
+                    [
+                      "全微分与隐函数求导",
+                      "$\\mathrm{d}z = z_x\\,\\mathrm{d}x + z_y\\,\\mathrm{d}y$；$F(x,y,z)=0 \\Rightarrow z_x=-\\frac{F_x}{F_z},\\ z_y=-\\frac{F_y}{F_z}$",
+                      "负号绝不能丢；某点全微分优先直接微分代点"
+                    ],
+                    [
+                      "方向导数与梯度",
+                      "$\\nabla f = (f_x, f_y, f_z)$；$\\frac{\\partial f}{\\partial l} = \\nabla f\\cdot\\vec{e}_l$；$\\max\\frac{\\partial f}{\\partial l} = |\\nabla f|$",
+                      "沿方向向量 $\\vec{l}$ 求方向导数必先除以 $|\\vec{l}|$ 单位化"
+                    ],
+                    [
+                      "二元极值充分条件",
+                      "驻点处 $A=f_{xx}, B=f_{xy}, C=f_{yy}$：$AC-B^2>0$ 且 $A<0$ 极大，$A>0$ 极小；$AC-B^2<0$ 非极值",
+                      "拉格朗日乘数法：$L=f+\\lambda\\varphi$，解 $L_x=L_y=L_\\lambda=0$"
+                    ],
+                    [
+                      "极坐标变换（二重积分）",
+                      "$x=r\\cos\\theta,\\ y=r\\sin\\theta,\\ \\mathrm{d}x\\mathrm{d}y = r\\,\\mathrm{d}r\\mathrm{d}\\theta$",
+                      "雅可比行列式为 $r$，千万别漏乘 $r$"
+                    ],
+                    [
+                      "柱面坐标变换（三重积分）",
+                      "$x=\\rho\\cos\\theta,\\ y=\\rho\\sin\\theta,\\ z=z,\\ \\mathrm{d}V = \\rho\\,\\mathrm{d}\\rho\\mathrm{d}\\theta\\mathrm{d}z$",
+                      "最适配旋转抛物面、圆柱面与圆锥面"
+                    ],
+                    [
+                      "球面坐标变换（三重积分）",
+                      "$x=r\\sin\\varphi\\cos\\theta,\\ y=r\\sin\\varphi\\sin\\theta,\\ z=r\\cos\\varphi,\\ \\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$",
+                      "$\\varphi\\in[0,\\pi]$ 为与 $+z$ 轴夹角；雅可比为 $r^2\\sin\\varphi$"
+                    ],
+                    [
+                      "形心与转动惯量",
+                      "$\\bar{x}=\\frac{\\iint_D x\\rho\\,\\mathrm{d}\\sigma}{M},\\ \\bar{z}=\\frac{\\iiint_\\Omega z\\mu\\,\\mathrm{d}V}{M}$；$I_l = \\iint_D d^2(x,y)\\rho\\,\\mathrm{d}\\sigma$",
+                      "均匀薄板密度常数 $k$ 在形心分子分母直接约去"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-sheet-ch3",
+          "title": "速查表三：第11章 曲线曲面积分与三大矢量定理（格林/高斯/斯托克斯）",
+          "sections": [
+            {
+              "id": "math2-sheet-ch3-sec",
+              "title": "速查表三：第11章 曲线曲面积分与三大矢量定理（格林/高斯/斯托克斯）",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "积分与定理",
+                      "标准公式",
+                      "定向规则与使用前提"
+                    ],
+                    [
+                      "第一类曲线积分",
+                      "$\\int_L f(x,y)\\,\\mathrm{d}s = \\int_\\alpha^\\beta f(x(t),y(t))\\sqrt{x'^2+y'^2}\\,\\mathrm{d}t$",
+                      "无方向性，下限必小于上限；可先代入曲线方程"
+                    ],
+                    [
+                      "第一类曲面积分",
+                      "$\\iint_\\Sigma f(x,y,z)\\,\\mathrm{d}S = \\iint_{D_{xy}} f(x,y,z(x,y))\\sqrt{1+z_x^2+z_y^2}\\,\\mathrm{d}x\\mathrm{d}y$",
+                      "无方向性；圆锥 $z=\\sqrt{k(x^2+y^2)}$ 对应面积微元系数 $\\sqrt{1+k}$"
+                    ],
+                    [
+                      "格林公式（Green）",
+                      "$\\oint_{L^+} P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y = \\iint_D \\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y$",
+                      "正向：人沿边界走，区域 $D$ 始终在左侧（外逆内顺）；遇奇点挖洞"
+                    ],
+                    [
+                      "路径无关充要条件",
+                      "单连通域内 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y} \\Leftrightarrow \\oint_L P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y = 0 \\Leftrightarrow P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y=\\mathrm{d}U$",
+                      "求值可改走坐标折线或直接找原函数 $U(B)-U(A)$"
+                    ],
+                    [
+                      "高斯公式（Gauss）",
+                      "$\\oiint_{\\Sigma_{\\text{外}}} P\\,\\mathrm{d}y\\mathrm{d}z+Q\\,\\mathrm{d}z\\mathrm{d}x+R\\,\\mathrm{d}x\\mathrm{d}y = \\iiint_\\Omega \\left(\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\\right)\\mathrm{d}V$",
+                      "闭曲面外侧取正、内侧取负；不封闭先补面再减去补面积分"
+                    ],
+                    [
+                      "斯托克斯公式（Stokes）",
+                      "$\\oint_\\Gamma P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y+R\\,\\mathrm{d}z = \\iint_\\Sigma \\begin{vmatrix} \\cos\\alpha & \\cos\\beta & \\cos\\gamma \\\\ \\frac{\\partial}{\\partial x} & \\frac{\\partial}{\\partial y} & \\frac{\\partial}{\\partial z} \\\\ P & Q & R \\end{vmatrix}\\mathrm{d}S$",
+                      "右手定则定 $\\Gamma$ 与 $\\Sigma$ 法向配合；$\\vec{F}=(y,z,x)$ 的旋度恒为 $(-1,-1,-1)$"
+                    ],
+                    [
+                      "散度与旋度",
+                      "$\\mathrm{div}\\,\\vec{F} = \\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}$；$\\mathrm{rot}\\,\\vec{F} = \\left(\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z},\\ \\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x},\\ \\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)$",
+                      "散度是标量（通量密度），旋度是向量（环量面密度）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math2-sheet-ch4",
+          "title": "速查表四：第12章 级数审敛、八大麦克劳林展开与傅里叶级数总表",
+          "sections": [
+            {
+              "id": "math2-sheet-ch4-sec",
+              "title": "速查表四：第12章 级数审敛、八大麦克劳林展开与傅里叶级数总表",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "八大必背麦克劳林展开式（期末展开与求和核心底库）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "函数 $f(x)$",
+                      "麦克劳林级数展开式",
+                      "收敛域"
+                    ],
+                    [
+                      "$e^x$",
+                      "$\\sum_{n=0}^{\\infty}\\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\cdots$",
+                      "$(-\\infty, +\\infty)$"
+                    ],
+                    [
+                      "$\\sin x$",
+                      "$\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n+1)!}x^{2n+1} = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots$",
+                      "$(-\\infty, +\\infty)$"
+                    ],
+                    [
+                      "$\\cos x$",
+                      "$\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n)!}x^{2n} = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$",
+                      "$(-\\infty, +\\infty)$"
+                    ],
+                    [
+                      "$\\frac{1}{1-x}$",
+                      "$\\sum_{n=0}^{\\infty} x^n = 1 + x + x^2 + \\cdots$",
+                      "$(-1, 1)$"
+                    ],
+                    [
+                      "$\\frac{1}{1+x}$",
+                      "$\\sum_{n=0}^{\\infty} (-1)^n x^n = 1 - x + x^2 - \\cdots$",
+                      "$(-1, 1)$"
+                    ],
+                    [
+                      "$\\ln(1+x)$",
+                      "$\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n}x^n = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots$",
+                      "$(-1, 1]$"
+                    ],
+                    [
+                      "$\\arctan x$",
+                      "$\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{2n+1}x^{2n+1} = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots$",
+                      "$[-1, 1]$"
+                    ],
+                    [
+                      "$(1+x)^\\alpha$",
+                      "$1 + \\alpha x + \\frac{\\alpha(\\alpha-1)}{2!}x^2 + \\cdots + \\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}x^n + \\cdots$",
+                      "$(-1, 1)$（端点依 $\\alpha$ 定）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "级数审敛与傅里叶级数狄利克雷定理速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "定理 / 判别法",
+                      "标准表述与公式",
+                      "考场实战提示"
+                    ],
+                    [
+                      "$p$-级数与几何级数",
+                      "$\\sum \\frac{1}{n^p}$ 当 $p>1$ 收敛、$p\\le 1$ 发散；$\\sum q^n$ 当 $|q|<1$ 收敛于 $\\frac{1}{1-q}$",
+                      "审敛比较的黄金标尺；$\\sum\\frac{1}{n\\ln^p n}$ 同样 $p>1$ 收敛"
+                    ],
+                    [
+                      "比值与根值判别法",
+                      "$\\rho = \\lim\\frac{u_{n+1}}{u_n}$ 或 $\\lim\\sqrt[n]{u_n}$：$\\rho<1$ 收敛，$\\rho>1$ 发散，$\\rho=1$ 失效",
+                      "$\\rho=1$ 时必须换比较法或莱布尼茨法"
+                    ],
+                    [
+                      "莱布尼茨交错判别法",
+                      "$\\sum (-1)^{n-1}u_n$ 满足 $u_n\\ge u_{n+1}\\ge 0$ 且 $\\lim u_n = 0 \\Rightarrow$ 收敛",
+                      "先判收敛，再判 $\\sum u_n$ 区分绝对收敛与条件收敛"
+                    ],
+                    [
+                      "周期 $2l$ 傅里叶级数",
+                      "$S(x)=\\frac{a_0}{2}+\\sum_{n=1}^\\infty\\left(a_n\\cos\\frac{n\\pi x}{l}+b_n\\sin\\frac{n\\pi x}{l}\\right)$，$a_n=\\frac{1}{l}\\int_{-l}^l f(x)\\cos\\frac{n\\pi x}{l}\\,\\mathrm{d}x$",
+                      "半区间 $[0,l]$ 正弦展开做奇延拓（$a_n=0$），余弦展开做偶延拓（$b_n=0$）"
+                    ],
+                    [
+                      "狄利克雷收敛定理",
+                      "连续点 $S(x_0)=f(x_0)$；第一类间断点 $S(x_0)=\\frac{f(x_0^-)+f(x_0^+)}{2}$；端点 $S(\\pm l)=\\frac{f(-l^+)+f(l^-)}{2}$",
+                      "遇到求 $S(-\\frac{5}{2})$ 类题直接先加周期 $2l$ 归回 $[-l,l]$ 再用奇偶性！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "高频经典数项级数求和速记（由傅里叶与麦克劳林导出）",
+                  "text": "• $\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{2n+1} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\cdots = \\frac{\\pi}{4}$（由 $\\arctan 1$ 导出）；\n• $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n} = 1 - \\frac{1}{2} + \\frac{1}{3} - \\cdots = \\ln 2$（由 $\\ln(1+1)$ 导出）；\n• $\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$， $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^2} = \\frac{\\pi^2}{12}$， $\\sum_{n=1}^{\\infty}\\frac{1}{(2n-1)^2} = \\frac{\\pi^2}{8}$（由 $x^2$ 与 $|x|$ 傅里叶级数导出）。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
