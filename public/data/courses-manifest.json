@@ -206,8 +206,8 @@
       "videoFile": "/data/videos-dl.json",
       "drawStudio": "none",
       "searchPlaceholder": "卡诺图 / 触发器 / MUX / 计数器 / 状态机",
-      "defaultGuideCount": 2,
-      "questionCount": 115,
+      "defaultGuideCount": 3,
+      "questionCount": 125,
       "bigTopicCategories": [
         {
           "label": "数制补码与卡诺图化简",
@@ -258,14 +258,36 @@
           ]
         },
         {
-          "label": "Verilog画图与代码设计",
+          "label": "★ Verilog画图与代码设计",
+          "questionIds": [
+            "dl-2019-big-01",
+            "dl-2019-big-02",
+            "dl-2019-big-05",
+            "dl-2019-big-06",
+            "dl-2019-big-07",
+            "dl-2019-big-08",
+            "dl-big-ch6-01",
+            "dl-verilog-code-01",
+            "dl-verilog-code-02",
+            "dl-verilog-code-03",
+            "dl-verilog-code-04",
+            "dl-verilog-code-05",
+            "dl-verilog-code-06",
+            "dl-verilog-code-07",
+            "dl-verilog-code-08",
+            "dl-verilog-code-09",
+            "dl-verilog-code-10"
+          ],
           "keywords": [
             "Verilog",
             "非阻塞",
             "阻塞",
             "移位寄存器",
             "状态机",
-            "FSM"
+            "FSM",
+            "FIFO",
+            "分频器",
+            "单端口 RAM"
           ]
         }
       ]

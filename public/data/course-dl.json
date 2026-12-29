@@ -3,6 +3,901 @@
   "courseName": "数字逻辑",
   "docs": [
     {
+      "id": "dl-verilog-special",
+      "fileName": "数字逻辑·Verilog代码专项（全套必考模板与踩分规范）.md",
+      "shortLabel": "★ Verilog 代码专项",
+      "role": "期末 45 分代码大题全套标准可默写 Verilog 模板与语法避坑",
+      "resourceType": "精讲宝典",
+      "note": "完整覆盖组合逻辑、触发器/锁存器、移位寄存器、计数器/分频器、RAM/ROM/同步FIFO、三段式Moore/Mealy状态机与结构化例化、看代码画电路图及Testbench全套可默写标准Verilog代码，逐项修补手写笔记常见综合漏洞。",
+      "sizeKB": 71.8,
+      "modifiedDate": "2026-12-29",
+      "chapterCount": 8,
+      "sectionCount": 24,
+      "chapters": [
+        {
+          "id": "dl-v-ch-1",
+          "title": "第1章 Verilog 必考语法与 45 分踩分铁律",
+          "sections": [
+            {
+              "id": "dl-v-sec-1-1",
+              "title": "1.1 期末 45 分代码大题考情与模块四大部分",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "期末 45 分代码题 + 10 分画图题 = 半壁江山，标准模板一字不差稳拿满分",
+                  "text": "• 期末代码大题通常由 4 道手写模块组成（15+15+10+5 = 45 分），高频固定考点集中在：**触发器/锁存器、移位寄存器、带置数/使能/进位的计数器、RAM/FIFO 存储器、常用组合器件、三段式有限状态机（FSM）**。\n• 另有 10 分「看 Verilog 代码画综合电路图」（重点考阻塞赋值 `=` 与非阻塞赋值 `<=`、条件分支转多路选择器/锁存器）以及 3～5 分客观填空（模块结构、存储器数组声明、时间尺度指令）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "高频填空必背：Verilog HDL 模块的四大组成部分"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "组成部分",
+                      "语法位置与关键词",
+                      "考场踩分要点"
+                    ],
+                    [
+                      "1. 模块声明",
+                      "`module 模块名 (...); ... endmodule`",
+                      "模块名不能以数字开头、不能含中文或空格；`endmodule` 后**不加分号**。"
+                    ],
+                    [
+                      "2. 端口定义",
+                      "`input` / `output` / `inout`",
+                      "推荐 ANSI-C 风格直接在括号内声明方向、类型与位宽；端口列表最后一项**不能有逗号**。"
+                    ],
+                    [
+                      "3. 信号类型声明",
+                      "`wire` / `reg` / `parameter` / `localparam` / `integer`",
+                      "内部连线、状态寄存器、常量参数、循环变量与存储器数组在此声明。"
+                    ],
+                    [
+                      "4. 功能描述",
+                      "`assign` / `always` / 子模块例化",
+                      "连续赋值描述组合逻辑；`always` 过程块描述组合或时序逻辑；子模块例化实现结构化设计。"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "**标准可默写模块骨架**（端口方向、位宽、复位、结束符一应俱全）：\n```verilog\nmodule demo_template #(\n    parameter WIDTH = 4          // 参数声明（可在例化时重定义）\n)(\n    input  wire             clk,    // 时钟\n    input  wire             rst_n,  // 低电平有效复位\n    input  wire [WIDTH-1:0] din,    // 输入总线\n    output reg  [WIDTH-1:0] dout    // 在 always 中赋值必须声明为 reg\n);\n    // 内部信号声明\n    wire [WIDTH-1:0] next_val;\n\n    // 功能描述：连续赋值（组合逻辑）\n    assign next_val = din + 1'b1;\n\n    // 功能描述：过程赋值（时序逻辑）\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            dout <= {WIDTH{1'b0}};\n        else\n            dout <= next_val;\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-1-2",
+              "title": "1.2 数据类型、位宽常量与易混运算符全辨析",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "数据类型 / 声明",
+                      "语法示例",
+                      "核心规则与易错点"
+                    ],
+                    [
+                      "`wire`（连线型）",
+                      "`wire [3:0] sum;`",
+                      "物理连线，**无记忆功能**；用于 `assign` 左侧、门级/模块输出端口连接；**绝不能**在 `always` 块左侧被赋值！"
+                    ],
+                    [
+                      "`reg`（寄存器型）",
+                      "`reg [3:0] cnt;`",
+                      "仅表示在 `always`/`initial` 块左侧可被赋值的变量！**不一定综合成硬件触发器**：在 `always @(posedge clk)` 中综合成触发器，在完整分支的 `always @(*)` 中综合成纯组合逻辑连线。"
+                    ],
+                    [
+                      "存储器数组",
+                      "`reg [7:0] my_mem [0:255];`",
+                      "【填空原题】定义 256 个 8 位存储单元：`[位宽-1:0]` 写在数组名**前面**，`[0:深度-1]` 写在数组名**后面**，顺序绝不能反！"
+                    ],
+                    [
+                      "位宽常量写法",
+                      "`4'b1010`、`8'hFF`、`4'd9`",
+                      "格式为 `<位宽>'<进制><数值>`，单引号 `'` 必须在进制字母 `b/d/h/o` **前面**（手写极易误写成 `8b'00000000`，必扣分！）。"
+                    ],
+                    [
+                      "位拼接与复制",
+                      "`{w, Q[n-1:1]}`、`{4{1'b0}}`",
+                      "移位寄存器与位扩展神器；拼接内各项用逗号 `,` 分隔，括号内不能多写分号。"
+                    ],
+                    [
+                      "`parameter` / `localparam`",
+                      "`localparam S0 = 2'b00;`",
+                      "定义状态编码与位宽参数；`parameter` 可被外部重载，`localparam` 仅限模块内部防误改。"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "五大易混运算符对比（口诀：单字按位，双字逻辑，归约单目）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "运算符",
+                      "类别",
+                      "结果位宽",
+                      "行为与真值特点",
+                      "典型用法"
+                    ],
+                    [
+                      "`&` / `|` / `^` / `~`",
+                      "按位运算",
+                      "与操作数等宽",
+                      "逐位分别做与、或、异或、取反",
+                      "`4'b1101 & 4'b1011 = 4'b1001`"
+                    ],
+                    [
+                      "`&&` / `||` / `!`",
+                      "逻辑运算",
+                      "固定 1 位",
+                      "把操作数视为真（非 0）/ 假（0）做布尔运算；含 `x` 可能得 `1'bx`",
+                      "`if (en && !rst)` 条件判断"
+                    ],
+                    [
+                      "`&a` / `|a` / `^a` / `~^a`",
+                      "归约（缩位）运算",
+                      "固定 1 位",
+                      "单目运算符，将多比特向量的各位依次相与/或/异或/同或",
+                      "`assign even = ^data;`（奇偶校验）；`&cnt` 判断全 1"
+                    ],
+                    [
+                      "`=` vs `<=`",
+                      "阻塞 / 非阻塞赋值",
+                      "—",
+                      "`=` 立即顺序执行（用于组合 `always @(*)`）；`<=` 块末并行更新（用于时序 `always @(posedge clk)`）",
+                      "严禁在同一 `always` 块内混用！"
+                    ],
+                    [
+                      "`==` vs `===`",
+                      "逻辑相等 / 全等比较",
+                      "固定 1 位",
+                      "`==` 遇到 `x` 或 `z` 输出 `1'bx`（可综合）；`===` 逐位严格匹配 `0/1/x/z`，仅返回 `0` 或 `1`（**仅仿真/Testbench 专用，不可综合**）",
+                      "`2'b1x == 2'b10` 得 `1'bx`；`2'b1x === 2'b10` 得 `1'b0`"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-1-3",
+              "title": "1.3 组合/时序 always 块铁律与四大致命扣分坑",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "手写代码 6 条黄金铁律（交卷前逐条核对 30 秒，立省 10 分）",
+                  "text": "① **组合逻辑 `always @(*)`**：敏感列表一律写 `@(*)`，内部一律用**阻塞赋值 `=`**，且所有 `if` 必须配 `else`、所有 `case` 必须写 `default`（或在块开头先给输出赋默认值），**彻底杜绝意外锁存器（Latch）**。\n② **时序逻辑 `always @(posedge clk ...)`**：异步复位才把 `or negedge rst_n`（或 `or posedge rst`）写入敏感列表；同步复位敏感列表里**只写 `posedge clk`**；内部一律用**非阻塞赋值 `<=`**。\n③ **左侧类型匹配**：凡是在 `always` 块内被赋值的输出端口，端口声明必须写 `output reg`；凡是用 `assign` 驱动的输出端口，声明写 `output wire`（或默认 `output`）。\n④ **禁止多驱动冲突**：同一个信号只能在一个 `always` 块或一条 `assign` 语句中被赋值，绝不能在两个 `always` 块里同时给同一寄存器赋值！\n⑤ **关键字全小写**：Verilog 严格区分大小写！`module`、`input`、`output`、`always`、`begin`、`end`、`if`、`else`、`case`、`default`、`endcase`、`endmodule` 必须全小写，且端口信号名大小写前后一致。\n⑥ **进位/标志位及时清零**：计数器满计产生进位 `q <= 1'b1` 时，必须在其他分支明确 `q <= 1'b0`，否则进位一旦拉高就会永远锁死为 1！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "常见错误代码",
+                      "错误类型与后果",
+                      "正确改法"
+                    ],
+                    [
+                      "`output wire Q;` 后在 `always @(*)` 中写 `Q = D;`",
+                      "语法错误！`wire` 不能在 `always` 左侧赋值",
+                      "端口改为 `output reg Q;`"
+                    ],
+                    [
+                      "`always @(sel) case(sel) 2'b00: out = d0; ...`",
+                      "敏感列表漏写 `d0~d3`，数据变化时仿真不更新",
+                      "统一改为 `always @(*)`"
+                    ],
+                    [
+                      "`always @(*) if (en) y = a;`（缺 `else`）",
+                      "组合逻辑意外综合出电平敏感锁存器（Latch）",
+                      "补全 `else y = 1'b0;` 或在块首写 `y = 1'b0;`"
+                    ],
+                    [
+                      "`default: dout = dout;`（组合块自赋值）",
+                      "自保持等价于生成 Latch，仍为错误写法",
+                      "改为明确常量 `default: dout = 3'b000;`"
+                    ],
+                    [
+                      "`shift_reg <= 8b'00000000;`",
+                      "进制常量单引号位置错误，编译报错",
+                      "改为 `8'b00000000` 或 `8'd0`"
+                    ],
+                    [
+                      "`always @(posedge clk or posedge wen)`（普通控制端进边沿列表）",
+                      "把使能/置数端当异步时钟，综合失败",
+                      "使能/写使能/置数只作同步条件，敏感列表仅留时钟与异步复位"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-2",
+          "title": "第2章 组合逻辑必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-2-1",
+              "title": "2.1 多路选择器（4选1 MUX）与数据分配器（1分4 DEMUX）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考点提示：4选1 MUX 与 1分4 DEMUX 的互逆关系",
+                  "text": "• **4 选 1 多路选择器（MUX）**：4 路输入 `d0~d3` + 2 位地址 `sel[1:0]` → 1 路输出 `out`；考法包括单比特版与多比特总线版（如 3 位/4 位数据），可写 `always @(*) + case` 或条件运算符嵌套 `assign`。\n• **1 分 4 数据分配器（DEMUX）**：1 路输入 `din` + 2 位地址 `sel[1:0]` → 4 路输出 `dout0~dout3`；进入 `always @(*)` 开头先将 4 路输出全部清零，再用 `case` 单独把选中那一路赋为 `din`，写法最简洁且绝不会产生锁存器！"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-1：4 选 1 多路选择器（单比特 / 可参数化位宽，无 Latch 标准版）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule mux4 #(\n    parameter W = 1\n)(\n    input  wire [W-1:0] d0, d1, d2, d3,\n    input  wire [1:0]   sel,\n    output reg  [W-1:0] out\n);\n    // 勘误要点：敏感列表必须写 @(*)，不能只写 @(sel)！\n    always @(*) begin\n        case (sel)\n            2'b00:   out = d0;\n            2'b01:   out = d1;\n            2'b10:   out = d2;\n            2'b11:   out = d3;\n            default: out = {W{1'b0}};\n        endcase\n    end\nendmodule\n\n// 连续赋值等价精简写法（同样满分）：\n// assign out = (sel == 2'b00) ? d0 :\n//              (sel == 2'b01) ? d1 :\n//              (sel == 2'b10) ? d2 : d3;\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-2：1 分 4 数据分配器 DEMUX（3 位数据总线 + 复位清零）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule demux_1to4 (\n    input  wire [2:0] din,\n    input  wire [1:0] sel,\n    input  wire       rst,      // 高电平有效复位（可选）\n    output reg  [2:0] dout0,\n    output reg  [2:0] dout1,\n    output reg  [2:0] dout2,\n    output reg  [2:0] dout3\n);\n    always @(*) begin\n        // 块首统一赋默认值 0，彻底杜绝任何分支遗漏产生 Latch！\n        dout0 = 3'b000;\n        dout1 = 3'b000;\n        dout2 = 3'b000;\n        dout3 = 3'b000;\n        if (!rst) begin\n            case (sel)\n                2'b00: dout0 = din;\n                2'b01: dout1 = din;\n                2'b10: dout2 = din;\n                2'b11: dout3 = din;\n                default: ; // 已在块首赋默认值\n            endcase\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-2-2",
+              "title": "2.2 译码器与编码器（3-8 译码器、8421 转余3码、8-3 优先编码器）",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 2-3：带使能端的 3-8 译码器（高电平输出有效；若仿 74LS138 低有效则整体按位取反）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule decoder_3to8 (\n    input  wire       en,       // 高电平有效使能（若题目为高有效复位 rst，改为 if (rst)）\n    input  wire [2:0] din,\n    output reg  [7:0] dout\n);\n    always @(*) begin\n        if (!en)\n            dout = 8'b0000_0000;\n        else begin\n            case (din)\n                3'b000:  dout = 8'b0000_0001;\n                3'b001:  dout = 8'b0000_0010;\n                3'b010:  dout = 8'b0000_0100;\n                3'b011:  dout = 8'b0000_1000;\n                3'b100:  dout = 8'b0001_0000;\n                3'b101:  dout = 8'b0010_0000;\n                3'b110:  dout = 8'b0100_0000;\n                3'b111:  dout = 8'b1000_0000;\n                default: dout = 8'b0000_0000;\n            endcase\n        end\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-4：8421-BCD 码转余 3 码译码器（高频小代码题）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule bcd_to_excess3 (\n    input  wire [3:0] bcd,\n    output reg  [3:0] ex3\n);\n    // 原理：余3码 = 8421-BCD 码 + 0011，非法码 1010~1111 归入 default 输出 0000\n    always @(*) begin\n        case (bcd)\n            4'b0000: ex3 = 4'b0011; // 0 -> 3\n            4'b0001: ex3 = 4'b0100; // 1 -> 4\n            4'b0010: ex3 = 4'b0101; // 2 -> 5\n            4'b0011: ex3 = 4'b0110; // 3 -> 6\n            4'b0100: ex3 = 4'b0111; // 4 -> 7\n            4'b0101: ex3 = 4'b1000; // 5 -> 8\n            4'b0110: ex3 = 4'b1001; // 6 -> 9\n            4'b0111: ex3 = 4'b1010; // 7 -> 10\n            4'b1000: ex3 = 4'b1011; // 8 -> 11\n            4'b1001: ex3 = 4'b1100; // 9 -> 12\n            default: ex3 = 4'b0000; // 防 Latch\n        endcase\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-5：8-3 优先编码器（高位 `in[7]` 优先级最高，带有效指示 `valid`）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule priority_encoder_8to3 (\n    input  wire [7:0] in,\n    output reg  [2:0] code,\n    output reg        valid     // 至少有一路输入为 1 时拉高\n);\n    // 用 if-else if 链天然体现优先级（从高位 in[7] 到低位 in[0]）\n    always @(*) begin\n        valid = 1'b1;\n        if      (in[7]) code = 3'd7;\n        else if (in[6]) code = 3'd6;\n        else if (in[5]) code = 3'd5;\n        else if (in[4]) code = 3'd4;\n        else if (in[3]) code = 3'd3;\n        else if (in[2]) code = 3'd2;\n        else if (in[1]) code = 3'd1;\n        else if (in[0]) code = 3'd0;\n        else begin\n            code  = 3'd0;\n            valid = 1'b0;\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-2-3",
+              "title": "2.3 数值比较器、加法器、奇偶校验器与七段数码管译码器",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 2-6：4 位无符号数值比较器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule cmp_4bit (\n    input  wire [3:0] A,\n    input  wire [3:0] B,\n    output wire       A_bigger,\n    output wire       B_bigger,\n    output wire       equal\n);\n    assign A_bigger = (A > B);\n    assign B_bigger = (B > A);\n    assign equal    = (A == B);\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-7：1 位全加器与 4 位带进位加法器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 1 位全加器\nmodule full_adder (\n    input  wire a, b, cin,\n    output wire sum, cout\n);\n    assign {cout, sum} = a + b + cin;\n    // 等价门级表达式：\n    // assign sum  = a ^ b ^ cin;\n    // assign cout = (a & b) | (b & cin) | (a & cin);\nendmodule\n\n// 4 位带进位加法器（位拼接一步搞定进位与和）\nmodule adder_4bit (\n    input  wire [3:0] a, b,\n    input  wire       cin,\n    output wire [3:0] sum,\n    output wire       cout\n);\n    assign {cout, sum} = a + b + cin;\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-8：32 位奇偶校验器（循环法 + 归约运算符 2 行秒杀法）"
+                },
+                {
+                  "type": "p",
+                  "text": "**奇偶校验位定义辨析**：设 `^data` 对所有位做异或（`1` 的个数为奇数时 `^data = 1`，为偶数时 `^data = 0`）：\n• **偶校验位 `even = ^data`**：使得「数据位 + 偶校验位」中 `1` 的总数为**偶数**；\n• **奇校验位 `odd = ~^data`**：使得「数据位 + 奇校验位」中 `1` 的总数为**奇数**。"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 写法一：for 循环法（行为级，通用易懂）\nmodule check_parity_loop (\n    input  wire [31:0] data,\n    output wire        even,\n    output wire        odd\n);\n    reg     check;\n    integer i;\n\n    always @(*) begin\n        check = 1'b0;\n        for (i = 0; i < 32; i = i + 1) begin\n            check = check ^ data[i];\n        end\n    end\n\n    assign even = check;\n    assign odd  = ~check;\nendmodule\n\n// 写法二：归约（缩位）运算符 2 行满分写法（强烈推荐！）\nmodule check_parity (\n    input  wire [31:0] data,\n    output wire        even,\n    output wire        odd\n);\n    assign even = ^data;\n    assign odd  = ~^data;\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 2-9：共阴极七段数码管译码器（0～F 十六进制显示，`seg = {a,b,c,d,e,f,g}` 高电平点亮）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule seg7_decoder (\n    input  wire [3:0] hex,\n    output reg  [6:0] seg       // {a,b,c,d,e,f,g}，共阴高有效；若题目为共阳低有效则输出按位取反\n);\n    always @(*) begin\n        case (hex)\n            4'h0: seg = 7'b111_1110;\n            4'h1: seg = 7'b011_0000;\n            4'h2: seg = 7'b110_1101;\n            4'h3: seg = 7'b111_1001;\n            4'h4: seg = 7'b011_0011;\n            4'h5: seg = 7'b101_1011;\n            4'h6: seg = 7'b101_1111;\n            4'h7: seg = 7'b111_0000;\n            4'h8: seg = 7'b111_1111;\n            4'h9: seg = 7'b111_1011;\n            4'hA: seg = 7'b111_0111;\n            4'hB: seg = 7'b001_1111;\n            4'hC: seg = 7'b100_1110;\n            4'hD: seg = 7'b011_1101;\n            4'hE: seg = 7'b100_1111;\n            4'hF: seg = 7'b100_0111;\n            default: seg = 7'b000_0000;\n        endcase\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-3",
+          "title": "第3章 触发器与锁存器必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-3-1",
+              "title": "3.1 D 锁存器 vs D 触发器核心辨析（5 分必考识别题）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "一眼区分锁存器（Latch）与触发器（Flip-Flop）",
+                  "text": "• **电路图特征**：时钟端无小三角 `▶`、仅标 `EN`/`G`/`C` → **电平敏感 D 锁存器**；时钟端有小三角 `▶` → **边沿敏感 D 触发器**（加小圆圈 `○▶` 为下降沿触发）。\n• **代码特征**：`always @(*)` 中写 `if (en) Q = D;`（**故意不写 `else`**，让 `en=0` 时保持原值）综合为 **D 锁存器**；`always @(posedge clk)` 中写 `Q <= D;` 综合为 **上升沿 D 触发器**！\n• **致命语法勘误**：`Q` 在 `always` 块内被赋值，端口声明必须写 `output reg Q`，绝不能写成 `output wire Q`！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比维度",
+                      "D 锁存器（Latch）",
+                      "D 触发器（Flip-Flop）"
+                    ],
+                    [
+                      "触发方式",
+                      "电平敏感（高/低电平有效期间透明）",
+                      "边沿敏感（仅在 `posedge`/`negedge` 瞬间采样）"
+                    ],
+                    [
+                      "电路图符号",
+                      "使能端无三角 `▶`",
+                      "时钟端有三角 `▶`（下降沿为 `○▶`）"
+                    ],
+                    [
+                      "抗干扰能力",
+                      "差（透明期间输入毛刺直接穿透到输出）",
+                      "强（仅沿前建立时间窗口采样）"
+                    ],
+                    [
+                      "Verilog 写法",
+                      "`always @(*) if (en) Q = D;`",
+                      "`always @(posedge clk) Q <= D;`"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 3-1：电平敏感 D 锁存器（高电平透明、低电平锁存）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule d_latch (\n    input  wire en,     // 高电平有效使能（有时题干命名为 clk 或 G）\n    input  wire D,\n    output reg  Q       // 必须声明为 reg！\n);\n    // 电平敏感：en=1 时 Q 跟随 D；en=0 时故意缺省 else 实现锁存保持\n    always @(*) begin\n        if (en)\n            Q = D;\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-3-2",
+              "title": "3.2 异步清零 / 同步清零 / 带置位 D 触发器（15 分真题高频模板）",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 3-2：异步低电平有效清零 D 触发器（期末 15 分原题）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule dff_async_rst (\n    input  wire clk,\n    input  wire rst_n,  // 异步清零，低电平有效\n    input  wire D,\n    output reg  Q\n);\n    // 异步复位：必须把 negedge rst_n 写入敏感列表！\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            Q <= 1'b0;\n        else\n            Q <= D;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 3-3：同步低电平有效清零 D 触发器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule dff_sync_rst (\n    input  wire clk,\n    input  wire rst_n,  // 同步清零，需等待时钟上升沿才生效\n    input  wire D,\n    output reg  Q\n);\n    // 同步复位：敏感列表里只能有 posedge clk！\n    always @(posedge clk) begin\n        if (!rst_n)\n            Q <= 1'b0;\n        else\n            Q <= D;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 3-4：带异步清零 + 异步置位 + 同步使能的通用 D 触发器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule dff_async_rst_set (\n    input  wire clk,\n    input  wire rst_n,  // 异步低有效清零（优先级最高）\n    input  wire set_n,  // 异步低有效置 1\n    input  wire en,     // 同步高有效使能\n    input  wire D,\n    output reg  Q,\n    output wire Q_n\n);\n    assign Q_n = ~Q;\n\n    always @(posedge clk or negedge rst_n or negedge set_n) begin\n        if (!rst_n)\n            Q <= 1'b0;\n        else if (!set_n)\n            Q <= 1'b1;\n        else if (en)\n            Q <= D;\n        // en == 0 时在时序块中自然保持原值\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-3-3",
+              "title": "3.3 JK 触发器、T 触发器与异步复位串联双 T 触发器",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 3-5：带异步低有效复位的 JK 触发器（常作结构化 FSM 子模块）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule jk_ff (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire J,\n    input  wire K,\n    output reg  Q\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            Q <= 1'b0;\n        else begin\n            case ({J, K})\n                2'b00: Q <= Q;      // 保持\n                2'b01: Q <= 1'b0;   // 置 0\n                2'b10: Q <= 1'b1;   // 置 1\n                2'b11: Q <= ~Q;     // 翻转\n            endcase\n            // 也可直接用特性方程一行写出：Q <= (J & ~Q) | (~K & Q);\n        end\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 3-6：单级 T 触发器与异步复位串联双 T 触发器"
+                },
+                {
+                  "type": "p",
+                  "text": "• **原理说明**：T 触发器特性方程为 $Q^{n+1} = T \\oplus Q^n$；当两级 T 触发器串联且共用时钟 `clk`、异步低有效复位 `rst_n` 时，第 1 级输入为 `data`、输出为 `q1`，第 2 级输入接 `q1`、输出为 `q`。由于均采用非阻塞赋值 `<=`，时钟上升沿瞬间 `q` 使用的是 `q1` 的**旧值**，严格对应两级同步串联 T 触发器硬件！"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 单级异步复位 T 触发器\nmodule t_ff (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire T,\n    output reg  Q\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            Q <= 1'b0;\n        else if (T)\n            Q <= ~Q;        // 等价于 Q <= Q ^ T;\n        else\n            Q <= Q;\n    end\nendmodule\n\n// 异步低有效复位串联双 T 触发器（级联电路：T1=data -> Q1 -> T2 -> Q）\nmodule tff2_cascade (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire data,\n    output reg  q\n);\n    reg q1; // 第一级 T 触发器输出\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            q1 <= 1'b0;\n            q  <= 1'b0;\n        end else begin\n            q1 <= q1 ^ data; // 第一级翻转方程\n            q  <= q  ^ q1;   // 第二级使用 q1 的旧值，综合为两级串联 TFF\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-4",
+          "title": "第4章 寄存器与移位寄存器必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-4-1",
+              "title": "4.1 串入串出（SISO）与串入并出（SIPO）移位寄存器",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "移位寄存器万能位拼接口诀（背会这 2 行，所有移位题 10 秒写完）",
+                  "text": "• **左移（新数据从低位 LSB 进入、高位 MSB 移出）**：`q <= {q[N-2:0], din};`，串行输出 `assign dout = q[N-1];`\n• **右移（新数据从高位 MSB 进入、低位 LSB 移出）**：`q <= {din, q[N-1:1]};`，串行输出 `assign dout = q[0];`\n• **审题必查 3 件事**：① 复位是**同步**还是**异步**、高有效还是低有效？② 移位方向是左移还是右移？③ 是否有移位使能 `en` 或并行加载 `load`？"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 4-1：8 位同步高有效清零串入串出（SISO）左移移位寄存器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule shift_reg_siso_8bit (\n    input  wire clk,\n    input  wire rst,    // 同步高电平有效清零\n    input  wire cin,    // 串行输入（进最低位）\n    output wire cout    // 串行输出（出最高位）\n);\n    reg [7:0] shift_reg;\n\n    always @(posedge clk) begin\n        if (rst)\n            shift_reg <= 8'b0000_0000;          // 切记单引号在 b 前面！\n        else\n            shift_reg <= {shift_reg[6:0], cin}; // 左移一位，cin 补入 bit0\n    end\n\n    assign cout = shift_reg[7];\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 4-2：4 位带使能串入并出（SIPO）移位寄存器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule shift_reg_sipo_4bit (\n    input  wire       clk,\n    input  wire       clr,      // 同步高电平清零（异步则在敏感列表加 or posedge clr）\n    input  wire       shift_en, // 移位使能\n    input  wire       din,      // 串行输入\n    output reg  [3:0] dout      // 并行输出\n);\n    always @(posedge clk) begin\n        if (clr)\n            dout <= 4'b0000;\n        else if (shift_en)\n            dout <= {dout[2:0], din}; // 左移串入并出\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-4-2",
+              "title": "4.2 并入串出（PISO）与参数化 n 位可加载右移寄存器",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 4-3：参数化 n 位可并行加载右移寄存器（`L=1` 并行加载，`L=0` 右移）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule shift_n #(\n    parameter N = 16\n)(\n    input  wire         clk,\n    input  wire         L,      // 高电平并行加载控制端\n    input  wire         w,      // 右移串行输入端（进最高位）\n    input  wire [N-1:0] R,      // n 位并行数据输入\n    output reg  [N-1:0] Q       // n 位寄存器输出\n);\n    always @(posedge clk) begin\n        if (L)\n            Q <= R;\n        else\n            Q <= {w, Q[N-1:1]}; // 等价于 Q[N-2:0] <= Q[N-1:1]; Q[N-1] <= w;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 4-4：4 位并入串出（PISO）移位寄存器（高电平同步加载，低电平逐拍左移串出）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule shift_reg_piso_4bit (\n    input  wire       clk,\n    input  wire       clr,      // 同步高有效清零\n    input  wire       load,     // 1：并行装载 din；0：串行移出\n    input  wire [3:0] din,\n    output wire       dout      // 最高位先出（MSB First）\n);\n    reg [3:0] q;\n\n    always @(posedge clk) begin\n        if (clr)\n            q <= 4'b0000;\n        else if (load)\n            q <= din;\n        else\n            q <= {q[2:0], 1'b0}; // 左移一位，低位补 0\n    end\n\n    assign dout = q[3];\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-4-3",
+              "title": "4.3 并入并出（PIPO）与 4 位双向多功能移位寄存器（74LS194 型）",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 4-5：4 位并入并出（PIPO）寄存器"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule reg_pipo_4bit (\n    input  wire       clk,\n    input  wire       rst_n,\n    input  wire       en,\n    input  wire [3:0] din,\n    output reg  [3:0] dout\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            dout <= 4'b0000;\n        else if (en)\n            dout <= din;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 4-6：4 位双向通用移位寄存器（复刻经典 74LS194：`s=00` 保持、`01` 右移、`10` 左移、`11` 并行置数）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule shift_reg_bidir_4bit (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效清零\n    input  wire [1:0] mode,     // 00:保持, 01:右移, 10:左移, 11:并行置数\n    input  wire       sr_in,    // 右移串行输入（进 bit3）\n    input  wire       sl_in,    // 左移串行输入（进 bit0）\n    input  wire [3:0] din,      // 并行置数输入\n    output reg  [3:0] q\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            q <= 4'b0000;\n        else begin\n            case (mode)\n                2'b00: q <= q;                 // 保持\n                2'b01: q <= {sr_in, q[3:1]};   // 右移\n                2'b10: q <= {q[2:0], sl_in};   // 左移\n                2'b11: q <= din;               // 并行加载\n                default: q <= q;\n            endcase\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-5",
+          "title": "第5章 计数器与分频器必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-5-1",
+              "title": "5.1 4 位带置数/使能/清零/进位计数器（期末 15 分必考王牌）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "计数器 15 分题四大优先级 + 进位锁死陷阱（必看！）",
+                  "text": "• **标准优先级链**：`复位 rst_n` > `同步置数 load` > `计数使能 en` > `保持原值`。\n• **进位输出 `q`（或 `rco`）两种合法写法**：\n  1. **组合超前进位（最推荐，无延迟、零毛刺风险、与 74LS161 完全一致）**：`assign rco = en && (cout == 4'b1111);`（计数到 15 且使能有效时拉高一个周期，下一拍自动归 0）；\n  2. **时序寄存进位（`output reg q`）**：当 `cout == 4'b1111` 时 `cout <= 4'd0; q <= 1'b1;`，但**必须在 `load`、普通加 1、以及 `!en` 分支里全部写 `q <= 1'b0;`**，否则进位脉冲无法归零！"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 5-1：4 位二进制同步计数器（异步低有效清零、同步置数、使能、寄存进位脉冲）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule counter_4bit (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低电平清零\n    input  wire       load,     // 同步高电平并行置数\n    input  wire       en,       // 高电平计数使能\n    input  wire [3:0] cin,      // 4 位预置数据\n    output reg  [3:0] cout,     // 4 位计数值\n    output reg        q         // 溢出进位脉冲输出（持续 1 个时钟周期）\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            cout <= 4'b0000;\n            q    <= 1'b0;\n        end else if (load) begin\n            cout <= cin;\n            q    <= 1'b0;       // 置数时清零进位，防止锁死！\n        end else if (en) begin\n            if (cout == 4'b1111) begin\n                cout <= 4'b0000;\n                q    <= 1'b1;   // 满 15 回 0，拉高进位 1 拍\n            end else begin\n                cout <= cout + 4'd1;\n                q    <= 1'b0;   // 其余计数值务必拉低进位！\n            end\n        end else begin\n            q <= 1'b0;          // 暂停计数时不输出进位脉冲\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-5-2",
+              "title": "5.2 模 10（BCD 十进制）计数器与参数化模 N 计数器",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 5-2：模 10（十进制 BCD `0~9`）同步计数器（带置数、使能与进位）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule counter_mod10 (\n    input  wire       clk,\n    input  wire       rst,      // 同步高有效清零（若异步清零则敏感列表加 or posedge rst）\n    input  wire       load,     // 同步置数\n    input  wire       en,       // 计数使能\n    input  wire [3:0] din,      // 预置初值\n    output reg  [3:0] q,        // BCD 计数值 0000~1001\n    output wire       rco       // 组合进位输出（记到 9 且使能时有效）\n);\n    always @(posedge clk) begin\n        if (rst)\n            q <= 4'd0;\n        else if (load)\n            q <= (din <= 4'd9) ? din : 4'd0; // 保护合法 BCD 范围\n        else if (en) begin\n            if (q == 4'd9)      // 等价于 4'b1001\n                q <= 4'd0;\n            else\n                q <= q + 4'd1;\n        end\n    end\n\n    assign rco = en && (q == 4'd9);\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 5-3：参数化任意模 N 计数器（通用万金油，改 `N` 和 `W` 即可）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule counter_mod_n #(\n    parameter N = 12,           // 模值（计数范围 0 ~ N-1）\n    parameter W = 4             // 位宽满足 2^W >= N\n)(\n    input  wire         clk,\n    input  wire         rst_n,\n    input  wire         en,\n    output reg  [W-1:0] cnt,\n    output wire         carry\n);\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cnt <= {W{1'b0}};\n        else if (en) begin\n            if (cnt == N - 1)\n                cnt <= {W{1'b0}};\n            else\n                cnt <= cnt + 1'b1;\n        end\n    end\n\n    assign carry = en && (cnt == N - 1);\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-5-3",
+              "title": "5.3 偶数分频器与 50% 占空比奇数分频器",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "分频器核心思路一句话秒记",
+                  "text": "• **偶数 $N$ 分频（50% 占空比）**：计数器从 `0` 数到 `N/2 - 1`，每数满一次就把输出时钟 `clk_out <= ~clk_out;` 翻转并清零计数器（例如 6 分频数 `0,1,2` 每 3 拍翻一次，周期正好为 6 拍！）。\n• **奇数 $N$ 分频（精确 50% 占空比）**：分别用**上升沿**和**下降沿**各做一个模 $N$ 计数器，各生成一个高电平占 $(N-1)/2$ 拍、低电平占 $(N+1)/2$ 拍的半周期错位时钟 `clk_p` 和 `clk_n`，最后把两者**相或** `assign clk_out = clk_p | clk_n;`（高电平正好展宽半拍变为 $N/2$ 拍，精确 50% 占空比！）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 5-4：参数化偶数分频器（默认 6 分频，50% 占空比）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule clk_div_even #(\n    parameter N = 6             // 必须为 >= 2 的偶数\n)(\n    input  wire clk,\n    input  wire rst_n,\n    output reg  clk_out\n);\n    localparam HALF = N / 2;\n    reg [$clog2(HALF)-1:0] cnt; // 若手写闭卷可直接按位宽写如 reg [2:0] cnt;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            cnt     <= 0;\n            clk_out <= 1'b0;\n        end else if (cnt == HALF - 1) begin\n            cnt     <= 0;\n            clk_out <= ~clk_out;\n        end else begin\n            cnt     <= cnt + 1'b1;\n        end\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 5-5：精确 50% 占空比 3 分频器（通用奇数 $N$ 分频直接套用）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule clk_div_odd3 (\n    input  wire clk,\n    input  wire rst_n,\n    output wire clk_out\n);\n    reg [1:0] cnt_p, cnt_n;\n    reg       clk_p, clk_n;\n\n    // 1. 上升沿模 3 计数：cnt_p = 0 时高电平（1拍），1/2 时低电平（2拍）\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            cnt_p <= 2'd0;\n            clk_p <= 1'b0;\n        end else begin\n            cnt_p <= (cnt_p == 2'd2) ? 2'd0 : (cnt_p + 2'd1);\n            clk_p <= (cnt_p == 2'd0) ? 1'b1 : 1'b0;\n        end\n    end\n\n    // 2. 下降沿模 3 计数：相位比 clk_p 滞后半个输入时钟周期\n    always @(negedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            cnt_n <= 2'd0;\n            clk_n <= 1'b0;\n        end else begin\n            cnt_n <= (cnt_n == 2'd2) ? 2'd0 : (cnt_n + 2'd1);\n            clk_n <= (cnt_n == 2'd0) ? 1'b1 : 1'b0;\n        end\n    end\n\n    // 3. 相或得到高电平 1.5 拍、低电平 1.5 拍的 50% 占空比 3 分频时钟\n    assign clk_out = clk_p | clk_n;\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-6",
+          "title": "第6章 存储器（RAM / ROM）与同步 FIFO 必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-6-1",
+              "title": "6.1 单端口 RAM（同步写异步读 vs 同步写同步读）与双端口 RAM",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "存储器填空 + 代码双杀核心公式",
+                  "text": "• **容量与位宽换算**：$2^k \\times m$ 位存储器需要 **$k$ 条地址线**（`[k-1:0] addr`）和 **$m$ 条数据线**（`[m-1:0] din/dout`），内部数组声明为 **`reg [m-1:0] mem [0:2^k-1];`**！\n• **高频原题实例**：\n  - 256 × 8 位存储器：`reg [7:0] my_mem [0:255];`（地址线 8 位 `addr[7:0]`）；\n  - 16 × 8 位存储器：`reg [7:0] mem [0:15];`（地址线 4 位 `addr[3:0]`）。\n• **端口类型铁律**：异步读用 `assign dout = mem[addr];`（端口 `output wire`）；同步读在 `always @(posedge clk)` 里写 `dout <= mem[addr];`（端口必须改写为 `output reg`！）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 6-1：16×8 位单端口 RAM（同步写 + 异步读 / 同步读两版对照）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 版本 A：同步写 + 异步读（分布式 RAM 风格）\nmodule ram_16x8_async_rd (\n    input  wire       clk,\n    input  wire       we,       // 写使能（高电平有效）\n    input  wire [3:0] addr,     // 4 位地址覆盖 0~15 共 16 个单元\n    input  wire [7:0] din,\n    output wire [7:0] dout      // 连续赋值异步读，必须用 wire\n);\n    reg [7:0] mem [0:15];       // 16 个 8 位存储单元\n\n    always @(posedge clk) begin\n        if (we)\n            mem[addr] <= din;\n    end\n\n    assign dout = mem[addr];    // 地址变化立即输出（异步读）\nendmodule\n\n// 版本 B：同步写 + 同步读（FPGA Block RAM 标准推荐写法）\nmodule ram_16x8_sync_rd (\n    input  wire       clk,\n    input  wire       we,\n    input  wire [3:0] addr,\n    input  wire [7:0] din,\n    output reg  [7:0] dout      // 在 always 块中赋值，必须用 reg！\n);\n    reg [7:0] mem [0:15];\n\n    always @(posedge clk) begin\n        if (we)\n            mem[addr] <= din;\n        dout <= mem[addr];      // 读出写入前该地址的旧值（Read-First 模式）\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 6-2：16×8 位伪双端口 RAM（独立读写地址，支持同时读写）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule ram_dual_port_16x8 (\n    input  wire       clk,\n    input  wire       we,\n    input  wire [3:0] waddr,\n    input  wire [7:0] wdata,\n    input  wire       re,\n    input  wire [3:0] raddr,\n    output reg  [7:0] rdata\n);\n    reg [7:0] mem [0:15];\n\n    always @(posedge clk) begin\n        if (we)\n            mem[waddr] <= wdata;\n        if (re)\n            rdata <= mem[raddr];\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-6-2",
+              "title": "6.2 只读存储器 ROM（查找表标准模板）",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 6-3：8×4 位只读存储器 ROM（支持同步读或组合查找表）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule rom_8x4 (\n    input  wire       clk,\n    input  wire       en,       // 读使能\n    input  wire [2:0] addr,\n    output reg  [3:0] dout\n);\n    // 用 case 查找表直接固化 ROM 内容（也可改为 always @(*) 实现组合 ROM）\n    always @(posedge clk) begin\n        if (en) begin\n            case (addr)\n                3'd0: dout <= 4'h1;\n                3'd1: dout <= 4'h3;\n                3'd2: dout <= 4'h5;\n                3'd3: dout <= 4'h7;\n                3'd4: dout <= 4'h9;\n                3'd5: dout <= 4'hB;\n                3'd6: dout <= 4'hD;\n                3'd7: dout <= 4'hF;\n                default: dout <= 4'h0;\n            endcase\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-6-3",
+              "title": "6.3 同步 FIFO（先进先出队列：读写指针、空满标志、同时读写）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "同步 FIFO 满分 4 件套（彻底告别野路子不可综合写法！）",
+                  "text": "• **切忌错误写法**：不要把 `posedge wen`、`posedge ren` 写进敏感列表，也不要在两个 `always` 块里分别修改计数器 `cnt`（会产生多驱动冲突！）。\n• **教科书级满分结构**：\n  1. 存储阵列 `reg [WIDTH-1:0] mem [0:DEPTH-1];`\n  2. 写指针 `wr_ptr` 与读指针 `rd_ptr`（各占 $\\log_2(\\text{DEPTH})$ 位，回绕自增）；\n  3. 元素计数器 `cnt`（位宽比指针多 1 位，取值范围 `0 ~ DEPTH`），按 `{(wen && !full), (ren && !empty)}` 四种组合统一更新：`2'b10`（仅写）加 1，`2'b01`（仅读）减 1，`2'b11`（同时读写）和 `2'b00`（空闲）均保持不变！\n  4. 空满标志直接用连续赋值：`assign empty = (cnt == 0);`、`assign full = (cnt == DEPTH);`。"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 6-4：参数化同步 FIFO（默认 4 深度 × 4 位宽，可直接改参数为 8/16 深度）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule fifo_sync #(\n    parameter WIDTH   = 4,      // 数据位宽\n    parameter DEPTH   = 4,      // 队列深度（2 的幂次，如 4/8/16）\n    parameter PTR_W   = 2       // 指针位宽 = log2(DEPTH)\n)(\n    input  wire             clk,\n    input  wire             rst_n,  // 异步低有效复位\n    input  wire             wen,    // 写使能\n    input  wire             ren,    // 读使能\n    input  wire [WIDTH-1:0] din,\n    output reg  [WIDTH-1:0] dout,\n    output wire             empty,  // 队空标志\n    output wire             full    // 队满标志\n);\n    reg [WIDTH-1:0] mem [0:DEPTH-1];\n    reg [PTR_W-1:0] wr_ptr, rd_ptr;\n    reg [PTR_W:0]   cnt;            // 计数范围 0 ~ DEPTH，多 1 位防溢出\n\n    wire do_write = wen && !full;\n    wire do_read  = ren && !empty;\n\n    assign empty = (cnt == 0);\n    assign full  = (cnt == DEPTH);\n\n    // 1. 写操作与写指针更新\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= {PTR_W{1'b0}};\n        end else if (do_write) begin\n            mem[wr_ptr] <= din;\n            wr_ptr      <= wr_ptr + 1'b1; // 深度为 2 的幂次时自然回绕归 0\n        end\n    end\n\n    // 2. 读操作与读指针更新\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            rd_ptr <= {PTR_W{1'b0}};\n            dout   <= {WIDTH{1'b0}};\n        end else if (do_read) begin\n            dout   <= mem[rd_ptr];\n            rd_ptr <= rd_ptr + 1'b1;\n        end\n    end\n\n    // 3. 元素计数 cnt 单一驱动统一更新（支持同时读写！）\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            cnt <= {(PTR_W+1){1'b0}};\n        end else begin\n            case ({do_write, do_read})\n                2'b10:   cnt <= cnt + 1'b1; // 只写不读\n                2'b01:   cnt <= cnt - 1'b1; // 只读不写\n                default: cnt <= cnt;        // 同时读写或均不操作，数量不变\n            endcase\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-7",
+          "title": "第7章 有限状态机（FSM）必考代码全集",
+          "sections": [
+            {
+              "id": "dl-v-sec-7-1",
+              "title": "7.1 三段式 FSM 黄金范式与编码方式对比",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "三段式状态机 = 期末压轴题最高分范式",
+                  "text": "• **第一段（同步时序）**：仅负责状态寄存器跳变 `cur_st <= next_st;`（复位进 `S0`），用非阻塞 `<=`。\n• **第二段（组合逻辑）**：用 `always @(*)` + `case (cur_st)` + `default` 计算次态 `next_st`，用阻塞 `=`。\n• **第三段（输出逻辑）**：\n  - **Moore 型**：输出**只与现态 `cur_st` 有关**（比 Mealy 多 1 个状态、输出延迟 1 拍、无组合毛刺）；\n  - **Mealy 型**：输出**同时与现态 `cur_st` 和当前输入 `cin` 有关**（状态数更少、响应更快）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "状态编码方式",
+                      "4 状态示例",
+                      "优点与适用场景"
+                    ],
+                    [
+                      "二进制码（Binary）",
+                      "`2'b00, 2'b01, 2'b10, 2'b11`",
+                      "触发器数量最少（$\\lceil\\log_2 M\\rceil$ 个），手写考题最常用。"
+                    ],
+                    [
+                      "格雷码（Gray）",
+                      "`2'b00, 2'b01, 2'b11, 2'b10`",
+                      "相邻状态仅翻转 1 位，有效抑制状态跳转毛刺与功耗。"
+                    ],
+                    [
+                      "独热码（One-Hot）",
+                      "`4'b0001, 4'b0010, 4'b0100, 4'b1000`",
+                      "每个状态仅 1 位为 1，译码组合逻辑极简、运行频率高，FPGA 最推荐！"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-7-2",
+              "title": "7.2 `101` 序列检测器全解（Moore 三段式 / Mealy 三段式 / JK+D 结构化例化）",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 7-1：Moore 型 `101` 序列检测器（4 状态，允许重叠检测）"
+                },
+                {
+                  "type": "p",
+                  "text": "• **状态含义**：`S0`（未匹配）、`S1`（已收 `1`）、`S2`（已收 `10`）、`S3`（已收 `101`，输出 `detected = 1`）。\n• **重叠跳转关键**：处于 `S3`（刚检出 `101`）时，若再来 `1` 则后缀 `1` 有效 → 跳 `S1`；若再来 `0` 则后缀 `10` 有效 → 跳 **`S2`**！（这样输入 `10101` 可连续检出两次！）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule moore_101 (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire cin,\n    output reg  detected\n);\n    localparam [1:0] S0 = 2'b00,\n                     S1 = 2'b01,\n                     S2 = 2'b10,\n                     S3 = 2'b11;\n\n    reg [1:0] cur_st, next_st;\n\n    // 第一段：状态寄存器\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cur_st <= S0;\n        else\n            cur_st <= next_st;\n    end\n\n    // 第二段：次态组合逻辑（允许重叠检测）\n    always @(*) begin\n        case (cur_st)\n            S0:      next_st = (cin == 1'b1) ? S1 : S0;\n            S1:      next_st = (cin == 1'b0) ? S2 : S1;\n            S2:      next_st = (cin == 1'b1) ? S3 : S0;\n            S3:      next_st = (cin == 1'b1) ? S1 : S2; // 允许重叠：101 后接 0 保留后缀 10 -> S2\n            default: next_st = S0;\n        endcase\n    end\n\n    // 第三段：Moore 型输出逻辑（只与现态有关；注意三目运算符用冒号 :）\n    always @(*) begin\n        detected = (cur_st == S3) ? 1'b1 : 1'b0;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 7-2：Mealy 型 `101` 序列检测器（3 状态，允许重叠，标准三段式）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule mealy_101 (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire cin,\n    output reg  detected\n);\n    localparam [1:0] S0 = 2'b00,\n                     S1 = 2'b01,\n                     S2 = 2'b10;\n\n    reg [1:0] cur_st, next_st;\n\n    // 第一段：状态寄存器\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cur_st <= S0;\n        else\n            cur_st <= next_st;\n    end\n\n    // 第二段：次态组合逻辑\n    always @(*) begin\n        case (cur_st)\n            S0:      next_st = cin ? S1 : S0;\n            S1:      next_st = cin ? S1 : S2;\n            S2:      next_st = cin ? S1 : S0; // 命中 101 后末尾 1 重叠复用 -> S1\n            default: next_st = S0;\n        endcase\n    end\n\n    // 第三段：Mealy 型输出逻辑（同时取决于现态与当前输入）\n    always @(*) begin\n        detected = (cur_st == S2 && cin == 1'b1) ? 1'b1 : 1'b0;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 7-3：结构化例化设计 —— 用 JK 触发器 + D 触发器搭建 `101` Mealy 检测器"
+                },
+                {
+                  "type": "callout",
+                  "title": "高频手写笔记隐蔽 Bug 勘误（必记！）",
+                  "text": "• 令 `Q0`（JK 触发器）与 `Q1`（D 触发器）构成 2 位状态：`S0=00`（无匹配）、`S1=01`（已收 `1`）、`S2=10`（已收 `10`）。\n• `D1 = cin` 使 `Q1` 永远记住上一拍输入；`J0 = ~cin & Q1` 在刚收到 `10` 时把 `Q0` 置 1 进入 `S2=10`；输出 `detected = Q0 & ~Q1 & cin`。\n• **关键勘误**：不少手写笔记把 `K0` 误写为 `cin ^ Q1`，这会导致在 `S2(Q0=1,Q1=0)` 收到 `cin=0` 时 `K0 = 0^0 = 0`，`Q0` 保持为 `1`（停留在 `S2`），下一拍若来 `1` 会把 **`001` 误检为 `101`**！正确激励为 **`K0 = 1'b1`**（在 `Q0=1` 的 `S2` 态，无论 `cin=0` 去 `00` 还是 `cin=1` 去 `01`，下一拍 `Q0` 必须清 0！）！"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 顶层结构化例化模块（调用第 3 章的 jk_ff 与 dff_async_rst）\nmodule seq101_structural (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire cin,\n    output wire detected\n);\n    wire Q0, Q1;        // 两个触发器的状态输出\n    wire J0, K0, D1;    // 组合激励信号\n\n    // 激励方程与 Mealy 输出方程\n    assign J0       = (~cin) & Q1;      // S1(01) 遇 0 -> Q0 置 1 进入 S2(10)\n    assign K0       = 1'b1;             // S2(10) 无论遇 0/1，Q0 均须清 0（修补 cin^Q1 锁死漏洞！）\n    assign D1       = cin;              // Q1 直接锁存上一拍输入\n    assign detected = Q0 & (~Q1) & cin; // 仅在 S2(10) 且当前输入为 1 时输出 1\n\n    // 命名端口映射例化（考场强烈推荐 .端口名(信号名) 写法，不怕顺序错！）\n    jk_ff u_jk0 (\n        .clk   (clk),\n        .rst_n (rst_n),\n        .J     (J0),\n        .K     (K0),\n        .Q     (Q0)\n    );\n\n    dff_async_rst u_dff1 (\n        .clk   (clk),\n        .rst_n (rst_n),\n        .D     (D1),\n        .Q     (Q1)\n    );\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-7-3",
+              "title": "7.3 `1101` 独热码序列检测器（Moore & Mealy）与 `111`/售货机拓展模板",
+              "blocks": [
+                {
+                  "type": "h3",
+                  "text": "模板 7-4：独热码 Moore 型 `1101` 序列检测器（5 状态 `S0~S4`，允许重叠）"
+                },
+                {
+                  "type": "p",
+                  "text": "• **状态含义**：`S0`（初态）、`S1`（`1`）、`S2`（`11`）、`S3`（`110`）、`S4`（`1101`，输出 `1`）。在 `S4` 态若再来 `1` 则与末尾 `1` 组成 `11` → 跳 **`S2`**；再来 `0` 则回 `S0`！"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule moore_1101_onehot (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire din,\n    output reg  dout\n);\n    localparam [4:0] S0 = 5'b00001,\n                     S1 = 5'b00010,\n                     S2 = 5'b00100,\n                     S3 = 5'b01000,\n                     S4 = 5'b10000;\n\n    reg [4:0] cur_st, next_st;\n\n    // 第一段：状态寄存器\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cur_st <= S0;\n        else\n            cur_st <= next_st;\n    end\n\n    // 第二段：次态组合逻辑\n    always @(*) begin\n        case (cur_st)\n            S0:      next_st = din ? S1 : S0;\n            S1:      next_st = din ? S2 : S0;\n            S2:      next_st = din ? S2 : S3; // 连续多个 1 保持在 S2（前缀 11）\n            S3:      next_st = din ? S4 : S0;\n            S4:      next_st = din ? S2 : S0; // 重叠复用：1101 后接 1 -> 后缀 11(S2)\n            default: next_st = S0;\n        endcase\n    end\n\n    // 第三段：Moore 输出逻辑\n    always @(*) begin\n        dout = (cur_st == S4) ? 1'b1 : 1'b0;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 7-5：独热码 Mealy 型 `1101` 序列检测器（4 状态 `S0~S3`，允许重叠）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule mealy_1101_onehot (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire din,\n    output reg  dout\n);\n    localparam [3:0] S0 = 4'b0001,\n                     S1 = 4'b0010,\n                     S2 = 4'b0100,\n                     S3 = 4'b1000;\n\n    reg [3:0] cur_st, next_st;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cur_st <= S0;\n        else\n            cur_st <= next_st;\n    end\n\n    always @(*) begin\n        case (cur_st)\n            S0:      next_st = din ? S1 : S0;\n            S1:      next_st = din ? S2 : S0;\n            S2:      next_st = din ? S2 : S3;\n            S3:      next_st = din ? S1 : S0; // 命中 1101 后末尾 1 复用 -> S1\n            default: next_st = S0;\n        endcase\n    end\n\n    always @(*) begin\n        dout = (cur_st == S3 && din == 1'b1) ? 1'b1 : 1'b0;\n    end\nendmodule\n```"
+                },
+                {
+                  "type": "h3",
+                  "text": "模板 7-6：自动售货机状态机（投 1 元/2 元，满 3 元出货并找零 1 元，三段式模板）"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\nmodule vending_machine (\n    input  wire       clk,\n    input  wire       rst_n,\n    input  wire [1:0] coin,     // 2'b01: 投 1 元；2'b10: 投 2 元；其余: 未投币\n    output reg        goods,    // 出货信号（高有效）\n    output reg        change    // 找零 1 元信号（高有效）\n);\n    // 状态表示当前已累计金额：0 元 / 1 元 / 2 元\n    localparam [1:0] S0 = 2'd0,\n                     S1 = 2'd1,\n                     S2 = 2'd2;\n\n    reg [1:0] cur_st, next_st;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cur_st <= S0;\n        else\n            cur_st <= next_st;\n    end\n\n    always @(*) begin\n        next_st = cur_st;\n        case (cur_st)\n            S0: begin\n                if      (coin == 2'b01) next_st = S1;\n                else if (coin == 2'b10) next_st = S2;\n                else                    next_st = S0;\n            end\n            S1: begin\n                if      (coin == 2'b01) next_st = S2;\n                else if (coin == 2'b10) next_st = S0; // 1+2=3 元，出货回 S0\n                else                    next_st = S1;\n            end\n            S2: begin\n                if      (coin == 2'b01) next_st = S0; // 2+1=3 元，出货回 S0\n                else if (coin == 2'b10) next_st = S0; // 2+2=4 元，出货+找零回 S0\n                else                    next_st = S2;\n            end\n            default: next_st = S0;\n        endcase\n    end\n\n    // 时序寄存输出（消毛刺，出货与找零持续一个完整时钟周期）\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            goods  <= 1'b0;\n            change <= 1'b0;\n        end else begin\n            goods  <= (cur_st == S1 && coin == 2'b10) ||\n                      (cur_st == S2 && (coin == 2'b01 || coin == 2'b10));\n            change <= (cur_st == S2 && coin == 2'b10);\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl-v-ch-8",
+          "title": "第8章 看代码画电路图、时序陷阱与 Testbench 模板",
+          "sections": [
+            {
+              "id": "dl-v-sec-8-1",
+              "title": "8.1 看代码画综合电路图满分套路（期末 10 分必考）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "阻塞 (=) vs 非阻塞 (<=) 画图铁律（两道 5 分题稳拿 10 分！）",
+                  "text": "• **非阻塞赋值 `<=`（并行求值、块末同时更新）**：\n  `b <= a; c <= b;` → `c` 采样的是 `b` 的**旧值**，必须画出 **2 个串联的 D 触发器**（第 1 级输入 `a`、输出 `b`；第 2 级输入接 `b`、输出 `c`；两级共用 `clk` 上升沿 `▶`），构成 2 级移位寄存器！\n• **阻塞赋值 `=`（立即执行、顺序覆盖）**：\n  `b = a; c = b;` → `b` 立刻变成 `a`，紧接着 `c` 也得到 `a`，两者值完全相同！综合后仅需 **1 个 D 触发器**（输入 `a`，输出端直接分叉同时引出 `b` 和 `c`）！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Verilog 代码片段",
+                      "综合硬件电路结构",
+                      "画图必标要素"
+                    ],
+                    [
+                      "`always @(posedge clk) begin b <= a; c <= b; end`",
+                      "**2 个串联 D 触发器**（`a → DFF1(b) → DFF2(c)`）",
+                      "两个 DFF 共用 `clk`、时钟端画上升沿三角 `▶`、标清 `D/Q/b/c`"
+                    ],
+                    [
+                      "`always @(posedge clk) begin b = a; c = b; end`",
+                      "**1 个 D 触发器**，输出端 `Q` 分叉同时接 `b` 与 `c`",
+                      "单个 DFF，`a` 接 `D`，`Q` 并联引出 `b` 与 `c`"
+                    ],
+                    [
+                      "`always @(*) if (sel) y = a; else y = b;`",
+                      "**2 选 1 多路选择器（MUX2）**",
+                      "数据端 `1` 接 `a`、`0` 接 `b`，选择端接 `sel`，输出 `y`"
+                    ],
+                    [
+                      "`always @(*) if (en) y = a;`（缺 `else`）",
+                      "**电平敏感 D 锁存器（Latch）**",
+                      "画 D 锁存器方框（使能端 `EN` **不能画三角 `▶`**！）"
+                    ],
+                    [
+                      "`always @(posedge clk) if (en) q <= d;`",
+                      "**带使能反馈 MUX + 1 个 D 触发器**",
+                      "2 选 1 MUX（`en=1` 选 `d`，`en=0` 选 `q` 反馈）接 DFF 输入 `D`"
+                    ],
+                    [
+                      "`always @(posedge clk) if (!rst) q <= 0; else q <= d;`（同步复位）",
+                      "**与门（`d & rst`）+ 1 个 D 触发器**",
+                      "`d` 与 `rst` 经与门后接入 DFF 的 `D` 端（非异步清零端！）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "**对比代码（期末画图原题核心片段）**：\n```verilog\n// 经典对比 1：非阻塞赋值 -> 综合为 2 级串联 D 触发器（移位寄存器）\nalways @(posedge clk) begin\n    b <= a;\n    c <= b;\nend\n\n// 经典对比 2：阻塞赋值 -> 综合为 1 级 D 触发器（输出端并联 b 和 c）\nalways @(posedge clk) begin\n    b = a;\n    c = b;\nend\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-8-2",
+              "title": "8.2 静态时序分析核心概念与毛刺/亚稳态防护",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "核心术语",
+                      "定义与公式",
+                      "违例后果与优化手段"
+                    ],
+                    [
+                      "建立时间 $T_{su}$",
+                      "时钟有效沿到来**之前**，输入数据必须提前保持稳定的最短时间",
+                      "违例 → 采到旧值或亚稳态；解决：**降低时钟频率、插入流水线寄存器、优化组合关键路径**。"
+                    ],
+                    [
+                      "保持时间 $T_h$",
+                      "时钟有效沿到来**之后**，输入数据必须继续保持稳定的最短时间",
+                      "违例 → 采到新数据（穿透）；解决：**插入缓冲器（Buffer）增加路径延迟、控制时钟偏移 Skew**。"
+                    ],
+                    [
+                      "时钟周期约束",
+                      "$T_{clk} \\ge T_{co} + T_{comb,max} + T_{su} - T_{skew}$",
+                      "决定了系统最高工作频率 $f_{max} = 1 / T_{clk,min}$。"
+                    ],
+                    [
+                      "保持时间约束",
+                      "$T_{co,min} + T_{comb,min} \\ge T_h + T_{skew}$",
+                      "与时钟频率无关！降频不能修复保持时间违例。"
+                    ],
+                    [
+                      "亚稳态（Metastability）",
+                      "异步信号违反 $T_{su}/T_h$ 时触发器输出在 0/1 间振荡不定",
+                      "跨时钟域单比特信号用**两级同步触发器（打两拍）**；多比特总线用**格雷码 + 异步 FIFO**。"
+                    ],
+                    [
+                      "竞争-冒险毛刺消除",
+                      "组合路径延迟差导致的瞬时错误脉冲",
+                      "① 同步寄存打拍（最有效）；② 卡诺图增加冗余项；③ 格雷码计数避免多比特同时跳变。"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n// 异步单比特信号两级同步器（打两拍消亚稳态标准写法）\nmodule sync_2ff (\n    input  wire clk,\n    input  wire rst_n,\n    input  wire async_in,\n    output reg  sync_out\n);\n    reg stage1;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            stage1   <= 1'b0;\n            sync_out <= 1'b0;\n        end else begin\n            stage1   <= async_in;   // 第一拍吸收亚稳态\n            sync_out <= stage1;     // 第二拍输出稳定同步信号\n        end\n    end\nendmodule\n```"
+                }
+              ]
+            },
+            {
+              "id": "dl-v-sec-8-3",
+              "title": "8.3 Testbench 标准默写模板与 timescale 填空考点",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "填空必背：timescale 指令含义与舍入规则",
+                  "text": "• 语法：`` `timescale <时间单位> / <时间精度> ``（位于所有模块声明之前，反引号 `` ` `` 开头，末尾**无分号**）。\n• **真题实例**：`` `timescale 5ns / 1ps `` 表示：**仿真时间单位为 `5ns`**（即 `#1` 延迟 `5ns`），**仿真时间精度为 `1ps`**（延迟按 `1ps` 舍入）。\n• **规则**：时间单位必须大于或等于时间精度（例如 `1ns / 10ps` 合法，`1ps / 1ns` 非法！）。"
+                },
+                {
+                  "type": "p",
+                  "text": "• **Testbench 书写 4 步套路**：\n  ① 顶层测试模块无端口：`module tb_xxx;`；\n  ② 被测模块（DUT）的输入在 Testbench 中声明为 `reg`，输出声明为 `wire`；\n  ③ 用 `always #5 clk = ~clk;` 生成周期为 `10` 个时间单位的方波时钟；\n  ④ 用 `initial begin ... end` 施加复位与输入激励序列，最后调用仿真结束系统任务退出。"
+                },
+                {
+                  "type": "p",
+                  "text": "```verilog\n`timescale 1ns / 1ps\n\nmodule tb_moore_101;\n    // 1. 被测模块的输入用 reg，输出用 wire\n    reg  clk;\n    reg  rst_n;\n    reg  cin;\n    wire detected;\n\n    // 2. 例化被测设计（DUT）\n    moore_101 u_dut (\n        .clk      (clk),\n        .rst_n    (rst_n),\n        .cin      (cin),\n        .detected (detected)\n    );\n\n    // 3. 生成周期为 10ns 的时钟（每 5ns 翻转一次）\n    initial clk = 1'b0;\n    always #5 clk = ~clk;\n\n    // 4. 施加复位与激励序列（测试重叠序列 10101）\n    initial begin\n        rst_n = 1'b0;\n        cin   = 1'b0;\n        #12 rst_n = 1'b1;   // 释放复位\n\n        @(negedge clk) cin = 1'b1; // 1\n        @(negedge clk) cin = 1'b0; // 10\n        @(negedge clk) cin = 1'b1; // 101 -> 命中第 1 次\n        @(negedge clk) cin = 1'b0; // 1010\n        @(negedge clk) cin = 1'b1; // 10101 -> 重叠命中第 2 次\n        @(negedge clk) cin = 1'b0;\n\n        #20;\n        $display(\"Simulation finished at time %t\", $time);\n        $finish;\n    end\nendmodule\n```"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "dl-big-guide",
       "fileName": "数字逻辑六大计算与画图题型零基础通关手册.md",
       "shortLabel": "★ 六大计算与画图题型通关",

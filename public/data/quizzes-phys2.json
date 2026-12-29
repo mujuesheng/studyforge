@@ -204,12 +204,12 @@
       "type": "填空",
       "sourceTag": "官方考纲母题",
       "schoolBadge": "气体动理论 · 课堂例题",
-      "stem": "氮气在标准状态下平均碰撞频率 $\\overline{Z} = 5.42\\times 10^8\\ \\mathrm{s^{-1}}$，平均自由程 $\\overline{\\lambda} = 6.0\\times 10^{-8}\\ \\mathrm{m}$。若温度保持不变，气体压强降至原来的 0.1 倍，则此时分子的平均自由程 $\\overline{\\lambda}' =$ ____ $\\mathrm{m}$，平均碰撞频率 $\\overline{Z}' =$ ____ $\\mathrm{s^{-1}}$。",
-      "correctAnswer": "$6.0\\times 10^{-7}$；$5.42\\times 10^7$",
-      "analysis": "由 $\\overline{\\lambda} = \\frac{kT}{\\sqrt{2}\\pi d^2 p}$ 和 $\\overline{Z} = \\frac{\\sqrt{2}\\pi d^2 p \\overline{v}}{kT}$ 可知，温度 $T$ 不变时 $\\overline{v}$ 不变，且 $\\overline{\\lambda} \\propto \\frac{1}{p}$、$\\overline{Z} \\propto p$。压强降为 0.1 倍时，$\\overline{\\lambda}' = 10\\overline{\\lambda} = 6.0\\times 10^{-7}\\ \\mathrm{m}$，$\\overline{Z}' = 0.1\\overline{Z} = 5.42\\times 10^7\\ \\mathrm{s^{-1}}$。",
+      "stem": "氮气在标准状态下平均碰撞频率 $\\overline{Z} = 7.57\\times 10^9\\ \\mathrm{s^{-1}}$，平均自由程 $\\overline{\\lambda} = 6.0\\times 10^{-8}\\ \\mathrm{m}$。若温度保持不变，气体压强降至原来的 0.1 倍，则此时分子的平均自由程 $\\overline{\\lambda}' =$ ____ $\\mathrm{m}$，平均碰撞频率 $\\overline{Z}' =$ ____ $\\mathrm{s^{-1}}$。",
+      "correctAnswer": "$6.0\\times 10^{-7}$；$7.57\\times 10^8$",
+      "analysis": "由 $\\overline{\\lambda} = \\frac{kT}{\\sqrt{2}\\pi d^2 p}$ 和 $\\overline{Z} = \\frac{\\sqrt{2}\\pi d^2 p \\overline{v}}{kT}$ 可知，温度 $T$ 不变时 $\\overline{v}$ 不变，且 $\\overline{\\lambda} \\propto \\frac{1}{p}$、$\\overline{Z} \\propto p$。压强降为 0.1 倍时，$\\overline{\\lambda}' = 10\\overline{\\lambda} = 6.0\\times 10^{-7}\\ \\mathrm{m}$，$\\overline{Z}' = 0.1\\overline{Z} = 7.57\\times 10^8\\ \\mathrm{s^{-1}}$。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "$6.0\\times 10^{-7}$；$5.42\\times 10^7$",
+        "shortAnswer": "$6.0\\times 10^{-7}$；$7.57\\times 10^8$",
         "oneLineReason": "等温条件下 $\\overline{\\lambda}\\propto 1/p$、$\\overline{Z}\\propto p$，压强变为 0.1 倍则自由程变 10 倍、碰撞频率变 0.1 倍。"
       }
     },
@@ -2010,7 +2010,7 @@
       "type": "综合大题",
       "sourceTag": "官方考纲母题",
       "schoolBadge": "光的干涉 · 课堂例题大题",
-      "stem": "在如图所示的杨氏双缝干涉实验中，若用折射率 $n_1 = 1.4$ 的薄玻璃片覆盖缝 $S_1$，同时用相同厚度的折射率 $n_2 = 1.7$ 的薄玻璃片覆盖缝 $S_2$，使屏上原来未放玻璃片时的中央零级明纹处 $O$ 点恰好变为第 5 级明纹。设单色光波长 $\\lambda = 480\\ \\mathrm{nm}$，求玻璃片的厚度 $e$（认为光线垂直穿过玻璃片），并说明零级明纹向哪一侧移动。",
+      "stem": "在如图所示的杨氏双缝干涉实验中，若用折射率 $n_1 = 1.4$ 的薄玻璃片覆盖缝 $S_1$，同时用相同厚度的折射率 $n_2 = 1.7$ 的薄玻璃片覆盖缝 $S_2$，使屏上原来未放玻璃片时的中央零级明纹处 $O$ 点恰好变为第 5 级明纹。设单色光波长 $\\lambda = 480\\ \\mathrm{nm}$，求玻璃片的厚度 $e$（图中标注为 $d$，认为光线垂直穿过玻璃片），并说明零级明纹向哪一侧移动。",
       "correctAnswer": "玻璃片厚度 $e = 8.0\\times 10^{-6}\\ \\mathrm{m} = 8.0\\ \\mu\\mathrm{m}$；零级明纹向 $S_2$（折射率较大）一侧移动。",
       "analysis": "两缝均覆盖等厚介质片时，直接在 $O$ 点写出两条光线的光程并相减，几何路程 $r_2 - r_1 = 0$，两片引入的净光程差即为 $(n_2 - n_1)e$！",
       "formulaGuide": {
@@ -2120,7 +2120,7 @@
       "type": "综合大题",
       "sourceTag": "官方考纲母题",
       "schoolBadge": "光的干涉 · 课堂例题大题",
-      "stem": "如图所示，为测量微小钢球的直径 $D$，将钢球夹在两块长 $L = 20\\ \\mathrm{mm}$ 的平玻璃板一端构成空气劈尖（$n = 1$）。用波长 $\\lambda = 589.3\\ \\mathrm{nm}$ 的钠黄光垂直照射劈尖，测得相邻两暗条纹之间的间距 $\\Delta l = 1.18\\times 10^{-4}\\ \\mathrm{m}$。求：\n（1）空气劈尖的夹角 $\\theta$（用弧度表示）；\n（2）钢球的直径 $D$；\n（3）在整个 $L = 20\\ \\mathrm{mm}$ 长度上，共可观察到多少条暗纹？",
+      "stem": "如图所示，为测量微小钢球的直径 $D$，将钢球夹在两块长 $L = 20\\ \\mathrm{mm}$ 的平玻璃板一端构成空气劈尖（$n = 1$，图中钢球直径与劈尖长度分别记作 $d$ 与 $l$）。用波长 $\\lambda = 589.3\\ \\mathrm{nm}$ 的钠黄光垂直照射劈尖，测得相邻两暗条纹之间的间距 $\\Delta l = 1.18\\times 10^{-4}\\ \\mathrm{m}$。求：\n（1）空气劈尖的夹角 $\\theta$（用弧度表示）；\n（2）钢球的直径 $D$；\n（3）在整个 $L = 20\\ \\mathrm{mm}$ 长度上，共可观察到多少条暗纹？",
       "correctAnswer": "（1）$\\theta \\approx 2.50\\times 10^{-3}\\ \\mathrm{rad}$；\n（2）$D \\approx 5.0\\times 10^{-5}\\ \\mathrm{m} = 0.050\\ \\mathrm{mm}$；\n（3）共可观察到 170 条暗纹（含棱边第 0 级暗纹）。",
       "analysis": "劈尖测厚两大公式一键通关：相邻条纹对应厚度差恒为 $\\Delta e = \\frac{\\lambda}{2n}$，由相似三角形 $\\frac{D}{L} = \\theta = \\frac{\\Delta e}{\\Delta l} = \\frac{\\lambda}{2n\\Delta l}$，直接解出 $D = \\frac{\\lambda L}{2n\\Delta l}$！",
       "formulaGuide": {
@@ -2341,7 +2341,7 @@
       "type": "单选",
       "sourceTag": "经典教材母题",
       "schoolBadge": "光的衍射 · 高频单选",
-      "stem": "为了提高天文望远镜的最小分辨角（提高光学仪器的分辨本领），下列措施有效的是（ ）。",
+      "stem": "为了减小天文望远镜的最小分辨角（提高光学仪器的分辨本领），下列措施有效的是（ ）。",
       "options": [
         "A. 增大物镜口径 $D$，或改用更短波长的光",
         "B. 减小物镜口径 $D$，或改用更长波长的光",
@@ -3682,7 +3682,7 @@
       "stemImages": [
         {
           "src": "/quiz-images/phys2/ch09-infinite-well.png",
-          "caption": "一维无限深势阱波函数 $\\phi(x)$、概率密度 $\\rho(x)$ 与能级图"
+          "caption": "一维无限深势阱波函数 $\\psi(x)$、概率密度 $\\rho(x)$ 与能级图"
         }
       ],
       "videoQuery": "大学物理 量子力学 一维无限深势阱 薛定谔方程 概率密度 例题"
