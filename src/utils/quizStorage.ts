@@ -133,7 +133,7 @@ export function getNormalizedChapter(q: ExamQuestion): string {
 }
 
 export function parseMultiAnswerLetters(ans: string): string[] {
-  const letters = ans.toUpperCase().match(/[A-E]/g) || [];
+  const letters = ans.toUpperCase().match(/[A-H]/g) || [];
   return Array.from(new Set(letters)).sort();
 }
 
@@ -167,17 +167,67 @@ export function isOptionMatch(opt: string, optIdx: number, correctAnswer: string
   if (cleanOpt === cleanAns) return true;
   if (optIdx >= 0) {
     const letter = String.fromCharCode(65 + optIdx);
-    if (/^[A-Ea-e]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
+    if (/^[A-Ha-h]$/.test(cleanAns) && cleanAns.toUpperCase() === letter) return true;
   }
-  // Require explicit delimiter after A-E so values like "A 类" / "B 类" / "C 类" are never stripped!
-  const stripPrefix = (s: string) => s.replace(/^[A-Ea-e][.、):：]\s*/, '').trim();
+  // Require explicit delimiter after A-H so values like "A 类" / "B 类" / "C 类" are never stripped!
+  const stripPrefix = (s: string) => s.replace(/^[A-Ha-h][.、):：]\s*/, '').trim();
   const strippedOpt = stripPrefix(cleanOpt);
   const strippedAns = stripPrefix(cleanAns);
   return Boolean(strippedOpt && strippedAns && strippedOpt === strippedAns);
 }
 
 export function stripOptionLetterPrefix(opt: string): string {
-  return opt.replace(/^[A-Ea-e][.、):：]\s*/, '').trim() || opt;
+  return opt.replace(/^[A-Ha-h][.、):：]\s*/, '').trim() || opt;
+}
+
+/**
+ * Adaptive MCQ option grid layout supporting 2, 3, 4, 5, 6, 7, 8 options without orphan cells
+ * or horizontal formula overflow.
+ * - True/False (`判断`): 2 columns on sm+.
+ * - Wide formulas (matrices, multiple fractions, multi-integrals) or long options (>32 visible chars):
+ *   always stack 1-column full-width so nothing wraps awkwardly or overflows.
+ * - 3 short options: 3 equal columns (sm:grid-cols-3), otherwise 1-column stack (no 2+1 orphan).
+ * - 5 or 7 options (odd >= 5): uniform 1-column stack (zero orphan bias).
+ * - 6 short options: 3x2 grid (sm:grid-cols-3), medium: 2x3 grid (sm:grid-cols-2).
+ * - 2, 4, 8 short/medium options: clean 2-column grid (sm:grid-cols-2).
+ */
+export function getAdaptiveOptionGridClass(options: string[], isJudge = false): string {
+  const count = options.length;
+  if (count <= 1) return 'grid-cols-1';
+  if (isJudge && count === 2) return 'grid-cols-1 sm:grid-cols-2';
+
+  let maxVisibleLen = 0;
+  let hasWideMath = false;
+
+  for (const rawOpt of options) {
+    const body = stripOptionLetterPrefix(rawOpt);
+    if (
+      /\\begin\{|\\iint|\\iiint|\\sum_|\\int_|\\lim_/.test(body) ||
+      (body.match(/\\[dt]?frac\{/g) || []).length >= 2
+    ) {
+      hasWideMath = true;
+    }
+    const approxVisible = body
+      .replace(/\$\$?([^$]+)\$\$?/g, '$1')
+      .replace(/\\[a-zA-Z]+/g, 'x')
+      .replace(/[{}^_\s]/g, '').length;
+    if (approxVisible > maxVisibleLen) maxVisibleLen = approxVisible;
+  }
+
+  if (hasWideMath || maxVisibleLen > 32) {
+    return 'grid-cols-1';
+  }
+  if (count === 3) {
+    return maxVisibleLen <= 16 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1';
+  }
+  if (count === 6) {
+    return maxVisibleLen <= 16 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+  }
+  if (count % 2 === 1) {
+    // 5, 7, ... odd counts stack uniformly so the last choice is never an awkward orphan
+    return 'grid-cols-1';
+  }
+  return 'grid-cols-1 sm:grid-cols-2';
 }
 
 export function evaluateQuestionStatus(

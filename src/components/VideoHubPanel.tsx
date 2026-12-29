@@ -89,11 +89,11 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
           未匹配到包含「{search}」的视频专题，请清空搜索词查看全部 {allItems.length} 组视频。
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className={`grid gap-3 ${items.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
           {items.map((item) => (
             <div
               key={item.chapter + item.tag + item.title}
-              className="bg-white rounded-xl border border-stone-200/90 p-4 hover:border-stone-400 transition flex flex-col justify-between gap-3"
+              className="min-w-0 bg-white rounded-xl border border-stone-200/90 p-4 hover:border-stone-400 transition flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5 flex-wrap">

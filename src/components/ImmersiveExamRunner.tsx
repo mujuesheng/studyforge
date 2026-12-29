@@ -19,6 +19,7 @@ import { StemFiguresStrip } from './StemFiguresStrip';
 import { ExamQuestion } from '../types/study';
 import {
   evaluateQuestionStatus,
+  getAdaptiveOptionGridClass,
   getNormalizedChapter,
   gradeFillBlankAnswer,
   ImmersiveExamSession,
@@ -526,7 +527,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
       )}
 
       {/* Question Card */}
-      <div className="bg-white rounded-xl border border-stone-200/90 p-5 sm:p-7 space-y-5">
+      <div className="bg-white rounded-xl border border-stone-200/90 p-4 sm:p-7 space-y-5 min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-stone-100">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="px-2 py-0.5 rounded bg-stone-900 text-white text-[11px] font-medium">{q.type}</span>
@@ -587,7 +588,7 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
         {/* MCQ / Subjective Workspace */}
         {isMcq && q.options ? (
           <div className="space-y-3.5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className={`grid gap-2.5 ${getAdaptiveOptionGridClass(q.options, q.type === '判断')}`}>
               {q.options.map((opt, optIdx) => {
                 const letter = String.fromCharCode(65 + optIdx);
                 const chosenMultiLetters = isMulti && chosen !== undefined ? parseMultiAnswerLetters(chosen) : [];
@@ -599,8 +600,9 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                 const isRightOption = isMulti
                   ? correctMultiLetters.includes(letter)
                   : isOptionMatch(opt, optIdx, q.correctAnswer);
-                const letterLabel = q.options && q.options.length > 2 ? letter : optIdx === 0 ? '对' : '错';
-                const displayText = q.options && q.options.length > 2 ? stripOptionLetterPrefix(opt) : opt;
+                const isJudgeQ = q.type === '判断' && q.options && q.options.length === 2;
+                const letterLabel = isJudgeQ ? (optIdx === 0 ? '对' : '错') : letter;
+                const displayText = isJudgeQ ? opt : stripOptionLetterPrefix(opt);
 
                 let cardClass = 'border-stone-200/90 bg-white text-stone-800 hover:bg-[#FAF9F6] hover:border-stone-400';
                 let badgeClass = 'bg-stone-100 text-stone-600 border-stone-200/80';
@@ -652,13 +654,13 @@ export const ImmersiveExamRunner: React.FC<ImmersiveExamRunnerProps> = ({
                         });
                       }
                     }}
-                    className={`text-left flex items-start justify-between gap-2.5 px-3.5 py-3 text-[14px] rounded-lg border transition cursor-pointer ${cardClass}`}
+                    className={`text-left flex items-start justify-between gap-2.5 px-3.5 py-3 text-[14px] rounded-lg border transition cursor-pointer min-w-0 max-w-full overflow-hidden ${cardClass}`}
                   >
-                    <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-semibold mt-0.5 ${badgeClass}`}>
                         {letterLabel}
                       </span>
-                      <span className="leading-relaxed whitespace-pre-wrap break-words">
+                      <span className="leading-relaxed whitespace-pre-wrap break-words min-w-0 flex-1 overflow-x-auto">
                         {renderInlineRichText(displayText)}
                       </span>
                     </div>

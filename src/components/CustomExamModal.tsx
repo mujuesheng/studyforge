@@ -284,18 +284,32 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
             <div className="flex flex-wrap gap-2">
               {courses.map((c) => {
                 const active = selectedCourses.includes(c.id);
+                const qCount = c.isLocal
+                  ? examBank.filter((q) => q.courseId === c.id).length
+                  : (c.questionCount ?? examBank.filter((q) => q.courseId === c.id).length);
+                const isGuideOnly = c.isLocal && qCount === 0;
                 return (
                   <button
                     key={c.id}
                     type="button"
+                    disabled={isGuideOnly}
                     onClick={() => toggleCourse(c.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
-                      active
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                      isGuideOnly
+                        ? 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
+                        : active
+                          ? 'bg-stone-900 text-white border-stone-900 cursor-pointer'
+                          : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer'
                     }`}
                   >
-                    {c.name}
+                    <span>{c.name}</span>
+                    {isGuideOnly ? (
+                      <span className="text-[10px] text-stone-400">仅资料</span>
+                    ) : (
+                      <span className={`text-[10.5px] tabular-nums ${active ? 'text-stone-300' : 'text-stone-400'}`}>
+                        {qCount}
+                      </span>
+                    )}
                   </button>
                 );
               })}

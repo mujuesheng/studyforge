@@ -1258,7 +1258,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         </aside>
 
         {/* Right Full Content Reader with Real Region Box Selection */}
-        <div className="lg:col-span-8 space-y-3">
+        <div className="lg:col-span-8 min-w-0 space-y-3">
           {activeSection && activeChapter && (
             <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
               {/* Section Toolbar — Zero Gradient */}

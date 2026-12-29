@@ -16,6 +16,7 @@
     color: var(--ink-primary);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   body {
@@ -23,7 +24,20 @@
     background-color: var(--paper-ground);
     color: var(--ink-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
   }
+}
+
+/* Prevent wide KaTeX equations from blowing out flex/grid cards on mobile or narrow columns */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.katex {
+  max-width: 100%;
 }
 
 .tabular-nums {

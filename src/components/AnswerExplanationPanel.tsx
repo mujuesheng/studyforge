@@ -111,21 +111,21 @@ const FormulaProvenanceCard: React.FC<{
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className={`grid gap-2 ${guide.variables.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
         {guide.variables.map((v, vi) => {
           const badge = v.source ? SOURCE_BADGE_MAP[v.source] : null;
           return (
             <div
               key={vi}
-              className="rounded-lg bg-[#FAF9F6] border border-stone-200/80 px-3 py-2 text-xs space-y-1.5"
+              className="min-w-0 rounded-lg bg-[#FAF9F6] border border-stone-200/80 px-3 py-2 text-xs space-y-1.5 overflow-hidden"
             >
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                  <span className="shrink-0 font-mono font-semibold text-stone-900 bg-white border border-stone-200 px-1.5 py-0.5 rounded">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
+                  <span className="shrink-0 font-mono font-semibold text-stone-900 bg-white border border-stone-200 px-1.5 py-0.5 rounded max-w-full overflow-x-auto">
                     {renderInlineRichText(v.symbol)}
                   </span>
                   {v.value && (
-                    <span className="font-mono font-semibold text-stone-800 bg-stone-100/90 px-1.5 py-0.5 rounded break-all">
+                    <span className="font-mono font-semibold text-stone-800 bg-stone-100/90 px-1.5 py-0.5 rounded break-words max-w-full overflow-x-auto">
                       {renderInlineRichText(
                         v.value.trim().startsWith('=') ||
                           /^[A-Za-z_\u4e00-\u9fff0-9$]+\s*=/.test(v.value.trim())
@@ -330,7 +330,9 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
                         >
                           {opt.isCorrect ? `✓ ${cleanLetter}` : `✗ ${cleanLetter}`}
                         </span>
-                        <span className="flex-1 break-words">{renderInlineRichText(opt.reason)}</span>
+                        <span className="flex-1 min-w-0 break-words overflow-x-auto">
+                          {renderInlineRichText(opt.reason)}
+                        </span>
                       </div>
                     );
                   })}

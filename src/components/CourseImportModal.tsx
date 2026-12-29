@@ -29,6 +29,7 @@ import {
   SAMPLE_COURSE_PACKAGE_JSON,
 } from '../utils/coursePackageImporter';
 import { exportLocalCourseAsZip, formatBytes } from '../utils/localCourseStore';
+import { getAdaptiveOptionGridClass } from '../utils/quizStorage';
 import { renderInlineRichText } from '../utils/readableText';
 import { AnswerDisplayMode, AnswerExplanationPanel } from './AnswerExplanationPanel';
 
@@ -760,11 +761,16 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                             {renderInlineRichText(activeSampleQuestion.stem)}
                           </div>
                           {activeSampleQuestion.options && activeSampleQuestion.options.length > 0 && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            <div
+                              className={`grid gap-1.5 ${getAdaptiveOptionGridClass(
+                                activeSampleQuestion.options,
+                                activeSampleQuestion.type === '判断'
+                              )}`}
+                            >
                               {activeSampleQuestion.options.map((opt, oi) => (
                                 <div
                                   key={oi}
-                                  className="px-2.5 py-1.5 rounded-lg border border-stone-200/80 bg-[#FAF9F6] text-xs text-stone-800"
+                                  className="min-w-0 px-2.5 py-1.5 rounded-lg border border-stone-200/80 bg-[#FAF9F6] text-xs text-stone-800 break-words overflow-x-auto"
                                 >
                                   {renderInlineRichText(opt)}
                                 </div>

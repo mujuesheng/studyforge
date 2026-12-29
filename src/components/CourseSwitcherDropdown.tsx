@@ -116,7 +116,7 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 mt-2 w-[min(92vw,440px)] bg-white rounded-xl border border-stone-200/95 shadow-[0_16px_44px_rgba(28,25,23,0.14)] overflow-hidden z-50"
+          className="fixed left-3 right-3 top-[58px] w-auto sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2 sm:w-[440px] bg-white rounded-xl border border-stone-200/95 shadow-[0_16px_44px_rgba(28,25,23,0.14)] overflow-hidden z-50"
         >
           {/* Search Bar */}
           <div className="p-2.5 border-b border-stone-100 bg-[#FAF9F6]">
@@ -165,7 +165,7 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
               </div>
 
               {local.length > 0 ? (
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className={`grid gap-1.5 ${local.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
                   {local.map((c) => {
                     const active = c.id === currentCourse.id;
                     const qCount = countByCourse[c.id] ?? c.questionCount ?? 0;
