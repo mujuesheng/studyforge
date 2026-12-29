@@ -76,10 +76,10 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer max-w-[210px] sm:max-w-[280px] ${
+        className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 border text-xs font-medium transition cursor-pointer max-w-[210px] sm:max-w-[280px] ${
           open
-            ? 'bg-stone-900 text-white border-stone-900 shadow-sm'
-            : 'bg-stone-100/90 text-stone-900 border-stone-200/80 hover:bg-stone-100 hover:border-stone-300'
+            ? 'bg-stone-900 text-white border-stone-900 sf-btn-ink'
+            : 'bg-[#FFFDF9] text-stone-900 border-stone-400/90 hover:border-stone-900 sf-option'
         }`}
         title={`切换学科（当前：${currentCourse.name}）`}
       >
@@ -112,7 +112,7 @@ export const CourseSwitcherDropdown: React.FC<CourseSwitcherDropdownProps> = ({
       {open && (
         <div
           role="listbox"
-          className="fixed left-3 right-3 top-[58px] w-auto sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2 sm:w-[440px] bg-white rounded-xl border border-stone-200/95 shadow-[0_16px_44px_rgba(28,25,23,0.14)] overflow-hidden z-50"
+          className="fixed left-3 right-3 top-[58px] w-auto sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2 sm:w-[440px] sf-modal overflow-hidden z-50"
         >
           {/* Search Bar */}
           <div className="p-2.5 border-b border-stone-100 bg-[#FAF9F6]">

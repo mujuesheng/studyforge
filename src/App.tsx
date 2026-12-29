@@ -845,9 +845,9 @@ export function App() {
   }, [examBank, loadAllCourseQuizzes]);
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-stone-900 flex flex-col">
-      {/* Clean Responsive Top Bar — Editorial Warm Paper & Ink */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/90 px-3 sm:px-5 py-2 lg:py-0 lg:h-[54px] flex items-center">
+    <div className="min-h-screen text-stone-900 flex flex-col">
+      {/* Clean Responsive Top Bar — Archival Index-Card Desk */}
+      <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-xs border-b-[1.5px] border-stone-900 px-3 sm:px-5 py-2 lg:py-0 lg:h-[54px] flex items-center">
         <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
           {/* Row 1 (Mobile) / Left (Desktop): Brand + Dynamic Multi-Course Switcher + Mobile Utilities */}
           <div className="flex items-center justify-between lg:justify-start gap-1.5 sm:gap-3 min-w-0">
@@ -869,7 +869,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => openImportModal('import')}
-                className="hidden lg:inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="hidden lg:inline-flex items-center px-2.5 py-1.5 text-xs font-medium border border-stone-400/90 bg-[#FFFDF9] text-stone-700 hover:bg-stone-100 hover:text-stone-950 hover:border-stone-900 sf-option cursor-pointer shrink-0 whitespace-nowrap"
                 title="导入本地课程包"
               >
                 导入课程
@@ -881,7 +881,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => openImportModal('import')}
-                className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center px-2 py-1 text-[11px] font-medium border bg-[#FFFDF9] text-stone-700 border-stone-400/90 hover:border-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="导入自定义课程包"
               >
                 导入
@@ -889,7 +889,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setSyncModalOpen(true)}
-                className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center px-2 py-1 text-[11px] font-medium border bg-[#FFFDF9] text-stone-700 border-stone-400/90 hover:border-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="备份与同步刷题进度"
               >
                 同步
@@ -913,10 +913,10 @@ export function App() {
                     }
                     setSection(tab.id);
                   }}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-stone-900 !text-white'
-                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                      ? 'bg-stone-900 !text-white sf-btn-ink'
+                      : 'text-stone-700 hover:bg-stone-200/60 hover:text-stone-950 border border-transparent'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -939,7 +939,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setSyncModalOpen(true)}
-              className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex items-center px-2.5 py-1.5 text-xs font-medium border bg-[#FFFDF9] text-stone-700 border-stone-400/90 hover:bg-stone-100 hover:text-stone-950 hover:border-stone-900 sf-option cursor-pointer shrink-0 whitespace-nowrap"
               title="导出或导入本地刷题缓存"
             >
               备份同步
@@ -953,7 +953,7 @@ export function App() {
         {/* SECTION 1: 刷题 (Daily Practice OR Full-Width Immersive Exam Mode) */}
         {section === 'quiz' && (
           loadingActiveBank ? (
-            <div className="bg-white rounded-xl border border-stone-200/90 p-10 text-center text-sm text-stone-500">
+            <div className="sf-panel p-10 text-center text-sm text-stone-500">
               正在加载《{currentCourse.name}》题库…
             </div>
           ) : examActive && examSession ? (
@@ -1116,7 +1116,7 @@ export function App() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-stone-200/90 px-3 sm:px-4 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 sf-bar px-3 sm:px-4 py-2">
               <div
                 className={`${
                   hasDeck ? 'grid grid-cols-2' : 'inline-flex'

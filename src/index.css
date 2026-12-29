@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper-ground: #F7F6F2;
-  --paper-surface: #FFFFFF;
-  --paper-inset: #FAF9F6;
-  --paper-border: #E7E5E0;
+  --paper-ground: #F4F0E8;
+  --paper-surface: #FFFDF9;
+  --paper-inset: #FAF7F0;
+  --paper-border: #D6CFC3;
   --ink-primary: #1C1917;
   --ink-secondary: #57534E;
   --ink-muted: #78716C;
+  --ink-border: #292524;
+  --ink-border-mid: #B8B0A4;
+  --ink-corner: rgba(180, 83, 9, 0.72);
+  --hard-shadow-xs: 1.5px 1.5px 0 0 rgba(28, 25, 23, 0.11);
+  --hard-shadow-sm: 2px 2px 0 0 rgba(28, 25, 23, 0.14);
+  --hard-shadow-md: 3px 3px 0 0 rgba(28, 25, 23, 0.16);
+  --hard-shadow-lg: 4px 4px 0 0 rgba(28, 25, 23, 0.2);
 }
 
 @layer base {
@@ -22,9 +29,154 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     background-color: var(--paper-ground);
+    background-image: radial-gradient(rgba(28, 25, 23, 0.065) 1px, transparent 1px);
+    background-size: 18px 18px;
     color: var(--ink-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 1px;
+  }
+}
+
+/* ============================================================================
+ * ARCHIVAL INDEX-CARD HARD-EDGE DESIGN SYSTEM (Option B · Light Hard Shadow)
+ * Eliminates generic rounded-card AI templates while preserving crisp legibility
+ * for dense Chinese prose, academic tables, and KaTeX equations.
+ * ============================================================================ */
+
+/* 1. Crisp 0px corners globally across cards, panels, buttons, pills & modals (preserve tiny status dots) */
+:where(
+  .rounded,
+  .rounded-xs,
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-r-lg,
+  .rounded-l-none,
+  button.rounded-full
+) {
+  border-radius: 0px !important;
+}
+
+/* 2. Replace soft blurry Tailwind shadows with light, crisp stepped hard shadows */
+:where(.shadow-2xs, .shadow-xs, .shadow-sm) {
+  box-shadow: var(--hard-shadow-xs) !important;
+}
+
+:where(.shadow, .shadow-md) {
+  box-shadow: var(--hard-shadow-sm) !important;
+}
+
+:where(.shadow-lg) {
+  box-shadow: var(--hard-shadow-md) !important;
+}
+
+:where(.shadow-xl, .shadow-2xl) {
+  box-shadow: var(--hard-shadow-lg) !important;
+}
+
+@layer components {
+  /* Primary study / reading sheet: crisp ink frame + light hard shadow + corner registration ticks */
+  .sf-card-primary {
+    position: relative;
+    background-color: var(--paper-surface);
+    border: 1.5px solid var(--ink-border);
+    box-shadow: var(--hard-shadow-md);
+  }
+
+  .sf-card-primary::before,
+  .sf-card-primary::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    pointer-events: none;
+    border-color: var(--ink-corner);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .sf-card-primary::before {
+    top: 5px;
+    left: 5px;
+    border-width: 1.5px 0 0 1.5px;
+  }
+
+  .sf-card-primary::after {
+    bottom: 5px;
+    right: 5px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+
+  /* Sidebar, catalog container, and secondary structural panels */
+  .sf-panel {
+    background-color: var(--paper-surface);
+    border: 1.5px solid var(--ink-border);
+    box-shadow: var(--hard-shadow-sm);
+  }
+
+  /* Slim toolbar / progress / doc-switcher bar */
+  .sf-bar {
+    background-color: var(--paper-surface);
+    border: 1.5px solid var(--ink-border);
+    box-shadow: var(--hard-shadow-sm);
+  }
+
+  /* Dialogs, popovers, dropdowns & image lightboxes */
+  .sf-modal {
+    background-color: var(--paper-surface);
+    border: 1.5px solid var(--ink-primary);
+    box-shadow: var(--hard-shadow-lg);
+  }
+
+  /* Tactile index-card option button */
+  .sf-option {
+    box-shadow: var(--hard-shadow-xs);
+    transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 110ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 110ms ease,
+      background-color 110ms ease;
+  }
+
+  .sf-option:hover:not(:disabled) {
+    box-shadow: var(--hard-shadow-sm);
+  }
+
+  .sf-option:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+
+  /* Primary dark ink action button */
+  .sf-btn-ink {
+    border: 1.5px solid var(--ink-primary);
+    box-shadow: var(--hard-shadow-sm);
+    transition: transform 100ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 100ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 120ms ease;
+  }
+
+  .sf-btn-ink:hover:not(:disabled) {
+    box-shadow: 2.5px 2.5px 0 0 rgba(180, 83, 9, 0.32);
+  }
+
+  .sf-btn-ink:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+
+  /* Crisp archival callout strip */
+  .sf-callout {
+    border-top: 1px solid var(--paper-border);
+    border-right: 1px solid var(--paper-border);
+    border-bottom: 1px solid var(--paper-border);
   }
 }
 
@@ -46,11 +198,11 @@
 
 /* Subtle warm dot grid for study canvas */
 .bg-dot-grid {
-  background-image: radial-gradient(#d6d3cd 1px, transparent 1px);
+  background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
-/* Restrained warm scrollbars */
+/* Restrained crisp scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -59,9 +211,15 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d3cd;
-  border-radius: 9999px;
+  background: #c8c0b4;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #8c8478;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-option,
+  .sf-btn-ink {
+    transition: none;
+  }
 }

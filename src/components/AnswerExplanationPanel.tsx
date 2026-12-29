@@ -84,7 +84,7 @@ const FormulaProvenanceCard: React.FC<{
       </div>
 
       {guide.why && (
-        <div className="border-l-2 border-stone-400 bg-[#FAF9F6] rounded-r-lg px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed">
+        <div className="sf-callout border-l-[3px] border-l-stone-700 bg-[#FAF7F0] px-3.5 py-2.5 text-[12.5px] text-stone-800 leading-relaxed">
           <span className="font-semibold text-stone-900 mr-1">
             {isSe ? '为什么这样画/选此法：' : '为什么用这个公式：'}
           </span>
@@ -269,7 +269,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
         em.kind === 'objective' ? (
           <div className="space-y-4">
             {/* Direct Answer Lead */}
-            <div className="flex flex-wrap items-baseline gap-3 border-l-2 border-emerald-600 bg-[#FAF9F6] px-4 py-3 rounded-r-lg">
+            <div className="flex flex-wrap items-baseline gap-3 sf-callout border-l-[3px] border-l-emerald-700 bg-[#FAF7F0] px-4 py-3">
               <div className="inline-flex items-center gap-2 shrink-0">
                 <span className="text-xs text-stone-500">答案</span>
                 <span className="px-2.5 py-0.5 rounded-md bg-emerald-700 text-white text-sm font-semibold tracking-wide tabular-nums">
@@ -317,14 +317,14 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             )}
 
             {em.quickTrick && (
-              <div className="border-l-2 border-stone-400 bg-[#FAF9F6] rounded-r-lg px-4 py-2.5 text-[13px] text-stone-800 leading-relaxed">
+              <div className="sf-callout border-l-[3px] border-l-stone-700 bg-[#FAF7F0] px-4 py-2.5 text-[13px] text-stone-800 leading-relaxed">
                 <span className="font-semibold text-stone-900 mr-1.5">速通秘籍 ·</span>
                 {renderInlineRichText(em.quickTrick)}
               </div>
             )}
 
             {em.watchout && (
-              <div className="border-l-2 border-rose-400 bg-rose-50/35 rounded-r-lg px-4 py-2 text-[12.5px] text-rose-950 leading-relaxed">
+              <div className="sf-callout border-l-[3px] border-l-rose-600 bg-rose-50/35 px-4 py-2 text-[12.5px] text-rose-950 leading-relaxed">
                 <span className="font-semibold text-rose-800 mr-1.5">易错提醒 ·</span>
                 <span>{renderInlineRichText(em.watchout)}</span>
               </div>
@@ -345,7 +345,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
         ) : (
           /* Big / Calculation / PV Code / Fill-Blank / Short-Answer Cram Mode — Answer First */
           <div className="space-y-4">
-            <div className="border-l-2 border-emerald-600 bg-[#FAF9F6] rounded-r-lg px-4 py-3 space-y-1.5">
+            <div className="sf-callout border-l-[3px] border-l-emerald-700 bg-[#FAF7F0] px-4 py-3 space-y-1.5">
               <div className="text-xs font-semibold text-emerald-800">
                 {q.type === '简答'
                   ? '标准简练满分答案（直接背诵默写）'
@@ -418,7 +418,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
             )}
 
             {em.watchout && (
-              <div className="border-l-2 border-rose-400 bg-rose-50/35 rounded-r-lg px-4 py-2.5 text-[12.5px] text-rose-950 leading-relaxed">
+              <div className="sf-callout border-l-[3px] border-l-rose-600 bg-rose-50/35 px-4 py-2.5 text-[12.5px] text-rose-950 leading-relaxed">
                 <span className="font-semibold text-rose-800 mr-1.5">易错提醒 ·</span>
                 <span>{renderInlineRichText(em.watchout)}</span>
               </div>
@@ -494,7 +494,7 @@ export const AnswerExplanationPanel: React.FC<AnswerExplanationPanelProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full max-h-[92vh] bg-white rounded-xl overflow-hidden shadow-2xl border border-stone-200 flex flex-col"
+            className="relative max-w-5xl w-full max-h-[92vh] sf-modal overflow-hidden flex flex-col"
           >
             <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-stone-200 bg-[#FAF9F6]">
               <span className="text-xs sm:text-sm font-semibold text-stone-800 truncate">

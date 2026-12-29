@@ -219,7 +219,7 @@ export const CustomExamModal: React.FC<CustomExamModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl sf-modal overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Clean Editorial Header — Zero Gradient */}

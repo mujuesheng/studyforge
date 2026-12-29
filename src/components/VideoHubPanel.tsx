@@ -43,7 +43,7 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
 
   return (
     <div className="space-y-3">
-      <div className="bg-white rounded-xl border border-stone-200/90 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="sf-bar px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <h2 className="text-sm sm:text-[15px] font-semibold text-stone-900">
             {courseName} · 单考点视频索引（{allItems.length} 组）
@@ -74,15 +74,15 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
       </div>
 
       {loading ? (
-        <div className="bg-white rounded-xl border border-stone-200/90 p-8 text-center text-xs text-stone-500">
+        <div className="sf-panel p-8 text-center text-xs text-stone-500">
           正在加载《{courseName}》单考点视频库…
         </div>
       ) : allItems.length === 0 ? (
-        <div className="bg-white rounded-xl border border-stone-200/90 p-8 text-center text-xs text-stone-500">
+        <div className="sf-panel p-8 text-center text-xs text-stone-500">
           《{courseName}》暂未配置单考点视频索引。
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-white rounded-xl border border-stone-200/90 p-8 text-center text-xs text-stone-500">
+        <div className="sf-panel p-8 text-center text-xs text-stone-500">
           未匹配到包含「{search}」的视频专题，请清空搜索词查看全部 {allItems.length} 组视频。
         </div>
       ) : (
@@ -90,7 +90,7 @@ export const VideoHubPanel: React.FC<VideoHubPanelProps> = ({
           {items.map((item) => (
             <div
               key={item.chapter + item.tag + item.title}
-              className="min-w-0 bg-white rounded-xl border border-stone-200/90 p-4 hover:border-stone-400 transition flex flex-col justify-between gap-3"
+              className="min-w-0 sf-panel p-4 hover:border-stone-950 transition flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5 flex-wrap">

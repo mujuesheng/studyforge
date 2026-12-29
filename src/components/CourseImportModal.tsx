@@ -335,7 +335,7 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[90vh] sf-modal flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}

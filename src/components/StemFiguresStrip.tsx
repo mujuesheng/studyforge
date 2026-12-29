@@ -58,7 +58,7 @@ export const StemFiguresStrip: React.FC<{ images?: QuizImageItem[] }> = ({ image
           onClick={() => setZoomed(null)}
         >
           <div
-            className="relative max-w-5xl w-full max-h-[90vh] bg-white rounded-xl border border-stone-200 p-3 flex flex-col gap-2 shadow-2xl"
+            className="relative max-w-5xl w-full max-h-[90vh] sf-modal p-3 flex flex-col gap-2"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2 px-1">

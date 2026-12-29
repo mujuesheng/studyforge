@@ -161,7 +161,7 @@ export const CacheSyncModal: React.FC<CacheSyncModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white rounded-xl border border-stone-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full max-w-2xl sf-modal overflow-hidden max-h-[90vh] flex flex-col"
       >
         {/* Clean Editorial Header */}
         <div className="px-4 sm:px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">

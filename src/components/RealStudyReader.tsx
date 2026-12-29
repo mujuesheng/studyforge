@@ -1076,7 +1076,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       </MobileLeftDrawer>
 
       {/* Desktop Document Source Switcher + Full-Text Instant Search */}
-      <div className="hidden lg:block bg-white rounded-xl border border-stone-200/90 p-3.5 space-y-3">
+      <div className="hidden lg:block sf-bar p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 max-h-36 lg:max-h-none overflow-y-auto pr-1 flex-1 min-w-[260px]">
             <span className="text-xs font-medium text-stone-400 mr-1 tabular-nums">
@@ -1173,7 +1173,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
       {/* Main Split: Desktop Left TOC + Rich Content Reader */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Desktop Left TOC */}
-        <aside className="hidden lg:flex lg:col-span-4 bg-white rounded-xl border border-stone-200/90 overflow-hidden max-h-[680px] flex-col">
+        <aside className="hidden lg:flex lg:col-span-4 sf-panel overflow-hidden max-h-[680px] flex-col">
           <div className="px-3.5 py-2.5 bg-[#FAF9F6] border-b border-stone-200/90 flex items-center justify-between">
             <span className="text-xs font-semibold text-stone-800 tabular-nums">
               目录（{activeDoc.chapterCount} 章 · {activeDoc.sectionCount} 节）
@@ -1249,7 +1249,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
         {/* Right Full Content Reader with Real Region Box Selection */}
         <div className="lg:col-span-8 min-w-0 space-y-3">
           {activeSection && activeChapter && (
-            <div className="bg-white rounded-xl border border-stone-200/90 overflow-hidden">
+            <div className="sf-card-primary overflow-hidden">
               {/* Section Toolbar — Zero Gradient */}
               <div className="px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -1871,7 +1871,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
           onClick={() => setZoomImg(null)}
           className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
         >
-          <div className="relative max-w-5xl max-h-[90vh] bg-white rounded-xl p-3 shadow-2xl border border-stone-200">
+          <div className="relative max-w-5xl max-h-[90vh] sf-modal p-3">
             <img src={zoomImg} alt="高清配图预览" className="max-h-[82vh] w-auto object-contain rounded" />
             <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
               <span className="text-stone-600 font-medium">

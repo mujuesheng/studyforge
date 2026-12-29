@@ -48,7 +48,7 @@ export const MobileLeftDrawer: React.FC<MobileLeftDrawerProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative z-10 w-[86vw] max-w-sm bg-white h-full shadow-2xl border-r border-stone-200 flex flex-col transition-transform duration-250 ease-out ${
+        className={`relative z-10 w-[86vw] max-w-sm bg-[#FFFDF9] h-full shadow-2xl border-r-[1.5px] border-stone-900 flex flex-col transition-transform duration-250 ease-out ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -95,7 +95,7 @@ export const MobileSlimTriggerBar: React.FC<MobileSlimTriggerBarProps> = ({
   onOpen,
   extraRight,
 }) => (
-  <div className="lg:hidden sticky top-[88px] z-20 flex items-center justify-between gap-2 bg-white/95 backdrop-blur rounded-xl border border-stone-200/90 px-3 py-2 shadow-[0_1px_2px_rgba(24,24,27,0.04)]">
+  <div className="lg:hidden sticky top-[88px] z-20 flex items-center justify-between gap-2 sf-bar px-3 py-2">
     <div className="flex items-center gap-2 min-w-0 flex-1">
       <button
         type="button"
