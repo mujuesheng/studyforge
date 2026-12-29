@@ -1,0 +1,202 @@
+{
+  "courseId": "co",
+  "itemCount": 14,
+  "items": [
+    {
+      "chapter": "第1章 计算机系统概论与性能评测",
+      "tag": "性能专题 01",
+      "title": "CPU 执行时间铁三角、加权 CPI、MIPS 与 Amdahl 定律加速比",
+      "keywords": [
+        "CPU时间",
+        "加权CPI",
+        "Amdahl定律",
+        "SPECratio"
+      ],
+      "bilibiliQuery": "计算机组成原理 CPU执行时间 CPI Amdahl定律 翼云图灵 王道",
+      "douyinQuery": "计算机组成原理 CPI 阿姆达尔定律 计算",
+      "tip": "Amdahl 定律中的 Fe 永远是执行时间占比而非指令占比！算多机对比直接比 CPI × 时钟周期！"
+    },
+    {
+      "chapter": "第2章 数据的机器级表示与运算",
+      "tag": "编码专题 02",
+      "title": "原码/补码/移码范围、双符号位变形补码加减与溢出判定",
+      "keywords": [
+        "补码",
+        "双符号位",
+        "溢出判断",
+        "移码"
+      ],
+      "bilibiliQuery": "计算机组成原理 补码加减 双符号位 溢出判断 王道计组",
+      "douyinQuery": "计组 补码加减法 双符号位 溢出怎么判",
+      "tip": "双符号位 00/11 正常、01 正溢、10 负溢；补码加法丢弃最高符号位之外的自然进位！"
+    },
+    {
+      "chapter": "第2章 数据的机器级表示与运算",
+      "tag": "运算器专题 03",
+      "title": "Booth 补码一位乘法、硬件有符号除法余数规则与先行进位 CLA",
+      "keywords": [
+        "Booth乘法",
+        "补码一位乘",
+        "硬件除法",
+        "先行进位CLA"
+      ],
+      "bilibiliQuery": "计算机组成原理 Booth算法 补码一位乘法 先行进位加法器 翼云图灵",
+      "douyinQuery": "计组 Booth乘法 例题 补码一位乘",
+      "tip": "Booth 查末尾两位：01加X、10减X、00/11不动，每轮整体算术右移满 n 轮；除法余数必与被除数同号！"
+    },
+    {
+      "chapter": "第2章 数据的机器级表示与运算",
+      "tag": "浮点专题 04",
+      "title": "IEEE 754 单/双精度双向转换与浮点数加减五步完整演算",
+      "keywords": [
+        "IEEE754",
+        "对阶",
+        "规格化",
+        "隐藏位1"
+      ],
+      "bilibiliQuery": "计算机组成原理 IEEE754 单精度 双精度 浮点数加减法 王道 翼云图灵",
+      "douyinQuery": "计组 IEEE754 转换 浮点数加减 五步",
+      "tip": "单精度 1+8+23 偏置 127，双精度 1+11+52 偏置 1023；对阶只能小阶尾数右移，严禁大阶左移！"
+    },
+    {
+      "chapter": "第3章 指令系统与汇编",
+      "tag": "指令专题 05",
+      "title": "MIPS32 R/I/J 三大指令编码格式、五大寻址方式与扩展操作码",
+      "keywords": [
+        "MIPS指令格式",
+        "机器码编码",
+        "扩展操作码",
+        "PC相对寻址"
+      ],
+      "bilibiliQuery": "计算机组成原理 MIPS 指令格式 机器码 寻址方式 扩展操作码 翼云图灵",
+      "douyinQuery": "计组 MIPS 指令编码 扩展操作码 计算",
+      "tip": "R 型编码是 op|rs|rt|rd|shamt|funct（rd 排第三！）；beq 分支目标 = (PC+4) + offset×4！"
+    },
+    {
+      "chapter": "第3章 指令系统与汇编",
+      "tag": "汇编专题 06",
+      "title": "C 语言数组循环与递归栈帧转标准 MIPS 汇编（slt+beq / jal+sp）",
+      "keywords": [
+        "C转MIPS",
+        "数组循环",
+        "slt分支",
+        "递归栈帧"
+      ],
+      "bilibiliQuery": "计算机组成原理 C语言转MIPS汇编 数组循环 jal 栈帧 翼云图灵",
+      "douyinQuery": "计组 C转MIPS汇编 循环 栈帧",
+      "tip": "int 数组下标务必左移 2 位（×4）；禁伪指令大小比较统一用 slt/slti + beq/bne zero！"
+    },
+    {
+      "chapter": "第4章 处理器数据通路与流水线",
+      "tag": "单周期专题 07",
+      "title": "单周期 MIPS 数据通路、9 大控制信号真值表与 lw 关键路径",
+      "keywords": [
+        "单周期CPU",
+        "控制信号",
+        "关键路径",
+        "数据通路"
+      ],
+      "bilibiliQuery": "计算机组成原理 单周期MIPS 数据通路 控制信号 关键路径 翼云图灵",
+      "douyinQuery": "计组 单周期CPU 控制信号 关键路径",
+      "tip": "并联支路取延迟最大值！单周期最短时钟周期永远由唯一走满五段的 lw 指令决定！"
+    },
+    {
+      "chapter": "第4章 处理器数据通路与流水线",
+      "tag": "流水线专题 08",
+      "title": "五级流水线三大冒险、数据转发旁路、Load-Use 停顿与指令重排",
+      "keywords": [
+        "五级流水线",
+        "数据转发",
+        "Load-Use",
+        "指令重排"
+      ],
+      "bilibiliQuery": "计算机组成原理 五级流水线 数据冒险 转发旁路 Load-Use nop 王道 翼云图灵",
+      "douyinQuery": "计组 五级流水线 转发 Load-Use 插nop",
+      "tip": "开启全转发后 ALU→ALU 0 停顿，仅 lw→紧邻用需停 1 拍；无 MEM/WB 旁路时跨 1 条 RAW 也需插 1 拍！"
+    },
+    {
+      "chapter": "第4章 处理器数据通路与流水线",
+      "tag": "分支预测专题 09",
+      "title": "静态与 2 位饱和动态分支预测状态机、深度流水线 CPI 与加速比",
+      "keywords": [
+        "2位分支预测",
+        "饱和计数器",
+        "流水线CPI",
+        "吞吐率加速比"
+      ],
+      "bilibiliQuery": "计算机组成原理 分支预测 2位饱和计数器 流水线CPI 加速比 翼云图灵",
+      "douyinQuery": "计组 2位分支预测 状态转移 流水线CPI",
+      "tip": "2 位饱和计数器需连续两次反向才改预测，嵌套循环稳态每轮仅错 1 次（冷启动第 1 轮看初态）！"
+    },
+    {
+      "chapter": "第4章 处理器数据通路与流水线",
+      "tag": "控制器专题 10",
+      "title": "单总线多周期 CPU 微操作节拍表、硬布线控制与水平/垂直微指令",
+      "keywords": [
+        "微操作序列",
+        "微程序控制器",
+        "水平微指令",
+        "硬布线"
+      ],
+      "bilibiliQuery": "计算机组成原理 单总线 微操作节拍 微程序控制器 水平垂直微指令 王道",
+      "douyinQuery": "计组 微程序控制器 微指令字长",
+      "tip": "单总线每拍只能传 1 个数，ALU 双目运算必经暂存器 Y 与 Z；水平微指令字长程序短并行强！"
+    },
+    {
+      "chapter": "第5章 存储器层次结构",
+      "tag": "主存专题 11",
+      "title": "SRAM/DRAM 刷新、主存字位同时扩展译码设计与低位交叉存储器",
+      "keywords": [
+        "字位扩展",
+        "译码器片选",
+        "低位交叉存储",
+        "SRAM与DRAM"
+      ],
+      "bilibiliQuery": "计算机组成原理 主存字位扩展 译码器 低位交叉存储器带宽 王道",
+      "douyinQuery": "计组 主存字位扩展 芯片数量 译码器",
+      "tip": "位扩并数据同片选，字扩高位进译码器；模 m 低位交叉读 m 字时间 = T + (m-1)τ！"
+    },
+    {
+      "chapter": "第5章 存储器层次结构",
+      "tag": "Cache专题 12",
+      "title": "Cache 直接/组相联映射、Tag/Index/Offset 划分、总容量与 LRU 追踪",
+      "keywords": [
+        "Cache映射",
+        "Tag Index Offset",
+        "Cache总容量",
+        "LRU命中率"
+      ],
+      "bilibiliQuery": "计算机组成原理 Cache映射 地址划分 总容量 LRU命中率 翼云图灵 王道",
+      "douyinQuery": "计组 Cache 组相联 地址划分 命中率",
+      "tip": "相联度每翻 2^r 倍，Index 减 r 位、Tag 加 r 位、Offset 不变；算总容量别忘了把块字节数 ×8！"
+    },
+    {
+      "chapter": "第5章 存储器层次结构",
+      "tag": "虚存专题 13",
+      "title": "AMAT、二级 Cache 局部/全局缺失率、虚拟内存页表与 TLB 联合 CPI",
+      "keywords": [
+        "AMAT",
+        "二级Cache",
+        "TLB快表",
+        "页表大小"
+      ],
+      "bilibiliQuery": "计算机组成原理 AMAT 二级Cache TLB 虚拟内存 联合CPI 翼云图灵 王道",
+      "douyinQuery": "计组 AMAT 二级Cache TLB 联合CPI",
+      "tip": "缺页必不可能 Cache 命中！分页转换页内偏移直接照搬；TLB 与 L1 缺失停顿线性叠加进总 CPI！"
+    },
+    {
+      "chapter": "第6章 输入输出系统与总线",
+      "tag": "IO总线专题 14",
+      "title": "总线仲裁与带宽、多重中断屏蔽字轨迹、DMA 周期挪用、磁盘与 RAID",
+      "keywords": [
+        "总线带宽",
+        "多重中断屏蔽字",
+        "DMA周期挪用",
+        "RAID5"
+      ],
+      "bilibiliQuery": "计算机组成原理 总线带宽 多重中断屏蔽字 DMA 磁盘 RAID 王道",
+      "douyinQuery": "计组 中断屏蔽字 执行轨迹 DMA 总线带宽",
+      "tip": "多重中断屏蔽字里 1 越多处理优先级越高（一定屏蔽自己！）；RAID 5 分布校验容错 1 盘、可用 (n-1)C！"
+    }
+  ]
+}

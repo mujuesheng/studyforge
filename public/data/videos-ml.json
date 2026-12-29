@@ -1,0 +1,216 @@
+{
+  "courseId": "ml",
+  "itemCount": 14,
+  "items": [
+    {
+      "chapter": "第1章 绪论与模型评估选择",
+      "tag": "模型评估 01",
+      "title": "混淆矩阵、查准率查全率、F1 与 ROC/AUC 曲线完整手算",
+      "keywords": [
+        "混淆矩阵",
+        "查准率",
+        "查全率",
+        "ROC",
+        "AUC"
+      ],
+      "bilibiliQuery": "机器学习 混淆矩阵 查准率 查全率 F1 ROC AUC 推导计算",
+      "douyinQuery": "机器学习 ROC曲线 AUC 混淆矩阵 计算",
+      "tip": "ROC 遇正上移 1/m+、遇负右移 1/m-，算完用「正例排在负例前对数 ÷ (m+ × m-)」3 秒验算 AUC！"
+    },
+    {
+      "chapter": "第1章 绪论与模型评估选择",
+      "tag": "模型评估 02",
+      "title": "偏差-方差分解、过拟合欠拟合诊断与留出/交叉验证/自助法",
+      "keywords": [
+        "偏差方差分解",
+        "过拟合",
+        "欠拟合",
+        "自助法",
+        "交叉验证"
+      ],
+      "bilibiliQuery": "机器学习 偏差方差分解 过拟合 欠拟合 自助法 交叉验证 西瓜书",
+      "douyinQuery": "机器学习 偏差 方差 过拟合 欠拟合",
+      "tip": "记住 E = Bias² + Var + 噪声：训练测试双高是高偏差欠拟合，训练低测试高是高方差过拟合！"
+    },
+    {
+      "chapter": "第2章 线性模型与逻辑回归",
+      "tag": "线性模型 03",
+      "title": "线性回归最小二乘法闭式解、岭回归与 Lasso（L1/L2 正则化）",
+      "keywords": [
+        "最小二乘法",
+        "岭回归",
+        "Lasso",
+        "L1正则化",
+        "L2正则化"
+      ],
+      "bilibiliQuery": "机器学习 线性回归 最小二乘法 L1 L2 正则化 岭回归 Lasso",
+      "douyinQuery": "机器学习 最小二乘法 L1 L2 正则化 区别",
+      "tip": "一元最小二乘先算均值再算离差，算完检查全部样本残差之和必须精确等于 0！"
+    },
+    {
+      "chapter": "第2章 线性模型与逻辑回归",
+      "tag": "线性模型 04",
+      "title": "对数几率回归（逻辑回归）Sigmoid 判别、交叉熵凸性与 OvO/OvR",
+      "keywords": [
+        "逻辑回归",
+        "Sigmoid",
+        "交叉熵",
+        "OvO",
+        "类别不平衡"
+      ],
+      "bilibiliQuery": "机器学习 对数几率回归 逻辑回归 极大似然 交叉熵 凸性 OvO OvR",
+      "douyinQuery": "逻辑回归 Sigmoid 交叉熵 原理 计算",
+      "tip": "逻辑回归做分类不做回归！配 MSE 非凸、配交叉熵才凸；OvO 需 N(N-1)/2 个分类器，OvR 需 N 个！"
+    },
+    {
+      "chapter": "第3章 决策树",
+      "tag": "决策树 05",
+      "title": "ID3 信息增益、C4.5 增益率与 CART 基尼指数手算大题精讲",
+      "keywords": [
+        "信息熵",
+        "信息增益",
+        "增益率",
+        "基尼指数",
+        "ID3",
+        "CART"
+      ],
+      "bilibiliQuery": "机器学习 决策树 ID3 C4.5 CART 信息增益 增益率 基尼指数 计算",
+      "douyinQuery": "决策树 信息增益 基尼指数 手算例题",
+      "tip": "信息增益和增益率选最大，基尼指数一定要选最小！算固有值 IV(a) 只用分支样本占比绝不看标签！"
+    },
+    {
+      "chapter": "第3章 决策树",
+      "tag": "决策树 06",
+      "title": "决策树预剪枝/后剪枝对比、连续值二分法与 TreeGenerate 伪代码",
+      "keywords": [
+        "预剪枝",
+        "后剪枝",
+        "连续值二分法",
+        "缺失值",
+        "TreeGenerate"
+      ],
+      "bilibiliQuery": "机器学习 决策树 预剪枝 后剪枝 连续值处理 缺失值 伪代码",
+      "douyinQuery": "决策树 预剪枝 后剪枝 伪代码 必背",
+      "tip": "牢记 TreeGenerate 三大返回条件：全同类标 C、无属性可分标当前多数类、空分支 Dv=∅ 标父结点多数类！"
+    },
+    {
+      "chapter": "第4章 神经网络与反向传播",
+      "tag": "神经网络 07",
+      "title": "感知机与异或问题、BP 神经网络前向传播与反向链式求导手算",
+      "keywords": [
+        "感知机",
+        "BP神经网络",
+        "前向传播",
+        "反向传播",
+        "链式求导"
+      ],
+      "bilibiliQuery": "机器学习 BP神经网络 反向传播 链式求导 梯度更新 手算例题",
+      "douyinQuery": "BP神经网络 反向传播 链式求导 手算",
+      "tip": "牢记 σ'(z)=σ(1-σ) 与西瓜书四式：权重加 ηgb / ηex，阈值减 ηg / ηe（激活内为减阈值）！"
+    },
+    {
+      "chapter": "第4章 神经网络与反向传播",
+      "tag": "神经网络 08",
+      "title": "Sigmoid/ReLU 梯度消失、早停 Dropout 防过拟合与 CNN/RNN 基础",
+      "keywords": [
+        "ReLU",
+        "梯度消失",
+        "Dropout",
+        "CNN",
+        "RNN"
+      ],
+      "bilibiliQuery": "机器学习 激活函数 ReLU Sigmoid 梯度消失 Dropout CNN 权值共享 RNN",
+      "douyinQuery": "梯度消失 ReLU Dropout CNN 原理",
+      "tip": "Sigmoid 导数上限 0.25 连乘致梯度消失；CNN 两大核心是局部连接+权值共享；序列建模选 RNN/LSTM！"
+    },
+    {
+      "chapter": "第5章 支持向量机 SVM",
+      "tag": "支持向量机 09",
+      "title": "硬间隔 SVM 最大间隔几何求解、拉格朗日对偶与 KKT 稀疏性",
+      "keywords": [
+        "SVM",
+        "最大间隔",
+        "支持向量",
+        "拉格朗日对偶",
+        "KKT条件"
+      ],
+      "bilibiliQuery": "机器学习 支持向量机 SVM 最大间隔 拉格朗日对偶 KKT 手算例题",
+      "douyinQuery": "SVM 支持向量机 最大间隔 拉格朗日对偶",
+      "tip": "二维小样本先看异类最近点中垂线预判，再用对偶消元解 α*，遇 α_k<0 必转查可行域边界 α_k=0！"
+    },
+    {
+      "chapter": "第5章 支持向量机 SVM",
+      "tag": "支持向量机 10",
+      "title": "软间隔松弛变量惩罚 C、合页损失与核技巧（RBF/多项式核）",
+      "keywords": [
+        "软间隔",
+        "松弛变量",
+        "合页损失",
+        "核技巧",
+        "RBF核"
+      ],
+      "bilibiliQuery": "机器学习 软间隔 SVM 松弛变量 C参数 核函数 高斯核 多项式核 SMO",
+      "douyinQuery": "SVM 核函数 软间隔 C参数 调优",
+      "tip": "软间隔 KKT 盒约束 0≤α_i≤C：求偏置 b* 只能用 0<α_s<C 的自由支持向量；C 越大间隔越窄越易过拟合！"
+    },
+    {
+      "chapter": "第6章 贝叶斯分类器与 EM 算法",
+      "tag": "贝叶斯 11",
+      "title": "贝叶斯医疗检测、朴素贝叶斯多属性分类与拉普拉斯平滑手算",
+      "keywords": [
+        "贝叶斯公式",
+        "朴素贝叶斯",
+        "拉普拉斯平滑",
+        "条件独立"
+      ],
+      "bilibiliQuery": "机器学习 朴素贝叶斯 分类计算 拉普拉斯修正 医疗检测 例题",
+      "douyinQuery": "朴素贝叶斯 拉普拉斯平滑 计算例题",
+      "tip": "条件概率分母是该类样本数 |Dc| 而非总样本数；拉普拉斯分母加属性全集可能取值数 N_i！"
+    },
+    {
+      "chapter": "第6章 贝叶斯分类器与 EM 算法",
+      "tag": "贝叶斯 12",
+      "title": "生成式 vs 判别式、MLE vs MAP 与 EM 期望最大化算法核心原理",
+      "keywords": [
+        "生成式模型",
+        "MLE",
+        "MAP",
+        "EM算法",
+        "隐变量"
+      ],
+      "bilibiliQuery": "机器学习 EM算法 期望最大化 隐变量 MLE MAP 区别 高斯混合模型",
+      "douyinQuery": "EM算法 期望最大化 E步 M步 原理",
+      "tip": "MLE 仅看似然，MAP 乘先验（高斯先验=L2，拉普拉斯先验=L1）；EM 交替「E步算隐变量期望 Q ↔ M步最大化 Q」！"
+    },
+    {
+      "chapter": "第7章 集成学习",
+      "tag": "集成学习 13",
+      "title": "AdaBoost 权重更新手算、GBDT 负梯度与随机森林双重随机性伪代码",
+      "keywords": [
+        "AdaBoost",
+        "GBDT",
+        "Bagging",
+        "随机森林",
+        "包外估计"
+      ],
+      "bilibiliQuery": "机器学习 集成学习 AdaBoost 权重更新计算 GBDT 随机森林 伪代码",
+      "douyinQuery": "AdaBoost 权重计算 随机森林 Bagging Boosting",
+      "tip": "AdaBoost 黄金验算：每轮规范化后旧错分样本新权重和 = 旧对分样本新权重和 = 0.5！Boosting 降偏差、Bagging 降方差！"
+    },
+    {
+      "chapter": "第8章 聚类与降维",
+      "tag": "聚类与降维 14",
+      "title": "K-Means 迭代与 AGNES 层次聚类手算、DBSCAN 及 PCA 特征分解降维",
+      "keywords": [
+        "K-Means",
+        "AGNES",
+        "DBSCAN",
+        "PCA",
+        "SVD"
+      ],
+      "bilibiliQuery": "机器学习 K-means AGNES 层次聚类 DBSCAN PCA主成分分析 手算例题",
+      "douyinQuery": "K-means AGNES PCA 降维 手算例题",
+      "tip": "K-Means 比距离平方免开根号；AGNES n 点聚 k 类精确合并 n-k 次；PCA 别忘先中心化、特征向量必单位化，投影方差恰等于 λ1！"
+    }
+  ]
+}

@@ -866,6 +866,567 @@
           ]
         }
       ]
+    },
+    {
+      "id": "co",
+      "name": "计算机组成原理",
+      "shortName": "计组",
+      "guideFile": "/data/course-co.json",
+      "quizFile": "/data/quizzes-co.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-co.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "IEEE754 / 流水线 / Cache映射 / 指令格式 / AMAT",
+      "defaultGuideCount": 2,
+      "questionCount": 132,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. CPU 性能铁三角、加权 CPI 与 Amdahl 定律",
+          "questionIds": [
+            "co-ch01-big-01",
+            "co-ch01-big-02",
+            "co-ch01-big-03"
+          ],
+          "keywords": [
+            "CPI",
+            "MIPS",
+            "Amdahl",
+            "加速比",
+            "执行时间"
+          ]
+        },
+        {
+          "label": "2. 定点补码溢出与 Booth 补码一位乘法",
+          "questionIds": [
+            "co-ch02-big-01",
+            "co-ch02-big-02"
+          ],
+          "keywords": [
+            "双符号位",
+            "溢出",
+            "Booth",
+            "补码乘法"
+          ]
+        },
+        {
+          "label": "3. IEEE 754 浮点数编码互转与浮点四则运算",
+          "questionIds": [
+            "co-ch02-big-03",
+            "co-ch02-big-04",
+            "co-ch02-big-05",
+            "co-ch02-big-06"
+          ],
+          "keywords": [
+            "IEEE754",
+            "单精度",
+            "双精度",
+            "对阶",
+            "规格化",
+            "浮点加减"
+          ]
+        },
+        {
+          "label": "4. MIPS32 机器码、C 转汇编、扩展操作码与栈帧",
+          "questionIds": [
+            "co-ch03-big-01",
+            "co-ch03-big-02",
+            "co-ch03-big-03",
+            "co-ch03-big-04",
+            "co-ch03-big-05"
+          ],
+          "keywords": [
+            "MIPS",
+            "机器码",
+            "汇编",
+            "扩展操作码",
+            "分支偏移",
+            "栈帧"
+          ]
+        },
+        {
+          "label": "5. 单周期关键路径、五级流水线冒险与转发加速",
+          "questionIds": [
+            "co-ch04-big-01",
+            "co-ch04-big-02",
+            "co-ch04-big-03",
+            "co-ch04-big-04",
+            "co-ch04-big-06"
+          ],
+          "keywords": [
+            "单周期",
+            "关键路径",
+            "流水线",
+            "转发",
+            "Load-Use",
+            "指令重排"
+          ]
+        },
+        {
+          "label": "6. 动态分支预测状态机与单总线微操作节拍",
+          "questionIds": [
+            "co-ch04-big-05",
+            "co-ch04-big-07"
+          ],
+          "keywords": [
+            "分支预测",
+            "饱和计数器",
+            "单总线",
+            "微操作"
+          ]
+        },
+        {
+          "label": "7. 主存字位扩展、Cache 映射追踪、二级 Cache 与 TLB",
+          "questionIds": [
+            "co-ch05-big-01",
+            "co-ch05-big-02",
+            "co-ch05-big-03",
+            "co-ch05-big-04",
+            "co-ch05-big-05",
+            "co-ch05-big-06",
+            "co-ch05-big-07"
+          ],
+          "keywords": [
+            "字位扩展",
+            "Cache",
+            "组相联",
+            "LRU",
+            "AMAT",
+            "二级Cache",
+            "TLB"
+          ]
+        },
+        {
+          "label": "8. 总线带宽、磁盘性能与多重中断屏蔽字轨迹",
+          "questionIds": [
+            "co-ch06-big-01",
+            "co-ch06-big-02"
+          ],
+          "keywords": [
+            "总线带宽",
+            "磁盘",
+            "多重中断",
+            "屏蔽字",
+            "执行轨迹"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "数据库系统",
+      "shortName": "数据库",
+      "guideFile": "/data/course-db.json",
+      "quizFile": "/data/quizzes-db.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-db.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "SQL / 关系代数 / BCNF / B+树 / 冲突可串行化",
+      "defaultGuideCount": 2,
+      "questionCount": 144,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 关系代数表达式与除运算",
+          "questionIds": [
+            "db-ch02-big-01",
+            "db-ch02-big-02",
+            "db-ch02-big-03"
+          ],
+          "keywords": [
+            "关系代数",
+            "自然连接",
+            "等值连接",
+            "除运算",
+            "分组聚集",
+            "差运算"
+          ]
+        },
+        {
+          "label": "2. SQL 复杂查询、视图、触发器与授权图",
+          "questionIds": [
+            "db-ch03-big-01",
+            "db-ch03-big-02",
+            "db-ch03-big-03",
+            "db-ch03-big-04",
+            "db-ch03-big-05"
+          ],
+          "keywords": [
+            "SQL",
+            "GROUP BY",
+            "HAVING",
+            "NOT EXISTS",
+            "相关子查询",
+            "视图",
+            "触发器",
+            "授权图"
+          ]
+        },
+        {
+          "label": "3. E-R 模型设计与关系模式转换",
+          "questionIds": [
+            "db-ch04-big-01",
+            "db-ch04-big-02",
+            "db-ch04-big-03"
+          ],
+          "keywords": [
+            "E-R",
+            "弱实体",
+            "递归联系",
+            "基数约束",
+            "关系模式转换",
+            "主码",
+            "外码"
+          ]
+        },
+        {
+          "label": "4. 候选码、最小依赖集、范式判定与 3NF/BCNF 分解",
+          "questionIds": [
+            "db-ch05-big-01",
+            "db-ch05-big-02",
+            "db-ch05-big-03",
+            "db-ch05-big-04",
+            "db-ch05-big-05",
+            "db-ch05-big-06"
+          ],
+          "keywords": [
+            "候选码",
+            "属性闭包",
+            "正则覆盖",
+            "最小依赖集",
+            "3NF",
+            "BCNF",
+            "Chase",
+            "无损连接",
+            "保持函数依赖"
+          ]
+        },
+        {
+          "label": "5. B+ 树分裂、可扩展散列与启发式查询优化",
+          "questionIds": [
+            "db-ch06-big-01",
+            "db-ch06-big-02",
+            "db-ch06-big-03",
+            "db-ch06-big-04"
+          ],
+          "keywords": [
+            "B+树",
+            "叶分裂",
+            "树高",
+            "可扩展散列",
+            "查询优化",
+            "选择下推",
+            "投影下推"
+          ]
+        },
+        {
+          "label": "6. 冲突可串行化、两阶段封锁与时间戳并发控制",
+          "questionIds": [
+            "db-ch07-big-01",
+            "db-ch07-big-02",
+            "db-ch07-big-03",
+            "db-ch07-big-04"
+          ],
+          "keywords": [
+            "冲突可串行化",
+            "优先图",
+            "拓扑排序",
+            "两阶段封锁",
+            "2PL",
+            "时间戳"
+          ]
+        },
+        {
+          "label": "7. 基于检查点日志的 Undo/Redo 故障恢复",
+          "questionIds": [
+            "db-ch07-big-05",
+            "db-ch07-big-06"
+          ],
+          "keywords": [
+            "检查点",
+            "日志恢复",
+            "UNDO",
+            "REDO",
+            "补偿日志",
+            "WAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "机器学习",
+      "shortName": "机器学习",
+      "guideFile": "/data/course-ml.json",
+      "quizFile": "/data/quizzes-ml.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-ml.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "信息增益 / SVM / 朴素贝叶斯 / F1-ROC / PCA / AdaBoost",
+      "defaultGuideCount": 2,
+      "questionCount": 128,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 模型评估（混淆矩阵 / ROC-AUC / 偏差-方差）",
+          "questionIds": [
+            "ml-ch01-big-01",
+            "ml-ch01-big-02",
+            "ml-ch01-big-03"
+          ],
+          "keywords": [
+            "混淆矩阵",
+            "查准率",
+            "查全率",
+            "F1",
+            "F2",
+            "ROC",
+            "AUC",
+            "偏差",
+            "方差",
+            "过拟合",
+            "欠拟合"
+          ]
+        },
+        {
+          "label": "2. 线性回归最小二乘与逻辑回归判别/凸性",
+          "questionIds": [
+            "ml-ch02-big-01",
+            "ml-ch02-big-02",
+            "ml-ch02-big-03"
+          ],
+          "keywords": [
+            "最小二乘",
+            "线性回归",
+            "逻辑回归",
+            "对数几率",
+            "Sigmoid",
+            "交叉熵",
+            "Hessian",
+            "凸函数"
+          ]
+        },
+        {
+          "label": "3. 决策树（ID3 / C4.5 / CART / 伪代码）",
+          "questionIds": [
+            "ml-ch03-big-01",
+            "ml-ch03-big-02",
+            "ml-ch03-big-03",
+            "ml-ch03-big-04"
+          ],
+          "keywords": [
+            "信息熵",
+            "信息增益",
+            "增益率",
+            "固有值",
+            "基尼指数",
+            "连续属性",
+            "TreeGenerate",
+            "决策树"
+          ]
+        },
+        {
+          "label": "4. BP 神经网络前向计算与反向传播求导",
+          "questionIds": [
+            "ml-ch04-big-01",
+            "ml-ch04-big-02"
+          ],
+          "keywords": [
+            "BP",
+            "神经网络",
+            "前向传播",
+            "反向传播",
+            "链式求导",
+            "梯度更新"
+          ]
+        },
+        {
+          "label": "5. 支持向量机（最大间隔 / KKT / 核函数）",
+          "questionIds": [
+            "ml-ch05-big-01",
+            "ml-ch05-big-02"
+          ],
+          "keywords": [
+            "SVM",
+            "支持向量",
+            "最大间隔",
+            "拉格朗日",
+            "KKT",
+            "软间隔",
+            "核函数",
+            "RBF",
+            "多项式核"
+          ]
+        },
+        {
+          "label": "6. 贝叶斯公式、朴素贝叶斯与拉普拉斯平滑",
+          "questionIds": [
+            "ml-ch06-big-01",
+            "ml-ch06-big-02",
+            "ml-ch06-big-03"
+          ],
+          "keywords": [
+            "贝叶斯",
+            "朴素贝叶斯",
+            "拉普拉斯",
+            "平滑",
+            "后验概率",
+            "疾病检测",
+            "先验"
+          ]
+        },
+        {
+          "label": "7. 集成学习（AdaBoost 权重 / 随机森林伪代码）",
+          "questionIds": [
+            "ml-ch07-big-01",
+            "ml-ch07-big-02"
+          ],
+          "keywords": [
+            "AdaBoost",
+            "权重更新",
+            "随机森林",
+            "Bagging",
+            "包外估计",
+            "多样性",
+            "伪代码"
+          ]
+        },
+        {
+          "label": "8. 聚类（K-Means / AGNES）与 PCA 主成分降维",
+          "questionIds": [
+            "ml-ch08-big-01",
+            "ml-ch08-big-02",
+            "ml-ch08-big-03"
+          ],
+          "keywords": [
+            "K-Means",
+            "AGNES",
+            "层次聚类",
+            "单链接",
+            "PCA",
+            "主成分",
+            "协方差矩阵",
+            "特征值"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethics",
+      "name": "思想道德与法治",
+      "shortName": "思修",
+      "guideFile": "/data/course-ethics.json",
+      "quizFile": "/data/quizzes-ethics.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-ethics.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "人生观 / 理想信念 / 中国精神 / 核心价值观 / 法治",
+      "defaultGuideCount": 2,
+      "questionCount": 124,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 时代新人与德法合治关系",
+          "questionIds": [
+            "ethics-ch0-big-01"
+          ],
+          "keywords": [
+            "时代新人",
+            "思想道德与法律",
+            "爱国主义教育法",
+            "德法合治"
+          ]
+        },
+        {
+          "label": "2. 人生观、人生价值与错误思潮批判",
+          "questionIds": [
+            "ethics-ch1-big-01",
+            "ethics-ch1-big-02"
+          ],
+          "keywords": [
+            "人生观",
+            "人生价值",
+            "服务人民",
+            "人生态度",
+            "拜金主义",
+            "人生矛盾"
+          ]
+        },
+        {
+          "label": "3. 理想信念与个人/社会理想有机结合",
+          "questionIds": [
+            "ethics-ch2-big-01",
+            "ethics-ch2-big-02"
+          ],
+          "keywords": [
+            "个人理想",
+            "社会理想",
+            "理想与现实",
+            "信仰信念信心",
+            "中国梦"
+          ]
+        },
+        {
+          "label": "4. 中国精神、新时代爱国主义与改革创新",
+          "questionIds": [
+            "ethics-ch3-big-01",
+            "ethics-ch3-big-02",
+            "ethics-ch3-big-03"
+          ],
+          "keywords": [
+            "爱国主义",
+            "中国精神",
+            "历史虚无主义",
+            "国家安全观",
+            "改革创新"
+          ]
+        },
+        {
+          "label": "5. 社会主义核心价值观与道义力量辨析",
+          "questionIds": [
+            "ethics-ch4-big-01",
+            "ethics-ch4-big-02"
+          ],
+          "keywords": [
+            "核心价值观",
+            "第一粒扣子",
+            "道义力量",
+            "普世价值",
+            "勤学修德明辨笃实"
+          ]
+        },
+        {
+          "label": "6. 公共秩序、社会公德与职业诚信实践",
+          "questionIds": [
+            "ethics-ch5-big-01",
+            "ethics-ch5-big-02"
+          ],
+          "keywords": [
+            "公共秩序",
+            "社会公德",
+            "为人民服务",
+            "职业道德",
+            "诚信",
+            "个人品德"
+          ]
+        },
+        {
+          "label": "7. 全面依法治国、宪法权威与权利义务",
+          "questionIds": [
+            "ethics-ch6-big-01",
+            "ethics-ch6-big-02",
+            "ethics-ch6-big-03"
+          ],
+          "keywords": [
+            "全面依法治国",
+            "法律运行",
+            "依宪治国",
+            "宪法原则",
+            "法治素养",
+            "权利与义务"
+          ]
+        }
+      ]
     }
   ]
 }
