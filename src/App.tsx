@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  FolderPlus,
   PenTool,
   Presentation,
   RefreshCw,
@@ -15,14 +16,24 @@ import {
   CoursesManifest,
   ExamQuestion,
   GuideJumpTarget,
+  LocalCourseRecord,
   RegionAnnotation,
   SlideJumpTarget,
   VideoTopicItem,
 } from './types/study';
 import { CleanQuizStudio, QuizJumpOrigin } from './components/CleanQuizStudio';
+import { CourseImportModal, ImportModalTab } from './components/CourseImportModal';
+import { CourseSwitcherDropdown } from './components/CourseSwitcherDropdown';
 import { CustomExamModal } from './components/CustomExamModal';
 import { ImmersiveExamRunner } from './components/ImmersiveExamRunner';
 import { RealStudyReader } from './components/RealStudyReader';
+import {
+  deleteLocalCourse,
+  listLocalCourses,
+  ResolvedLocalCourseRuntime,
+  resolveLocalCourseRuntime,
+  saveLocalCourse,
+} from './utils/localCourseStore';
 import {
   AnswerDisplayMode,
   loadAnswerMode,
@@ -160,8 +171,16 @@ function loadSavedNav(): {
 
 export function App() {
   const initialNav = useMemo(() => loadSavedNav(), []);
-  const [courses, setCourses] = useState<CourseManifestItem[]>(FALLBACK_COURSES);
+  const [builtInCourses, setBuiltInCourses] = useState<CourseManifestItem[]>(FALLBACK_COURSES);
+  const [localCourseRecords, setLocalCourseRecords] = useState<LocalCourseRecord[]>([]);
+  const [localRuntimeByCourse, setLocalRuntimeByCourse] = useState<
+    Record<string, ResolvedLocalCourseRuntime>
+  >({});
   const [manifestLoaded, setManifestLoaded] = useState<boolean>(false);
+  const [localCoursesLoaded, setLocalCoursesLoaded] = useState<boolean>(false);
+  const [defaultManifestCourseId, setDefaultManifestCourseId] = useState<string>('os');
+  const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
+  const [importModalTab, setImportModalTab] = useState<ImportModalTab>('import');
   const [courseId, setCourseId] = useState<string>(initialNav.courseId);
   const [section, setSection] = useState<MainSection>(initialNav.section);
   const [materialMode, setMaterialMode] = useState<MaterialMode>(initialNav.materialMode);
@@ -234,7 +253,7 @@ export function App() {
     }, 3000);
   }, []);
 
-  // 1. Load declarative courses-manifest.json on boot
+  // 1a. Load declarative built-in courses-manifest.json on boot
   useEffect(() => {
     let cancelled = false;
     fetch(assetUrl('/data/courses-manifest.json'))
@@ -242,7 +261,8 @@ export function App() {
       .then((manifest) => {
         if (cancelled) return;
         if (manifest && Array.isArray(manifest.courses) && manifest.courses.length > 0) {
-          setCourses(manifest.courses);
+          setBuiltInCourses(manifest.courses);
+          if (manifest.defaultCourseId) setDefaultManifestCourseId(manifest.defaultCourseId);
           setGuideDocCounts((prev) => {
             const next = { ...prev };
             manifest.courses.forEach((c) => {
@@ -251,10 +271,6 @@ export function App() {
               }
             });
             return next;
-          });
-          setCourseId((prevId) => {
-            if (manifest.courses.some((c) => c.id === prevId)) return prevId;
-            return manifest.defaultCourseId || manifest.courses[0].id;
           });
         }
         setManifestLoaded(true);
@@ -267,9 +283,147 @@ export function App() {
     };
   }, []);
 
+  // 1b. Load user's locally imported courses from browser IndexedDB on boot
+  useEffect(() => {
+    let cancelled = false;
+    listLocalCourses()
+      .then((records) => {
+        if (cancelled) return;
+        setLocalCourseRecords(records);
+        const runtimes: Record<string, ResolvedLocalCourseRuntime> = {};
+        const nextQuizzes: Record<string, ExamQuestion[]> = {};
+        const nextLoadedQuiz: Record<string, boolean> = {};
+        const nextVideos: Record<string, VideoTopicItem[]> = {};
+        const nextLoadedVideo: Record<string, boolean> = {};
+        const nextGuideCounts: Record<string, number> = {};
+
+        records.forEach((rec) => {
+          const rt = resolveLocalCourseRuntime(rec);
+          runtimes[rec.id] = rt;
+          nextQuizzes[rec.id] = rt.questions;
+          nextLoadedQuiz[rec.id] = true;
+          nextVideos[rec.id] = rt.videos;
+          nextLoadedVideo[rec.id] = true;
+          nextGuideCounts[rec.id] = rt.guideBundle.docs.length;
+        });
+
+        setLocalRuntimeByCourse(runtimes);
+        if (records.length > 0) {
+          setQuizByCourse((prev) => ({ ...prev, ...nextQuizzes }));
+          setLoadedQuizIds((prev) => ({ ...prev, ...nextLoadedQuiz }));
+          setVideosByCourse((prev) => ({ ...prev, ...nextVideos }));
+          setLoadedVideoIds((prev) => ({ ...prev, ...nextLoadedVideo }));
+          setGuideDocCounts((prev) => ({ ...prev, ...nextGuideCounts }));
+        }
+        setLocalCoursesLoaded(true);
+      })
+      .catch(() => {
+        if (!cancelled) setLocalCoursesLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const builtInCourseIds = useMemo(
+    () => new Set(builtInCourses.map((c) => c.id)),
+    [builtInCourses]
+  );
+
+  const courses = useMemo<CourseManifestItem[]>(
+    () => [...builtInCourses, ...localCourseRecords.map((r) => r.manifest)],
+    [builtInCourses, localCourseRecords]
+  );
+
+  // Only normalize invalid saved courseId once both built-in manifest and IndexedDB local courses finished loading
+  useEffect(() => {
+    if (!manifestLoaded || !localCoursesLoaded) return;
+    setCourseId((prevId) => {
+      if (courses.some((c) => c.id === prevId)) return prevId;
+      return defaultManifestCourseId || courses[0]?.id || 'os';
+    });
+  }, [manifestLoaded, localCoursesLoaded, courses, defaultManifestCourseId]);
+
   const currentCourse = useMemo(
     () => courses.find((c) => c.id === courseId) || courses[0],
     [courses, courseId]
+  );
+
+  const openImportModal = useCallback((initialTab: ImportModalTab = 'import') => {
+    setImportModalTab(initialTab);
+    setImportModalOpen(true);
+  }, []);
+
+  const handleCommitLocalCourse = useCallback(
+    async (record: LocalCourseRecord, mode: 'create' | 'overwrite' | 'merge') => {
+      await saveLocalCourse(record);
+      const rt = resolveLocalCourseRuntime(record);
+
+      setLocalCourseRecords((prev) => {
+        const filtered = prev.filter((r) => r.id !== record.id);
+        return [record, ...filtered];
+      });
+      setLocalRuntimeByCourse((prev) => ({ ...prev, [record.id]: rt }));
+      setQuizByCourse((prev) => ({ ...prev, [record.id]: rt.questions }));
+      setLoadedQuizIds((prev) => ({ ...prev, [record.id]: true }));
+      setVideosByCourse((prev) => ({ ...prev, [record.id]: rt.videos }));
+      setLoadedVideoIds((prev) => ({ ...prev, [record.id]: true }));
+      setGuideDocCounts((prev) => ({ ...prev, [record.id]: rt.guideBundle.docs.length }));
+
+      setCourseId(record.id);
+      setExamActive(false);
+      setReturnContext(null);
+      setVideoChapter('全部');
+      setSection(rt.questions.length > 0 ? 'quiz' : 'materials');
+      setSyncVersion((v) => v + 1);
+
+      const actionLabel =
+        mode === 'merge' ? '合并追加' : mode === 'overwrite' ? '覆盖更新' : '导入';
+      notify(
+        `已${actionLabel}本地课程《${record.manifest.name}》（${rt.questions.length} 题 · ${rt.guideBundle.docs.length} 份资料）`
+      );
+    },
+    [notify]
+  );
+
+  const handleDeleteLocalCourse = useCallback(
+    async (targetId: string) => {
+      const target = localCourseRecords.find((r) => r.id === targetId);
+      await deleteLocalCourse(targetId);
+      setLocalCourseRecords((prev) => prev.filter((r) => r.id !== targetId));
+      setLocalRuntimeByCourse((prev) => {
+        const next = { ...prev };
+        delete next[targetId];
+        return next;
+      });
+      setQuizByCourse((prev) => {
+        const next = { ...prev };
+        delete next[targetId];
+        return next;
+      });
+      setLoadedQuizIds((prev) => {
+        const next = { ...prev };
+        delete next[targetId];
+        return next;
+      });
+      setVideosByCourse((prev) => {
+        const next = { ...prev };
+        delete next[targetId];
+        return next;
+      });
+      setLoadedVideoIds((prev) => {
+        const next = { ...prev };
+        delete next[targetId];
+        return next;
+      });
+      if (courseId === targetId) {
+        setCourseId(defaultManifestCourseId || builtInCourses[0]?.id || 'os');
+        setSection('quiz');
+        setExamActive(false);
+      }
+      notify(`已删除本地课程《${target?.manifest.name || targetId}》`);
+    },
+    [localCourseRecords, courseId, defaultManifestCourseId, builtInCourses, notify]
   );
 
   // Keep browser document.title dynamically synced with registered courses
@@ -303,10 +457,13 @@ export function App() {
     }
   }, [materialMode, hasDeck]);
 
-  // 2. Per-course quiz shard loader with deduplication
+  // 2. Per-course quiz shard loader with deduplication (skips HTTP fetch for local IndexedDB courses)
   const loadCourseQuizShard = useCallback(
     (targetCourse: CourseManifestItem): Promise<ExamQuestion[]> => {
       const cid = targetCourse.id;
+      if (targetCourse.isLocal) {
+        return Promise.resolve(localRuntimeByCourse[cid]?.questions || quizByCourse[cid] || []);
+      }
       if (loadedQuizIds[cid]) {
         return Promise.resolve(quizByCourse[cid] || []);
       }
@@ -337,7 +494,7 @@ export function App() {
       inflightQuizRef.current.set(cid, promise);
       return promise;
     },
-    [loadedQuizIds, quizByCourse]
+    [loadedQuizIds, quizByCourse, localRuntimeByCourse]
   );
 
   const loadAllCourseQuizzes = useCallback(() => {
@@ -365,10 +522,13 @@ export function App() {
     });
   }, [manifestLoaded, examSession, courses, loadedQuizIds, loadCourseQuizShard]);
 
-  // 3. Per-course video catalog lazy loader
+  // 3. Per-course video catalog lazy loader (skips HTTP fetch for local IndexedDB courses)
   const loadCourseVideos = useCallback(
     (targetCourse: CourseManifestItem): Promise<VideoTopicItem[]> => {
       const cid = targetCourse.id;
+      if (targetCourse.isLocal) {
+        return Promise.resolve(localRuntimeByCourse[cid]?.videos || videosByCourse[cid] || []);
+      }
       if (!targetCourse.videoFile) {
         return Promise.resolve([]);
       }
@@ -402,7 +562,7 @@ export function App() {
       inflightVideoRef.current.set(cid, promise);
       return promise;
     },
-    [loadedVideoIds, videosByCourse]
+    [loadedVideoIds, videosByCourse, localRuntimeByCourse]
   );
 
   useEffect(() => {
@@ -634,29 +794,36 @@ export function App() {
 
               <span className="hidden sm:inline-block h-4 w-px bg-stone-200 shrink-0" />
 
-              <nav className="flex items-center bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {courses.map((c) => {
-                  const active = c.id === currentCourse.id;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => handleSwitchCourse(c.id)}
-                      className={`px-2 sm:px-2.5 py-1 rounded-md text-[11.5px] sm:text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.06)]'
-                          : 'text-stone-500 hover:text-stone-900'
-                      }`}
-                    >
-                      {c.shortName || c.name}
-                    </button>
-                  );
-                })}
-              </nav>
+              <CourseSwitcherDropdown
+                courses={courses}
+                currentCourse={currentCourse}
+                countByCourse={countByCourse}
+                onSelectCourse={handleSwitchCourse}
+                onOpenImportModal={openImportModal}
+              />
+
+              <button
+                type="button"
+                onClick={() => openImportModal('import')}
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200/90 bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title="通过开放课程包协议一键导入本地 AI 生成的资料与题库"
+              >
+                <FolderPlus className="w-3.5 h-3.5 text-stone-500" />
+                <span>导入课程</span>
+              </button>
             </div>
 
-            {/* Compact Sync button on mobile/tablet (< lg) */}
+            {/* Compact Utilities on mobile/tablet (< lg) */}
             <div className="lg:hidden inline-flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => openImportModal('import')}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border bg-white text-stone-600 border-stone-200 hover:bg-stone-50 transition cursor-pointer shrink-0 whitespace-nowrap"
+                title="导入自定义课程包"
+              >
+                <FolderPlus className="w-3 h-3 text-stone-500" />
+                <span>导入</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setSyncModalOpen(true)}
@@ -767,6 +934,7 @@ export function App() {
               courseId={currentCourse.id}
               courseName={currentCourse.name}
               bigTopicCategories={currentCourse.bigTopicCategories}
+              defaultGroupMode={currentCourse.defaultGroupMode}
               examBank={examBank}
               wrongBook={wrongBook}
               answerMode={answerMode}
@@ -933,10 +1101,15 @@ export function App() {
 
             {materialMode === 'guides' || !hasDeck ? (
               <RealStudyReader
-                key={currentCourse.id}
+                key={`${currentCourse.id}-${syncVersion}`}
                 courseId={currentCourse.id}
                 courseName={currentCourse.name}
                 guideFile={currentCourse.guideFile}
+                overrideBundle={
+                  currentCourse.isLocal
+                    ? localRuntimeByCourse[currentCourse.id]?.guideBundle
+                    : undefined
+                }
                 searchPlaceholder={currentCourse.searchPlaceholder}
                 initialDocId={activeGuideDocId}
                 initialKeyword={activeGuideKeyword}
@@ -1331,6 +1504,19 @@ export function App() {
         open={syncModalOpen}
         onClose={() => setSyncModalOpen(false)}
         onApplied={handleCacheSyncApplied}
+        onNotify={notify}
+      />
+
+      <CourseImportModal
+        open={importModalOpen}
+        initialTab={importModalTab}
+        builtInCourseIds={builtInCourseIds}
+        localCourses={localCourseRecords}
+        activeCourseId={currentCourse.id}
+        onClose={() => setImportModalOpen(false)}
+        onCommitCourse={handleCommitLocalCourse}
+        onDeleteLocalCourse={handleDeleteLocalCourse}
+        onSelectCourse={handleSwitchCourse}
         onNotify={notify}
       />
 

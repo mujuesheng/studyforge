@@ -77,6 +77,8 @@ export interface RealStudyReaderProps {
   courseId: string;
   courseName: string;
   guideFile?: string;
+  /** Optional pre-loaded local IndexedDB course guide bundle (skips HTTP fetch) */
+  overrideBundle?: RealCourseBundle;
   searchPlaceholder?: string;
   initialDocId?: string;
   initialKeyword?: string;
@@ -150,6 +152,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
   courseId,
   courseName,
   guideFile,
+  overrideBundle,
   searchPlaceholder,
   initialDocId,
   initialKeyword,
@@ -275,11 +278,16 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     };
   }, []);
 
-  // 1. Fetch course JSON once per courseId (cached in memory for instant tab switch!)
+  // 1. Use local overrideBundle directly OR fetch built-in course JSON once per courseId
   useEffect(() => {
     let cancelled = false;
     setError(null);
     setSearchQuery('');
+    if (overrideBundle) {
+      setBundle(overrideBundle);
+      setLoading(false);
+      return;
+    }
     const cached = COURSE_BUNDLE_CACHE.get(courseId);
     if (cached) {
       setBundle(cached);
@@ -307,7 +315,7 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [courseId, courseName, guideFile]);
+  }, [courseId, courseName, guideFile, overrideBundle]);
 
   // 2. Sync exact jumpTarget OR legacy initialDocId/initialKeyword OR saved reading spot against loaded bundle
   useEffect(() => {
@@ -863,8 +871,11 @@ export const RealStudyReader: React.FC<RealStudyReaderProps> = ({
 
   if (error || !bundle || !activeDoc) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-        {error || '暂无导入资料'}
+      <div className="bg-white rounded-2xl border border-stone-200 p-8 text-center text-sm text-stone-500">
+        {error ||
+          (overrideBundle
+            ? `《${courseName}》当前仅导入了习题，暂未包含精讲资料；可在顶部「导入课程 → 合并追加」随时补充精讲资料。`
+            : '暂无导入资料')}
       </div>
     );
   }

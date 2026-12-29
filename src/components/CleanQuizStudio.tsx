@@ -60,6 +60,7 @@ export interface CleanQuizStudioProps {
   courseId: string;
   courseName: string;
   bigTopicCategories?: BigTopicCategoryRule[];
+  defaultGroupMode?: 'chapter' | 'paper' | 'source';
   examBank: ExamQuestion[];
   wrongBook: WrongBookMap;
   answerMode: AnswerDisplayMode;
@@ -613,9 +614,10 @@ function loadAllCourseViews(): Record<string, SavedCourseView> {
   }
 }
 
-function loadCourseView(courseId: string): SavedCourseView {
+function loadCourseView(courseId: string, fallbackGroupMode?: AllGroupMode): SavedCourseView {
   const all = loadAllCourseViews();
   const saved = all[courseId];
+  const defaultMode = fallbackGroupMode || getDefaultAllGroupMode(courseId);
   if (saved && typeof saved === 'object') {
     const rawSource = saved.selectedSource === ('本校原题' as string) ? '考点模拟练习' : saved.selectedSource;
     const savedExpanded =
@@ -633,7 +635,7 @@ function loadCourseView(courseId: string): SavedCourseView {
       allGroupMode:
         saved.allGroupMode === 'chapter' || saved.allGroupMode === 'paper' || saved.allGroupMode === 'source'
           ? saved.allGroupMode
-          : getDefaultAllGroupMode(courseId),
+          : defaultMode,
       selectedAllGroup: typeof saved.selectedAllGroup === 'string' ? saved.selectedAllGroup : '全部',
       onlyWrong: Boolean(saved.onlyWrong),
       currentIndex: typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 ? saved.currentIndex : 0,
@@ -651,7 +653,7 @@ function loadCourseView(courseId: string): SavedCourseView {
     selectedKp: '全部',
     selectedType: '全部',
     selectedOsBigTopic: '全部',
-    allGroupMode: getDefaultAllGroupMode(courseId),
+    allGroupMode: defaultMode,
     selectedAllGroup: '全部',
     onlyWrong: false,
     currentIndex: 0,
@@ -663,6 +665,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   courseId,
   courseName,
   bigTopicCategories,
+  defaultGroupMode,
   examBank,
   wrongBook,
   answerMode,
@@ -679,7 +682,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   onNotify,
 }) => {
   // Restore persisted view & filter state for the current course immediately (0 flicker!)
-  const initialViewRef = useRef<SavedCourseView>(loadCourseView(courseId));
+  const initialViewRef = useRef<SavedCourseView>(loadCourseView(courseId, defaultGroupMode));
   const initialProgressRef = useRef<SavedQuizProgress>(loadQuizProgress());
   const pendingRestoreQidRef = useRef<string | undefined>(initialViewRef.current.currentQuestionId);
   const prevCourseIdRef = useRef<string>(courseId);
@@ -694,7 +697,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     initialViewRef.current.selectedOsBigTopic || '全部'
   );
   const [allGroupMode, setAllGroupMode] = useState<AllGroupMode>(
-    initialViewRef.current.allGroupMode || getDefaultAllGroupMode(courseId)
+    initialViewRef.current.allGroupMode || defaultGroupMode || getDefaultAllGroupMode(courseId)
   );
   const [selectedAllGroup, setSelectedAllGroup] = useState<string>(
     initialViewRef.current.selectedAllGroup || '全部'
@@ -780,7 +783,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
   useEffect(() => {
     if (prevCourseIdRef.current === courseId) return;
     prevCourseIdRef.current = courseId;
-    const saved = loadCourseView(courseId);
+    const saved = loadCourseView(courseId, defaultGroupMode);
     pendingRestoreQidRef.current = saved.currentQuestionId;
     setSelectedSource(saved.selectedSource);
     setSelectedKp(saved.selectedKp);
