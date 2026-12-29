@@ -226,6 +226,88 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
     }
   };
 
+  // Build a real runnable sample .zip (manifest + course + quizzes + videos + images/demo-eigen.png)
+  const handleDownloadSampleZip = async () => {
+    try {
+      const sampleObj = JSON.parse(SAMPLE_COURSE_PACKAGE_JSON);
+      const canvas = document.createElement('canvas');
+      canvas.width = 480;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 480, 240);
+        ctx.strokeStyle = '#1C1917';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(24, 24, 432, 192);
+        ctx.fillStyle = '#1C1917';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('A = [[2, 1], [1, 2]]  ->  Q^T A Q = diag(3, 1)', 46, 86);
+        ctx.fillStyle = '#B45309';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('q1 = (1/sqrt(2)) [1, 1]^T   (lambda1 = 3)', 46, 136);
+        ctx.fillStyle = '#047857';
+        ctx.fillText('q2 = (1/sqrt(2)) [1, -1]^T  (lambda2 = 1)', 46, 172);
+      }
+      const imgBlob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((b) => resolve(b), 'image/png')
+      );
+
+      // Attach sample image reference to Q3 & guide doc 1 so the sample ZIP demonstrates images/ binding
+      if (Array.isArray(sampleObj.questions) && sampleObj.questions[2]) {
+        sampleObj.questions[2].stemImages = [
+          { src: 'images/demo-eigen.png', caption: '示例配图：实对称矩阵特征向量正交示意' },
+        ];
+      }
+      if (sampleObj.guides?.[0]?.chapters?.[1]?.sections?.[0]?.blocks) {
+        sampleObj.guides[0].chapters[1].sections[0].blocks.push({
+          type: 'img',
+          src: 'images/demo-eigen.png',
+        });
+      }
+
+      const record: LocalCourseRecord = {
+        id: sampleObj.course.id,
+        manifest: {
+          id: sampleObj.course.id,
+          name: sampleObj.course.name,
+          shortName: sampleObj.course.shortName,
+          guideFile: `local://${sampleObj.course.id}/course.json`,
+          quizFile: `local://${sampleObj.course.id}/quizzes.json`,
+          deckFile: null,
+          videoFile: `local://${sampleObj.course.id}/videos.json`,
+          drawStudio: 'none',
+          searchPlaceholder: sampleObj.course.searchPlaceholder,
+          defaultGuideCount: sampleObj.guides.length,
+          questionCount: sampleObj.questions.length,
+          isLocal: true,
+        },
+        guideBundle: {
+          courseId: sampleObj.course.id,
+          courseName: sampleObj.course.name,
+          docs: sampleObj.guides,
+        },
+        questions: sampleObj.questions,
+        videos: sampleObj.videos,
+        images: imgBlob ? { 'images/demo-eigen.png': imgBlob } : {},
+        importedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        sizeBytes: 0,
+      };
+
+      const zipBlob = await exportLocalCourseAsZip(record);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample-linear-algebra-course-v1.zip';
+      a.click();
+      URL.revokeObjectURL(url);
+      onNotify('已下载含配图的标准示例 .zip 课程包，可直接拖回左侧测试导入或交给本地 AI 参考结构');
+    } catch (err) {
+      onNotify(`生成示例 ZIP 失败：${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
   const handleDownloadSampleJson = () => {
     const blob = new Blob([SAMPLE_COURSE_PACKAGE_JSON], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -829,12 +911,13 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
 
               {/* Prompt Mode Selector + Actions */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="inline-flex items-center bg-stone-100 p-0.5 rounded-lg border border-stone-200/80">
+                <div className="inline-flex items-center flex-wrap bg-stone-100 p-0.5 rounded-lg border border-stone-200/80 gap-0.5">
                   {(
                     [
-                      { id: 'full', label: '全套课程（资料+题库+视频）' },
-                      { id: 'quizzes', label: '仅转题库（适合分批追加）' },
-                      { id: 'guides', label: '仅转精讲资料' },
+                      { id: 'full', label: '单文件 JSON（全套）' },
+                      { id: 'quizzes', label: '单文件 JSON（仅题库）' },
+                      { id: 'guides', label: '单文件 JSON（仅资料）' },
+                      { id: 'zip', label: '含配图 .zip 打包（本地 Agent）' },
                     ] as const
                   ).map((m) => (
                     <button
@@ -911,6 +994,15 @@ export const CourseImportModal: React.FC<CourseImportModalProps> = ({
                   >
                     <FileJson className="w-3.5 h-3.5" />
                     <span>下载示例 .json</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDownloadSampleZip()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 hover:text-stone-900 transition cursor-pointer"
+                    title="下载包含 manifest/course/quizzes/videos 与 images/*.png 的完整 .zip 模板"
+                  >
+                    <FolderArchive className="w-3.5 h-3.5" />
+                    <span>下载示例 .zip</span>
                   </button>
                 </div>
               </div>

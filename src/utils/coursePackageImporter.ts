@@ -1308,9 +1308,50 @@ export function mergeLocalCourseRecords(
   };
 }
 
-export type AiPromptMode = 'full' | 'quizzes' | 'guides';
+export type AiPromptMode = 'full' | 'quizzes' | 'guides' | 'zip';
 
 export function buildExternalAiPrompt(mode: AiPromptMode): string {
+  if (mode === 'zip') {
+    return `请你作为本地 AI Agent（或具备 Python 执行能力的 AI），把我提供的课程 PDF / 课件 / 真题试卷，严格按照【开放课程包协议 v1.1（study-course-package/v1）】制作并打包成一个可直接拖入复习站的【.zip 课程包】。
+
+一、最终 .zip 压缩包目录结构（必须严格一致）
+my-course-v1.zip
+├── manifest.json   # 课程元信息（id、name、shortName、searchPlaceholder、bigTopicCategories）
+├── course.json     # 精讲资料包 { "courseId": "...", "courseName": "...", "docs": [...] }
+├── quizzes.json    # 题库分片 { "courseId": "...", "questionCount": N, "questions": [...] }
+├── videos.json     # 可选：专题视频 { "courseId": "...", "itemCount": M, "items": [...] }
+└── images/         # 题目配图、标准答图与资料配图（png/jpg/webp，JSON 中统一引用 "images/xxx.png"）
+
+二、标准执行流程（推荐搭配随站下载的 course_pack_helper.py 脚本）
+1. 整页转图与目检：对 PDF 试卷/含公式页面，先用 PyMuPDF 转为 200 DPI 高清 PNG，避免直接抽文本导致公式乱码：
+   python course_pack_helper.py render-pdf exam.pdf --out ./pages --dpi 200
+2. 安全裁图（严禁切字/截断坐标轴）：对需要配图的题目/答图，用安全裁图命令自动外扩 18px 纯白留白并做 2px 边缘深色像素检测（若报 [WARN] 必须扩大裁切框重裁，直到 [PASS]）：
+   python course_pack_helper.py crop-safe ./pages/page_01.png --box x1,y1,x2,y2 --out ./pack/images/fig-01.png --pad 18
+3. 编写四个 JSON 文件：
+   • manifest.json：
+     {
+       "protocol": "study-course-package/v1",
+       "id": "英文短id如linear-algebra",
+       "name": "课程全称",
+       "shortName": "2到5字简称",
+       "searchPlaceholder": "高频词1 / 高频词2 / 高频词3"
+     }
+   • quizzes.json（每题必须包含「详解版 + 速通版」双模式字段；带图题用 "stemImages": [{"src": "images/fig-01.png", "caption": "图注"}]）：
+     - 客观题（单选/多选/填空/判断）：必填 chapter、knowledgePoint、type、sourceTag、schoolBadge（真题请带年份如 "2023-2024 真题 · 第1题" 自动启用按套卷视图）、stem、options、correctAnswer、analysis，以及 examMode { kind:"objective", shortAnswer, oneLineReason, optionReasons:[{letter,isCorrect,reason}], quickTrick, watchout }；
+     - 综合大题/简答：除上述基础字段外，强烈要求提供 formulaGuide { why, formula, variables:[{symbol, value, source:"given|derived|constant", meaning}] } 与 examMode { kind:"big", shortAnswer, oneLineReason, triggers:[...], steps:[...], template, watchout }；
+     - 若省略 bigTopicCategories，网站导入时会自动按章节将综合大题聚类成压轴专项。
+   • course.json：docs[].chapters[].sections[].blocks[]，blocks[].type 仅限 "callout" / "h3" / "p" / "table" / "img"（配图写 "src": "images/fig-01.png"）。
+   • videos.json：items[]，每项含 chapter、tag、title、keywords[]、bilibiliQuery、douyinQuery、tip。
+4. 验算、校验与一键打包 .zip：
+   • 所有计算题请用 Python/SymPy 独立验算，确保唯一正确选项与解析零矛盾；
+   • 运行脚本做全量校验并打包（0 错误才打包）：
+     python course_pack_helper.py validate ./pack
+     python course_pack_helper.py pack-zip ./pack --out ./my-course-v1.zip
+   （若未下载辅助脚本，也可直接用 Python 标准库 zipfile 按上述目录结构打包，并确保每张引用的 images/*.png 真实存在于压缩包内、所有 $ 公式定界符成对闭合、JSON 反斜杠正确转义。）
+
+下面是我本地的原始课程资料 / 真题 PDF 路径与要求：`;
+  }
+
   if (mode === 'quizzes') {
     return `请把我发给你的资料/真题整理成可直接导入复习站的【开放课程包协议 v1.1】纯 JSON（只输出合法 JSON，不要多余解释）。
 
