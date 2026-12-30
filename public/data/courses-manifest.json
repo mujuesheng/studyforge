@@ -1182,7 +1182,7 @@
       "videoFile": "/data/videos-ml.json",
       "drawStudio": "none",
       "searchPlaceholder": "信息增益 / SVM / 朴素贝叶斯 / F1-ROC / PCA / AdaBoost",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 128,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -2830,7 +2830,7 @@
       "videoFile": "/data/videos-comp.json",
       "drawStudio": "none",
       "searchPlaceholder": "Chomsky / NFA→DFA / LL(1) / SLR(1) / 拉链回填 / DAG / 活跃变量",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 127,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -2978,7 +2978,7 @@
       "videoFile": "/data/videos-arch.json",
       "drawStudio": "none",
       "searchPlaceholder": "Amdahl / Tomasulo / ROB / VIPT / Roofline / MESI",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 128,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -3118,7 +3118,7 @@
       "videoFile": "/data/videos-st.json",
       "drawStudio": "none",
       "searchPlaceholder": "等价类 / 边界值 / 决策表 / McCabe / MC-DC / 桩与驱动 / JMeter / DRE",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 124,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -3431,7 +3431,7 @@
       "videoFile": "/data/videos-cyber.json",
       "drawStudio": "none",
       "searchPlaceholder": "RSA / AES / PKI / IPSec / BLP / Merkle / 等保2.0",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 130,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -3589,7 +3589,7 @@
       "videoFile": "/data/videos-crypto.json",
       "drawStudio": "none",
       "searchPlaceholder": "LFSR / BM / AES GF(2^8) / CRT / RSA-CRT / Wiener / ECC / SM2 / Shamir / Fiat-Shamir",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 126,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -4193,7 +4193,7 @@
       "videoFile": "/data/videos-info.json",
       "drawStudio": "none",
       "searchPlaceholder": "信源熵 / 马尔可夫 / 信道容量 / 霍夫曼 / 率失真 / 汉明码 / 维特比",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 126,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -4333,7 +4333,7 @@
       "videoFile": "/data/videos-nlp.json",
       "drawStudio": "none",
       "searchPlaceholder": "BPE / Bigram困惑度 / Word2Vec / HMM维特比 / CKY / Transformer / LoRA / KV Cache",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 126,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -4486,7 +4486,7 @@
       "videoFile": "/data/videos-opt.json",
       "drawStudio": "none",
       "searchPlaceholder": "凸分析 / 黄金分割 / 共轭梯度 / 单纯形 / KKT / 内点法 / LASSO",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 126,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
@@ -4645,7 +4645,7 @@
       "videoFile": "/data/videos-num.json",
       "drawStudio": "none",
       "searchPlaceholder": "有效数字 / 牛顿法 / LU分解 / SOR / 差商表 / 高斯求积 / RK4 / 幂法",
-      "defaultGuideCount": 2,
+      "defaultGuideCount": 3,
       "questionCount": 128,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
