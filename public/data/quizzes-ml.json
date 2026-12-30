@@ -1560,7 +1560,13 @@
         "guideSectionId": "ml-big-ch2-sec",
         "guideLabel": "八大必考计算与推导大题 · 专题2",
         "guideKeyword": "一元线性回归最小二乘法闭"
-      }
+      },
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-linreg-scatter.png",
+          "caption": "一元线性回归 4 个已知训练样本点与待预测位置示意图"
+        }
+      ]
     },
     {
       "id": "ml-ch02-big-02",
@@ -2368,7 +2374,13 @@
         "guideSectionId": "ml-big-ch3-sec",
         "guideLabel": "八大必考计算与推导大题 · 专题3",
         "guideKeyword": "ID3 决策树信息熵"
-      }
+      },
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-dt-split-setup.png",
+          "caption": "候选属性 A 与属性 B 对数据集 D 的样本划分统计对比图"
+        }
+      ]
     },
     {
       "id": "ml-ch03-big-02",
@@ -3260,7 +3272,13 @@
         "guideSectionId": "ml-big-ch4-sec",
         "guideLabel": "八大必考计算与推导大题 · 专题4",
         "guideKeyword": "BP 反向传播链式求导"
-      }
+      },
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-bp-221-setup.png",
+          "caption": "2-2-1 单隐层 BP 神经网络拓扑与初始参数示意图"
+        }
+      ]
     },
     {
       "id": "ml-ch05-mcq-01",
@@ -3975,7 +3993,13 @@
         "guideLabel": "八大必考计算与推导大题 · 专题5",
         "guideKeyword": "二维硬间隔 SVM 最大"
       },
-      "image": "/quiz-images/ml/ml-svm-margin.png"
+      "image": "/quiz-images/ml/ml-svm-margin.png",
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-svm-scatter.png",
+          "caption": "二维特征空间中的硬间隔 SVM 训练样本点分布图"
+        }
+      ]
     },
     {
       "id": "ml-ch05-big-02",
@@ -4725,7 +4749,13 @@
         "guideSectionId": "ml-big-ch6-sec",
         "guideLabel": "八大必考计算与推导大题 · 专题6",
         "guideKeyword": "稀有疾病检测贝叶斯后验概"
-      }
+      },
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-bayes-tree-setup.png",
+          "caption": "罕见疾病化验检测的先验概率与条件概率树示意图"
+        }
+      ]
     },
     {
       "id": "ml-ch06-big-02",
@@ -6266,7 +6296,13 @@
         "guideLabel": "八大必考计算与推导大题 · 专题8",
         "guideKeyword": "K-Means 聚类完整"
       },
-      "image": "/quiz-images/ml/ml-clustering-agnes-kmeans.png"
+      "image": "/quiz-images/ml/ml-clustering-agnes-kmeans.png",
+      "stemImages": [
+        {
+          "src": "/quiz-images/ml/ml-big-kmeans-scatter.png",
+          "caption": "K-Means 聚类 8 个二维样本点与初始中心位置分布图"
+        }
+      ]
     },
     {
       "id": "ml-ch08-big-02",

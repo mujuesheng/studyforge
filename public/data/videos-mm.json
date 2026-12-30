@@ -1,0 +1,174 @@
+{
+  "courseId": "mm",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 多媒体基础理论与媒体特征",
+      "tag": "基础理论 01",
+      "title": "ITU 五类媒体分类、多媒体核心特性、跨媒体与采样定理精讲",
+      "keywords": [
+        "ITU五类媒体",
+        "多媒体交互性",
+        "超媒体与跨媒体",
+        "Nyquist采样定理"
+      ],
+      "bilibiliQuery": "多媒体技术 感觉媒体 表示媒体 表现媒体 存储媒体 传输媒体 奈奎斯特采样定理",
+      "douyinQuery": "多媒体五类媒体分类 奈奎斯特定理 通俗讲解",
+      "tip": "最易混区分：表示媒体管「编码格式（ASCII/JPEG/PCM）」，表现媒体管「输入输出物理设备（键盘/显示器/麦克风）」；采样率必须 ≥ 2 倍最高信号频率！"
+    },
+    {
+      "chapter": "第2章 数字音频与话音编码",
+      "tag": "数字音频 02",
+      "title": "PCM 采样量化编码、音频码率与文件容量计算及波形音频 vs MIDI 辨析",
+      "keywords": [
+        "PCM脉冲编码调制",
+        "音频数据量计算",
+        "CD音质1411kbps",
+        "MIDI与波表合成"
+      ],
+      "bilibiliQuery": "数字音频 PCM 采样率 量化位数 比特率 数据量计算 MIDI 波表合成",
+      "douyinQuery": "音频文件大小怎么算 PCM MIDI 区别",
+      "tip": "必背公式：未压缩音频大小（字节）= 采样频率(Hz) × 量化位数(bit) × 声道数 × 时间(s) / 8；注意「信噪比」是客观质量评价指标而非参数决定因素！"
+    },
+    {
+      "chapter": "第2章 数字音频与话音编码",
+      "tag": "话音编码 03",
+      "title": "A律/μ律非均匀量化、增量调制 DM 斜率过载、ADPCM、子带编码与 LPC 精讲",
+      "keywords": [
+        "非均匀量化压扩",
+        "DM斜率过载与粒状噪声",
+        "ADPCM自适应差分",
+        "LPC线性预测"
+      ],
+      "bilibiliQuery": "话音编码 非均匀量化 A律 μ律 增量调制 DM ADPCM 子带编码 LPC",
+      "douyinQuery": "A律十三折线 非均匀量化 斜率过载 粒状噪声",
+      "tip": "语音能量集中在小幅度区，故非均匀量化「小信号小阶距、大信号大阶距」；DM 增量调制两大失真必考：斜率过载（追不上快变化）与粒状噪声（平稳区0/1抖动）！"
+    },
+    {
+      "chapter": "第2章 数字音频与话音编码",
+      "tag": "感知音频 04",
+      "title": "心理声学模型、绝对听阈、频域与时域掩蔽效应及 MP3/AAC/LDAC 编码对比",
+      "keywords": [
+        "心理声学模型",
+        "绝对听阈",
+        "频域掩蔽与时域掩蔽",
+        "MP3与AAC蓝牙编码"
+      ],
+      "bilibiliQuery": "MP3 压缩原理 心理声学 听觉阈值 频域掩蔽 时域掩蔽 AAC LDAC",
+      "douyinQuery": "MP3为什么能压缩10倍 掩蔽效应 通俗解释",
+      "tip": "频域掩蔽铁律：低频强纯音极易掩蔽邻近高频弱音，反之高频掩蔽低频不明显；时域掩蔽中「后掩蔽（50~200ms）」远强于「前掩蔽（5~20ms）」！"
+    },
+    {
+      "chapter": "第3章 颜色空间与数字图像处理",
+      "tag": "色彩空间 05",
+      "title": "CIE 色度图、RGB/CMYK/HSV/YUV 转换公式、色域排序与 4:2:0 色度子采样",
+      "keywords": [
+        "RGB与CMYK加减色",
+        "CIE Lab色域排序",
+        "YUV/YCbCr转换",
+        "4:4:4 vs 4:2:2 vs 4:2:0"
+      ],
+      "bilibiliQuery": "色彩空间 RGB CMYK HSV YUV YCbCr 转换公式 4:2:0 色度子采样",
+      "douyinQuery": "YUV 420 422 444 区别 色彩空间色域大小",
+      "tip": "色域大小牢记：CIE Lab > AdobeRGB > sRGB(RGB) > CMYK；4:2:0 色度子采样每 2×2 像素共享一组 Cb/Cr，平均每像素仅占 12 bit，直接砍半带宽！"
+    },
+    {
+      "chapter": "第3章 颜色空间与数字图像处理",
+      "tag": "数字图像 06",
+      "title": "位图 vs 矢量图、色彩深度容量计算、图像格式（BMP/GIF/PNG/JPEG）与空间域滤波",
+      "keywords": [
+        "位图与矢量图",
+        "图像文件容量计算",
+        "直方图均衡化",
+        "均值与中值滤波"
+      ],
+      "bilibiliQuery": "数字图像处理 位图 矢量图 直方图均衡化 均值滤波 中值滤波 椒盐噪声",
+      "douyinQuery": "直方图均衡化例题 中值滤波去椒盐噪声",
+      "tip": "滤除「椒盐噪声（脉冲噪声）」首选非线性「中值滤波」既去噪又保边缘；滤除「高斯噪声」常用均值/高斯平滑；GIF 限 256 色用 LZW，PNG 支持真彩透明用 LZ77！"
+    },
+    {
+      "chapter": "第4章 数据压缩与静态图像编码",
+      "tag": "无损编码 07",
+      "title": "香农信息熵、游程编码 RLE、哈夫曼编码构造、LZW 字典编码与算术编码精讲",
+      "keywords": [
+        "香农熵与编码效率",
+        "Huffman前缀码",
+        "RLE游程编码",
+        "LZW与算术编码"
+      ],
+      "bilibiliQuery": "数据压缩 香农熵 哈夫曼编码 RLE 游程编码 LZW 算术编码 例题",
+      "douyinQuery": "哈夫曼编码平均码长 算术编码 LZW 压缩比计算",
+      "tip": "无损平均码长必满足 $\\bar{L} \\ge H(X)$；哈夫曼树每次合并最小两概率并满足前缀特性（任意码字非另一码字前缀）；算术编码把整串消息映射到 [0,1) 小数区间！"
+    },
+    {
+      "chapter": "第4章 数据压缩与静态图像编码",
+      "tag": "JPEG流水线 08",
+      "title": "JPEG 静态图像压缩 6 步完整流水线：8×8 DCT、量化表、Zig-Zag 与 DPCM/RLE",
+      "keywords": [
+        "8x8正向DCT",
+        "量化表有损核心",
+        "Zig-Zag扫描",
+        "DC DPCM与AC RLE"
+      ],
+      "bilibiliQuery": "JPEG 图像压缩原理 离散余弦变换 DCT 量化表 ZigZag 扫描 DPCM RLE",
+      "douyinQuery": "JPEG压缩步骤 为什么量化是有损的 DCT原理",
+      "tip": "必背 6 步与角色分工：DCT 把能量聚到左上角低频（不损失信息），「量化」才是 JPEG 图像质量下降的最主要原因，Zig-Zag 把大量 0 聚到尾部交给 RLE！"
+    },
+    {
+      "chapter": "第5章 视频编码、流媒体与音视频接口",
+      "tag": "视频编码 09",
+      "title": "MPEG I/P/B 帧与 GOP 结构、显示/解码顺序重排、运动估计搜索与 H.264/H.265 演进",
+      "keywords": [
+        "I/P/B帧与GOP",
+        "PTS与DTS重排",
+        "运动估计与补偿ME/MC",
+        "H.264与H.265演进"
+      ],
+      "bilibiliQuery": "视频编码原理 I帧 P帧 B帧 GOP PTS DTS 运动估计 运动补偿 H264 H265",
+      "douyinQuery": "视频 I帧 P帧 B帧 区别 解码顺序怎么排",
+      "tip": "解码顺序黄金规则：遇到 B 帧必须先把夹住它的「后向参考帧（P 或 I）」提前解码！数据量 I > P > B，压缩率 B > P > I，MPEG-4 突破矩形块引入内容基对象编码！"
+    },
+    {
+      "chapter": "第5章 视频编码、流媒体与音视频接口",
+      "tag": "流媒体与接口 10",
+      "title": "视频码率计算、HLS/DASH/WebRTC 流媒体协议与 HDMI/DP/Type-C/VGA 接口对比",
+      "keywords": [
+        "视频未压缩码率",
+        "HLS与WebRTC",
+        "HDMI ARC/CEC/HEC",
+        "DP菊花链与Type-C"
+      ],
+      "bilibiliQuery": "HDMI DP Type-C VGA 音视频接口区别 ARC CEC 菊花链 HLS DASH WebRTC",
+      "douyinQuery": "HDMI和DP接口有什么区别 ARC CEC是什么",
+      "tip": "接口高频考点：HDMI 主打家庭娱乐（ARC 音频回传、CEC 一控多、HEC 传网络）；DP 主打电脑高端显示且支持「菊花链」多屏级联；Type-C 支持高达 80 Gbps DP 音视频！"
+    },
+    {
+      "chapter": "第6章 人机交互 UI 设计与智能交互",
+      "tag": "交互定律 11",
+      "title": "UI/UX/可用性辨析、菲茨定律、希克定律、米勒 7±2、泰斯勒定律与尼尔森十原则",
+      "keywords": [
+        "菲茨定律计算",
+        "希克定律与米勒7±2",
+        "泰斯勒复杂度守恒",
+        "尼尔森十大可用性原则"
+      ],
+      "bilibiliQuery": "人机交互 菲茨定律 希克定律 米勒定律 格式塔原则 泰斯勒定律 尼尔森十大原则",
+      "douyinQuery": "UI交互七大定律 菲茨定律 希克定律 通俗讲解",
+      "tip": "菲茨定律 $MT = a + b\\log_2(D/W+1)$ 决定按钮要「大且近」；希克定律 $RT = a + b\\log_2(n+1)$ 决定菜单要「精简分组」；新时代智能交互核心原则是「无需学习的自然交互」！"
+    },
+    {
+      "chapter": "第7章 VR/AR/MR、元宇宙与前沿智能交互应用",
+      "tag": "元宇宙与XR 12",
+      "title": "VR 3I 特征、AR/MR 虚实连续谱、6DoF SLAM、元宇宙六大支撑技术与多模态 AIGC",
+      "keywords": [
+        "VR 3I特征",
+        "6DoF与SLAM定位",
+        "元宇宙六大支撑技术",
+        "数字孪生与多模态交互"
+      ],
+      "bilibiliQuery": "VR AR MR 区别 3I特征 SLAM定位 元宇宙 数字孪生 多模态智能交互",
+      "douyinQuery": "VR AR MR XR 区别 元宇宙核心技术 通俗科普",
+      "tip": "VR 必背 3I：Immersion（沉浸）、Interaction（交互）、Imagination（构想）；元宇宙绝不等同于电子游戏，而是由区块链/交互/3D引擎/AI/网络算力/数字孪生六大技术支撑的虚实映射生态！"
+    }
+  ]
+}

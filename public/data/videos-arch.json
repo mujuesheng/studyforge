@@ -1,0 +1,174 @@
+{
+  "courseId": "arch",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 量化设计与性能评测",
+      "tag": "量化专题 01",
+      "title": "Amdahl 定律正算/逆推/减速折中、CPU 性能铁三角与能耗墙",
+      "keywords": [
+        "Amdahl定律",
+        "加权CPI",
+        "能耗墙",
+        "Flynn分类"
+      ],
+      "bilibiliQuery": "计算机系统结构 量化设计 Amdahl定律 性能公式 能耗墙",
+      "douyinQuery": "计算机系统结构 阿姆达尔定律 例题",
+      "tip": "若题干给「改进后的时间占比」，必须反推原始总时间 T0 再算加速比，切忌直接当 Fe 代入！"
+    },
+    {
+      "chapter": "第2章 指令集架构与编码优化",
+      "tag": "指令架构 02",
+      "title": "Load-Store 架构、RISC vs CISC、RISC-V 与 Huffman/扩展操作码设计",
+      "keywords": [
+        "Load-Store",
+        "RISC-V",
+        "Huffman编码",
+        "扩展操作码"
+      ],
+      "bilibiliQuery": "计算机系统结构 指令集架构 RISC CISC Huffman编码 扩展操作码",
+      "douyinQuery": "体系结构 Huffman操作码 扩展操作码",
+      "tip": "Load-Store 架构中 ALU 指令绝不直接访存；扩展操作码每向下延伸一级必须预留转义编码！"
+    },
+    {
+      "chapter": "第3章 流水线技术与冒险处理",
+      "tag": "流水线 03",
+      "title": "经典 5 段流水线时空图、吞吐率/加速比/效率与深流水线 CPI 权衡",
+      "keywords": [
+        "流水线时空图",
+        "加速比",
+        "深度流水线",
+        "锁存延迟"
+      ],
+      "bilibiliQuery": "计算机系统结构 流水线 吞吐率 加速比 效率 深度流水线",
+      "douyinQuery": "计算机系统结构 流水线 时空图 计算",
+      "tip": "深度流水能降时钟周期，但会同时放大单指令延迟、数据停顿拍数和分支误预测惩罚！"
+    },
+    {
+      "chapter": "第3章 流水线技术与冒险处理",
+      "tag": "冒险定向 04",
+      "title": "真相关 RAW vs 名相关 WAR/WAW、定向前递旁路、Load-Use 与分支 ID 冒险",
+      "keywords": [
+        "数据冒险",
+        "定向前递",
+        "Load-Use",
+        "分支延迟槽"
+      ],
+      "bilibiliQuery": "计算机系统结构 流水线冒险 定向前递 Load-Use 分支冒险",
+      "douyinQuery": "体系结构 流水线 数据冒险 前递",
+      "tip": "全前递下 ALU→ALU 0 停顿，Load→ALU 必停 1 拍，ALU→ID 判定的分支指令同样必停 1 拍！"
+    },
+    {
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "tag": "静态ILP 05",
+      "title": "循环展开（Loop Unrolling）四步法、寄存器重命名、软件流水与 VLIW",
+      "keywords": [
+        "循环展开",
+        "寄存器重命名",
+        "指令调度",
+        "VLIW"
+      ],
+      "bilibiliQuery": "计算机系统结构 循环展开 指令调度 软件流水 VLIW",
+      "douyinQuery": "体系结构 循环展开 寄存器重命名 例题",
+      "tip": "循环展开四步：复制→合并偏移/减指针→寄存器重命名消假相关→交错调度消除全部 stall！"
+    },
+    {
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "tag": "动态调度 06",
+      "title": "记分牌（Scoreboard）四阶段执行表与 WAW/RAW/WAR 停顿机制精讲",
+      "keywords": [
+        "记分牌",
+        "Scoreboard",
+        "乱序执行",
+        "WAR停顿"
+      ],
+      "bilibiliQuery": "计算机系统结构 记分牌算法 Scoreboard 例题 填表",
+      "douyinQuery": "体系结构 记分牌 算法 填表",
+      "tip": "记分牌无重命名：WAW 卡在发射（Issue），RAW 卡在读操作数（RO），WAR 卡在写结果（WR）！"
+    },
+    {
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "tag": "Tomasulo 07",
+      "title": "Tomasulo 算法保留站/CDB 广播与带 ROB 重排序缓存的硬件推测全表手演",
+      "keywords": [
+        "Tomasulo算法",
+        "保留站",
+        "CDB",
+        "ROB重排序缓存"
+      ],
+      "bilibiliQuery": "计算机系统结构 Tomasulo算法 保留站 ROB 重排序缓存 推测执行",
+      "douyinQuery": "体系结构 Tomasulo 算法 ROB 填表",
+      "tip": "Tomasulo 靠保留站重命名消除 WAR/WAW；加 ROB 后乱序写 ROB、按序 Commit，Store 仅在提交时写内存！"
+    },
+    {
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "tag": "分支预测 08",
+      "title": "2 位饱和计数器、相关分支预测器（m,n）、锦标赛预测与 BTB 惩罚计算",
+      "keywords": [
+        "2位分支预测",
+        "相关预测器",
+        "锦标赛预测",
+        "BTB惩罚"
+      ],
+      "bilibiliQuery": "计算机系统结构 动态分支预测 2位饱和计数器 相关预测 BTB",
+      "douyinQuery": "体系结构 动态分支预测 BTB 惩罚",
+      "tip": "BTB 期望惩罚 = [P(Hit)×误预测率 + P(Miss)×实际采纳率] × 误预测罚拍！"
+    },
+    {
+      "chapter": "第5章 存储器层次结构优化",
+      "tag": "存储优化 09",
+      "title": "3C 缺失、多级 Cache AMAT、写缓冲/非阻塞 MSHR、Victim Cache 与循环分块",
+      "keywords": [
+        "3C缺失",
+        "AMAT",
+        "非阻塞Cache",
+        "循环分块"
+      ],
+      "bilibiliQuery": "计算机系统结构 Cache优化 3C缺失 AMAT 非阻塞Cache Victim Cache",
+      "douyinQuery": "体系结构 Cache 十大优化 AMAT",
+      "tip": "算二级 Cache CPI 时务必分清题干给的是局部缺失率还是全局缺失率，切勿漏乘或重乘 MR_L1！"
+    },
+    {
+      "chapter": "第5章 存储器层次结构优化",
+      "tag": "虚存协同 10",
+      "title": "虚拟存储与 TLB 协同、VIPT 并行查表机制与同义词别名（Aliasing）消除条件",
+      "keywords": [
+        "TLB快表",
+        "VIPT",
+        "别名问题",
+        "页表"
+      ],
+      "bilibiliQuery": "计算机系统结构 虚拟存储器 TLB VIPT 别名问题",
+      "douyinQuery": "体系结构 VIPT Cache TLB 并行",
+      "tip": "VIPT 零别名核心不等式：Cache 总容量 / 相联度 ≤ 页面大小，使 Index 全落入页内偏移！"
+    },
+    {
+      "chapter": "第6章 数据级并行DLP与GPU架构",
+      "tag": "向量GPU 11",
+      "title": "向量处理器链接/分段开采、GPU SIMT 线程束 Warp 分支发散与 Roofline 模型",
+      "keywords": [
+        "向量处理器",
+        "Chaining链接",
+        "GPU Warp",
+        "Roofline模型"
+      ],
+      "bilibiliQuery": "计算机系统结构 向量处理器 GPU架构 SIMT Warp Roofline模型",
+      "douyinQuery": "体系结构 向量机 GPU SIMT Roofline",
+      "tip": "Roofline 拐点 I* = 峰值算力 / 带宽；I < I* 访存受限拼带宽，I > I* 计算受限拼算力！"
+    },
+    {
+      "chapter": "第7章 线程级并行TLP与多核一致性",
+      "tag": "多核一致 12",
+      "title": "SMT 超线程、侦听协议 MSI/MESI 状态机、目录协议、假共享与 SC/TSO 内存模型",
+      "keywords": [
+        "MESI协议",
+        "目录协议",
+        "假共享",
+        "内存一致性模型"
+      ],
+      "bilibiliQuery": "计算机系统结构 缓存一致性 MESI协议 目录协议 假共享 内存一致性模型",
+      "douyinQuery": "体系结构 MESI 缓存一致性 假共享",
+      "tip": "MESI 相对 MSI 多出的 E 态让独占干净块写升级 0 总线开销；假共享用缓存行对齐填充消除！"
+    }
+  ]
+}

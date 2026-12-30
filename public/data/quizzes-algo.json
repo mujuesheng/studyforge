@@ -1989,7 +1989,13 @@
         "watchout": "高频计算失误点：$m[1,4]$ 的 $k=3$ 项是 $7000 + 30\\times 5\\times 15 = 9250$，$m[2,5]$ 的 $k=3$ 项是 $1750+1500+35\\times 5\\times 20 = 6750$，考场务必把 $p_{i-1}p_k p_j$ 写出来再乘，绝不口算跳步！"
       },
       "videoQuery": "动态规划 矩阵连乘 填表 例题 详细步骤",
-      "imageUrl": "/quiz-images/algo/algo-dp-matrix-chain.png"
+      "imageUrl": "/quiz-images/algo/algo-dp-matrix-chain.png",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-matrix-dims.png",
+          "caption": "矩阵连乘 5 个矩阵维数结构与维数序列 p 示意图"
+        }
+      ]
     },
     {
       "id": "algo-ch03-big-02",
@@ -2105,7 +2111,13 @@
         "watchout": "填第 $i$ 行 $w\\ge w_i$ 时一定要去查「上一行 $i-1$」的 $w-w_i$ 列，千万不要误查当前第 $i$ 行导致同件物品被装两次！"
       },
       "videoQuery": "动态规划 0-1背包 填表 回溯 例题",
-      "imageUrl": "/quiz-images/algo/algo-dp-knapsack-table.png"
+      "imageUrl": "/quiz-images/algo/algo-dp-knapsack-table.png",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-knapsack-items.png",
+          "caption": "0-1 背包容量上限 W=11 与 5 件物品重量及价值示意图"
+        }
+      ]
     },
     {
       "id": "algo-ch03-big-04",
@@ -2967,7 +2979,13 @@
         ],
         "watchout": "松弛时务必只扫描弹出顶点 $u$ 的「有向出边」，且注意更新 $d[v]$ 的同时同步更新前驱 $\\pi[v]$！"
       },
-      "videoQuery": "算法导论 Dijkstra 单源最短路 表格 例题"
+      "videoQuery": "算法导论 Dijkstra 单源最短路 表格 例题",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-dijkstra-graph.png",
+          "caption": "单源最短路径 Dijkstra 问题有向带权图 G=(V, E)"
+        }
+      ]
     },
     {
       "id": "algo-ch04-big-03",
@@ -3023,7 +3041,13 @@
         ],
         "watchout": "头号陷阱：算割容量 $c(S, T)$ 时**只算从 $S$ 指向 $T$ 的边**，绝不能把从 $T$ 指回 $S$ 的边（如本题 $(v_3, v_2)=9$）加进去！"
       },
-      "videoQuery": "算法导论 Edmonds-Karp 最大流 残存网络 例题"
+      "videoQuery": "算法导论 Edmonds-Karp 最大流 残存网络 例题",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-maxflow-graph.png",
+          "caption": "Edmonds-Karp 最大流问题有向容量网络图"
+        }
+      ]
     },
     {
       "id": "algo-ch04-big-04",
@@ -3130,7 +3154,13 @@
         ],
         "watchout": "注意区分两算法的选边顺序！虽然最终 MST 相同，但 Prim 第 2 步只能从当前树 $\\{A,C\\}$ 出发选 $(C,F)=4$，绝不能跳过连不上的 $(D,F)=2$！"
       },
-      "videoQuery": "贪心算法 Prim Kruskal 割性质 证明 例题"
+      "videoQuery": "贪心算法 Prim Kruskal 割性质 证明 例题",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-mst-graph.png",
+          "caption": "最小生成树（Kruskal / Prim）无向连通带权图 G=(V, E)"
+        }
+      ]
     },
     {
       "id": "algo-ch05-mcq-01",
@@ -4153,7 +4183,13 @@
         ],
         "watchout": "布线问题考场注意网格只能走上下左右 4 邻域（不能走对角线）！TSP 重算分支下界时，凡已强制选入的边必须计入该顶点的两条边之中！"
       },
-      "videoQuery": "分支限界法 布线问题 TSP 下界 例题"
+      "videoQuery": "分支限界法 布线问题 TSP 下界 例题",
+      "stemImages": [
+        {
+          "src": "/quiz-images/algo/algo-big-grid-tsp.png",
+          "caption": "5×5 网格布线初始盘面与 4 城市对称 TSP 带权完全图"
+        }
+      ]
     },
     {
       "id": "algo-ch07-mcq-01",

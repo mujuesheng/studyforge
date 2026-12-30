@@ -1,0 +1,774 @@
+{
+  "courseId": "arch",
+  "courseName": "计算机系统结构",
+  "docs": [
+    {
+      "id": "arch-overview",
+      "fileName": "计算机系统结构全章量化公式与核心机制总览.md",
+      "shortLabel": "★ 全章量化公式与核心机制总览",
+      "role": "高频速查",
+      "resourceType": "guide",
+      "note": "系统梳理第 1 至第 7 章核心体系结构理论、量化公式、微架构高清示意图与高频辨析表，涵盖 Amdahl、ISA、流水线、Tomasulo+ROB、Cache 十大优化、向量/GPU SIMT/Roofline 与 MESI 多核一致性。",
+      "sizeKB": 17.6,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "arch-ov-ch1",
+          "title": "第 1 章 量化设计与性能评测核心总览",
+          "sections": [
+            {
+              "id": "arch-ov-ch1-sec",
+              "title": "第 1 章 量化设计与性能评测核心总览",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "量化设计三大铁律与能耗墙核心公式",
+                  "text": "• **性能铁三角（CPU Iron Law）**：$T_{\\text{CPU}} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}} = \\dfrac{\\text{IC} \\times \\text{CPI}}{f}$，加权 $\\text{CPI} = \\sum_i p_i \\cdot \\text{CPI}_i$。\n• **广义 Amdahl 定律**：$S_{\\text{overall}} = \\dfrac{1}{F_{\\text{不变}} + \\sum_i F_i / S_i}$（某部件减速 $k$ 倍即 $S_i = 1/k$，耗时乘 $k$）；理论上限永远不超过 $\\dfrac{1}{F_{\\text{不变}}}$。\n• **能耗墙与 CMOS 动态功耗**：$P_{\\text{dynamic}} = \\frac{1}{2} C V^2 f$，动态能耗 $E_{\\text{dynamic}} \\propto C V^2$；Dennard 缩放失效后，单核主频受散热墙封顶，转向多核与专用加速器（暗硅 Dark Silicon）。\n• **可靠性与可用性**：$\\text{MTTF} = 1/\\text{FIT}$，$\\text{MTBF} = \\text{MTTF} + \\text{MTTR}$，模块可用性 $\\text{Availability} = \\dfrac{\\text{MTTF}}{\\text{MTTF} + \\text{MTTR}}$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-amdahl-roofline.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：Amdahl 定律加速比渐近极限曲线（左）与 Roofline 性能屋顶模型（右）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "分类维度 / 体系",
+                      "核心定义与典型代表",
+                      "考场高频辨析红线"
+                    ],
+                    [
+                      "Flynn 分类法：SISD",
+                      "单指令流单数据流：传统单核标量处理器",
+                      "可利用流水线与超标量挖掘 ILP"
+                    ],
+                    [
+                      "Flynn 分类法：SIMD",
+                      "单指令流多数据流：向量机、AVX/NEON、GPU 线程束",
+                      "单条指令锁步操作多组数据，最省取指译码能耗"
+                    ],
+                    [
+                      "Flynn 分类法：MISD",
+                      "多指令流单数据流：脉动阵列（理论罕见通用机）",
+                      "几乎无主流商用通用计算机采用"
+                    ],
+                    [
+                      "Flynn 分类法：MIMD",
+                      "多指令流多数据流：多核 CPU、SMP、集群",
+                      "现代通用并行计算主流，挖掘 TLP"
+                    ],
+                    [
+                      "主流四大 ISA",
+                      "x86（CISC 桌面/服务器）、ARM（低功耗移动）、RISC-V（开源模块化）、MIPS（经典教学 RISC）",
+                      "RISC-V 采用 BSD 开源许可，V 代表第 5 代与向量/可变扩展"
+                    ],
+                    [
+                      "基准汇总与能效",
+                      "SPECratio 必用几何平均（算术平均仅用于绝对时间，调和平均用于速率）；降频不降压不减动态总能耗 $E \\propto CV^2$",
+                      "量化设计四大原则：并行性、局部性、聚焦常见事件、Amdahl 定律"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch2",
+          "title": "第 2 章 指令集架构（ISA）与编码优化速查",
+          "sections": [
+            {
+              "id": "arch-ov-ch2-sec",
+              "title": "第 2 章 指令集架构（ISA）与编码优化速查",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "ISA 分类、RISC/CISC 权衡与编码理论底线",
+                  "text": "• **四类内部存储 ISA**：堆栈型（0 地址）、累加器型（1 地址）、寄存器-存储器型（x86，ALU 可直接访存）、寄存器-寄存器型（Load-Store，MIPS/RISC-V/ARM，仅 Load/Store 访存）。\n• **Load-Store 架构铁律**：ALU 运算指令的所有操作数均来自通用寄存器或立即数，绝不能直接访问主存。\n• **Huffman 变长编码与信息熵**：最优平均码长 $L_{\\text{avg}} = \\sum p_i l_i \\ge H = -\\sum p_i \\log_2 p_i$；工程中常折中为**扩展操作码**（固定短码段，如 16 位/32 位压缩指令），兼顾译码速度与代码密度。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比维度",
+                      "RISC（MIPS / RISC-V / ARM）",
+                      "CISC（x86-64）"
+                    ],
+                    [
+                      "指令长度与格式",
+                      "定长（32 位，可加 16 位压缩扩展）、格式少且规整",
+                      "变长（1～15 字节）、格式繁杂"
+                    ],
+                    [
+                      "访存模式",
+                      "严格 Load-Store 架构，ALU 指令不访存",
+                      "Register-Memory，运算指令可直接读写内存"
+                    ],
+                    [
+                      "通用寄存器数",
+                      "多（典型 32 个），降低访存频次",
+                      "历史架构少（x86-32 仅 8 个，x86-64 扩至 16 个）"
+                    ],
+                    [
+                      "控制器与流水化",
+                      "硬布线组合逻辑为主，极易深度流水化",
+                      "前端拆分为定长微操作（uOps），后端按 RISC 乱序执行"
+                    ],
+                    [
+                      "端序/对齐/寻址",
+                      "小端低字节放低地址；自然对齐 $\\text{Addr}\\bmod s=0$；高频寻址为偏移量与立即数；分支用 PC 相对寻址支持 PIC（程序计数器 PC 指向下一条待取指指令地址）",
+                      "RISC-V 16 位 RVC 扩展减体积；32 个通用寄存器兼顾溢出与上下文切换开销"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch3",
+          "title": "第 3 章 流水线技术与三大冒险处理速查",
+          "sections": [
+            {
+              "id": "arch-ov-ch3-sec",
+              "title": "第 3 章 流水线技术与三大冒险处理速查",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "流水线性能指标、依赖 vs 冒险与前递黄金法则",
+                  "text": "• **均匀 $k$ 段流水线执行 $n$ 条指令（节拍 $\\Delta t$）**：总耗时 $T = (k + n - 1)\\Delta t$，吞吐率 $\\text{TP} = \\dfrac{n}{(k+n-1)\\Delta t}$，加速比 $S = \\dfrac{nk}{k+n-1}$，效率 $E = \\dfrac{n}{k+n-1}$。\n• **深度流水双刃剑**：流水段数增多可缩短时钟周期（受最慢段 + 锁存器延迟制约），但会同时增大**单条指令总延迟**、**数据冒险停顿数**和**分支误预测惩罚**；反之减少段数时，单条指令延迟通常因锁存开销减少而缩短。\n• **依赖（Dependence）vs 冒险（Hazard）**：依赖是**程序本身的固有属性**；冒险及是否停顿是**具体流水线微结构组织的属性**。\n• **真相关 vs 假相关（名相关）**：RAW（先写后读）是唯一**真数据相关**，无法靠重命名消除；WAR（反相关）与 WAW（输出相关）是**名相关**，可通过寄存器重命名彻底消除！"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-pipeline-forwarding.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：经典 5 段流水线数据通路、EX/MEM 与 MEM/WB 前递旁路及 Load-Use 冒险检测机制。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "冒险类型",
+                      "产生根因",
+                      "硬件/软件核心化解手段"
+                    ],
+                    [
+                      "结构冒险（Structural）",
+                      "多条指令同拍争抢同一硬件部件（如统一存储体/单写口寄存器堆）",
+                      "分离 I-Cache/D-Cache（哈佛结构）、功能部件流水化、寄存器堆前半拍写/后半拍读"
+                    ],
+                    [
+                      "数据冒险（Data: RAW）",
+                      "后续指令需读前置指令尚未写回的运算结果",
+                      "定向前递（EX/MEM→EX、MEM/WB→EX）、硬件互锁插气泡（Load-Use 必停 1 拍）、编译器指令调度"
+                    ],
+                    [
+                      "控制冒险（Control）",
+                      "分支/跳转目标地址与条件尚未确定导致取错后续指令",
+                      "分支提前至 ID 阶段判定（第 $k$ 段末解析罚 $k-1$ 拍）、动态预测、BTB、延迟槽（优先选分支前无关指令）"
+                    ],
+                    [
+                      "精确异常与寄存器堆",
+                      "异常乱序检测须附状态向量延至 WB/Commit 按序提交；寄存器堆前半拍写、后半拍读允许隔 2 条指令无旁路衔接",
+                      "经典 5 段顺序整数流水线仅发生 RAW，不发生 WAR/WAW；流水线提吞吐率、略增单指令延迟"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch4",
+          "title": "第 4 章 指令级并行（ILP）与动态调度机制总览",
+          "sections": [
+            {
+              "id": "arch-ov-ch4-sec",
+              "title": "第 4 章 指令级并行（ILP）与动态调度机制总览",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "静态 ILP vs 动态调度（记分牌 / Tomasulo / ROB）核心对比",
+                  "text": "• **静态开发 ILP**：**循环展开（Loop Unrolling）+ 寄存器重命名 + 指令调度**（降低分支与循环控制开销，暴露更多独立指令）；**软件流水（Software Pipelining）**（跨迭代重组循环体）；**VLIW**（超长指令字，由编译器静态打包并行操作，硬件极简但代码膨胀且对缓存缺失敏感）。\n• **记分牌（Scoreboard）**：集中控制、无寄存器重命名；WAW 在**发射（Issue）**停顿，RAW 在**读操作数（RO）**停顿，WAR 在**写结果（WR）**停顿。\n• **Tomasulo 算法**：分布控制 + **保留站（RS）实现隐式寄存器重命名** + **公共数据总线（CDB）广播**；彻底消除 WAR 与 WAW 停顿！\n• **带 ROB 的硬件推测（Speculation）**：在 Tomasulo 基础上增加环形 **重排序缓存（ROB）**，遵循「按序发射 → 乱序执行 → 乱序写 ROB → **按序提交（In-Order Commit）**」；**Store 仅在 Commit 阶段真正写入内存**，从而同时支持**精确异常**与**分支误预测一键冲洗**！"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-tomasulo-rob.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：集成重排序缓存（ROB）与硬件推测执行的 Tomasulo 动态调度完整微架构。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-branch-predictor.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-2：2 位饱和计数器分支预测状态机（左）与分支目标缓存 BTB 零停顿查找流程（右）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "动态调度机制",
+                      "控制方式",
+                      "WAW 处理",
+                      "WAR 处理",
+                      "精确异常 & 推测支持"
+                    ],
+                    [
+                      "Scoreboard（记分牌）",
+                      "集中式状态表",
+                      "发射（Issue）停顿",
+                      "写结果（Write Result）停顿",
+                      "不支持（乱序写寄存器堆）"
+                    ],
+                    [
+                      "经典 Tomasulo（无 ROB）",
+                      "分布式保留站 + CDB",
+                      "寄存器重命名直接消除",
+                      "发射时保留站截获值/标签消除",
+                      "不支持（乱序写寄存器堆）"
+                    ],
+                    [
+                      "Tomasulo + ROB（推测执行）",
+                      "保留站（`Vj/Vk/Qj/Qk`）+ CDB + ROB",
+                      "ROB 条目号重命名消除",
+                      "同上，源值存保留站消除",
+                      "完美支持（按序 Commit，误预测清 ROB，RS 满在发射停顿）"
+                    ],
+                    [
+                      "高级动态分支预测",
+                      "2-bit 饱和计数器（循环稳态错 1 次 vs 1-bit 错 2 次）、$(m,n)$ 相关预测器（容量 $2^m\\cdot 2^k\\cdot n$）、锦标赛预测器（2-bit 选局部/全局）、BTB（IF 级 0 拍给目标 PC）",
+                      "不涉及 WAW",
+                      "不涉及 WAR",
+                      "$k$ 发射超标量理想 $\\text{CPI} = 1/k$；VLIW 静态打包硬件简但代码胀且兼容性弱"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch5",
+          "title": "第 5 章 存储器层次结构与 Cache 十大高级优化",
+          "sections": [
+            {
+              "id": "arch-ov-ch5-sec",
+              "title": "第 5 章 存储器层次结构与 Cache 十大高级优化",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "AMAT 核心方程、3C 缺失与 VIPT 无别名铁律",
+                  "text": "• **一级与二级 AMAT**：$\\text{AMAT} = \\text{HT}_{L1} + \\text{MR}_{L1} \\times \\text{MP}_{L1}$；加入二级 Cache 后，$\\text{AMAT} = \\text{HT}_{L1} + \\text{MR}_{L1} \\times (\\text{HT}_{L2} + \\text{MR}_{L2,\\text{local}} \\times \\text{MP}_{L2})$。\n• **局部缺失率 vs 全局缺失率**：$\\text{MR}_{L2,\\text{global}} = \\text{MR}_{L1} \\times \\text{MR}_{L2,\\text{local}}$；多级 CPI 停顿计算中，局部缺失率必须乘 $\\text{MR}_{L1}$，全局缺失率直接乘访存频次！\n• **3C（+1C）缺失模型**：强制/冷启动缺失（Compulsory，增块大小/预取缓解）、容量缺失（Capacity，增总容量缓解）、冲突缺失（Conflict，提相联度/加 Victim Cache 缓解）；多核另有一致性缺失（Coherence，第 4 个 C）。\n• **VIPT（虚拟索引-物理标记）并行查 TLB 与 L1 Cache**：只要满足 $\\dfrac{\\text{CacheSize}}{\\text{Associativity}} \\le \\text{PageSize}$（即 Index 全落在页内偏移内），即可天然杜绝同义词别名（Aliasing）并使 TLB 与 L1 延迟完全重叠！"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-cache-tlb-vipt.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：虚拟索引-物理标记（VIPT）L1 Cache 与 TLB 并行查找协同机制及无别名条件。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Cache 高级优化技术",
+                      "主攻 AMAT 项",
+                      "核心工作原理与副作用"
+                    ],
+                    [
+                      "小而简 L1 / 路预测（Way Prediction）",
+                      "降命中时间 HT",
+                      "预测命中路先读，预测错多花 1 拍查其余路"
+                    ],
+                    [
+                      "流水化 Cache / 多体交叉（Multibanked）",
+                      "提带宽（略增延迟）",
+                      "支持每拍多发访存请求，多体靠低位交叉降低体冲突"
+                    ],
+                    [
+                      "非阻塞 Cache（Nonblocking / MSHR）",
+                      "降缺失代价 MP",
+                      "支持 Hit-under-Miss / Miss-under-Miss，用 MSHR 追踪在途缺失"
+                    ],
+                    [
+                      "关键字优先（Critical Word First）",
+                      "降缺失代价 MP",
+                      "先从主存搬回 CPU 急需的字并立刻转发，再填补块内其余字"
+                    ],
+                    [
+                      "合并写缓冲（Merging Write Buffer）",
+                      "降写停顿代价",
+                      "将发往同一 Cache 块的多次写合并为单条缓冲项，防写满停顿"
+                    ],
+                    [
+                      "牺牲缓存（Victim Cache）",
+                      "降冲突缺失率 MR",
+                      "在 L1 与 L2 间放 4～16 项全相联小缓存，接住刚被踢出的冲突块"
+                    ],
+                    [
+                      "硬件/软件预取与循环分块（Blocking）",
+                      "降强制/容量缺失率",
+                      "提前把未来数据拉入 Cache；矩阵分块使子块驻留 Cache 复用"
+                    ],
+                    [
+                      "写策略与块大小权衡",
+                      "写回+写分配（需 Dirty 位） vs 写直达+非写分配；块过大反增冲突与缺失代价",
+                      "TLB 缺失+页表命中可 Cache 命中；缺页绝不可能 Cache 命中"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch6",
+          "title": "第 6 章 数据级并行（DLP）：向量机、SIMD 与 GPU SIMT",
+          "sections": [
+            {
+              "id": "arch-ov-ch6-sec",
+              "title": "第 6 章 数据级并行（DLP）：向量机、SIMD 与 GPU SIMT",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "向量处理器、GPU SIMT 线程束与 Roofline 模型核心要点",
+                  "text": "• **向量处理器三大杀手锏**：**链接（Chaining）**（前一条向量指令的流水输出直接喂给后一条向量指令，减少 Chime 拍数）、**分段开采（Strip Mining）**（处理长度 $n > \\text{MVL}$ 的任意长向量，拆分 $\\lceil n/\\text{MVL}\\rceil$ 段）、**聚集-散射（Gather-Scatter）**（支持稀疏矩阵间接索引访问）。\n• **向量执行时间公式**：$T_n = \\lceil n/\\text{MVL}\\rceil \\cdot (T_{\\text{loop}} + T_{\\text{start}}) + n \\cdot T_{\\text{chime}}$（每组可并行执行的向量指令构成一个编队 Convoy，耗时 1 Chime）。\n• **GPU SIMT 架构**：流式多处理器（SM）以 **Warp（线程束，典型 32 线程）** 为调度单位锁步执行；用**海量多线程零开销切换**隐藏长访存延迟（区别于 CPU 用大容量 Cache 降延迟）；两大性能杀手是**分支发散（Branch Divergence）**（Warp 内走不同分支被迫串行化）与**非合并访存（Uncoalesced Access）**。\n• **Roofline 模型**：可达性能 $P = \\min(P_{\\max}, I \\times B)$，其中算术强度 $I = \\text{FLOPs}/\\text{Bytes}$，拐点 $I^* = P_{\\max}/B$；$I < I^*$ 为**访存受限**，$I > I^*$ 为**计算受限**。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "架构维度",
+                      "向量架构（RVV / Cray）",
+                      "多媒体 SIMD（AVX-512 / NEON）",
+                      "GPU SIMT（CUDA / SM）"
+                    ],
+                    [
+                      "向量长度编码",
+                      "长度存在向量长度寄存器 VL，代码与硬件解耦",
+                      "宽度硬编码进指令集，扩宽需新增指令",
+                      "以海量标量线程网格表达，硬件打包为 Warp"
+                    ],
+                    [
+                      "延迟隐藏手段",
+                      "深流水 + 大向量寄存器 + 多通道 Lanes",
+                      "依赖 CPU 乱序引擎与多级 Cache",
+                      "海量常驻 Warp 零开销硬件线程切换"
+                    ],
+                    [
+                      "稀疏/非连续访存",
+                      "原生支持步长（Stride，防体数整除冲突 $\\gcd(M,s)$）与 Gather-Scatter",
+                      "支持较弱，常需额外洗牌指令",
+                      "依赖 Warp 内内存合并（Memory Coalescing）；vDNN++ 用异步传输隐藏 PCIe 显存卸载延迟"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-ov-ch7",
+          "title": "第 7 章 线程级并行（TLP）、缓存一致性与内存模型",
+          "sections": [
+            {
+              "id": "arch-ov-ch7-sec",
+              "title": "第 7 章 线程级并行（TLP）、缓存一致性与内存模型",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "多线程分类、MESI 一致性、假共享与内存一致性模型",
+                  "text": "• **硬件多线程三形态**：细粒度（每拍切换，隐藏短/长停顿但拖慢单线程）、粗粒度（仅遇 L2 缺失等长停顿切换，切换有冲洗开销）、**同时多线程 SMT**（超线程：同一拍从多个线程发射指令填满超标量空槽！）。\n• **缓存一致性（Coherence）vs 内存一致性（Consistency）**：Coherence 管**同一地址**的读写全局可见次序（硬件侦听/目录保证）；Consistency 管**不同地址**间读写对其他核可见的排序规则（SC / TSO / 松弛模型 + 内存屏障 Fence）。\n• **MESI 协议核心优势**：相对 MSI 新增 **E（Exclusive 独占干净）** 状态；单核私读后再写数据时直接 $E \\to M$，**无需发总线无效化事务**，大幅削减总线流量！\n• **假共享（False Sharing）**：不同核心读写**互不相关的不同变量**，但两变量恰落入**同一 Cache 块（如 64 B）**，导致该块在核间反复无效化乒乓迁移（可通过按缓存行对齐填充 Padding 消除）。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/arch/arch-mesi-coherence.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：多核对称多处理器（SMP）侦听式 MESI 缓存一致性四状态转换完整图谱。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "协议 / 模型",
+                      "核心机制与扩展性",
+                      "典型特征与考场红线"
+                    ],
+                    [
+                      "侦听协议（MSI / MESI / MOESI）",
+                      "共享总线广播所有缺失/升级事务，各核侦听维护状态",
+                      "低延迟但受广播总线带宽限制，适合中小规模 SMP（≤16核）"
+                    ],
+                    [
+                      "目录协议（Directory）",
+                      "主节点目录记录每块共享位向量，点对点定向发送无效化",
+                      "无全局广播瓶颈，是大规模 NUMA / 众核扩展的标准方案"
+                    ],
+                    [
+                      "LL / SC 原子同步",
+                      "Load-Linked 设保留标志，Store-Conditional 仅在期间无他核修改/中断时成功",
+                      "无总线锁定，天然避免死锁且可构建无锁 CAS / 原子加"
+                    ],
+                    [
+                      "SC vs TSO（x86）",
+                      "SC 要求所有核交错满足全局程序序；TSO 引入 Store Buffer 允许「写后读（Store→Load）乱序」",
+                      "TSO 下写缓冲导致 Dekker 互斥需插 `MFENCE` 屏障！"
+                    ],
+                    [
+                      "同步与一致不变式",
+                      "Test-and-Test-and-Set 本地 S 态只读自旋零总线流量；SWMR（单写多读）与数据值不变式（写传播+写串行化）",
+                      "MOESI 的 O 态支持脏块多核共享，推迟主存写回；一致性缺失（Coherence）为第 4 个 C"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-big-guide",
+      "fileName": "体系结构7大高频计算与手演大题通关宝典.md",
+      "shortLabel": "★ 7大高频计算与手演大题通关宝典",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "直击体系结构期末与考研 7 大核心计算与表格手演压轴大题：Amdahl 逆推与折中、Huffman/扩展操作码、流水线时空图、Tomasulo/ROB 全表推演、2-bit/BTB 分支预测、多级 AMAT/VIPT、Roofline 与 MESI 状态追踪。",
+      "sizeKB": 12.7,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "arch-big-ch1",
+          "title": "专题一：Amdahl 定律（正算 / 逆推 / 减速折中）与 CPU 性能定量分析",
+          "sections": [
+            {
+              "id": "arch-big-ch1-sec",
+              "title": "专题一：Amdahl 定律（正算 / 逆推 / 减速折中）与 CPU 性能定量分析",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "三大高频考场陷阱与满分模板",
+                  "text": "• **陷阱 1（升级后时间占比逆推原比例，H&P 1.15 原题）**：题干若给「升级后快速模式占**新总时间**的 $50\\%$、加速 $10$ 倍」，**严禁直接把 $50\\%$ 当 $F_e$ 代入**！正确做法：设新总时间 $T_1=1$，则升级部分新耗时 $0.5$、原耗时 $0.5\\times 10=5$，不变部分 $0.5$，故 $T_0=5.5$，总加速比 $S=5.5$，原占比 $F_e = 5/5.5 = 10/11 \\approx 90.91\\%$！\n• **陷阱 2（多部件优化含减速折中，期中真题 & H&P 1.16）**：A 部分占比 $F_1$ 加速 $S_1$ 倍，B 部分占比 $F_2$ 变慢 $k$ 倍（即加速比 $1/k$），则 $S = \\dfrac{1}{(1-F_1-F_2) + F_1/S_1 + F_2\\cdot k}$。\n• **陷阱 3（管理层目标可行性判定）**：先算理论极限 $S_{\\max} = 1/F_{\\text{不变}}$，若目标加速比 $> S_{\\max}$，则无论如何加速其余部件都**不可能达成**！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "典型真题场景",
+                      "已知条件",
+                      "标准一步算式与验算结果"
+                    ],
+                    [
+                      "双部件提速（期中真题）",
+                      "FP 乘占 $50\\%$（至多 $8\\times$）、FP 除占 $20\\%$（至多 $3\\times$）、其余 $30\\%$",
+                      "单改除 $15/13\\approx 1.15$，单改乘 $16/9\\approx 1.78$，同改 $240/103\\approx 2.33$，上限 $1/0.3=3.33 < 4$"
+                    ],
+                    [
+                      "升级后占比逆推",
+                      "某模式提速 $10\\times$，改进后占总时间 $50\\%$",
+                      "$T_0 = 0.5 + 0.5\\times 10 = 5.5T_1 \\Rightarrow S=5.5, F_e=10/11\\approx 90.91\\%$"
+                    ],
+                    [
+                      "提速伴随减速折中",
+                      "FP $20\\%$ 提速 $2\\times$，Cache $10\\%$ 减速 $1.5\\times$",
+                      "$S = 1/(0.70+0.10+0.15) = 20/19 \\approx 1.0526$；新占比 FP $10.53\\%$、Cache $15.79\\%$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch2",
+          "title": "专题二：ISA 指令编码优化（Huffman 编码与扩展操作码）",
+          "sections": [
+            {
+              "id": "arch-big-ch2-sec",
+              "title": "专题二：ISA 指令编码优化（Huffman 编码与扩展操作码）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "编码大题四步满分流程",
+                  "text": "• **Huffman 操作码设计**：① 将所有指令频度升序排列；② 每次合并最小两个权值构成父节点（左 0 右 1）；③ 计算加权平均码长 $L = \\sum p_i l_i$ 并与香农熵下界 $H = -\\sum p_i\\log_2 p_i$ 比较；④ 验证前缀码无二义性（无任意码字是另一码字前缀）。\n• **扩展操作码递推**：每释放一个未用操作码前缀向下扩展 $\\Delta b$ 位地址域，可衍生 $2^{\\Delta b}$ 个新编码；公式 $N_{\\text{next}} = (N_{\\text{avail}} - N_{\\text{used}}) \\times 2^{\\Delta b}$。\n• **避坑红线**：若需向下延伸更高地址级，当前级至少须预留 **1 个**编码作为扩展转义前缀，绝不能占满！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch3",
+          "title": "专题三：流水线时空图、深度流水加速比与分支惩罚手演",
+          "sections": [
+            {
+              "id": "arch-big-ch3-sec",
+              "title": "专题三：流水线时空图、深度流水加速比与分支惩罚手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "经典 5 段流水线手演四条铁律（期中真题满分模板）",
+                  "text": "• **无前递（但支持寄存器堆前半拍写、后半拍读）**：消费指令的 `ID` 阶段最早可与生产指令的 `WB` 阶段**同拍重叠**！\n• **全前递（EX/MEM→EX、MEM/WB→EX）**：\n  1) ALU → 紧邻 ALU：**0 停顿**；\n  2) Load → 紧邻 ALU（Load-Use）：**必停 1 拍**；\n  3) ALU → 紧邻 ID 判定的分支指令：**必停 1 拍**（期中真题高频压轴！）；Load → 紧邻 ID 分支：**必停 2 拍**！\n• **分支预测不采纳（Predict Not-Taken）**：在 ID 阶段才判定分支是否跳转；若实际采纳，已进入 IF 的顺序指令需冲洗（1 拍分支停顿），下一拍从目标地址重新取指。\n• **深度流水线对比公式**：$\\text{Speedup} = \\dfrac{\\text{CPI}_1 \\times T_{\\text{clk},1}}{\\text{CPI}_2 \\times T_{\\text{clk},2}}$，其中每类停顿都换算为「每条指令平均停顿周期数」叠加进 $\\text{CPI} = 1 + \\text{Stall}_{\\text{data}} + \\text{Freq}_{\\text{br}} \\times P_{\\text{misp}} \\times \\text{Penalty}$。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "指令序列（期中真题 7 指令循环）",
+                      "无前递（寄存器堆内部前递）",
+                      "全前递（预测不采纳，ID 判分支）"
+                    ],
+                    [
+                      "I1: `LD R1, 0(R2)`",
+                      "IF=1, ID=2, EX=3, MEM=4, WB=5",
+                      "IF=1, ID=2, EX=3, MEM=4, WB=5"
+                    ],
+                    [
+                      "I2: `LD R5, 2(R2)`",
+                      "IF=2, ID=3, EX=4, MEM=5, WB=6",
+                      "IF=2, ID=3, EX=4, MEM=5, WB=6"
+                    ],
+                    [
+                      "I3: `DADD R5, R1, R5`",
+                      "IF=3, [停4-5], ID=6, EX=7, MEM=8, WB=9",
+                      "IF=3, ID=4, [Load-Use停5], EX=6, MEM=7, WB=8"
+                    ],
+                    [
+                      "I4: `SD R5, 0(R2)`",
+                      "IF=4(滞留至6), [ID停7-8], ID=9, EX=10, MEM=11, WB=12",
+                      "IF=4, [停5], ID=6, EX=7, MEM=8, WB=9"
+                    ],
+                    [
+                      "I5: `DADDI R2, R2, #4`",
+                      "IF=7(滞留至9), ID=10, EX=11, MEM=12, WB=13",
+                      "IF=6, ID=7, EX=8, MEM=9, WB=10"
+                    ],
+                    [
+                      "I6: `DSUB R4, R3, R2`",
+                      "IF=10, [停11-12], ID=13, EX=14, MEM=15, WB=16",
+                      "IF=7, ID=8, EX=9, MEM=10, WB=11"
+                    ],
+                    [
+                      "I7: `BNEZ R4, Loop`",
+                      "IF=11(滞留至13), [ID停14-15], ID=16, EX=17, MEM=18, WB=19",
+                      "IF=8, [ALU→ID停9], ID=10, EX=11, MEM=12, WB=13"
+                    ],
+                    [
+                      "下一轮 I1 取指 / 单轮耗时",
+                      "第 17 拍取指 → 单轮 16 拍（I7 写回第 19 拍）",
+                      "第 11 拍取指 → 单轮 10 拍（加速 $1.60\\times$！）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch4",
+          "title": "专题四：循环展开、记分牌、Tomasulo+ROB 全表手演与分支预测",
+          "sections": [
+            {
+              "id": "arch-big-ch4-sec",
+              "title": "专题四：循环展开、记分牌、Tomasulo+ROB 全表手演与分支预测",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Tomasulo 与 ROB 填表五大铁律（绝不错 1 拍！）",
+                  "text": "• **规则 1（发射 Issue）**：每拍按程序顺序最多发射 1 条；只要对应类型保留站（与 ROB 若启用）有空槽即可发射，**绝不因 RAW/WAR/WAW 停顿**！\n• **规则 2（执行 Exec）**：源操作数在发射时已就绪 $\\Rightarrow$ 下一拍立刻开始执行；若等待前置指令通过 CDB 广播 $\\Rightarrow$ **在 CDB 写结果的下一拍**开始执行，持续 `Latency` 拍（例如 `Exec = 6–11` 表示占满 6,7,8,9,10,11 共 6 拍）。\n• **规则 3（写结果 Write Result）**：执行结束的下一拍申请独占 CDB 广播（单 CDB 每拍仅允许 1 条写结果，冲突时老指令优先），同时释放保留站（下一拍可复用）。\n• **规则 4（提交 Commit，仅带 ROB）**：严格按程序顺序位于 ROB 队头（Head）且结果已就绪（WR 已在更早周期完成）时提交，每拍最多提交 1 条。\n• **规则 5（与记分牌的核心分水岭）**：看 `ADD.D F6, F8, F2` 与 `DIV.D F10, F0, F6` 对 `F6` 的 WAR 相关——记分牌中 `ADD.D` 必须卡在 Write Result 等 `DIV.D` 读完 `F6`（第 22 拍写回）；Tomasulo 中 `ADD.D` 直接在第 11 拍提前写回（无 WAR 停顿）！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "指令（Load=2, Add=2, Mult=6, Div=10）",
+                      "发射 Issue",
+                      "执行 Exec",
+                      "写结果 WR（CDB）",
+                      "按序提交 Commit（ROB）"
+                    ],
+                    [
+                      "I1: `L.D F6, 32(R2)`",
+                      "1",
+                      "2–3",
+                      "4",
+                      "5"
+                    ],
+                    [
+                      "I2: `L.D F2, 44(R3)`",
+                      "2",
+                      "3–4",
+                      "5",
+                      "6"
+                    ],
+                    [
+                      "I3: `MUL.D F0, F2, F4`",
+                      "3",
+                      "6–11",
+                      "12",
+                      "13"
+                    ],
+                    [
+                      "I4: `SUB.D F8, F2, F6`",
+                      "4",
+                      "6–7",
+                      "8",
+                      "14（等 I3 提交！）"
+                    ],
+                    [
+                      "I5: `DIV.D F10, F0, F6`",
+                      "5",
+                      "13–22",
+                      "23",
+                      "24"
+                    ],
+                    [
+                      "I6: `ADD.D F6, F8, F2`",
+                      "6",
+                      "9–10",
+                      "11（乱序写 ROB！）",
+                      "25（按序压轴提交！）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "循环展开四步法与 BTB 分支惩罚速算",
+                  "text": "• **循环展开四步（Quiz #4 经典母题）**：① 复制循环体 4 份（36 拍）；② 合并 4 条 `SUBI R2,R2,#8` 为单条 `#32` 并调整偏移 `0,-8,-16,-24`（27 拍）；③ 寄存器重命名（`F1/F5, F6/F7, F8/F9, F10/F11`）消除假相关；④ 重排指令交错 `LD/SUB.D/S.D` 并把 `SUBI` 前移，将剩余 `S.D` 偏移补偿 `+32`（`16(R2), 8(R2)`），最终仅 **14 拍完成 4 次迭代（3.5 拍/次，0 停顿）**！\n• **BTB 期望分支惩罚**：$\\text{Penalty} = [P(\\text{Hit})\\cdot (1-\\text{Acc}) + (1-P(\\text{Hit}))\\cdot P(\\text{Taken})] \\times \\text{MispredPenalty}$。例如命中率 $80\\%$、准确率 $90\\%$、实际采纳率 $60\\%$、罚 $2$ 拍 $\\Rightarrow (0.8\\times 0.1 + 0.2\\times 0.6)\\times 2 = 0.40$ 拍！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch5",
+          "title": "专题五：多级 Cache AMAT、VIPT 约束与写策略定量计算",
+          "sections": [
+            {
+              "id": "arch-big-ch5-sec",
+              "title": "专题五：多级 Cache AMAT、VIPT 约束与写策略定量计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "存储层次大题四大必杀公式",
+                  "text": "• **分离 I/D Cache 联合 CPI**：$\\text{CPI}_{\\text{real}} = \\text{CPI}_{\\text{base}} + \\text{MR}_I \\times \\text{MP} + f_{\\text{LS}} \\times \\text{MR}_D \\times \\text{MP}$（每条指令都取指 1 次，仅占比 $f_{\\text{LS}}$ 的访存指令访问 D-Cache！）。\n• **二级 Cache 嵌套 AMAT**：$\\text{AMAT} = \\text{HT}_1 + \\text{MR}_1 \\times (\\text{HT}_2 + \\text{MR}_{2,\\text{local}} \\times \\text{MP}_2)$；若题干直接给 L2 **全局缺失率** $\\text{MR}_{2,\\text{global}}$，则公式变为 $\\text{HT}_1 + \\text{MR}_1\\cdot\\text{HT}_2 + \\text{MR}_{2,\\text{global}}\\cdot\\text{MP}_2$（切勿重复乘 $\\text{MR}_1$！）。\n• **写回 Cache 脏块写回代价**：若替换块为脏块的概率为 $p_{\\text{dirty}}$，则有效缺失代价 $\\text{MP}_{\\text{eff}} = (1 + p_{\\text{dirty}}) \\times \\text{MP}_{\\text{clean}}$。\n• **VIPT 最小相联度设计**：$A_{\\min} = \\dfrac{\\text{L1 Cache 容量}}{\\text{页面大小}}$（如 32 KB L1 搭配 4 KB 页 $\\Rightarrow$ 至少 **8 路组相联**才能完全消除别名！）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch6",
+          "title": "专题六：向量处理器编队/拍数计算与 Roofline 性能建模",
+          "sections": [
+            {
+              "id": "arch-big-ch6-sec",
+              "title": "专题六：向量处理器编队/拍数计算与 Roofline 性能建模",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "向量编队划分与 Roofline 瓶颈判定步骤",
+                  "text": "• **向量编队（Convoy）划分三步**：① 先标出所有向量指令占用的功能部件（Load/Store、FP Mul、FP Add）与 RAW 依赖；② 若硬件支持**链接（Chaining）**，RAW 相关的两条指令可放进**同一 Convoy**；③ 仅当发生**结构冲突**（如单访存部件遇两条 `LV/SV`）时必须拆入下一个 Convoy。最终 Convoy 数 = 每元素所需 **Chime 拍数**！\n• **Roofline 定量四步**：① 算核函数总浮点操作数 $\\text{FLOPs}$ 与主存总传输字节数 $\\text{Bytes}$；② 求算术强度 $I = \\text{FLOPs}/\\text{Bytes}$；③ 求机器拐点 $I^* = P_{\\max} / B$；④ 若 $I < I^*$ 则**访存受限**，性能上限 $I\\times B$（应优化 Cache 分块/数据复用提高 $I$）；若 $I \\ge I^*$ 则**计算受限**，性能上限 $P_{\\max}$（应优化 SIMD/Tensor Core 提算力）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arch-big-ch7",
+          "title": "专题七：MESI 状态机逐拍演练与多核扩展性（含同步开销）",
+          "sections": [
+            {
+              "id": "arch-big-ch7-sec",
+              "title": "专题七：MESI 状态机逐拍演练与多核扩展性（含同步开销）",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "MESI 逐拍追踪表满分口诀",
+                  "text": "• **单核首读落 E，多核同读落 S**：P1 读空块 `I → E`（发 `BusRd`，无他核响应）；P2 再读同块，P1 侦听 `BusRd` 降级 `E → S` 并供数，P2 置 `S`。\n• **E 态写零开销，S 态写发 BusUpgr**：若块处 `E` 态被本核写，直接静默 `E → M`（无总线事务！）；若块处 `S` 态被写，发 `BusUpgr` 使其他核 `S → I`，本核升 `M`。\n• **M 态遇他核读必写回并降 S，遇他核写必写回并置 I**：他核发 `BusRd` 时，M 态核 Flush 供数且 `M → S`；他核发 `BusRdX` 时，M 态核 Flush 供数且 `M → I`！\n• **假共享识别**：只要 P1 写 `A[0]`、P2 写 `A[1]`（位于同一 64 B 缓存行），就会不断触发 `BusRdX` 乒乓失效，总线流量暴涨！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "步骤与处理器操作",
+                      "发出总线事务",
+                      "P1 缓存态",
+                      "P2 缓存态",
+                      "数据来源与关键动作"
+                    ],
+                    [
+                      "初始状态",
+                      "无",
+                      "I",
+                      "I",
+                      "块仅在主存"
+                    ],
+                    [
+                      "1. P1 读 X",
+                      "BusRd(X)",
+                      "E",
+                      "I",
+                      "无他核持有 → 主存供数，P1 独享干净 E"
+                    ],
+                    [
+                      "2. P1 写 X",
+                      "无（零总线！）",
+                      "M",
+                      "I",
+                      "E → M 静默升级，体现 MESI 相对 MSI 核心优势"
+                    ],
+                    [
+                      "3. P2 读 X",
+                      "BusRd(X)",
+                      "S",
+                      "S",
+                      "P1 侦听拦截并 Flush 写回主存，同时供数给 P2"
+                    ],
+                    [
+                      "4. P2 写 X",
+                      "BusUpgr(X)",
+                      "I",
+                      "M",
+                      "P2 升级为 M，P1 侦听后立即置无效 I"
+                    ],
+                    [
+                      "5. P1 读 X",
+                      "BusRd(X)",
+                      "S",
+                      "S",
+                      "P2 侦听后 Flush 写回主存并供数给 P1"
+                    ],
+                    [
+                      "6. P1 写 X",
+                      "BusUpgr(X)",
+                      "M",
+                      "I",
+                      "P1 升级为 M，P2 侦听后立即置无效 I"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

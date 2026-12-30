@@ -15,7 +15,7 @@
       "drawStudio": "os",
       "searchPlaceholder": "PV / 银行家 / openEuler",
       "defaultGuideCount": 19,
-      "questionCount": 423
+      "questionCount": 481
     },
     {
       "id": "cn",
@@ -529,7 +529,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "泰勒展开 / 洛必达 / 中值定理 / 分部积分 / 微分方程",
       "defaultGuideCount": 2,
-      "questionCount": 138,
+      "questionCount": 181,
       "bigTopicCategories": [
         {
           "label": "1. 极限计算、泰勒展开与连续性证明",
@@ -538,7 +538,11 @@
             "math1-ch01-big-02",
             "math1-ch01-big-03",
             "math1-ch01-big-04",
-            "math1-ch01-big-05"
+            "math1-ch01-big-05",
+            "math1-exam-ch01-big-01",
+            "math1-exam-ch01-big-02",
+            "math1-exam-ch01-big-03",
+            "math1-exam-ch01-big-04"
           ],
           "keywords": [
             "极限",
@@ -555,7 +559,9 @@
             "math1-ch02-big-02",
             "math1-ch02-big-03",
             "math1-ch02-big-04",
-            "math1-ch02-big-05"
+            "math1-ch02-big-05",
+            "math1-exam-ch02-big-01",
+            "math1-exam-ch02-big-02"
           ],
           "keywords": [
             "隐函数",
@@ -572,7 +578,11 @@
             "math1-ch03-big-02",
             "math1-ch03-big-03",
             "math1-ch03-big-04",
-            "math1-ch03-big-05"
+            "math1-ch03-big-05",
+            "math1-exam-ch03-big-02",
+            "math1-exam-ch03-big-03",
+            "math1-exam-ch03-big-04",
+            "math1-exam-ch03-big-05"
           ],
           "keywords": [
             "罗尔",
@@ -589,7 +599,9 @@
             "math1-ch03-big-07",
             "math1-ch03-big-08",
             "math1-ch03-big-09",
-            "math1-ch03-big-10"
+            "math1-ch03-big-10",
+            "math1-exam-ch03-big-01",
+            "math1-exam-ch03-big-06"
           ],
           "keywords": [
             "极值",
@@ -606,7 +618,9 @@
             "math1-ch04-big-02",
             "math1-ch04-big-03",
             "math1-ch04-big-04",
-            "math1-ch04-big-05"
+            "math1-ch04-big-05",
+            "math1-exam-ch04-big-01",
+            "math1-exam-ch04-big-02"
           ],
           "keywords": [
             "不定积分",
@@ -623,7 +637,9 @@
             "math1-ch05-big-02",
             "math1-ch05-big-03",
             "math1-ch05-big-04",
-            "math1-ch05-big-05"
+            "math1-ch05-big-05",
+            "math1-exam-ch05-big-01",
+            "math1-exam-ch05-big-02"
           ],
           "keywords": [
             "变限积分",
@@ -640,7 +656,9 @@
             "math1-ch06-big-02",
             "math1-ch06-big-03",
             "math1-ch06-big-04",
-            "math1-ch06-big-05"
+            "math1-ch06-big-05",
+            "math1-exam-ch06-big-01",
+            "math1-exam-ch06-big-02"
           ],
           "keywords": [
             "平面图形面积",
@@ -657,7 +675,8 @@
             "math1-ch07-big-02",
             "math1-ch07-big-03",
             "math1-ch07-big-04",
-            "math1-ch07-big-05"
+            "math1-ch07-big-05",
+            "math1-exam-ch07-big-01"
           ],
           "keywords": [
             "微分方程",
@@ -1575,7 +1594,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "指针与引用 / 拷贝构造 / 虚函数多态 / 递归 / STL / 读程序",
       "defaultGuideCount": 2,
-      "questionCount": 124,
+      "questionCount": 152,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -1600,7 +1619,8 @@
           "label": "2. 作用域、static 与递归调用栈追踪",
           "questionIds": [
             "cpp-ch03-big-01",
-            "cpp-ch03-big-02"
+            "cpp-ch03-big-02",
+            "cpp-ch03-big-03"
           ],
           "keywords": [
             "static局部变量",
@@ -1632,7 +1652,8 @@
           "questionIds": [
             "cpp-ch05-big-01",
             "cpp-ch05-big-02",
-            "cpp-ch05-big-03"
+            "cpp-ch05-big-03",
+            "cpp-ch05-big-04"
           ],
           "keywords": [
             "内存对齐",
@@ -1667,7 +1688,8 @@
           "questionIds": [
             "cpp-ch07-big-01",
             "cpp-ch07-big-02",
-            "cpp-ch07-big-03"
+            "cpp-ch07-big-03",
+            "cpp-ch07-big-04"
           ],
           "keywords": [
             "虚函数",
@@ -1684,7 +1706,8 @@
           "label": "7. 函数/类模板与 STL 容器综合编程",
           "questionIds": [
             "cpp-ch08-big-01",
-            "cpp-ch08-big-02"
+            "cpp-ch08-big-02",
+            "cpp-ch08-big-03"
           ],
           "keywords": [
             "函数模板",
@@ -2793,6 +2816,859 @@
             "科学发展观",
             "以人为本",
             "社会主义和谐社会"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp",
+      "name": "编译原理",
+      "shortName": "编译原理",
+      "guideFile": "/data/course-comp.json",
+      "quizFile": "/data/quizzes-comp.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-comp.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "Chomsky / NFA→DFA / LL(1) / SLR(1) / 拉链回填 / DAG / 活跃变量",
+      "defaultGuideCount": 2,
+      "questionCount": 127,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 编译流程、文法分类与二义性/句柄分析",
+          "questionIds": [
+            "comp-ch01-big-01",
+            "comp-ch02-big-01",
+            "comp-ch02-big-02",
+            "comp-ch02-big-03",
+            "comp-ch02-big-04"
+          ],
+          "keywords": [
+            "六阶段",
+            "T图",
+            "Chomsky",
+            "二义性",
+            "短语",
+            "直接短语",
+            "句柄",
+            "素短语"
+          ]
+        },
+        {
+          "label": "2. 正规式、NFA/DFA 确定化与最小化",
+          "questionIds": [
+            "comp-ch03-big-01",
+            "comp-ch03-big-02",
+            "comp-ch03-big-03",
+            "comp-ch03-big-04"
+          ],
+          "keywords": [
+            "Thompson",
+            "子集构造",
+            "ε-closure",
+            "Hopcroft",
+            "DFA最小化",
+            "状态消去法",
+            "正规式"
+          ]
+        },
+        {
+          "label": "3. 左递归消除、FIRST/FOLLOW 与 LL(1) 预测分析",
+          "questionIds": [
+            "comp-ch04-big-01",
+            "comp-ch04-big-02",
+            "comp-ch04-big-03",
+            "comp-ch04-big-04"
+          ],
+          "keywords": [
+            "左递归",
+            "左公因子",
+            "FIRST",
+            "FOLLOW",
+            "SELECT",
+            "LL(1)",
+            "预测分析表",
+            "递归下降"
+          ]
+        },
+        {
+          "label": "4. 算符优先与 LR(0)/SLR(1)/LR(1)/LALR(1) 分析",
+          "questionIds": [
+            "comp-ch05-big-01",
+            "comp-ch05-big-02",
+            "comp-ch05-big-03",
+            "comp-ch05-big-04",
+            "comp-ch05-big-05"
+          ],
+          "keywords": [
+            "FIRSTVT",
+            "LASTVT",
+            "算符优先",
+            "LR(0)",
+            "SLR(1)",
+            "LR(1)",
+            "LALR(1)",
+            "移进-归约冲突",
+            "归约-归约冲突"
+          ]
+        },
+        {
+          "label": "5. 语法制导翻译、四元式、拉链回填与数组寻址",
+          "questionIds": [
+            "comp-ch06-big-01",
+            "comp-ch06-big-02",
+            "comp-ch06-big-03",
+            "comp-ch06-big-04"
+          ],
+          "keywords": [
+            "S属性",
+            "L属性",
+            "依赖图",
+            "逆波兰式",
+            "四元式",
+            "三元式",
+            "拉链回填",
+            "数组寻址"
+          ]
+        },
+        {
+          "label": "6. 运行时活动记录与基本块/DAG/循环优化",
+          "questionIds": [
+            "comp-ch07-big-01",
+            "comp-ch07-big-02",
+            "comp-ch07-big-03"
+          ],
+          "keywords": [
+            "活动记录",
+            "控制链",
+            "访问链",
+            "Display",
+            "基本块",
+            "DAG",
+            "必经结点",
+            "强度削弱",
+            "循环不变"
+          ]
+        },
+        {
+          "label": "7. 全局数据流分析（活跃变量/到达定值）与图着色寄存器分配",
+          "questionIds": [
+            "comp-ch07-big-04",
+            "comp-ch07-big-05"
+          ],
+          "keywords": [
+            "活跃变量",
+            "到达定值",
+            "数据流方程",
+            "干涉图",
+            "图着色",
+            "寄存器分配",
+            "ud-chain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "name": "计算机系统结构",
+      "shortName": "体系结构",
+      "guideFile": "/data/course-arch.json",
+      "quizFile": "/data/quizzes-arch.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-arch.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "Amdahl / Tomasulo / ROB / VIPT / Roofline / MESI",
+      "defaultGuideCount": 2,
+      "questionCount": 128,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. Amdahl 定律（正算/逆推/折中）与量化性能",
+          "questionIds": [
+            "arch-ch01-big-01",
+            "arch-ch01-big-02",
+            "arch-ch01-big-03",
+            "arch-ch01-big-04"
+          ],
+          "keywords": [
+            "Amdahl",
+            "加权CPI",
+            "加速比",
+            "逆推占比",
+            "减速折中",
+            "能耗墙"
+          ]
+        },
+        {
+          "label": "2. ISA 编码优化（Huffman 与扩展操作码）",
+          "questionIds": [
+            "arch-ch02-big-01",
+            "arch-ch02-big-02"
+          ],
+          "keywords": [
+            "Huffman",
+            "信息熵",
+            "扩展操作码",
+            "Load-Store",
+            "RISC-V"
+          ]
+        },
+        {
+          "label": "3. 流水线时空图、深度流水与冒险定向前递",
+          "questionIds": [
+            "arch-ch03-big-01",
+            "arch-ch03-big-02",
+            "arch-ch03-big-03",
+            "arch-ch03-big-04",
+            "arch-ch03-big-05",
+            "arch-ch03-big-06"
+          ],
+          "keywords": [
+            "流水线",
+            "时空图",
+            "定向前递",
+            "Load-Use",
+            "深度流水",
+            "RAW/WAR/WAW"
+          ]
+        },
+        {
+          "label": "4. 循环展开、记分牌、Tomasulo+ROB 与分支预测",
+          "questionIds": [
+            "arch-ch04-big-01",
+            "arch-ch04-big-02",
+            "arch-ch04-big-03",
+            "arch-ch04-big-04",
+            "arch-ch04-big-05",
+            "arch-ch04-big-06",
+            "arch-ch04-big-07"
+          ],
+          "keywords": [
+            "循环展开",
+            "记分牌",
+            "Tomasulo",
+            "ROB",
+            "2位分支预测",
+            "BTB",
+            "超标量"
+          ]
+        },
+        {
+          "label": "5. 多级 Cache AMAT、写策略、VIPT 与循环分块",
+          "questionIds": [
+            "arch-ch05-big-01",
+            "arch-ch05-big-02",
+            "arch-ch05-big-03",
+            "arch-ch05-big-04",
+            "arch-ch05-big-05"
+          ],
+          "keywords": [
+            "AMAT",
+            "二级Cache",
+            "VIPT",
+            "TLB",
+            "写回",
+            "循环分块",
+            "3C缺失"
+          ]
+        },
+        {
+          "label": "6. 向量处理器链接/分段开采与 Roofline 建模",
+          "questionIds": [
+            "arch-ch06-big-01",
+            "arch-ch06-big-02"
+          ],
+          "keywords": [
+            "向量处理器",
+            "Chaining",
+            "Chime",
+            "分段开采",
+            "Roofline",
+            "算术强度",
+            "GPU SIMT"
+          ]
+        },
+        {
+          "label": "7. MESI 缓存一致性、目录协议、假共享与内存模型",
+          "questionIds": [
+            "arch-ch07-big-01",
+            "arch-ch07-big-02",
+            "arch-ch07-big-03"
+          ],
+          "keywords": [
+            "MESI",
+            "目录协议",
+            "假共享",
+            "Padding",
+            "多核加速比",
+            "SC",
+            "TSO",
+            "MFENCE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st",
+      "name": "软件测试",
+      "shortName": "软件测试",
+      "guideFile": "/data/course-st.json",
+      "quizFile": "/data/quizzes-st.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-st.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "等价类 / 边界值 / 决策表 / McCabe / MC-DC / 桩与驱动 / JMeter / DRE",
+      "defaultGuideCount": 2,
+      "questionCount": 124,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 等价类划分与边界值分析用例表设计",
+          "questionIds": [
+            "st-ch02-big-01",
+            "st-ch02-big-02",
+            "st-ch02-big-03"
+          ],
+          "keywords": [
+            "等价类",
+            "弱健壮",
+            "电话号码",
+            "三角形",
+            "边界值",
+            "4n+1",
+            "6n+1",
+            "最坏情况"
+          ]
+        },
+        {
+          "label": "2. 决策表化简、因果图与正交实验法",
+          "questionIds": [
+            "st-ch02-big-04",
+            "st-ch02-big-05",
+            "st-ch02-big-06"
+          ],
+          "keywords": [
+            "决策表",
+            "判定表",
+            "化简",
+            "因果图",
+            "互斥约束",
+            "自动售货机",
+            "正交实验法",
+            "L9"
+          ]
+        },
+        {
+          "label": "3. 控制流图（CFG）与 McCabe 基本路径测试",
+          "questionIds": [
+            "st-ch03-big-01",
+            "st-ch03-big-02",
+            "st-ch03-big-03"
+          ],
+          "keywords": [
+            "控制流图",
+            "CFG",
+            "环路复杂度",
+            "McCabe",
+            "V(G)",
+            "基本路径",
+            "复合条件拆点",
+            "Partition"
+          ]
+        },
+        {
+          "label": "4. 白盒六大逻辑覆盖与 MC/DC 用例设计",
+          "questionIds": [
+            "st-ch03-big-04",
+            "st-ch03-big-05",
+            "st-ch03-big-06"
+          ],
+          "keywords": [
+            "语句覆盖",
+            "判定覆盖",
+            "条件覆盖",
+            "判定-条件",
+            "条件组合",
+            "MC/DC",
+            "数据流",
+            "DU链"
+          ]
+        },
+        {
+          "label": "5. 单元测试（JUnit）与集成测试桩/驱动模块设计",
+          "questionIds": [
+            "st-ch04-big-01",
+            "st-ch04-big-02",
+            "st-ch04-big-03",
+            "st-ch04-big-04"
+          ],
+          "keywords": [
+            "JUnit",
+            "单元测试",
+            "Stub",
+            "Driver",
+            "桩模块",
+            "驱动模块",
+            "Mock",
+            "自顶向下",
+            "自底向上",
+            "三明治",
+            "回归测试"
+          ]
+        },
+        {
+          "label": "6. 性能指标计算与 JMeter 阶梯负载瓶颈分析",
+          "questionIds": [
+            "st-ch05-big-01",
+            "st-ch05-big-02",
+            "st-ch05-big-03",
+            "st-ch05-big-04"
+          ],
+          "keywords": [
+            "JMeter",
+            "阶梯负载",
+            "TPS",
+            "利特尔法则",
+            "2-8原则",
+            "性能拐点",
+            "JDBC",
+            "SQL注入",
+            "XSS",
+            "CSRF",
+            "水平越权"
+          ]
+        },
+        {
+          "label": "7. 状态迁移测试（FSM）与缺陷度量指标计算",
+          "questionIds": [
+            "st-ch01-big-01",
+            "st-ch02-big-07",
+            "st-ch06-big-01",
+            "st-ch06-big-02"
+          ],
+          "keywords": [
+            "状态迁移",
+            "FSM",
+            "0-switch",
+            "非法迁移",
+            "错误植入法",
+            "DRE",
+            "缺陷探测率",
+            "缺陷密度",
+            "面向对象",
+            "POM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mm",
+      "name": "多媒体与智能交互",
+      "shortName": "多媒体交互",
+      "guideFile": "/data/course-mm.json",
+      "quizFile": "/data/quizzes-mm.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-mm.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "PCM / YUV 4:2:0 / JPEG DCT / I·P·B帧 / HDMI / 菲茨定律 / 元宇宙",
+      "defaultGuideCount": 2,
+      "questionCount": 125,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 音视频码率、容量与话音编码计算",
+          "questionIds": [
+            "mm-ch02-big-01",
+            "mm-ch02-big-02",
+            "mm-ch03-big-01",
+            "mm-ch05-big-01"
+          ],
+          "keywords": [
+            "PCM",
+            "比特率",
+            "容量计算",
+            "Nyquist",
+            "量化信噪比",
+            "非均匀量化",
+            "DM",
+            "心理声学",
+            "4K",
+            "1080p"
+          ]
+        },
+        {
+          "label": "2. 香农熵、Huffman、RLE、LZW 与算术编码",
+          "questionIds": [
+            "mm-ch04-big-01",
+            "mm-ch04-big-02",
+            "mm-ch04-big-03",
+            "mm-ch04-big-04"
+          ],
+          "keywords": [
+            "香农熵",
+            "哈夫曼",
+            "平均码长",
+            "编码效率",
+            "RLE",
+            "数据膨胀",
+            "LZW",
+            "算术编码",
+            "压缩比"
+          ]
+        },
+        {
+          "label": "3. JPEG 8×8 DCT 压缩流水线与失真剖析",
+          "questionIds": [
+            "mm-ch04-big-05",
+            "mm-ch04-big-06",
+            "mm-ch04-big-07"
+          ],
+          "keywords": [
+            "JPEG",
+            "DCT",
+            "量化表",
+            "Zig-Zag",
+            "DPCM",
+            "RLE",
+            "EOB",
+            "方块效应",
+            "振铃效应",
+            "Parseval"
+          ]
+        },
+        {
+          "label": "4. YUV 色度子采样、色彩转换与图像增强滤波",
+          "questionIds": [
+            "mm-ch03-big-02",
+            "mm-ch03-big-03",
+            "mm-ch03-big-04"
+          ],
+          "keywords": [
+            "YCbCr",
+            "BT.601",
+            "4:4:4",
+            "4:2:2",
+            "4:2:0",
+            "色域",
+            "sRGB",
+            "AdobeRGB",
+            "CMYK",
+            "直方图均衡化",
+            "中值滤波"
+          ]
+        },
+        {
+          "label": "5. MPEG I/P/B 帧重排、运动补偿与音视频接口",
+          "questionIds": [
+            "mm-ch05-big-02",
+            "mm-ch05-big-03",
+            "mm-ch05-big-04"
+          ],
+          "keywords": [
+            "GOP",
+            "I/P/B帧",
+            "PTS",
+            "DTS",
+            "运动估计",
+            "SAD",
+            "运动矢量",
+            "HDMI",
+            "ARC",
+            "CEC",
+            "DP菊花链",
+            "Type-C"
+          ]
+        },
+        {
+          "label": "6. 菲茨定律、希克定律量化评估与 UI 可用性改版",
+          "questionIds": [
+            "mm-ch06-big-01",
+            "mm-ch06-big-02",
+            "mm-ch06-big-03"
+          ],
+          "keywords": [
+            "菲茨定律",
+            "Fitts",
+            "希克定律",
+            "Hick",
+            "米勒7±2",
+            "泰斯勒定律",
+            "防错原则",
+            "尼尔森",
+            "可用性测试"
+          ]
+        },
+        {
+          "label": "7. 多模态智能交互与 VR/AR/MR 元宇宙系统设计",
+          "questionIds": [
+            "mm-ch07-big-01",
+            "mm-ch07-big-02",
+            "mm-ch07-big-03"
+          ],
+          "keywords": [
+            "多模态交互",
+            "无感唤醒",
+            "VR 3I",
+            "AR",
+            "MR",
+            "6DoF",
+            "SLAM",
+            "MTP延迟",
+            "元宇宙",
+            "数字孪生",
+            "AIGC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "shortName": "习概",
+      "guideFile": "/data/course-xi.json",
+      "quizFile": "/data/quizzes-xi.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-xi.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "两个结合 / 中国式现代化 / 新发展理念 / 全过程人民民主 / 自我革命",
+      "defaultGuideCount": 2,
+      "questionCount": 127,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 新时代历史方位、“两个结合”与“两个确立”",
+          "questionIds": [
+            "xi-ch0-big-01",
+            "xi-ch1-big-01"
+          ],
+          "keywords": [
+            "时代背景",
+            "两个结合",
+            "两个确立",
+            "新时代",
+            "社会主要矛盾",
+            "两个没有变",
+            "四个自信"
+          ]
+        },
+        {
+          "label": "2. 中国式现代化、人类文明新形态与青年担当",
+          "questionIds": [
+            "xi-ch2-big-01",
+            "xi-ch2-big-02"
+          ],
+          "keywords": [
+            "中国式现代化",
+            "五大特征",
+            "本质要求",
+            "人类文明新形态",
+            "重大原则",
+            "重大关系",
+            "青年实践"
+          ]
+        },
+        {
+          "label": "3. 坚持党的全面领导与以人民为中心、共同富裕",
+          "questionIds": [
+            "xi-ch3-big-01",
+            "xi-ch4-big-01"
+          ],
+          "keywords": [
+            "党的全面领导",
+            "最大国情",
+            "根本领导制度",
+            "人民立场",
+            "人民至上",
+            "共同富裕"
+          ]
+        },
+        {
+          "label": "4. 全面深化改革开放总目标与科学方法论",
+          "questionIds": [
+            "xi-ch5-big-01",
+            "xi-ch5-big-02"
+          ],
+          "keywords": [
+            "全面深化改革",
+            "深刻革命",
+            "总目标",
+            "六个紧紧围绕",
+            "正确方法论",
+            "高水平对外开放"
+          ]
+        },
+        {
+          "label": "5. 新发展理念、高质量发展与科教人才战略",
+          "questionIds": [
+            "xi-ch6-big-01",
+            "xi-ch7-big-01"
+          ],
+          "keywords": [
+            "新发展理念",
+            "高质量发展",
+            "新发展格局",
+            "两个毫不动摇",
+            "新质生产力",
+            "科技自立自强",
+            "教育科技人才"
+          ]
+        },
+        {
+          "label": "6. 全过程人民民主、全面依法治国与文化强国",
+          "questionIds": [
+            "xi-ch8-big-01",
+            "xi-ch10-big-01"
+          ],
+          "keywords": [
+            "全过程人民民主",
+            "政治发展道路",
+            "依法治国",
+            "文化强国",
+            "文化繁荣兴盛",
+            "意识形态",
+            "创造性转化"
+          ]
+        },
+        {
+          "label": "7. 民生分配、生态文明、全球治理与全面从严治党",
+          "questionIds": [
+            "xi-ch11-big-01",
+            "xi-ch12-big-01",
+            "xi-ch17-big-01"
+          ],
+          "keywords": [
+            "三次分配",
+            "民生福祉",
+            "社会治理",
+            "绿水青山",
+            "全球可持续发展",
+            "全面从严治党",
+            "自我革命",
+            "历史周期率"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hist",
+      "name": "中国近现代史纲要",
+      "shortName": "近代史",
+      "guideFile": "/data/course-hist.json",
+      "quizFile": "/data/quizzes-hist.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-hist.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "不平等条约 / 辛亥革命 / 遵义会议 / 论持久战 / 十一届三中全会",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 近代磨难抗争与早期国家出路探索",
+          "questionIds": [
+            "hist-ch1-big-01",
+            "hist-ch2-big-01"
+          ],
+          "keywords": [
+            "半殖民地半封建",
+            "反侵略失败原因",
+            "瓜分图谋破产",
+            "太平天国",
+            "洋务运动",
+            "戊戌维新"
+          ]
+        },
+        {
+          "label": "2. 辛亥革命意义局限与资产阶级共和国方案破产",
+          "questionIds": [
+            "hist-ch3-big-01",
+            "hist-ch3-big-02"
+          ],
+          "keywords": [
+            "三民主义",
+            "辛亥革命",
+            "中华民国临时约法",
+            "资产阶级共和国",
+            "旧民主主义革命"
+          ]
+        },
+        {
+          "label": "3. 五四运动、马克思主义选择与中共诞生",
+          "questionIds": [
+            "hist-ch4-big-01",
+            "hist-ch4-big-02"
+          ],
+          "keywords": [
+            "五四运动",
+            "选择马克思主义",
+            "中国共产党成立",
+            "开天辟地",
+            "伟大建党精神",
+            "大革命"
+          ]
+        },
+        {
+          "label": "4. 农村包围城市新道路与遵义会议历史转折",
+          "questionIds": [
+            "hist-ch5-big-01"
+          ],
+          "keywords": [
+            "农村包围城市",
+            "井冈山",
+            "土地革命",
+            "古田会议",
+            "遵义会议",
+            "长征精神"
+          ]
+        },
+        {
+          "label": "5. 抗战中流砥柱与抗日战争胜利的伟大意义",
+          "questionIds": [
+            "hist-ch6-big-01",
+            "hist-ch6-big-02"
+          ],
+          "keywords": [
+            "抗日民族统一战线",
+            "论持久战",
+            "中流砥柱",
+            "抗战胜利原因",
+            "抗战胜利意义",
+            "抗战精神"
+          ]
+        },
+        {
+          "label": "6. 解放战争、新中国成立与社会主义制度确立",
+          "questionIds": [
+            "hist-ch7-big-01",
+            "hist-ch7-big-02",
+            "hist-ch8-big-01"
+          ],
+          "keywords": [
+            "土地改革",
+            "第二条战线",
+            "七届二中全会",
+            "新中国成立",
+            "一化三改",
+            "选择社会主义道路",
+            "初步探索"
+          ]
+        },
+        {
+          "label": "7. 改革开放伟大转折、新时代与“四个选择”总论",
+          "questionIds": [
+            "hist-ch0-big-01",
+            "hist-ch9-big-01",
+            "hist-ch9-big-02",
+            "hist-ch10-big-01"
+          ],
+          "keywords": [
+            "四个选择",
+            "十一届三中全会",
+            "改革开放",
+            "南方谈话",
+            "社会主义市场经济",
+            "第三个历史决议",
+            "中国式现代化"
           ]
         }
       ]

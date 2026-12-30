@@ -1404,7 +1404,13 @@
         ],
         "watchout": "最大失分坑：在 $1 \\le y < 4$ 段忘记 $-\\sqrt{y} < -1$ 处 $f_X$ 已为 $0$，误把负半轴也继续套 $\\frac{1}{2}$ 积分！"
       },
-      "videoQuery": "概率论 随机变量函数的分布 Y=X^2 分布函数法 宋浩"
+      "videoQuery": "概率论 随机变量函数的分布 Y=X^2 分布函数法 宋浩",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-piecewise-pdf.png",
+          "caption": "随机变量 X 的已知分段概率密度函数 f_X(x) 图像"
+        }
+      ]
     },
     {
       "id": "prob-ch02-big-02",
@@ -2100,7 +2106,13 @@
         ],
         "watchout": "算 $1<z<2$ 时最易把下限 $\\frac{z}{2}$ 错写成 $0$！记住 $y < x$ 推出 $z-x < x$，下限永远是 $\\frac{z}{2}$！"
       },
-      "videoQuery": "概率论 二维随机变量 边缘密度 卷积公式 Z=X+Y 宋浩"
+      "videoQuery": "概率论 二维随机变量 边缘密度 卷积公式 Z=X+Y 宋浩",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-triangle-domain.png",
+          "caption": "二维联合密度支集三角形积分区域 D = {(x,y) | 0 < y < x < 1}"
+        }
+      ]
     },
     {
       "id": "prob-ch03-big-02",
@@ -2159,7 +2171,13 @@
         ],
         "watchout": "算 $\\int_{z/2}^\\infty \\frac{1}{4}(2y-z)e^{-y}\\mathrm{d}y$ 时直接分部积分极易把 $2y-z$ 中的 $z$ 与下限 $z/2$ 消错（算错后积分和就不等于 1！），强烈建议换元 $u = y - z/2$ 并用 $\\int_0^\\infty f_Z(z)\\mathrm{d}z=1$ 检验！"
       },
-      "videoQuery": "概率论 二维连续 边缘密度 卷积换元 余丙森"
+      "videoQuery": "概率论 二维连续 边缘密度 卷积换元 余丙森",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-wedge-domain.png",
+          "caption": "二维联合密度支集无界楔形域 D = {(x,y) | -y < x < y, y > 0}"
+        }
+      ]
     },
     {
       "id": "prob-ch03-big-03",
@@ -3076,7 +3094,13 @@
         ],
         "watchout": "算 $D(U+V)$ 也可直接列出 $U+V$ 的分布律（取 $0, 1, 2$ 概率分别为 $\\frac{1}{8}, \\frac{3}{8}, \\frac{1}{2}$）交叉验算：$E(U+V)=\\frac{11}{8},\\ E[(U+V)^2]=\\frac{19}{8}\\Rightarrow D=\\frac{152-121}{64}=\\frac{31}{64}$！"
       },
-      "videoQuery": "概率论 二维均匀分布 示性变量 相关系数 余丙森"
+      "videoQuery": "概率论 二维均匀分布 示性变量 相关系数 余丙森",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-indicator-square.png",
+          "caption": "区域 [0, 2]² 上示性随机变量 (U, V) 的几何分区示意图"
+        }
+      ]
     },
     {
       "id": "prob-ch04-big-04",
@@ -3644,7 +3668,13 @@
         ],
         "watchout": "双侧概率 $P(|\\bar{Y}-\\mu|\\le \\varepsilon) \\ge 0.90$ 对应 $2\\Phi(z)-1\\ge 0.90 \\iff \\Phi(z)\\ge 0.95$，分位数是 **$u_{0.05} = 1.645$**，千万别错用 $u_{0.10} = 1.28$！"
       },
-      "videoQuery": "概率论 切比雪夫不等式 中心极限定理 样本量对比 宋浩"
+      "videoQuery": "概率论 切比雪夫不等式 中心极限定理 样本量对比 宋浩",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-montecarlo-pi.png",
+          "caption": "蒙特卡洛法估计圆周率 π 的单位正方形投点模型"
+        }
+      ]
     },
     {
       "id": "prob-ch05-big-02",
@@ -5313,7 +5343,13 @@
         ],
         "watchout": "常见两坑：①忘了把 $0.007$ 和 $0.005$ 平方直接算成 $10\\times 7/5 = 14$；②把 $n=11$ 当自由度，忘了 $\\mu$ 未知时自由度是 $n - 1 = 10$！"
       },
-      "videoQuery": "概率论 方差假设检验 卡方检验 置信区间 宋浩"
+      "videoQuery": "概率论 方差假设检验 卡方检验 置信区间 宋浩",
+      "stemImages": [
+        {
+          "src": "/quiz-images/prob/prob-big-chi2-setup.png",
+          "caption": "χ²(10) 分布已知上侧分位点与双尾面积示意图"
+        }
+      ]
     }
   ]
 }

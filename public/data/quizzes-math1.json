@@ -1,6 +1,6 @@
 {
   "courseId": "math1",
-  "questionCount": 138,
+  "questionCount": 181,
   "questions": [
     {
       "id": "math1-ch01-mcq-01",
@@ -4438,6 +4438,1801 @@
         "watchout": "千万别忘了先代 $x = 0$ 抓出隐含初始条件 $f(0) = 0$——否则结果带着任意常数 $C$ 会直接扣掉一半分数！"
       },
       "videoQuery": "高数上 积分方程转化为微分方程 变限积分 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch01-mcq-01",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "间断点分类与无穷小乘有界函数",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "$x = 0$ 是函数 $f(x) = \\sin x \\sin\\frac{1}{x}$ 的（ ）。",
+      "options": [
+        "A. 可去间断点",
+        "B. 跳跃间断点",
+        "C. 震荡间断点",
+        "D. 无穷间断点"
+      ],
+      "correctAnswer": "A. 可去间断点",
+      "analysis": "正确答案：A。函数在 $x = 0$ 处无定义，故 $x = 0$ 为间断点。当 $x \\to 0$ 时，$\\sin x \\to 0$ 为无穷小，而 $\\left|\\sin\\frac{1}{x}\\right| \\le 1$ 为有界函数，由「无穷小乘有界函数仍为无穷小」得 $\\lim_{x \\to 0} \\sin x \\sin\\frac{1}{x} = 0$。极限存在且有限，因此 $x = 0$ 为可去间断点。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "A",
+        "oneLineReason": "$\\lim_{x\\to 0}\\sin x\\sin\\frac{1}{x} = 0$（无穷小 $\\times$ 有界量），极限存在但在 $x=0$ 无定义，故为可去间断点。",
+        "quickTrick": "别被 $\\sin\\frac{1}{x}$ 吓到选震荡！前面乘了 $\\sin x \\to 0$，直接把震荡压成极限 $0$，立刻秒选可去间断点！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": true,
+            "reason": "在 $x=0$ 无定义但极限 $\\lim_{x\\to 0}f(x)=0$ 存在，严格满足可去间断点定义。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "左右极限均为 $0$ 且相等，不存在跳跃。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "单独 $\\sin\\frac{1}{x}$ 在 $x=0$ 处是震荡间断点，但乘以 $\\sin x$ 后振幅趋于 $0$，不再震荡发散。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "函数在 $x=0$ 附近有界（$|f(x)|\\le 1$），绝非无穷间断点。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 可去间断点 无穷小乘有界 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch01-fill-01",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "裂项相消与第二重要极限",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $u_n = \\left[\\sum_{k=1}^{n} \\frac{1}{2(1 + 2 + \\cdots + k)}\\right]^n$，则 $\\lim_{n \\to \\infty} u_n =$ ____。",
+      "correctAnswer": "$\\frac{1}{e}$",
+      "analysis": "先化简通项：$1 + 2 + \\cdots + k = \\frac{k(k+1)}{2}$，故 $2(1 + 2 + \\cdots + k) = k(k+1)$。利用裂项相消得 $\\sum_{k=1}^{n}\\frac{1}{k(k+1)} = \\sum_{k=1}^{n}\\left(\\frac{1}{k} - \\frac{1}{k+1}\\right) = 1 - \\frac{1}{n+1}$。因此 $\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty}\\left(1 - \\frac{1}{n+1}\\right)^n = \\lim_{n\\to\\infty}\\left[\\left(1 - \\frac{1}{n+1}\\right)^{-(n+1)}\\right]^{-\\frac{n}{n+1}} = e^{-1} = \\frac{1}{e}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{1}{e}$",
+        "oneLineReason": "分母 $2\\cdot\\frac{k(k+1)}{2}=k(k+1)$ 裂项得 $1-\\frac{1}{n+1}$，取 $n$ 次方极限为 $e^{-1}=\\frac{1}{e}$。",
+        "quickTrick": "等差求和配裂项是期末高频组合拳：$\\frac{1}{k(k+1)} = \\frac{1}{k}-\\frac{1}{k+1}$，瞬间化成 $\\left(1-\\frac{1}{n+1}\\right)^n \\to e^{-1}$！"
+      },
+      "videoQuery": "高数上 裂项相消 重要极限 数列极限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch01-big-01",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "夹逼准则求含阶乘之和的数列极限",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "求数列极限：$\\displaystyle \\lim_{n \\to \\infty} \\frac{1! + 2! + \\cdots + n!}{n!}$。",
+      "correctAnswer": "$1$。",
+      "analysis": "当 $n \\ge 3$ 时，将分子最后两项 $n!$ 与 $(n-1)!$ 单独保留，前面 $n-2$ 项均不超过 $(n-2)!$，由此构造精准上下界，再用夹逼准则即可一步得证极限为 $1$。",
+      "formulaGuide": {
+        "why": "阶乘增长极快，不能把前面所有项都放大成 $(n-1)!$（那样上界会变成 $\\frac{(n-1)(n-1)!}{n!} \\to 1$，使整体上界变成 $2$，夹不紧！），必须至少保留最后两项，把前 $n-2$ 项放大为 $(n-2)!$。",
+        "formula": "$1 < \\frac{1! + 2! + \\cdots + n!}{n!} \\le \\frac{(n-2)(n-2)! + (n-1)! + n!}{n!} = \\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1$",
+        "variables": [
+          {
+            "symbol": "下界",
+            "value": "$1$",
+            "source": "derived",
+            "meaning": "分子各项为正且包含 $n!$，故比值恒大于 $1$"
+          },
+          {
+            "symbol": "前 $n-2$ 项放缩",
+            "value": "$1! + \\cdots + (n-2)! \\le (n-2)(n-2)!$",
+            "source": "derived",
+            "meaning": "用 $(n-2)!$ 控住前 $n-2$ 项，除以 $n!$ 后为 $\\frac{n-2}{n(n-1)} \\to 0$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（构造下界）：对于任意正整数 $n \\ge 3$，因 $1!, 2!, \\cdots, (n-1)!$ 均为正数，有 $\\frac{1! + 2! + \\cdots + n!}{n!} > \\frac{n!}{n!} = 1$。",
+        "步骤 2（保留末两项构造上界）：当 $n \\ge 3$ 时，$1! \\le 2! \\le \\cdots \\le (n-2)!$，故前 $n-2$ 项之和满足 $1! + 2! + \\cdots + (n-2)! \\le (n-2)\\cdot(n-2)!$。",
+        "步骤 3（化简上界）：$\\frac{1! + 2! + \\cdots + n!}{n!} \\le \\frac{(n-2)(n-2)! + (n-1)! + n!}{n!} = \\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1$。",
+        "步骤 4（夹逼收尾）：由于 $\\lim_{n\\to\\infty}\\left(\\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1\\right) = 0 + 0 + 1 = 1$，由夹逼准则得 $\\lim_{n\\to\\infty}\\frac{1!+2!+\\cdots+n!}{n!} = 1$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$1$",
+        "oneLineReason": "保留末两项并把前 $n-2$ 项放大为 $(n-2)!$，得 $1 < x_n \\le \\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1 \\to 1$。",
+        "triggers": [
+          "看到 $\\frac{1!+2!+\\cdots+n!}{n!}$ 或多项快速增长求和除以最大项"
+        ],
+        "template": "1. 写下显然下界 $1$；\n2. 保留最后两项 $(n-1)! + n!$，前 $n-2$ 项放大为 $(n-2)(n-2)!$；\n3. 约去阶乘得 $\\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1 \\to 1$，套夹逼准则。",
+        "steps": [
+          "当 $n \\ge 3$ 时确立下界 $> 1$",
+          "前 $n-2$ 项放大为 $(n-2)(n-2)!$，保留 $(n-1)!$ 与 $n!$",
+          "化简上界为 $\\frac{n-2}{n(n-1)} + \\frac{1}{n} + 1 \\to 1$，由夹逼准则得 $1$"
+        ],
+        "watchout": "切忌把前 $n-1$ 项直接放大成 $(n-1)(n-1)!$，那样上界极限是 $2$，夹不出来！必须拆到倒数第三项 $(n-2)!$。"
+      },
+      "videoQuery": "高数上 阶乘求和 夹逼准则 数列极限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch01-big-02",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "变限积分未定式极限反求待定参数",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "常数 $a, b$ 各为何值时，有 $\\displaystyle \\lim_{x \\to 0} \\frac{1}{ax - \\sin x} \\int_{0}^{x} \\frac{u^2}{\\sqrt{b + 3u}}\\,\\mathrm{d}u = 2$？",
+      "correctAnswer": "$a = 1$，$b = 1$。",
+      "analysis": "当 $x \\to 0$ 时分子的变限积分是 $x^3$ 阶无穷小（前提是 $b > 0$ 使被积函数在 $u=0$ 邻域有意义且非零），因此分母 $ax - \\sin x$ 必须消去 $x$ 的一次项才能与分子同阶，从而先定 $a = 1$，再用洛必达法则或等价无穷小定出 $b = 1$。",
+      "formulaGuide": {
+        "why": "分子积分 $\\int_0^x \\frac{u^2}{\\sqrt{b+3u}}\\,\\mathrm{d}u$ 在 $b > 0$ 时等价于 $\\frac{x^3}{3\\sqrt{b}}$（若 $b=0$ 则为 $\\frac{2}{5\\sqrt{3}}x^{5/2}$，仍高于 $x$ 的一阶），所以分母一阶项 $(a-1)x$ 必须为零。",
+        "formula": "$ax - \\sin x = (a - 1)x + \\frac{1}{6}x^3 + o(x^3),\\quad \\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^x \\frac{u^2}{\\sqrt{b+3u}}\\,\\mathrm{d}u = \\frac{x^2}{\\sqrt{b+3x}}$",
+        "variables": [
+          {
+            "symbol": "$b$ 的定义域",
+            "value": "$b > 0$",
+            "source": "derived",
+            "meaning": "为保证 $u \\to 0$（双侧）时 $\\sqrt{b+3u}$ 有意义，必有 $b > 0$"
+          },
+          {
+            "symbol": "$a - 1$",
+            "value": "$0$",
+            "source": "derived",
+            "meaning": "若 $a \\neq 1$，分母为 1 阶无穷小而分子为 3 阶，极限为 $0 \\neq 2$，故必有 $a = 1$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（确定 $b$ 的范围并应用洛必达法则）：为使双侧极限 $x \\to 0$ 时 $\\sqrt{b+3u}$ 在 $0$ 的某邻域内有定义，必有 $b > 0$。原式为 $\\frac{0}{0}$ 型，使用洛必达法则得 $\\lim_{x\\to 0}\\frac{x^2 / \\sqrt{b+3x}}{a - \\cos x} = 2$。",
+        "步骤 2（由分母阶数确定 $a$）：当 $x \\to 0$ 时，分子 $\\frac{x^2}{\\sqrt{b+3x}} \\sim \\frac{x^2}{\\sqrt{b}} \\to 0$。若 $a \\neq 1$，则分母 $a - \\cos x \\to a - 1 \\neq 0$，极限为 $0 \\neq 2$，矛盾！故必有 $a = 1$。",
+        "步骤 3（代入 $a = 1$ 求 $b$）：当 $a = 1$ 时，$1 - \\cos x \\sim \\frac{1}{2}x^2$，于是原极限 $= \\lim_{x\\to 0}\\frac{x^2 / \\sqrt{b+3x}}{\\frac{1}{2}x^2} = \\frac{2}{\\sqrt{b}} = 2$。",
+        "步骤 4（解得结果）：由 $\\frac{2}{\\sqrt{b}} = 2$ 解得 $\\sqrt{b} = 1$，即 $b = 1$。综上，$a = 1, b = 1$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$a = 1,\\ b = 1$",
+        "oneLineReason": "先洛必达化为 $\\lim_{x\\to 0}\\frac{x^2/\\sqrt{b+3x}}{a-\\cos x}=2$，由非零极限必有 $a=1$，再用 $1-\\cos x\\sim\\frac{1}{2}x^2$ 得 $\\frac{2}{\\sqrt{b}}=2 \\Rightarrow b=1$。",
+        "triggers": [
+          "看到「常数 $a,b$ 为何值时极限等于非零常数」且含变限积分"
+        ],
+        "template": "1. 变限积分遇到 $0/0$ 型先做一次洛必达去积分号；\n2. 利用「分子趋于 $0$ 且极限非零 $\\Rightarrow$ 分母必趋于 $0$」定出 $a$；\n3. 代回 $a$ 并用等价无穷小求极限反解 $b$。",
+        "steps": [
+          "先说明 $b > 0$（保证双侧邻域有定义），对 $0/0$ 型做一次洛必达得 $\\frac{x^2/\\sqrt{b+3x}}{a-\\cos x}$",
+          "因极限为 $2 \\neq 0$，分母必趋于 $0$，得 $a - 1 = 0 \\Rightarrow a = 1$",
+          "由 $1 - \\cos x \\sim \\frac{1}{2}x^2$ 得 $\\frac{2}{\\sqrt{b}} = 2 \\Rightarrow b = 1$"
+        ],
+        "watchout": "易漏写 $b > 0$ 的定义域说明：若 $b = 0$，则 $u < 0$ 时 $\\sqrt{3u}$ 无实数定义，双侧极限 $x \\to 0$ 不存在！"
+      },
+      "videoQuery": "高数上 变限积分求极限 反求参数 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch01-big-03",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "高阶无穷小判定与参数范围求解",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "当 $x \\to 0^+$ 时，若 $\\ln^\\alpha(1 + 2x)$ 与 $(1 - \\cos x)^{\\frac{1}{\\alpha}}$ 均是比 $x$ 高阶的无穷小，求实数 $\\alpha$ 的取值范围。",
+      "correctAnswer": "$1 < \\alpha < 2$。",
+      "analysis": "根据高阶无穷小定义，分别计算两个无穷小量与 $x$ 的比值极限并令其等于 $0$，结合等价无穷小 $\\ln(1+2x) \\sim 2x$ 和 $1 - \\cos x \\sim \\frac{1}{2}x^2$，转化为关于幂指数严格大于 $1$ 的不等式组。",
+      "formulaGuide": {
+        "why": "当 $x \\to 0^+$ 时，$c x^p$ 是比 $x$ 高阶的无穷小（即 $\\lim_{x\\to 0^+}\\frac{cx^p}{x} = 0$）的充要条件是阶数 $p > 1$。",
+        "formula": "$\\ln^\\alpha(1+2x) \\sim (2x)^\\alpha = 2^\\alpha x^\\alpha,\\quad (1-\\cos x)^{\\frac{1}{\\alpha}} \\sim \\left(\\frac{1}{2}x^2\\right)^{\\frac{1}{\\alpha}} = 2^{-\\frac{1}{\\alpha}} x^{\\frac{2}{\\alpha}}$",
+        "variables": [
+          {
+            "symbol": "$\\ln^\\alpha(1+2x)$ 的阶数",
+            "value": "$\\alpha$",
+            "source": "derived",
+            "meaning": "要使它比 $x$ 高阶，需满足 $\\alpha > 1$"
+          },
+          {
+            "symbol": "$(1-\\cos x)^{1/\\alpha}$ 的阶数",
+            "value": "$\\frac{2}{\\alpha}$",
+            "source": "derived",
+            "meaning": "要使它比 $x$ 高阶，需满足 $\\frac{2}{\\alpha} > 1$（且 $\\alpha > 0$）"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（分析第一个高阶条件）：当 $x \\to 0^+$ 时，$\\ln(1+2x) \\sim 2x$，故 $\\lim_{x\\to 0^+}\\frac{\\ln^\\alpha(1+2x)}{x} = \\lim_{x\\to 0^+}\\frac{2^\\alpha x^\\alpha}{x} = \\lim_{x\\to 0^+} 2^\\alpha x^{\\alpha - 1}$。要使该极限为 $0$，充要条件是 $\\alpha - 1 > 0$，即 $\\alpha > 1$。",
+        "步骤 2（分析第二个高阶条件）：当 $x \\to 0^+$ 时，$1 - \\cos x \\sim \\frac{1}{2}x^2$，故 $\\lim_{x\\to 0^+}\\frac{(1-\\cos x)^{1/\\alpha}}{x} = \\lim_{x\\to 0^+} 2^{-\\frac{1}{\\alpha}} x^{\\frac{2}{\\alpha} - 1}$。要使该极限为 $0$，充要条件是 $\\frac{2}{\\alpha} - 1 > 0$。",
+        "步骤 3（联立求交集）：由 $\\alpha > 1$ 知 $\\alpha > 0$，从而 $\\frac{2}{\\alpha} > 1 \\iff \\alpha < 2$。综合两个条件得 $1 < \\alpha < 2$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$1 < \\alpha < 2$",
+        "oneLineReason": "两式阶数分别为 $\\alpha$ 和 $\\frac{2}{\\alpha}$，均需严格大于 $1$，解得 $1 < \\alpha < 2$。",
+        "triggers": [
+          "看到「当 $x \\to 0^+$ 时，均是比 $x$ 高阶的无穷小，求参数范围」"
+        ],
+        "template": "1. 对每个无穷小量做等价替换化为 $C\\cdot x^{p(\\alpha)}$；\n2. 令比值极限 $\\lim_{x\\to 0^+} C x^{p(\\alpha)-1} = 0 \\iff p(\\alpha) > 1$；\n3. 解不等式组并取交集。",
+        "steps": [
+          "$\\ln^\\alpha(1+2x) \\sim 2^\\alpha x^\\alpha$，比 $x$ 高阶要求 $\\alpha > 1$",
+          "$(1-\\cos x)^{1/\\alpha} \\sim 2^{-1/\\alpha} x^{2/\\alpha}$，比 $x$ 高阶要求 $\\frac{2}{\\alpha} > 1 \\Rightarrow 0 < \\alpha < 2$",
+          "取交集得 $1 < \\alpha < 2$"
+        ],
+        "watchout": "注意「高阶」要求严格大于（$p > 1$），不能取等号！若 $\\alpha = 1$ 或 $\\alpha = 2$，对应极限分别为 $2$ 和 $\\frac{1}{\\sqrt{2}}$，仅为同阶而非高阶。"
+      },
+      "videoQuery": "高数上 高阶无穷小 参数范围 等价无穷小 往年真题"
+    },
+    {
+      "id": "math1-exam-ch01-big-04",
+      "courseId": "math1",
+      "chapter": "第1章 函数、极限与连续",
+      "knowledgePoint": "闭区间连续函数的最值定理与介值定理证明",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $f(x)$ 在 $(a, b)$ 内连续，且 $x_1, x_2, \\cdots, x_n \\in (a, b)$。证明：必存在点 $\\xi \\in (a, b)$，使得 $$f(\\xi) = \\frac{2}{n(n+1)}\\bigl[f(x_1) + 2f(x_2) + \\cdots + nf(x_n)\\bigr].$$",
+      "correctAnswer": "记 $\\bar{a} = \\min\\{x_1, \\cdots, x_n\\}$， $\\bar{b} = \\max\\{x_1, \\cdots, x_n\\}$，则 $f(x)$ 在闭区间 $[\\bar{a}, \\bar{b}] \\subset (a, b)$ 上连续，设其最小值为 $m$、最大值为 $M$，加权平均数落在 $[m, M]$ 内，由闭区间连续函数介值定理即得存在 $\\xi \\in [\\bar{a}, \\bar{b}] \\subset (a, b)$ 满足等式。",
+      "analysis": "本题是闭区间连续函数「最值定理 + 介值定理」的经典范式。难点在于题干仅给开区间 $(a, b)$，因此第一步必须截取有限点张成的闭子区间 $[\\bar{a}, \\bar{b}] \\subset (a, b)$，使最值定理与介值定理条件完全合法。",
+      "formulaGuide": {
+        "why": "右端是 $f(x_1), \\cdots, f(x_n)$ 的正权重加权平均（权重 $1, 2, \\cdots, n$ 之和恰为 $\\frac{n(n+1)}{2}$），任何凸组合必介于最小值 $m$ 与最大值 $M$ 之间。",
+        "formula": "$m \\le \\frac{1\\cdot f(x_1) + 2\\cdot f(x_2) + \\cdots + n\\cdot f(x_n)}{1 + 2 + \\cdots + n} \\le M$",
+        "variables": [
+          {
+            "symbol": "$[\\bar{a}, \\bar{b}]$",
+            "value": "$\\bar{a} = \\min_i x_i,\\ \\bar{b} = \\max_i x_i$",
+            "source": "derived",
+            "meaning": "将开区间收缩到包含所有 $x_i$ 的闭子区间，确保能套用闭区间最值定理"
+          },
+          {
+            "symbol": "权重和",
+            "value": "$1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$",
+            "source": "constant",
+            "meaning": "等差数列求和公式，证明系数之和为 $1$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（构造闭子区间）：记 $\\bar{a} = \\min\\{x_1, x_2, \\cdots, x_n\\}$，$\\bar{b} = \\max\\{x_1, x_2, \\cdots, x_n\\}$。因所有 $x_i \\in (a, b)$，故闭区间 $[\\bar{a}, \\bar{b}] \\subset (a, b)$。",
+        "步骤 2（应用最值定理）：因 $f(x)$ 在 $(a, b)$ 内连续，故在闭区间 $[\\bar{a}, \\bar{b}]$ 上连续，由最值定理知 $f(x)$ 在 $[\\bar{a}, \\bar{b}]$ 上必取得最小值 $m$ 与最大值 $M$，即对每个 $k = 1, 2, \\cdots, n$ 均有 $m \\le f(x_k) \\le M$。",
+        "步骤 3（加权放缩）：将第 $k$ 个不等式两边同乘正整数 $k$，得 $km \\le k f(x_k) \\le kM$。对 $k = 1, 2, \\cdots, n$ 求和，并利用 $1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$，得 $\\frac{n(n+1)}{2}m \\le f(x_1) + 2f(x_2) + \\cdots + n f(x_n) \\le \\frac{n(n+1)}{2}M$。",
+        "步骤 4（应用介值定理）：两边同除以 $\\frac{n(n+1)}{2}$ 得 $m \\le \\frac{2}{n(n+1)}[f(x_1) + 2f(x_2) + \\cdots + n f(x_n)] \\le M$。由闭区间连续函数的介值定理，必存在 $\\xi \\in [\\bar{a}, \\bar{b}] \\subset (a, b)$，使得 $f(\\xi) = \\frac{2}{n(n+1)}[f(x_1) + 2f(x_2) + \\cdots + n f(x_n)]$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "在 $[\\min x_i, \\max x_i] \\subset (a,b)$ 上套最值定理与介值定理即可证。",
+        "oneLineReason": "有限个点张成闭子区间 $[\\bar{a},\\bar{b}]\\subset(a,b)$，权重和为 $\\frac{n(n+1)}{2}$，加权平均落于 $[m, M]$ 内，由介值定理得证。",
+        "triggers": [
+          "看到 $f(\\xi) = \\sum \\lambda_k f(x_k)$ 且正权重之和 $\\sum \\lambda_k = 1$"
+        ],
+        "template": "1. 取 $\\bar{a}=\\min x_i, \\bar{b}=\\max x_i$ 缩成闭区间 $[\\bar{a},\\bar{b}]$；\n2. 设 $m, M$ 为最值，写出 $m \\le f(x_k) \\le M$ 并按权重加和；\n3. 同除以权重和得 $m \\le \\text{RHS} \\le M$，直接套介值定理。",
+        "steps": [
+          "取闭子区间 $[\\bar{a},\\bar{b}] = [\\min x_i, \\max x_i] \\subset (a, b)$",
+          "由最值定理设 $[\\bar{a},\\bar{b}]$ 上最值为 $m, M$，逐项乘 $k$ 后累加",
+          "同除以 $\\frac{n(n+1)}{2}$ 得加权平均 $\\in [m, M]$，由介值定理存在 $\\xi \\in [\\bar{a},\\bar{b}] \\subset (a,b)$"
+        ],
+        "watchout": "千万不要直接在开区间 $(a, b)$ 上声称「$f(x)$ 有最大值 $M$ 和最小值 $m$」——开区间上连续函数未必有最值，必须先缩到闭子区间 $[\\bar{a}, \\bar{b}]$！"
+      },
+      "videoQuery": "高数上 介值定理 加权平均 证明题 往年真题"
+    },
+    {
+      "id": "math1-exam-ch02-mcq-01",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "切线存在性与可导性的概念辨析",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "下列结论中**不正确**的是（ ）。",
+      "options": [
+        "A. 曲线 $y = x^2 - 2x$ 在点 $(1, -1)$ 处的切线是水平的",
+        "B. 曲线 $y = x - \\cos x$ 在点 $(0, -1)$ 处的切线与 $x$ 轴正向的夹角为 $\\frac{\\pi}{4}$",
+        "C. 曲线 $y = x^{\\frac{1}{3}}$ 在点 $(0, 0)$ 处有切线",
+        "D. 已知曲线 $y = f(x)$ 在点 $(a, f(a))$ 处有切线，则函数 $f(x)$ 在 $x = a$ 处必可导"
+      ],
+      "correctAnswer": "D. 已知曲线 $y = f(x)$ 在点 $(a, f(a))$ 处有切线，则函数 $f(x)$ 在 $x = a$ 处必可导",
+      "analysis": "正确答案：D。逐项验证：A 中 $y' = 2x - 2$，$y'(1) = 0$，切线水平，正确；B 中 $y' = 1 + \\sin x$，$y'(0) = 1 = \\tan\\frac{\\pi}{4}$，夹角为 $\\frac{\\pi}{4}$，正确；C 中 $\\lim_{x\\to 0}\\frac{x^{1/3}-0}{x} = +\\infty$，说明 $y = x^{1/3}$ 在 $(0,0)$ 处存在铅直切线 $x = 0$，正确；而 C 恰恰是 D 的反例：存在铅直切线时导数为无穷大，函数在该点**不可导**，故 D 错误。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "曲线在某点有铅直切线（如 $y=x^{1/3}$ 在原点切线 $x=0$）时导数为无穷大，函数不可导，故 D 错。",
+        "quickTrick": "C 和 D 天然构成「反例配对」：记住 $y=x^{1/3}$ 在原点有铅直切线但不可导，直接锁定 D！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "$y'(1) = 2(1) - 2 = 0$，切线斜率为 $0$ 即水平切线，说法正确。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "$y'(0) = 1 + \\sin 0 = 1$，倾角 $\\arctan 1 = \\frac{\\pi}{4}$，说法正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "$\\lim_{x\\to 0} x^{-2/3} = +\\infty$，曲线在 $(0,0)$ 有铅直切线 $x = 0$，说法正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "当切线为铅直线时斜率不存在，函数在该点不可导，故该结论不正确。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 铅直切线 可导性 概念辨析 往年真题"
+    },
+    {
+      "id": "math1-exam-ch02-mcq-02",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "导数定义的充要条件辨析",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $f(x)$ 在 $x = a$ 的某一邻域上有定义，则 $f(x)$ 在 $x = a$ 点可导的一个充要条件是（ ）。",
+      "options": [
+        "A. $\\lim_{h \\to +\\infty} h\\left[f\\left(a + \\frac{1}{h}\\right) - f(a)\\right]$ 存在",
+        "B. $\\lim_{h \\to 0} \\frac{f(a + 2h) - f(a + h)}{h}$ 存在",
+        "C. $\\lim_{h \\to 0} \\frac{f(a + h) - f(a - h)}{h}$ 存在",
+        "D. $\\lim_{h \\to 0} \\frac{f(a) - f(a - 2h)}{h}$ 存在"
+      ],
+      "correctAnswer": "D. $\\lim_{h \\to 0} \\frac{f(a) - f(a - 2h)}{h}$ 存在",
+      "analysis": "正确答案：D。判定导数定义充要条件必须满足「一定点（含 $f(a)$）、一动点、双侧趋于 $0$」。A 中 $h \\to +\\infty$ 使 $\\frac{1}{h} \\to 0^+$，仅等价于右导数存在；B 与 C 的分子均不含 $f(a)$，取 $f(x) = \\begin{cases}1, & x=a\\\\0, & x\\neq a\\end{cases}$ 时 B、C 极限均为 $0$ 但 $f$ 在 $a$ 处甚至不连续；D 中令 $t = -2h$，当 $h \\to 0$ 时 $t$ 从两侧趋于 $0$，且 $\\frac{f(a)-f(a-2h)}{h} = 2\\cdot\\frac{f(a+t)-f(a)}{t}$，其极限存在当且仅当 $f'(a)$ 存在。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "导数定义充要条件需「含定点 $f(a)$ + 增量双侧趋于 $0$」，仅 D 令 $t=-2h$ 后严格等价于 $2f'(a)$ 存在。",
+        "quickTrick": "口诀「一动一定双侧零」：A 缺双侧（$h\\to+\\infty$ 仅右极限），B、C 缺定点 $f(a)$，只有 D 全中！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "$h \\to +\\infty$ 导致 $\\frac{1}{h} \\to 0^+$，仅保证右导数 $f'_+(a)$ 存在，不能保证左导数存在。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "分子两项皆为动点不含 $f(a)$，对在 $a$ 点有可去间断点的函数该极限仍可存在。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "对称差分极限不含 $f(a)$，对 $f(x) = |x - a|$ 极限为 $0$ 但在 $x = a$ 不可导。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "令 $t = -2h \\to 0$（双侧），极限等价于 $2\\lim_{t\\to 0}\\frac{f(a+t)-f(a)}{t}$，严格充要。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 导数定义 充要条件 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch02-fill-01",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "分段函数在分界点处可导性及导数值计算",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设函数 $f(x) = \\begin{cases} \\dfrac{\\ln(1 + bx)}{x}, & x \\neq 0 \\\\ -1, & x = 0 \\end{cases}$ 在 $x = 0$ 处可导，则 $f'(0) =$ ____。",
+      "correctAnswer": "$-\\frac{1}{2}$",
+      "analysis": "可导必连续，先由连续性定 $b$：$\\lim_{x\\to 0}\\frac{\\ln(1+bx)}{x} = b = f(0) = -1$，故 $b = -1$。再用导数定义求 $f'(0)$：$f'(0) = \\lim_{x\\to 0}\\frac{f(x) - f(0)}{x - 0} = \\lim_{x\\to 0}\\frac{\\frac{\\ln(1-x)}{x} + 1}{x} = \\lim_{x\\to 0}\\frac{\\ln(1-x) + x}{x^2}$。利用泰勒展开 $\\ln(1-x) = -x - \\frac{1}{2}x^2 + o(x^2)$（或一次洛必达），立刻得 $f'(0) = -\\frac{1}{2}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$-\\frac{1}{2}$",
+        "oneLineReason": "先由连续得 $b = -1$，再由导数定义与 $\\ln(1-x) = -x - \\frac{1}{2}x^2 + o(x^2)$ 得 $f'(0) = -\\frac{1}{2}$。",
+        "quickTrick": "分段点可导永远分两步走：① 连续先定参数 $b=-1$；② 用定义 + 泰勒展到 $x^2$，系数直接读出 $-\\frac{1}{2}$！"
+      },
+      "videoQuery": "高数上 分段函数 可导求参数 导数定义 往年真题"
+    },
+    {
+      "id": "math1-exam-ch02-fill-02",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "莱布尼茨公式或泰勒展开求高阶导数值",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $f(x) = x^2 \\cos x$，则 $f^{(6)}(0) =$ ____。",
+      "correctAnswer": "$30$",
+      "analysis": "方法一（莱布尼茨公式）：$f^{(6)}(x) = \\sum_{k=0}^{2} C_6^k (x^2)^{(k)} (\\cos x)^{(6-k)}$。代入 $x = 0$ 时仅 $k = 2$ 项非零，故 $f^{(6)}(0) = C_6^2 \\cdot 2 \\cdot \\left.\\cos\\left(x + 4\\cdot\\frac{\\pi}{2}\\right)\\right|_{x=0} = 15 \\times 2 \\times 1 = 30$。方法二（麦克劳林级数秒杀）：$x^2\\cos x = x^2\\left(1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots\\right)$，其 $x^6$ 项系数为 $\\frac{1}{4!}$，故 $f^{(6)}(0) = 6! \\cdot \\frac{1}{4!} = 6 \\times 5 = 30$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$30$",
+        "oneLineReason": "由莱布尼茨公式仅 $k=2$ 项在 $x=0$ 非零：$C_6^2 \\cdot 2 \\cdot \\cos^{(4)}(0) = 15 \\times 2 \\times 1 = 30$。",
+        "quickTrick": "求原点高阶导数优先写麦克劳林展开：$x^2\\cdot\\frac{x^4}{4!}$ 对应 $x^6$，直接乘 $6!$ 得 $\\frac{6!}{4!} = 30$，3 秒不出错！"
+      },
+      "videoQuery": "高数上 莱布尼茨公式 麦克劳林 高阶导数 往年真题"
+    },
+    {
+      "id": "math1-exam-ch02-big-01",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "由极限定义的函数及其复合求导",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "若 $f(t) = \\displaystyle \\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^{2tx} \\sin\\frac{1}{t}$（$t \\neq 0$），求 $f'(t)$。",
+      "correctAnswer": "$f'(t) = e^{2t}\\left(2\\sin\\frac{1}{t} - \\frac{1}{t^2}\\cos\\frac{1}{t}\\right)$。",
+      "analysis": "先将 $t$ 视作常数求出关于 $x \\to \\infty$ 的第二重要极限，得到 $f(t)$ 的显式表达式 $e^{2t}\\sin\\frac{1}{t}$，再利用乘积求导与复合求导法则计算 $f'(t)$。",
+      "formulaGuide": {
+        "why": "极限变量是 $x$ 而求导变量是 $t$，必须先彻底消除极限号得到显函数 $f(t)$，再对 $t$ 求导。",
+        "formula": "$\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^{2tx} = \\left[\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^x\\right]^{2t} = e^{2t},\\quad (uv)' = u'v + uv'$",
+        "variables": [
+          {
+            "symbol": "极限因子",
+            "value": "$e^{2t}$",
+            "source": "derived",
+            "meaning": "$\\sin\\frac{1}{t}$ 与 $x$ 无关可直接提出极限号外"
+          },
+          {
+            "symbol": "$\\left(\\sin\\frac{1}{t}\\right)'$",
+            "value": "$-\\frac{1}{t^2}\\cos\\frac{1}{t}$",
+            "source": "derived",
+            "meaning": "复合函数链式求导，切勿漏掉 $-\\frac{1}{t^2}$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（化简函数表达式）：将 $t$ 视为非零常数，因 $\\sin\\frac{1}{t}$ 与 $x$ 无关，可提到极限号外，由第二重要极限得 $f(t) = \\sin\\frac{1}{t} \\cdot \\lim_{x\\to\\infty}\\left[\\left(1+\\frac{1}{x}\\right)^x\\right]^{2t} = e^{2t}\\sin\\frac{1}{t}$。",
+        "步骤 2（套用乘积与复合求导法则）：对 $t$ 求导得 $f'(t) = (e^{2t})'\\sin\\frac{1}{t} + e^{2t}\\left(\\sin\\frac{1}{t}\\right)' = 2e^{2t}\\sin\\frac{1}{t} + e^{2t}\\cos\\frac{1}{t}\\cdot\\left(-\\frac{1}{t^2}\\right)$。",
+        "步骤 3（提取公因式整理）：$f'(t) = e^{2t}\\left(2\\sin\\frac{1}{t} - \\frac{1}{t^2}\\cos\\frac{1}{t}\\right)$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$e^{2t}\\left(2\\sin\\frac{1}{t} - \\frac{1}{t^2}\\cos\\frac{1}{t}\\right)$",
+        "oneLineReason": "先对 $x\\to\\infty$ 取极限得 $f(t) = e^{2t}\\sin\\frac{1}{t}$，再按乘积与复合求导法则展开。",
+        "triggers": [
+          "看到由极限 $\\lim_{x\\to\\infty}(\\cdots)$ 定义的参数函数 $f(t)$ 并要求 $f'(t)$"
+        ],
+        "template": "1. 把 $t$ 当常数，把不含 $x$ 的因子提出极限号，算出 $f(t)$ 显式表达式；\n2. 对 $t$ 运用乘积求导与链式法则计算 $f'(t)$；\n3. 提取公因式 $e^{2t}$ 整理结果。",
+        "steps": [
+          "利用第二重要极限算得 $f(t) = e^{2t}\\sin\\frac{1}{t}$",
+          "对 $t$ 乘积求导：$(e^{2t})' = 2e^{2t}$，$\\left(\\sin\\frac{1}{t}\\right)' = -\\frac{1}{t^2}\\cos\\frac{1}{t}$",
+          "合并得 $f'(t) = e^{2t}\\left(2\\sin\\frac{1}{t} - \\frac{1}{t^2}\\cos\\frac{1}{t}\\right)$"
+        ],
+        "watchout": "求 $\\left(\\sin\\frac{1}{t}\\right)'$ 时极易漏掉负号或少写内层导数 $-\\frac{1}{t^2}$！"
+      },
+      "videoQuery": "高数上 极限定义函数 复合求导 往年真题"
+    },
+    {
+      "id": "math1-exam-ch02-big-02",
+      "courseId": "math1",
+      "chapter": "第2章 导数与微分",
+      "knowledgePoint": "递推归纳法（或先解微分方程）求高阶导数",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设函数 $f(x)$ 可导，且满足 $f'(x) = e^{-f(x)}$，$f(0) = 0$。当 $n \\ge 1$ 时，求 $f^{(n)}(0)$。",
+      "correctAnswer": "$f^{(n)}(0) = (-1)^{n-1}(n-1)!$（$n \\ge 1$）。",
+      "analysis": "既可利用链式法则反复求导并回代 $f'(x) = e^{-f(x)}$ 归纳出通式 $f^{(n)}(x) = (-1)^{n-1}(n-1)!e^{-nf(x)}$；也可直接分离变量解出 $f(x) = \\ln(1+x)$ 后套用对数函数 $n$ 阶导数公式快速验算！",
+      "formulaGuide": {
+        "why": "每次对 $e^{-kf(x)}$ 求导都会乘出 $-k f'(x) = -k e^{-f(x)}$，使指数系数从 $-k$ 递推到 $-(k+1)$，同时累乘出阶乘与交替符号。",
+        "formula": "$f^{(n)}(x) = (-1)^{n-1}(n-1)!e^{-nf(x)},\\quad f(0)=0 \\implies f^{(n)}(0) = (-1)^{n-1}(n-1)!$",
+        "variables": [
+          {
+            "symbol": "递推关系",
+            "value": "$\\left(e^{-kf(x)}\\right)' = -k e^{-(k+1)f(x)}$",
+            "source": "derived",
+            "meaning": "每求导一次，系数乘 $(-k)$，指数倍增 $1$"
+          },
+          {
+            "symbol": "隐含显函数",
+            "value": "$f(x) = \\ln(1+x)$",
+            "source": "derived",
+            "meaning": "由 $e^{f(x)}\\mathrm{d}f = \\mathrm{d}x$ 及 $f(0)=0$ 解出，可用于 1 秒交叉验算"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（计算前几阶导数找规律）：已知 $f'(x) = e^{-f(x)}$；两边求导得 $f''(x) = e^{-f(x)}(-f'(x)) = -e^{-2f(x)}$；继续求导得 $f'''(x) = -e^{-2f(x)}(-2f'(x)) = (-1)(-2)e^{-3f(x)} = (-1)^2 2! e^{-3f(x)}$。",
+        "步骤 2（数学归纳法得出 $n$ 阶导数）：设 $f^{(k)}(x) = (-1)^{k-1}(k-1)!e^{-kf(x)}$，两边对 $x$ 求导得 $f^{(k+1)}(x) = (-1)^{k-1}(k-1)!\\cdot(-k)e^{-kf(x)}f'(x) = (-1)^k k! e^{-(k+1)f(x)}$。故对一切 $n \\ge 1$ 有 $f^{(n)}(x) = (-1)^{n-1}(n-1)!e^{-nf(x)}$。",
+        "步骤 3（代入 $x = 0$ 并交叉验算）：将 $x = 0, f(0) = 0$ 代入得 $f^{(n)}(0) = (-1)^{n-1}(n-1)!e^0 = (-1)^{n-1}(n-1)!$。（验算：由 $e^{f(x)}f'(x)=1$ 积分得 $e^{f(x)} = x+1 \\Rightarrow f(x) = \\ln(1+x)$，其 $n$ 阶导数在 $0$ 处恰为 $(-1)^{n-1}(n-1)!$，完全一致！）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$(-1)^{n-1}(n-1)!$",
+        "oneLineReason": "反复求导并回代 $f'(x)=e^{-f(x)}$ 归纳得 $f^{(n)}(x) = (-1)^{n-1}(n-1)!e^{-nf(x)}$，代入 $f(0)=0$ 即得。",
+        "triggers": [
+          "看到 $f'(x)$ 用 $f(x)$ 自身表达并求 $f^{(n)}(0)$"
+        ],
+        "template": "1. 连求 $f', f'', f'''$，每步立刻把 $f'(x)$ 替换回给定表达式；\n2. 归纳出 $f^{(n)}(x)$ 的通项（建议附一步归纳证明）；\n3. 代入初值 $f(0)$，并用可分离变量法解出显函数反向验算。",
+        "steps": [
+          "求导并回代：$f'=e^{-f}$，$f''=-e^{-2f}$，$f'''=2!e^{-3f}$",
+          "归纳得 $f^{(n)}(x) = (-1)^{n-1}(n-1)!e^{-nf(x)}$",
+          "代入 $f(0)=0$ 得 $f^{(n)}(0) = (-1)^{n-1}(n-1)!$"
+        ],
+        "watchout": "注意 $n=1$ 时 $(-1)^0 0! = 1 = f'(0)$，切勿把阶乘写成 $n!$ 或把符号写成 $(-1)^n$！"
+      },
+      "videoQuery": "高数上 抽象函数高阶导数 递推归纳 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-mcq-01",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "极值运算法则与反例构造",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "若函数 $f(x)$ 与 $g(x)$ 都在 $x = a$ 处取得极大值，则乘积函数 $f(x)g(x)$ 在 $x = a$ 处（ ）。",
+      "options": [
+        "A. 必取极大值",
+        "B. 必取极小值",
+        "C. 不可能取极值",
+        "D. 是否取极值不能确定"
+      ],
+      "correctAnswer": "D. 是否取极值不能确定",
+      "analysis": "正确答案：D。因为未限定 $f(a)$ 与 $g(a)$ 的正负号，乘积在 $x=a$ 处的性态完全不确定。构造具体反例（取 $a = 0$）：① 若 $f(x) = g(x) = 1 - x^2$，则 $f(x)g(x) = (1-x^2)^2$ 在 $x=0$ 取**极大值** $1$；② 若 $f(x) = g(x) = -1 - x^2$，则 $f(x)g(x) = (1+x^2)^2$ 在 $x=0$ 取**极小值** $1$；③ 若 $f(x) = 1 - x^2 - x^3$，$g(x) = -1 - x^2$（均在 $x=0$ 取极大值），则 $f(x)g(x) = -1 + x^3 + x^4 + x^5$ 在 $x=0$ 处**不取极值**。故无法确定。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "未限定 $f(a), g(a)$ 的正负号：同正得极大、同负得极小、一正一负可无极值，故不确定。",
+        "quickTrick": "极值相乘看正负！记两个秒杀反例：$(1-x^2)(1-x^2)$ 极大、$(-1-x^2)(-1-x^2)$ 极小，立排除 A、B、C！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "当 $f(x)=g(x)=-1-x^2$ 时乘积为 $(1+x^2)^2$，在 $x=0$ 取极小值，排除。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "当 $f(x)=g(x)=1-x^2$ 时乘积为 $(1-x^2)^2$，在 $x=0$ 取极大值，排除。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "上述两例均在 $x=0$ 取极值，排除。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "极大、极小、非极值三种情形均可构造出来，故不能确定。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 极值判定 反例构造 概念选择 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-mcq-02",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "含指数函数曲线的水平与铅直渐近线",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设曲线 $y = \\frac{1}{e^x - 1} + 1$ 的水平渐近线条数为 $a$，铅直渐近线条数为 $b$，则（ ）。",
+      "options": [
+        "A. $a = 0,\\ b = 1$",
+        "B. $a = 1,\\ b = 0$",
+        "C. $a = 1,\\ b = 1$",
+        "D. $a = 2,\\ b = 1$"
+      ],
+      "correctAnswer": "D. $a = 2,\\ b = 1$",
+      "analysis": "正确答案：D。含 $e^x$ 的极限求水平渐近线必须分 $x \\to +\\infty$ 与 $x \\to -\\infty$ 两侧讨论：当 $x \\to +\\infty$ 时，$e^x \\to +\\infty$，故 $y \\to 0 + 1 = 1$（得水平渐近线 $y = 1$）；当 $x \\to -\\infty$ 时，$e^x \\to 0$，故 $y \\to -1 + 1 = 0$（得水平渐近线 $y = 0$），因此水平渐近线共 $a = 2$ 条。唯一间断点为 $e^x - 1 = 0$ 即 $x = 0$，且 $\\lim_{x\\to 0^+} y = +\\infty$，故铅直渐近线为 $x = 0$，共 $b = 1$ 条。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "$x\\to+\\infty$ 时 $y\\to 1$，$x\\to-\\infty$ 时 $y\\to 0$（$a=2$）；分母零点 $x=0$ 为铅直渐近线（$b=1$）。",
+        "quickTrick": "见到 $e^x, \\arctan x, |x|$ 求水平渐近线，条件反射分 $+\\infty$ 和 $-\\infty$ 两侧算！本题一侧 $1$ 一侧 $0$，立刻 $a=2, b=1$！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "忽略了 $x \\to \\pm\\infty$ 时存在的两条水平渐近线。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "既漏了另一侧水平渐近线，又漏了 $x = 0$ 处的铅直渐近线。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "经典陷阱！只算了 $x \\to +\\infty$ 得 $y=1$，忘了 $x \\to -\\infty$ 时 $e^x \\to 0$ 给出 $y=0$。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "水平渐近线 $y=1$ 和 $y=0$ 共 2 条，铅直渐近线 $x=0$ 共 1 条。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 渐近线条数 指数函数分正负无穷 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-big-01",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "定积分计算与导数单调性判定方程实根个数",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "确定方程 $\\ln x = \\dfrac{x}{e} - \\displaystyle \\int_{0}^{\\pi} \\sqrt{1 - \\cos 2x}\\,\\mathrm{d}x$ 在区间 $(0, +\\infty)$ 内实根的个数。",
+      "correctAnswer": "方程在 $(0, +\\infty)$ 内恰有 $2$ 个实根。",
+      "analysis": "先算出方程右端的定积分常数 $\\int_0^\\pi \\sqrt{1-\\cos 2x}\\,\\mathrm{d}x = 2\\sqrt{2}$，再构造函数 $\\varphi(x) = \\ln x - \\frac{x}{e} + 2\\sqrt{2}$，通过求导找唯一极大值点 $x = e$，结合两端极限符号与严格单调性确定零点精确个数。",
+      "formulaGuide": {
+        "why": "超越方程无法求解析根，标准策略是「先算定积分常数 $\\to$ 移项构造 $\\varphi(x)$ $\\to$ 求导划分单调区间 $\\to$ 零点定理 + 单调性逐段数根」。",
+        "formula": "$\\int_0^\\pi \\sqrt{1 - \\cos 2x}\\,\\mathrm{d}x = \\sqrt{2}\\int_0^\\pi \\sin x\\,\\mathrm{d}x = 2\\sqrt{2},\\quad \\varphi(x) = \\ln x - \\frac{x}{e} + 2\\sqrt{2}$",
+        "variables": [
+          {
+            "symbol": "定积分值",
+            "value": "$2\\sqrt{2}$",
+            "source": "derived",
+            "meaning": "因 $x\\in[0,\\pi]$ 时 $\\sin x \\ge 0$，开方无需分段"
+          },
+          {
+            "symbol": "驻点与最大值",
+            "value": "$x = e,\\ \\varphi(e) = 2\\sqrt{2} > 0$",
+            "source": "derived",
+            "meaning": "在 $(0,e)$ 严格递增、$(e,+\\infty)$ 严格递减"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（计算定积分常数）：利用倍角公式 $1 - \\cos 2x = 2\\sin^2 x$，且在 $[0, \\pi]$ 上 $\\sin x \\ge 0$，得 $\\int_0^\\pi \\sqrt{1-\\cos 2x}\\,\\mathrm{d}x = \\sqrt{2}\\int_0^\\pi \\sin x\\,\\mathrm{d}x = \\sqrt{2}[-\\cos x]_0^\\pi = 2\\sqrt{2}$。",
+        "步骤 2（构造辅助函数并求单调区间）：令 $\\varphi(x) = \\ln x - \\frac{x}{e} + 2\\sqrt{2}\\ (x > 0)$，求导得 $\\varphi'(x) = \\frac{1}{x} - \\frac{1}{e} = \\frac{e - x}{ex}$。令 $\\varphi'(x) = 0$ 得唯一驻点 $x = e$：在 $(0, e)$ 上 $\\varphi'(x) > 0$，$\\varphi(x)$ 严格递增；在 $(e, +\\infty)$ 上 $\\varphi'(x) < 0$，$\\varphi(x)$ 严格递减。",
+        "步骤 3（考察关键点与两端极限）：$\\varphi(e) = \\ln e - 1 + 2\\sqrt{2} = 2\\sqrt{2} > 0$；$\\lim_{x\\to 0^+}\\varphi(x) = -\\infty$；$\\lim_{x\\to +\\infty}\\varphi(x) = \\lim_{x\\to +\\infty} x\\left(\\frac{\\ln x}{x} - \\frac{1}{e} + \\frac{2\\sqrt{2}}{x}\\right) = -\\infty$。",
+        "步骤 4（逐段统计实根）：由零点定理及严格单调性，$\\varphi(x)$ 在 $(0, e)$ 内恰有 $1$ 个零点，在 $(e, +\\infty)$ 内恰有 $1$ 个零点，且 $\\varphi(e) > 0$。故原方程在 $(0, +\\infty)$ 内恰有 $2$ 个实根。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "恰有 $2$ 个实根",
+        "oneLineReason": "先算得积分 $=2\\sqrt{2}$，设 $\\varphi(x)=\\ln x-\\frac{x}{e}+2\\sqrt{2}$，在 $x=e$ 处取最大值 $2\\sqrt{2}>0$ 且两端趋于 $-\\infty$，故两段各 1 根。",
+        "triggers": [
+          "看到「确定方程在区间内实根的个数」且混入常数型定积分"
+        ],
+        "template": "1. 把定积分当作常数先算出来（注意开方加绝对值 $|\\sin x|$）；\n2. 移项设 $\\varphi(x)$，求导找驻点、划单调区间；\n3. 算驻点值及两端点极限，由「存在性（零点定理）+ 唯一性（单调性）」逐段定根数。",
+        "steps": [
+          "算定积分：$\\int_0^\\pi \\sqrt{2\\sin^2 x}\\,\\mathrm{d}x = \\sqrt{2}\\int_0^\\pi \\sin x\\,\\mathrm{d}x = 2\\sqrt{2}$",
+          "设 $\\varphi(x) = \\ln x - \\frac{x}{e} + 2\\sqrt{2}$，求导得 $(0,e)$ 增、$(e,+\\infty)$ 减",
+          "$\\varphi(e) = 2\\sqrt{2} > 0$，两端极限均为 $-\\infty$，故 $(0,e)$ 与 $(e,+\\infty)$ 内各恰有 1 根，共 2 根"
+        ],
+        "watchout": "计算 $\\sqrt{1 - \\cos 2x} = \\sqrt{2}|\\sin x|$ 时一定要检查区间内 $\\sin x$ 的符号（本题 $[0,\\pi]$ 上非负，若区间是 $[0,2\\pi]$ 则需拆段）！"
+      },
+      "videoQuery": "高数上 方程实根个数 导数单调性 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch03-big-02",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "利用函数单调性证明幂指不等式",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设 $x > 0$，常数 $a > e$，证明不等式：$(a + x)^a < a^{a + x}$。",
+      "correctAnswer": "两边取对数等价转化为 $\\dfrac{\\ln(a+x)}{a+x} < \\dfrac{\\ln a}{a}$，构造函数 $g(t) = \\dfrac{\\ln t}{t}$，因 $t > e$ 时 $g'(t) = \\dfrac{1 - \\ln t}{t^2} < 0$ 严格递减，且 $a + x > a > e$，即得证。",
+      "analysis": "见到 $A^B < B^A$ 型幂指不等式，第一步标准动作是「两边取自然对数并分离同构变量」，将其化为同一个母函数 $g(t) = \\frac{\\ln t}{t}$ 在两点处函数值的比较。",
+      "formulaGuide": {
+        "why": "直接对 $(a+x)^a - a^{a+x}$ 求导计算繁琐，而取对数后分离成 $\\frac{\\ln(a+x)}{a+x}$ 与 $\\frac{\\ln a}{a}$，立刻显露出经典同构函数 $g(t) = \\frac{\\ln t}{t}$。",
+        "formula": "$(a+x)^a < a^{a+x} \\iff a\\ln(a+x) < (a+x)\\ln a \\iff \\frac{\\ln(a+x)}{a+x} < \\frac{\\ln a}{a}$",
+        "variables": [
+          {
+            "symbol": "母函数 $g(t)$",
+            "value": "$g(t) = \\frac{\\ln t}{t}$",
+            "source": "derived",
+            "meaning": "以 $t = e$ 为极大值点，在 $(e, +\\infty)$ 上严格递减"
+          },
+          {
+            "symbol": "条件 $a > e,\\ x > 0$",
+            "value": "$a + x > a > e$",
+            "source": "given",
+            "meaning": "两点均落于严格递减区间 $(e, +\\infty)$ 内"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（取对数同构化简）：因 $a > e > 0$ 且 $x > 0$，不等式两边均为正数，且 $a(a+x) > 0$。要证 $(a+x)^a < a^{a+x}$，两边取自然对数等价于 $a\\ln(a+x) < (a+x)\\ln a$，再同除以正数 $a(a+x)$，等价于 $\\frac{\\ln(a+x)}{a+x} < \\frac{\\ln a}{a}$。",
+        "步骤 2（构造辅助函数并判单调性）：令 $g(t) = \\frac{\\ln t}{t}\\ (t > 0)$，求导得 $g'(t) = \\frac{1 - \\ln t}{t^2}$。当 $t > e$ 时，$\\ln t > 1$，故 $g'(t) < 0$，从而 $g(t)$ 在 $[e, +\\infty)$ 上严格单调递减。",
+        "步骤 3（完成证明）：由于 $a + x > a > e$，由 $g(t)$ 的严格递减性得 $g(a+x) < g(a)$，即 $\\frac{\\ln(a+x)}{a+x} < \\frac{\\ln a}{a}$。还原即得 $(a+x)^a < a^{a+x}$，证毕。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "取对数分离变量，用 $g(t)=\\frac{\\ln t}{t}$ 在 $(e,+\\infty)$ 严格递减证明。",
+        "oneLineReason": "取对数等价于 $\\frac{\\ln(a+x)}{a+x} < \\frac{\\ln a}{a}$，而 $g(t)=\\frac{\\ln t}{t}$ 在 $t>e$ 时 $g'(t)=\\frac{1-\\ln t}{t^2}<0$ 严格递减。",
+        "triggers": [
+          "看到幂指不等式 $u^v < v^u$ 或 $(a+x)^a < a^{a+x}$ 且含临界常数 $e$"
+        ],
+        "template": "1. 两边取 $\\ln$ 并同除以 $uv$ 化为 $\\frac{\\ln u}{u}$ 与 $\\frac{\\ln v}{v}$ 的比较；\n2. 构造 $g(t) = \\frac{\\ln t}{t}$，求导 $g'(t) = \\frac{1-\\ln t}{t^2}$；\n3. 利用 $u > v > e$ 与单调递减性一步收尾。",
+        "steps": [
+          "取对数并同除以正数 $a(a+x)$，化为证 $\\frac{\\ln(a+x)}{a+x} < \\frac{\\ln a}{a}$",
+          "设 $g(t) = \\frac{\\ln t}{t}$，证 $t > e$ 时 $g'(t) = \\frac{1-\\ln t}{t^2} < 0$ 严格递减",
+          "由 $a+x > a > e$ 得 $g(a+x) < g(a)$，逆推回原不等式"
+        ],
+        "watchout": "写等价变形时务必注明 $a > e > 0$ 且 $a(a+x) > 0$，保证取对数与同除不改变不等号方向！"
+      },
+      "videoQuery": "高数上 不等式证明 lnx除以x 单调性 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-big-03",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "拉格朗日中值定理与罗尔定理双中值不等式证明",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设函数 $f(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $f(0) = f(1) = 0$。记 $M = \\max_{x \\in [0, 1]} |f(x)|$。证明：在 $(0, 1)$ 内至少存在两点 $\\xi, \\eta$，使得 $$|f'(\\xi)| \\ge 2M,\\quad |f'(\\eta)| \\le 2M.$$",
+      "correctAnswer": "分类讨论：若 $M = 0$ 则 $f(x) \\equiv 0$，结论平凡成立；若 $M > 0$，取最值点 $x_0 \\in (0, 1)$ 使 $|f(x_0)| = M$，分别在 $[0, x_0]$ 与 $[x_0, 1]$ 上用拉格朗日中值定理，由 $\\min(x_0, 1-x_0) \\le \\frac{1}{2}$ 立得 $|f'(\\xi)| \\ge 2M$；再由 $[0,1]$ 上罗尔定理存在 $\\eta \\in (0,1)$ 使 $f'(\\eta) = 0$，立有 $|f'(\\eta)| = 0 \\le 2M$。",
+      "analysis": "本题是中值定理「区间切分 + 最值点控制斜率」的压轴真题！取达到最大绝对值的点 $x_0$ 将 $[0, 1]$ 分为长度之和为 $1$ 的两段，必有一段长度 $\\le \\frac{1}{2}$、另一段长度 $\\ge \\frac{1}{2}$，直接用拉格朗日中值定理即可同时得到 $\\ge 2M$ 与 $\\le 2M$（而 $\\eta$ 甚至可直接由罗尔定理取 $f'(\\eta) = 0$ 一步搞定！）。",
+      "formulaGuide": {
+        "why": "两端点值为 $0$、内部某点 $x_0$ 高达 $M$，把区间切为 $[0, x_0]$ 与 $[x_0, 1]$ 后，较短一段长度 $\\le \\frac{1}{2}$，平均变化率必 $\\ge \\frac{M}{1/2} = 2M$。",
+        "formula": "$|f'(\\xi_1)| = \\frac{|f(x_0)-f(0)|}{x_0} = \\frac{M}{x_0},\\quad |f'(\\xi_2)| = \\frac{|f(1)-f(x_0)|}{1-x_0} = \\frac{M}{1-x_0}$",
+        "variables": [
+          {
+            "symbol": "$x_0$",
+            "value": "$|f(x_0)| = M$",
+            "source": "derived",
+            "meaning": "由闭区间连续函数最值定理存在；当 $M > 0$ 时必有 $x_0 \\in (0, 1)$"
+          },
+          {
+            "symbol": "区间长度关系",
+            "value": "$x_0 + (1 - x_0) = 1$",
+            "source": "derived",
+            "meaning": "两段中必有一段 $\\le \\frac{1}{2}$，另一段 $\\ge \\frac{1}{2}$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（处理平凡情形 $M = 0$）：因 $f(x)$ 在 $[0, 1]$ 上连续，$|f(x)|$ 也在 $[0, 1]$ 上连续，故存在 $x_0 \\in [0, 1]$ 使 $|f(x_0)| = M$。若 $M = 0$，则 $f(x) \\equiv 0$，从而 $f'(x) \\equiv 0$，在 $(0, 1)$ 内任取 $\\xi, \\eta$ 均有 $|f'(\\xi)| = 0 \\ge 0$ 且 $|f'(\\eta)| = 0 \\le 0$，命题成立。",
+        "步骤 2（$M > 0$ 时分段应用拉格朗日中值定理）：当 $M > 0$ 时，因 $f(0) = f(1) = 0$，必有 $x_0 \\in (0, 1)$。在 $[0, x_0]$ 与 $[x_0, 1]$ 上分别对 $f(x)$ 应用拉格朗日中值定理，存在 $\\xi_1 \\in (0, x_0)$ 和 $\\xi_2 \\in (x_0, 1)$，使得 $|f'(\\xi_1)| = \\frac{|f(x_0) - f(0)|}{x_0} = \\frac{M}{x_0}$ 且 $|f'(\\xi_2)| = \\frac{|f(1) - f(x_0)|}{1 - x_0} = \\frac{M}{1 - x_0}$。",
+        "步骤 3（比较区间长度得出 $\\xi$ 与 $\\eta$）：由于 $x_0 + (1 - x_0) = 1$：① 若 $x_0 \\le \\frac{1}{2}$，则 $1 - x_0 \\ge \\frac{1}{2}$，取 $\\xi = \\xi_1$ 有 $|f'(\\xi)| = \\frac{M}{x_0} \\ge 2M$，取 $\\eta = \\xi_2$ 有 $|f'(\\eta)| = \\frac{M}{1-x_0} \\le 2M$；② 若 $x_0 > \\frac{1}{2}$，则 $1 - x_0 < \\frac{1}{2}$，取 $\\xi = \\xi_2$ 有 $|f'(\\xi)| = \\frac{M}{1-x_0} > 2M$，取 $\\eta = \\xi_1$ 有 $|f'(\\eta)| = \\frac{M}{x_0} < 2M$。（注：对于 $\\eta$，也可直接由 $f(0)=f(1)=0$ 套罗尔定理得存在 $\\eta\\in(0,1)$ 使 $f'(\\eta)=0 \\le 2M$。）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "在最大绝对值点 $x_0$ 切分区间 $[0, x_0]$ 与 $[x_0, 1]$，套两次拉格朗日中值定理即同时得 $\\xi, \\eta$。",
+        "oneLineReason": "两段长度和为 $1$，较短段 $\\le\\frac{1}{2}$ 给出 $|f'(\\xi)|\\ge 2M$，较长段 $\\ge\\frac{1}{2}$ 给出 $|f'(\\eta)|\\le 2M$。",
+        "triggers": [
+          "看到 $f(0)=f(1)=0$、$M = \\max|f(x)|$ 与导数绝对值界 $2M$"
+        ],
+        "template": "1. 先单独排除 $M=0$ 的平凡情况；\n2. 设 $|f(x_0)|=M$，因 $M>0$ 知 $x_0 \\in (0,1)$；\n3. 在 $[0,x_0]$ 和 $[x_0,1]$ 上分别套拉格朗日中值定理；\n4. 按 $x_0 \\le \\frac{1}{2}$ 与 $x_0 > \\frac{1}{2}$ 分配 $\\xi$ 和 $\\eta$。",
+        "steps": [
+          "先讨论 $M = 0$ 时 $f(x)\\equiv 0$ 结论平凡成立",
+          "$M > 0$ 时取 $x_0\\in(0,1)$ 使 $|f(x_0)|=M$，在 $[0,x_0]$、$[x_0,1]$ 上各套一次拉格朗日中值定理",
+          "由 $x_0$ 与 $1-x_0$ 必一个 $\\le\\frac{1}{2}$、一个 $\\ge\\frac{1}{2}$，直接得 $|f'(\\xi)|\\ge 2M$ 与 $|f'(\\eta)|\\le 2M$"
+        ],
+        "watchout": "千万别漏写「$M = 0$ 的讨论」，否则直接除以 $x_0$ 或 $1 - x_0$ 时若 $x_0 = 0$ 或 $1$ 会出现除零漏洞！"
+      },
+      "videoQuery": "高数上 中值定理证明 2M 拉格朗日 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch03-big-04",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "拉格朗日中值定理中值点极限计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设函数 $f(x) = \\arctan x$，且由拉格朗日中值定理满足 $f(x) = x f'(\\xi)$（其中 $\\xi$ 介于 $0$ 与 $x$ 之间），求极限 $\\displaystyle \\lim_{x \\to 0} \\frac{\\xi^2}{x^2}$。",
+      "correctAnswer": "$\\dfrac{1}{3}$。",
+      "analysis": "由 $f(x) = x f'(\\xi)$ 直接写出显式方程 $\\arctan x = \\frac{x}{1 + \\xi^2}$，从而反解出 $\\xi^2 = \\frac{x - \\arctan x}{\\arctan x}$，再除以 $x^2$ 转化为经典 $0/0$ 型极限用泰勒展开或洛必达法则一步算出 $\\frac{1}{3}$。",
+      "formulaGuide": {
+        "why": "当 $f'(x)$ 的反函数容易显式解出时，求中值点 $\\xi$ 的极限最直接的武器就是「代入求导 $\\to$ 显式反解 $\\xi^2$ $\\to$ 泰勒/洛必达求极限」。",
+        "formula": "$\\arctan x = \\frac{x}{1+\\xi^2} \\implies \\xi^2 = \\frac{x - \\arctan x}{\\arctan x},\\quad \\arctan x = x - \\frac{1}{3}x^3 + o(x^3)$",
+        "variables": [
+          {
+            "symbol": "$f'(\\xi)$",
+            "value": "$\\frac{1}{1+\\xi^2}$",
+            "source": "derived",
+            "meaning": "$\\arctan x$ 的导数，直接反解出 $1 + \\xi^2 = \\frac{x}{\\arctan x}$"
+          },
+          {
+            "symbol": "$x - \\arctan x$",
+            "value": "$\\sim \\frac{1}{3}x^3$",
+            "source": "constant",
+            "meaning": "高频 3 阶等价无穷小，配分母 $x^2\\arctan x \\sim x^3$ 直接秒出 $\\frac{1}{3}$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（反解 $\\xi^2$）：因为 $f(x) = \\arctan x$，所以 $f'(x) = \\frac{1}{1+x^2}$。代入 $f(x) = x f'(\\xi)$ 得 $\\arctan x = \\frac{x}{1 + \\xi^2}$。当 $x \\neq 0$ 时 $\\arctan x \\neq 0$，整理得 $1 + \\xi^2 = \\frac{x}{\\arctan x}$，即 $\\xi^2 = \\frac{x - \\arctan x}{\\arctan x}$。",
+        "步骤 2（构造所求比值并作等价替换）：$\\lim_{x\\to 0}\\frac{\\xi^2}{x^2} = \\lim_{x\\to 0}\\frac{x - \\arctan x}{x^2 \\arctan x}$。因 $x \\to 0$ 时 $\\arctan x \\sim x$，分母可等价替换为 $x^3$。",
+        "步骤 3（洛必达或泰勒求极限）：$\\lim_{x\\to 0}\\frac{x - \\arctan x}{x^3} = \\lim_{x\\to 0}\\frac{1 - \\frac{1}{1+x^2}}{3x^2} = \\lim_{x\\to 0}\\frac{x^2}{3x^2(1+x^2)} = \\frac{1}{3}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\frac{1}{3}$",
+        "oneLineReason": "由 $\\arctan x = \\frac{x}{1+\\xi^2}$ 反解 $\\xi^2 = \\frac{x-\\arctan x}{\\arctan x}$，故 $\\lim_{x\\to 0}\\frac{\\xi^2}{x^2} = \\lim_{x\\to 0}\\frac{x-\\arctan x}{x^3} = \\frac{1}{3}$。",
+        "triggers": [
+          "看到中值定理等式 $f(x) - f(0) = x f'(\\xi)$ 并求 $\\lim_{x\\to 0} \\frac{\\xi}{x}$ 或 $\\frac{\\xi^2}{x^2}$"
+        ],
+        "template": "1. 算出 $f'(\\xi)$ 代入等式，尝试显式反解 $\\xi$ 或 $\\xi^2$；\n2. 构造比值，分母乘积因子用等价无穷小化简；\n3. 分子用泰勒展开或洛必达收尾。",
+        "steps": [
+          "代入 $f'(\\xi) = \\frac{1}{1+\\xi^2}$ 得 $\\xi^2 = \\frac{x - \\arctan x}{\\arctan x}$",
+          "分母 $x^2\\arctan x \\sim x^3$",
+          "由 $x - \\arctan x \\sim \\frac{1}{3}x^3$（或洛必达）得极限 $\\frac{1}{3}$"
+        ],
+        "watchout": "注意区分本题与一般 $f''(0)\\neq 0$ 时 $\\lim_{x\\to 0}\\frac{\\xi}{x}=\\frac{1}{2}$：本题 $f''(0)=0, f'''(0)\\neq 0$，所以 $\\lim\\frac{\\xi^2}{x^2}=\\frac{1}{3}$（而非 $\\frac{1}{4}$），切勿盲背结论！"
+      },
+      "videoQuery": "高数上 中值点极限 拉格朗日 arctanx 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-big-05",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "利用单调性与极限证明反三角函数不等式",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "证明：当 $x > 0$ 时，成立不等式 $\\arctan x + \\dfrac{1}{x} > \\dfrac{\\pi}{2}$。",
+      "correctAnswer": "令 $F(x) = \\arctan x + \\dfrac{1}{x}\\ (x > 0)$，求导得 $F'(x) = \\dfrac{1}{1+x^2} - \\dfrac{1}{x^2} = \\dfrac{-1}{x^2(1+x^2)} < 0$，故 $F(x)$ 在 $(0, +\\infty)$ 上严格递减，且 $\\lim_{x\\to+\\infty} F(x) = \\dfrac{\\pi}{2}$，因此对任意 $x > 0$ 恒有 $F(x) > \\dfrac{\\pi}{2}$。",
+      "analysis": "本题与常见「左端点取 $0$」的不等式不同：在 $x = 0^+$ 处函数趋于 $+\\infty$，而边界值 $\\frac{\\pi}{2}$ 藏在右端点 $x \\to +\\infty$ 的极限处！因此只需证 $F(x)$ 严格递减并算右极限 $\\lim_{x\\to+\\infty} F(x) = \\frac{\\pi}{2}$。",
+      "formulaGuide": {
+        "why": "移项后导数 $F'(x) = -\\frac{1}{x^2(1+x^2)}$ 恒负，说明 $F(x)$ 从左到右一路严格下降，其下确界恰为 $x \\to +\\infty$ 时的极限 $\\frac{\\pi}{2}$。",
+        "formula": "$F'(x) = \\frac{1}{1+x^2} - \\frac{1}{x^2} = -\\frac{1}{x^2(1+x^2)} < 0,\\quad \\lim_{x\\to+\\infty}\\left(\\arctan x + \\frac{1}{x}\\right) = \\frac{\\pi}{2}$",
+        "variables": [
+          {
+            "symbol": "$F(x)$",
+            "value": "$\\arctan x + \\frac{1}{x}$",
+            "source": "derived",
+            "meaning": "在 $(0, +\\infty)$ 上可导且严格递减"
+          },
+          {
+            "symbol": "无穷远极限",
+            "value": "$\\frac{\\pi}{2}$",
+            "source": "derived",
+            "meaning": "严格递减函数在任一有限点的值必严格大于其 $+\\infty$ 极限"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（构造辅助函数）：设 $F(x) = \\arctan x + \\frac{1}{x}\\ (x > 0)$。",
+        "步骤 2（求导判断严格单调性）：对任意 $x > 0$，$F'(x) = \\frac{1}{1+x^2} - \\frac{1}{x^2} = \\frac{x^2 - (1+x^2)}{x^2(1+x^2)} = -\\frac{1}{x^2(1+x^2)} < 0$，故 $F(x)$ 在 $(0, +\\infty)$ 上严格单调递减。",
+        "步骤 3（结合 $+\\infty$ 极限证不等式）：计算右端极限 $\\lim_{t\\to +\\infty} F(t) = \\lim_{t\\to +\\infty}\\left(\\arctan t + \\frac{1}{t}\\right) = \\frac{\\pi}{2} + 0 = \\frac{\\pi}{2}$。对任意给定的 $x > 0$，因 $F(t)$ 严格递减，对一切 $t > x + 1$ 均有 $F(x) > F(x+1) > F(t)$，令 $t \\to +\\infty$ 即得 $F(x) > F(x+1) \\ge \\frac{\\pi}{2}$，故 $\\arctan x + \\frac{1}{x} > \\frac{\\pi}{2}$。（另解：由 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$ 及 $u > 0$ 时 $\\arctan u < u$，取 $u = \\frac{1}{x}$ 一行即证！）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "设 $F(x)=\\arctan x+\\frac{1}{x}$，证 $F'(x)=-\\frac{1}{x^2(1+x^2)}<0$ 严格递减且 $\\lim_{x\\to+\\infty}F(x)=\\frac{\\pi}{2}$。",
+        "oneLineReason": "$F'(x) = -\\frac{1}{x^2(1+x^2)} < 0$ 严格递减，且 $+\\infty$ 处极限为 $\\frac{\\pi}{2}$，故任一有限正数处严格大于 $\\frac{\\pi}{2}$。",
+        "triggers": [
+          "看到 $\\arctan x$ 与 $\\frac{\\pi}{2}$ 同时出现的不等式证明"
+        ],
+        "template": "1. 构造 $F(x) = \\text{LHS}$ 并求导合并通分；\n2. 判出 $F'(x) < 0$（严格递减）；\n3. 算 $\\lim_{x\\to+\\infty} F(x) = \\frac{\\pi}{2}$，由严格递减得 $F(x) > \\frac{\\pi}{2}$。",
+        "steps": [
+          "设 $F(x) = \\arctan x + \\frac{1}{x}\\ (x > 0)$",
+          "算导数 $F'(x) = \\frac{1}{1+x^2} - \\frac{1}{x^2} = -\\frac{1}{x^2(1+x^2)} < 0$，得严格递减",
+          "由 $\\lim_{x\\to+\\infty} F(x) = \\frac{\\pi}{2}$ 及严格递减性得 $F(x) > \\frac{\\pi}{2}$"
+        ],
+        "watchout": "严格不等号「$>$」的严密性：若只对 $F(x) > F(t)$ 两边取极限会得到「$\\ge$」，插入中间点 $F(x) > F(x+1) \\ge \\lim_{t\\to+\\infty} F(t) = \\frac{\\pi}{2}$ 即可严谨保住严格大于号！"
+      },
+      "videoQuery": "高数上 arctanx不等式证明 单调性极限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch03-big-06",
+      "courseId": "math1",
+      "chapter": "第3章 微分中值定理与导数应用",
+      "knowledgePoint": "导数在实际几何最值问题中的应用",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "要制作一个长方体的带盖箱子，其容积为 $72\\ \\mathrm{cm}^3$，底面相邻两边长成 $1:2$ 的关系。问箱子各边的长各为多少时，才能使其表面积最小？并求出最小表面积。",
+      "correctAnswer": "箱子底面两边长分别为 $3\\ \\mathrm{cm}$ 和 $6\\ \\mathrm{cm}$，高为 $4\\ \\mathrm{cm}$ 时表面积最小，最小表面积为 $108\\ \\mathrm{cm}^2$。",
+      "analysis": "由底边 $1:2$ 设底面宽为 $x$、长为 $2x$，利用体积约束 $2x^2 z = 72$ 消去高 $z = \\frac{36}{x^2}$，将总表面积化为一元函数 $S(x) = 4x^2 + \\frac{216}{x}\\ (x > 0)$，求唯一驻点并由二阶导数大于 $0$（或唯一极小值）确认全局最小。",
+      "formulaGuide": {
+        "why": "带盖长方体有上下两底和四个侧面，消元后目标函数在开区间 $(0, +\\infty)$ 上仅有一个驻点，极小值即为全局最小值。",
+        "formula": "$V = x\\cdot(2x)\\cdot z = 72 \\implies z = \\frac{36}{x^2},\\quad S(x) = 2(2x^2 + 2xz + xz) = 4x^2 + \\frac{216}{x}$",
+        "variables": [
+          {
+            "symbol": "$x, y, z$",
+            "value": "底宽 $x$，底长 $y=2x$，高 $z=\\frac{36}{x^2}$",
+            "source": "given",
+            "meaning": "体积约束消元，全部表示为单变量 $x > 0$"
+          },
+          {
+            "symbol": "唯一驻点",
+            "value": "$x = 3$",
+            "source": "derived",
+            "meaning": "由 $S'(x) = 8x - \\frac{216}{x^2} = 0$ 解得 $x^3 = 27$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（建立目标函数）：设箱子底面较短边长为 $x\\ \\mathrm{cm}\\ (x > 0)$，则较长边长为 $y = 2x\\ \\mathrm{cm}$，设高为 $z\\ \\mathrm{cm}$。由容积 $V = xyz = 2x^2 z = 72$，解得 $z = \\frac{36}{x^2}$。",
+        "步骤 2（写出带盖表面积）：总表面积 $S(x) = 2(xy + yz + zx) = 2\\left(2x^2 + 3x\\cdot\\frac{36}{x^2}\\right) = 4x^2 + \\frac{216}{x}\\ (x > 0)$。",
+        "步骤 3（求导找唯一驻点并验证极小）：$S'(x) = 8x - \\frac{216}{x^2} = \\frac{8(x^3 - 27)}{x^2}$。令 $S'(x) = 0$，得在 $(0, +\\infty)$ 内的唯一驻点 $x = 3$。再算二阶导数 $S''(x) = 8 + \\frac{432}{x^3}$，在 $x = 3$ 处 $S''(3) = 24 > 0$（或直接观察 $x<3$ 时 $S'<0$、$x>3$ 时 $S'>0$），故 $x = 3$ 为全局最小值点。",
+        "步骤 4（写出各边长与最小表面积）：当 $x = 3$ 时，$y = 6$，$z = \\frac{36}{9} = 4$，最小表面积 $S_{\\min} = 4(9) + \\frac{216}{3} = 36 + 72 = 108\\ \\mathrm{cm}^2$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "长 $6\\ \\mathrm{cm}$、宽 $3\\ \\mathrm{cm}$、高 $4\\ \\mathrm{cm}$；最小表面积 $108\\ \\mathrm{cm}^2$",
+        "oneLineReason": "消元得 $S(x) = 4x^2 + \\frac{216}{x}$，求导得唯一驻点 $x = 3$（$S''(3)>0$），从而各边为 $3, 6, 4\\ \\mathrm{cm}$。",
+        "triggers": [
+          "看到「容积给定，求带盖/无盖长方体最小表面积」"
+        ],
+        "template": "1. 设独立变量 $x > 0$，用体积约束消去高 $z$；\n2. 审清「带盖（$2xy$）」还是「无盖（$xy$）」，写出 $S(x)$；\n3. 求导找唯一驻点，验证 $S'' > 0$ 或唯一极值，回代全部尺寸与单位。",
+        "steps": [
+          "设宽 $x$、长 $2x$，由 $2x^2z=72$ 得 $z=\\frac{36}{x^2}$",
+          "带盖表面积 $S(x) = 4x^2 + \\frac{216}{x}$，令 $S'(x) = 8x - \\frac{216}{x^2} = 0$ 得 $x = 3$",
+          "由 $S''(3) = 24 > 0$ 确认为最小值点，得各边 $3, 6, 4\\ \\mathrm{cm}$，$S_{\\min} = 108\\ \\mathrm{cm}^2$"
+        ],
+        "watchout": "务必看清题目是「带盖」还是「无盖」！本题是带盖，上下底总面积为 $2\\cdot(2x^2) = 4x^2$，若误按无盖写成 $2x^2$ 会满盘皆输。"
+      },
+      "videoQuery": "高数上 导数应用 最值应用题 长方体表面积 往年真题"
+    },
+    {
+      "id": "math1-exam-ch04-mcq-01",
+      "courseId": "math1",
+      "chapter": "第4章 不定积分",
+      "knowledgePoint": "不定积分与求导运算的互逆关系",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设 $f(x)$ 具有连续的导数，则下列各式中正确的是（ ）。",
+      "options": [
+        "A. $\\int f'(x)\\,\\mathrm{d}x = f(x)$",
+        "B. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int f'(x)\\,\\mathrm{d}x = f(x) + C$",
+        "C. $\\int f'(3x)\\,\\mathrm{d}x = f(3x) + C$",
+        "D. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int f(3x)\\,\\mathrm{d}x = f(3x)$"
+      ],
+      "correctAnswer": "D. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int f(3x)\\,\\mathrm{d}x = f(3x)$",
+      "analysis": "正确答案：D。逐项检查：① 先求导再积分必带任意常数 $C$，故 A 漏掉 $+C$ 错误；② 先积分再求导会把任意常数 $C$ 求导消掉，应等于被积函数本身 $f'(x)$ 而非 $f(x)+C$，故 B 错误；③ C 中 $\\int f'(3x)\\,\\mathrm{d}x = \\frac{1}{3}\\int f'(3x)\\,\\mathrm{d}(3x) = \\frac{1}{3}f(3x) + C$，少了系数 $\\frac{1}{3}$，错误；④ D 中将 $g(x) = f(3x)$ 视为整体被积函数，由不定积分定义直接有 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int g(x)\\,\\mathrm{d}x = g(x) = f(3x)$，完全正确！",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "先积分再求导直接还原被积函数本身，无需乘链式系数也不带常数 $C$，故 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int f(3x)\\,\\mathrm{d}x = f(3x)$。",
+        "quickTrick": "口诀「后积带 $C$，后导吃 $C$ 且原样吐出被积式」！D 是先积后导，直接把被积函数 $f(3x)$ 原样吐出！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "最后一步是求不定积分，漏写了任意常数 $+ C$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "最后一步是求导，结果应为被积函数 $f'(x)$（且无 $+C$）。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "凑微分 $\\mathrm{d}x = \\frac{1}{3}\\mathrm{d}(3x)$，正确结果应为 $\\frac{1}{3}f(3x) + C$。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "由不定积分定义 $\\left(\\int g(x)\\,\\mathrm{d}x\\right)' = g(x)$，令 $g(x)=f(3x)$ 直接成立。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 不定积分与导数互逆 概念辨析 往年真题"
+    },
+    {
+      "id": "math1-exam-ch04-mcq-02",
+      "courseId": "math1",
+      "chapter": "第4章 不定积分",
+      "knowledgePoint": "原函数概念与第一类换元（凑微分）",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "若 $\\int f(x)\\,\\mathrm{d}x = F(x) + C$，则 $\\int e^{-x} f(e^{-x})\\,\\mathrm{d}x =$（ ）。",
+      "options": [
+        "A. $F(e^x) + C$",
+        "B. $-F(e^{-x}) + C$",
+        "C. $F(e^{-x}) + C$",
+        "D. $F(e^{-x}) + e^{-x} + C$"
+      ],
+      "correctAnswer": "B. $-F(e^{-x}) + C$",
+      "analysis": "正确答案：B。注意到 $\\mathrm{d}(e^{-x}) = -e^{-x}\\,\\mathrm{d}x$，即 $e^{-x}\\,\\mathrm{d}x = -\\mathrm{d}(e^{-x})$。因此 $\\int e^{-x} f(e^{-x})\\,\\mathrm{d}x = -\\int f(e^{-x})\\,\\mathrm{d}(e^{-x}) = -F(e^{-x}) + C$。反向求导验证：$(-F(e^{-x}))' = -F'(e^{-x})\\cdot(-e^{-x}) = e^{-x}f(e^{-x})$，完全吻合。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "$e^{-x}\\,\\mathrm{d}x = -\\mathrm{d}(e^{-x})$，直接凑微分得 $-\\int f(e^{-x})\\,\\mathrm{d}(e^{-x}) = -F(e^{-x}) + C$。",
+        "quickTrick": "不定积分选择题最强验算：把选项直接求导！$(-F(e^{-x}))' = e^{-x}f(e^{-x})$，负负得正 2 秒锁定 B！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "自变量应为 $e^{-x}$ 而非 $e^x$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "求导得 $-f(e^{-x})\\cdot(-e^{-x}) = e^{-x}f(e^{-x})$，精确匹配被积函数。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "漏掉了 $\\mathrm{d}(e^{-x}) = -e^{-x}\\,\\mathrm{d}x$ 带来的负号。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "多出了无关项 $e^{-x}$。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 抽象原函数 凑微分 往年真题"
+    },
+    {
+      "id": "math1-exam-ch04-fill-01",
+      "courseId": "math1",
+      "chapter": "第4章 不定积分",
+      "knowledgePoint": "三角函数凑微分不定积分",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "计算不定积分 $\\displaystyle \\int \\frac{\\tan x}{\\sqrt{\\cos x}}\\,\\mathrm{d}x =$ ____。",
+      "correctAnswer": "$\\frac{2}{\\sqrt{\\cos x}} + C$",
+      "analysis": "将 $\\tan x$ 化为 $\\frac{\\sin x}{\\cos x}$，得原式 $= \\int \\frac{\\sin x}{(\\cos x)^{3/2}}\\,\\mathrm{d}x = -\\int (\\cos x)^{-3/2}\\,\\mathrm{d}(\\cos x) = -\\frac{(\\cos x)^{-1/2}}{-1/2} + C = \\frac{2}{\\sqrt{\\cos x}} + C$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{2}{\\sqrt{\\cos x}} + C$",
+        "oneLineReason": "$\\frac{\\tan x}{\\sqrt{\\cos x}} = \\frac{\\sin x}{(\\cos x)^{3/2}}$，令 $u=\\cos x$ 凑微分得 $-\\int u^{-3/2}\\,\\mathrm{d}u = 2u^{-1/2}+C$。",
+        "quickTrick": "遇 $\\tan x$ 配 $\\cos x$，拆成 $\\frac{\\sin x}{\\cos x}$ 把 $\\sin x\\,\\mathrm{d}x$ 凑成 $-\\mathrm{d}(\\cos x)$，一步幂函数积分！别忘 $+C$！"
+      },
+      "videoQuery": "高数上 三角函数凑微分 不定积分 往年真题"
+    },
+    {
+      "id": "math1-exam-ch04-big-01",
+      "courseId": "math1",
+      "chapter": "第4章 不定积分",
+      "knowledgePoint": "乘除因子巧凑整体微分与部分分式拆解",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "计算不定积分：$\\displaystyle \\int \\frac{x + 1}{x(1 + xe^x)}\\,\\mathrm{d}x$。",
+      "correctAnswer": "$\\ln\\left|\\dfrac{xe^x}{1 + xe^x}\\right| + C$（等价于 $x + \\ln\\left|\\dfrac{x}{1 + xe^x}\\right| + C$）。",
+      "analysis": "观察到 $(xe^x)' = (x+1)e^x$，因此分子分母同乘 $e^x$ 即可令整体 $u = xe^x$ 凑出完美微分 $\\mathrm{d}(xe^x) = (x+1)e^x\\,\\mathrm{d}x$，瞬间化为最简单的裂项积分 $\\int \\frac{\\mathrm{d}u}{u(1+u)}$！",
+      "formulaGuide": {
+        "why": "分母含有 $xe^x$ 而分子恰为 $x + 1$，只差一个因子 $e^x$ 就能配成 $(xe^x)' = (x+1)e^x$；上下同乘 $e^x$ 是高数期末最经典的「隐蔽凑微分」技巧。",
+        "formula": "$\\mathrm{d}(xe^x) = (x+1)e^x\\,\\mathrm{d}x,\\quad \\frac{1}{u(1+u)} = \\frac{1}{u} - \\frac{1}{1+u}$",
+        "variables": [
+          {
+            "symbol": "整体换元 $u$",
+            "value": "$u = xe^x$",
+            "source": "derived",
+            "meaning": "上下同乘 $e^x$ 后，被积式完全化为关于 $u$ 的有理分式"
+          },
+          {
+            "symbol": "等价化简",
+            "value": "$\\ln|xe^x| = x + \\ln|x|$",
+            "source": "derived",
+            "meaning": "两种结果写法完全等价，期末均给满分"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（分子分母同乘 $e^x$）：$\\int \\frac{x+1}{x(1+xe^x)}\\,\\mathrm{d}x = \\int \\frac{(x+1)e^x}{xe^x(1+xe^x)}\\,\\mathrm{d}x$。",
+        "步骤 2（整体凑微分）：注意到 $(xe^x)' = (x+1)e^x$，令 $u = xe^x$，则 $\\mathrm{d}u = (x+1)e^x\\,\\mathrm{d}x$，原积分化为 $\\int \\frac{\\mathrm{d}u}{u(1+u)}$。",
+        "步骤 3（裂项积分并回代）：$\\int \\left(\\frac{1}{u} - \\frac{1}{1+u}\\right)\\mathrm{d}u = \\ln|u| - \\ln|1+u| + C = \\ln\\left|\\frac{xe^x}{1+xe^x}\\right| + C = x + \\ln\\left|\\frac{x}{1+xe^x}\\right| + C$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\ln\\left|\\frac{xe^x}{1+xe^x}\\right| + C$",
+        "oneLineReason": "上下同乘 $e^x$，利用 $\\mathrm{d}(xe^x) = (x+1)e^x\\,\\mathrm{d}x$ 化为 $\\int\\frac{\\mathrm{d}u}{u(1+u)} = \\ln\\left|\\frac{u}{1+u}\\right|+C$。",
+        "triggers": [
+          "看到分母含 $1 + xe^x$ 且分子出现 $x + 1$"
+        ],
+        "template": "1. 分子分母同乘 $e^x$；\n2. 识别 $(xe^x)' = (x+1)e^x$，令 $u = xe^x$ 凑微分；\n3. 用 $\\frac{1}{u(1+u)} = \\frac{1}{u} - \\frac{1}{1+u}$ 积分并回代。",
+        "steps": [
+          "分子分母同乘 $e^x$ 得 $\\int \\frac{(x+1)e^x}{xe^x(1+xe^x)}\\,\\mathrm{d}x$",
+          "令 $u = xe^x$ 凑微分得 $\\int \\frac{\\mathrm{d}u}{u(1+u)}$",
+          "裂项积分回代得 $\\ln\\left|\\frac{xe^x}{1+xe^x}\\right| + C$（即 $x + \\ln\\left|\\frac{x}{1+xe^x}\\right| + C$）"
+        ],
+        "watchout": "另解直接拆分 $\\frac{x+1}{x(1+xe^x)} = \\frac{1}{x} + \\frac{1-e^x}{1+xe^x}$ 也能做，但容易漏项；上下同乘 $e^x$ 凑 $\\mathrm{d}(xe^x)$ 是最优雅稳妥的 3 步解法！"
+      },
+      "videoQuery": "高数上 不定积分 同乘ex 凑微分 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch04-big-02",
+      "courseId": "math1",
+      "chapter": "第4章 不定积分",
+      "knowledgePoint": "对数与三角函数乘积的分部积分",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "计算不定积分：$\\displaystyle \\int \\frac{\\ln(\\cos x)}{\\cos^2 x}\\,\\mathrm{d}x$。",
+      "correctAnswer": "$\\tan x \\ln(\\cos x) + \\tan x - x + C$。",
+      "analysis": "识别 $\\frac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\sec^2 x\\,\\mathrm{d}x = \\mathrm{d}(\\tan x)$，按「反对幂指三」将 $\\ln(\\cos x)$ 保留为 $u$、$\\tan x$ 作为 $v$ 执行分部积分，消去对数后余项化为经典积分 $\\int \\tan^2 x\\,\\mathrm{d}x = \\tan x - x + C$。",
+      "formulaGuide": {
+        "why": "见到 $\\frac{1}{\\cos^2 x} = \\sec^2 x$ 应立刻凑成 $\\mathrm{d}(\\tan x)$，同时对 $\\ln(\\cos x)$ 求导恰好得到 $-\\tan x$，与 $\\tan x$ 相乘得到易于处理的 $\\tan^2 x$。",
+        "formula": "$\\int \\ln(\\cos x)\\,\\mathrm{d}(\\tan x) = \\tan x\\ln(\\cos x) + \\int \\tan^2 x\\,\\mathrm{d}x,\\quad \\tan^2 x = \\sec^2 x - 1$",
+        "variables": [
+          {
+            "symbol": "$u, v$ 选取",
+            "value": "$u = \\ln(\\cos x),\\ v = \\tan x$",
+            "source": "derived",
+            "meaning": "满足「对数在前，三角凑微分在后」原则"
+          },
+          {
+            "symbol": "$\\mathrm{d}u$",
+            "value": "$-\\tan x\\,\\mathrm{d}x$",
+            "source": "derived",
+            "meaning": "$(\\ln\\cos x)' = \\frac{-\\sin x}{\\cos x} = -\\tan x$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（凑出 $\\mathrm{d}(\\tan x)$ 并分部积分）：$\\int \\frac{\\ln(\\cos x)}{\\cos^2 x}\\,\\mathrm{d}x = \\int \\ln(\\cos x)\\,\\mathrm{d}(\\tan x) = \\tan x\\ln(\\cos x) - \\int \\tan x \\cdot \\frac{-\\sin x}{\\cos x}\\,\\mathrm{d}x$。",
+        "步骤 2（化简余项积分）：$-\\int \\tan x \\cdot (-\\tan x)\\,\\mathrm{d}x = \\int \\tan^2 x\\,\\mathrm{d}x = \\int (\\sec^2 x - 1)\\,\\mathrm{d}x = \\tan x - x + C$。",
+        "步骤 3（合并结果）：原积分 $= \\tan x\\ln(\\cos x) + \\tan x - x + C$。（求导验算：$\\sec^2 x\\ln\\cos x + \\tan x(-\\tan x) + \\sec^2 x - 1 = \\sec^2 x\\ln\\cos x$，精确无误！）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\tan x\\ln(\\cos x) + \\tan x - x + C$",
+        "oneLineReason": "先凑 $\\frac{\\mathrm{d}x}{\\cos^2 x} = \\mathrm{d}(\\tan x)$ 分部积分得 $\\tan x\\ln(\\cos x) + \\int\\tan^2 x\\,\\mathrm{d}x$，再用 $\\tan^2 x = \\sec^2 x - 1$ 积分。",
+        "triggers": [
+          "看到 $\\ln(\\cos x)$ 与 $\\sec^2 x$（或 $\\frac{1}{\\cos^2 x}$）相乘的不定积分"
+        ],
+        "template": "1. 把 $\\frac{1}{\\cos^2 x}\\,\\mathrm{d}x$ 凑成 $\\mathrm{d}(\\tan x)$；\n2. 执行分部积分，注意 $(\\ln\\cos x)' = -\\tan x$ 负负得正；\n3. 用 $\\tan^2 x = \\sec^2 x - 1$ 算出 $\\tan x - x + C$。",
+        "steps": [
+          "凑微分：原式 $= \\int \\ln(\\cos x)\\,\\mathrm{d}(\\tan x)$",
+          "分部积分得 $\\tan x\\ln(\\cos x) + \\int \\tan^2 x\\,\\mathrm{d}x$",
+          "代入 $\\int\\tan^2 x\\,\\mathrm{d}x = \\tan x - x + C$ 得最终答案"
+        ],
+        "watchout": "注意分部积分公式本身带一个负号，$(\\ln\\cos x)' = -\\tan x$ 又带一个负号，负负得正变为 $+\\int\\tan^2 x\\,\\mathrm{d}x$，切勿算反符号！"
+      },
+      "videoQuery": "高数上 分部积分 lncosx除以cos2x 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-mcq-01",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "定积分换元法与积分限同步变换",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设 $f(x)$ 连续，则定积分 $\\displaystyle \\int_{0}^{a} x^3 f(x^2)\\,\\mathrm{d}x =$（ ）。",
+      "options": [
+        "A. $\\frac{1}{2}\\int_{0}^{a^2} x f(x)\\,\\mathrm{d}x$",
+        "B. $\\int_{0}^{a} x^2 f(x^2)\\,\\mathrm{d}x^2$",
+        "C. $\\frac{1}{2}\\int_{0}^{a} x f(x)\\,\\mathrm{d}x$",
+        "D. $\\frac{1}{2}\\int_{0}^{a^2} x^2 f(x^2)\\,\\mathrm{d}x^2$"
+      ],
+      "correctAnswer": "A. $\\frac{1}{2}\\int_{0}^{a^2} x f(x)\\,\\mathrm{d}x$",
+      "analysis": "正确答案：A。令 $t = x^2$，则 $\\mathrm{d}t = 2x\\,\\mathrm{d}x$（即 $x^3\\,\\mathrm{d}x = \\frac{1}{2}t\\,\\mathrm{d}t$），同时换元必换限：当 $x = 0$ 时 $t = 0$，当 $x = a$ 时 $t = a^2$。因此原式 $= \\frac{1}{2}\\int_{0}^{a^2} t f(t)\\,\\mathrm{d}t$。因定积分结果与积分变量字母无关，将 $t$ 改写为 $x$ 即得 $\\frac{1}{2}\\int_{0}^{a^2} x f(x)\\,\\mathrm{d}x$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "A",
+        "oneLineReason": "令 $t = x^2$，$x^3\\,\\mathrm{d}x = \\frac{1}{2}t\\,\\mathrm{d}t$，上限同步换为 $a^2$，改写哑变量得 $\\frac{1}{2}\\int_0^{a^2} x f(x)\\,\\mathrm{d}x$。",
+        "quickTrick": "定积分「换元必换限」：上限必须变成 $a^2$，且 $\\mathrm{d}(x^2) = 2x\\,\\mathrm{d}x$ 带来系数 $\\frac{1}{2}$，直接锁定 A！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": true,
+            "reason": "换元、系数 $\\frac{1}{2}$、积分上限 $a^2$ 全部正确。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "少了系数 $\\frac{1}{2}$。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "换元后忘记把积分上限从 $a$ 改为 $a^2$。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "未换元却把上限改成 $a^2$，属于混用变量错误。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 定积分换元法 换元必换限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-mcq-02",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "积分中值定理与指数衰减型定积分极限",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $k \\in \\mathbb{N}$，则极限 $\\displaystyle \\lim_{n \\to \\infty} \\int_{n}^{n+1} x^k e^{-x}\\,\\mathrm{d}x$ 等于（ ）。",
+      "options": [
+        "A. $0$",
+        "B. $1$",
+        "C. $k!$",
+        "D. 不存在"
+      ],
+      "correctAnswer": "A. $0$",
+      "analysis": "正确答案：A。由定积分中值定理，存在 $\\xi_n \\in [n, n+1]$，使得 $\\int_n^{n+1} x^k e^{-x}\\,\\mathrm{d}x = \\xi_n^k e^{-\\xi_n} \\cdot [(n+1) - n] = \\xi_n^k e^{-\\xi_n}$。当 $n \\to \\infty$ 时，$\\xi_n \\ge n \\to +\\infty$，而指数函数增长远快于任意幂函数，故 $\\lim_{n\\to\\infty}\\xi_n^k e^{-\\xi_n} = \\lim_{t\\to+\\infty}\\frac{t^k}{e^t} = 0$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "A",
+        "oneLineReason": "由积分中值定理原积分 $= \\xi_n^k e^{-\\xi_n}\\ (\\xi_n \\in [n, n+1])$，当 $n\\to\\infty$ 时 $\\frac{\\xi_n^k}{e^{\\xi_n}} \\to 0$。",
+        "quickTrick": "单位长度区间 $[n, n+1]$ 上的定积分极限，首选积分中值定理直接化成 $\\lim_{t\\to+\\infty} f(t)$，1 秒出 $0$！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": true,
+            "reason": "由积分中值定理得 $\\xi_n^k e^{-\\xi_n} \\to 0$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "积分区间滑向 $+\\infty$，被积函数趋于 $0$ 而非 $1$。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "$\\int_0^{+\\infty} x^k e^{-x}\\,\\mathrm{d}x = k!$ 是从 $0$ 到 $+\\infty$ 的全积分，本题只是尾部 $[n, n+1]$，必趋于 $0$。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "极限存在且等于 $0$。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 积分中值定理 定积分极限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-mcq-03",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "变限积分函数的奇偶性判定",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $f(x)$ 为任意连续函数（不假定奇偶性），则下列函数中必为偶函数的是（ ）。",
+      "options": [
+        "A. $\\int_{0}^{x} f(t^2)\\,\\mathrm{d}t$",
+        "B. $\\int_{0}^{x} f^2(t)\\,\\mathrm{d}t$",
+        "C. $\\int_{0}^{x} t\\bigl[f(-t) - f(t)\\bigr]\\,\\mathrm{d}t$",
+        "D. $\\int_{0}^{x} t\\bigl[f(-t) + f(t)\\bigr]\\,\\mathrm{d}t$"
+      ],
+      "correctAnswer": "D. $\\int_{0}^{x} t\\bigl[f(-t) + f(t)\\bigr]\\,\\mathrm{d}t$",
+      "analysis": "正确答案：D。利用核心结论：「下限为 $0$ 的变限积分 $\\int_0^x g(t)\\,\\mathrm{d}t$ 为偶函数 $\\iff$ 被积函数 $g(t)$ 为奇函数」。逐项检验被积函数的奇偶性：A 中 $f(t^2)$ 是偶函数，积分后为奇函数；B 中 $f^2(t)$ 一般非奇非偶；C 中 $f(-t) - f(t)$ 为奇函数，乘以奇函数 $t$ 得偶函数，积分后为奇函数；D 中 $f(-t) + f(t)$ 为偶函数，乘以奇函数 $t$ 得**奇函数**，故其从 $0$ 到 $x$ 的变限积分必为**偶函数**。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "D",
+        "oneLineReason": "要使 $\\int_0^x g(t)\\,\\mathrm{d}t$ 为偶函数，需被积函数 $g(t)$ 为奇函数；D 中 $t\\cdot(\\text{偶函数}) = \\text{奇函数}$。",
+        "quickTrick": "记住「偶变奇、奇变偶（下限为 $0$）」：$f(-t)+f(t)$ 偶，$\\times t$ 变奇，从 $0$ 积分变偶，秒选 D！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "被积函数 $f(t^2)$ 为偶函数，从 $0$ 积分后得到奇函数。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "对一般 $f(t)$（如 $e^t$），$f^2(t)$ 非奇非偶，积分也非偶函数。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "$t[f(-t)-f(t)]$ 为奇乘奇 $=$ 偶函数，从 $0$ 积分后为奇函数。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "$t[f(-t)+f(t)]$ 为奇乘偶 $=$ 奇函数，从 $0$ 积分后必为偶函数。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 变限积分 奇偶性判定 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch05-fill-01",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "无穷区间反常积分与配方凑微分",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "计算反常积分 $\\displaystyle \\int_{0}^{+\\infty} \\frac{1}{x^2 + 4x + 8}\\,\\mathrm{d}x =$ ____。",
+      "correctAnswer": "$\\frac{\\pi}{8}$",
+      "analysis": "先对分母配方：$x^2 + 4x + 8 = (x + 2)^2 + 2^2$。利用标准公式 $\\int \\frac{\\mathrm{d}u}{u^2 + a^2} = \\frac{1}{a}\\arctan\\frac{u}{a} + C$，得 $\\int_0^{+\\infty} \\frac{\\mathrm{d}(x+2)}{(x+2)^2 + 2^2} = \\left.\\frac{1}{2}\\arctan\\frac{x+2}{2}\\right|_0^{+\\infty} = \\frac{1}{2}\\left(\\frac{\\pi}{2} - \\arctan 1\\right) = \\frac{1}{2}\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right) = \\frac{\\pi}{8}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{\\pi}{8}$",
+        "oneLineReason": "配方得 $(x+2)^2+4$，原函数为 $\\frac{1}{2}\\arctan\\frac{x+2}{2}$，代入上下限得 $\\frac{1}{2}(\\frac{\\pi}{2}-\\frac{\\pi}{4})=\\frac{\\pi}{8}$。",
+        "quickTrick": "二次无实根分母立刻配方 $(x+2)^2+2^2$！特别注意下限 $x=0$ 代入后是 $\\arctan 1 = \\frac{\\pi}{4}$ 而不是 $0$！"
+      },
+      "videoQuery": "高数上 无穷限反常积分 配方 arctan 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-fill-02",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "定积分常数的积分方程求解",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设函数 $f(x)$ 满足 $f(x) = \\dfrac{1}{1 + x^2} + \\sqrt{1 - x^2}\\displaystyle\\int_{0}^{1} f(x)\\,\\mathrm{d}x$，则 $f(x) =$ ____。",
+      "correctAnswer": "$\\frac{1}{1 + x^2} + \\frac{\\pi}{4 - \\pi}\\sqrt{1 - x^2}$",
+      "analysis": "记定积分常数 $C = \\int_0^1 f(x)\\,\\mathrm{d}x$，则 $f(x) = \\frac{1}{1+x^2} + C\\sqrt{1-x^2}$。等式两边同时在 $[0, 1]$ 上积分：$C = \\int_0^1 \\frac{1}{1+x^2}\\,\\mathrm{d}x + C\\int_0^1 \\sqrt{1-x^2}\\,\\mathrm{d}x$。由 $\\int_0^1\\frac{\\mathrm{d}x}{1+x^2} = \\frac{\\pi}{4}$ 及四分之一单位圆面积 $\\int_0^1\\sqrt{1-x^2}\\,\\mathrm{d}x = \\frac{\\pi}{4}$，得 $C = \\frac{\\pi}{4} + \\frac{\\pi}{4}C \\implies C = \\frac{\\pi}{4 - \\pi}$。回代即得 $f(x) = \\frac{1}{1+x^2} + \\frac{\\pi}{4 - \\pi}\\sqrt{1-x^2}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{1}{1+x^2} + \\frac{\\pi}{4-\\pi}\\sqrt{1-x^2}$",
+        "oneLineReason": "设 $C=\\int_0^1 f(x)\\,\\mathrm{d}x$，两边在 $[0,1]$ 积分得 $C=\\frac{\\pi}{4}+\\frac{\\pi}{4}C \\Rightarrow C=\\frac{\\pi}{4-\\pi}$。",
+        "quickTrick": "定积分是常数！设它为 $C$，两边同取 $\\int_0^1$，利用几何意义 $\\int_0^1\\sqrt{1-x^2}\\,\\mathrm{d}x=\\frac{\\pi}{4}$ 秒解 $C$！"
+      },
+      "videoQuery": "高数上 定积分是常数 积分方程 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch05-fill-03",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "定积分不等式放缩与夹逼准则",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "计算极限 $\\displaystyle \\lim_{n \\to \\infty} \\int_{0}^{1} \\frac{x^n}{1 + x}\\,\\mathrm{d}x =$ ____。",
+      "correctAnswer": "$0$",
+      "analysis": "当 $x \\in [0, 1]$ 时，$1 \\le 1 + x \\le 2$ 且 $x^n \\ge 0$，因此 $0 \\le \\frac{x^n}{1 + x} \\le x^n$。在 $[0, 1]$ 上积分得 $0 \\le \\int_0^1 \\frac{x^n}{1+x}\\,\\mathrm{d}x \\le \\int_0^1 x^n\\,\\mathrm{d}x = \\frac{1}{n+1}$。因 $\\lim_{n\\to\\infty}\\frac{1}{n+1} = 0$，由夹逼准则得原极限 $= 0$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$0$",
+        "oneLineReason": "在 $[0,1]$ 上 $0 \\le \\frac{x^n}{1+x} \\le x^n$，积分得 $0 \\le I_n \\le \\frac{1}{n+1} \\to 0$，由夹逼准则得 $0$。",
+        "quickTrick": "在 $[0, 1]$ 上放缩分母 $1+x \\ge 1$，立刻变成 $\\int_0^1 x^n\\,\\mathrm{d}x = \\frac{1}{n+1} \\to 0$，1 秒出答案！"
+      },
+      "videoQuery": "高数上 定积分夹逼准则 放缩极限 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-fill-04",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "对称无穷区间反常积分反求参数",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "已知反常积分 $\\displaystyle \\int_{-\\infty}^{+\\infty} e^{k|x|}\\,\\mathrm{d}x = 1$，则常数 $k =$ ____。",
+      "correctAnswer": "$-2$",
+      "analysis": "首先为使无穷限反常积分收敛，当 $x \\to +\\infty$ 时需 $e^{kx} \\to 0$，故必有 $k < 0$。因被积函数 $e^{k|x|}$ 为偶函数，原积分 $= 2\\int_0^{+\\infty} e^{kx}\\,\\mathrm{d}x = 2\\left.\\frac{e^{kx}}{k}\\right|_0^{+\\infty} = 2\\left(0 - \\frac{1}{k}\\right) = -\\frac{2}{k}$。由 $-\\frac{2}{k} = 1$ 解得 $k = -2$（满足 $k < 0$）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$-2$",
+        "oneLineReason": "收敛要求 $k<0$，由偶函数对称性得 $2\\int_0^{+\\infty} e^{kx}\\,\\mathrm{d}x = -\\frac{2}{k} = 1 \\implies k = -2$。",
+        "quickTrick": "偶函数先化为 $2\\int_0^{+\\infty}$，牢记收敛必有 $k < 0$，算得 $-\\frac{2}{k} = 1 \\Rightarrow k = -2$，切莫算丢负号！"
+      },
+      "videoQuery": "高数上 反常积分求参数 偶函数对称 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-fill-05",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "变上限积分复合求导反求被积函数值",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $f(x)$ 为连续函数，且对任意实数 $x$ 有 $\\displaystyle \\int_{0}^{x^2} f(t)\\,\\mathrm{d}t = x^4 + 3x^2$，则 $f(2) =$ ____。",
+      "correctAnswer": "$7$",
+      "analysis": "等式两边同时对 $x$ 求导，左边由变上限积分链式求导法则得 $f(x^2)\\cdot 2x$，右边得 $4x^3 + 6x$。当 $x \\neq 0$ 时两边同除以 $2x$，得 $f(x^2) = 2x^2 + 3$。令 $x^2 = 2$（即取 $x = \\sqrt{2}$），立刻得 $f(2) = 2 \\times 2 + 3 = 7$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$7$",
+        "oneLineReason": "两边对 $x$ 求导得 $2x f(x^2) = 4x^3 + 6x \\Rightarrow f(x^2) = 2x^2 + 3$，令 $x^2 = 2$ 得 $f(2) = 7$。",
+        "quickTrick": "更快的换元视角：直接令 $u = x^2$，原式就是 $\\int_0^u f(t)\\,\\mathrm{d}t = u^2 + 3u$，对 $u$ 求导立刻 $f(u) = 2u + 3 \\Rightarrow f(2) = 7$！"
+      },
+      "videoQuery": "高数上 变上限积分求导 求被积函数值 往年真题"
+    },
+    {
+      "id": "math1-exam-ch05-big-01",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "换元法与连续两次分部积分计算抽象定积分",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "已知 $f(x)$ 二阶连续可导，且 $f(2) = \\dfrac{1}{2}$，$f'(2) = 0$ 及 $\\displaystyle \\int_{0}^{2} f(x)\\,\\mathrm{d}x = 1$，求定积分 $\\displaystyle \\int_{0}^{1} x^2 f''(2x)\\,\\mathrm{d}x$。",
+      "correctAnswer": "$0$。",
+      "analysis": "先作线性换元 $t = 2x$ 去掉被积函数内部的系数 $2$（同时上限变为 $2$，与已知条件完美对齐），再对 $\\int_0^2 t^2 f''(t)\\,\\mathrm{d}t$ 连续使用两次分部积分，将 $f''$ 降阶为 $f$ 后代入已知数值即可得 $0$。",
+      "formulaGuide": {
+        "why": "被积函数含 $f''(2x)$ 而已知条件全在 $x = 2$ 和 $[0, 2]$ 上，先令 $t = 2x$ 统一变量和区间，再连续两次分部积分把 $f''$ 降到 $f$。",
+        "formula": "$\\int_0^1 x^2 f''(2x)\\,\\mathrm{d}x = \\frac{1}{8}\\int_0^2 t^2 f''(t)\\,\\mathrm{d}t = \\frac{1}{8}\\left[t^2 f'(t) - 2t f(t)\\right]_0^2 + \\frac{1}{4}\\int_0^2 f(t)\\,\\mathrm{d}t$",
+        "variables": [
+          {
+            "symbol": "换元 $t = 2x$",
+            "value": "$x = \\frac{t}{2},\\ \\mathrm{d}x = \\frac{1}{2}\\mathrm{d}t,\\ t\\in[0,2]$",
+            "source": "derived",
+            "meaning": "系数变为 $\\frac{1}{4}\\cdot\\frac{1}{2} = \\frac{1}{8}$，上下限恰为 $0$ 到 $2$"
+          },
+          {
+            "symbol": "边界值",
+            "value": "$f(2)=\\frac{1}{2},\\ f'(2)=0,\\ \\int_0^2 f(t)\\,\\mathrm{d}t=1$",
+            "source": "given",
+            "meaning": "在 $t=0$ 处因含因子 $t^2$ 与 $t$，边界项全自动归零"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（换元统一区间）：令 $t = 2x$，则 $x = \\frac{t}{2}$， $\\mathrm{d}x = \\frac{1}{2}\\mathrm{d}t$；当 $x = 0$ 时 $t = 0$，当 $x = 1$ 时 $t = 2$。于是原式 $= \\int_0^2 \\left(\\frac{t}{2}\\right)^2 f''(t)\\cdot\\frac{1}{2}\\mathrm{d}t = \\frac{1}{8}\\int_0^2 t^2 f''(t)\\,\\mathrm{d}t$。",
+        "步骤 2（第一次分部积分）：$\\frac{1}{8}\\int_0^2 t^2\\,\\mathrm{d}f'(t) = \\frac{1}{8}\\left[t^2 f'(t)\\right]_0^2 - \\frac{1}{4}\\int_0^2 t f'(t)\\,\\mathrm{d}t$。代入 $f'(2) = 0$，第一项 $= \\frac{1}{8}(4 f'(2) - 0) = 0$。",
+        "步骤 3（第二次分部积分并代入已知）：原式 $= -\\frac{1}{4}\\int_0^2 t\\,\\mathrm{d}f(t) = -\\frac{1}{4}\\left(\\left[t f(t)\\right]_0^2 - \\int_0^2 f(t)\\,\\mathrm{d}t\\right) = -\\frac{1}{4}\\left(2 f(2) - 0 - \\int_0^2 f(t)\\,\\mathrm{d}t\\right) = -\\frac{1}{4}\\left(2\\cdot\\frac{1}{2} - 1\\right) = 0$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$0$",
+        "oneLineReason": "先令 $t=2x$ 化为 $\\frac{1}{8}\\int_0^2 t^2 f''(t)\\,\\mathrm{d}t$，连做两次分部积分得 $-\\frac{1}{4}(2f(2) - \\int_0^2 f) = 0$。",
+        "triggers": [
+          "看到抽象函数高阶导数定积分 $\\int x^m f''(kx)\\,\\mathrm{d}x$ 且给定端点值与原函数积分"
+        ],
+        "template": "1. 先换元 $t = kx$ 把内层系数清零并换限；\n2. 连续两次分部积分，每次务必把外层系数和负号括清楚；\n3. 代入边界值与积分值收尾。",
+        "steps": [
+          "令 $t = 2x$，化为 $\\frac{1}{8}\\int_0^2 t^2 f''(t)\\,\\mathrm{d}t$",
+          "第一次分部积分：$\\frac{1}{8}[t^2 f'(t)]_0^2 - \\frac{1}{4}\\int_0^2 t f'(t)\\,\\mathrm{d}t = -\\frac{1}{4}\\int_0^2 t f'(t)\\,\\mathrm{d}t$",
+          "第二次分部积分：$-\\frac{1}{4}([tf(t)]_0^2 - \\int_0^2 f(t)\\,\\mathrm{d}t) = -\\frac{1}{4}(1 - 1) = 0$"
+        ],
+        "watchout": "连做两次分部积分时负号极易错！一定要加外层大括号 $-\\frac{1}{4}\\left([tf(t)]_0^2 - \\int_0^2 f(t)\\,\\mathrm{d}t\\right)$，别把减号漏配给最后一项！"
+      },
+      "videoQuery": "高数上 抽象函数定积分 连续分部积分 往年真题 武忠祥"
+    },
+    {
+      "id": "math1-exam-ch05-big-02",
+      "courseId": "math1",
+      "chapter": "第5章 定积分",
+      "knowledgePoint": "无界瑕积分的三角代换与分部积分",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "计算反常积分：$\\displaystyle \\int_{0}^{1} \\frac{x^2 \\arcsin x}{\\sqrt{1 - x^2}}\\,\\mathrm{d}x$。",
+      "correctAnswer": "$\\dfrac{\\pi^2}{16} + \\dfrac{1}{4}$。",
+      "analysis": "先指出 $x = 1$ 为无界瑕点，再作三角代换 $t = \\arcsin x$（即 $x = \\sin t$），一举消去分母瑕点 $\\sqrt{1-x^2}$ 与反三角函数 $\\arcsin x$，化为常义定积分 $\\int_0^{\\pi/2} t\\sin^2 t\\,\\mathrm{d}t$，用降幂公式与分部积分精确算出 $\\frac{\\pi^2}{16} + \\frac{1}{4}$。",
+      "formulaGuide": {
+        "why": "见到 $\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ 立刻令 $t = \\arcsin x$，因为 $\\mathrm{d}t = \\frac{\\mathrm{d}x}{\\sqrt{1-x^2}}$ 不仅消掉根号还顺带化解了 $x = 1$ 处的瑕点！",
+        "formula": "$t = \\arcsin x \\implies \\int_0^1 \\frac{x^2\\arcsin x}{\\sqrt{1-x^2}}\\,\\mathrm{d}x = \\int_0^{\\frac{\\pi}{2}} t\\sin^2 t\\,\\mathrm{d}t = \\frac{1}{2}\\int_0^{\\frac{\\pi}{2}} t(1 - \\cos 2t)\\,\\mathrm{d}t$",
+        "variables": [
+          {
+            "symbol": "瑕点识别",
+            "value": "$x = 1$",
+            "source": "derived",
+            "meaning": "$\\lim_{x\\to 1^-}\\frac{x^2\\arcsin x}{\\sqrt{1-x^2}} = +\\infty$，故为瑕积分"
+          },
+          {
+            "symbol": "降幂公式",
+            "value": "$\\sin^2 t = \\frac{1 - \\cos 2t}{2}$",
+            "source": "constant",
+            "meaning": "将二次三角降为一次，便于对 $t\\cos 2t$ 做分部积分"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（识别瑕点并三角代换）：因 $\\lim_{x\\to 1^-}\\frac{x^2\\arcsin x}{\\sqrt{1-x^2}} = +\\infty$，故 $x = 1$ 为瑕点。令 $t = \\arcsin x$（即 $x = \\sin t,\\ t \\in [0, \\frac{\\pi}{2}]$），则 $\\mathrm{d}t = \\frac{\\mathrm{d}x}{\\sqrt{1-x^2}}$，当 $x=0$ 时 $t=0$，当 $x\\to 1^-$ 时 $t\\to \\frac{\\pi}{2}^-$，原积分化为 $\\int_0^{\\frac{\\pi}{2}} t\\sin^2 t\\,\\mathrm{d}t$（已化为常义定积分，收敛）。",
+        "步骤 2（降幂拆分）：利用 $\\sin^2 t = \\frac{1 - \\cos 2t}{2}$，得原式 $= \\frac{1}{2}\\int_0^{\\frac{\\pi}{2}} t\\,\\mathrm{d}t - \\frac{1}{2}\\int_0^{\\frac{\\pi}{2}} t\\cos 2t\\,\\mathrm{d}t$。",
+        "步骤 3（分部积分收尾）：第一项 $= \\frac{1}{2}\\left[\\frac{t^2}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{\\pi^2}{16}$；第二项用分部积分得 $-\\frac{1}{4}\\int_0^{\\frac{\\pi}{2}} t\\,\\mathrm{d}(\\sin 2t) = -\\frac{1}{4}\\left([t\\sin 2t]_0^{\\frac{\\pi}{2}} - \\int_0^{\\frac{\\pi}{2}}\\sin 2t\\,\\mathrm{d}t\\right) = \\frac{1}{4}\\left[-\\frac{1}{2}\\cos 2t\\right]_0^{\\frac{\\pi}{2}} = \\frac{1}{4}\\left(\\frac{1}{2} + \\frac{1}{2}\\right) = \\frac{1}{4}$。相加得 $\\frac{\\pi^2}{16} + \\frac{1}{4}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\frac{\\pi^2}{16} + \\frac{1}{4}$",
+        "oneLineReason": "令 $t = \\arcsin x$ 化为 $\\int_0^{\\pi/2} t\\sin^2 t\\,\\mathrm{d}t = \\frac{1}{2}\\int_0^{\\pi/2} t(1-\\cos 2t)\\,\\mathrm{d}t = \\frac{\\pi^2}{16} + \\frac{1}{4}$。",
+        "triggers": [
+          "看到 $\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ 型积分"
+        ],
+        "template": "1. 先点明 $x = 1$ 是瑕点；\n2. 令 $t = \\arcsin x$ 直接化为 $\\int_0^{\\pi/2} t\\sin^2 t\\,\\mathrm{d}t$；\n3. 降幂 $\\sin^2 t = \\frac{1-\\cos 2t}{2}$，拆成两项后对 $t\\cos 2t$ 做一次分部积分。",
+        "steps": [
+          "指出 $x=1$ 为瑕点，令 $t=\\arcsin x$ 得 $\\int_0^{\\pi/2} t\\sin^2 t\\,\\mathrm{d}t$",
+          "降幂为 $\\frac{1}{2}\\int_0^{\\pi/2} t\\,\\mathrm{d}t - \\frac{1}{2}\\int_0^{\\pi/2} t\\cos 2t\\,\\mathrm{d}t$",
+          "分别算得 $\\frac{\\pi^2}{16}$ 与 $+\\frac{1}{4}$，合并得 $\\frac{\\pi^2}{16} + \\frac{1}{4}$"
+        ],
+        "watchout": "计算 $-\\frac{1}{2}\\int_0^{\\pi/2} t\\cos 2t\\,\\mathrm{d}t$ 时注意正负号：$\\cos 2t$ 在 $[0,\\pi/4]$ 为正、$[\\pi/4,\\pi/2]$ 为负且 $t$ 越大权重越大，故 $\\int_0^{\\pi/2} t\\cos 2t\\,\\mathrm{d}t = -\\frac{1}{2} < 0$，前面带负号所以最终是 $+\\frac{1}{4}$！"
+      },
+      "videoQuery": "高数上 瑕积分 三角代换 分部积分 往年真题"
+    },
+    {
+      "id": "math1-exam-ch06-mcq-01",
+      "courseId": "math1",
+      "chapter": "第6章 定积分的应用",
+      "knowledgePoint": "绕 x 轴旋转体体积与偶函数点火公式",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "曲线 $y = \\cos x\\ \\left(-\\frac{\\pi}{2} \\le x \\le \\frac{\\pi}{2}\\right)$ 与 $x$ 轴所围成的图形，绕 $x$ 轴旋转一周所成的旋转体体积为（ ）。",
+      "options": [
+        "A. $\\frac{\\pi}{2}$",
+        "B. $\\pi$",
+        "C. $\\frac{1}{2}\\pi^2$",
+        "D. $\\pi^2$"
+      ],
+      "correctAnswer": "C. $\\frac{1}{2}\\pi^2$",
+      "analysis": "正确答案：C。由绕 $x$ 轴旋转体体积公式及偶函数对称性：$V_x = \\pi\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos^2 x\\,\\mathrm{d}x = 2\\pi\\int_{0}^{\\frac{\\pi}{2}} \\cos^2 x\\,\\mathrm{d}x$。由点火公式 $\\int_0^{\\frac{\\pi}{2}} \\cos^2 x\\,\\mathrm{d}x = \\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{4}$，故 $V_x = 2\\pi \\cdot \\frac{\\pi}{4} = \\frac{1}{2}\\pi^2$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "$V_x = 2\\pi\\int_0^{\\pi/2}\\cos^2 x\\,\\mathrm{d}x = 2\\pi\\cdot\\frac{\\pi}{4} = \\frac{1}{2}\\pi^2$。",
+        "quickTrick": "偶函数乘 $2$ 配点火公式 $\\int_0^{\\pi/2}\\cos^2 x\\,\\mathrm{d}x = \\frac{\\pi}{4}$，再乘外层 $2\\pi$ 直接得 $\\frac{1}{2}\\pi^2$！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "漏掉了旋转体体积公式前的因子 $\\pi$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "误算了积分值（漏掉 $\\pi$ 的平方）。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "$\\pi \\cdot 2 \\cdot \\frac{\\pi}{4} = \\frac{1}{2}\\pi^2$，精确无误。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "忘记降幂公式里的系数 $\\frac{1}{2}$。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 旋转体体积 点火公式 往年真题"
+    },
+    {
+      "id": "math1-exam-ch06-fill-01",
+      "courseId": "math1",
+      "chapter": "第6章 定积分的应用",
+      "knowledgePoint": "定积分物理应用——变力沿直线做功",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "电量为 $+q$ 的点电荷位于 $r$ 轴的坐标原点 $O$ 处，它所产生的电场力使 $r$ 轴上的一个单位正电荷从 $r = a$ 处移动到 $r = b\\ (0 < a < b)$ 处（库仑定律比例常数记为 $k$），则电场力对该单位正电荷所做的功为 ____。",
+      "correctAnswer": "$kq\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$",
+      "analysis": "由库仑定律，单位正电荷（电量为 $1$）在距离原点 $r$ 处受到的沿 $r$ 轴正向的电场斥力大小为 $F(r) = \\frac{kq\\cdot 1}{r^2} = \\frac{kq}{r^2}$。微元功 $\\mathrm{d}W = F(r)\\,\\mathrm{d}r$，积分得 $W = \\int_a^b \\frac{kq}{r^2}\\,\\mathrm{d}r = kq\\left[-\\frac{1}{r}\\right]_a^b = kq\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$kq\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$",
+        "oneLineReason": "电场力 $F(r)=\\frac{kq}{r^2}$ 沿位移同向，做功 $W = \\int_a^b \\frac{kq}{r^2}\\,\\mathrm{d}r = kq\\left(\\frac{1}{a}-\\frac{1}{b}\\right)$。",
+        "quickTrick": "同号电荷相斥且从近处 $a$ 推向远处 $b$，电场力做正功！由 $a < b$ 知 $\\frac{1}{a} - \\frac{1}{b} > 0$，一眼核对符号！"
+      },
+      "videoQuery": "高数上 定积分物理应用 变力做功 点电荷 往年真题"
+    },
+    {
+      "id": "math1-exam-ch06-big-01",
+      "courseId": "math1",
+      "chapter": "第6章 定积分的应用",
+      "knowledgePoint": "已知平行截面面积求立体体积（椭圆柱楔形体）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷一",
+      "stem": "设有一个正椭圆柱体，其底面的长、短轴分别为 $2a, 2b$（$a > 0, b > 0$）。用过此柱体底面的短轴且与底面成 $\\alpha$ 角 $\\left(0 < \\alpha < \\frac{\\pi}{2}\\right)$ 的平面截此柱体，得到一个楔形体，求此楔形体的体积 $V$。",
+      "correctAnswer": "$V = \\dfrac{2}{3} a^2 b \\tan\\alpha$。",
+      "analysis": "建立直角坐标系使底面椭圆为 $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$，短轴在 $y$ 轴上，楔形体位于 $x \\in [0, a]$ 一侧。利用「垂直于 $y$ 轴的截面均为直角三角形」（或「垂直于 $x$ 轴的截面均为矩形」）列出截面面积 $A(y)$（或 $A(x)$），积分一次即得 $\\frac{2}{3}a^2 b\\tan\\alpha$。",
+      "formulaGuide": {
+        "why": "非旋转体体积唯一核心武器是「平行截面面积积分法」$V = \\int A(t)\\,\\mathrm{d}t$。垂直于短轴（$y$ 轴）切片是直角三角形，被积函数仅为二次多项式，计算最简！",
+        "formula": "$V = \\int_{-b}^{b} A(y)\\,\\mathrm{d}y,\\quad A(y) = \\frac{1}{2}\\cdot x(y)\\cdot [x(y)\\tan\\alpha] = \\frac{1}{2}a^2\\left(1 - \\frac{y^2}{b^2}\\right)\\tan\\alpha$",
+        "variables": [
+          {
+            "symbol": "底面椭圆方程",
+            "value": "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$",
+            "source": "given",
+            "meaning": "长轴 $2a$ 沿 $x$ 轴，短轴 $2b$ 沿 $y$ 轴"
+          },
+          {
+            "symbol": "直角三角形截面",
+            "value": "底边 $x(y) = a\\sqrt{1-y^2/b^2}$，高 $x(y)\\tan\\alpha$",
+            "source": "derived",
+            "meaning": "过 $y \\in [-b, b]$ 作垂直于 $y$ 轴的平面所截截面"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（建立坐标系）：在底面建立直角坐标系 $Oxy$，使椭圆长轴在 $x$ 轴上、短轴在 $y$ 轴上，则底面椭圆边界为 $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$。截平面过 $y$ 轴且与底面夹角为 $\\alpha$，取楔形体对应底面位于 $x \\ge 0$ 的半个椭圆区域。",
+        "步骤 2（求垂直于 $y$ 轴的截面面积）：对任意 $y \\in [-b, b]$，过点 $(0, y)$ 作垂直于 $y$ 轴的平面截楔形体，所得截面为一水平直角边为 $x(y) = a\\sqrt{1 - \\frac{y^2}{b^2}}$、锐角为 $\\alpha$（故铅直高为 $h = x(y)\\tan\\alpha$）的直角三角形。其面积为 $A(y) = \\frac{1}{2}x(y)\\cdot x(y)\\tan\\alpha = \\frac{1}{2}a^2\\tan\\alpha\\left(1 - \\frac{y^2}{b^2}\\right)$。",
+        "步骤 3（积分求体积）：利用偶函数对称性得 $V = \\int_{-b}^{b} A(y)\\,\\mathrm{d}y = 2\\int_{0}^{b} \\frac{1}{2}a^2\\tan\\alpha\\left(1 - \\frac{y^2}{b^2}\\right)\\mathrm{d}y = a^2\\tan\\alpha\\left[y - \\frac{y^3}{3b^2}\\right]_{0}^{b} = \\frac{2}{3}a^2 b\\tan\\alpha$。（交叉验证：若垂直于 $x$ 轴切片，截面为宽 $2b\\sqrt{1-x^2/a^2}$、高 $x\\tan\\alpha$ 的矩形，$V = \\int_0^a 2b\\tan\\alpha\\cdot x\\sqrt{1-x^2/a^2}\\,\\mathrm{d}x = \\frac{2}{3}a^2 b\\tan\\alpha$，完全一致！）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\frac{2}{3}a^2 b\\tan\\alpha$",
+        "oneLineReason": "垂直于短轴（$y$ 轴）切片为直角三角形，面积 $A(y)=\\frac{1}{2}a^2(1-\\frac{y^2}{b^2})\\tan\\alpha$，在 $[-b,b]$ 积分得 $\\frac{2}{3}a^2 b\\tan\\alpha$。",
+        "triggers": [
+          "看到「斜平面截圆柱/椭圆柱得楔形体求体积」"
+        ],
+        "template": "1. 建系使截平面过 $y$ 轴，写出底面椭圆方程；\n2. 优先垂直于转轴（$y$ 轴）切片得直角三角形，面积自动消去根号；\n3. 利用偶函数在 $[-b, b]$ 积分。",
+        "steps": [
+          "建系：底面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$，截平面过短轴（$y$ 轴）",
+          "垂直于 $y$ 轴的截面为直角三角形，$A(y) = \\frac{1}{2}a^2\\tan\\alpha\\left(1 - \\frac{y^2}{b^2}\\right)$",
+          "积分 $V = 2\\int_0^b A(y)\\,\\mathrm{d}y = \\frac{2}{3}a^2 b\\tan\\alpha$"
+        ],
+        "watchout": "审清题意：过**短轴**（$2b$）截，则 $a$ 平方、$b$ 一次（$\\frac{2}{3}a^2 b\\tan\\alpha$）；若改成过长轴截，结果则是 $\\frac{2}{3}ab^2\\tan\\alpha$！建系时别把 $a, b$ 放反。"
+      },
+      "videoQuery": "高数上 平行截面面积求体积 楔形体 往年真题"
+    },
+    {
+      "id": "math1-exam-ch06-big-02",
+      "courseId": "math1",
+      "chapter": "第6章 定积分的应用",
+      "knowledgePoint": "绕 x 轴（圆盘法）与绕 y 轴（柱壳法）旋转体体积综合",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 卷二",
+      "stem": "设 $A > 0$，平面区域 $D$ 是由曲线段 $y = A\\sin x\\ \\left(0 \\le x \\le \\frac{\\pi}{2}\\right)$ 及直线 $y = 0,\\ x = \\frac{\\pi}{2}$ 所围成的图形。记 $V_1, V_2$ 分别表示 $D$ 绕 $x$ 轴与绕 $y$ 轴旋转一周所成旋转体的体积。若 $V_1 = V_2$，求常数 $A$ 的值。",
+      "correctAnswer": "$A = \\dfrac{8}{\\pi}$。",
+      "analysis": "绕 $x$ 轴用圆盘法配点火公式算出 $V_1 = \\frac{\\pi^2 A^2}{4}$，绕 $y$ 轴用柱壳法配分部积分算出 $V_2 = 2\\pi A$，令两者相等结合 $A > 0$ 立刻解得 $A = \\frac{8}{\\pi}$。",
+      "formulaGuide": {
+        "why": "同一块由 $y = f(x)$ 界定的区域分别绕 $x$ 轴与绕 $y$ 轴旋转，绕 $x$ 轴用圆盘法、绕 $y$ 轴直接用柱壳法可免去反解 $x = \\arcsin(y/A)$ 的繁琐计算。",
+        "formula": "$V_1 = \\pi\\int_{0}^{\\frac{\\pi}{2}} (A\\sin x)^2\\,\\mathrm{d}x,\\quad V_2 = 2\\pi\\int_{0}^{\\frac{\\pi}{2}} x\\cdot A\\sin x\\,\\mathrm{d}x$",
+        "variables": [
+          {
+            "symbol": "$V_1$",
+            "value": "$\\frac{\\pi^2 A^2}{4}$",
+            "source": "derived",
+            "meaning": "点火公式 $\\int_0^{\\pi/2}\\sin^2 x\\,\\mathrm{d}x = \\frac{\\pi}{4}$"
+          },
+          {
+            "symbol": "$V_2$",
+            "value": "$2\\pi A$",
+            "source": "derived",
+            "meaning": "分部积分 $\\int_0^{\\pi/2} x\\sin x\\,\\mathrm{d}x = 1$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（用圆盘法计算 $V_1$）：$V_1 = \\pi\\int_0^{\\frac{\\pi}{2}} (A\\sin x)^2\\,\\mathrm{d}x = \\pi A^2 \\int_0^{\\frac{\\pi}{2}} \\sin^2 x\\,\\mathrm{d}x = \\pi A^2 \\cdot \\frac{\\pi}{4} = \\frac{\\pi^2 A^2}{4}$。",
+        "步骤 2（用柱壳法计算 $V_2$）：$V_2 = 2\\pi\\int_0^{\\frac{\\pi}{2}} x \\cdot A\\sin x\\,\\mathrm{d}x = 2\\pi A\\int_0^{\\frac{\\pi}{2}} x\\,\\mathrm{d}(-\\cos x) = 2\\pi A\\left([-x\\cos x]_0^{\\frac{\\pi}{2}} + \\int_0^{\\frac{\\pi}{2}}\\cos x\\,\\mathrm{d}x\\right) = 2\\pi A(0 + 1) = 2\\pi A$。",
+        "步骤 3（列方程求解 $A$）：由 $V_1 = V_2$ 得 $\\frac{\\pi^2 A^2}{4} = 2\\pi A$。因 $A > 0$，两边同除以 $\\pi A$ 得 $\\frac{\\pi A}{4} = 2$，解得 $A = \\frac{8}{\\pi}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$A = \\frac{8}{\\pi}$",
+        "oneLineReason": "圆盘法得 $V_1 = \\frac{\\pi^2 A^2}{4}$，柱壳法得 $V_2 = 2\\pi A$，令 $V_1 = V_2$ 且 $A > 0$ 解得 $A = \\frac{8}{\\pi}$。",
+        "triggers": [
+          "看到曲边梯形同时绕 $x$ 轴与绕 $y$ 轴旋转并令 $V_x = V_y$ 求参数"
+        ],
+        "template": "1. 绕 $x$ 轴套圆盘法 $\\pi\\int y^2\\,\\mathrm{d}x$；\n2. 绕 $y$ 轴套柱壳法 $2\\pi\\int x y\\,\\mathrm{d}x$；\n3. 令 $V_1 = V_2$ 并结合 $A > 0$ 解出参数。",
+        "steps": [
+          "$V_1 = \\pi A^2\\int_0^{\\pi/2}\\sin^2 x\\,\\mathrm{d}x = \\frac{\\pi^2 A^2}{4}$",
+          "$V_2 = 2\\pi A\\int_0^{\\pi/2} x\\sin x\\,\\mathrm{d}x = 2\\pi A$",
+          "由 $\\frac{\\pi^2 A^2}{4} = 2\\pi A\\ (A>0)$ 解得 $A = \\frac{8}{\\pi}$"
+        ],
+        "watchout": "柱壳法前面是 $2\\pi$ 不是 $\\pi$！另外用传统套筒法 $\\pi\\int_0^A [(\\frac{\\pi}{2})^2 - (\\arcsin\\frac{y}{A})^2]\\,\\mathrm{d}y$ 也能算得 $2\\pi A$，但远不如柱壳法快。"
+      },
+      "videoQuery": "高数上 旋转体体积 柱壳法 反求参数 往年真题"
+    },
+    {
+      "id": "math1-exam-ch07-mcq-01",
+      "courseId": "math1",
+      "chapter": "第7章 微分方程",
+      "knowledgePoint": "二阶线性微分方程解的结构（齐次通解构造）",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 微分方程",
+      "stem": "若 $y_1, y_2, y_3$ 是二阶非齐次线性微分方程 $y'' + p(x)y' + q(x)y = f(x)$ 的三个线性无关的特解，则其对应的齐次线性微分方程 $y'' + p(x)y' + q(x)y = 0$ 的通解为（ ）。",
+      "options": [
+        "A. $C_1 y_1 + C_2 y_2 + C_3 y_3$",
+        "B. $C_1(y_1 - y_3) + C_2(y_2 - y_3)$",
+        "C. $C_1 y_1 + C_2 y_2 - (1 - C_1 - C_2)y_3$",
+        "D. $C_1 y_1 + C_2 y_2 + (1 - C_1 - C_2)y_3$"
+      ],
+      "correctAnswer": "B. $C_1(y_1 - y_3) + C_2(y_2 - y_3)$",
+      "analysis": "正确答案：B。务必审清题目问的是**齐次方程**还是非齐次方程的通解！非齐次方程任意两个特解之差都是对应齐次方程的解，因此 $u_1 = y_1 - y_3$ 与 $u_2 = y_2 - y_3$ 是齐次方程的两个解。又因 $y_1, y_2, y_3$ 线性无关，若 $k_1(y_1 - y_3) + k_2(y_2 - y_3) = 0$，即 $k_1 y_1 + k_2 y_2 - (k_1 + k_2)y_3 = 0$，必有 $k_1 = k_2 = 0$，故 $y_1 - y_3$ 与 $y_2 - y_3$ 线性无关，从而齐次方程的通解为 $C_1(y_1 - y_3) + C_2(y_2 - y_3)$（注：选项 D 系数之和为 $1$，那是原**非齐次**方程的通解！）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "审清问的是「齐次」通解！各特解系数之和必为 $0$，且含两个独立任意常数，故为 $C_1(y_1-y_3)+C_2(y_2-y_3)$。",
+        "quickTrick": "线性方程解结构秒杀法则：「齐次通解系数和 $= 0$，非齐次通解系数和 $= 1$」！B 系数和为 $C_1+C_2-(C_1+C_2)=0$，1 秒秒杀！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "二阶方程通解只含 2 个任意常数，且线性组合系数和不为 $0$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "两个解 $y_1-y_3$ 与 $y_2-y_3$ 均为齐次解且线性无关，系数和恒为 $0$。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "系数之和为 $2C_1 + 2C_2 - 1$，既非 $0$ 也非 $1$，根本不是解。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "系数之和恒为 $1$，这是原非齐次方程的通解，而非题干所问的齐次方程通解！"
+          }
+        ]
+      },
+      "videoQuery": "高数上 线性微分方程 解的结构 系数和 往年真题"
+    },
+    {
+      "id": "math1-exam-ch07-mcq-02",
+      "courseId": "math1",
+      "chapter": "第7章 微分方程",
+      "knowledgePoint": "二阶常系数非齐次微分方程叠加原理与特解形式",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 微分方程",
+      "stem": "微分方程 $y'' - y = e^x + 1$ 的一个特解应具有形式（式中 $a, b$ 为待定常数）（ ）。",
+      "options": [
+        "A. $a e^x + b$",
+        "B. $a x e^x + b$",
+        "C. $a e^x + b x$",
+        "D. $a x e^x + b x$"
+      ],
+      "correctAnswer": "B. $a x e^x + b$",
+      "analysis": "正确答案：B。先求特征方程 $r^2 - 1 = 0$，得两个单特征根 $r_1 = 1,\\ r_2 = -1$。由叠加原理分两项设特解：① 对自由项 $e^x$（$\\lambda_1 = 1$），因 $\\lambda_1 = 1$ 是特征方程的单根（重数 $k_1 = 1$），特解设为 $y_1^* = a x e^x$；② 对自由项 $1 = 1\\cdot e^{0x}$（$\\lambda_2 = 0$），因 $\\lambda_2 = 0$ 不是特征根（重数 $k_2 = 0$），特解设为 $y_2^* = b$。叠加得 $y^* = a x e^x + b$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "特征根 $r=\\pm 1$：$e^x$ 对应单根 $\\lambda=1$ 乘 $x$ 得 $axe^x$，常数 $1=e^{0x}$ 对应非特征根 $\\lambda=0$ 设常数 $b$。",
+        "quickTrick": "自由项是两项之和就分开看重数：$1$ 是 $r=1$ 单根（加 $x$），$0$ 不是特征根（不加 $x$），立选 $axe^x + b$！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "$\\lambda = 1$ 是特征方程单根，$e^x$ 项漏乘了共振因子 $x$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "两项分别准确匹配特征根重数 $k_1=1$ 与 $k_2=0$（实解为 $\\frac{1}{2}xe^x - 1$）。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "把该乘 $x$ 的项和不该乘 $x$ 的项彻底搞反了。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "$\\lambda = 0$ 不是特征根，常数项不应乘 $x$。"
+          }
+        ]
+      },
+      "videoQuery": "高数上 二阶常系数非齐次 特解形式 叠加原理 往年真题"
+    },
+    {
+      "id": "math1-exam-ch07-fill-01",
+      "courseId": "math1",
+      "chapter": "第7章 微分方程",
+      "knowledgePoint": "二阶常系数非齐次线性微分方程通解",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 微分方程",
+      "stem": "微分方程 $y'' + y = 2x$ 的通解为 $y =$ ____。",
+      "correctAnswer": "$C_1 \\cos x + C_2 \\sin x + 2x$",
+      "analysis": "对应齐次方程 $y'' + y = 0$ 的特征方程为 $r^2 + 1 = 0$，特征根为 $r = \\pm i$，故齐次通解为 $Y = C_1\\cos x + C_2\\sin x$。自由项 $2x = 2x e^{0x}$ 对应 $\\lambda = 0$ 不是特征根，设特解 $y^* = ax + b$，代入方程得 $0 + ax + b = 2x$，解得 $a = 2, b = 0$，即 $y^* = 2x$。故原方程通解为 $y = C_1\\cos x + C_2\\sin x + 2x$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$C_1\\cos x + C_2\\sin x + 2x$",
+        "oneLineReason": "齐次通解 $C_1\\cos x + C_2\\sin x$，一眼看出多项式特解 $y^* = 2x$（因 $(2x)'' = 0$），相加即得通解。",
+        "quickTrick": "见到 $y'' + y = P_1(x)$ 一次多项式，因二阶导为 $0$，特解直接就是 $y^* = P_1(x) = 2x$，3 秒写出通解！"
+      },
+      "videoQuery": "高数上 二阶常系数非齐次通解 往年真题"
+    },
+    {
+      "id": "math1-exam-ch07-big-01",
+      "courseId": "math1",
+      "chapter": "第7章 微分方程",
+      "knowledgePoint": "不显含自变量 x 的可降阶二阶微分方程初值问题",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "往年期末真题 · 微分方程",
+      "stem": "求微分方程 $y y'' = 2y'(y' - 1)$ 满足初始条件 $y(0) = 1,\\ y'(0) = 2$ 的特解。",
+      "correctAnswer": "$\\arctan y = x + \\dfrac{\\pi}{4}$（即 $y = \\tan\\left(x + \\dfrac{\\pi}{4}\\right)$）。",
+      "analysis": "该二阶方程不显含自变量 $x$，属 $F(y, y', y'') = 0$ 型可降阶方程。标准做法是令 $p = y'$，化 $y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$，先定出第一次积分常数（利用 $y(0)=1, p(0)=2$），再分离变量求解 $y(x)$ 并定出第二个常数。",
+      "formulaGuide": {
+        "why": "方程中完全没有自变量 $x$，必须用「不显含 $x$ 型」降阶代换 $p = y',\\ y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$，并且每积分出一次常数就立刻用初值定掉，能极大简化后续积分！",
+        "formula": "$y' = p,\\quad y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y} \\implies y p\\frac{\\mathrm{d}p}{\\mathrm{d}y} = 2p(p - 1)$",
+        "variables": [
+          {
+            "symbol": "初值定第一常数",
+            "value": "$y=1$ 时 $p=2$",
+            "source": "given",
+            "meaning": "因 $p(0)=2\\neq 0$，可先约去因子 $p$ 并立刻确定 $p - 1 = y^2$"
+          },
+          {
+            "symbol": "第二次分离变量",
+            "value": "$\\frac{\\mathrm{d}y}{1+y^2} = \\mathrm{d}x$",
+            "source": "derived",
+            "meaning": "积分直接得 $\\arctan y = x + C_2$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（降阶代换）：方程不显含 $x$，令 $p = y'$，则 $y'' = \\frac{\\mathrm{d}p}{\\mathrm{d}x} = \\frac{\\mathrm{d}p}{\\mathrm{d}y}\\cdot\\frac{\\mathrm{d}y}{\\mathrm{d}x} = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$。代入原方程得 $y p\\frac{\\mathrm{d}p}{\\mathrm{d}y} = 2p(p - 1)$。",
+        "步骤 2（分离变量求 $p(y)$ 并先定常数）：因初值 $y'(0) = 2 \\neq 0$，在 $x=0$ 邻域内 $p \\neq 0$ 且 $p - 1 \\neq 0$，两边约去 $p$ 并分离变量得 $\\frac{\\mathrm{d}p}{p - 1} = \\frac{2}{y}\\,\\mathrm{d}y$。积分得 $\\ln|p - 1| = 2\\ln|y| + \\ln C_1$，即 $p - 1 = C y^2$。代入初值 $y = 1, p = 2$ 得 $2 - 1 = C\\cdot 1^2 \\implies C = 1$，故 $y' = p = 1 + y^2$。",
+        "步骤 3（再次分离变量求特解）：由 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 + y^2$ 分离变量得 $\\frac{\\mathrm{d}y}{1 + y^2} = \\mathrm{d}x$，积分得 $\\arctan y = x + C_2$。代入初始条件 $x = 0, y = 1$ 得 $C_2 = \\arctan 1 = \\frac{\\pi}{4}$。",
+        "步骤 4（写出特解并验算）：所求特解为 $\\arctan y = x + \\frac{\\pi}{4}$，即 $y = \\tan\\left(x + \\frac{\\pi}{4}\\right)$。（验算：$y' = \\sec^2(x+\\frac{\\pi}{4}) = 1 + y^2$，$y'' = 2yy'$，从而 $yy'' = 2y^2 y' = 2(y'-1)y'$，且 $y(0)=1, y'(0)=2$，全部满足！）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$y = \\tan\\left(x + \\frac{\\pi}{4}\\right)$（或 $\\arctan y = x + \\frac{\\pi}{4}$）",
+        "oneLineReason": "令 $p=y', y''=p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$ 分离变量并先定常数得 $y'=1+y^2$，再积分由 $y(0)=1$ 得 $\\arctan y = x+\\frac{\\pi}{4}$。",
+        "triggers": [
+          "看到二阶方程 $y y'' = \\cdots$ 不显含自变量 $x$ 且附带初值 $y(x_0), y'(x_0)$"
+        ],
+        "template": "1. 令 $p = y',\\ y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$ 降为一阶；\n2. 分离变量求 $p(y)$ 后，**立刻**代入初值定死第一常数 $C_1$；\n3. 将 $y' = p(y)$ 再次分离变量积分，代入 $y(x_0)$ 定第二常数 $C_2$。",
+        "steps": [
+          "令 $p = y',\\ y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$，约去 $p$ 得 $\\frac{\\mathrm{d}p}{p-1} = \\frac{2}{y}\\,\\mathrm{d}y$",
+          "积分得 $p - 1 = Cy^2$，代入 $y=1, p=2$ 定出 $C=1$，即 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 + y^2$",
+          "分离变量积分得 $\\arctan y = x + C_2$，代入 $y(0)=1$ 得 $\\arctan y = x + \\frac{\\pi}{4}$"
+        ],
+        "watchout": "初值问题降阶的黄金纪律：算出 $p(y)$ 后**必须马上定常数**！否则带着未知符号的 $C$ 去积 $\\int\\frac{\\mathrm{d}y}{1+Cy^2}$ 还得分类讨论 $C$ 的正负，白白增加三倍工作量！"
+      },
+      "videoQuery": "高数上 可降阶微分方程 不显含x 初值问题 往年真题"
     }
   ]
 }

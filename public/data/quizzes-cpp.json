@@ -1,6 +1,6 @@
 {
   "courseId": "cpp",
-  "questionCount": 124,
+  "questionCount": 152,
   "questions": [
     {
       "id": "cpp-ch01-mcq-01",
@@ -433,6 +433,60 @@
       }
     },
     {
+      "id": "cpp-ch01-mcq-09",
+      "courseId": "cpp",
+      "chapter": "第1章 数据类型、运算符与表达式",
+      "knowledgePoint": "<iomanip> 格式化操纵符 setw 与 setfill 的持久性差异",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "格式化易错 · setw/setfill",
+      "stem": "运行以下 C++ 程序段（已包含 `<iostream>` 和 `<iomanip>`），输出结果是（ ）。\n```cpp\ncout << setw(4) << setfill('0') << 7 << \" \" << setw(4) << 12 << \" \" << 5 << endl;\n```",
+      "options": [
+        "A. `0007 0012 0005`",
+        "B. `0007   12 5`",
+        "C. `0007 0012 5`",
+        "D. `   7   12 5`"
+      ],
+      "correctAnswer": "C",
+      "analysis": "在 `<iomanip>` 格式化流操纵符中，`setw(n)` 是**一次性**的，仅对紧随其后的**下一个输出项**生效；而 `setfill('0')`（以及 `fixed`、`setprecision`）是**持久生效**的，除非手动改回 `setfill(' ')`。\n因此：`7` 受 `setw(4)` 和 `setfill('0')` 作用输出 `0007`；空格不受宽约束；`12` 再次指定了 `setw(4)` 且沿用持久的 `setfill('0')` 输出 `0012`；最后的 `5` 没有重新指定 `setw`，故直接输出 `5`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "`setw(4)` 只对紧跟的单个输出项生效，而 `setfill('0')` 持久生效直到被重设，故输出 `0007 0012 5`。",
+        "quickTrick": "记忆口诀：「`setw` 一次性，用完就失效；`setfill`/`fixed`/`setprecision` 持久挂状态，用完记得还原 `setfill(' ')`」。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "误以为 `setw(4)` 也会持久作用于最后的 `5`。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "误以为 `setfill('0')` 是一次性的，导致 `12` 改用空格填充。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "`7` 和 `12` 均有 `setw(4)` 且沿用 `setfill('0')`，`5` 无 `setw`，输出 `0007 0012 5`，正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "忽略了 `setfill('0')` 会在输出 `7` 之前生效。"
+          }
+        ]
+      },
+      "videoQuery": "C++ iomanip setw setfill fixed setprecision 格式化输出",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-1",
+        "guideSectionId": "cpp-obj-ch-1-sec-1",
+        "guideLabel": "全章高频易错速查 · 第1章 数据类型与运算符",
+        "guideKeyword": "运算符与表达式"
+      }
+    },
+    {
       "id": "cpp-ch01-tf-01",
       "courseId": "cpp",
       "chapter": "第1章 数据类型、运算符与表达式",
@@ -583,6 +637,32 @@
         "oneLineReason": "四年一闰且百年不闰，四百年再闰：`(y%400==0) || (y%4==0 && y%100!=0)`。"
       },
       "videoQuery": "C++ 判断闰年 逻辑表达式 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-1",
+        "guideSectionId": "cpp-obj-ch-1-sec-1",
+        "guideLabel": "全章高频易错速查 · 第1章 数据类型与运算符",
+        "guideKeyword": "运算符与表达式"
+      }
+    },
+    {
+      "id": "cpp-ch01-fill-04",
+      "courseId": "cpp",
+      "chapter": "第1章 数据类型、运算符与表达式",
+      "knowledgePoint": "浮点四舍五入输出与真实值比较差异及整数半数向上取整",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 浮点与舍入",
+      "stem": "运行以下程序段（已包含 `<iostream>` 和 `<iomanip>`），输出结果是 ____。\n```cpp\nint n = 5;\ndouble bmi = 24.96;\ncout << fixed << setprecision(1) << bmi << \" \"\n     << (bmi > 25 ? \"PANG\" : \"OK\") << \" \"\n     << (n + 1) / 2 << endl;\n```",
+      "correctAnswer": "25.0 OK 3",
+      "analysis": "1. `fixed << setprecision(1)` 仅改变显示格式，`24.96` 保留 1 位小数四舍五入显示为 `25.0`，但内存中的 `bmi` 真实值仍为 `24.96`。\n2. 比较 `bmi > 25` 使用未格式化的真实值 `24.96 > 25`，结果为 `false`，输出 `OK`。\n3. `(n + 1) / 2 = 6 / 2 = 3`，这是正整数半数四舍五入/向上取整的经典写法。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "25.0 OK 3",
+        "oneLineReason": "`setprecision(1)` 只影响显示（`25.0`），不修改变量真值（`24.96 <= 25` 得 `OK`），`(5+1)/2 = 3`。",
+        "quickTrick": "高频防坑：格式化输出只是「化妆显示」，条件判断始终拿原始浮点值比较！"
+      },
+      "videoQuery": "C++ fixed setprecision 四舍五入 浮点比较 陷阱",
       "sourceRef": {
         "guideDocId": "cpp-obj-handbook",
         "guideChapterId": "cpp-obj-ch-1",
@@ -994,6 +1074,60 @@
       }
     },
     {
+      "id": "cpp-ch02-mcq-07",
+      "courseId": "cpp",
+      "chapter": "第2章 流程控制与循环结构",
+      "knowledgePoint": "循环累乘防有符号整数溢出判断（v > limit / a）",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "算法防坑 · 溢出控制",
+      "stem": "在计算正整数幂 $a^k$ 并判断是否超过上限 `limit`（`a > 0, limit > 0`，均为 `long long`）的循环中，下列写法最安全且能避免**有符号整数溢出**的是（ ）。\n```cpp\nlong long v = 1;\nfor (int i = 0; i < k; i++) {\n    // 此处判断下一步 v * a 是否会超过 limit\n    v *= a;\n}\n```",
+      "options": [
+        "A. `if (v * a > limit) return limit + 1;`",
+        "B. `if (v > limit / a) return limit + 1;`",
+        "C. `if (v * a < 0) return limit + 1;`",
+        "D. `if (v + a > limit) return limit + 1;`"
+      ],
+      "correctAnswer": "B",
+      "analysis": "在 C++ 中，**有符号整数溢出属于未定义行为（Undefined Behavior）**，不能指望 `v * a` 溢出后必然变成负数或保持大于 `limit`。将乘法不等式 `v * a > limit` 等价变形为除法 `v > limit / a`（在 `a > 0` 时，由整除性质，整数 $v > \\lfloor \\text{limit} / a \\rfloor \\iff v \\cdot a > \\text{limit}$），可在乘法执行**之前**安全截断，彻底杜绝溢出。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "有符号乘法 `v * a` 溢出是未定义行为，必须先用除法 `v > limit / a` 提前拦截。",
+        "quickTrick": "防溢出铁律：判断 `a * b > M` 改写为 `a > M / b`；判断 `a + b > M` 改写为 `a > M - b`！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "`v * a` 在比较前就已经发生有符号溢出（UB），可能回绕为负数导致判断失效。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "整数域上对正整数 `a` 恒有 `v > limit / a` 等价于 `v * a > limit`，且零溢出风险，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "依赖有符号溢出回绕变负属于未定义行为，编译器优化下可能被直接删掉。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "逻辑错误，加法不等式与乘法不等式不等价。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 整数溢出 防溢出技巧 long long 除法判断",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-2",
+        "guideSectionId": "cpp-obj-ch-2-sec-1",
+        "guideLabel": "全章高频易错速查 · 第2章 流程控制与循环",
+        "guideKeyword": "流程控制"
+      }
+    },
+    {
       "id": "cpp-ch02-tf-01",
       "courseId": "cpp",
       "chapter": "第2章 流程控制与循环结构",
@@ -1142,6 +1276,58 @@
         "oneLineReason": "两轮后 `(0,10) -> (2,7) -> (4,4)` 不满足 `i < j` 退出，输出 `4 4`。"
       },
       "videoQuery": "C++ for循环 逗号表达式 追踪",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-2",
+        "guideSectionId": "cpp-obj-ch-2-sec-1",
+        "guideLabel": "全章高频易错速查 · 第2章 流程控制与循环",
+        "guideKeyword": "流程控制"
+      }
+    },
+    {
+      "id": "cpp-ch02-fill-04",
+      "courseId": "cpp",
+      "chapter": "第2章 流程控制与循环结构",
+      "knowledgePoint": "周期指令串商余分解模拟（大步数取模）",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 周期取模",
+      "stem": "运行以下模拟周期移动指令串的程序段，输出结果是 ____。\n```cpp\nstring s = \"EENW\";\nlong long T = 10, dx = 0, dy = 0;\nfor (char c : s) {\n    if (c == 'E') dx++;\n    else if (c == 'W') dx--;\n    else if (c == 'N') dy++;\n    else if (c == 'S') dy--;\n}\nlong long q = T / (long long)s.size(), r = T % (long long)s.size();\nlong long x = q * dx, y = q * dy;\nfor (int i = 0; i < r; i++) {\n    if (s[i] == 'E') x++;\n    else if (s[i] == 'W') x--;\n    else if (s[i] == 'N') y++;\n    else if (s[i] == 'S') y--;\n}\ncout << x << \" \" << y << endl;\n```",
+      "correctAnswer": "4 2",
+      "analysis": "1. 指令串 `s = \"EENW\"` 长度为 `4`，单轮净位移为 `dx = 1 + 1 - 1 = 1`（两个 `E` 抵消一个 `W`），`dy = 1`（一个 `N`）。\n2. `T = 10` 分解为完整轮数 `q = 10 / 4 = 2` 与余数步数 `r = 10 % 4 = 2`。\n3. 两轮结束后 `(x, y) = (2 * 1, 2 * 1) = (2, 2)`；再补走余数前 `2` 步 `'E'`, `'E'`，使 `x` 再增 `2`，最终 `(x, y) = (4, 2)`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "4 2",
+        "oneLineReason": "单轮净位移 `(1, 1)`，走满 2 轮得 `(2, 2)`，余 2 步 `EE` 再加 `(2, 0)`，最终 `4 2`。",
+        "quickTrick": "遇到 $T \\le 10^{12}$ 的循环模拟题，直接用「单轮净变化 $\\times (T/L)$ + 前 $T\\%L$ 步余数模拟」将 $O(T)$ 降为 $O(L)$！"
+      },
+      "videoQuery": "C++ 周期模拟 取模优化 大数据步数",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-2",
+        "guideSectionId": "cpp-obj-ch-2-sec-1",
+        "guideLabel": "全章高频易错速查 · 第2章 流程控制与循环",
+        "guideKeyword": "流程控制"
+      }
+    },
+    {
+      "id": "cpp-ch02-fill-05",
+      "courseId": "cpp",
+      "chapter": "第2章 流程控制与循环结构",
+      "knowledgePoint": "循环递推追踪与向上取整公式 (n-1)/(m+1)+1",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 递推轮次",
+      "stem": "某程序模拟“从 `n` 个排成一排的糖果中，每轮从首个开始每隔 `m` 颗取走 1 颗，求几轮取完”，运行以下程序段，输出结果是 ____。\n```cpp\nint n = 10, m = 2, rounds = 0;\nwhile (n > 0) {\n    n -= (n - 1) / (m + 1) + 1;\n    rounds++;\n}\ncout << rounds << endl;\n```",
+      "correctAnswer": "5",
+      "analysis": "每轮取走下标 `0, m+1, 2(m+1), ...` 的元素，共取走 $\\lceil n / (m + 1) \\rceil = (n - 1) / (m + 1) + 1$ 颗。当 `m = 2` 时分母 `m + 1 = 3`，逐步追踪：\n- 第 1 轮：`n = 10`，取 `(9)/3 + 1 = 4`，剩 `n = 6`，`rounds = 1`\n- 第 2 轮：`n = 6`，取 `(5)/3 + 1 = 2`，剩 `n = 4`，`rounds = 2`\n- 第 3 轮：`n = 4`，取 `(3)/3 + 1 = 2`，剩 `n = 2`，`rounds = 3`\n- 第 4 轮：`n = 2`，取 `(1)/3 + 1 = 1`，剩 `n = 1`，`rounds = 4`\n- 第 5 轮：`n = 1`，取 `(0)/3 + 1 = 1`，剩 `n = 0`，`rounds = 5`，循环结束，输出 `5`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "5",
+        "oneLineReason": "`n` 依次变化为 `10 -> 6 -> 4 -> 2 -> 1 -> 0`，共执行 5 轮。",
+        "quickTrick": "记住正整数向上取整恒等式：$\\lceil n / k \\rceil = (n - 1) / k + 1$（适用于 `n >= 1`），比浮点 `ceil` 无精度误差！"
+      },
+      "videoQuery": "C++ 向上取整 整数除法 递推模拟",
       "sourceRef": {
         "guideDocId": "cpp-obj-handbook",
         "guideChapterId": "cpp-obj-ch-2",
@@ -1551,6 +1737,114 @@
       }
     },
     {
+      "id": "cpp-ch03-mcq-07",
+      "courseId": "cpp",
+      "chapter": "第3章 函数、作用域与递归",
+      "knowledgePoint": "函数重载与默认参数结合导致的调用二义性",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "函数易错 · 重载二义性",
+      "stem": "设有如下两个函数定义：\n```cpp\nint f(int a, int b = 10) { return a + b; }\nint f(int a) { return a * 2; }\n```\n关于上述代码与调用语句，下列判断**正确**的是（ ）。",
+      "options": [
+        "A. 两个函数定义本身就会直接报重定义编译错误",
+        "B. `f(3, 4)` 可正常编译并返回 `7`，但调用 `f(3)` 会因调用二义性（ambiguous）编译报错",
+        "C. 调用 `f(3)` 会优先匹配单参版本返回 `6`，不报错",
+        "D. 调用 `f(3)` 会优先匹配带默认参数版本返回 `13`，不报错"
+      ],
+      "correctAnswer": "B",
+      "analysis": "两个函数参数个数不同（2 个与 1 个），因此**声明与定义本身构成合法重载**，不会在定义处报错。但实际调用时：\n- `f(3, 4)` 只能匹配双参版本，正常返回 `7`；\n- `f(3)` 既可以匹配单参版 `f(int)`，也可以利用默认参数匹配双参版 `f(int, int = 10)`，两者优先级完全相同，编译器报 `error: call of overloaded 'f(int)' is ambiguous`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "定义合法重载，`f(3, 4)` 唯一匹配返回 `7`，但 `f(3)` 同时匹配两个重载引发编译二义性。",
+        "quickTrick": "核心辨析：重载函数可以带默认参数，但「定义期不报错，调用期才暴露二义性」——绝不能让省略默认实参后的形参列表与另一重载撞车！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "形参个数不同，函数定义本身合法，只有产生歧义的调用才会报错。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "`f(3, 4)` 唯一匹配，`f(3)` 同时匹配两个版本触发 ambiguous 错误，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "C++ 重载决议不会在精确匹配与默认参数匹配之间偏袒单参版本，直接判二义性。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "同理，编译器无法自动偏向默认参数版本。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 函数重载 默认参数 二义性 ambiguous",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-3",
+        "guideSectionId": "cpp-obj-ch-3-sec-1",
+        "guideLabel": "全章高频易错速查 · 第3章 函数、作用域与递归",
+        "guideKeyword": "函数与递归"
+      }
+    },
+    {
+      "id": "cpp-ch03-mcq-08",
+      "courseId": "cpp",
+      "chapter": "第3章 函数、作用域与递归",
+      "knowledgePoint": "默认参数从右向左约束及声明与定义不可重复指定默认实参",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "函数易错 · 默认参数规范",
+      "stem": "关于 C++ 函数默认参数（缺省参数）的声明与定义，下列写法能**通过编译**的是（ ）。",
+      "options": [
+        "A. `int calc(int a = 1, int b, int c = 3) { return a + b + c; }`",
+        "B. `int calc(int a, int b = 5);` 后在同作用域定义 `int calc(int a, int b = 5) { return a + b; }`",
+        "C. `int calc(int a, int b = 5, int c = 10);` 后定义 `int calc(int a, int b, int c) { return a + b + c; }`",
+        "D. 调用 `calc(1, , 3);` 跳过中间的默认参数 `b`"
+      ],
+      "correctAnswer": "C",
+      "analysis": "C++ 默认参数有三条硬性规则：\n1. **从右向左连续设置**：某形参有默认值，其右侧所有形参都必须有默认值（故 A 错）；\n2. **同一作用域不得重复指定默认实参**：函数声明写了 `= 5`，定义处就不能再写 `= 5`，即便值相同也会触发 `default argument given for parameter 2` 编译错误（故 B 错，C 正确）；\n3. **调用实参必须从左向右连续给出**，不能用空逗号跳过中间参数（故 D 错）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "默认实参应写在声明中且从右向左连续，定义处不可重复书写默认实参。",
+        "quickTrick": "默认参数三铁律：「定义从右往左填、声明定义不双写、调用从左往右传（绝不能留空逗号）」！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "违反从右向左连续设置原则，`a` 有默认值而其右侧 `b` 无默认值。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "在声明和定义中重复给出了第 2 个参数的默认值，C++ 标准明确禁止。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "仅在声明处从右向左给出默认实参，定义处省略默认值，完全符合标准，正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "C++ 不支持 `calc(1, , 3)` 这种跳过中间实参的语法。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 默认参数 声明和定义 规则 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-3",
+        "guideSectionId": "cpp-obj-ch-3-sec-1",
+        "guideLabel": "全章高频易错速查 · 第3章 函数、作用域与递归",
+        "guideKeyword": "函数与递归"
+      }
+    },
+    {
       "id": "cpp-ch03-tf-01",
       "courseId": "cpp",
       "chapter": "第3章 函数、作用域与递归",
@@ -1700,6 +1994,32 @@
         "oneLineReason": "`pick` 返回 `y` 的引用可直接放在赋值号左侧修改 `y` 为 `20`。"
       },
       "videoQuery": "C++ 引用作为函数返回值 左值 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-3",
+        "guideSectionId": "cpp-obj-ch-3-sec-1",
+        "guideLabel": "全章高频易错速查 · 第3章 函数、作用域与递归",
+        "guideKeyword": "函数与递归"
+      }
+    },
+    {
+      "id": "cpp-ch03-fill-04",
+      "courseId": "cpp",
+      "chapter": "第3章 函数、作用域与递归",
+      "knowledgePoint": "递归回溯（DFS）状态占用与现场恢复追踪",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 回溯枚举",
+      "stem": "以下程序用递归回溯统计 3 名读者每人选 1 本喜欢且互不重复的书的合法方案数（`a[i][j] == 1` 表示第 `i` 人喜欢第 `j` 本书），运行后输出结果是 ____。\n```cpp\nint a[3][3] = {{1, 1, 0}, {1, 0, 1}, {0, 1, 1}};\nbool used[3] = {};\nint cnt = 0;\nvoid dfs(int i) {\n    if (i == 3) { cnt++; return; }\n    for (int j = 0; j < 3; j++) {\n        if (a[i][j] && !used[j]) {\n            used[j] = true;\n            dfs(i + 1);\n            used[j] = false;\n        }\n    }\n}\nint main() { dfs(0); cout << cnt << endl; }\n```",
+      "correctAnswer": "2",
+      "analysis": "按人 `i = 0, 1, 2` 逐层搜索合法分配 `(book0, book1, book2)`（下标从 0 计）：\n- 人 0 可选书 `{0, 1}`：\n  1. 若人 0 选书 `0`：人 1 只能选书 `2`（因书 `0` 已被占），人 2 只能选书 `1` -> 得到可行解 `(0, 2, 1)`，`cnt = 1`；回溯后撤销 `used` 标记。\n  2. 若人 0 选书 `1`：人 1 可选书 `0` 或 `2`：\n     - 若人 1 选书 `0`，人 2 可选书 `2` -> 得到可行解 `(1, 0, 2)`，`cnt = 2`；\n     - 若人 1 选书 `2`，人 2 喜欢的书 `1, 2` 均已被占，无解返回。\n最终共找到 `2` 种方案。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "2",
+        "oneLineReason": "两套合法分配分别为 `(书0, 书2, 书1)` 与 `(书1, 书0, 书2)`，共 `2` 种方案。",
+        "quickTrick": "回溯三大件：「终止条件 `i == n` + 合法剪枝 `a[i][j] && !used[j]` + 递归后必写 `used[j] = false` 还原现场」！"
+      },
+      "videoQuery": "C++ DFS 递归回溯 全排列 分书问题 现场恢复",
       "sourceRef": {
         "guideDocId": "cpp-obj-handbook",
         "guideChapterId": "cpp-obj-ch-3",
@@ -1859,6 +2179,48 @@
         "watchout": "统计递归调用次数千万别漏加「当前节点自身的那 +1」，且重复子问题（如两个 `calc(2)`）每次都会重新计入 `cnt`！"
       },
       "videoQuery": "C++ 递归调用次数 递归树 读程序写输出",
+      "sourceRef": {
+        "guideDocId": "cpp-big-guide",
+        "guideChapterId": "cpp-big-ch-2",
+        "guideSectionId": "cpp-big-ch-2-sec-1",
+        "guideLabel": "大题通关指南 · 2. 作用域、static 与递归追踪",
+        "guideKeyword": "递归"
+      }
+    },
+    {
+      "id": "cpp-ch03-big-03",
+      "courseId": "cpp",
+      "chapter": "第3章 函数、作用域与递归",
+      "knowledgePoint": "递归回溯与剪枝程序设计（分书枚举与前缀整除数）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题二 · 题库原题（递归回溯剪枝）",
+      "stem": "完成以下两道高频递归回溯综合编程任务：\n（1）**分书问题字典序枚举**：有 $n$ 个人和 $m$ 本书（$1 \\le n \\le m \\le 8$），矩阵 `a[i][j]` 为 `1` 表示第 $i$ 个人喜欢第 $j$ 本书（0-indexed）。请编写递归回溯函数 `dfs(int i)`，按字典序输出所有“每人恰分 1 本喜欢且互不重复的书”的方案，每行格式为 `(b1, b2, ..., bn)`（书号从 1 开始）；并写出输入 `n=3, m=3`、喜好矩阵 `{{1,1,0},{1,0,1},{0,1,1}}` 时的完整输出。\n（2）**前缀整除 $n$ 位数搜索**：编写递归函数 `dfs(int len, long long x)`，在区间 $[A, B]$ 内按升序输出所有 $n$ 位正整数，使其从左起前 $k$ 位（$k = 1, 2, \\dots, n$）构成的数都能被 $k$ 整除；若无解输出 `No Solution`。",
+      "correctAnswer": "（1）样例完整输出：\n```text\n(1, 3, 2)\n(2, 1, 3)\n```\n参考代码：\n```cpp\n#include <iostream>\nusing namespace std;\nint n, m, a[8][8], ans[8];\nbool used[8];\nvoid dfs(int i) {\n    if (i == n) {\n        cout << \"(\";\n        for (int k = 0; k < n; k++) {\n            if (k) cout << \", \";\n            cout << ans[k];\n        }\n        cout << \")\\n\";\n        return;\n    }\n    for (int j = 0; j < m; j++) {\n        if (a[i][j] && !used[j]) {\n            used[j] = true;\n            ans[i] = j + 1;\n            dfs(i + 1);\n            used[j] = false; // 必须恢复现场\n        }\n    }\n}\n```\n（2）前缀整除 $n$ 位数核心递归代码（输入 `3 100 130` 输出 `102, 105, 108, 120, 123, 126, 129`）：\n```cpp\nint n;\nlong long A, B;\nbool found = false;\nvoid dfs(int len, long long x) {\n    if (len == n) {\n        if (x >= A && x <= B) {\n            cout << x << \"\\n\";\n            found = true;\n        }\n        return;\n    }\n    for (int d = (len == 0 ? 1 : 0); d <= 9; d++) {\n        long long y = x * 10 + d;\n        if (y % (len + 1) == 0)\n            dfs(len + 1, y);\n    }\n}\n```",
+      "analysis": "两道题共同考查**深度优先搜索（DFS）+ 可行性剪枝 + 字典序自然生成**：\n1. 分书问题中，外层按人的下标 `i` 递增，内层按书号 `j` 从小到大枚举，因而自然满足字典序输出；关键防错点是递归返回后必须 `used[j] = false` 还原状态，否则后续分支看不到已释放的书。\n2. 前缀整除问题中，若先暴力枚举 $[A, B]$ 内每个数再拆分前缀会严重超时；改用按位 DFS 构造，每拼入新的一位 `d` 就立刻检查 `y % (len + 1) == 0`，不满足整除直接剪枝，且最高位从 `1` 起避免前导零、各位按 `0..9` 升序枚举自然保证输出有序。",
+      "stepByStep": [
+        "步骤 1（分书问题状态设计）：`ans[i]` 存第 `i` 个人分到的书号（`j + 1`），`used[j]` 标记第 `j` 本书是否已被占用。",
+        "步骤 2（分书问题递归与回溯）：`i == n` 时按 `(b1, b2, ...)` 格式打印；否则枚举 `j = 0..m-1`，满足 `a[i][j] && !used[j]` 时标记、递归 `dfs(i+1)`、还原 `used[j] = false`。",
+        "步骤 3（前缀整除按位构造）：`len` 为已构造位数，`x` 为当前前缀值；首位 `d` 从 `1` 开始，其余位从 `0` 开始，仅当 `(x * 10 + d) % (len + 1) == 0` 才继续向下一位递归。",
+        "步骤 4（边界判断）：当 `len == n` 时判断 `x >= A && x <= B` 并置 `found = true`；主函数递归结束后若 `!found` 输出 `No Solution`。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "分书输出 `(1, 3, 2)` 和 `(2, 1, 3)`；回溯核心：`used[j]=true -> dfs(i+1) -> used[j]=false`；前缀整除核心：每拼一位立刻检 `y % (len+1) == 0` 剪枝。",
+        "oneLineReason": "抓住「按升序枚举保字典序 + 递归前剪枝 + 递归后恢复现场」三大回溯模板要素即可满分。",
+        "triggers": [
+          "枚举所有可行分配方案 / 字典序输出 / 按位构造满足前缀整除条件的 n 位数"
+        ],
+        "template": "DFS 回溯通用四行骨架：\n1. 写终止条件 `if (step == target) { 输出/计数; return; }`；\n2. 升序循环枚举当前层候选选择；\n3. 先判合法性与剪枝条件；\n4. 标记状态 -> 递归下一层 -> 还原现场（撤销标记）！",
+        "steps": [
+          "定义全局/引用状态数组 `used[]` 与路径数组 `ans[]`",
+          "按人/按位递进编写 `dfs`，确保首位无前导零与书号 1-based",
+          "递归调用前后成对维护 `used[j] = true` 与 `used[j] = false`",
+          "检查区间 `[A, B]` 边界及无解时输出 `No Solution`"
+        ],
+        "watchout": "两大丢分雷区：① 分书忘记在 `dfs(i+1)` 后写 `used[j] = false` 导致只能找出 1 组解；② 前缀整除题允许 `len == 0` 时 `d = 0` 导致产生前导零非 `n` 位数！"
+      },
+      "videoQuery": "C++ 递归回溯 剪枝 DFS 模板题",
       "sourceRef": {
         "guideDocId": "cpp-big-guide",
         "guideChapterId": "cpp-big-ch-2",
@@ -2294,6 +2656,114 @@
       }
     },
     {
+      "id": "cpp-ch04-mcq-09",
+      "courseId": "cpp",
+      "chapter": "第4章 数组、字符串与指针",
+      "knowledgePoint": "三次区间反转法原地循环右移数组（m %= n 防越界）",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "数组算法 · 原地循环右移",
+      "stem": "运行以下采用“三次反转法”实现数组循环右移的程序段，输出结果是（ ）。\n```cpp\nint a[] = {1, 2, 3, 4, 5, 6};\nint n = 6, m = 8;\nm %= n;\nreverse(a, a + n);\nreverse(a, a + m);\nreverse(a + m, a + n);\nfor (int i = 0; i < n; i++) cout << (i ? \" \" : \"\") << a[i];\n```",
+      "options": [
+        "A. `3 4 5 6 1 2`",
+        "B. `5 6 1 2 3 4`",
+        "C. `6 5 1 2 3 4`",
+        "D. `5 6 4 3 2 1`"
+      ],
+      "correctAnswer": "B",
+      "analysis": "数组循环右移 `m` 位（$O(1)$ 额外空间）的经典三步法：\n1. 先对移动步数取模防越界：`m = 8 % 6 = 2`（若漏写 `m %= n`，当 `m > n` 时 `a + m` 会直接越界崩溃！）；\n2. 整体反转 `[0, 5]`：`{6, 5, 4, 3, 2, 1}`；\n3. 反转前 `m = 2` 个元素 `[0, 1]`：`{5, 6, 4, 3, 2, 1}`；\n4. 反转剩余元素 `[2, 5]`：`{5, 6, 1, 2, 3, 4}`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "`m = 8 % 6 = 2`，三次反转依次得 `654321 -> 564321 -> 561234`，即循环右移 2 位。",
+        "quickTrick": "原地循环右移 `m` 位口诀：「先取模 `m %= n`；全反 -> 前 `m` 反 -> 后 `n-m` 反」（循环左移则是前 `m` 反 -> 后 `n-m` 反 -> 全反）。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "这是循环**左移** 2 位的结果，与右移方向相反。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "原数组后 2 个元素 `5, 6` 移到队首，输出 `5 6 1 2 3 4`，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "漏做了第 2 步对前 `m` 个元素的反转。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "漏做了第 3 步对后 `n-m` 个元素的反转。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 数组循环右移 三次反转法 reverse 原地算法",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-4",
+        "guideSectionId": "cpp-obj-ch-4-sec-1",
+        "guideLabel": "全章高频易错速查 · 第4章 数组、字符串与指针",
+        "guideKeyword": "指针与动态内存"
+      }
+    },
+    {
+      "id": "cpp-ch04-mcq-10",
+      "courseId": "cpp",
+      "chapter": "第4章 数组、字符串与指针",
+      "knowledgePoint": "C 风格字符串拷贝 strcpy 与 <cctype> 字符分类安全用法",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "字符串易错 · strcpy 与 cctype",
+      "stem": "关于 C++ 中 C 风格字符数组与 `<cctype>` 字符处理函数（如 `tolower`、`isalpha`），下列说法**正确**的是（ ）。",
+      "options": [
+        "A. 定义 `char m_name[20];` 后，可在构造函数体内直接写 `m_name = \"Tom\";` 完成赋值",
+        "B. `strcpy(dest, src)` 只复制可见字符，不会在 `dest` 末尾复制 `'\\0'` 结束符",
+        "C. 调用 `tolower(c)` 或 `isalpha(c)` 时，若 `c` 为 `char` 类型，工程上推荐先转为 `(unsigned char)c` 再传入，防止负值引发未定义行为",
+        "D. `strlen(\"Cpp17!\")` 的返回值包含末尾 `'\\0'`，因此等于 `7`"
+      ],
+      "correctAnswer": "C",
+      "analysis": "1. 字符数组名是不可修改的左值地址常量，除初始化外不能用 `=` 直接赋值，必须用 `strcpy`（或改用 `std::string`），故 A 错。\n2. `strcpy` 会连同源串末尾的 `'\\0'` 一起复制到目标数组，故 B 错。\n3. `<cctype>` 系列函数要求参数必须能用 `unsigned char` 表示或等于 `EOF`；若平台默认 `char` 有符号且遇到非 ASCII 负值字节，直接传入会导致 UB，因此先强转 `(unsigned char)c` 是标准安全写法，故 C 正确。\n4. `strlen(\"Cpp17!\")` 不计 `'\\0'`，返回 `6`（`sizeof` 才计 `'\\0'` 返回 `7`），故 D 错。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "`char` 在部分平台有符号，传给 `tolower`/`isalpha` 前转为 `unsigned char` 可杜绝负值未定义行为。",
+        "quickTrick": "C 串四大铁律：数组不能 `=`（用 `strcpy`）；`strcpy` 带 `'\\0'`；`strlen` 不含 `'\\0'`、`sizeof` 含 `'\\0'`；`<cctype>` 先转 `(unsigned char)`。",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "数组名不可作为赋值左值，必须用 `strcpy(m_name, \"Tom\")`。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "`strcpy` 必然复制末尾的 `'\\0'` 结束符。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "C/C++ 标准明确规定 `<cctype>` 实参需为 `unsigned char` 值域或 `EOF`，强转 `(unsigned char)` 正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "`strlen(\"Cpp17!\")` 为 `6`，不含末尾 `'\\0'`。"
+          }
+        ]
+      },
+      "videoQuery": "C++ strcpy strlen sizeof cctype tolower unsigned char",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-4",
+        "guideSectionId": "cpp-obj-ch-4-sec-1",
+        "guideLabel": "全章高频易错速查 · 第4章 数组、字符串与指针",
+        "guideKeyword": "指针与动态内存"
+      }
+    },
+    {
       "id": "cpp-ch04-tf-01",
       "courseId": "cpp",
       "chapter": "第4章 数组、字符串与指针",
@@ -2467,6 +2937,58 @@
         "oneLineReason": "通用等价公式：`*(*(a + i) + j) == a[i][j]`，故为 `a[1][2] = 6`。"
       },
       "videoQuery": "C++ 二维数组与指针 *(*(a+i)+j) 翁恺",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-4",
+        "guideSectionId": "cpp-obj-ch-4-sec-1",
+        "guideLabel": "全章高频易错速查 · 第4章 数组、字符串与指针",
+        "guideKeyword": "指针与动态内存"
+      }
+    },
+    {
+      "id": "cpp-ch04-fill-05",
+      "courseId": "cpp",
+      "chapter": "第4章 数组、字符串与指针",
+      "knowledgePoint": "对象指针数组排序与按序 delete 触发析构函数",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 指针数组与析构",
+      "stem": "运行以下程序，输出结果是 ____（注意字母间空格）。\n```cpp\nclass Student {\n    int rank;\n    string name;\npublic:\n    Student(int r, string n) : rank(r), name(n) {}\n    int getRank() const { return rank; }\n    ~Student() { cout << name << \" \"; }\n};\nint main() {\n    Student *pS[3] = { new Student(3, \"C\"), new Student(1, \"A\"), new Student(2, \"B\") };\n    for (int i = 0; i < 2; i++)\n        for (int j = 0; j < 2 - i; j++)\n            if (pS[j]->getRank() > pS[j + 1]->getRank()) {\n                Student *t = pS[j]; pS[j] = pS[j + 1]; pS[j + 1] = t;\n            }\n    for (int i = 0; i < 3; i++) delete pS[i];\n    return 0;\n}\n```",
+      "correctAnswer": "A B C",
+      "analysis": "1. `pS` 是存放 3 个 `Student*` 指针的数组，初始依次指向名次为 `3(\"C\")`、`1(\"A\")`、`2(\"B\")` 的堆对象。\n2. 冒泡排序**仅交换指针本身**，不拷贝对象，也不触发构造/析构；排序后 `pS[0..2]` 依次指向 `\"A\"(1)`、`\"B\"(2)`、`\"C\"(3)`。\n3. 最后按 `i = 0, 1, 2` 顺序执行 `delete pS[i]`，依次调用各对象析构函数，输出 `A B C`（末尾有一个空格）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "A B C",
+        "oneLineReason": "按 `rank` 升序交换对象指针后顺序 `delete`，析构函数按名次 `1, 2, 3` 输出 `A B C`。",
+        "quickTrick": "对象指针数组排序开销极小（只换指针地址，不触发拷贝/析构），且可用 `delete` 顺序精确控制堆对象析构次序！"
+      },
+      "videoQuery": "C++ 对象指针数组 冒泡排序 delete 析构函数顺序",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-4",
+        "guideSectionId": "cpp-obj-ch-4-sec-1",
+        "guideLabel": "全章高频易错速查 · 第4章 数组、字符串与指针",
+        "guideKeyword": "指针与动态内存"
+      }
+    },
+    {
+      "id": "cpp-ch04-fill-06",
+      "courseId": "cpp",
+      "chapter": "第4章 数组、字符串与指针",
+      "knowledgePoint": "字符频次数组统计（忽略未出现字符的零频次）",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 频次桶统计",
+      "stem": "运行以下统计字符串各字母出现频次的程序段，输出结果是 ____。\n```cpp\nstring s = \"abacaba\";\nint cnt[26] = {};\nfor (char c : s) cnt[c - 'a']++;\nint hi = 0, lo = 100;\nfor (int x : cnt) {\n    if (x > 0) {\n        if (x > hi) hi = x;\n        if (x < lo) lo = x;\n    }\n}\ncout << hi << \" \" << lo << \" \" << (hi - lo) << endl;\n```",
+      "correctAnswer": "4 1 3",
+      "analysis": "字符串 `\"abacaba\"` 共 7 个字符：`'a'` 出现 `4` 次，`'b'` 出现 `2` 次，`'c'` 出现 `1` 次，其余 23 个字母出现 `0` 次。\n循环通过 `if (x > 0)` 过滤掉未出现字母的 `0` 频次，从而正确得到最大频次 `hi = 4`、最小非零频次 `lo = 1`，差值 `hi - lo = 3`，输出 `4 1 3`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "4 1 3",
+        "oneLineReason": "`a:4, b:2, c:1`，`if (x > 0)` 排除未出现字母后 `hi=4, lo=1`，差值为 `3`。",
+        "quickTrick": "频次数组求最小频次必加 `if (cnt[i] > 0)`，否则未出现字符的 `0` 会永远霸占最小值 `lo`！"
+      },
+      "videoQuery": "C++ 桶计数 字符串频次统计 笨小猴",
       "sourceRef": {
         "guideDocId": "cpp-obj-handbook",
         "guideChapterId": "cpp-obj-ch-4",
@@ -2958,6 +3480,60 @@
       }
     },
     {
+      "id": "cpp-ch05-mcq-07",
+      "courseId": "cpp",
+      "chapter": "第5章 结构体、链表与文件流",
+      "knowledgePoint": "静态数组模拟地址链表与游离无效节点陷阱",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "链表易错 · 静态地址链表",
+      "stem": "某题用数组 `key[]` 和 `nxt[]` 模拟静态地址单链表（`-1` 表示表尾），给定头地址 `head = 1` 及 4 个输入节点数据如下，运行遍历代码后的输出结果是（ ）。\n```cpp\nint key[10] = {}, nxt[10] = {};\nkey[1] = 10; nxt[1] = 3;\nkey[2] = 99; nxt[2] = -1;\nkey[3] = 20; nxt[3] = 5;\nkey[5] = 30; nxt[5] = -1;\nint sum = 0;\nfor (int p = 1; p != -1; p = nxt[p]) sum += key[p];\ncout << sum << endl;\n```",
+      "options": [
+        "A. `159`",
+        "B. `60`",
+        "C. `30`",
+        "D. 死循环"
+      ],
+      "correctAnswer": "B",
+      "analysis": "静态地址链表题中最经典的陷阱是**输入数据里夹杂不在主链上的游离节点**！本题中地址 `2`（`key = 99`）虽被读入数组，但从 `head = 1` 顺着 `nxt` 指针遍历的真实路径是 `1 -> 3 -> 5 -> -1`，根本不会访问地址 `2`，故 `sum = 10 + 20 + 30 = 60`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "从 `head=1` 沿 `nxt` 只遍历 `1 -> 3 -> 5`，节点 `2(99)` 是游离无效节点，故和为 `60`。",
+        "quickTrick": "静态地址链表铁律：绝不能直接遍历读入的 `n` 个节点，必须从 `head` 出发用 `for (int p = head; p != -1; p = nxt[p])` 顺链扫描！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "把游离节点 `2` 的 `99` 也误加了进去（`60 + 99 = 159`）。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "只累加主链节点 `1, 3, 5` 的键值 `10 + 20 + 30 = 60`，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "漏算了尾节点或头节点。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "节点 `5` 的 `nxt[5] == -1`，遍历正常终止。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 静态链表 地址链表 链表去重 游离节点",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-5",
+        "guideSectionId": "cpp-obj-ch-5-sec-1",
+        "guideLabel": "全章高频易错速查 · 第5章 结构体、链表与文件流",
+        "guideKeyword": "结构体与链表"
+      }
+    },
+    {
       "id": "cpp-ch05-tf-01",
       "courseId": "cpp",
       "chapter": "第5章 结构体、链表与文件流",
@@ -3090,6 +3666,32 @@
       }
     },
     {
+      "id": "cpp-ch05-fill-03",
+      "courseId": "cpp",
+      "chapter": "第5章 结构体、链表与文件流",
+      "knowledgePoint": "结构体插入排序稳定性条件（> vs >=）追踪",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 稳定结构体排序",
+      "stem": "运行以下按成绩升序排列选手结构体数组的插入排序程序段，输出的编号序列是 ____。\n```cpp\nstruct Sport { string id; double grade; };\nSport a[4] = {{\"01\", 13.4}, {\"02\", 12.5}, {\"03\", 13.4}, {\"04\", 12.0}};\nfor (int i = 1; i < 4; i++) {\n    Sport cur = a[i];\n    int j = i - 1;\n    while (j >= 0 && a[j].grade > cur.grade) {\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = cur;\n}\nfor (int i = 0; i < 4; i++) cout << (i ? \" \" : \"\") << a[i].id;\n```",
+      "correctAnswer": "04 02 01 03",
+      "analysis": "1. 按 `grade` 从小到大排序：`12.0(\"04\") < 12.5(\"02\") < 13.4(\"01\", \"03\")`。\n2. 关键点在于 `while` 条件使用了严格大于 `a[j].grade > cur.grade`（而非 `>=`）：当插入 `\"03\"(13.4)` 时，遇到等值的 `\"01\"(13.4)` 立即停止移动，因此**保持了稳定排序**，`\"01\"` 仍在 `\"03\"` 之前。最终输出 `04 02 01 03`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "04 02 01 03",
+        "oneLineReason": "严格 `>` 保证插入排序稳定性，相同成绩 `13.4` 的 `01` 仍排在 `03` 前，故得 `04 02 01 03`。",
+        "quickTrick": "插入排序/冒泡排序保持稳定性的秘诀：比较条件必须是严格 `>`（相等时不交换/不后移）！"
+      },
+      "videoQuery": "C++ 结构体排序 插入排序 稳定性",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-5",
+        "guideSectionId": "cpp-obj-ch-5-sec-1",
+        "guideLabel": "全章高频易错速查 · 第5章 结构体、链表与文件流",
+        "guideKeyword": "结构体与链表"
+      }
+    },
+    {
       "id": "cpp-ch05-sa-01",
       "courseId": "cpp",
       "chapter": "第5章 结构体、链表与文件流",
@@ -3175,7 +3777,7 @@
       "chapter": "第5章 结构体、链表与文件流",
       "knowledgePoint": "单链表有序插入、时间区间冲突检测与内存释放编程",
       "type": "综合大题",
-      "sourceTag": "老师作业原题",
+      "sourceTag": "往年真题专栏",
       "schoolBadge": "专题四 · 题库原题（工作备忘录链表）",
       "stem": "给定工作备忘录单链表节点定义（无头节点，时间段按半开区间 `[start, end)` 表示）：\n```cpp\nstruct Node {\n    string name;\n    int start, end;\n    Node *next;\n};\n```\n请编写以下三个函数：\n（1）`Node* insertSorted(Node *head, Node *p)`：将新节点 `p` 按 `start` 从小到大有序插入单链表并返回新头指针（注意处理空链表与头插情况）；\n（2）`bool hasConflict(Node *head, Node *p)`：判断节点 `p` 的工作时间是否与链表中其他任意节点的时间段 `[start, end)` 发生重叠（注意端点相接如 `[1,3)` 与 `[3,5)` 不算重叠）；\n（3）`void freeList(Node *&head)`：安全释放整条链表并将 `head` 置空。",
       "correctAnswer": "参考代码：\n```cpp\nNode* insertSorted(Node *head, Node *p) {\n    if (head == nullptr || p->start < head->start) {\n        p->next = head;\n        return p;\n    }\n    Node *q = head;\n    while (q->next != nullptr && q->next->start <= p->start)\n        q = q->next;\n    p->next = q->next;\n    q->next = p;\n    return head;\n}\nbool hasConflict(Node *head, Node *p) {\n    for (Node *q = head; q != nullptr; q = q->next) {\n        if (q != p && p->start < q->end && q->start < p->end)\n            return true;\n    }\n    return false;\n}\nvoid freeList(Node *&head) {\n    while (head != nullptr) {\n        Node *nxt = head->next;\n        delete head;\n        head = nxt;\n    }\n}\n```",
@@ -3241,6 +3843,47 @@
         "watchout": "阅卷必扣分点：① 写 `while (!fin.eof())` 导致末行重复统计；② 未处理空文件直接算 `sum / cnt` 导致除零异常！"
       },
       "videoQuery": "C++ 文件读写统计 ifstream ofstream 综合实例 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-big-guide",
+        "guideChapterId": "cpp-big-ch-4",
+        "guideSectionId": "cpp-big-ch-4-sec-1",
+        "guideLabel": "大题通关指南 · 4. 结构体对齐、单链表与文件流",
+        "guideKeyword": "单链表"
+      }
+    },
+    {
+      "id": "cpp-ch05-big-04",
+      "courseId": "cpp",
+      "chapter": "第5章 结构体、链表与文件流",
+      "knowledgePoint": "静态地址链表绝对值去重与双链重连格式化输出",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题四 · 题库原题（静态链表去重）",
+      "stem": "给定一个用 5 位十进制地址（`00000`~`99999`，空指针为 `-1`）表示的静态单链表：第一行输入首节点地址 `head` 与节点总数 `n`，随后 `n` 行每行给出 `addr key next`（可能包含不在主链上的游离节点）。要求：\n（1）沿 `head` 遍历单链表，保留每个**绝对值 `|key|` 首次出现**的节点组成保留链表 `keep`，其余绝对值重复的节点按原相对顺序组成删除链表 `dup`；\n（2）按 `addr key next` 格式先输出 `keep`、再输出 `dup`（所有非 `-1` 地址必须 5 位补零对齐，每条链末尾 `next` 为 `-1`）。\n请写出完整规范的 C++ 代码，并给出以下样例的准确输出：\n```text\n00100 5\n99999 -7 87654\n23854 -15 00000\n87654 15 -1\n00000 -15 99999\n00100 21 23854\n```",
+      "correctAnswer": "样例准确输出：\n```text\n00100 21 23854\n23854 -15 99999\n99999 -7 -1\n00000 -15 87654\n87654 15 -1\n```\n完整参考代码：\n```cpp\n#include <iostream>\n#include <iomanip>\n#include <vector>\n#include <cmath>\nusing namespace std;\n\nstruct Node {\n    int key, next;\n    bool valid = false;\n};\n\nvoid printList(const vector<int> &v, const vector<Node> &a) {\n    for (int i = 0; i < (int)v.size(); i++) {\n        int addr = v[i];\n        cout << setw(5) << setfill('0') << addr << \" \" << a[addr].key << \" \";\n        if (i + 1 == (int)v.size())\n            cout << -1 << \"\\n\";\n        else\n            cout << setw(5) << setfill('0') << v[i + 1] << \"\\n\";\n    }\n}\n\nint main() {\n    int head, n;\n    cin >> head >> n;\n    vector<Node> a(100000);\n    for (int i = 0; i < n; i++) {\n        int addr, k, nxt;\n        cin >> addr >> k >> nxt;\n        a[addr] = {k, nxt, true};\n    }\n    vector<int> keep, dup;\n    vector<char> seen(100000, 0);\n    for (int p = head; p != -1 && a[p].valid; p = a[p].next) {\n        int k = abs(a[p].key);\n        if (!seen[k]) {\n            seen[k] = 1;\n            keep.push_back(p);\n        } else {\n            dup.push_back(p);\n        }\n    }\n    printList(keep, a);\n    printList(dup, a);\n    return 0;\n}\n```",
+      "analysis": "本题是静态地址链表处理的黄金范式，核心分为三步：\n1. **按地址直接寻址建表**：用长度为 `100000` 的 `vector<Node>`（切忌在局部栈上开超大数组导致栈溢出）以 `addr` 为下标存储节点。\n2. **从 `head` 顺链遍历 + `abs(key)` 桶判重**：自动跳过所有游离节点；样例遍历顺序为 `00100(21) -> 23854(-15) -> 00000(-15) -> 99999(-7) -> 87654(15) -> -1`，其中 `|-15|` 在 `23854` 首次出现，故 `00000(-15)` 与 `87654(15)` 依次进入 `dup`。\n3. **重连 `next` 与 5 位补零输出**：新链中第 `i` 个节点的 `next` 就是 `v[i+1]`，最后一个节点为 `-1`；输出地址必用 `setw(5) << setfill('0')`（或 `printf(\"%05d\")`），而 `-1` 不能补零！",
+      "stepByStep": [
+        "步骤 1（建静态地址表）：用 `vector<Node> a(100000)` 存入所有输入节点并标记 `valid = true`。",
+        "步骤 2（顺链分流）：从 `p = head` 沿 `a[p].next` 遍历至 `-1`，计算 `k = abs(a[p].key)`，未出现过加入 `keep` 并标记 `seen[k] = 1`，否则加入 `dup`。",
+        "步骤 3（重构并格式化输出）：编写 `printList`，非尾节点的 `next` 输出 `v[i+1]`（5 位补零），尾节点直接输出 `-1`。",
+        "步骤 4（样例核对）：`keep` 为 `00100 -> 23854 -> 99999 -> -1`，`dup` 为 `00000 -> 87654 -> -1`。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "保留链：`00100 21 23854` / `23854 -15 99999` / `99999 -7 -1`；删除链：`00000 -15 87654` / `87654 15 -1`。",
+        "oneLineReason": "地址下标直存 + `head` 顺链遍历防游离点 + `abs(key)` 桶判重分流双 `vector` + 5 位补零重连。",
+        "triggers": [
+          "给出 5 位地址 addr/key/next 的静态单链表去重、反转或重排"
+        ],
+        "template": "静态地址链表万能三步模板：\n1. `vector<Node> a(100000);` 按地址直接存入；\n2. `for (int p = head; p != -1; p = a[p].next)` 收集有效链到 `vector<int>`（自动剔除游离节点）；\n3. 输出时直接用 `v[i+1]` 作为新 `next`（尾项输出 `-1`），地址用 `%05d` 或 `setw(5) << setfill('0')`！",
+        "steps": [
+          "以地址为下标读入 `Node{key, next, valid}`",
+          "从 `head` 顺 `next` 遍历，按 `seen[abs(key)]` 分流到 `keep` 和 `dup`",
+          "封装 `printList` 统一输出 5 位补零地址与新 `next`（末尾 `-1`）"
+        ],
+        "watchout": "三大高频坑：① 输出 `-1` 时误用 `%05d` 打成 `-0001`；② 直接在 `main` 栈帧开多个大数组导致栈溢出；③ 未跳过不在主链上的游离节点！"
+      },
+      "videoQuery": "C++ 链表去重 静态地址链表 模拟链表",
       "sourceRef": {
         "guideDocId": "cpp-big-guide",
         "guideChapterId": "cpp-big-ch-4",
@@ -3677,6 +4320,114 @@
       }
     },
     {
+      "id": "cpp-ch06-mcq-09",
+      "courseId": "cpp",
+      "chapter": "第6章 类、对象与封装",
+      "knowledgePoint": "组合类自定义拷贝构造漏写成员初始化列表导致成员调用默认构造",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "高危陷阱 · 组合类拷贝构造",
+      "stem": "阅读以下组合类程序（`Computer` 包含成员对象 `CPU cpu;`），运行后的输出结果是（ ）。\n```cpp\nclass CPU {\npublic:\n    CPU() { cout << \"D\"; }\n    CPU(const CPU &) { cout << \"C\"; }\n};\nclass Computer {\n    CPU cpu;\npublic:\n    Computer() { cout << \"1\"; }\n    Computer(const Computer &other) { cout << \"2\"; }\n};\nint main() {\n    Computer c1;\n    Computer c2(c1);\n    return 0;\n}\n```",
+      "options": [
+        "A. `D1C2`",
+        "B. `D1D2`",
+        "C. `1D2C`",
+        "D. `1D2D`"
+      ],
+      "correctAnswer": "B",
+      "analysis": "这是面向对象组合类中最隐蔽的考场杀手题！\n1. `Computer c1;` 先默认构造成员对象 `cpu`（输出 `D`），再执行 `Computer()` 函数体（输出 `1`）。\n2. `Computer c2(c1);` 调用程序员手写的拷贝构造函数 `Computer(const Computer &other)`。由于初始化列表中**没有显式写 `: cpu(other.cpu)`**，编译器不会自动替你调用 `CPU` 的拷贝构造函数，而是调用 `CPU` 的**默认构造函数**（输出 `D`），再执行函数体（输出 `2`）！\n因此最终输出 `D1D2` 而非 `D1C2`。若要正确拷贝部件，必须写 `Computer(const Computer &other) : cpu(other.cpu)`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "手写组合类拷贝构造若未在初始化列表显式写 `: cpu(other.cpu)`，成员对象会调用默认构造输出 `D`，故得 `D1D2`。",
+        "quickTrick": "黄金铁律：一旦你**手写**了拷贝构造函数，编译器就不再自动逐成员拷贝——初始化列表里漏写的成员对象全都会偷偷调用默认构造！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "只有当 `Computer` 使用编译器默认合成的拷贝构造，或显式写 `: cpu(other.cpu)` 时才会输出 `D1C2`。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "两次构造 `cpu` 均调用了默认构造函数，最终输出 `D1D2`，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "构造顺序弄反了：成员对象永远先于宿主类函数体构造。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "同 C，成员对象必须先于外层构造函数体执行。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 组合类 拷贝构造函数 初始化列表 成员对象构造顺序",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-6",
+        "guideSectionId": "cpp-obj-ch-6-sec-1",
+        "guideLabel": "全章高频易错速查 · 第6章 类、对象与封装",
+        "guideKeyword": "类与对象"
+      }
+    },
+    {
+      "id": "cpp-ch06-mcq-10",
+      "courseId": "cpp",
+      "chapter": "第6章 类、对象与封装",
+      "knowledgePoint": "含静态对象计数器的类漏写自定义拷贝构造导致计数遗漏",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "类设计易错 · 拷贝与静态计数",
+      "stem": "阅读以下统计线段对象总数的程序，运行后输出结果是（ ）。\n```cpp\nclass CLine {\n    int len;\n    static int count;\npublic:\n    CLine(int l) : len(l) { ++count; }\n    static int showCount() { return count; }\n};\nint CLine::count = 0;\nint main() {\n    CLine l1(5);\n    CLine l2(l1);\n    CLine l3 = l2;\n    cout << CLine::showCount() << endl;\n    return 0;\n}\n```",
+      "options": [
+        "A. `3`",
+        "B. `2`",
+        "C. `1`",
+        "D. 编译报错，缺少拷贝构造函数"
+      ],
+      "correctAnswer": "C",
+      "analysis": "1. `CLine l1(5);` 调用有参构造函数，`count` 变为 `1`。\n2. `CLine l2(l1);` 和 `CLine l3 = l2;` 均调用编译器自动合成的**默认拷贝构造函数**（仅逐成员拷贝非静态成员 `len`，**不会执行 `++count`**！）。\n因此程序虽创建了 3 个对象，`showCount()` 却只输出 `1`。要在拷贝创建对象时同步统计，必须显式编写拷贝构造函数 `CLine(const CLine &x) : len(x.len) { ++count; }`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "默认合成的拷贝构造只拷贝 `len` 而不自增静态成员 `count`，仅 `l1(5)` 触发了 `++count`，故输出 `1`。",
+        "quickTrick": "凡是类里有 `static int count` 统计对象个数，**三个地方一个不能少**：普通构造 `++count`、拷贝构造 `++count`、析构函数 `--count`（若统计存活数）！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "误以为默认拷贝构造函数也会自动执行普通构造函数体内的 `++count`。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "`CLine l3 = l2;` 与 `CLine l2(l1);` 一样都调用拷贝构造，两者都不会自增 `count`。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "只有 `l1(5)` 执行了 `++count`，输出 `1`，正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "未显式定义拷贝构造时，编译器会自动合成默认拷贝构造函数，不会报错。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 静态成员变量 统计对象个数 拷贝构造函数",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-6",
+        "guideSectionId": "cpp-obj-ch-6-sec-1",
+        "guideLabel": "全章高频易错速查 · 第6章 类、对象与封装",
+        "guideKeyword": "类与对象"
+      }
+    },
+    {
       "id": "cpp-ch06-tf-01",
       "courseId": "cpp",
       "chapter": "第6章 类、对象与封装",
@@ -3759,6 +4510,48 @@
       }
     },
     {
+      "id": "cpp-ch06-tf-03",
+      "courseId": "cpp",
+      "chapter": "第6章 类、对象与封装",
+      "knowledgePoint": "this 指针常量性与 const 成员函数只读语义",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "概念辨析 · this 指针",
+      "stem": "判断正误：在类 `Car` 的常成员函数 `void show() const` 内部，隐藏的 `this` 指针类型为 `const Car* const`，因此既不能修改 `this` 本身的指向，也不能通过 `this->wheels = 4;` 修改普通的非静态数据成员。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "对",
+      "analysis": "完全正确！在非 `const` 成员函数中，`this` 的类型是 `Car* const`（指针常量，不可改指向，可改所指对象成员）；而在 `const` 常成员函数中，函数末尾的 `const` 本质上就是把 `this` 修饰为 `const Car* const`（指向常量的指针常量），因此既不能重定向 `this`，也不能修改除 `mutable` 之外的任何数据成员，若强行赋值会触发 `assignment of member in read-only object` 编译错误。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "对",
+        "oneLineReason": "常成员函数末尾的 `const` 将隐含的 `this` 变为 `const T* const`，双重锁定指向与成员值。",
+        "quickTrick": "一句话看懂常成员函数：`void f() const` 等价于编译器把隐含参数写成了 `void f(const T* const this)`！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": true,
+            "reason": "精准描述了常成员函数中 `this` 指针的底层类型与双重限制，正确。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": false,
+            "reason": "混淆了普通成员函数（`T* const`）与常成员函数（`const T* const`）的区别。"
+          }
+        ]
+      },
+      "videoQuery": "C++ this指针 const成员函数 常成员函数 原理",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-6",
+        "guideSectionId": "cpp-obj-ch-6-sec-1",
+        "guideLabel": "全章高频易错速查 · 第6章 类、对象与封装",
+        "guideKeyword": "类与对象"
+      }
+    },
+    {
       "id": "cpp-ch06-fill-01",
       "courseId": "cpp",
       "chapter": "第6章 类、对象与封装",
@@ -3825,6 +4618,32 @@
         "oneLineReason": "按声明顺序先成员后自身构造（`Y -> X -> B`），析构严格全镜像逆序（`b -> x -> y`）。"
       },
       "videoQuery": "C++ 组合类 成员对象 构造析构顺序 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-6",
+        "guideSectionId": "cpp-obj-ch-6-sec-1",
+        "guideLabel": "全章高频易错速查 · 第6章 类、对象与封装",
+        "guideKeyword": "类与对象"
+      }
+    },
+    {
+      "id": "cpp-ch06-fill-04",
+      "courseId": "cpp",
+      "chapter": "第6章 类、对象与封装",
+      "knowledgePoint": "构造函数参数校验、拷贝构造与静态极值聚合追踪",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 构造校验与静态统计",
+      "stem": "运行以下设备统计类程序，输出结果是 ____。\n```cpp\nclass Device {\n    int power;\n    static int cnt, maxP;\npublic:\n    Device(int p) : power(p < 0 ? 0 : p) {\n        ++cnt;\n        if (power > maxP) maxP = power;\n    }\n    Device(const Device &d) : power(d.power) { ++cnt; }\n    static void report() { cout << cnt << \" \" << maxP << endl; }\n};\nint Device::cnt = 0;\nint Device::maxP = 0;\nint main() {\n    Device d1(80), d2(-50), d3(120);\n    Device d4(d3);\n    Device::report();\n    return 0;\n}\n```",
+      "correctAnswer": "4 120",
+      "analysis": "1. `d1(80)`：`power = 80`，`cnt = 1`，`maxP = 80`。\n2. `d2(-50)`：负数经三目校验修正为 `0`，`cnt = 2`，`maxP` 仍为 `80`。\n3. `d3(120)`：`power = 120`，`cnt = 3`，`maxP` 更新为 `120`。\n4. `d4(d3)`：调用显式定义的拷贝构造函数，`power = 120`，`cnt` 自增为 `4`。\n5. `Device::report()` 输出 `4 120`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "4 120",
+        "oneLineReason": "3 次普通构造 + 1 次显式拷贝构造共使 `cnt = 4`，合法功率最大值为 `120`。",
+        "quickTrick": "既写了拷贝构造里的 `++cnt`，又在初始化列表对非法负值做了归零校验，是面向对象封装题的标准满分写法！"
+      },
+      "videoQuery": "C++ 构造函数参数校验 静态成员统计 拷贝构造",
       "sourceRef": {
         "guideDocId": "cpp-obj-handbook",
         "guideChapterId": "cpp-obj-ch-6",
@@ -4002,7 +4821,7 @@
       "chapter": "第6章 类、对象与封装",
       "knowledgePoint": "静态成员聚合统计与双类友元协作编程",
       "type": "综合大题",
-      "sourceTag": "老师作业原题",
+      "sourceTag": "往年真题专栏",
       "schoolBadge": "专题五 · 题库原题（静态统计 + 车船友元）",
       "stem": "完成以下两道期末高频面向对象设计小题：\n（1）设计银行账户类 `Account`：私有成员 `id`（`int`）、`balance`（`double`），静态成员 `accCount`（账户总数）与 `totalAssets`（总资产）。每创建一个对象自动累加人数与总资产；提供 `const` 成员函数 `show()` 及静态成员函数 `getAccCount()`、`getTotalAssets()`（写出完整类定义及静态成员类外初始化）；\n（2）设计 `Boat` 类与 `Car` 类，各含私有成员 `int weight`，编写全局友元函数 `int totalWeight(const Boat &b, const Car &c)` 返回两者总重量（注意前向声明避免编译错误）。",
       "correctAnswer": "参考代码：\n```cpp\n// (1) 银行账户静态统计类\nclass Account {\n    int id;\n    double balance;\n    static int accCount;\n    static double totalAssets;\npublic:\n    Account(int i, double b) : id(i), balance(b) {\n        ++accCount;\n        totalAssets += balance;\n    }\n    void show() const {\n        cout << id << \" \" << fixed << setprecision(1) << balance << endl;\n    }\n    static int getAccCount() { return accCount; }\n    static double getTotalAssets() { return totalAssets; }\n};\nint Account::accCount = 0;\ndouble Account::totalAssets = 0.0;\n\n// (2) 跨类友元函数（必须前向声明 Car）\nclass Car;\nclass Boat {\n    int weight;\npublic:\n    Boat(int w) : weight(w) {}\n    friend int totalWeight(const Boat &b, const Car &c);\n};\nclass Car {\n    int weight;\npublic:\n    Car(int w) : weight(w) {}\n    friend int totalWeight(const Boat &b, const Car &c);\n};\nint totalWeight(const Boat &b, const Car &c) {\n    return b.weight + c.weight;\n}\n```",
@@ -4464,6 +5283,114 @@
       }
     },
     {
+      "id": "cpp-ch07-mcq-09",
+      "courseId": "cpp",
+      "chapter": "第7章 继承、多态与运算符重载",
+      "knowledgePoint": "虚函数动态绑定 vs 基类对象值拷贝切片对比",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "多态高频 · 指针动态绑定 vs 切片",
+      "stem": "运行以下程序，输出结果是（ ）。\n```cpp\nclass Base {\n    int val;\npublic:\n    Base(int v) : val(v) {}\n    virtual void print() { cout << val << \" \"; }\n};\nclass Sub : public Base {\n    int val;\npublic:\n    Sub(int v) : Base(15), val(v) {}\n    void print() override { cout << val << \" \"; }\n};\nint main() {\n    Sub b(30);\n    Base *p = &b;\n    p->print();\n    Base a = b;\n    a.print();\n    return 0;\n}\n```",
+      "options": [
+        "A. `30 30`",
+        "B. `15 15`",
+        "C. `30 15`",
+        "D. `15 30`"
+      ],
+      "correctAnswer": "C",
+      "analysis": "1. `Sub b(30);` 初始化基类子对象的 `Base::val = 15`，派生类自身成员 `Sub::val = 30`。\n2. `Base *p = &b; p->print();` 通过**基类指针**调用虚函数，发生**运行时动态绑定**，调用 `Sub::print()`，输出 `30`。\n3. `Base a = b;` 是用派生类对象构造**基类值对象**，发生**对象切片（Object Slicing）**：只复制 `b` 中的 `Base` 部分（`val = 15`），且 `a` 的虚表指针指向 `Base` 的虚表，因此 `a.print()` 调用 `Base::print()`，输出 `15`！最终输出 `30 15`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "C",
+        "oneLineReason": "`p->print()` 经基类指针触发多态输出 `30`；`Base a = b` 发生对象切片，仅保留 `Base(15)` 输出 `15`。",
+        "quickTrick": "多态三要素缺一不可：「公有继承 + `virtual` 重写 + **基类指针或引用**调用」；直接拿基类值对象 `Base a = b` 接收一定切片失效！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "忽略了 `Base a = b;` 会发生对象切片，基类值对象绝不会表现出派生类多态行为。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": false,
+            "reason": "忽略了 `print()` 是虚函数，`Base*` 指针会动态绑定到 `Sub::print()`。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "指针调用输出派生类 `30`，值拷贝切片对象输出基类 `15`，正确。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "两次输出顺序完全相反。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 虚函数 多态 对象切片 Object Slicing",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-7",
+        "guideSectionId": "cpp-obj-ch-7-sec-1",
+        "guideLabel": "全章高频易错速查 · 第7章 继承、多态与运算符重载",
+        "guideKeyword": "继承与多态"
+      }
+    },
+    {
+      "id": "cpp-ch07-mcq-10",
+      "courseId": "cpp",
+      "chapter": "第7章 继承、多态与运算符重载",
+      "knowledgePoint": "成员函数形式 operator+ 导致左操作数无法隐式类型转换",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "运算符易错 · 成员 vs 友元重载",
+      "stem": "已知大整数类 `HugeInt` 定义如下：\n```cpp\nclass HugeInt {\n    long long v;\npublic:\n    HugeInt(long long n = 0) : v(n) {}\n    HugeInt operator+(const HugeInt &b) const { return HugeInt(v + b.v); }\n};\n```\n若在 `main` 中已有 `HugeInt h(25);`，关于表达式 `h + 10` 与 `10 + h` 的编译情况，下列判断**正确**的是（ ）。",
+      "options": [
+        "A. `h + 10` 和 `10 + h` 都能通过编译，结果均为 `35`",
+        "B. `h + 10` 可通过编译，但 `10 + h` 会编译报错",
+        "C. `10 + h` 可通过编译，但 `h + 10` 会编译报错",
+        "D. `h + 10` 和 `10 + h` 都会编译报错"
+      ],
+      "correctAnswer": "B",
+      "analysis": "当 `operator+` 作为**成员函数**重载时：\n- `h + 10` 被解释为 `h.operator+(10)`，右操作数 `10` 是普通形参，编译器会调用非 `explicit` 的转换构造函数 `HugeInt(10)` 隐式转换，因此**编译通过**；\n- `10 + h` 被解释为 `(10).operator+(h)`，C++ **不会**为成员函数的隐含调用者（左操作数 `*this`）执行用户自定义隐式类型转换，故报 `no match for 'operator+' (operand types are 'int' and 'HugeInt')`！\n若要同时支持 `h + 10` 与 `10 + h` 的对称混合运算，应将 `operator+` 重载为**友元/非成员函数** `friend HugeInt operator+(const HugeInt &a, const HugeInt &b)`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "成员版 `operator+` 允许右操作数隐式转换（`h + 10` 合法），但不对左操作数隐式转换（`10 + h` 报错）。",
+        "quickTrick": "对称二元运算符（`+`, `-`, `*`, `==`）工程铁律：想要 `10 + h` 和 `h + 10` 都合法，必须重载为**非成员/友元函数**！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "只有把 `operator+` 写成友元/非成员函数时，`10 + h` 才能对左操作数做隐式转换。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "成员 `operator+` 的右参支持隐式转换、左操作数不支持，故 `h + 10` 过而 `10 + h` 报错，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "左右操作数能否隐式转换的规则刚好说反了。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "`HugeInt(long long = 0)` 未加 `explicit`，因此 `h + 10` 可合法隐式转换。"
+          }
+        ]
+      },
+      "videoQuery": "C++ 运算符重载 成员函数 友元函数 隐式转换 对称运算",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-7",
+        "guideSectionId": "cpp-obj-ch-7-sec-1",
+        "guideLabel": "全章高频易错速查 · 第7章 继承、多态与运算符重载",
+        "guideKeyword": "继承与多态"
+      }
+    },
+    {
       "id": "cpp-ch07-tf-01",
       "courseId": "cpp",
       "chapter": "第7章 继承、多态与运算符重载",
@@ -4621,6 +5548,32 @@
       }
     },
     {
+      "id": "cpp-ch07-fill-04",
+      "courseId": "cpp",
+      "chapter": "第7章 继承、多态与运算符重载",
+      "knowledgePoint": "时钟类前置 ++ 进位归零与友元流输出追踪",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · 运算符重载追踪",
+      "stem": "运行以下时钟类程序，输出结果是 ____。\n```cpp\nclass MyTime {\n    int h, m, s;\npublic:\n    MyTime(int a = 0, int b = 0, int c = 0) : h(a), m(b), s(c) {}\n    MyTime &operator++() {\n        if (++s == 60) {\n            s = 0;\n            if (++m == 60) { m = 0; h = (h + 1) % 24; }\n        }\n        return *this;\n    }\n    friend ostream &operator<<(ostream &out, const MyTime &t) {\n        return out << t.h << \":\" << t.m << \":\" << t.s;\n    }\n};\nint main() {\n    MyTime t(23, 59, 58);\n    cout << ++t << \" \";\n    cout << ++t << endl;\n    return 0;\n}\n```",
+      "correctAnswer": "23:59:59 0:0:0",
+      "analysis": "1. 初值 `t = 23:59:58`。\n2. 第一次 `++t`：`++s` 得 `59`（未满 60），返回修改后的自身引用，流输出 `23:59:59`。\n3. 第二次 `++t`：`++s` 满 `60` 归 `0` -> `++m` 满 `60` 归 `0` -> `h = (23 + 1) % 24 = 0`，流输出 `0:0:0`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "23:59:59 0:0:0",
+        "oneLineReason": "第一次前置自增得 `23:59:59`，第二次触发秒->分->时连续进位并按 24 取模归零为 `0:0:0`。",
+        "quickTrick": "注意两条语句分开写 `cout << ++t` 避免了同一表达式中多次修改 `t` 的求值顺序陷阱，且输出不补零！"
+      },
+      "videoQuery": "C++ 运算符重载 前置自增 时钟类 友元输出",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-7",
+        "guideSectionId": "cpp-obj-ch-7-sec-1",
+        "guideLabel": "全章高频易错速查 · 第7章 继承、多态与运算符重载",
+        "guideKeyword": "继承与多态"
+      }
+    },
+    {
       "id": "cpp-ch07-sa-01",
       "courseId": "cpp",
       "chapter": "第7章 继承、多态与运算符重载",
@@ -4748,7 +5701,7 @@
       "chapter": "第7章 继承、多态与运算符重载",
       "knowledgePoint": "菱形虚继承（水上飞机模型）构造、多态与虚析构全序列追踪",
       "type": "综合大题",
-      "sourceTag": "老师作业原题",
+      "sourceTag": "往年真题专栏",
       "schoolBadge": "专题六 · 题库原题（水上飞机虚继承）",
       "stem": "阅读以下菱形虚继承程序（经典“水上飞机”继承模型），写出完整的标准输出结果，并解释为什么 `SEAPLANE` 构造初始化列表必须显式调用 `CRAFT(s)`：\n```cpp\n#include <iostream>\nusing namespace std;\nclass CRAFT {\nprotected:\n    int speed;\npublic:\n    CRAFT(int s) : speed(s) { cout << \"+CRAFT:\" << speed << endl; }\n    virtual ~CRAFT() { cout << \"-CRAFT:\" << speed << endl; }\n    virtual void show() { cout << \"C(\" << speed << \")\" << endl; }\n};\nclass PLANE : virtual public CRAFT {\nprotected:\n    int wing;\npublic:\n    PLANE(int s, int w) : CRAFT(s + 1), wing(w) { cout << \"+PLANE:\" << wing << endl; }\n    ~PLANE() { cout << \"-PLANE:\" << wing << endl; }\n};\nclass SHIP : virtual public CRAFT {\nprotected:\n    int draft;\npublic:\n    SHIP(int s, int d) : CRAFT(s + 2), draft(d) { cout << \"+SHIP:\" << draft << endl; }\n    ~SHIP() { cout << \"-SHIP:\" << draft << endl; }\n};\nclass SEAPLANE : public PLANE, public SHIP {\npublic:\n    SEAPLANE(int s, int w, int d) : CRAFT(s), PLANE(s, w), SHIP(s, d) {\n        cout << \"+SEAPLANE\" << endl;\n    }\n    ~SEAPLANE() { cout << \"-SEAPLANE\" << endl; }\n    void show() override {\n        cout << \"S(\" << speed << \",\" << wing << \",\" << draft << \")\" << endl;\n    }\n};\nint main() {\n    CRAFT *p = new SEAPLANE(400, 30, 5);\n    p->show();\n    delete p;\n    return 0;\n}\n```",
       "correctAnswer": "完整输出（共 9 行）：\n```text\n+CRAFT:400\n+PLANE:30\n+SHIP:5\n+SEAPLANE\nS(400,30,5)\n-SEAPLANE\n-SHIP:5\n-PLANE:30\n-CRAFT:400\n```\n原因：在虚继承体系中，虚基类 `CRAFT` 只构造一次，且**必须由最派生类 `SEAPLANE` 直接负责初始化**；中间类 `PLANE`（`CRAFT(s+1)`）与 `SHIP`（`CRAFT(s+2)`）中对虚基类构造函数的调用会被编译器自动忽略，所以最终 `speed` 等于 `400` 而非 `401` 或 `402`！",
@@ -4789,7 +5742,7 @@
       "chapter": "第7章 继承、多态与运算符重载",
       "knowledgePoint": "抽象类多态设计与时钟/复数运算符重载综合编程",
       "type": "综合大题",
-      "sourceTag": "老师作业原题",
+      "sourceTag": "往年真题专栏",
       "schoolBadge": "专题六 · 题库原题（多态计费 + 时钟运算符重载）",
       "stem": "完成以下两项面向对象压轴编码任务：\n（1）**抽象基类多态计费**：给定抽象基类 `TravelRecord` 含 `protected` 成员 `int inHoliday; double distance;` 及纯虚函数 `virtual double toll() const = 0;` 和虚析构函数。派生两个具体类：`CarRecord`（节假日 `inHoliday != 0` 免费，否则每公里 `0.6` 元）与 `TruckRecord`（无论是否节假日均每公里 `1.5` 元）。\n（2）**运算符重载时钟类 `MyTime`**：含私有成员 `int h, m, s;`（24 小时制），重载**前置自增 `++t`**（前进 1 秒，`23:59:59` 进位为 `0:0:0`）、**后置自增 `t++`**，以及友元流插入运算符 `<<`（按 `h:m:s` 输出）。",
       "correctAnswer": "参考代码：\n```cpp\n// (1) 抽象基类与多态派生类\nclass TravelRecord {\nprotected:\n    int inHoliday;\n    double distance;\npublic:\n    TravelRecord(int h, double d) : inHoliday(h), distance(d) {}\n    virtual double toll() const = 0;\n    virtual ~TravelRecord() {}\n};\nclass CarRecord : public TravelRecord {\npublic:\n    CarRecord(int h, double d) : TravelRecord(h, d) {}\n    double toll() const override { return inHoliday ? 0.0 : distance * 0.6; }\n};\nclass TruckRecord : public TravelRecord {\npublic:\n    TruckRecord(int h, double d) : TravelRecord(h, d) {}\n    double toll() const override { return distance * 1.5; }\n};\n\n// (2) 时钟类与前/后置 ++ 及 << 重载\nclass MyTime {\n    int h, m, s;\npublic:\n    MyTime(int a = 0, int b = 0, int c = 0) : h(a), m(b), s(c) {}\n    MyTime &operator++() {\n        if (++s == 60) {\n            s = 0;\n            if (++m == 60) {\n                m = 0;\n                h = (h + 1) % 24;\n            }\n        }\n        return *this;\n    }\n    MyTime operator++(int) {\n        MyTime old(*this);\n        ++(*this);\n        return old;\n    }\n    friend ostream &operator<<(ostream &out, const MyTime &t) {\n        return out << t.h << \":\" << t.m << \":\" << t.s;\n    }\n};\n```",
@@ -4815,6 +5768,47 @@
         "watchout": "千万别把后置 `operator++(int)` 的返回值写成引用 `MyTime&`——`old` 是局部栈对象，返回局部对象引用直接悬空崩溃！"
       },
       "videoQuery": "C++ 纯虚函数多态编程 运算符重载 时钟类",
+      "sourceRef": {
+        "guideDocId": "cpp-big-guide",
+        "guideChapterId": "cpp-big-ch-6",
+        "guideSectionId": "cpp-big-ch-6-sec-1",
+        "guideLabel": "大题通关指南 · 6. 继承多态、虚基类与运算符重载",
+        "guideKeyword": "虚函数"
+      }
+    },
+    {
+      "id": "cpp-ch07-big-04",
+      "courseId": "cpp",
+      "chapter": "第7章 继承、多态与运算符重载",
+      "knowledgePoint": "高精度大整数类 HugeInteger 设计（转换构造 + 竖式加法 + 友元运算符重载）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题六 · 题库原题（大整数类设计）",
+      "stem": "内置的 `long long` 最多只能精确表示约 19 位十进制整数。请设计一个支持任意位非负十进制大整数的类 `HugeInteger`：\n（1）私有成员用 `std::string digits;` 保存十进制数字串，编写静态辅助函数 `addStr(const string &a, const string &b)` 实现竖式高精度加法（从末位逐位相加并处理进位）；\n（2）提供三个重载构造函数，分别支持默认/整型 `long long n = 0`、`const string &s` 与 `const char *s` 构造；\n（3）重载友元输出运算符 `operator<<` 与**友元加法运算符 `operator+`**，使以下测试代码全部顺利编译并输出正确结果（请同时写出完整类实现及测试输出）：\n```cpp\nHugeInteger a(\"99999999999999999999\"), b(1);\ncout << (a + b) << endl;\ncout << (100 + a) << endl;\ncout << (a + \"23\") << endl;\n```",
+      "correctAnswer": "测试输出（3 行）：\n```text\n100000000000000000000\n100000000000000000099\n100000000000000000022\n```\n完整参考代码：\n```cpp\n#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nclass HugeInteger {\n    string digits;\n    static string addStr(const string &a, const string &b) {\n        string res;\n        int i = (int)a.size() - 1, j = (int)b.size() - 1, carry = 0;\n        while (i >= 0 || j >= 0 || carry > 0) {\n            int sum = carry;\n            if (i >= 0) sum += a[i--] - '0';\n            if (j >= 0) sum += b[j--] - '0';\n            res.push_back(static_cast<char>('0' + sum % 10));\n            carry = sum / 10;\n        }\n        reverse(res.begin(), res.end());\n        return res;\n    }\npublic:\n    HugeInteger(long long n = 0) : digits(to_string(n)) {}\n    HugeInteger(const string &s) : digits(s) {}\n    HugeInteger(const char *s) : digits(s) {}\n    friend HugeInteger operator+(const HugeInteger &a, const HugeInteger &b) {\n        return HugeInteger(addStr(a.digits, b.digits));\n    }\n    friend ostream &operator<<(ostream &out, const HugeInteger &x) {\n        return out << x.digits;\n    }\n};\n```",
+      "analysis": "本题把「高精度字符串算法」与「C++ 转换构造 + 友元运算符重载」融为一炉，有三个高频得分点：\n1. **高精度竖式循环条件**：`while (i >= 0 || j >= 0 || carry > 0)` 绝不能漏掉 `|| carry > 0`，否则 `999...9 + 1` 最高位进位 `1` 会直接丢失！低位先 `push_back` 后用 `reverse` 翻转得最终结果。\n2. **为什么必须同时提供 `const char *` 构造函数**：C++ 隐式类型转换最多只允许**一次用户自定义转换**！如果没有 `HugeInteger(const char *)`，那么 `a + \"23\"` 需要 `const char* -> string -> HugeInteger` 两步用户转换，编译会直接失败。\n3. **为什么 `operator+` 推荐写成友元函数**：只有非成员/友元版 `operator+(const HugeInteger&, const HugeInteger&)` 才能让左操作数 `100` 在 `100 + a` 中也触发隐式转换！",
+      "stepByStep": [
+        "步骤 1（编写竖式加法 `addStr`）：双指针 `i, j` 从两串末尾向左扫，维护进位 `carry`，循环条件包含 `carry > 0`，结果最后 `reverse`。",
+        "步骤 2（设计三重转换构造）：`HugeInteger(long long n = 0)`、`HugeInteger(const string &s)`、`HugeInteger(const char *s)`，确保整数字面量与 C 字符串都能一步隐式转换。",
+        "步骤 3（友元重载 `operator+` 与 `operator<<`）：对称支持 `a + b`、`100 + a`、`a + \"23\"` 及链式 `cout <<`。",
+        "步骤 4（核对 20 个 `9` 进位输出）：20 个 `9` 加 `1` 得 `1` 后跟 20 个 `0`；加 `100` 得 `1` 后跟 18 个 `0` 和 `99`；加 `23` 得 `1` 后跟 18 个 `0` 和 `22`。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "输出 `100000000000000000000` / `100000000000000000099` / `100000000000000000022`；关键点：`carry > 0`、`const char*` 转换构造、友元 `operator+`。",
+        "oneLineReason": "竖式加法留 `carry > 0`、补齐 `const char*` 构造避免二次隐式转换、友元 `operator+` 支持 `100 + a`。",
+        "triggers": [
+          "设计高精度大整数类、支持大整数与整数/字符串混合相加与流输出"
+        ],
+        "template": "大整数类三板斧：\n1. `while (i >= 0 || j >= 0 || carry)` 从个位累加并 `reverse`；\n2. 构造三件套：`long long` / `const string&` / `const char*`（缺 `const char*` 则 `a + \"23\"` 编不过！）；\n3. `friend HugeInteger operator+(const HugeInteger&, const HugeInteger&)` + `friend ostream& operator<<`。",
+        "steps": [
+          "实现 `static string addStr` 竖式加法与 `reverse`",
+          "补全 `long long`、`const string&`、`const char*` 三个构造函数",
+          "以 `friend` 形式实现 `operator+` 与 `operator<<`"
+        ],
+        "watchout": "两大隐蔽扣分点：① 漏写 `HugeInteger(const char *s)` 导致 `a + \"23\"` 触发两步用户转换而编译报错；② 把 `operator+` 写成成员函数导致 `100 + a` 编译报错！"
+      },
+      "videoQuery": "C++ 高精度加法 大整数类 HugeInteger 运算符重载",
       "sourceRef": {
         "guideDocId": "cpp-big-guide",
         "guideChapterId": "cpp-big-ch-6",
@@ -5145,6 +6139,114 @@
       }
     },
     {
+      "id": "cpp-ch08-mcq-07",
+      "courseId": "cpp",
+      "chapter": "第8章 模板与 STL 常用容器",
+      "knowledgePoint": "STL priority_queue 默认大根堆与 greater<int> 小根堆方向对比",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "STL 易错 · 优先队列堆方向",
+      "stem": "运行以下使用 STL 优先队列 `<queue>` 的程序段，输出结果是（ ）。\n```cpp\npriority_queue<int> pq1;\npriority_queue<int, vector<int>, greater<int>> pq2;\nfor (int x : {5, 1, 9, 3}) {\n    pq1.push(x);\n    pq2.push(x);\n}\ncout << pq1.top() << \" \" << pq2.top() << endl;\n```",
+      "options": [
+        "A. `1 9`",
+        "B. `9 1`",
+        "C. `9 9`",
+        "D. `5 5`"
+      ],
+      "correctAnswer": "B",
+      "analysis": "STL `priority_queue` 的比较器语义与 `std::sort` **刚好相反**：\n1. `priority_queue<int>` 默认使用 `less<int>`，构成**大根堆**，`top()` 返回最大元素 `9`；\n2. `priority_queue<int, vector<int>, greater<int>>` 传入 `greater<int>`，构成**小根堆**，`top()` 返回最小元素 `1`。\n因此输出 `9 1`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "`priority_queue` 默认 `less` 为大根堆（顶为 `9`），传 `greater<int>` 为小根堆（顶为 `1`）。",
+        "quickTrick": "考场防反口诀：「`sort` 用 `greater` 是降序（大在前），`priority_queue` 用 `greater` 却是**小根堆**（小在顶）」——因为堆顶在底层数组逻辑末尾！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "把 `priority_queue` 默认堆与 `greater<int>` 堆的方向完全记反了。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "`pq1` 大根堆顶为 `9`，`pq2` 小根堆顶为 `1`，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "把 `sort` 里 `greater` 的降序语义错误套用到了 `priority_queue`。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "误把优先队列当成了先进先出的普通 `queue`。"
+          }
+        ]
+      },
+      "videoQuery": "C++ STL priority_queue 优先队列 大根堆 小根堆 greater",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-8",
+        "guideSectionId": "cpp-obj-ch-8-sec-1",
+        "guideLabel": "全章高频易错速查 · 第8章 模板与 STL 容器",
+        "guideKeyword": "模板与STL"
+      }
+    },
+    {
+      "id": "cpp-ch08-mcq-08",
+      "courseId": "cpp",
+      "chapter": "第8章 模板与 STL 常用容器",
+      "knowledgePoint": "unordered_map 频次统计、自身互补边界条件与 count() 判存在",
+      "type": "单选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "STL 易错 · 哈希互补判重",
+      "stem": "以下程序试图找出数组中“找不到另一个不同位置元素与之相加等于 `T`”的孤单数并保持哈希表不被意外扩容。运行后输出结果是（ ）。\n```cpp\nvector<int> a = {3, 5, 7, 2};\nint T = 10;\nunordered_map<int, int> cnt;\nfor (int x : a) cnt[x]++;\nfor (int x : a) {\n    int y = T - x;\n    bool paired = (x == y) ? (cnt[x] >= 2) : (cnt.count(y) > 0);\n    if (!paired) cout << x << \" \";\n}\ncout << \"| size=\" << cnt.size() << endl;\n```",
+      "options": [
+        "A. `2 | size=4`",
+        "B. `5 2 | size=4`",
+        "C. `5 2 | size=5`",
+        "D. `3 7 | size=4`"
+      ],
+      "correctAnswer": "B",
+      "analysis": "1. 频次统计后 `cnt = {3:1, 5:1, 7:1, 2:1}`，`size = 4`。\n2. 逐项检查 `y = 10 - x`：\n   - `x = 3`：`y = 7 != 3`，`cnt.count(7) == 1` -> 已配对；\n   - `x = 5`：`y = 5 == x`（**自身互补陷阱**！），检查 `cnt[5] >= 2` 为 `false`（数组中只有一个 `5`，不能自己配自己） -> 输出 `5`；\n   - `x = 7`：`y = 3 != 7`，`cnt.count(3) == 1` -> 已配对；\n   - `x = 2`：`y = 8 != 2`，用 `cnt.count(8)` 查询返回 `0`（**且不会向哈希表插入键 `8`**！） -> 输出 `2`。\n3. 因全程未对不存在的键 `8` 使用 `cnt[8]`，最终 `cnt.size()` 仍为 `4`，输出 `5 2 | size=4`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "`5` 仅出现一次不能自配对、`2` 缺互补数 `8`，且用 `cnt.count(8)` 未触发默认插入，故输出 `5 2 | size=4`。",
+        "quickTrick": "哈希两数之和双防坑：① 当 `x == T - x` 必须判 `cnt[x] >= 2`；② 只读查询必须用 `.count(y)` 或 `.find(y)`，切忌 `cnt[y]` 污染容器大小！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "忽略了 `5 + 5 = 10` 时 `5` 仅出现 1 次不能与自身配对。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "输出孤单数 `5` 和 `2`，且 `count()` 不插入新键保持 `size=4`，正确。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "只有把 `cnt.count(y)` 误写成 `cnt[y] > 0` 时，查询 `8` 才会插入新键值对使 `size` 变成 `5`。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "逻辑取反，`3` 和 `7` 恰好互为配对。"
+          }
+        ]
+      },
+      "videoQuery": "C++ unordered_map count find 下标插入 两数之和 哈希表",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-8",
+        "guideSectionId": "cpp-obj-ch-8-sec-1",
+        "guideLabel": "全章高频易错速查 · 第8章 模板与 STL 容器",
+        "guideKeyword": "模板与STL"
+      }
+    },
+    {
       "id": "cpp-ch08-tf-01",
       "courseId": "cpp",
       "chapter": "第8章 模板与 STL 常用容器",
@@ -5277,6 +6379,32 @@
       }
     },
     {
+      "id": "cpp-ch08-fill-03",
+      "courseId": "cpp",
+      "chapter": "第8章 模板与 STL 常用容器",
+      "knowledgePoint": "STL sort Lambda 自定义比较器与区间调度贪心追踪",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "读程序填空 · STL 区间贪心",
+      "stem": "运行以下用 `std::sort` 求解最多互不重叠活动数的程序段，输出结果是 ____。\n```cpp\nvector<pair<int, int>> a = {{1, 5}, {2, 3}, {3, 6}, {5, 8}, {6, 9}};\nsort(a.begin(), a.end(), [](const pair<int, int> &u, const pair<int, int> &v) {\n    return u.second != v.second ? u.second < v.second : u.first < v.first;\n});\nint ans = 0, last = -1;\nfor (const auto &p : a) {\n    if (p.first >= last) {\n        ans++;\n        last = p.second;\n    }\n}\ncout << ans << \" \" << last << endl;\n```",
+      "correctAnswer": "3 9",
+      "analysis": "1. Lambda 比较器按**结束时间 `second` 升序**排列区间，排序后顺序为：`{2, 3}, {1, 5}, {3, 6}, {5, 8}, {6, 9}`。\n2. 贪心扫描（端点相接 `p.first >= last` 允许连续安排）：\n   - `{2, 3}`：`2 >= -1` 选中 -> `ans = 1, last = 3`；\n   - `{1, 5}`：`1 < 3` 冲突跳过；\n   - `{3, 6}`：`3 >= 3` 选中 -> `ans = 2, last = 6`；\n   - `{5, 8}`：`5 < 6` 冲突跳过；\n   - `{6, 9}`：`6 >= 6` 选中 -> `ans = 3, last = 9`。\n最终输出 `3 9`。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "3 9",
+        "oneLineReason": "按结束时间升序依次选 `{2,3}`、`{3,6}`、`{6,9}`，共 `3` 个活动，最后结束时刻为 `9`。",
+        "quickTrick": "区间调度最大不相交子集铁律：永远按**右端点（结束时间）升序**排序，绝不能按开始时间或区间长度排序！"
+      },
+      "videoQuery": "C++ sort Lambda 自定义比较器 区间调度 贪心算法",
+      "sourceRef": {
+        "guideDocId": "cpp-obj-handbook",
+        "guideChapterId": "cpp-obj-ch-8",
+        "guideSectionId": "cpp-obj-ch-8-sec-1",
+        "guideLabel": "全章高频易错速查 · 第8章 模板与 STL 容器",
+        "guideKeyword": "模板与STL"
+      }
+    },
+    {
       "id": "cpp-ch08-sa-01",
       "courseId": "cpp",
       "chapter": "第8章 模板与 STL 常用容器",
@@ -5363,7 +6491,7 @@
       "chapter": "第8章 模板与 STL 常用容器",
       "knowledgePoint": "手写泛型动态数组类模板 Vector<T>（自动扩容 + 深拷贝 + 删除）",
       "type": "综合大题",
-      "sourceTag": "老师作业原题",
+      "sourceTag": "往年真题专栏",
       "schoolBadge": "专题七 · 题库原题（类模板 Vector<T>）",
       "stem": "手写一个简化版泛型动态数组类模板 `template <typename T> class MyVector`，要求实现：\n（1）私有成员 `T *data; int sz, cap;` 与私有扩容函数 `grow()`（容量翻倍、搬迁元素并释放旧空间）；\n（2）默认构造（初始容量 4）、深拷贝构造、防自赋值拷贝赋值 `operator=` 及析构函数；\n（3）`int add(const T &x)`（自动扩容追加并返回原下标）、`T &operator[](int i)`、`void removeAt(int i)`（删除下标 `i` 处元素并左移后续元素）与 `int size() const`。",
       "correctAnswer": "完整参考代码：\n```cpp\ntemplate <typename T>\nclass MyVector {\n    T *data;\n    int sz, cap;\n    void grow() {\n        cap *= 2;\n        T *p = new T[cap];\n        for (int i = 0; i < sz; i++) p[i] = data[i];\n        delete[] data;\n        data = p;\n    }\npublic:\n    MyVector() : data(new T[4]), sz(0), cap(4) {}\n    MyVector(const MyVector &v) : data(new T[v.cap]), sz(v.sz), cap(v.cap) {\n        for (int i = 0; i < sz; i++) data[i] = v.data[i];\n    }\n    MyVector &operator=(const MyVector &v) {\n        if (this != &v) {\n            delete[] data;\n            cap = v.cap; sz = v.sz;\n            data = new T[cap];\n            for (int i = 0; i < sz; i++) data[i] = v.data[i];\n        }\n        return *this;\n    }\n    ~MyVector() { delete[] data; }\n    int size() const { return sz; }\n    T &operator[](int i) { return data[i]; }\n    int add(const T &x) {\n        if (sz == cap) grow();\n        data[sz] = x;\n        return sz++;\n    }\n    void removeAt(int i) {\n        for (int j = i; j + 1 < sz; j++) data[j] = data[j + 1];\n        --sz;\n    }\n};\n```",
@@ -5389,6 +6517,47 @@
         "watchout": "两大致命扣分点：① 在 `grow()` 或拷贝构造里对泛型 `T` 使用 `memcpy`（如果 `T = std::string` 会立刻崩溃！）；② `operator[]` 漏写引用 `&` 导致 `v[0] = x;` 无法编译！"
       },
       "videoQuery": "C++ 类模板 手写Vector 动态数组扩容 深拷贝 黑马程序员",
+      "sourceRef": {
+        "guideDocId": "cpp-big-guide",
+        "guideChapterId": "cpp-big-ch-7",
+        "guideSectionId": "cpp-big-ch-7-sec-1",
+        "guideLabel": "大题通关指南 · 7. 模板与 STL 容器综合编程",
+        "guideKeyword": "STL"
+      }
+    },
+    {
+      "id": "cpp-ch08-big-03",
+      "courseId": "cpp",
+      "chapter": "第8章 模板与 STL 常用容器",
+      "knowledgePoint": "栈操作容量合法性校验与 STL 排序区间调度贪心综合编程",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题七 · 题库原题（栈合法性 + 区间贪心）",
+      "stem": "完成以下两道期末高频 STL 与基础算法编程小题（写出完整规范的 C++ 函数，并给出指定样例的运行结果）：\n（1）**栈操作序列合法性判定**：假设某栈的最大容量为 `cap`，字符串 `ops` 由 `'S'`（入栈）与 `'X'`（出栈）组成。编写 `bool checkStackOps(const string &ops, int cap)`，判断该序列是否全程合法（任意时刻栈深不超过 `cap`、空栈不能出栈）且**结束时栈恰好为空**；并给出 `cap = 2` 时 `\"SSXXSX\"`、`\"SSSXXX\"`、`\"SXSSX\"` 三个序列的判定结果（输出 `YES`/`NO`）。\n（2）**活动安排区间调度贪心**：给定 `vector<pair<int, int>> iv` 表示若干活动的半开区间 `[start, end)`（前一个活动结束时刻等于后一个开始时刻视为不冲突）。编写 `int maxActivities(vector<pair<int, int>> &iv)`，用 `std::sort` 与自定义比较器求最多可安排的互不冲突活动数，并追踪样例 `{{1,4},{3,5},{0,6},{5,7},{3,9},{5,9},{6,10},{8,11}}` 的最终返回值。",
+      "correctAnswer": "（1）样例结果：`YES NO NO`\n参考代码：\n```cpp\nbool checkStackOps(const string &ops, int cap) {\n    int sz = 0;\n    for (char c : ops) {\n        if (c == 'S') {\n            if (++sz > cap) return false; // 超出栈容量\n        } else if (c == 'X') {\n            if (sz == 0) return false;    // 空栈下溢\n            --sz;\n        }\n    }\n    return sz == 0; // 结束时必须为空栈\n}\n```\n（2）样例返回值：`3`（选中 `{1,4}`, `{5,7}`, `{8,11}`）\n参考代码：\n```cpp\nint maxActivities(vector<pair<int, int>> &iv) {\n    sort(iv.begin(), iv.end(), [](const pair<int, int> &a, const pair<int, int> &b) {\n        if (a.second != b.second) return a.second < b.second;\n        return a.first < b.first;\n    });\n    int cnt = 0, lastEnd = -1;\n    for (const auto &p : iv) {\n        if (p.first >= lastEnd) {\n            cnt++;\n            lastEnd = p.second;\n        }\n    }\n    return cnt;\n}\n```",
+      "analysis": "1. **栈合法性三检**：不必真的申请 `stack<int>` 存数据，只需用单个计数器 `sz` 追踪当前栈深，同时守住三条红线：① 入栈后 `sz > cap` 上溢非法；② 出栈前 `sz == 0` 下溢非法；③ 扫描完毕后 `sz != 0`（如 `\"SXSSX\"` 结束还剩 1 个元素）同样非法！\n2. **区间调度贪心证明思路**：每次优先选择**结束时间最早**的活动，能为后续活动留出最大的剩余时间区间；排序后单遍 $O(n)$ 贪心扫描，整体时间复杂度 $O(n \\log n)$。样例排序后依次检查：`{1,4}` 选（`lastEnd=4`）-> `{3,5}`、`{0,6}` 跳过 -> `{5,7}` 选（`lastEnd=7`）-> `{3,9}`、`{5,9}`、`{6,10}` 跳过 -> `{8,11}` 选（`lastEnd=11`），共 `3` 个。",
+      "stepByStep": [
+        "步骤 1（栈深状态机）：遍历 `ops`，遇 `'S'` 先自增判 `> cap`，遇 `'X'` 先判 `== 0` 再自减，末尾返回 `sz == 0`。",
+        "步骤 2（核对栈样例）：`\"SSXXSX\"` 栈深 `1->2->1->0->1->0` 合法（`YES`）；`\"SSSXXX\"` 第 3 步栈深 `3 > 2` 越界（`NO`）；`\"SXSSX\"` 最终栈深 `1 != 0`（`NO`）。",
+        "步骤 3（区间按结束时间排序）：用 `std::sort` + Lambda 按 `a.second < b.second` 升序排列（满足严格弱序）。",
+        "步骤 4（贪心选择）：维护 `lastEnd = -1`，凡满足 `p.first >= lastEnd` 即计数并更新 `lastEnd = p.second`，样例得 `3`。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "(1) `YES NO NO`（检上溢 `> cap`、下溢 `== 0` 与终态 `sz == 0`）；(2) 返回 `3`（按结束时间升序贪心选 `{1,4}`, `{5,7}`, `{8,11}`）。",
+        "oneLineReason": "栈合法性用计数器守住「上溢/下溢/终态空」三红线；区间调度用 `sort` 按右端点升序后单遍贪心。",
+        "triggers": [
+          "判断入栈出栈序列合法性 / 实验室排期或活动安排最大不相交区间数"
+        ],
+        "template": "1. 栈序列判合法：单变量 `sz` 追踪，`'S'` 判 `++sz > cap`，`'X'` 判 `sz == 0` 再 `--sz`，最后 `return sz == 0;`；\n2. 区间调度：`sort` 按 `end` 升序 -> `if (start >= lastEnd) { cnt++; lastEnd = end; }`。",
+        "steps": [
+          "编写 `checkStackOps` 并逐一校验上溢、下溢与结束空栈条件",
+          "编写 `maxActivities`，用 `std::sort` 按活动结束时间升序排列",
+          "贪心扫描更新 `lastEnd`，核对两个样例的准确结果"
+        ],
+        "watchout": "两大高频失分点：① 栈合法性忘记检查循环结束时 `sz == 0`；② 区间调度 `sort` 误按开始时间或区间跨度排序，或把半开区间相接条件 `>=` 误写成 `>`！"
+      },
+      "videoQuery": "C++ 栈操作合法性 活动安排问题 区间调度 贪心算法",
       "sourceRef": {
         "guideDocId": "cpp-big-guide",
         "guideChapterId": "cpp-big-ch-7",
