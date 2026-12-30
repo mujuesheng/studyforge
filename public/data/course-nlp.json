@@ -1,0 +1,804 @@
+{
+  "courseId": "nlp",
+  "courseName": "自然语言处理",
+  "docs": [
+    {
+      "id": "nlp-core-overview",
+      "fileName": "自然语言处理全章核心模型、公式与架构演进总览.md",
+      "shortLabel": "★ 自然语言处理全章核心模型、公式与架构演进总览",
+      "role": "核心总览",
+      "resourceType": "guide",
+      "note": "系统覆盖自然语言处理 7 大核心章节：从分词与子词切分、N-gram 与数据平滑、词嵌入、HMM/CRF 序列标注、PCFG/CKY 与 RNN/LSTM/Attention，到 Transformer 预训练范式与现代 LLM/LoRA/KV Cache/对齐/RAG/评测体系。",
+      "sizeKB": 34.2,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "nlp-core-ch1",
+          "title": "第1章 NLP概述、文本预处理与中文分词",
+          "sections": [
+            {
+              "id": "nlp-core-ch1-sec",
+              "title": "核心概念、子词切分、中文分词与编辑距离",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第1章高频核心概念与考点速查",
+                  "text": "• NLP 四大经典难点：词汇与句法歧义（Ambiguity，如一词多义、结构歧义）、未登录词（OOV / Out-Of-Vocabulary，如新词、人名地名）、数据稀疏性（长尾分布遵循 Zipf 定律）与语境/常识依赖。\n• 语言知识库与语料库：Penn Treebank（经典英文句法标注树库）、WordNet（以同义词集 Synset 组织上下位/反义/部分整体语义关系的词汇语义网）、知网 HowNet（以义原 Sememe 刻画中文概念语义）。\n• 词干提取（Stemming）vs 词形还原（Lemmatization）：Stemming（如 Porter 算法）基于启发式规则粗暴截断词缀（`studies -> studi`），速度快但可能产出非合法词；Lemmatization 借助词性标注与词典还原为合法词元（`better -> good`, `am/is/are -> be`），精度高但开销大。\n• 中文分词两大歧义：交集型歧义（如「大学生」「研究生命」中字串 AJB 满足 AJ 与 JB 皆成词）与组合型歧义（如「才能」「马上」中 AB 整体成词且 A、B 各自独立成词，取决于语境）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "主流分词算法与子词（Subword）切分体系对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "方法 / 算法",
+                      "核心思想与流程",
+                      "优缺点与适用场景"
+                    ],
+                    [
+                      "FMM / BMM / BiMM",
+                      "基于词典的最大匹配（前向/后向/双向）；BiMM 择总词数更少者，词数相等择单字数更少者",
+                      "实现简单速度快，但依赖词典、难以解决组合型歧义与未登录词 OOV"
+                    ],
+                    [
+                      "最短路径 / 最少分词法",
+                      "构建词图 DAG，寻找切分词数最少或负对数语言模型概率之和最小的路径（Dijkstra / DP）",
+                      "兼顾全局词频概率，优于贪心最大匹配"
+                    ],
+                    [
+                      "序列标注分词（BMES）",
+                      "将中文分词转为字级别 4 分类标注：B（词首）、M（词中）、E（词尾）、S（单字词），常用 HMM/CRF/BiLSTM-CRF",
+                      "对未登录词（人名、新词）泛化能力强，主流工程与学术范式"
+                    ],
+                    [
+                      "BPE（字节对编码）",
+                      "自底向上：从字符集出发，每轮统计并合并词频最高的相邻符号对，直至达到预设词表大小（GPT/Llama 系列常用）",
+                      "无 OOV 问题，平衡词表大小与序列长度；合并顺序严格决定推理切分"
+                    ],
+                    [
+                      "WordPiece",
+                      "与 BPE 类似但合并准则不是原始共现频次，而是最大化语言模型似然增益 $\\frac{\\text{freq}(a,b)}{\\text{freq}(a)\\cdot\\text{freq}(b)}$（BERT 采用）",
+                      "优先合并高互信息词对，减少高频单字误合并"
+                    ],
+                    [
+                      "Unigram LM",
+                      "自顶向下：从超大候选子词集合出发，用 EM 算法迭代估计一元概率并剪枝使语料对数似然下降最小的子词（SentencePiece / T5 常用）",
+                      "支持概率采样正则化（Subword Regularization），多语言无空格文本友好"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "分词评测采用词边界跨度（Span）精确匹配下的精确率 $P = \\frac{\\text{正确切分词数}}{\\text{系统切分总词数}}$、召回率 $R = \\frac{\\text{正确切分词数}}{\\text{标准答案总词数}}$ 与调和平均 $F_1 = \\frac{2PR}{P+R}$。拼写纠错与串相似度核心度量是 Levenshtein 编辑距离：通过动态规划计算将串 $X$ 变为串 $Y$ 所需的最少插入、删除、替换操作数，时间与空间复杂度均为 $O(mn)$（滚动数组可优化空间至 $O(\\min(m,n))$）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch2",
+          "title": "第2章 统计语言模型与平滑技术",
+          "sections": [
+            {
+              "id": "nlp-core-ch2-sec",
+              "title": "N-gram、马尔可夫假设、信息论度量与平滑算法",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第2章核心公式与信息论关系网",
+                  "text": "• 链式法则与 $n$-gram 马尔可夫假设：句概率 $P(w_1\\dots w_T) = \\prod_{t=1}^T P(w_t\\mid w_1\\dots w_{t-1})$；$(n-1)$ 阶马尔可夫假设将其近似为 $P(w_t\\mid w_{t-n+1}\\dots w_{t-1})$。例如 Bigram（二元文法，1 阶马尔可夫）仅依赖前 1 个词：$P(w_t\\mid w_{t-1})$；Trigram（三元文法，2 阶马尔可夫）依赖前 2 个词。\n• 最大似然估计（MLE）：$P_{\\text{MLE}}(w_t\\mid w_{t-1}) = \\frac{C(w_{t-1}, w_t)}{C(w_{t-1})}$。致命缺陷——零概率问题：只要测试句出现一个训练语料未见的 $n$-gram，整句联合概率瞬间塌缩为 $0$，困惑度发散为 $+\\infty$！\n• 信息论核心量：信息熵 $H(p) = -\\sum p(x)\\log_2 p(x)$；交叉熵 $H(p,q) = -\\sum p(x)\\log_2 q(x)$；相对熵（KL 散度）$D_{\\text{KL}}(p\\|q) = \\sum p(x)\\log_2\\frac{p(x)}{q(x)} = H(p,q) - H(p) \\ge 0$（非对称）；互信息 $I(X;Y) = \\sum p(x,y)\\log_2\\frac{p(x,y)}{p(x)p(y)}$。\n• 困惑度（Perplexity）：$PP(W) = P(w_1\\dots w_N)^{-1/N} = 2^{H(p,q)}$（自然对数底时为 $e^{H_e}$），直观含义为「模型预测下一个词时的平均等概率分支因子」。$PP$ 越小说明测试集概率越高、语言模型越优（仅在同一词表与同一测试集上可直接横向比较）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "经典数据平滑（Data Smoothing）技术全景对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "平滑方法",
+                      "核心公式与机制",
+                      "特点与考场高频陷阱"
+                    ],
+                    [
+                      "拉普拉斯平滑（Add-1）",
+                      "$P_{\\text{Add-1}}(w_t\\mid w_{t-1}) = \\frac{C(w_{t-1}, w_t)+1}{C(w_{t-1})+V}$",
+                      "分母加词表大小 $V$ 而非总词数！当 $V$ 很大时从已见词抽走过多概率质量给未见词，实际效果偏弱"
+                    ],
+                    [
+                      "Add-$k$（Lidstone）平滑",
+                      "$P_{\\text{Add-}k}(w_t\\mid w_{t-1}) = \\frac{C(w_{t-1}, w_t)+k}{C(w_{t-1})+kV}\\ (0<k<1)$",
+                      "缩小加数 $k$ 减轻过度折扣，需在验证集上调优 $k$"
+                    ],
+                    [
+                      "Good-Turing 估计",
+                      "重估频次 $c^* = (c+1)\\frac{N_{c+1}}{N_c}$；未见事件总概率质量 $P_0 = \\frac{N_1}{N}$",
+                      "用「出现 $c+1$ 次的种类数 $N_{c+1}$」预测「出现 $c$ 次」；高阶频次存在 $N_{c+1}=0$ 需结合 Simple Good-Turing 拟合"
+                    ],
+                    [
+                      "线性插值（Interpolation）",
+                      "$\\hat{P}(w_t\\mid w_{t-2},w_{t-1}) = \\lambda_3 P_3 + \\lambda_2 P_2 + \\lambda_1 P_1,\\ \\sum\\lambda_i=1$",
+                      "始终融合各阶 $n$-gram，权重 $\\lambda_i$ 可用留出集 EM 算法求解"
+                    ],
+                    [
+                      "回退（Katz Backoff）",
+                      "高阶计数 $>0$ 时用折扣高阶概率；计数 $=0$ 时回退至低阶乘以归一化权重 $\\alpha$",
+                      "仅在未见时触发回退，保持条件概率之和严格为 1"
+                    ],
+                    [
+                      "Kneser-Ney 平滑",
+                      "绝对折扣 $d$ + 续接概率 $P_{\\text{cont}}(w) = \\frac{|\\{w': C(w',w)>0\\}|}{\\sum_{w''}|\\{w': C(w',w'')>0\\}|}$",
+                      "N-gram 时代最强平滑！低阶不用一元词频，而用「该词能接在多少种不同前导词后面」的多样性（解决 Francisco 现象）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "参数规模与阶数权衡：对于词表大小 $V$，Unigram 参数量为 $O(V)$，Bigram 为 $O(V^2)$，Trigram 为 $O(V^3)$。增大 $n$ 能捕获更长距离依赖（降低模型偏差），但参数空间呈指数爆炸导致数据极度稀疏（增大估计方差），这正是推动神经语言模型（NNLM）与词嵌入诞生的核心动机。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch3",
+          "title": "第3章 词向量与分布式表示",
+          "sections": [
+            {
+              "id": "nlp-core-ch3-sec",
+              "title": "离散表示、共现矩阵 PPMI/SVD 与静态神经词嵌入",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "分布式假说与词表示演进主线",
+                  "text": "• 分布式假说（Distributional Hypothesis，Firth 1957）：「观其伴，知其义」（You shall know a word by the company it keeps），即上下文分布相似的词具有相似语义。\n• One-Hot 独热编码三大缺陷：① 维度灾难（维数等于词表大小 $|V|$，动辄数十万）；② 高度稀疏（仅一位为 1）；③ 语义鸿沟（任意两个不同词向量严格正交，点积恒为 $0$，无法度量词间相似度）。\n• 向量空间模型（VSM / 词袋模型 BOW）与 TF-IDF：忽略词序将文档表示为权重向量，其中 $\\text{IDF}(t) = \\log\\frac{N}{\\text{df}(t)}$（或平滑版本 $\\log\\frac{N+1}{\\text{df}(t)+1}+1$）抑制全库高频停用词、突出强区分度关键词；文本分类传统特征选择指标还包括文档频率（DF）、互信息（MI）、信息增益（IG）与卡方统计（$\\chi^2$）。\n• 静态词向量 vs 上下文化表示：Word2Vec、GloVe、FastText 为每个词分配单一固定向量，无法区分一词多义（如「苹果手机」与「吃苹果」）；直到 ELMo、BERT 等动态上下文表示才解决多义词表征问题。"
+                },
+                {
+                  "type": "h3",
+                  "text": "四大经典词表示与词嵌入模型深度对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "模型 / 方法",
+                      "核心原理与优化目标",
+                      "关键特性与对比要点"
+                    ],
+                    [
+                      "共现矩阵 + PPMI + SVD",
+                      "$\\text{PMI}(w,c)=\\log_2\\frac{P(w,c)}{P(w)P(c)}$，$\\text{PPMI}=\\max(0,\\text{PMI})$，再用截断 SVD 降维得稠密向量（LSA）",
+                      "利用全局共现统计；PPMI 消除未共现 $\\log 0=-\\infty$ 与噪声负相关；矩阵分解开销大且难增量更新"
+                    ],
+                    [
+                      "Word2Vec（CBOW）",
+                      "给定窗口内上下文词向量求和/平均，预测中心词 $P(w_t\\mid w_{t-c}\\dots w_{t+c})$",
+                      "训练速度更快，对高频词和语法关系平滑表示效果好"
+                    ],
+                    [
+                      "Word2Vec（Skip-gram）",
+                      "给定中心词 $w_t$，分别预测窗口内每个上下文词 $P(w_{t+j}\\mid w_t)$",
+                      "单样本产生更多预测对，小语料与低频词表示显著优于 CBOW"
+                    ],
+                    [
+                      "Word2Vec 加速技巧",
+                      "负采样（Negative Sampling，选 $K$ 个噪声词按 $P_n(w)\\propto f(w)^{3/4}$ 采样转二分类）与层次 Softmax（Huffman 树将 $O(|V|)$ 降至 $O(\\log_2|V|)$）",
+                      "彻底避开全词表 Softmax 分母求和的 $O(|V|)$ 瓶颈；$3/4$ 次幂平滑适度提升低频词被采作负例的概率"
+                    ],
+                    [
+                      "GloVe",
+                      "全局对数双线性回归：$J=\\sum_{i,j} f(X_{ij})(w_i^T\\tilde{w}_j + b_i + \\tilde{b}_j - \\log X_{ij})^2$",
+                      "兼具「全局共现矩阵统计」与「局部窗口预测」双重优势；加权函数 $f(X_{ij})$ 防止极高频停用词主导损失"
+                    ],
+                    [
+                      "FastText",
+                      "将每个词拆分为字符级 $n$-gram 子词集合，词向量等于其所有字符 $n$-gram 向量之和",
+                      "原生处理形态丰富语言与未登录词（OOV），即便测试词未在训练集出现也可由子词拼出词向量"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "词向量类比推理：高质量分布式词向量呈现线性语义结构，例如 $\\vec{v}(\\text{King}) - \\vec{v}(\\text{Man}) + \\vec{v}(\\text{Woman}) \\approx \\vec{v}(\\text{Queen})$，检索最近邻时通常使用余弦相似度 $\\cos(u,v) = \\frac{u^T v}{\\|u\\|_2 \\|v\\|_2}$ 以消除词频导致的向量模长偏差。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch4",
+          "title": "第4章 序列标注：HMM、Viterbi与CRF",
+          "sections": [
+            {
+              "id": "nlp-core-ch4-sec",
+              "title": "标注体系、HMM三大问题、维特比解码与条件随机场",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "序列标注体系与 HMM 核心骨架",
+                  "text": "• 典型序列标注任务与体系：词性标注（POS，如 N/V/ADJ）、中文分词（BMES 四标签：词首 B、词中 M、词尾 E、单字 S）、命名实体识别（NER，BIO 或 BIOES 体系，如 `B-PER`、`I-PER`、`B-LOC`、`O`；$K$ 类实体在 BIO 下共 $2K+1$ 个标签，在 BIOES 下共 $4K+1$ 个标签）。\n• 隐马尔可夫模型（HMM）五元组 $\\lambda = (S, O, \\pi, A, B)$ 与两大强假设：① 齐次一阶马尔可夫性：$P(q_t\\mid q_1\\dots q_{t-1}) = P(q_t\\mid q_{t-1})$（状态转移仅看上一状态）；② 观测独立性假设：$P(o_t\\mid q_1\\dots q_T, o_1\\dots o_T) = P(o_t\\mid q_t)$（当前观测仅由当前隐状态生成）。\n• HMM 三大基本问题与对应算法：\n  1. 评估问题（给定 $\\lambda, O$ 求 $P(O\\mid\\lambda)$）$\\to$ 前向算法（Forward）或后向算法（Backward），复杂度由暴力 $O(T N^T)$ 降至 $O(T N^2)$；\n  2. 解码问题（给定 $\\lambda, O$ 求最优隐状态序列 $Q^* = \\arg\\max_Q P(Q\\mid O,\\lambda)$）$\\to$ 维特比算法（Viterbi），动态规划取 $\\max$ 并回溯，复杂度 $O(T N^2)$；\n  3. 学习问题（仅给定观测 $O$ 估计参数 $\\lambda$）$\\to$ Baum-Welch 算法（EM 算法的特例，利用前向-后向变量 $\\gamma_t(i), \\xi_t(i,j)$ 迭代更新）；若标注数据齐全则直接用极大似然计数统计。\n• 拼音转汉字输入法建模：将拼音序列视为观测序列 $O$，候选汉字序列视为隐状态序列 $Q$；转移概率 $A$ 由汉字 Bigram 语言模型提供，发射概率 $B$ 由拼音-汉字发音概率提供，通过 Viterbi 算法解码最可能汉字串。"
+                },
+                {
+                  "type": "h3",
+                  "text": "生成式 vs 判别式：HMM、MEMM 与线性链 CRF 深度对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比维度",
+                      "HMM（隐马尔可夫）",
+                      "MEMM（最大熵马尔可夫）",
+                      "Linear-Chain CRF（线性链条件随机场）"
+                    ],
+                    [
+                      "模型类型",
+                      "生成式模型，建模联合概率 $P(X,Y)$",
+                      "判别式模型，建模条件概率 $P(Y\\mid X)$",
+                      "判别式模型，建模条件概率 $P(Y\\mid X)$"
+                    ],
+                    [
+                      "图模型结构",
+                      "有向概率图模型",
+                      "有向概率图模型",
+                      "无向概率图模型"
+                    ],
+                    [
+                      "归一化方式",
+                      "每状态局部转移与发射概率归一化",
+                      "每个状态节点局部归一化 $P(y_t\\mid y_{t-1}, x)$",
+                      "整条序列全局配分函数归一化 $Z(x)=\\sum_{y'}\\exp(S(x,y'))$"
+                    ],
+                    [
+                      "特征表达能力",
+                      "受观测独立性限制，难融入上下文窗口、词缀、大小写等重叠特征",
+                      "支持任意全局观测特征",
+                      "支持任意非独立、长距离重叠特征及状态转移特征"
+                    ],
+                    [
+                      "标记偏置问题",
+                      "无（生成式联合分布不产生局部竞争偏置）",
+                      "严重存在！状态出度越少，单步转移概率越集中，低熵状态会忽略观测特征",
+                      "彻底解决！全局归一化让所有候选路径在统一分母 $Z(x)$ 下公平竞争"
+                    ],
+                    [
+                      "典型解码/训练",
+                      "Viterbi / Baum-Welch（或监督 MLE）",
+                      "Viterbi / 局部最大熵优化",
+                      "Viterbi / L-BFGS 或梯度下降（BiLSTM-CRF 端到端）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-hmm-viterbi-setup.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：HMM 词性标注状态转移图（隐状态 N/V、初始分布 $\\pi$、转移矩阵 $A$）与发射概率矩阵 $B$ 结构示意。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch5",
+          "title": "第5章 句法分析与经典神经网络NLP",
+          "sections": [
+            {
+              "id": "nlp-core-ch5-sec",
+              "title": "PCFG/CKY、依存句法、RNN/LSTM/GRU、Seq2Seq与注意力机制",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "句法分析与神经序列建模核心要点",
+                  "text": "• 成分句法（短语结构，Constituency）vs 依存句法（Dependency）：前者以非终结符短语（NP/VP/S）构成树，用 PCFG + CKY 求解；后者直接建立词与词之间的有向修饰关系（中心词 Head $\\to$ 修饰词 Dependent，如 `nsubj`/`dobj`），不含短语节点，常用基于转移（Transition-based，如 Arc-Standard 的 Shift/Left-Arc/Right-Arc 栈缓冲操作，$O(n)$ 线性时间）或基于图（Graph-based，如最大生成树 MST / Eisner 算法）方法。\n• PCFG 与 CKY（CYK）算法：概率上下文无关文法要求同一左部非终结符 $A$ 的所有产生式概率之和 $\\sum_\\beta P(A\\to\\beta)=1$，整棵句法树概率为所有使用规则概率连乘。CKY 要求文法必先化为乔姆斯基范式（CNF：仅含二元规则 $A\\to BC$ 与终端规则 $A\\to w$），自底向上按跨度填充上三角表，时间复杂度 $O(n^3 |G|)$。句法评测指标（PARSEVAL）包含标记精确率（LP）、标记召回率（LR）与交叉括号数（Crossing Brackets）。\n• RNN 随时间反向传播（BPTT）梯度消失/爆炸：跨 $k$ 步连乘雅可比矩阵 $\\prod W_{hh}^T \\text{diag}(1-h_j^2)$。若权重谱半径（最大奇异值）$<1$ 则指数衰减导致梯度消失（难学长程依赖）；$>1$ 则指数增长导致梯度爆炸（用梯度裁剪 Gradient Clipping 解决）。\n• LSTM 与 GRU：LSTM 引入独立细胞状态（Cell State）线性加法通路 $C_t = f_t\\odot C_{t-1} + i_t\\odot\\tilde{C}_t$，当遗忘门 $f_t\\approx 1$ 时梯度近似无损回传；GRU 将遗忘门与输入门合为单一更新门 $z_t$、增设重置门 $r_t$ 并合并细胞与隐藏状态，参数减少约 $25\\%$，训练更快。\n• Seq2Seq 与注意力机制：经典编码器-解码器将变长源句压缩为单一固定长度上下文向量 $c$，长句存在严重信息瓶颈；Bahdanau（加性 MLP 对齐）与 Luong（点积/双线性对齐）注意力让解码器每步动态关注源端所有隐状态 $c_t = \\sum_j \\alpha_{tj} h_j$。\n• 解码策略：贪心搜索（Greedy）每步仅选局部最大易陷次优；集束搜索（Beam Search）每步维护 Top-$k$ 候选前缀并常加长度归一化 $\\frac{1}{L^\\alpha}\\sum\\log P$ 避免偏好短句；核采样（Top-$p$）与 Top-$k$ 采样、温度系数 $T$ 用于开放式文本生成控多样性。"
+                },
+                {
+                  "type": "h3",
+                  "text": "RNN / LSTM / GRU 与注意力评分函数核心公式对照"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "结构 / 机制",
+                      "核心计算式",
+                      "工程与理论意义"
+                    ],
+                    [
+                      "LSTM 三门与细胞状态",
+                      "$f_t=\\sigma(W_f[h_{t-1},x_t]+b_f)$，$i_t=\\sigma(\\dots)$，$o_t=\\sigma(\\dots)$；$C_t=f_t\\odot C_{t-1}+i_t\\odot\\tilde{C}_t$，$h_t=o_t\\odot\\tanh(C_t)$",
+                      "4 组权重矩阵，加法高速公路缓解梯度消失；参数量约为同维度 Vanilla RNN 的 4 倍"
+                    ],
+                    [
+                      "GRU 两门结构",
+                      "更新门 $z_t$、重置门 $r_t$；$h_t=(1-z_t)\\odot h_{t-1} + z_t\\odot\\tilde{h}_t$",
+                      "3 组权重矩阵，无独立 $C_t$，在中小数据集上常与 LSTM 持平且更快"
+                    ],
+                    [
+                      "Bahdanau 加性注意力",
+                      "$e_{tj} = v_a^T \\tanh(W_a s_{t-1} + U_a h_j)$",
+                      "使用解码器上一步状态 $s_{t-1}$，允许编码器与解码器隐维不同"
+                    ],
+                    [
+                      "Luong 乘性/点积注意力",
+                      "Dot：$s_t^T h_j$；General：$s_t^T W_a h_j$",
+                      "使用解码器当前步状态 $s_t$，矩阵乘法并行效率极高，直接启发 Transformer"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-lstm-cell-architecture.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：LSTM 单元内部三门机制（遗忘门、输入门、输出门）与细胞状态线性高速公路（CEC）结构示意。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch6",
+          "title": "第6章 Transformer与预训练语言模型",
+          "sections": [
+            {
+              "id": "nlp-core-ch6-sec",
+              "title": "自注意力、多头机制、位置编码、归一化与三大预训练范式",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Transformer 架构五大核心设计原理解密",
+                  "text": "• Scaled Dot-Product Attention：$\\text{Attention}(Q,K,V)=\\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$。为何除以 $\\sqrt{d_k}$？若 $q,k$ 各分量独立零均值单位方差，则内积 $q^T k = \\sum_{i=1}^{d_k} q_i k_i$ 方差为 $d_k$；当 $d_k$ 较大时点积幅值过大，将 Softmax 推入极度饱和区（概率趋近 one-hot、梯度趋近 $0$），除以 $\\sqrt{d_k}$ 恰好将方差拉回 $1$！\n• Multi-Head Attention（MHA）：将 $d_{\\text{model}}$ 拆分为 $h$ 个头（每头 $d_k = d_v = d_{\\text{model}}/h$），各自在不同表示子空间并行计算注意力后拼接并经 $W^O$ 投影；总计算量与单头相当，却能同时捕获指代、句法、语义等多重依赖。自注意力序列路径长度为 $O(1)$（支持全并行训练），但计算与显存复杂度为 $O(n^2 d)$。\n• 位置编码（Positional Encoding）：自注意力本身置换等变（Permutation Equivariant，不感知词序），必须显式注入位置信息：① 正弦余弦绝对位置编码（Sinusoidal PE）：$\\text{PE}_{(pos,2i)}=\\sin(pos/10000^{2i/d})$，利用三角和角公式使 $pos+k$ 的编码可表示为 $pos$ 的线性变换；② 旋转位置编码（RoPE，Llama/Qwen 主流）：对 $Q, K$ 施加按位置角旋转的复数/二维正交变换，使内积 $q_m^T k_n$ 自然仅依赖相对位置 $(m-n)$，兼具外推性与线性注意力兼容。\n• LayerNorm vs BatchNorm & Pre-LN vs Post-LN：NLP 文本变长且批次统计方差波动剧烈，BatchNorm 沿 Batch 维归一化失效；LayerNorm 沿单样本单 Token 的特征维 $d_{\\text{model}}$ 归一化，独立于 Batch 与 Padding。现代大模型普遍采用 Pre-LN（先 LN 再进入 Attention/FFN，残差主干无遮挡）替代原始 Post-LN，训练极稳定、大幅降低对 Warmup 的敏感度（常用更轻量的 RMSNorm 去掉均值中心化）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "预训练语言模型三大架构范式全景对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "范式与代表模型",
+                      "注意力掩码机制",
+                      "预训练目标",
+                      "核心优势与典型任务"
+                    ],
+                    [
+                      "Encoder-only（BERT / RoBERTa）",
+                      "双向全可见自注意力（Full Mask）",
+                      "MLM（掩码语言模型：随机选 15% Token，其中 80% 换 `[MASK]`、10% 随机词、10% 保持不变）+ NSP（RoBERTa 移除 NSP 改动态掩码）",
+                      "双向上下文语义表征极强，擅长分类、NER、抽取式问答、语义检索；原生不适合自回归开放生成"
+                    ],
+                    [
+                      "Decoder-only（GPT 系列 / Llama / Qwen）",
+                      "单向因果下三角掩码（Causal Mask，未来位填 $-\\infty$）",
+                      "CLM（因果自回归语言模型，预测下一 Token：$P(w_t\\mid w_{<t})$）",
+                      "训练与生成完全一致、无预训练-微调 `[MASK]` 鸿沟、Scaling 扩展性最佳；统治现代大语言模型"
+                    ],
+                    [
+                      "Encoder-Decoder（T5 / BART）",
+                      "编码器双向 + 解码器因果自注意 + 交叉注意力（Cross-Attention）",
+                      "T5 采用 Span Corruption（文本片段挖空重构）；BART 采用去噪自编码（乱序/删词重构）",
+                      "天然适配条件生成与 Seq2Seq 任务（翻译、摘要、结构化抽取）"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-transformer-attention-arch.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：左为 Scaled Dot-Product Attention 矩阵运算流程；右为 BERT 双向、GPT 因果下三角与 T5 前缀双向+因果三种注意力掩码矩阵对比。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-core-ch7",
+          "title": "第7章 大语言模型、对齐、RAG与评测指标",
+          "sections": [
+            {
+              "id": "nlp-core-ch7-sec",
+              "title": "Scaling Laws、KV Cache、PEFT/LoRA、对齐、RAG与生成评测",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "现代大语言模型工程与算法核心体系",
+                  "text": "• Scaling Laws（缩放定律）：Kaplan 与 Chinchilla（Hoffmann et al.）定律表明，LLM 交叉熵损失与模型参数量 $N$、训练 Token 数 $D$、计算量 $C\\approx 6ND$ 呈平滑幂律关系；Chinchilla 算力最优配比指出参数与数据量应同步扩展（约 $D \\approx 20N$，即每 1B 参数配约 20B Token）。\n• 推理阶段与 KV Cache：自回归推理分为 Prefill（预填充，整段 Prompt 并行计算，算力受限 Compute-bound，决定首字延迟 TTFT）与 Decode（逐 Token 生成，访存受限 Memory-bandwidth-bound，决定每字延迟 TPOT）。KV Cache 缓存历史各层 Key/Value 避免重复计算，将单步复杂度由 $O(S^2)$ 降至 $O(S)$，但显存占用为 $2\\cdot L\\cdot B\\cdot S\\cdot (n_{kv}\\cdot d_h)\\cdot \\text{bytes}$，工程上以 GQA（分组查询注意力）与 MQA（多查询注意力）压缩 KV 头数。\n• 指令微调（SFT）与参数高效微调（PEFT / LoRA）：LoRA 冻结预训练权重 $W_0\\in\\mathbb{R}^{d\\times k}$，引入低秩旁路 $\\Delta W = \\frac{\\alpha}{r}BA$（$A\\in\\mathbb{R}^{r\\times k}$ 高斯初始化，$B\\in\\mathbb{R}^{d\\times r}$ 全零初始化保证初始 $\\Delta W=0$）；训练参数量骤降至 $r(d+k)$，推理前可直接合并 $W'=W_0+\\frac{\\alpha}{r}BA$，**零推理额外延迟**！QLoRA 进一步结合 4-bit NormalFloat（NF4）量化与双重量化实现消费级显卡微调大模型。\n• 人类偏好对齐（RLHF / PPO vs DPO）：经典 RLHF 三阶段为 SFT $\\to$ 奖励模型（RM，基于 Bradley-Terry 成对偏好排序损失）$\\to$ PPO 强化学习（最大化奖励同时加 KL 散度惩罚 $\\beta D_{\\text{KL}}(\\pi_\\theta\\|\\pi_{\\text{ref}})$ 防 Reward Hacking 与模式崩溃）。DPO（Direct Preference Optimization）通过闭式变换消去显式 RM 与 PPO 采样，直接用偏好对 $(x, y_w, y_l)$ 优化分类交叉熵损失，训练极稳定省显存。\n• 检索增强生成（RAG）：将外部知识库切块（Chunking）并经双塔 Embedding 编码入向量数据库，查询时通过稠密向量检索（+ BM25 稀疏混合检索与 Reranker 重排）召回 Top-$k$ 证据片段拼接进 Prompt，有效缓解大模型知识过时、私有域缺失与事实幻觉（Hallucination）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "NLP 生成与理解核心自动评测指标速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "评测指标",
+                      "核心公式与侧重点",
+                      "考场高频陷阱与局限"
+                    ],
+                    [
+                      "BLEU-$N$（机器翻译）",
+                      "$\\text{BLEU} = \\text{BP}\\cdot\\exp\\left(\\sum_{n=1}^N w_n \\ln p_n\\right)$，含 Clipping 截断精确率与简短惩罚 $\\text{BP}=\\min(1, e^{1-r/c})$",
+                      "本质偏重精确率（Precision）！必须用 Clipping 防重复刷词（如全输出 the），用 BP 防输出极短句刷高 $p_n$；忽略同义替换与语义等价"
+                    ],
+                    [
+                      "ROUGE-N / ROUGE-L（文本摘要）",
+                      "ROUGE-N 计算 $n$-gram 召回率；ROUGE-L 基于最长公共子序列（LCS，不要求连续但须保序）计算 $R_{\\text{lcs}}, P_{\\text{lcs}}, F_1$",
+                      "本质偏重召回率（Recall），衡量关键信息是否漏摘；LCS 允许中间插词但不能颠倒词序"
+                    ],
+                    [
+                      "Exact Match（EM）与 Token F1（抽取式问答）",
+                      "EM 要求预测答案与标准答案去标点归一化后完全一致；F1 按词袋重叠算精确率与召回率调和平均",
+                      "SQuAD 等 QA 基准双核心指标，F1 对部分重叠更宽容"
+                    ],
+                    [
+                      "BERTScore / LLM-as-a-Judge",
+                      "用预训练模型上下文嵌入算词级余弦相似度，或用强模型按量表打分",
+                      "弥补表层字面匹配（BLEU/ROUGE）无法识别同义改写的缺陷"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-lora-kvcache-visual.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：左为 LoRA 低秩旁路微调及推理合并原理图；右为 32 层 $d=4096$（FP16）模型下 MHA、GQA 与 MQA 的 KV Cache 显存随序列长度变化曲线。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nlp-big-guide",
+      "fileName": "自然语言处理7大高频手演与量化计算大题通关宝典.md",
+      "shortLabel": "★ 自然语言处理 7 大高频手演与量化计算大题通关宝典",
+      "role": "计算大题",
+      "resourceType": "guide",
+      "note": "直击自然语言处理 7 大必考手演与量化计算大题：FMM/BMM 与 BPE 合并轨迹、Bigram+平滑与困惑度 PPL、TF-IDF/PPMI/Word2Vec 负采样、HMM 前向与 Viterbi 完整动态规划填表、PCFG-CKY 句法分析、Scaled Dot-Product Attention 矩阵手算，以及 BLEU/ROUGE/LoRA 参数量与 KV Cache 显存精算。",
+      "sizeKB": 28.6,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "nlp-big-ch1",
+          "title": "专题一：中文分词（FMM/BMM/BiMM）、BPE 合并轨迹与编辑距离 DP 手演",
+          "sections": [
+            {
+              "id": "nlp-big-ch1-sec",
+              "title": "三大文本预处理手演通关模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒定型与满分步骤",
+                  "text": "• FMM / BMM / BiMM 双向最大匹配：\n  1. 确定词典最大词长 $M$；FMM 从左向右每次试长度 $M, M-1, \\dots, 1$，BMM 从右向左同理，未命中按单字切分；\n  2. BiMM 消歧规则：若 FMM 与 BMM 结果不同，① 优先选**总词数更少**者；② 若总词数相同，优先选**单字词数量更少**者（如「研究生命的起源」：FMM 得 `研究生/命/的/起源` 共 4 词 2 单字，BMM 得 `研究/生命/的/起源` 共 4 词 1 单字，BiMM 择 BMM！）。\n• BPE 子词合并铁律：\n  1. 词尾加终止符 `</w>` 后拆成字符序列；每轮统计所有相邻符号对的**加权频次（按词频累加）**；\n  2. 合并最高频对并立刻更新全语料表示；推理切分新词时**必须严格按训练学得的合并表先后顺序**依次尝试合并！\n• Levenshtein 编辑距离填表：\n  初始化 $D[i,0]=i,\\ D[0,j]=j$；递推 $D[i,j]=\\min\\{D[i-1,j]+1\\text{（删）},\\ D[i,j-1]+1\\text{（插）},\\ D[i-1,j-1]+\\text{cost}(x_i,y_j)\\text{（替/等）}\\}$。注意审清题目替换代价为 $1$（标准 Levenshtein）还是 $2$（部分教材定义）！"
+                },
+                {
+                  "type": "h3",
+                  "text": "例题验算表：\"horse\" → \"ros\" 标准编辑距离（替换代价 = 1）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "$D[i,j]$",
+                      "$\\varepsilon$",
+                      "r",
+                      "o",
+                      "s"
+                    ],
+                    [
+                      "$\\varepsilon$",
+                      "0",
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    [
+                      "h",
+                      "1",
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    [
+                      "o",
+                      "2",
+                      "2",
+                      "1",
+                      "2"
+                    ],
+                    [
+                      "r",
+                      "3",
+                      "2",
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "s",
+                      "4",
+                      "3",
+                      "3",
+                      "2"
+                    ],
+                    [
+                      "e",
+                      "5",
+                      "4",
+                      "4",
+                      "3"
+                    ]
+                  ]
+                },
+                {
+                  "type": "p",
+                  "text": "最终距离 $D[5,3]=3$（一条最优路径：`h→r` 替换、`r` 删除、`e` 删除，共 3 步；若替换代价改为 2，则 $D[5,3]=4$）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch2",
+          "title": "专题二：Bigram 概率估计、数据平滑（Add-1/Good-Turing）与困惑度 PPL 精算",
+          "sections": [
+            {
+              "id": "nlp-big-ch2-sec",
+              "title": "语言模型与信息论手算必拿分框架",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Bigram 与困惑度避坑四大铁律",
+                  "text": "1. **句首与句尾标记计数**：每句开头补 `<s>`、结尾补 `</s>`；句长 $N$ 统计被预测的 Token 数，**包含 `</s>` 但不包含 `<s>`**！（例如 `<s> 我 爱 自然 语言 </s>` 共预测 5 个条件概率，$N=5$）。\n2. **MLE vs Add-1 分母差异**：MLE 分母为 $C(w_{i-1})$；拉普拉斯平滑分子加 $1$、分母加词表大小 $V$；Add-$k$ 分子加 $k$、分母加 $kV$。务必先逐条列出每个词的 Unigram 频次与 Bigram 频次防漏数！\n3. **困惑度换算**：$PP(W) = P(W)^{-1/N} = \\left(\\prod_{i=1}^N \\frac{1}{P(w_i\\mid w_{i-1})}\\right)^{1/N}$；若给出分布 $p, q$ 求信息论指标，先算 $H(p)=-\\sum p\\log_2 p$ 与 $H(p,q)=-\\sum p\\log_2 q$，再用 $D_{\\text{KL}}(p\\|q)=H(p,q)-H(p)$ 与 $PP(q)=2^{H(p,q)}$ 一键校验！\n4. **Good-Turing 速算**：未见事件总概率质量 $P_{\\text{unseen}}=\\frac{N_1}{N}$；频次为 $c$ 的事件重估计数 $c^*=(c+1)\\frac{N_{c+1}}{N_c}$，对应平滑概率 $P^*(w)=\\frac{c^*}{N}$。"
+                },
+                {
+                  "type": "h3",
+                  "text": "三种平滑估计式对比速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "估计方法",
+                      "Bigram 条件概率公式",
+                      "对未见词对 $C(w_{i-1},w_i)=0$ 的结果"
+                    ],
+                    [
+                      "MLE（无平滑）",
+                      "$\\frac{C(w_{i-1}, w_i)}{C(w_{i-1})}$",
+                      "$0$（导致整句概率为 $0$、$PP=+\\infty$）"
+                    ],
+                    [
+                      "拉普拉斯（Add-1）",
+                      "$\\frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + V}$",
+                      "$\\frac{1}{C(w_{i-1})+V} > 0$"
+                    ],
+                    [
+                      "Add-$k$ 平滑",
+                      "$\\frac{C(w_{i-1}, w_i) + k}{C(w_{i-1}) + kV}$",
+                      "$\\frac{k}{C(w_{i-1})+kV} > 0$"
+                    ],
+                    [
+                      "线性插值（二元）",
+                      "$\\lambda P_{\\text{MLE}}(w_i\\mid w_{i-1}) + (1-\\lambda)P_{\\text{MLE}}(w_i)$",
+                      "$(1-\\lambda)P_{\\text{MLE}}(w_i) > 0$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch3",
+          "title": "专题三：TF-IDF 检索排序、共现矩阵 PPMI 与 Word2Vec 负采样梯度计算",
+          "sections": [
+            {
+              "id": "nlp-big-ch3-sec",
+              "title": "词表示与负采样手算模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "词表示三大计算题零错模板",
+                  "text": "• TF-IDF 与余弦相似度四步闭环：① 统计每个词的文档频次 $\\text{df}(t)$；② 算 $\\text{IDF}(t)=\\log_2(N/\\text{df}(t))$（审清对数底数是 $\\log_2$、$\\log_{10}$ 还是 $\\ln$）；③ 逐元素乘得文档与查询的 TF-IDF 向量；④ 算 $\\cos(d, q)=\\frac{d\\cdot q}{\\|d\\|_2 \\|q\\|_2}$ 并降序输出检索排名。\n• 共现矩阵 PPMI 三步法：① 求总频次 $N=\\sum_{i,j} C_{ij}$、行边缘概率 $P(w_i)$、列边缘概率 $P(c_j)$ 与联合概率 $P(w_i,c_j)=C_{ij}/N$；② 对非零项算 $\\text{PMI}=\\log_2\\frac{P(w,c)}{P(w)P(c)}$；③ 负值及 $C_{ij}=0$ 项一律截断为 $0$ 得 PPMI。\n• Word2Vec 负采样单步更新：中心词 $u$、正上下文 $v_+$、负样本 $v_-$ 的损失函数为 $L = -\\ln\\sigma(v_+^T u) - \\sum_{k=1}^K \\ln\\sigma(-v_k^T u)$；利用 $\\frac{d}{dz}[-\\ln\\sigma(z)] = \\sigma(z)-1$ 与 $\\frac{d}{dz}[-\\ln\\sigma(-z)] = \\sigma(z)$，立得中心词梯度 $\\frac{\\partial L}{\\partial u} = (\\sigma(v_+^T u)-1)v_+ + \\sum_{k=1}^K \\sigma(v_k^T u)v_k$，最后按 $u \\leftarrow u - \\eta\\frac{\\partial L}{\\partial u}$ 更新！"
+                },
+                {
+                  "type": "h3",
+                  "text": "词向量方法核心计算公式与复杂度速览"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "任务 / 公式",
+                      "关键表达式",
+                      "常见易错点"
+                    ],
+                    [
+                      "余弦相似度",
+                      "$\\cos(d,q) = \\frac{\\sum_k d_k q_k}{\\sqrt{\\sum_k d_k^2}\\sqrt{\\sum_k q_k^2}}$",
+                      "切勿漏对查询向量 $q$ 同样乘以 IDF 权重！"
+                    ],
+                    [
+                      "PPMI",
+                      "$\\max\\left(0,\\ \\log_2\\frac{P(w,c)}{P(w)P(c)}\\right)$",
+                      "$C_{ij}=0$ 时 $\\text{PMI}=-\\infty$，对应 $\\text{PPMI}=0$"
+                    ],
+                    [
+                      "Word2Vec 参数量",
+                      "输入矩阵 $W\\in\\mathbb{R}^{|V|\\times d}$ + 输出矩阵 $W'\\in\\mathbb{R}^{|V|\\times d}$，共 $2|V|d$",
+                      "莫漏掉上下文输出嵌入矩阵 $W'$！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch4",
+          "title": "专题四：HMM 前向算法、Viterbi 完整动态规划填表（词性/拼音）与 CRF 计算",
+          "sections": [
+            {
+              "id": "nlp-big-ch4-sec",
+              "title": "序列标注三大压轴计算大题全解",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "前向（Sum）vs 维特比（Max）一字定乾坤",
+                  "text": "• **前向算法（求 $P(O\\mid\\lambda)$）**：初始化 $\\alpha_1(i)=\\pi_i b_i(o_1)$；递推 $\\alpha_t(j)=\\left[\\sum_{i=1}^N \\alpha_{t-1}(i)a_{ij}\\right]b_j(o_t)$；终结 $P(O\\mid\\lambda)=\\sum_{i=1}^N \\alpha_T(i)$。\n• **维特比算法（求最优序列 $Q^*$）**：初始化 $\\delta_1(i)=\\pi_i b_i(o_1),\\ \\psi_1(i)=0$；递推 $\\delta_t(j)=\\max_i[\\delta_{t-1}(i)a_{ij}]\\cdot b_j(o_t)$ 且**同步记录胜出前驱** $\\psi_t(j)=\\arg\\max_i[\\delta_{t-1}(i)a_{ij}]$；终结取 $q_T^*=\\arg\\max_i \\delta_T(i)$ 后从 $T$ 到 $1$ 逆序回溯！（切忌在 $t$ 步直接把局部最大拼起来，必须从终态按 $\\psi$ 指针回溯！）。\n• **拼音转汉字 HMM 建模**：观测为拼音序列，隐状态为候选汉字；长序列工程实现时全部取对数 $\\ln$，将概率连乘转为对数概率相加防浮点下溢。\n• **线性链 CRF 概率计算**：对每条候选标签序列 $y$ 计算总非归一化势能得分 $S(x,y)=\\sum_t u(y_t,x_t) + \\sum_{t=2}^T t(y_{t-1},y_t)$，求全局配分函数 $Z(x)=\\sum_{y'}\\exp(S(x,y'))$，最终 $P(y\\mid x)=\\frac{\\exp(S(x,y))}{Z(x)}$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-hmm-viterbi-trellis.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-2：观测序列「研究 / 发展 / 计划」的 HMM 维特比完整动态规划格架图，展示每步候选竞争、剪枝路径与回溯所得最优路径 N → V → N（$P^*=0.0252$）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch5",
+          "title": "专题五：PCFG-CKY 句法分析填表、LSTM 单步计算、Attention 与 Beam Search",
+          "sections": [
+            {
+              "id": "nlp-big-ch5-sec",
+              "title": "句法分析与经典神经序列大题模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "CKY、LSTM 与注意力/解码手算秘籍",
+                  "text": "• **PCFG + CKY 填表四步法**：① 确认文法已是 CNF（仅 $A\\to BC$ 与 $A\\to w$）；② 填对角线 $[i,i]$ 词法规则概率；③ 按跨度 $L=2,3,\\dots,n$ 逐斜线枚举切分点 $k\\in[i,j-1]$，查表 $[i,k]$ 与 $[k+1,j]$ 匹配规则 $A\\to BC$ 并算 $P(A\\to BC)\\cdot P(B[i,k])\\cdot P(C[k+1,j])$；④ 若同一单元同一非终结符有多条推导（歧义句！），只保留最大概率并记录回溯切分点。\n• **LSTM 单步前向计算**：依次算出遗忘门 $f_t=\\sigma(\\cdot)$、输入门 $i_t=\\sigma(\\cdot)$、候选记忆 $\\tilde{C}_t=\\tanh(\\cdot)$ $\\to$ 更新细胞状态 $C_t=f_t C_{t-1}+i_t\\tilde{C}_t$ $\\to$ 算输出门 $o_t=\\sigma(\\cdot)$ $\\to$ 得隐藏状态 $h_t=o_t\\tanh(C_t)$。（常用基准值：$\\sigma(0)=0.5,\\ \\sigma(1)\\approx 0.7311,\\ \\tanh(1)\\approx 0.7616$）。\n• **Luong 点积注意力**：① 算相似度得分 $e_j = s_t^T h_j$；② Softmax 归一化得权重 $\\alpha_j = \\frac{e^{e_j}}{\\sum_m e^{e_m}}$（验算 $\\sum\\alpha_j=1$）；③ 加权求和得上下文向量 $c_t = \\sum_j \\alpha_j h_j$。\n• **Beam Search（束宽 $k$）**：第 1 步选 Top-$k$ 词；以后每步从当前 $k$ 条活跃前缀各展开 $|V|$ 个候选，计算累计概率（或累计对数概率），在全部 $k|V|$ 个候选中仅保留全局 Top-$k$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/nlp/nlp-cky-chart-setup.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-2：经典中文歧义句「他 看 好 书」的 CNF PCFG 规则集与待填 CKY 上三角动态规划表结构。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch6",
+          "title": "专题六：Transformer 缩放点积注意力矩阵计算、多头参数量与位置编码推导",
+          "sections": [
+            {
+              "id": "nlp-big-ch6-sec",
+              "title": "Transformer 量化计算与数学推导通杀模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Attention 矩阵手算与 $\\sqrt{d_k}$ 缩放证明满分步骤",
+                  "text": "• **Scaled Dot-Product Attention 矩阵手算四步**：\n  1. 计算原始相似度矩阵 $S = QK^T \\in \\mathbb{R}^{n\\times n}$；\n  2. 逐元素除以 $\\sqrt{d_k}$ 得缩放分数 $\\tilde{S} = S / \\sqrt{d_k}$（若为解码器因果注意力，则将上三角 $j > i$ 全部置为 $-\\infty$！）；\n  3. 对每一行独立执行 Softmax 得注意力权重矩阵 $A$（验算每行之和严格为 $1$，且因果掩码上三角恒为 $0$）；\n  4. 矩阵右乘 $V$ 得输出 $Z = AV$。\n• **$\\sqrt{d_k}$ 方差缩放证明**：设 $q_i, k_i$ 独立同分布，均值 $0$ 方差 $1$，则 $\\mathbb{E}[q_i k_i]=0$、$\\text{Var}(q_i k_i)=\\mathbb{E}[q_i^2]\\mathbb{E}[k_i^2]=1$；故 $\\text{Var}(q^T k)=\\sum_{i=1}^{d_k} 1 = d_k$；缩放后 $\\text{Var}\\left(\\frac{q^T k}{\\sqrt{d_k}}\\right)=\\frac{d_k}{d_k}=1$，有效防止 Softmax 饱和梯度消失。\n• **Transformer 单层参数量速算（无偏置）**：多头注意力 MHA 含 $W^Q,W^K,W^V,W^O$ 四个 $d\\times d$ 矩阵，共 $4d^2$；前馈网络 FFN（中间维 $4d$）含两矩阵，共 $2\\times d\\times 4d = 8d^2$；单层主干合计 $12d^2$！"
+                },
+                {
+                  "type": "h3",
+                  "text": "Transformer Base（$d_{\\text{model}}=512,\\ h=8,\\ d_{ff}=2048$）关键维度速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "子模块",
+                      "矩阵尺寸",
+                      "无偏置参数量"
+                    ],
+                    [
+                      "Multi-Head Attention（$W^Q,W^K,W^V,W^O$）",
+                      "4 个 $512\\times 512$（拆 8 头每头 $d_k=64$）",
+                      "$4\\times 512^2 = 1{,}048{,}576$"
+                    ],
+                    [
+                      "Feed-Forward Network（$W_1, W_2$）",
+                      "$512\\times 2048$ 与 $2048\\times 512$",
+                      "$2\\times 512\\times 2048 = 2{,}097{,}152$"
+                    ],
+                    [
+                      "单层 Transformer Block 主干合计",
+                      "MHA + FFN（不含 LN 微量参数）",
+                      "$12\\times 512^2 = 3{,}145{,}728$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nlp-big-ch7",
+          "title": "专题七：LoRA 参数量、KV Cache 显存、BLEU/ROUGE 与 DPO 损失精算",
+          "sections": [
+            {
+              "id": "nlp-big-ch7-sec",
+              "title": "大模型工程量化与评测指标压轴计算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "第7章四大工程与评测计算铁律",
+                  "text": "• **LoRA 参数量与压缩比**：对 $W_0\\in\\mathbb{R}^{d\\times k}$ 施加秩为 $r$ 的 LoRA，单矩阵可训练参数为 $r(d+k)$；当 $d=k$ 时（如 $W^Q,W^V$），单矩阵压缩比为 $\\frac{2dr}{d^2}=\\frac{2r}{d}$！跨 $L$ 层、每层适配 $m$ 个方阵时，总 LoRA 参数 $= 2mLdr$。\n• **KV Cache 显存精算公式**：\n  $$\\text{KV\\_Bytes} = 2 \\times L \\times B \\times S \\times (n_{kv} \\cdot d_h) \\times \\text{bytes\\_per\\_elem}$$\n  其中系数 $2$ 代表 Key 和 Value 两份缓存；FP16/BF16 取 $\\text{bytes}=2$，INT8 取 $1$；换算 GiB 除以 $1024^3$（切忌混淆 $10^9$ 与 $2^{30}$！）。采用 GQA（$n_{kv}$ 组）相比 MHA（$n_h$ 头）显存严格压缩 $n_h / n_{kv}$ 倍！\n• **BLEU-$N$ 手算四步**：① 对每阶 $n$-gram 统计候选频次并用参考最大频次 **Clip 截断**，算修正精确率 $p_n$；② 比较候选词长 $c$ 与参考词长 $r$，算简短惩罚 $\\text{BP}=1$（若 $c>r$）或 $e^{1-r/c}$（若 $c\\le r$）；③ 计算几何平均 $\\text{BLEU-}N = \\text{BP}\\cdot\\left(\\prod_{n=1}^N p_n\\right)^{1/N}$。\n• **ROUGE-L 手算**：求候选与参考的最长公共子序列长度 $\\text{LCS}$；算 $R_{\\text{lcs}}=\\frac{\\text{LCS}}{r}$、$P_{\\text{lcs}}=\\frac{\\text{LCS}}{c}$ 及 $F_1=\\frac{2R_{\\text{lcs}}P_{\\text{lcs}}}{R_{\\text{lcs}}+P_{\\text{lcs}}}$。\n• **DPO 单样本损失**：$\\mathcal{L}_{\\text{DPO}} = -\\ln\\sigma\\left(\\beta\\left[\\ln\\frac{\\pi_\\theta(y_w\\mid x)}{\\pi_{\\text{ref}}(y_w\\mid x)} - \\ln\\frac{\\pi_\\theta(y_l\\mid x)}{\\pi_{\\text{ref}}(y_l\\mid x)}\\right]\\right)$，本质是拉大好回答 $y_w$ 相对参考模型的隐式奖励边距！"
+                },
+                {
+                  "type": "h3",
+                  "text": "典型 7B 规模模型（$L=32, d=4096, n_h=32, d_h=128$, FP16）工程指标速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "工程指标",
+                      "具体配置",
+                      "精确计算结果"
+                    ],
+                    [
+                      "LoRA（$r=16$，32 层 Q+V）",
+                      "$2\\times 32\\times 2\\times 4096\\times 16$",
+                      "$8{,}388{,}608$（约 $8.39\\text{M}$，占 Q+V 原参 $0.78125\\%$）"
+                    ],
+                    [
+                      "MHA KV Cache（$S=4096, B=1$）",
+                      "$n_{kv}=32$，每 Token $512\\text{ KiB}$",
+                      "$2{,}048\\text{ MiB} = 2.00\\text{ GiB}$"
+                    ],
+                    [
+                      "GQA KV Cache（$S=4096, B=1$）",
+                      "$n_{kv}=8$（4 倍压缩）",
+                      "$512\\text{ MiB} = 0.50\\text{ GiB}$"
+                    ],
+                    [
+                      "MQA KV Cache（$S=4096, B=1$）",
+                      "$n_{kv}=1$（32 倍压缩）",
+                      "$64\\text{ MiB} = 0.0625\\text{ GiB}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

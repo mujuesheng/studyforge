@@ -1,0 +1,620 @@
+{
+  "courseId": "rev",
+  "courseName": "软件逆向工程",
+  "docs": [
+    {
+      "id": "rev-core-overview",
+      "fileName": "软件逆向工程全章x86汇编调用约定与PE结构核心速查总览.md",
+      "shortLabel": "★ 软件逆向工程全章 x86 汇编、调用约定与 PE 结构核心速查总览",
+      "role": "考前速查",
+      "resourceType": "guide",
+      "note": "覆盖《软件逆向工程》全七章核心知识点：x86 通用寄存器与小端序、EFLAGS 状态标志、核心指令集语义、四大函数调用约定与栈帧结构、C/C++ 控制流与虚函数表逆向、PE 文件格式与 RVA/FOA 换算及三表机制、动态调试断点、ESP 定律脱壳、代码混淆与反调试检测全景速查。",
+      "sizeKB": 28.4,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "rev-core-ch1",
+          "title": "第1章 逆向工程基础与 x86 体系架构：静态/动态分析、小端序、寄存器与 EFLAGS",
+          "sections": [
+            {
+              "id": "rev-core-ch1-sec",
+              "title": "第1章 逆向工程基础与 x86 体系架构：静态/动态分析、小端序、寄存器与 EFLAGS",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "逆向分析方法论与指令执行周期核心要点",
+                  "text": "• **静态分析（Static Analysis）vs 动态分析（Dynamic Analysis）**：静态分析在**不运行目标程序**的前提下解析文件格式、反汇编代码、识别字符串与导入表（代表工具：IDA Pro、Ghidra、PEview、LordPE）；优点是能窥视全貌和未触发分支、安全无副作用，缺点是难以直接穿透加壳、加密与运行时自解密代码。动态分析通过在受控环境/调试器中**实际执行目标程序**并设置断点、单步跟踪观察寄存器与内存变化（代表工具：x64dbg、OllyDbg、WinDbg）；优点是直击运行时解密后的真实指令与数据，缺点是仅覆盖当前执行路径且需面对反调试检测。实战中永远遵循**「静动结合」**原则。\n• **IA-32 指令执行周期**：基本周期包含三步：**取指（Fetch）→ 译码（Decode）→ 执行（Execute）**；若指令涉及存储器操作数，则额外需要**取内存操作数（Fetch Memory Operand）**与**写内存操作数（Store Memory Operand）**两个步骤。\n• **为何访存远慢于访问寄存器**：寄存器位于 CPU 内部，通常只需 $1$ 个时钟周期；访问主存必须经历「地址送地址总线 → 置位读取引脚 `RD` → 等待存储芯片响应时钟周期 → 经数据总线传回目标操作数」，每步都消耗额外总线周期，因此编译器优化核心之一是尽可能将热点变量驻留寄存器。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/rev/rev-x86-regs-endian.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：IA-32 32 位通用寄存器嵌套映射关系、小端序（Little-Endian）内存字节排列规则与 EFLAGS 核心状态标志位一览。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "寄存器分类",
+                      "寄存器名（32/16/8 位）",
+                      "典型用途与逆向识别特征",
+                      "高频考纲注意事项"
+                    ],
+                    [
+                      "通用算术/数据",
+                      "`EAX`/`AX`/`AH`/`AL`",
+                      "累加器、乘除默认操作数、**函数默认返回值**",
+                      "修改 `AL/AX` 不清空 `EAX` 高位！"
+                    ],
+                    [
+                      "基址与通用保存",
+                      "`EBX`/`BX`/`BH`/`BL`",
+                      "数据段基址指针、被调用者保护寄存器",
+                      "常用于保存跨函数调用不变的基址"
+                    ],
+                    [
+                      "计数与对象指针",
+                      "`ECX`/`CX`/`CH`/`CL`",
+                      "`LOOP`/串操作/可变移位计数器、C++ `thiscall` 的 `this` 指针",
+                      "移位超过 1 位的可变计数只能用 `CL`"
+                    ],
+                    [
+                      "扩展与 I/O",
+                      "`EDX`/`DX`/`DH`/`DL`",
+                      "32 位 `MUL`/`DIV` 高 32 位（`EDX:EAX`）、`fastcall` 第 2 参",
+                      "无符号 `DIV` 前必 `XOR EDX, EDX`，有符号 `IDIV` 前必 `CDQ`！"
+                    ],
+                    [
+                      "变址寄存器",
+                      "`ESI`/`SI`、`EDI`/`DI`",
+                      "串操作源指针（`ESI`）与目的指针（`EDI`）",
+                      "方向由 `DF` 标志决定：`CLD` 正向递增，`STD` 逆向递减"
+                    ],
+                    [
+                      "栈指针寄存器",
+                      "`EBP`/`BP`、`ESP`/`SP`",
+                      "`EBP` 指向当前栈帧基址；`ESP` 始终指向栈顶",
+                      "`[EBP+正偏移]` 是实参，`[EBP-负偏移]` 是局部变量"
+                    ],
+                    [
+                      "指令与段寄存器",
+                      "`EIP`、`CS/DS/SS/ES/FS/GS`",
+                      "`EIP` 指向**下一条待执行指令**；Windows 下 `FS:[0]` 指向 TEB/TIB",
+                      "`EIP` 不可用 `MOV` 直接修改，只能通过 `JMP/CALL/RET` 改变"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "小端序、补码表示、EFLAGS 四大标志与 SIB 寻址铁律",
+                  "text": "• **小端序（Little-Endian）**：x86 采用小端存储，**低有效字节（LSB）存放在低内存地址，高有效字节（MSB）存放在高内存地址**。例如 `DWORD 0x12345678` 在低→高地址依次存储为 `78 56 34 12`；PE 魔数 `0x5A4D` 在磁盘前两字节为 `4D 5A`（ASCII `'M'`, `'Z'`）。\n• **补码与字节偏移**：有符号数以二进制补码存储（如 8 位 `SByte -4 = 0xFC`，16 位 `SWord -16 = 0xFFF0`，8 位范围 $[-128, 127]$）。汇编数组下标加减按**字节**计而非元素个数，对 `WORD`（2 字节）数组 `arr+4` 指向第 $3$ 个元素（下标 $2$），相邻变量 `var3 - 2` 可直接落入紧邻的前一变量 `var2` 末尾！\n• **EFLAGS 五大核心标志位**：\n  1. **ZF（Zero Flag，bit 6）**：结果为 $0$ 时置 $1$；\n  2. **CF（Carry Flag，bit 0）**：**无符号**加减法最高位进位或借位时置 $1$（对有符号运算无意义）；\n  3. **SF（Sign Flag，bit 7）**：等于运算结果的最高有效位（符号位），负数为 $1$、非负为 $0$（`SF` 与 `ZF` 不可能同时为 $1$）；\n  4. **OF（Overflow Flag，bit 11）**：**有符号**运算超范围溢出时置 $1$（同号相加变异号，或异号相减得错号，如 `0x7F + 1 = 0x80` 或 `NEG -128` 均使 `OF=1`！）；\n  5. **PF（Parity Flag，bit 2）**：结果**最低 8 位**中比特 `1` 的个数为偶数时置 $1$。\n• **保护模式 SIB 通用寻址公式**：`[Base + Index * Scale + Disp]`，其中 `Scale` 仅可取 $1, 2, 4, 8$，且 `ESP` **不能**作为变址寄存器 `Index`。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch2",
+          "title": "第2章 x86 核心指令系统与语义精解：传送、算术、移位、条件跳转与串操作",
+          "sections": [
+            {
+              "id": "rev-core-ch2-sec",
+              "title": "第2章 x86 核心指令系统与语义精解：传送、算术、移位、条件跳转与串操作",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "数据传送辨析（MOV / MOVZX / MOVSX / LEA / XCHG）与操作数铁律",
+                  "text": "• **MOV 合法性四红线**：① 源与目的操作数**宽度必须完全一致**；② **不允许两个操作数同时为内存操作数**（`MOV [mem1], [mem2]` 非法）；③ 目的操作数**不能是立即数或 `CS`/`EIP`**；④ **不能将立即数直接送入段寄存器**（须经通用寄存器中转）。\n• **MOVZX（零扩展）vs MOVSX（符号扩展）**：目的操作数必须为**更宽的通用寄存器**。例如 `AL = 0x85`（无符号 $133$，有符号 $-123$）：`MOVZX EAX, AL` 得 `0x00000085`；`MOVSX EAX, AL` 按最高位 `1` 扩展得 `0xFFFFFF85`。\n• **LEA（Load Effective Address）vs MOV**：`MOV EAX, [EBX + ESI*4 + 0x18]` 计算地址后**读取该地址处的内存值**送入 `EAX`；`LEA EAX, [EBX + ESI*4 + 0x18]` **不访问内存**，直接把算出的有效地址值 `EBX + ESI*4 + 0x18` 存入 `EAX`！编译器极常借 `LEA` 实现单周期复合算术（如 `LEA EAX, [EAX + EAX*2]` 等价于 `EAX = EAX * 3` 且**不影响任何 EFLAGS 标志位**！）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "指令类别",
+                      "核心指令助记符",
+                      "底层动作与隐式操作数",
+                      "对 EFLAGS 标志位的影响与易错点"
+                    ],
+                    [
+                      "加减与自增减",
+                      "`ADD/ADC/SUB/SBB`, `INC/DEC`, `NEG`",
+                      "`ADC/SBB` 带进位/借位；`NEG` 等价 `0 - dst`",
+                      "**铁律：`INC`/`DEC` 不影响 `CF`**！`NEG 0x80`（8位 `-128`）置 `CF=1, OF=1`"
+                    ],
+                    [
+                      "乘除指令",
+                      "`MUL/IMUL`, `DIV/IDIV`, `CDQ`",
+                      "32位 `MUL r/m32` 算 `EAX × src → EDX:EAX`；`DIV r/m32` 算 `EDX:EAX ÷ src → 商 EAX, 余 EDX`",
+                      "`DIV` 前必须 `XOR EDX, EDX`；`IDIV` 前必须用 `CDQ` 将 `EAX` 符号扩展至 `EDX`，否则余数或商出错甚至除溢出异常"
+                    ],
+                    [
+                      "按位逻辑测试",
+                      "`AND/OR/XOR/NOT/TEST`",
+                      "`TEST a, b` 执行 `a & b` 只改标志不改操作数；`XOR EAX, EAX` 高效清零",
+                      "`AND/OR/XOR/TEST` 必清 `CF=0, OF=0`；`NOT` **不影响任何标志位**！大小写转换：`OR al, 20h` 转小写、`AND al, 0DFh` 转大写"
+                    ],
+                    [
+                      "移位与循环移位",
+                      "`SHL/SAL/SHR/SAR`, `ROL/ROR/RCL/RCR`",
+                      "`SHL/SAL` 左移补 `0`；`SHR` 逻辑右移补 `0`；`SAR` 算术右移补**符号位**；`ROL/ROR` 循环移位并复制移出位到 `CF`；`RCL/RCR` 带 `CF` 构成 $N+1$ 位大环",
+                      "多字节大整数整体左移 1 位：最低字节 `SHL 1` 后，后续各字节依次 `RCL 1`（或 `LAHF` 提取 `CF` 传递）！"
+                    ],
+                    [
+                      "比较与跳转",
+                      "`CMP a, b` + `Jcc`",
+                      "`CMP` 等价 `a - b` 只改标志；`LOOP L1` 等价 `DEC ECX; JNZ L1`",
+                      "**无符号**看 `CF/ZF`（Above/Below：`JA/JAE/JB/JBE`）；**有符号**看 `SF/OF/ZF`（Greater/Less：`JG/JGE/JL/JLE`）！"
+                    ],
+                    [
+                      "串操作指令",
+                      "`REP MOVSB/W/D`, `REP STOSB`, `REPNE SCASB`",
+                      "`ESI` 为源、`EDI` 为目的、`ECX` 为次数；`DF=0` 地址递增，`DF=1` 递减",
+                      "`REPNE SCASB` 配合 `AL=0` 扫描 `\\0` 是 `strlen()` 的经典内联汇编特征！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "条件跳转（Jcc）精确判定条件速查表（无符号 vs 有符号必背）",
+                  "text": "• **相等 / 零判定**：`JE`/`JZ`（`ZF=1`），`JNE`/`JNZ`（`ZF=0`）。常配合 `TEST EAX, EAX` 判空指针或零值，`TEST EDX, 1` 判奇偶性（偶则 `ZF=1`）。\n• **无符号比较（Above / Below，搭配 `CF` 与 `ZF`）**：`JB`/`JC`（`CF=1`，小于），`JAE`/`JNC`（`CF=0`，大于等于），`JBE`（`CF=1` 或 `ZF=1`，小于等于），`JA`（`CF=0` 且 `ZF=0`，严格大于）。\n• **有符号比较（Greater / Less，搭配 `SF`、`OF` 与 `ZF`）**：`JL`（`SF ≠ OF`，严格小于），`JGE`（`SF = OF`，大于等于），`JLE`（`ZF=1` 或 `SF ≠ OF`，小于等于），`JG`（`ZF=0` 且 `SF = OF`，严格大于）。\n• **黄金辨析**：例如 `CMP 0x80000005, 0x7FFFFFFF`：无符号视作 $2147483653 > 2147483647$，故 `JA` 跳转；有符号视作 $-2147483643 < 2147483647$，故 `JL` 跳转而 `JG` 不跳！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch3",
+          "title": "第3章 函数调用约定与栈帧结构：CALL/RET/LEAVE、栈布局与四大 ABI",
+          "sections": [
+            {
+              "id": "rev-core-ch3-sec",
+              "title": "第3章 函数调用约定与栈帧结构：CALL/RET/LEAVE、栈布局与四大 ABI",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "CALL / RET / LEAVE 底层动作与三种传参机制",
+                  "text": "• **栈生长方向**：x86 进程用户栈从**高地址向低地址**生长。`PUSH X` 等价于 `ESP = ESP - 4; [ESP] = X`；`POP X` 等价于 `X = [ESP]; ESP = ESP + 4`。\n• **CALL 与 JMP 的本质区别**：`CALL target` 在将 `EIP` 改为 `target` **之前**，自动将下一条指令地址（返回地址 `Return Address`）压入栈中（`PUSH next_EIP; JMP target`）；而 `JMP` 只改 `EIP` 不压栈。\n• **RET / RET imm16**：`RET` 从栈顶弹出 $4$ 字节送入 `EIP`（`POP EIP`）；`RET imm16` 在弹出返回地址后，再执行 `ESP = ESP + imm16`（用于**被调用者平栈**，如 `stdcall`）。\n• **LEAVE 指令**：严格等价于两条指令 `MOV ESP, EBP` + `POP EBP`，一步释放全部局部变量空间并恢复调用者旧 `EBP`。\n• **子程序三种传参机制**：① **寄存器传参**（速度最快、减少访存，但寄存器数量有限）；② **栈值传参（变量传参）**（调用方 `PUSH` 实参副本，子程序经 `[EBP+8]/[EBP+12]` 读取，不改调用方原变量）；③ **变量地址传参（引用/指针传参）**（`PUSH OFFSET var` 或 `LEA` 压入地址，子程序经二级解引用读写调用方原数据，适合数组与大结构体）。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/rev/rev-stack-frame-layout.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：x86-32 标准函数栈帧高→低地址布局、序言/尾声指令流与四大主流调用约定（cdecl/stdcall/fastcall/thiscall）速查。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "调用约定",
+                      "参数传递顺序与位置",
+                      "平栈责任者与反汇编标志",
+                      "支持变参 (`...`)？",
+                      "典型应用场景"
+                    ],
+                    [
+                      "`cdecl`",
+                      "全部经栈**从右向左**压栈（第 1 参在 `[EBP+8]`）",
+                      "**调用者平栈**：`CALL` 后紧跟 `ADD ESP, N`；被调函数末尾裸 `RET`",
+                      "**支持**（仅调用者知道实参个数！）",
+                      "C/C++ 默认、`printf`/`scanf`"
+                    ],
+                    [
+                      "`stdcall`",
+                      "全部经栈**从右向左**压栈（第 1 参在 `[EBP+8]`）",
+                      "**被调用者平栈**：被调函数末尾 `RET N`；`CALL` 后无 `ADD ESP`",
+                      "不支持",
+                      "**Win32 API 标准**（`MessageBoxA`、`ExitProcess`）"
+                    ],
+                    [
+                      "`fastcall`",
+                      "前 2 个整型/指针参依次入 **`ECX`、`EDX`**，其余右→左压栈",
+                      "MSVC 下通常**被调用者平栈**（仅清理压栈参数 `RET M`）",
+                      "不支持",
+                      "性能敏感热点函数、内核驱动快速路径"
+                    ],
+                    [
+                      "`thiscall`",
+                      "C++ 对象 **`this` 指针入 `ECX`**，其余显式参数右→左压栈",
+                      "MSVC 非变参由**被调用者平栈** `RET N`（GCC 下 `this` 作隐式第 1 参压栈且调用者平栈）",
+                      "非变参由被调平栈；变参退化为 `cdecl`",
+                      "C++ 类非静态成员函数"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "栈帧逆向速判铁律与保护寄存器约定",
+                  "text": "• **EBP 帧指针黄金偏移**：建立标准栈帧 `PUSH EBP; MOV EBP, ESP` 后，无论 `ESP` 后续因 `SUB ESP, N` 或临时 `PUSH` 如何移动，**`[EBP+0]` 恒为 Saved EBP、`[EBP+4]` 恒为返回地址、`[EBP+8]` 恒为第 1 个栈参数、`[EBP+12]` 为第 2 个栈参数、`[EBP-4]` 起向低地址依次为局部变量**。\n• **调用者保护 vs 被调用者保护**：x86 Win32 ABI 中，`EAX`、`ECX`、`EDX` 为**易失寄存器（Caller-Saved）**，子函数可自由覆写；`EBX`、`ESI`、`EDI`、`EBP` 为**非易失寄存器（Callee-Saved）**，若子函数内部使用则必须在序言 `PUSH` 保存并在尾声 `POP` 恢复。\n• **帧指针省略优化（FPO）**：开启 `/Oy` 或 `-fomit-frame-pointer` 优化后，编译器不再用 `EBP` 建帧，直接通过动态变化的 `[ESP + offset]` 定位局部变量和实参（`EBP` 腾出作普通寄存器）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch4",
+          "title": "第4章 高级语言控制流与数据结构逆向还原：分支、跳转表、循环、数组/结构体与虚函数表",
+          "sections": [
+            {
+              "id": "rev-core-ch4-sec",
+              "title": "第4章 高级语言控制流与数据结构逆向还原：分支、跳转表、循环、数组/结构体与虚函数表",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "高级语言控制流反汇编特征一眼识别法",
+                  "text": "• **单分支 `if` 与双分支 `if-else`**：编译器通常把高级语言的成立条件**取反**作为跳转条件（例如 `if (a < b)` 编译为 `CMP a, b; JGE else_label`）以保持真分支紧随其后顺序落入；`if-else` 的关键标志是 `then` 块末尾有一条**跳过 `else` 块的无条件 `JMP end_label`**。\n• **三目运算符 `x = (cond) ? a : b`**：现代编译器常消除分支跳转，改用**条件传送指令 `CMOVcc`**，或用 `CMP` + `SBB EAX, EAX` + 位掩码实现无分支求值（常见于 `abs`/`min`/`max`）。\n• **`switch-case` 跳转表（Jump Table）识别**：当 `case` 值密集连续（通常 $\\ge 4$ 个）时，编译器生成**边界裁剪 + 间接索引跳转**：`SUB EAX, min_case; CMP EAX, range; JA default_label; JMP DWORD PTR [JumpTable + EAX*4]`！注意用**无符号 `JA`** 一次同时拦截 `< min_case`（减法下溢变成极大无符号数）与 `> max_case`！稀疏 `case` 则常退化为平衡二叉搜索比较树。\n• **三大循环结构反汇编指纹**：\n  1. **`do-while` 循环**：先执行循环体，末尾一次条件回跳（仅 1 个跳转指令，效率最高）；\n  2. **`while` 循环**：常见两种编译形态——① 入口处 `JMP cond` 跳到末尾测试再回跳循环体（单回边）；② 入口直接测试不满足跳出，循环体末尾无条件 `JMP` 回顶部；\n  3. **`for` 循环**：在 `while` 结构前多出初始化赋值，在循环体尾部/回跳前多出步长更新（`INC` / `ADD`）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "高级数据结构",
+                      "内存布局与偏移规律",
+                      "典型反汇编指令特征",
+                      "逆向实战易错点"
+                    ],
+                    [
+                      "一维数组 `T a[N]`",
+                      "`&a[i] = base + i × sizeof(T)`",
+                      "`MOV EAX, [EBX + ECX*4]`（`int` 步长 4）",
+                      "局部数组常以 `[EBP - offset + ESI*4]` 形式出现"
+                    ],
+                    [
+                      "二维数组 `T M[R][C]`",
+                      "C/C++ 按**行优先**连续存储：`&M[i][j] = base + (i × C + j) × sizeof(T)`",
+                      "先乘列数 `C`（常化为 `LEA` 或移位），再加 `j` 乘元素宽度",
+                      "偏移公式只依赖**列数 `C`**，与总行数 `R` 无关！"
+                    ],
+                    [
+                      "结构体 `struct`",
+                      "成员按自身对齐值（或 `#pragma pack(k)` 取较小值）补齐填充字节，总大小对齐最大成员对齐值",
+                      "同一基址寄存器加不同常数偏移：`[ESI+0]`、`[ESI+4]`、`[ESI+8]`、`[ESI+16]`",
+                      "识别填充空洞（Padding）可准确推断各成员真实类型（如 `char` 后空 3 字节接 `int`）"
+                    ],
+                    [
+                      "C++ 类与虚函数表",
+                      "含虚函数的对象**首偏移 `+0` 存放 `vptr`**（指向只读段 `.rdata` 中的 `vtable` 函数指针数组），随后依次排布基类与派生类成员变量",
+                      "两级间接调用：`MOV EAX, [ECX]`（取 `vptr`）→ `CALL DWORD PTR [EAX + 4*k]`（调第 $k$ 个虚函数）",
+                      "无虚函数的普通类对象不含 `vptr`，内存布局与 C `struct` 完全一致；派生类构造时先写基类 `vptr` 再覆写为自身 `vptr`！"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "除法强度削弱（魔数乘法）与字符串字面量逆向",
+                  "text": "• **除以常量优化**：x86 的 `IDIV`/`DIV` 周期极长，编译器对除以 $2^k$ 会优化为右移（有符号负数需先加偏置修正向零截断，如 `CDQ; AND EDX, 3; ADD EAX, EDX; SAR EAX, 2` 实现有符号 `/ 4`！）；对除以非 $2$ 的幂常量（如 `/ 10`），则使用**魔数乘法 `IMUL` + 右移**（如 `0x66666667` 配合 `SAR EDX, 2` 实现 `/ 10`）。\n• **全局变量 vs 局部变量 vs 堆对象**：全局/静态变量位于 `.data`/`.bss`，以固定绝对地址访问（如 `MOV EAX, DS:[0x00404010]`）；局部变量位于栈上 `[EBP-k]`；`malloc`/`new` 分配的堆对象地址由返回寄存器 `EAX` 传出。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch5",
+          "title": "第5章 PE 文件格式与 RVA↔FOA 精算：头结构、节表、导入表、导出表与重定位",
+          "sections": [
+            {
+              "id": "rev-core-ch5-sec",
+              "title": "第5章 PE 文件格式与 RVA↔FOA 精算：头结构、节表、导入表、导出表与重定位",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "PE 文件四大分层结构与必背偏移/魔数",
+                  "text": "• **1. DOS 头（`IMAGE_DOS_HEADER`，64 字节 / `0x40`）**：首 2 字节 `e_magic = 0x5A4D`（磁盘字节 `4D 5A`，ASCII `\"MZ\"`）；**末 4 字节偏移 `0x3C` 处为 `e_lfanew`**，直接指出 NT 头（PE 头）在文件中的起始偏移（FOA）！紧随 DOS 头之后为 DOS Stub（输出 `This program cannot be run in DOS mode`）。\n• **2. NT 头（`IMAGE_NT_HEADERS32`）**：由三部分顺序构成：\n  - `Signature`（4 字节）：固定为 `0x00004550`（字节 `50 45 00 00`，ASCII `\"PE\\0\\0\"`）；\n  - `FileHeader`（`IMAGE_FILE_HEADER`，20 字节 / `0x14`）：核心字段 **`Machine`**（`0x014C` = x86 i386，`0x8664` = x64 AMD64）、**`NumberOfSections`**（节总数）、**`SizeOfOptionalHeader`**（PE32 默认 `0x00E0` = 224 字节，PE32+ 默认 `0x00F0` = 240 字节）、`Characteristics`（区分 EXE/DLL）；\n  - `OptionalHeader`（`IMAGE_OPTIONAL_HEADER32`，默认 `0xE0` 字节）：核心字段 **`Magic`**（`0x010B` = PE32，`0x020B` = PE32+）、**`AddressOfEntryPoint`**（程序入口 RVA，EXE 对应入口/WinMain，DLL 对应 DllMain，加壳时指向壳入口）、**`ImageBase`**（首选装载基址，EXE 默认 `0x00400000`，DLL 默认 `0x10000000`）、**`SectionAlignment`**（内存页对齐粒度，通常 `0x1000` = 4 KB）、**`FileAlignment`**（磁盘扇区对齐粒度，通常 `0x0200` = 512 B）、**`SizeOfImage`**（内存总镜像尺寸，必为 `SectionAlignment` 整数倍）、**`SizeOfHeaders`**（DOS+NT+节表总头大小，按 `FileAlignment` 对齐）以及位于可选头尾部（距 PE 签名偏移 `0x78` 处）的 **`DataDirectory[16]`**（每项 8 字节：`VirtualAddress` + `Size`；`[0]` 导出表、`[1]` 导入表、`[2]` 资源表、`[5]` 基址重定位表、`[12]` IAT）。\n• **3. 节表（`IMAGE_SECTION_HEADER[]`）**：紧接在 OptionalHeader 之后，每项固定 **40 字节（`0x28`）**，共 `NumberOfSections` 项。五大必背字段：`Name`（8 字节 ASCII 节名）、`VirtualSize`（内存中未对齐真实尺寸）、`VirtualAddress`（节起始 RVA）、`SizeOfRawData`（磁盘文件中按 `FileAlignment` 对齐后的尺寸）、`PointerToRawData`（节在磁盘中的起始偏移 FOA）以及 `Characteristics`（读/写/执行/含代码标志）。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/rev/rev-pe-file-memory-map.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：PE 文件在磁盘（FileAlignment = 0x200）与进程虚拟内存（SectionAlignment = 0x1000）中的对齐映射与 RVA ↔ FOA 节内偏移守恒关系。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/rev/rev-pe-iat-export-flow.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-2：PE 导入表双桥结构（INT vs IAT 加载前后核心差异）与导出表三数组（Names → NameOrdinals → Functions）按名查找流程。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "核心 PE 概念/表",
+                      "关键字段与数学公式",
+                      "加载前（磁盘）vs 加载后（内存）行为",
+                      "高频考场避坑点"
+                    ],
+                    [
+                      "VA / RVA / FOA 换算",
+                      "$\\text{VA} = \\text{ImageBase} + \\text{RVA}$；节内 $\\text{FOA} = \\text{RVA} - \\text{VirtualAddress} + \\text{PointerToRawData}$",
+                      "若 $\\text{RVA} < \\text{SizeOfHeaders}$，直接满足 $\\text{FOA} = \\text{RVA}$",
+                      "当节内偏移 $\\Delta = \\text{RVA} - \\text{VA}_{\\text{sec}} \\ge \\text{SizeOfRawData}$ 时（如 `.data` 尾部 BSS），该地址在磁盘中**不存在对应 FOA**！"
+                    ],
+                    [
+                      "导入表（DataDir[1]）",
+                      "`OriginalFirstThunk`（INT）与 `FirstThunk`（IAT）均指向 `IMAGE_THUNK_DATA` 数组",
+                      "**磁盘加载前**：INT 与 IAT 内容完全相同，均指向 `IMAGE_IMPORT_BY_NAME`；**内存加载后**：INT 不变，**IAT 被 PE Loader 覆写为目标 API 真实内存 VA**！",
+                      "若 `IMAGE_THUNK_DATA` 最高位（bit 31）为 `1`，表示按**序号（Ordinal）**导入而非按函数名导入；显式动态加载则用 `LoadLibrary` + `GetProcAddress`"
+                    ],
+                    [
+                      "导出表（DataDir[0]）",
+                      "`Base`、`NumberOfFunctions`、`NumberOfNames`、`AddressOfFunctions`、`AddressOfNames`、`AddressOfNameOrdinals`",
+                      "按名查表三步：`Names[i]` 匹配名 → 取 `ord_idx = NameOrdinals[i]`（**WORD 2 字节！**）→ 取 `Functions[ord_idx]` 得 RVA！",
+                      "导出序号 = `Base + ord_idx`；`NumberOfFunctions` 可大于 `NumberOfNames`（存在仅按序号导出的无名函数，故绝不能直接用 `i` 去查 `Functions`！）"
+                    ],
+                    [
+                      "基址重定位表（DataDir[5]）",
+                      "`IMAGE_BASE_RELOCATION`（`VirtualAddress` + `SizeOfBlock`）后跟若干 16 位 `TypeOffset`（高 4 位类型 `3` = `HIGHLOW`，低 12 位页内偏移）",
+                      "当 DLL（或开启 ASLR 的 EXE）无法装入首选 `ImageBase` 时，对每个硬编码绝对 VA 加上差值 $\\Delta = \\text{ActualBase} - \\text{PreferredBase}$",
+                      "块中 `TypeOffset` 项数 $= (\\text{SizeOfBlock} - 8) / 2$；类型为 `0`（`ABSOLUTE`）的尾部项仅作 4 字节对齐填充，无需修正！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch6",
+          "title": "第6章 动态调试原理、断点机制与手动脱壳：INT 3、硬件/内存断点、加壳与 ESP 定律",
+          "sections": [
+            {
+              "id": "rev-core-ch6-sec",
+              "title": "第6章 动态调试原理、断点机制与手动脱壳：INT 3、硬件/内存断点、加壳与 ESP 定律",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Windows 调试事件循环与三大断点底层原理",
+                  "text": "• **Windows 调试架构**：调试器通过 `CreateProcess(..., DEBUG_ONLY_THIS_PROCESS)` 或 `DebugActiveProcess` 附加目标进程，并在循环中调用 `WaitForDebugEvent` → 处理异常/加载事件 → `ContinueDebugEvent` 驱动被调试进程运行。\n• **三大断点核心机理**：\n  1. **软件断点（Software Breakpoint，`INT 3` / `0xCC`）**：调试器保存目标地址原第 1 字节，并将其**篡改为单字节指令 `0xCC`**。CPU 执行 `0xCC` 触发 `EXCEPTION_BREAKPOINT`，此时 `EIP` 已指向**下一字节**（原地址 $+1$）；调试器捕获异常后必须**将 `EIP` 回退 $1$ 字节**并恢复原字节，若需保留该断点则置 `EFLAGS` 陷阱标志 **`TF=1`** 单步执行原指令后再重新写入 `0xCC`。优点：数量不限；缺点：修改代码段字节，易被代码 CRC 校验发现！\n  2. **硬件断点（Hardware Breakpoint，`DR0`–`DR3` + `DR7`）**：依赖 x86 CPU 调试寄存器，`DR0`–`DR3` 存放最多 **$4$ 个**断点线性地址，`DR7` 控制局部/全局使能位、触发类型（执行 / 写入 / 读写）及监控长度（1/2/4 字节），`DR6` 报告命中状态。优点：**完全不修改内存代码字节**，可免疫 CRC 自校验，且可监控数据读写；缺点：最多同时设置 $4$ 个。\n  3. **内存断点（Memory Breakpoint）**：通过 `VirtualProtect` 修改目标所在内存页的保护属性（设为 **`PAGE_NOACCESS`** 或 **`PAGE_GUARD`**）。任意对该页的访问都会触发访问违例或 `STATUS_GUARD_PAGE_VIOLATION` 异常，调试器检查异常地址是否命中目标区间；未命中则临时恢复权限单步放行并重新设页属性。特点：可覆盖大片内存区间，但以 4 KB 页为粒度，同页高频访问会显著拖慢速度。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "对比维度",
+                      "软件断点（INT 3）",
+                      "硬件断点（DR0–DR3）",
+                      "内存断点（页属性）"
+                    ],
+                    [
+                      "底层触发机制",
+                      "写入 `0xCC` 触发断点异常",
+                      "CPU 调试寄存器比对地址与总线周期",
+                      "修改虚拟内存页属性（`PAGE_GUARD`/`NOACCESS`）"
+                    ],
+                    [
+                      "数量与范围限制",
+                      "数量几乎不限，仅针对单条指令执行",
+                      "最多同时 **$4$ 个**；每断点 1/2/4 字节",
+                      "粒度为 **4 KB 内存页**，可监视整段节区"
+                    ],
+                    [
+                      "是否修改代码字节",
+                      "**是**（改写原首字节为 `0xCC`）",
+                      "**否**（零字节篡改！）",
+                      "**否**（仅改页表属性）"
+                    ],
+                    [
+                      "典型逆向用途",
+                      "常规函数入口/分支下断",
+                      "绕过 CRC 校验、**ESP 定律监控栈顶读取**",
+                      "脱壳中对原代码节下「内存执行断点」捕获 OEP"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "加壳原理（压缩壳 vs 加密壳）、ESP 定律找 OEP 与脱壳修复三部曲",
+                  "text": "• **加壳（Packing）基本原理**：加壳器将原 PE 文件的代码/数据节压缩或加密后存放为新节，修改 `AddressOfEntryPoint` 指向新增的**壳代码（Stub）**。程序启动时先执行 Stub 在内存中将原始代码还原并重建导入表，最后通过跨节跳转（如 `JMP OEP`）把控制权交还原程序真正的入口点 **OEP（Original Entry Point）**。\n• **压缩壳 vs 加密壳**：**压缩壳**（如 UPX、ASPack）以减小文件体积为主要目的，结构规则、几乎无强反调试；**加密壳**（如 ASProtect、Themida、VMProtect）以防止逆向分析与保护版权为目的，除加密代码外还集成花指令、反调试、IAT 加密/重定向、代码抽取（Stolen Bytes）甚至时间限制与注册验证机制。\n• **ESP 定律（栈平衡定律）原理与步骤**：多数壳在 Stub 入口处先执行 `PUSHAD`（一次性压入 8 个通用寄存器，`ESP` 减少 `0x20` = 32 字节）保存原始寄存器现场；解压完成后在跳回 OEP 前必然执行 `POPAD` 恢复现场（`ESP` 回到初始值）！因此只需：① 单步越过 `PUSHAD`；② 对当前栈顶 `[ESP]` 下 **4 字节硬件访问（读/写）断点**；③ `F9` 运行，程序在 `POPAD` 读取栈顶瞬间断下；④ 单步走过几条指令即见大跨度 `JMP OEP`！\n• **脱壳完整三部曲**：**① 定位 OEP**（ESP 定律 / 单步跟踪 / 两次内存镜像断点）→ **② 内存转储（Dump）**（在 OEP 处用 LordPE / Scylla 将内存中已还原的完整 PE 镜像转存为磁盘文件，并修正 `AddressOfEntryPoint` 为 OEP 的 RVA）→ **③ 重建导入表（IAT 修复）**（用 ImportREC / Scylla 扫描 OEP 附近的 IAT 数组，反查各系统 API 所属 DLL 与函数名，在 Dump 文件末尾重建合法导入表并修正 `DataDirectory[1]`）。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-core-ch7",
+          "title": "第7章 软件保护、反逆向与对抗技术：代码混淆、反调试检测与 CrackMe 逆向",
+          "sections": [
+            {
+              "id": "rev-core-ch7-sec",
+              "title": "第7章 软件保护、反逆向与对抗技术：代码混淆、反调试检测与 CrackMe 逆向",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "代码混淆技术体系（源码级 vs 二进制级）与反汇编对抗",
+                  "text": "• **源码级常见混淆手段**：① **标识符重命名**（将变量/函数/类名替换为无意义符号）；② **等价表达式改写**（循环改递归、算术转复杂位运算如 MBA 混合布尔算术）；③ **代码重排与格式打乱**；④ **自解密（Self-Decrypting Code）**（核心逻辑加密存储，运行时动态解密执行）。\n• **二进制级高阶混淆四大件**：\n  1. **花指令（Junk Code）**：在永远不会被执行到的位置（如互补条件跳转 `JZ L1; JNZ L1` 之后）插入伪造的操作码前缀字节（如 `0xE8` 对应 5 字节 `CALL`），诱导**线性扫描（Linear Sweep）**反汇编器将后续真实指令的首字节吞为操作数而产生反汇编错位！**递归下降（Recursive Descent）**反汇编器通过跟踪真实控制流或分析员将花指令字节 `NOP`（`0x90`）化即可消除。\n  2. **不透明谓词（Opaque Predicate）**：构造运行期结果恒为真或恒为假、但静态分析难以一眼判定的数学条件（如 $(x^2 + x) \\bmod 2 == 0$ 恒真），借此插入大量永不执行的虚假死分支干扰 CFG 阅读。\n  3. **控制流平坦化（Control Flow Flattening，如 OLLVM）**：拆碎原有 `if`/`for` 嵌套层次，引入状态变量 `state` 与一个巨大的中心 `switch(state)` **分发器（Dispatcher）**，所有基本块执行完毕后统一更新 `state` 并跳回分发器，彻底隐藏原始控制流拓扑结构。\n  4. **代码虚拟化（VMP / Virtual Machine Protection）**：将原始 x86 机器码编译为自定义的私有**字节码（Bytecode）**，并内嵌一套自定义虚拟 CPU 解释器（`VM_Enter` → `Fetch/Decode` → 各指令 `Handler` 分发循环 → `VM_Exit`），使得传统反编译器只能看到虚拟机解释器框架而看不到原逻辑。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "反调试检测类别",
+                      "底层数据结构 / API / 指令机理",
+                      "被调试时的异常特征值",
+                      "逆向识别与分析对策"
+                    ],
+                    [
+                      "PEB 静态标志检测",
+                      "`IsDebuggerPresent()` 读 `FS:[0x30]`（PEB）偏移 **`+0x02` `BeingDebugged`**；`CheckRemoteDebuggerPresent` 调 `NtQueryInformationProcess(ProcessDebugPort=7)`",
+                      "正常 `BeingDebugged = 0`，调试时为 **`1`**；`ProcessDebugPort` 非零",
+                      "识别 `MOV EAX, FS:[30h]; MOVZX EAX, BYTE PTR [EAX+2]` 特征指令，在调试器中将标志清零"
+                    ],
+                    [
+                      "PEB 堆与全局标志",
+                      "PEB 偏移 **`+0x68` `NtGlobalFlag`**（32 位）；堆头 `Flags` / `ForceFlags`",
+                      "调试器启动进程时 `NtGlobalFlag` 自动置为 **`0x70`**（`FLG_HEAP_ENABLE_TAIL_CHECK(0x10) | FREE_CHECK(0x20) | VALIDATE_PARAMETERS(0x40)`）",
+                      "检查对 `PEB+0x68` 与 `0x70` 比较的指令（注意 `Attach` 附加时此值保持 `0`）"
+                    ],
+                    [
+                      "SEH 异常处理链检测",
+                      "32 位 Windows 下 `FS:[0]` 指向 TEB 头部 **`ExceptionList`**，串联 `_EXCEPTION_REGISTRATION_RECORD { Next, Handler }` 链表",
+                      "主动触发异常（如 `INT 3` / 除零）：正常运行时交由程序自注册 `SEH Handler`；若调试器截获未传回则暴露",
+                      "理解 SEH 链表结构，配置调试器将特定异常转发给程序自身处理器"
+                    ],
+                    [
+                      "硬件断点与校验检测",
+                      "`GetThreadContext(CONTEXT_DEBUG_REGISTERS)` 检查 `DR0`–`DR3`；或对代码段计算 CRC32 检测 `0xCC`",
+                      "存在硬件断点时 `DR0`–`DR3` 非零；存在软件断点时代码段 CRC 校验和失配",
+                      "改用不同类型断点或定位校验比较分支进行分析"
+                    ],
+                    [
+                      "时间差与 API 检测",
+                      "用 **`RDTSC`**（读 64 位时间戳计数器入 `EDX:EAX`）或 `GetTickCount()` 测量两段代码间隔；`FindWindow` 查调试器窗口",
+                      "单步调试时两次 `RDTSC` 差值高达数百万周期，远超正常微秒级阈值",
+                      "一次性跨越检测区间或分析时间差比较阈值"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "CrackMe 序列号验证算法逆向通用四步法",
+                  "text": "• **Step 1（定位关键验证函数）**：通过静态字符串交叉引用（搜索 `\"Correct\"`/`\"Wrong\"` 等提示串）或对消息弹窗/读取输入 API（`GetDlgItemTextA`、`MessageBoxA`、`scanf`）下断点并栈回溯，锁定校验核心函数。\n• **Step 2（还原正向变换公式）**：逐行翻译汇编循环与位运算（注意有符号/无符号、`BYTE` 截断 `mod 256`、移位与查表），写出等价的数学/C 伪代码正向表达式 $y = f(x)$。\n• **Step 3（判断可逆性并求解逆函数）**：\n  - 若为可逆双射链路（加减 `ADD/SUB`、异或 `XOR`、循环移位 `ROL/ROR`、乘以奇数 $\\pmod{2^{32}}$ 等），按**完全相反的运算顺序**逐一求逆：$x = f^{-1}(y)$；\n  - 若为多变量线性方程组或含不可逆哈希/非线性约束，建立约束方程（可手工消元或用 SMT 求解器 Z3 求解）。\n• **Step 4（正向回代校验）**：将求得的合法序列号代回原始汇编逻辑逐字节/逐位验证，确保每一步标志位与目标常量 100% 吻合！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rev-big-guide",
+      "fileName": "软件逆向7大高频手演大题通关宝典.md",
+      "shortLabel": "★ 软件逆向 7 大高频手演大题通关宝典",
+      "role": "大题模板",
+      "resourceType": "guide",
+      "note": "精选软件逆向工程期末与竞赛 7 大必考手演题型通关策略：小端序与 EFLAGS 双视角验算、x86 汇编逐行追踪、函数栈帧 ESP/EBP 与调用约定、C/C++ 控制流反编译、PE 节表 RVA↔FOA 与导出/导入/重定位精算、ESP 定律脱壳与断点生命周期、CrackMe 算法求逆与反调试对抗。",
+      "sizeKB": 14.8,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "rev-big-ch1",
+          "title": "大题专题一：小端序内存布局、SIB 寻址与 EFLAGS 四大标志位精算",
+          "sections": [
+            {
+              "id": "rev-big-ch1-sec",
+              "title": "大题专题一：小端序内存布局、SIB 寻址与 EFLAGS 四大标志位精算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "EFLAGS（CF / ZF / SF / OF / PF）零失误双视角验算法",
+                  "text": "• **双视角分离铁律（永不混淆 CF 与 OF！）**：\n  - **算 `CF` 只看无符号数**：$n$ 位加法若真实无符号和 $\\ge 2^n$ 则 `CF=1`，否则 `0`；减法 `A - B` 若无符号 $A < B$（产生借位）则 `CF=1`，否则 `0`。\n  - **算 `OF` 只看有符号补码**：$n$ 位有符号范围为 $[-2^{n-1},\\ 2^{n-1}-1]$（8 位 $[-128, 127]$，16 位 $[-32768, 32767]$）。只要真实有符号运算结果落出该区间（直观口诀：**同号相加变异号、异号相减得错号**），`OF=1`，否则 `0`！\n  - **算 `ZF` 与 `SF` 看截断后的 $n$ 位二进制结果**：全 $0$ 则 `ZF=1`；最高位（第 $n-1$ 位）为 $1$ 则 `SF=1`。\n  - **算 `PF` 只数结果最低 8 位中 `1` 的个数**：偶数个 `1` 置 `PF=1`，奇数个 `1` 置 `PF=0`（哪怕是 32 位运算也只看低 8 位！）。\n• **特例必背**：① `INC`/`DEC` **不修改 `CF`**；② `NEG dst` 等价 `0 - dst`，只要原操作数非 $0$ 必置 `CF=1`，且对最小负数（如 8 位 `0x80 = -128`）求相反数结果仍为 `0x80` 并触发 **`OF=1`**！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch2",
+          "title": "大题专题二：x86 核心指令语义辨析与经典汇编程序逐行追踪",
+          "sections": [
+            {
+              "id": "rev-big-ch2-sec",
+              "title": "大题专题二：x86 核心指令语义辨析与经典汇编程序逐行追踪",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "汇编代码追踪与经典作业算法四步通关模板",
+                  "text": "• **Step 1（盯紧操作数宽度与符号扩展）**：区分 `MOV`、`MOVZX`（高位补 0）、`MOVSX`（高位补符号位）；修改 `AL`/`AX` 绝不影响 `EAX` 其余高位！\n• **Step 2（精准追踪移位与位运算）**：\n  - `SHL`/`SAL` 左移低位补 0；`SHR` 右移高位补 0；`SAR` 算术右移高位复制符号位；`ROL`/`ROR` 首尾相接循环移位。\n  - **多字节整体左移**：若内存字节流为小端存储 `0D 81 64 C0 AB 93`，逐字节左移 1 位并把后一字节移出的最高位（经 `CF` / `LAHF`）加到前一字节最低位，可实现多字节连续位流整体左移。\n  - **ASCII 大小写与数字位技巧**：`'0'..'9'` 范围为 `0x30..0x39`（`< ':'`），减 `'0'` 转数值；大写 `'A'..'Z'`（`0x41..0x5A`）与小写 `'a'..'z'`（`0x61..0x7A`）恰好仅第 5 位（`0x20` = 32）不同，故 `OR al, 20h` 必转小写、`AND al, 0DFh` 必转大写！\n• **Step 3（盯紧隐式寄存器 `EDX:EAX` 与 `ECX`）**：`MUL`/`DIV` 隐式使用 `EDX:EAX`，无符号除前清 `EDX`（`XOR EDX, EDX`），有符号除前必用 `CDQ` 符号扩展；`LOOP L1` 先 `ECX--` 再判 `ECX != 0`。\n• **Step 4（制表记录每轮循环状态）**：写清每轮 `ECX`、`ESI`、`EAX`、`EBX` 与内存变化，绝不跳步口算！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch3",
+          "title": "大题专题三：函数调用栈帧（ESP/EBP）动态追踪与调用约定还原",
+          "sections": [
+            {
+              "id": "rev-big-ch3-sec",
+              "title": "大题专题三：函数调用栈帧（ESP/EBP）动态追踪与调用约定还原",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "栈帧地址精算五步法（高地址 → 低地址画表必拿满分）",
+                  "text": "• **Step 1（紧盯压参顺序与 `ESP` 递减）**：`cdecl`/`stdcall` 从右向左压参，每 `PUSH` 一个 32 位值 `ESP -= 4`；`fastcall` 前两参入 `ECX`/`EDX` 不压栈。\n• **Step 2（`CALL` 压入返回地址）**：`ESP -= 4`，写入 `CALL` 下一条指令地址 `RetAddr`。\n• **Step 3（序言建帧锁定 `EBP`）**：`PUSH EBP`（`ESP -= 4` 保存旧 `EBP`）→ `MOV EBP, ESP`（此后 `EBP` 锁死！）→ `SUB ESP, N`（开辟局部变量区）。此时栈内绝对坐标一目了然：`[EBP+4]` = `RetAddr`，`[EBP+8]` = `arg1`，`[EBP+12]` = `arg2`，`[EBP-4]` = `local1`！\n• **Step 4（尾声拆帧与平栈对比）**：`LEAVE` 等价 `MOV ESP, EBP; POP EBP`（`ESP` 回到 `RetAddr` 处）；随后：\n  - **`cdecl`**：被调执行裸 `RET`（`ESP += 4` 指向 `arg1`），调用者紧接 `ADD ESP, 4*k` 恢复初始 `ESP`；\n  - **`stdcall`**：被调直接 `RET 4*k`（`ESP` 一次加 $4 + 4k$ 直接回到调用前位置！）。\n• **Step 5（递归栈帧深度核算）**：单层递归栈消耗 = `实参字节 + 4(RetAddr) + 4(Saved EBP) + 局部变量与保护寄存器字节`，深度为 $d$ 时总栈消耗线性叠加。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch4",
+          "title": "大题专题四：C/C++ 控制流反编译、跳转表、结构体对齐与虚函数表还原",
+          "sections": [
+            {
+              "id": "rev-big-ch4-sec",
+              "title": "大题专题四：C/C++ 控制流反编译、跳转表、结构体对齐与虚函数表还原",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "从汇编 CFG 精准还原 C/C++ 源码四步法",
+                  "text": "• **Step 1（定函数签名与变量映射）**：查 `RET`/`ADD ESP` 定调用约定；统计最大 `[EBP+offset]` 定参数个数（若用了 `ECX` 先看是否 `thiscall`/`fastcall`）；为每个 `[EBP-offset]` 起语义变量名（如 `sum`, `i`），结合访问宽度（`BYTE`/`WORD`/`DWORD`）及有符号跳转（`JG/JL` → `int`）或无符号跳转（`JA/JB` → `unsigned int`）还原变量类型。\n• **Step 2（识别回边与循环骨架）**：向上指的跳转边即为循环回边；顶部条件跳出 + 底部无条件回跳 = `for`/`while`；仅底部条件回跳 = `do-while`。\n• **Step 3（还原分支与跳转表）**：将跳转条件**取反**还原成 `if` 主体条件；遇到 `SUB reg, min; CMP reg, max-min; JA default; JMP [Table + reg*4]` 直接还原 `switch (x)` 各 `case`。\n• **Step 4（还原复合数据结构）**：① `base + (i*C + j)*w` 还原二维数组 `T M[R][C]`；② 结构体逐字段按 $\\text{align} = \\min(\\text{sizeof(field)},\\ \\text{pack})$ 对齐偏移并按最大对齐值圆整总大小；③ 见到 `MOV EAX, [ECX]; CALL [EAX+4k]` 立即识别为 C++ 虚函数动态多态调用！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch5",
+          "title": "大题专题五：PE 文件头解析、节表 RVA↔VA↔FOA 精算与导入/导出/重定位表",
+          "sections": [
+            {
+              "id": "rev-big-ch5-sec",
+              "title": "大题专题五：PE 文件头解析、节表 RVA↔VA↔FOA 精算与导入/导出/重定位表",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "PE 节表 RVA ↔ VA ↔ FOA 与三表精算铁律",
+                  "text": "• **1. 对齐圆整公式（必背！）**：将数值 $x$ 按对齐粒度 $A$（如 `0x1000` 或 `0x0200`）向上取整：\n  $$\\text{AlignUp}(x, A) = \\left\\lceil \\frac{x}{A} \\right\\rceil \\times A$$\n  内存总尺寸 `SizeOfImage` = 末节 `VirtualAddress` + $\\text{AlignUp}(\\text{末节 VirtualSize},\\ \\text{SectionAlignment})$；磁盘文件总尺寸（无附加数据时）= 末节 `PointerToRawData` + 末节 `SizeOfRawData`。\n• **2. RVA → FOA 三步标准算法**：\n  1. 先查头部：若 $\\text{RVA} < \\text{SizeOfHeaders}$，则 $\\text{FOA} = \\text{RVA}$；\n  2. 定位所属节：找到满足 $\\text{VirtualAddress} \\le \\text{RVA} < \\text{VirtualAddress} + \\text{AlignUp}(\\text{VirtualSize},\\ \\text{SectionAlignment})$ 的节，算节内偏移 $\\Delta = \\text{RVA} - \\text{VirtualAddress}$；\n  3. **必查磁盘边界（高分区分点！）**：若 $\\Delta < \\text{SizeOfRawData}$，则 $\\text{FOA} = \\text{PointerToRawData} + \\Delta$；若 $\\Delta \\ge \\text{SizeOfRawData}$，则该 RVA 位于内存零填充扩展区（BSS），**在磁盘文件中无对应 FOA**！\n• **3. 导出表按名寻址三步联算**：\n  1. 将 `AddressOfNames`、`AddressOfNameOrdinals`、`AddressOfFunctions` 三个 RVA 分别换算为 FOA（或加 `ImageBase` 得内存 VA）；\n  2. 在 `AddressOfNames`（每项 4 字节 RVA）中找到目标函数名下标 $i$；\n  3. 读 `AddressOfNameOrdinals[i]`（**每项 2 字节 WORD**！）得真下标 `ord_idx` → 导出序号 = `Base + ord_idx`，函数入口 RVA = `AddressOfFunctions[ord_idx]`（每项 4 字节）！\n• **4. 基址重定位修正**：先算漂移量 $\\Delta = \\text{ActualBase} - \\text{PreferredImageBase}$；对块内每项高 4 位为 `3`（`HIGHLOW`）的 16 位条目，待修正 RVA = `Block.VirtualAddress + (entry & 0x0FFF)`，该地址处的 32 位原绝对 VA 加上 $\\Delta$ 即可！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch6",
+          "title": "大题专题六：断点底层追踪、ESP 定律手动脱壳与 OEP/IAT 修复流程",
+          "sections": [
+            {
+              "id": "rev-big-ch6-sec",
+              "title": "大题专题六：断点底层追踪、ESP 定律手动脱壳与 OEP/IAT 修复流程",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "软件/硬件断点事件追踪与 ESP 定律脱壳答题模板",
+                  "text": "• **软件断点 `INT 3` 完整 6 步生命周期**：① 设断保存原字节并写入 `0xCC`；② CPU 执行 `0xCC` 抛出 `EXCEPTION_BREAKPOINT`，`EIP` 停在 `addr + 1`；③ 调试器回退 `EIP = addr` 并恢复原字节；④ 置 `EFLAGS.TF = 1` 单步执行原指令；⑤ 捕获 `EXCEPTION_SINGLE_STEP` 后重新写入 `0xCC`；⑥ 清除 `TF` 继续运行。\n• **ESP 定律脱壳核心原理与数值核算**：\n  - 壳入口 `PUSHAD` 依次压入 `EAX, ECX, EDX, EBX, ESP(原), EBP, ESI, EDI` 共 $8 \\times 4 = 32$ 字节（`0x20`），故 `ESP_new = ESP_init - 0x20`；\n  - 对 `[ESP_new]` 设 4 字节**硬件访问（读/写）断点**；壳解压并修完原程序 IAT 后必执行 `POPAD` 弹出这 8 个寄存器，读取 `[ESP_new]` 瞬间触发硬件断点，此时 `ESP` 恰好恢复为 `ESP_init`；\n  - 单步跟进跨节大跳转（`JMP OEP` / `PUSH OEP; RET`），到达 OEP 后计算 $\\text{OEP\\_RVA} = \\text{OEP\\_VA} - \\text{ImageBase}$，执行内存 Dump 并用 IAT 修复工具重建导入表！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rev-big-ch7",
+          "title": "大题专题七：代码混淆/反调试识别与 CrackMe 序列号算法逆向精算",
+          "sections": [
+            {
+              "id": "rev-big-ch7-sec",
+              "title": "大题专题七：代码混淆/反调试识别与 CrackMe 序列号算法逆向精算",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "CrackMe 可逆算法逆向与反混淆/反调试诊断模板",
+                  "text": "• **可逆运算链逐层求逆对照表**：\n  - 正向 `y = x + c (mod 2^n)` $\\Longleftrightarrow$ 逆向 `x = (y - c) mod 2^n`；\n  - 正向 `y = x ^ k` $\\Longleftrightarrow$ 逆向 `x = y ^ k`（异或自逆！）；\n  - 正向 `y = ROL(x, r)` $\\Longleftrightarrow$ 逆向 `x = ROR(y, r)`；\n  - 正向 `y = a * x (mod 2^32)`（$a$ 为奇数）$\\Longleftrightarrow$ 逆向乘以 $a$ 模 $2^{32}$ 的逆元（或当无溢出时直接整除 $a$）。\n  **铁律：求逆必须严格按照正向执行顺序的「完全逆序（先剥最外层、最后剥最内层）」！**\n• **花指令与平坦化去混淆思路**：\n  - 遇到互补跳转（`JZ L1; JNZ L1`）或永真条件（`XOR EAX, EAX; JZ L1`）后的垃圾字节（如 `0xE8`/`0xE9`），将其替换为 `NOP (0x90)` 并重新反汇编即可恢复真指令流；\n  - 遇到控制流平坦化 `switch(state)` 分发器，从初始 `state_0` 出发逐个追踪每个分支块给 `state` 赋的新常量，重新拼接出原始线性/分支控制流图。\n• **反调试特征速查**：`FS:[30h]` → PEB、`+0x02` → `BeingDebugged`、`+0x68` → `NtGlobalFlag (0x70)`、`FS:[0]` → SEH `ExceptionList`、`DR0–DR3` → 硬件断点、`RDTSC` → 时间差检测。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

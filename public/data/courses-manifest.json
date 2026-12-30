@@ -3580,6 +3580,1350 @@
       ]
     },
     {
+      "id": "crypto",
+      "name": "现代密码学",
+      "shortName": "密码学",
+      "guideFile": "/data/course-crypto.json",
+      "quizFile": "/data/quizzes-crypto.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-crypto.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "LFSR / BM / AES GF(2^8) / CRT / RSA-CRT / Wiener / ECC / SM2 / Shamir / Fiat-Shamir",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. Shannon 熵/唯一解距离与仿射/Hill/IC 古典密码分析",
+          "questionIds": [
+            "crypto-ch01-big-01",
+            "crypto-ch01-big-02",
+            "crypto-ch01-big-03"
+          ],
+          "keywords": [
+            "香农熵",
+            "密钥疑义度",
+            "唯一解距离",
+            "完善保密性",
+            "仿射密码",
+            "Hill矩阵",
+            "重合指数",
+            "Kasiski"
+          ]
+        },
+        {
+          "label": "2. LFSR 本原周期、BM 线性复杂度与 Geffe/RC4 序列密码",
+          "questionIds": [
+            "crypto-ch02-big-01",
+            "crypto-ch02-big-02",
+            "crypto-ch02-big-03"
+          ],
+          "keywords": [
+            "LFSR",
+            "本原多项式",
+            "m-序列",
+            "Berlekamp-Massey",
+            "线性复杂度",
+            "Geffe",
+            "相关性攻击",
+            "RC4",
+            "ZUC"
+          ]
+        },
+        {
+          "label": "3. Feistel/DES 性质、2DES 中间相遇、AES GF(2^8) 与工作模式/SM4",
+          "questionIds": [
+            "crypto-ch03-big-01",
+            "crypto-ch03-big-02",
+            "crypto-ch03-big-03",
+            "crypto-ch03-big-04"
+          ],
+          "keywords": [
+            "Feistel",
+            "DES",
+            "补数性质",
+            "中间相遇",
+            "AES",
+            "GF(2^8)",
+            "MixColumns",
+            "CBC比特翻转",
+            "GCM",
+            "SM4"
+          ]
+        },
+        {
+          "label": "4. 扩展欧几里得、CRT、原根/BSGS、二次互反律与 Miller-Rabin",
+          "questionIds": [
+            "crypto-ch04-big-01",
+            "crypto-ch04-big-02",
+            "crypto-ch04-big-03",
+            "crypto-ch04-big-04"
+          ],
+          "keywords": [
+            "扩展欧几里得",
+            "欧拉定理",
+            "中国剩余定理",
+            "CRT",
+            "原根",
+            "BSGS",
+            "离散对数",
+            "Legendre",
+            "Jacobi",
+            "Miller-Rabin"
+          ]
+        },
+        {
+          "label": "5. RSA-CRT、共模/Hastad/Wiener 攻击、ElGamal/Rabin 与 ECC/SM2",
+          "questionIds": [
+            "crypto-ch05-big-01",
+            "crypto-ch05-big-02",
+            "crypto-ch05-big-03",
+            "crypto-ch05-big-04",
+            "crypto-ch05-big-05"
+          ],
+          "keywords": [
+            "RSA-CRT",
+            "共模攻击",
+            "Hastad",
+            "Wiener",
+            "ElGamal",
+            "Rabin",
+            "椭圆曲线",
+            "ECC",
+            "ECDH",
+            "SM2"
+          ]
+        },
+        {
+          "label": "6. 生日攻击、Merkle-Damgård 长度扩展、SHA-3/SM3 与 HMAC/CBC-MAC",
+          "questionIds": [
+            "crypto-ch06-big-01",
+            "crypto-ch06-big-02",
+            "crypto-ch06-big-03"
+          ],
+          "keywords": [
+            "生日攻击",
+            "Davies-Meyer",
+            "Merkle-Damgård",
+            "长度扩展攻击",
+            "SHA-3",
+            "海绵结构",
+            "SM3",
+            "CBC-MAC",
+            "HMAC"
+          ]
+        },
+        {
+          "label": "7. DSA 签名 k 重用破私钥、盲签名、DH-MITM、Shamir 与 Fiat-Shamir",
+          "questionIds": [
+            "crypto-ch07-big-01",
+            "crypto-ch07-big-02",
+            "crypto-ch07-big-03",
+            "crypto-ch07-big-04"
+          ],
+          "keywords": [
+            "DSA",
+            "ElGamal签名",
+            "Schnorr",
+            "k重用",
+            "盲签名",
+            "Diffie-Hellman",
+            "MITM",
+            "Shamir",
+            "Fiat-Shamir",
+            "零知识证明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syssec",
+      "name": "计算机系统安全",
+      "shortName": "系统安全",
+      "guideFile": "/data/course-syssec.json",
+      "quizFile": "/data/quizzes-syssec.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-syssec.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "TCB / Kerberos / BLP / SELinux / Canary / TPM / 数据库推理",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. TCB/引用监控器架构、TCSEC/CC 标准与机房 TEMPEST 设计",
+          "questionIds": [
+            "syssec-ch01-big-01",
+            "syssec-ch01-big-02",
+            "syssec-ch01-big-03"
+          ],
+          "keywords": [
+            "TCB",
+            "引用监控器",
+            "保护环",
+            "TCSEC",
+            "CC",
+            "EAL",
+            "等保2.0",
+            "机房安全",
+            "TEMPEST"
+          ]
+        },
+        {
+          "label": "2. 口令熵/PBKDF2 定量、S/Key 哈希链、Kerberos V5 与 PKI/PAM",
+          "questionIds": [
+            "syssec-ch02-big-01",
+            "syssec-ch02-big-02",
+            "syssec-ch02-big-03"
+          ],
+          "keywords": [
+            "口令熵",
+            "Salt",
+            "PBKDF2",
+            "Argon2",
+            "S/Key",
+            "OTP",
+            "Kerberos",
+            "PKI",
+            "PAM",
+            "零信任"
+          ]
+        },
+        {
+          "label": "3. BLP/Biba 安全格矩阵、Chinese Wall 追踪与 RBAC/Clark-Wilson",
+          "questionIds": [
+            "syssec-ch03-big-01",
+            "syssec-ch03-big-02",
+            "syssec-ch03-big-03",
+            "syssec-ch03-big-04"
+          ],
+          "keywords": [
+            "BLP",
+            "Biba",
+            "安全格",
+            "Chinese Wall",
+            "RBAC",
+            "职责分离",
+            "Clark-Wilson",
+            "ACM",
+            "ACL"
+          ]
+        },
+        {
+          "label": "4. Linux 权限/umask/SUID、SELinux/容器加固与 Windows SID/ACL",
+          "questionIds": [
+            "syssec-ch04-big-01",
+            "syssec-ch04-big-02",
+            "syssec-ch04-big-03",
+            "syssec-ch04-big-04"
+          ],
+          "keywords": [
+            "umask",
+            "SUID",
+            "SGID",
+            "Sticky Bit",
+            "Capabilities",
+            "SELinux",
+            "Seccomp",
+            "容器隔离",
+            "Windows SID",
+            "DACL"
+          ]
+        },
+        {
+          "label": "5. 栈帧布局与 ASLR 熵、安全编码审计与二进制纵深防御架构",
+          "questionIds": [
+            "syssec-ch05-big-01",
+            "syssec-ch05-big-02",
+            "syssec-ch05-big-03"
+          ],
+          "keywords": [
+            "栈帧",
+            "缓冲区溢出",
+            "格式化字符串",
+            "整型溢出",
+            "UAF",
+            "Stack Canary",
+            "DEP/NX",
+            "ASLR",
+            "PIE",
+            "RELRO",
+            "CFI"
+          ]
+        },
+        {
+          "label": "6. TPM 信任链 PCR/远程证明、TEE 机密计算与微架构侧信道防御",
+          "questionIds": [
+            "syssec-ch06-big-01",
+            "syssec-ch06-big-02",
+            "syssec-ch06-big-03"
+          ],
+          "keywords": [
+            "TPM",
+            "PCR",
+            "信任根",
+            "远程证明",
+            "Sealing",
+            "Intel SGX",
+            "TrustZone",
+            "Meltdown",
+            "Spectre",
+            "Rowhammer"
+          ]
+        },
+        {
+          "label": "7. 审计哈希链/电子取证、虚拟化隔离与数据库推理及安全设计",
+          "questionIds": [
+            "syssec-ch07-big-01",
+            "syssec-ch07-big-02",
+            "syssec-ch07-big-03",
+            "syssec-ch07-big-04"
+          ],
+          "keywords": [
+            "审计哈希链",
+            "HIDS",
+            "FIM",
+            "计算机取证",
+            "Hypervisor",
+            "VT-d",
+            "数据库安全",
+            "完整性",
+            "推理攻击",
+            "差分隐私"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malware",
+      "name": "恶意代码分析与防治",
+      "shortName": "恶意代码",
+      "guideFile": "/data/course-malware.json",
+      "quizFile": "/data/quizzes-malware.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-malware.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "PE结构 / RVA / 香农熵 / 沙箱 / OEP / Hook / YARA / PDCERF",
+      "defaultGuideCount": 2,
+      "questionCount": 122,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 磁盘 MBR/FAT32 偏移计算、引导型病毒与蠕虫 SIR 模型",
+          "questionIds": [
+            "malware-ch01-big-01",
+            "malware-ch01-big-02",
+            "malware-ch01-big-03"
+          ],
+          "keywords": [
+            "MBR",
+            "EBR",
+            "FAT32",
+            "NTFS",
+            "引导型病毒",
+            "INT 13H",
+            "蠕虫",
+            "SIR"
+          ]
+        },
+        {
+          "label": "2. PE RVA/FOA 换算、节区香农熵、导出表与免疫机制",
+          "questionIds": [
+            "malware-ch02-big-01",
+            "malware-ch02-big-02",
+            "malware-ch02-big-03",
+            "malware-ch02-big-04"
+          ],
+          "keywords": [
+            "PE结构",
+            "RVA",
+            "FOA",
+            "香农熵",
+            "加壳",
+            "ssdeep",
+            "IAT",
+            "EAT",
+            "节表免疫"
+          ]
+        },
+        {
+          "label": "3. 安全沙箱行为关联、网络仿真与 C2 心跳周期定量分析",
+          "questionIds": [
+            "malware-ch03-big-01",
+            "malware-ch03-big-02",
+            "malware-ch03-big-03"
+          ],
+          "keywords": [
+            "沙箱",
+            "INetSim",
+            "Procmon",
+            "Regshot",
+            "Wireshark",
+            "C2心跳",
+            "Jitter"
+          ]
+        },
+        {
+          "label": "4. x86 重定位/CFG、软硬件断点与加壳样本手动脱壳",
+          "questionIds": [
+            "malware-ch04-big-01",
+            "malware-ch04-big-02",
+            "malware-ch04-big-03"
+          ],
+          "keywords": [
+            "IDA Pro",
+            "CFG",
+            "Xrefs",
+            "重定位",
+            "软件断点",
+            "硬件断点",
+            "OEP",
+            "脱壳"
+          ]
+        },
+        {
+          "label": "5. Windows 进程注入对比、Hook 层级与持久化纵深防御",
+          "questionIds": [
+            "malware-ch05-big-01",
+            "malware-ch05-big-02",
+            "malware-ch05-big-03"
+          ],
+          "keywords": [
+            "DLL注入",
+            "反射加载",
+            "进程镂空",
+            "IAT Hook",
+            "Inline Hook",
+            "SSDT",
+            "持久化"
+          ]
+        },
+        {
+          "label": "6. XOR/ROL/Base64/RC4 演算、反调试/反沙箱与多态变形检测",
+          "questionIds": [
+            "malware-ch06-big-01",
+            "malware-ch06-big-02",
+            "malware-ch06-big-03"
+          ],
+          "keywords": [
+            "XOR",
+            "ROL",
+            "Base64",
+            "RC4",
+            "反调试",
+            "RDTSC",
+            "反虚拟机",
+            "多态",
+            "变形"
+          ]
+        },
+        {
+          "label": "7. YARA 规则设计、检测混淆矩阵/基率计算与 PDCERF 应急响应",
+          "questionIds": [
+            "malware-ch07-big-01",
+            "malware-ch07-big-02",
+            "malware-ch07-big-03"
+          ],
+          "keywords": [
+            "YARA",
+            "TPR",
+            "FPR",
+            "F1",
+            "基率",
+            "Volatility",
+            "内存取证",
+            "PDCERF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rev",
+      "name": "软件逆向工程",
+      "shortName": "软件逆向",
+      "guideFile": "/data/course-rev.json",
+      "quizFile": "/data/quizzes-rev.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-rev.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "小端序 / EFLAGS / 栈帧 / cdecl / PE / RVA↔FOA / ESP定律 / CrackMe",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 小端序、SIB 寻址与 EFLAGS 标志位精算",
+          "questionIds": [
+            "rev-ch01-big-01",
+            "rev-ch01-big-02",
+            "rev-ch01-big-03"
+          ],
+          "keywords": [
+            "小端序",
+            "EFLAGS",
+            "CF",
+            "OF",
+            "SF",
+            "ZF",
+            "PF",
+            "NEG",
+            "SIB寻址"
+          ]
+        },
+        {
+          "label": "2. x86 核心指令与经典汇编程序逐行追踪",
+          "questionIds": [
+            "rev-ch02-big-01",
+            "rev-ch02-big-02",
+            "rev-ch02-big-03",
+            "rev-ch02-big-04"
+          ],
+          "keywords": [
+            "SAL",
+            "ROR",
+            "多字节左移",
+            "LAHF",
+            "大小写反转",
+            "MUL",
+            "DIV",
+            "斐波那契"
+          ]
+        },
+        {
+          "label": "3. 函数调用约定、栈帧 ESP/EBP 与递归栈深",
+          "questionIds": [
+            "rev-ch03-big-01",
+            "rev-ch03-big-02",
+            "rev-ch03-big-03"
+          ],
+          "keywords": [
+            "栈帧",
+            "cdecl",
+            "stdcall",
+            "fastcall",
+            "平栈",
+            "栈泄漏",
+            "递归栈帧"
+          ]
+        },
+        {
+          "label": "4. C/C++ 控制流反编译、跳转表、结构体对齐与虚函数表",
+          "questionIds": [
+            "rev-ch04-big-01",
+            "rev-ch04-big-02",
+            "rev-ch04-big-03",
+            "rev-ch04-big-04"
+          ],
+          "keywords": [
+            "CFG反编译",
+            "switch跳转表",
+            "二维数组",
+            "结构体对齐",
+            "虚函数表",
+            "vtable",
+            "vptr"
+          ]
+        },
+        {
+          "label": "5. PE 文件头、节表 RVA↔FOA 精算与导出/重定位/加节",
+          "questionIds": [
+            "rev-ch05-big-01",
+            "rev-ch05-big-02",
+            "rev-ch05-big-03",
+            "rev-ch05-big-04",
+            "rev-ch05-big-05"
+          ],
+          "keywords": [
+            "PE结构",
+            "RVA",
+            "FOA",
+            "BSS",
+            "导出表",
+            "AddressOfNameOrdinals",
+            "基址重定位",
+            "新增节"
+          ]
+        },
+        {
+          "label": "6. 断点机制、ESP 定律手动脱壳与 OEP/IAT 修复",
+          "questionIds": [
+            "rev-ch06-big-01",
+            "rev-ch06-big-02",
+            "rev-ch06-big-03"
+          ],
+          "keywords": [
+            "软件断点",
+            "INT 3",
+            "硬件断点",
+            "ESP定律",
+            "PUSHAD",
+            "OEP",
+            "内存断点",
+            "Stolen Bytes"
+          ]
+        },
+        {
+          "label": "7. 代码混淆、反调试诊断与 CrackMe 注册算法逆向",
+          "questionIds": [
+            "rev-ch07-big-01",
+            "rev-ch07-big-02",
+            "rev-ch07-big-03",
+            "rev-ch07-big-04"
+          ],
+          "keywords": [
+            "CrackMe",
+            "序列号求逆",
+            "花指令",
+            "控制流平坦化",
+            "PEB",
+            "NtGlobalFlag",
+            "RDTSC",
+            "反调试"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "name": "信息论与编码",
+      "shortName": "信息论",
+      "guideFile": "/data/course-info.json",
+      "quizFile": "/data/quizzes-info.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-info.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "信源熵 / 马尔可夫 / 信道容量 / 霍夫曼 / 率失真 / 汉明码 / 维特比",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 离散信源熵族、互信息与 Fano/KL 综合",
+          "questionIds": [
+            "info-ch01-big-01",
+            "info-ch01-big-02",
+            "info-ch01-big-03",
+            "info-ch01-big-04"
+          ],
+          "keywords": [
+            "自信息",
+            "信源熵",
+            "联合熵",
+            "条件熵",
+            "平均互信息",
+            "KL散度",
+            "Fano不等式"
+          ]
+        },
+        {
+          "label": "2. 离散平稳信源、扩展熵与马尔可夫极限熵",
+          "questionIds": [
+            "info-ch02-big-01",
+            "info-ch02-big-02",
+            "info-ch02-big-03",
+            "info-ch02-big-04"
+          ],
+          "keywords": [
+            "扩展信源",
+            "平稳信源",
+            "马尔可夫信源",
+            "平稳分布",
+            "极限熵",
+            "剩余度"
+          ]
+        },
+        {
+          "label": "3. 离散信道容量（对称/准对称/求导/组合）",
+          "questionIds": [
+            "info-ch03-big-01",
+            "info-ch03-big-02",
+            "info-ch03-big-03",
+            "info-ch03-big-04"
+          ],
+          "keywords": [
+            "对称信道",
+            "准对称信道",
+            "BSC",
+            "BEC",
+            "信道容量求导",
+            "错误概率",
+            "和信道"
+          ]
+        },
+        {
+          "label": "4. 连续微分熵、AWGN 香农公式与香农极限",
+          "questionIds": [
+            "info-ch04-big-01",
+            "info-ch04-big-02",
+            "info-ch04-big-03",
+            "info-ch04-big-04"
+          ],
+          "keywords": [
+            "微分熵",
+            "最大熵分布",
+            "AWGN信道",
+            "香农公式",
+            "带宽信噪比互换",
+            "香农极限"
+          ]
+        },
+        {
+          "label": "5. 无失真信源编码（Kraft/香农/费诺/霍夫曼/算术）",
+          "questionIds": [
+            "info-ch05-big-01",
+            "info-ch05-big-02",
+            "info-ch05-big-03",
+            "info-ch05-big-04"
+          ],
+          "keywords": [
+            "唯一可译码",
+            "Kraft不等式",
+            "香农编码",
+            "费诺编码",
+            "霍夫曼编码",
+            "三元补虚",
+            "算术编码"
+          ]
+        },
+        {
+          "label": "6. 限失真信源编码、R(D) 端点与反向注水/联合传输",
+          "questionIds": [
+            "info-ch06-big-01",
+            "info-ch06-big-02",
+            "info-ch06-big-03",
+            "info-ch06-big-04"
+          ],
+          "keywords": [
+            "失真矩阵",
+            "Dmin",
+            "Dmax",
+            "率失真函数",
+            "反向注水",
+            "信源信道分离定理"
+          ]
+        },
+        {
+          "label": "7. 信道纠错编码（分组码/汉明码/循环码/卷积码 Viterbi）",
+          "questionIds": [
+            "info-ch07-big-01",
+            "info-ch07-big-02",
+            "info-ch07-big-03",
+            "info-ch07-big-04"
+          ],
+          "keywords": [
+            "线性分组码",
+            "生成矩阵",
+            "校验矩阵",
+            "伴随式",
+            "汉明码",
+            "循环码",
+            "卷积码",
+            "Viterbi译码"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "name": "自然语言处理",
+      "shortName": "自然语言处理",
+      "guideFile": "/data/course-nlp.json",
+      "quizFile": "/data/quizzes-nlp.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-nlp.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "BPE / Bigram困惑度 / Word2Vec / HMM维特比 / CKY / Transformer / LoRA / KV Cache",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 中文分词（FMM/BMM）、BPE 合并与编辑距离",
+          "questionIds": [
+            "nlp-ch01-big-01",
+            "nlp-ch01-big-02",
+            "nlp-ch01-big-03"
+          ],
+          "keywords": [
+            "中文分词",
+            "FMM",
+            "BMM",
+            "BiMM",
+            "BPE",
+            "子词切分",
+            "编辑距离",
+            "Levenshtein"
+          ]
+        },
+        {
+          "label": "2. N-gram 语言模型、平滑技术与困惑度 PPL",
+          "questionIds": [
+            "nlp-ch02-big-01",
+            "nlp-ch02-big-02",
+            "nlp-ch02-big-03",
+            "nlp-ch02-big-04"
+          ],
+          "keywords": [
+            "Bigram",
+            "MLE",
+            "困惑度",
+            "PPL",
+            "拉普拉斯平滑",
+            "Add-k",
+            "交叉熵",
+            "KL散度",
+            "Good-Turing",
+            "线性插值"
+          ]
+        },
+        {
+          "label": "3. TF-IDF 检索、共现矩阵 PPMI 与 Word2Vec 负采样",
+          "questionIds": [
+            "nlp-ch03-big-01",
+            "nlp-ch03-big-02",
+            "nlp-ch03-big-03"
+          ],
+          "keywords": [
+            "TF-IDF",
+            "余弦相似度",
+            "共现矩阵",
+            "PMI",
+            "PPMI",
+            "SVD",
+            "Word2Vec",
+            "负采样",
+            "梯度更新"
+          ]
+        },
+        {
+          "label": "4. 序列标注：HMM 前向/Viterbi、拼音解码与 CRF",
+          "questionIds": [
+            "nlp-ch04-big-01",
+            "nlp-ch04-big-02",
+            "nlp-ch04-big-03",
+            "nlp-ch04-big-04"
+          ],
+          "keywords": [
+            "HMM",
+            "前向算法",
+            "Viterbi",
+            "维特比",
+            "词性标注",
+            "拼音转汉字",
+            "CRF",
+            "配分函数",
+            "标记偏置"
+          ]
+        },
+        {
+          "label": "5. PCFG-CKY 句法分析、LSTM、Attention 与 Beam Search",
+          "questionIds": [
+            "nlp-ch05-big-01",
+            "nlp-ch05-big-02",
+            "nlp-ch05-big-03",
+            "nlp-ch05-big-04"
+          ],
+          "keywords": [
+            "PCFG",
+            "CKY",
+            "CNF",
+            "RNN",
+            "梯度消失",
+            "LSTM",
+            "Luong",
+            "注意力机制",
+            "Beam Search",
+            "集束搜索"
+          ]
+        },
+        {
+          "label": "6. Transformer 缩放点积注意力、RoPE 与预训练架构",
+          "questionIds": [
+            "nlp-ch06-big-01",
+            "nlp-ch06-big-02",
+            "nlp-ch06-big-03"
+          ],
+          "keywords": [
+            "Transformer",
+            "Scaled Dot-Product Attention",
+            "因果掩码",
+            "RoPE",
+            "Multi-Head",
+            "BERT",
+            "GPT",
+            "T5"
+          ]
+        },
+        {
+          "label": "7. LLM 工程量化（LoRA/KV Cache）、评测（BLEU/ROUGE）与对齐/RAG",
+          "questionIds": [
+            "nlp-ch07-big-01",
+            "nlp-ch07-big-02",
+            "nlp-ch07-big-03",
+            "nlp-ch07-big-04"
+          ],
+          "keywords": [
+            "LoRA",
+            "KV Cache",
+            "GQA",
+            "MQA",
+            "BLEU",
+            "ROUGE-L",
+            "DPO",
+            "RLHF",
+            "RAG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opt",
+      "name": "最优化技术",
+      "shortName": "最优化",
+      "guideFile": "/data/course-opt.json",
+      "quizFile": "/data/quizzes-opt.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-opt.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "凸分析 / 黄金分割 / 共轭梯度 / 单纯形 / KKT / 内点法 / LASSO",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 凸性判定、Hessian 正定、强凸/L-光滑与欧氏投影",
+          "questionIds": [
+            "opt-ch01-big-01",
+            "opt-ch01-big-02",
+            "opt-ch01-big-03",
+            "opt-ch01-big-04"
+          ],
+          "keywords": [
+            "凸集",
+            "凸函数",
+            "Hessian",
+            "顺序主子式",
+            "强凸",
+            "L-光滑",
+            "条件数",
+            "PL不等式",
+            "欧氏投影"
+          ]
+        },
+        {
+          "label": "2. 一维搜索（进退法 / 黄金分割 / 斐波那契 / Armijo-Wolfe）",
+          "questionIds": [
+            "opt-ch02-big-01",
+            "opt-ch02-big-02",
+            "opt-ch02-big-03",
+            "opt-ch02-big-04"
+          ],
+          "keywords": [
+            "进退法",
+            "黄金分割",
+            "0.618",
+            "斐波那契",
+            "一维牛顿",
+            "割线法",
+            "Armijo",
+            "Wolfe",
+            "强Wolfe"
+          ]
+        },
+        {
+          "label": "3. 无约束迭代（最速下降 / 牛顿修正 / 共轭梯度 / BFGS-DFP）",
+          "questionIds": [
+            "opt-ch03-big-01",
+            "opt-ch03-big-02",
+            "opt-ch03-big-03",
+            "opt-ch03-big-04"
+          ],
+          "keywords": [
+            "最速下降",
+            "锯齿",
+            "牛顿法",
+            "LM修正",
+            "共轭梯度",
+            "FR",
+            "共轭方向",
+            "拟牛顿",
+            "BFGS",
+            "DFP"
+          ]
+        },
+        {
+          "label": "4. 线性规划（单纯形表 / 大M两阶段 / 互补松弛 / 灵敏度）",
+          "questionIds": [
+            "opt-ch04-big-01",
+            "opt-ch04-big-02",
+            "opt-ch04-big-03",
+            "opt-ch04-big-04"
+          ],
+          "keywords": [
+            "线性规划",
+            "标准型",
+            "单纯形表",
+            "大M法",
+            "两阶段法",
+            "对偶",
+            "互补松弛",
+            "影子价格",
+            "灵敏度分析"
+          ]
+        },
+        {
+          "label": "5. 约束最优性条件（Lagrange / KKT 有效集 / 拉格朗日对偶）",
+          "questionIds": [
+            "opt-ch05-big-01",
+            "opt-ch05-big-02",
+            "opt-ch05-big-03",
+            "opt-ch05-big-04"
+          ],
+          "keywords": [
+            "Lagrange",
+            "切空间",
+            "LICQ",
+            "KKT",
+            "有效集",
+            "Slater",
+            "强对偶",
+            "拉格朗日对偶",
+            "对偶间隙"
+          ]
+        },
+        {
+          "label": "6. 约束优化算法（外点罚函数 / 内点障碍 / ALM-ADMM / PGD-SQP）",
+          "questionIds": [
+            "opt-ch06-big-01",
+            "opt-ch06-big-02",
+            "opt-ch06-big-03",
+            "opt-ch06-big-04"
+          ],
+          "keywords": [
+            "外点罚函数",
+            "病态",
+            "对数障碍",
+            "中心路径",
+            "增广拉格朗日",
+            "ALM",
+            "ADMM",
+            "投影梯度",
+            "SQP"
+          ]
+        },
+        {
+          "label": "7. 非光滑与大规模优化（次微分 / 软阈值 ISTA / Adam / SA-DP）",
+          "questionIds": [
+            "opt-ch07-big-01",
+            "opt-ch07-big-02",
+            "opt-ch07-big-03",
+            "opt-ch07-big-04"
+          ],
+          "keywords": [
+            "次微分",
+            "次梯度",
+            "近端算子",
+            "软阈值",
+            "ISTA",
+            "LASSO",
+            "SGD",
+            "Momentum",
+            "Adam",
+            "模拟退火",
+            "动态规划"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "num",
+      "name": "数值计算方法",
+      "shortName": "数值计算",
+      "guideFile": "/data/course-num.json",
+      "quizFile": "/data/quizzes-num.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-num.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "有效数字 / 牛顿法 / LU分解 / SOR / 差商表 / 高斯求积 / RK4 / 幂法",
+      "defaultGuideCount": 2,
+      "questionCount": 128,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 有效数字、误差传播与条件数病态分析",
+          "questionIds": [
+            "num-ch01-big-01",
+            "num-ch01-big-02",
+            "num-ch01-big-03"
+          ],
+          "keywords": [
+            "有效数字",
+            "误差限",
+            "相对误差",
+            "相近数相减",
+            "条件数",
+            "病态方程组"
+          ]
+        },
+        {
+          "label": "2. 不动点收敛、牛顿法、重根修正与割线法",
+          "questionIds": [
+            "num-ch02-big-01",
+            "num-ch02-big-02",
+            "num-ch02-big-03",
+            "num-ch02-big-04"
+          ],
+          "keywords": [
+            "二分法",
+            "压缩映射",
+            "不动点迭代",
+            "Aitken加速",
+            "牛顿法",
+            "重根修正",
+            "弦截法"
+          ]
+        },
+        {
+          "label": "3. Doolittle LU、Cholesky、追赶法与矩阵范数",
+          "questionIds": [
+            "num-ch03-big-01",
+            "num-ch03-big-02",
+            "num-ch03-big-03",
+            "num-ch03-big-04"
+          ],
+          "keywords": [
+            "Doolittle",
+            "LU分解",
+            "Cholesky",
+            "平方根法",
+            "追赶法",
+            "矩阵范数",
+            "谱条件数"
+          ]
+        },
+        {
+          "label": "4. Jacobi/GS/SOR 迭代矩阵、谱半径与收敛范围",
+          "questionIds": [
+            "num-ch04-big-01",
+            "num-ch04-big-02",
+            "num-ch04-big-03",
+            "num-ch04-big-04"
+          ],
+          "keywords": [
+            "Jacobi",
+            "Gauss-Seidel",
+            "SOR",
+            "谱半径",
+            "对角占优",
+            "最优松弛因子"
+          ]
+        },
+        {
+          "label": "5. 差商表、Hermite/三次样条与最小二乘拟合",
+          "questionIds": [
+            "num-ch05-big-01",
+            "num-ch05-big-02",
+            "num-ch05-big-03",
+            "num-ch05-big-04",
+            "num-ch05-big-05"
+          ],
+          "keywords": [
+            "Lagrange",
+            "差商表",
+            "Newton插值",
+            "Hermite",
+            "三次样条",
+            "最小二乘",
+            "法方程"
+          ]
+        },
+        {
+          "label": "6. 代数精度、复化辛普森、Romberg 与 Gauss 求积",
+          "questionIds": [
+            "num-ch06-big-01",
+            "num-ch06-big-02",
+            "num-ch06-big-03",
+            "num-ch06-big-04"
+          ],
+          "keywords": [
+            "代数精度",
+            "复化梯形",
+            "复化辛普森",
+            "Romberg",
+            "Gauss-Legendre",
+            "Richardson外推"
+          ]
+        },
+        {
+          "label": "7. 改进 Euler/RK3/RK4、稳定域与幂法求特征值",
+          "questionIds": [
+            "num-ch07-big-01",
+            "num-ch07-big-02",
+            "num-ch07-big-03",
+            "num-ch07-big-04"
+          ],
+          "keywords": [
+            "改进Euler",
+            "Runge-Kutta",
+            "RK4",
+            "绝对稳定域",
+            "刚性方程",
+            "幂法",
+            "原点平移"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mmod",
+      "name": "数学模型与建模",
+      "shortName": "数学模型",
+      "guideFile": "/data/course-mmod.json",
+      "quizFile": "/data/quizzes-mmod.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-mmod.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "量纲分析 / Logistic / SIR / AHP / TOPSIS / EOQ / GM(1,1) / M/M/1",
+      "defaultGuideCount": 2,
+      "questionCount": 126,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 建模方法论、量纲分析 Π 定理与初等传热模型",
+          "questionIds": [
+            "mmod-ch01-big-01",
+            "mmod-ch01-big-02",
+            "mmod-ch01-big-03"
+          ],
+          "keywords": [
+            "量纲分析",
+            "Buckingham",
+            "冲击波",
+            "双层玻璃",
+            "传热功效",
+            "弗劳德数",
+            "雷诺数"
+          ]
+        },
+        {
+          "label": "2. 微分方程动力学（Logistic / SIR / 房室代谢 / 过滤嘴）",
+          "questionIds": [
+            "mmod-ch02-big-01",
+            "mmod-ch02-big-02",
+            "mmod-ch02-big-03",
+            "mmod-ch02-big-04"
+          ],
+          "keywords": [
+            "Logistic",
+            "拐点",
+            "可持续捕捞",
+            "SIR",
+            "基本再生数",
+            "群体免疫",
+            "房室模型",
+            "饮酒驾车",
+            "香烟过滤嘴"
+          ]
+        },
+        {
+          "label": "3. 离散动态系统（蛛网 / Leslie 矩阵 / 马尔可夫链 / 差分）",
+          "questionIds": [
+            "mmod-ch03-big-01",
+            "mmod-ch03-big-02",
+            "mmod-ch03-big-03",
+            "mmod-ch03-big-04"
+          ],
+          "keywords": [
+            "蛛网模型",
+            "Leslie矩阵",
+            "稳态年龄分布",
+            "马尔可夫链",
+            "稳态分布",
+            "差分方程",
+            "等额本息"
+          ]
+        },
+        {
+          "label": "4. 数学规划与优化（EOQ / LP 对偶 / 0-1 规划 / 多目标 Pareto）",
+          "questionIds": [
+            "mmod-ch04-big-01",
+            "mmod-ch04-big-02",
+            "mmod-ch04-big-03",
+            "mmod-ch04-big-04"
+          ],
+          "keywords": [
+            "EOQ",
+            "存贮模型",
+            "线性规划",
+            "影子价格",
+            "灵敏度分析",
+            "0-1整数规划",
+            "选址覆盖",
+            "多目标规划",
+            "Pareto前沿"
+          ]
+        },
+        {
+          "label": "5. 图论与网络优化（最短路设备更新 / 最大流最小割 / CPM）",
+          "questionIds": [
+            "mmod-ch05-big-01",
+            "mmod-ch05-big-02",
+            "mmod-ch05-big-03"
+          ],
+          "keywords": [
+            "最短路",
+            "Dijkstra",
+            "设备更新",
+            "最大流",
+            "最小割",
+            "增广链",
+            "关键路径",
+            "CPM",
+            "工期压缩"
+          ]
+        },
+        {
+          "label": "6. 综合评价与多属性决策（AHP / 熵权法 / TOPSIS / GRA-FCE）",
+          "questionIds": [
+            "mmod-ch06-big-01",
+            "mmod-ch06-big-02",
+            "mmod-ch06-big-03",
+            "mmod-ch06-big-04"
+          ],
+          "keywords": [
+            "AHP",
+            "层次分析法",
+            "一致性检验",
+            "熵权法",
+            "TOPSIS",
+            "贴近度",
+            "灰色关联",
+            "模糊综合评价"
+          ]
+        },
+        {
+          "label": "7. 预测、降维与排队仿真（GM(1,1) / M/M/1 / OLS / PCA）",
+          "questionIds": [
+            "mmod-ch07-big-01",
+            "mmod-ch07-big-02",
+            "mmod-ch07-big-03",
+            "mmod-ch07-big-04"
+          ],
+          "keywords": [
+            "GM(1,1)",
+            "灰色预测",
+            "累加生成",
+            "M/M/1",
+            "排队论",
+            "Little公式",
+            "最小二乘",
+            "主成分分析",
+            "PCA"
+          ]
+        }
+      ]
+    },
+    {
       "id": "xi",
       "name": "习近平新时代中国特色社会主义思想概论",
       "shortName": "习概",

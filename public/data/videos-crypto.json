@@ -1,0 +1,174 @@
+{
+  "courseId": "crypto",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 密码学基础与古典密码分析",
+      "tag": "信息论基础 01",
+      "title": "Shannon 完善保密性、条件熵与唯一解距离 U 公式推导及一次一密安全边界",
+      "keywords": [
+        "完善保密性",
+        "条件熵",
+        "唯一解距离",
+        "一次一密OTP"
+      ],
+      "bilibiliQuery": "现代密码学 香农 完善保密性 唯一解距离 熵 例题讲解",
+      "douyinQuery": "现代密码学 完善保密性 唯一解距离",
+      "tip": "牢记两铁律：完善保密必满足 H(K) >= H(M)；唯一解距离 U = H(K)/D，英文单表代换约 28 字母！"
+    },
+    {
+      "chapter": "第1章 密码学基础与古典密码分析",
+      "tag": "古典分析 02",
+      "title": "仿射密码频率破译、Hill 矩阵已知明文攻击、重合指数 IC 与 Kasiski 破译维吉尼亚",
+      "keywords": [
+        "仿射密码攻击",
+        "Hill矩阵逆",
+        "重合指数IC",
+        "Kasiski测试"
+      ],
+      "bilibiliQuery": "现代密码学 仿射密码 Hill矩阵 已知明文攻击 重合指数法 Kasiski 维吉尼亚",
+      "douyinQuery": "密码学 重合指数 Hill密码 仿射破译",
+      "tip": "区分单表与多表一眼看 IC：英文单表/纯置换约 0.065，均匀随机流约 0.0385！"
+    },
+    {
+      "chapter": "第2章 序列密码与线性反馈移位寄存器",
+      "tag": "LFSR与BM 03",
+      "title": "LFSR 联系多项式与本原多项式判定、m-序列最大周期 2^n-1 与 Berlekamp-Massey 算法手算",
+      "keywords": [
+        "LFSR本原多项式",
+        "m序列",
+        "Berlekamp-Massey",
+        "线性复杂度"
+      ],
+      "bilibiliQuery": "现代密码学 LFSR 线性反馈移位寄存器 本原多项式 Berlekamp-Massey BM算法 例题",
+      "douyinQuery": "密码学 LFSR 本原多项式 BM算法",
+      "tip": "单条 n 级 LFSR 线性复杂度仅 n，只要截获连续 2n 比特就能用 BM 算法或方程组彻底还原！"
+    },
+    {
+      "chapter": "第2章 序列密码与线性反馈移位寄存器",
+      "tag": "流密码架构 04",
+      "title": "Geffe 非线性组合生成器相关性攻击、钟控/滤波生成器、RC4 与国密祖冲之 ZUC 算法",
+      "keywords": [
+        "Geffe相关性攻击",
+        "钟控生成器",
+        "RC4流密码",
+        "国密ZUC"
+      ],
+      "bilibiliQuery": "现代密码学 Geffe生成器 相关性攻击 钟控生成器 RC4 ZUC祖冲之算法",
+      "douyinQuery": "密码学 Geffe 相关性攻击 ZUC",
+      "tip": "Geffe 虽大幅拉高周期和线性复杂度，但 P(z=x1)=P(z=x3)=3/4，极易遭分而治之相关性攻击！"
+    },
+    {
+      "chapter": "第3章 分组密码与现代对称加密",
+      "tag": "DES与攻击 05",
+      "title": "Feistel 网络、DES 轮函数 S 盒/弱密钥/补数性质、双重 DES 中间相遇攻击与 3DES",
+      "keywords": [
+        "Feistel结构",
+        "DES补数性质",
+        "中间相遇攻击",
+        "3DES"
+      ],
+      "bilibiliQuery": "现代密码学 Feistel DES S盒 弱密钥 补数性质 双重DES 中间相遇攻击",
+      "douyinQuery": "密码学 DES 中间相遇攻击 补数性质",
+      "tip": "双重 DES 强度绝非 2^112！中间相遇攻击时间仅 O(2^57)，且 2 对明密文即可剔除假密钥！"
+    },
+    {
+      "chapter": "第3章 分组密码与现代对称加密",
+      "tag": "AES与SM4 06",
+      "title": "AES GF(2^8) 有限域求逆与 MixColumns 列混合、国密 SM4、工作模式 GCM 与差分/线性分析",
+      "keywords": [
+        "AES GF(2^8)",
+        "MixColumns",
+        "国密SM4",
+        "差分线性分析"
+      ],
+      "bilibiliQuery": "现代密码学 AES GF2^8 逆元 列混合 SM4 GCM 差分密码分析 线性密码分析",
+      "douyinQuery": "密码学 AES 列混合 GF2^8 差分分析",
+      "tip": "AES xtime 乘 0x02 左移 1 位、最高位为 1 必异或 0x1B；末轮一定省略 MixColumns！"
+    },
+    {
+      "chapter": "第4章 公钥密码学数论基础",
+      "tag": "初等数论 07",
+      "title": "扩展欧几里得求模逆、欧拉定理降幂、中国剩余定理 CRT 与原根/小步大步法 BSGS",
+      "keywords": [
+        "扩展欧几里得",
+        "欧拉定理",
+        "中国剩余定理CRT",
+        "原根与BSGS"
+      ],
+      "bilibiliQuery": "信息安全数学基础 扩展欧几里得 欧拉定理 中国剩余定理 原根 小步大步法 BSGS",
+      "douyinQuery": "密码学数论 扩展欧几里得 CRT 原根",
+      "tip": "CRT 第一步必查模数两两互素；检验素数 p 的原根只需检查 p-1 的每个素因子 q_i 对应指数！"
+    },
+    {
+      "chapter": "第4章 公钥密码学数论基础",
+      "tag": "二次剩余素检 08",
+      "title": "二次剩余、欧拉判别法、Legendre/Jacobi 符号二次互反律与 Miller-Rabin 素性检测",
+      "keywords": [
+        "二次剩余",
+        "二次互反律",
+        "Jacobi符号",
+        "Miller-Rabin"
+      ],
+      "bilibiliQuery": "信息安全数学基础 二次剩余 勒让德符号 雅可比符号 二次互反律 Miller-Rabin 素性检测",
+      "douyinQuery": "密码学 勒让德符号 雅可比符号 Miller-Rabin",
+      "tip": "必避大坑：合数模 Jacobi 符号等于 +1 不保证是二次剩余（如 (2/15)=+1 但 2 非模 15 二次剩余）！"
+    },
+    {
+      "chapter": "第5章 公钥密码体制",
+      "tag": "RSA攻防 09",
+      "title": "RSA-CRT 四倍解密加速与五大经典攻击：共模攻击、Hastad 广播攻击与 Wiener 连分数攻击",
+      "keywords": [
+        "RSA-CRT加速",
+        "共模攻击",
+        "Hastad广播攻击",
+        "Wiener攻击"
+      ],
+      "bilibiliQuery": "现代密码学 RSA-CRT 加速 共模攻击 Hastad广播攻击 Wiener连分数攻击 例题",
+      "douyinQuery": "密码学 RSA攻击 共模 Hastad Wiener",
+      "tip": "共模攻击负指数务必先求模 n 乘法逆元；Wiener 触发界记死 d < (1/3)N^(1/4)！"
+    },
+    {
+      "chapter": "第5章 公钥密码体制",
+      "tag": "ElGamal与ECC 10",
+      "title": "ElGamal 随机数复用破译、Rabin 密码四根解密、有限域椭圆曲线 ECC 点群运算与国密 SM2",
+      "keywords": [
+        "ElGamal复用",
+        "Rabin四根",
+        "椭圆曲线ECC",
+        "国密SM2"
+      ],
+      "bilibiliQuery": "现代密码学 ElGamal 随机数复用 Rabin密码 椭圆曲线 ECC 点加 倍点 ECDH SM2",
+      "douyinQuery": "密码学 椭圆曲线ECC 点加倍点 Rabin",
+      "tip": "ECC 点加与倍点斜率公式不同：点加 (y2-y1)/(x2-x1)，倍点 (3x1^2+a)/(2y1)，除法一律化模 p 逆元！"
+    },
+    {
+      "chapter": "第6章 哈希函数与消息认证码",
+      "tag": "哈希与MAC 11",
+      "title": "生日攻击精确概率公式、Merkle-Damgård 长度扩展攻击、SHA-3 海绵/SM3 与 HMAC/CBC-MAC",
+      "keywords": [
+        "生日攻击",
+        "长度扩展攻击",
+        "SHA-3海绵结构",
+        "HMAC与CBC-MAC"
+      ],
+      "bilibiliQuery": "现代密码学 哈希函数 生日攻击 长度扩展攻击 SHA-3 海绵结构 SM3 CBC-MAC HMAC",
+      "douyinQuery": "密码学 长度扩展攻击 SHA-3 HMAC",
+      "tip": "裸 H(K||M) 在 MD 结构下必遭长度扩展；SHA-3 靠隐藏容量 c 免疫，HMAC 靠外层封口彻底免疫！"
+    },
+    {
+      "chapter": "第7章 数字签名、密钥管理与前沿密码协议",
+      "tag": "签名与协议 12",
+      "title": "DSA/ElGamal/Schnorr 签名 k 重用恢复私钥、RSA 盲签名、DH-MITM、Shamir 门限与 Fiat-Shamir ZKP",
+      "keywords": [
+        "签名k重用攻击",
+        "RSA盲签名",
+        "Shamir门限",
+        "Fiat-Shamir零知识"
+      ],
+      "bilibiliQuery": "现代密码学 DSA ElGamal 签名 k重用 私钥恢复 盲签名 Shamir门限 Fiat-Shamir 零知识证明",
+      "douyinQuery": "密码学 DSA k重用 Shamir 零知识证明",
+      "tip": "见到两条 DSA/ElGamal 签名 r 相同立刻用两式相减消私钥求 k，再回代秒杀长期私钥 x！"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "courseId": "syssec",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 系统安全基础与安全体系结构",
+      "tag": "体系基础 01",
+      "title": "TCB 可信计算基、引用监控器三大特征、保护环运行域与 TCSEC/CC 等级标准",
+      "keywords": [
+        "TCB可信计算基",
+        "引用监控器",
+        "TCSEC橙皮书",
+        "CC通用准则EAL"
+      ],
+      "bilibiliQuery": "计算机系统安全 TCB 可信计算基 引用监控器 TCSEC 橙皮书 CC EAL",
+      "douyinQuery": "系统安全 TCB 引用监控器 TCSEC 等级",
+      "tip": "牢记引用监控器三大铁律：防篡改、总是被调用、足够小可验证；TCSEC 中 B1 首次引入 MAC！"
+    },
+    {
+      "chapter": "第1章 系统安全基础与安全体系结构",
+      "tag": "物理环境 02",
+      "title": "CIA 与扩展安全属性、四大威胁对应关系、机房温湿度指标与 TEMPEST 防电磁泄漏",
+      "keywords": [
+        "四大基本威胁",
+        "机房温湿度",
+        "TEMPEST红黑信号",
+        "电磁屏蔽与滤波"
+      ],
+      "bilibiliQuery": "计算机系统安全 四大威胁 机房环境安全 温湿度 TEMPEST 电磁泄漏",
+      "douyinQuery": "系统安全 TEMPEST 屏蔽 滤波 机房安全",
+      "tip": "屏蔽既防外泄又防外扰；滤波/接地抑传导泄漏；温度 21±3℃、湿度 40%~60% 考场必背！"
+    },
+    {
+      "chapter": "第2章 身份认证与信任体系",
+      "tag": "口令与OTP 03",
+      "title": "口令熵值与加盐慢哈希（PBKDF2/Argon2）、一次性口令 S/Key 哈希链与 TOTP/挑战-响应",
+      "keywords": [
+        "加盐慢哈希",
+        "Argon2与PBKDF2",
+        "S/Key哈希链",
+        "TOTP一次性口令"
+      ],
+      "bilibiliQuery": "系统安全 加盐哈希 PBKDF2 Argon2 一次性口令 S/Key TOTP 挑战响应",
+      "douyinQuery": "密码认证 加盐哈希 彩虹表 一次性口令",
+      "tip": "Salt 防彩虹表，慢哈希/内存硬化拖慢离线暴力破解；OTP 四模式：口令序列/时间/事件/质询响应！"
+    },
+    {
+      "chapter": "第2章 身份认证与信任体系",
+      "tag": "认证协议 04",
+      "title": "Kerberos V5 三方认证与 TGT/ST 票据流转、PKI X.509/OCSP、Linux PAM 与零信任",
+      "keywords": [
+        "Kerberos协议",
+        "TGT与ST票据",
+        "PKI与OCSP",
+        "Linux PAM零信任"
+      ],
+      "bilibiliQuery": "Kerberos 认证协议 AS TGS 票据流转 PKI X.509 OCSP Linux PAM 零信任",
+      "douyinQuery": "Kerberos 原理 零信任 PAM 模块",
+      "tip": "Kerberos 口令密钥不明文上网，靠时间戳防重放须时钟同步；PAM 区分 required 与 requisite！"
+    },
+    {
+      "chapter": "第3章 访问控制模型与安全策略",
+      "tag": "访问控制 05",
+      "title": "访问控制三要素、ACM/ACL/能力表、HRU 不可判定性定理与 DAC/MAC/RBAC/ABAC 对比",
+      "keywords": [
+        "访问控制矩阵ACM",
+        "HRU模型",
+        "DAC与MAC区别",
+        "RBAC职责分离"
+      ],
+      "bilibiliQuery": "系统安全 访问控制矩阵 ACL 能力表 HRU模型 DAC MAC RBAC 职责分离",
+      "douyinQuery": "访问控制 DAC MAC RBAC 区别 口诀",
+      "tip": "ACL 是实现 DAC 最好方法但防不住木马；RBAC 与 DAC 根本区别在于用户不能自主转授权限！"
+    },
+    {
+      "chapter": "第3章 访问控制模型与安全策略",
+      "tag": "安全模型 06",
+      "title": "BLP 机密性模型（不上读/不下写）、Biba 完整性模型、Clark-Wilson 与 Chinese Wall 判定",
+      "keywords": [
+        "BLP安全格",
+        "Biba完整性",
+        "Clark-Wilson",
+        "Chinese Wall模型"
+      ],
+      "bilibiliQuery": "BLP模型 Biba模型 Clark-Wilson 中国墙模型 Chinese Wall 例题精讲",
+      "douyinQuery": "BLP Biba 不上读不下写 安全模型大题",
+      "tip": "BLP 与 Biba 严格对偶；带范畴集时切记检验集合包含关系，不可比时既不可读也不可写！"
+    },
+    {
+      "chapter": "第4章 操作系统安全机制与隔离技术",
+      "tag": "OS权限隔离 07",
+      "title": "内存保护演进、Linux rwx/umask/SUID/SGID/Sticky Bit 计算与 Capabilities 细粒度能力",
+      "keywords": [
+        "基址边界寄存器",
+        "Linux umask计算",
+        "SUID与StickyBit",
+        "Linux Capabilities"
+      ],
+      "bilibiliQuery": "Linux 权限计算 umask SUID SGID 粘滞位 Capabilities 内存保护 基址界限",
+      "douyinQuery": "Linux 权限 umask SUID 特殊权限计算",
+      "tip": "奇数 umask 务必用二进制按位运算 0666 & ~umask；无底层 x 位时特殊权限显示大写 S/T！"
+    },
+    {
+      "chapter": "第4章 操作系统安全机制与隔离技术",
+      "tag": "容器与Win 08",
+      "title": "LSM 与 SELinux 强制类型实施、Seccomp、Namespace/Cgroups 容器加固与 Windows SID/ACL/UAC",
+      "keywords": [
+        "SELinux强制访问",
+        "Seccomp过滤",
+        "Namespace与Cgroups",
+        "Windows SID与SRM"
+      ],
+      "bilibiliQuery": "SELinux 原理 LSM Seccomp Docker容器隔离 Namespace Cgroups Windows安全子系统 SID",
+      "douyinQuery": "SELinux 容器隔离 Windows SID 访问令牌",
+      "tip": "DAC 与 SELinux 取交集；Windows 用户登录后未注销前系统权力始终以令牌中 SID 为准！"
+    },
+    {
+      "chapter": "第5章 软件漏洞、内存破坏与二进制防护",
+      "tag": "内存安全 09",
+      "title": "恶意代码分类、函数栈帧结构、缓冲区溢出/格式化字符串/整型溢出与堆安全基础原理",
+      "keywords": [
+        "病毒蠕虫木马",
+        "函数调用栈帧",
+        "缓冲区溢出原理",
+        "整型溢出与UAF"
+      ],
+      "bilibiliQuery": "系统安全 恶意代码 函数栈帧结构 缓冲区溢出原理 格式化字符串 堆安全 UAF",
+      "douyinQuery": "计算机系统安全 栈帧 缓冲区溢出 原理",
+      "tip": "病毒最特殊之处是自我复制；木马具备隐蔽性与非授权性；栈向低地址生长而缓冲区写入向高地址延伸！"
+    },
+    {
+      "chapter": "第5章 软件漏洞、内存破坏与二进制防护",
+      "tag": "二进制防护 10",
+      "title": "现代二进制纵深防御体系：Stack Canary、DEP/NX、ASLR/PIE、Full RELRO 与 CFI 控制流完整性",
+      "keywords": [
+        "Stack Canary",
+        "DEP/NX不可执行",
+        "ASLR与PIE",
+        "RELRO与CFI"
+      ],
+      "bilibiliQuery": "二进制安全防护 Stack Canary DEP NX ASLR PIE RELRO CFI 控制流完整性 原理",
+      "douyinQuery": "二进制防护 Canary NX ASLR PIE RELRO",
+      "tip": "单一机制各有边界：NX 防数据执行但防不住代码复用，必须与 ASLR+PIE、Full RELRO、CFI 协同！"
+    },
+    {
+      "chapter": "第6章 可信计算、硬件安全与侧信道",
+      "tag": "可信与侧信道 11",
+      "title": "TPM 信任根与 PCR 信任链度量、远程证明、Intel SGX/ARM TrustZone 与 Meltdown/Spectre 防护",
+      "keywords": [
+        "TPM与PCR度量",
+        "远程证明",
+        "SGX与TrustZone",
+        "Meltdown与Spectre防护"
+      ],
+      "bilibiliQuery": "可信计算 TPM 信任链 PCR 远程证明 Intel SGX ARM TrustZone Meltdown Spectre 防御",
+      "douyinQuery": "TPM 可信计算 SGX TrustZone 侧信道防护",
+      "tip": "PCR 扩展公式不可逆且严格依赖顺序；KPTI 缓解 Meltdown，Retpoline/LFENCE 缓解 Spectre！"
+    },
+    {
+      "chapter": "第7章 系统审计、入侵取证、虚拟化与数据库安全",
+      "tag": "审计与数据库 12",
+      "title": "防篡改审计哈希链、HIDS 与电子取证易失性顺序、Hypervisor 隔离及数据库安全/推理防护",
+      "keywords": [
+        "审计哈希链",
+        "计算机取证",
+        "虚拟化安全",
+        "数据库推理防护与完整性"
+      ],
+      "bilibiliQuery": "系统安全 审计日志哈希链 计算机取证 虚拟化安全 数据库安全 完整性 推理攻击防护",
+      "douyinQuery": "数据库安全 完整性 推理攻击 计算机取证",
+      "tip": "数据库访问控制须同时防直接泄露与推理泄露；数据库恢复核心原理是「冗余」（转储/日志/镜像）！"
+    }
+  ]
+}

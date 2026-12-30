@@ -1,0 +1,197 @@
+{
+  "courseId": "nlp",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 NLP概述、文本预处理与中文分词",
+      "tag": "分词子词 01",
+      "title": "中文分词 FMM/BMM/BiMM 双向最大匹配、歧义消解与 BPE 子词切分手演",
+      "keywords": [
+        "中文分词",
+        "FMM",
+        "BMM",
+        "BPE",
+        "歧义切分",
+        "未登录词"
+      ],
+      "bilibiliQuery": "自然语言处理 中文分词 最大匹配法 FMM BMM BPE 子词切分 原理手算",
+      "douyinQuery": "NLP 中文分词 最大匹配 BPE 原理",
+      "tip": "双向最大匹配优先选总词数更少者；词数相同时选单字数更少者！BPE 合并必盯紧相邻符号对频次且严格按词表合并顺序执行！"
+    },
+    {
+      "chapter": "第1章 NLP概述、文本预处理与中文分词",
+      "tag": "编辑距离 02",
+      "title": "Levenshtein 编辑距离动态规划填表、最优路径回溯与词形还原/词干提取对比",
+      "keywords": [
+        "编辑距离",
+        "Levenshtein",
+        "动态规划",
+        "词干提取",
+        "词形还原"
+      ],
+      "bilibiliQuery": "自然语言处理 编辑距离 Levenshtein 动态规划 填表 回溯 词干提取 词形还原",
+      "douyinQuery": "NLP 编辑距离 动态规划 手算",
+      "tip": "填表时先标清字符相等代价 0，替换代价是 1 还是 2（标准 Levenshtein 为 1，部分教材设为 2），左上/上/左分别对应替换/删除/插入！"
+    },
+    {
+      "chapter": "第2章 统计语言模型与平滑技术",
+      "tag": "语言模型 03",
+      "title": "N-gram 马尔可夫假设、最大似然估计 MLE 与困惑度 Perplexity 完整计算",
+      "keywords": [
+        "N-gram",
+        "Bigram",
+        "最大似然估计",
+        "困惑度",
+        "Perplexity",
+        "交叉熵"
+      ],
+      "bilibiliQuery": "自然语言处理 N-gram 统计语言模型 困惑度 Perplexity 交叉熵 计算例题",
+      "douyinQuery": "NLP 语言模型 N-gram 困惑度 怎么算",
+      "tip": "困惑度 PP(W) = P(W)^(-1/N) = 2^H(p,q)，数值越小语言模型越好！算句长 N 时别漏掉句尾标记 </s>（不包含句首 <s>）！"
+    },
+    {
+      "chapter": "第2章 统计语言模型与平滑技术",
+      "tag": "数据平滑 04",
+      "title": "拉普拉斯加一平滑、Add-k、Good-Turing 频率重估与 Kneser-Ney 插值回退",
+      "keywords": [
+        "拉普拉斯平滑",
+        "Add-k",
+        "Good-Turing",
+        "Kneser-Ney",
+        "数据稀疏"
+      ],
+      "bilibiliQuery": "自然语言处理 数据平滑 拉普拉斯平滑 Good-Turing Kneser-Ney 插值 回退",
+      "douyinQuery": "NLP 数据平滑 拉普拉斯 Kneser-Ney",
+      "tip": "加一平滑分母加词表大小 V 而非总词数！Good-Turing 未登录总概率质量等于 N1/N，且 Kneser-Ney 的续接概率 P_cont 看左上下文多样性！"
+    },
+    {
+      "chapter": "第3章 词向量与分布式表示",
+      "tag": "词表示 05",
+      "title": "One-Hot 局限、TF-IDF 权重矩阵、共现矩阵 PPMI/SVD 与余弦相似度检索",
+      "keywords": [
+        "One-Hot",
+        "TF-IDF",
+        "共现矩阵",
+        "PPMI",
+        "余弦相似度"
+      ],
+      "bilibiliQuery": "自然语言处理 TF-IDF 余弦相似度 共现矩阵 PPMI SVD 词表示 计算",
+      "douyinQuery": "NLP TF-IDF 余弦相似度 PPMI 手算",
+      "tip": "PPMI 把负值截断为 0 避免未共现词对的 log(0)=-∞；余弦相似度先算内积再除以两向量 L2 模长之积，不受文档长度干扰！"
+    },
+    {
+      "chapter": "第3章 词向量与分布式表示",
+      "tag": "词嵌入 06",
+      "title": "Word2Vec（CBOW vs Skip-gram）、负采样与层次 Softmax、GloVe 与 FastText",
+      "keywords": [
+        "Word2Vec",
+        "CBOW",
+        "Skip-gram",
+        "负采样",
+        "GloVe",
+        "FastText"
+      ],
+      "bilibiliQuery": "Word2Vec CBOW Skip-gram 负采样 层次Softmax GloVe FastText 原理对比",
+      "douyinQuery": "Word2Vec CBOW Skip-gram 负采样 区别",
+      "tip": "CBOW 用上下文预测中心词（高频词快），Skip-gram 用中心词预测上下文（低频词好）；负采样将 |V| 类 Softmax 转为 1+K 个二分类 Sigmoid！"
+    },
+    {
+      "chapter": "第4章 序列标注：HMM、Viterbi与CRF",
+      "tag": "隐马尔可夫 07",
+      "title": "HMM 三大基本问题：前向/后向评估算法、Viterbi 维特比解码与拼音转汉字实战",
+      "keywords": [
+        "HMM",
+        "前向算法",
+        "Viterbi",
+        "维特比算法",
+        "词性标注",
+        "拼音输入法"
+      ],
+      "bilibiliQuery": "自然语言处理 HMM 隐马尔可夫模型 前向算法 维特比 Viterbi 词性标注 手算",
+      "douyinQuery": "HMM 前向算法 维特比算法 动态规划 手算",
+      "tip": "前向算法每步是「求和 Σ」求观测总概率，维特比解码每步是「取最大 max」求最优路径并记录回溯指针 ψ，切忌混用！"
+    },
+    {
+      "chapter": "第4章 序列标注：HMM、Viterbi与CRF",
+      "tag": "条件随机场 08",
+      "title": "线性链条件随机场 CRF、BIO/BMES 标注体系、HMM vs MEMM vs CRF 与标记偏置问题",
+      "keywords": [
+        "CRF",
+        "条件随机场",
+        "标记偏置",
+        "BIO",
+        "BMES",
+        "命名实体识别"
+      ],
+      "bilibiliQuery": "条件随机场 CRF 标记偏置问题 HMM MEMM 区别 NER 命名实体识别 BIO",
+      "douyinQuery": "CRF 条件随机场 HMM 区别 标记偏置",
+      "tip": "HMM 是生成式（受观测独立性假设束缚），MEMM 局部归一化导致「标记偏置」（偏好出度少的状态），CRF 全局归一化 Z(x) 彻底消除标记偏置！"
+    },
+    {
+      "chapter": "第5章 句法分析与经典神经网络NLP",
+      "tag": "句法与RNN 09",
+      "title": "PCFG 与 CKY 句法分析填表、依存句法与 RNN/LSTM/GRU 梯度消失机制精讲",
+      "keywords": [
+        "PCFG",
+        "CKY",
+        "依存句法",
+        "RNN",
+        "LSTM",
+        "GRU"
+      ],
+      "bilibiliQuery": "自然语言处理 PCFG CKY算法 句法分析 RNN 梯度消失 LSTM 三门机制 GRU",
+      "douyinQuery": "NLP CKY算法 PCFG LSTM 三门 原理",
+      "tip": "CKY 要求文法必先化为乔姆斯基范式 CNF，按跨度从小到大填上三角表；LSTM 靠细胞状态加法通路 Ct = ft·Ct-1 + it·C~t 缓解梯度消失！"
+    },
+    {
+      "chapter": "第5章 句法分析与经典神经网络NLP",
+      "tag": "注意力解码 10",
+      "title": "Seq2Seq 编码器-解码器、Bahdanau/Luong 注意力机制与 Beam Search 集束搜索",
+      "keywords": [
+        "Seq2Seq",
+        "Bahdanau",
+        "Luong",
+        "注意力机制",
+        "Beam Search"
+      ],
+      "bilibiliQuery": "Seq2Seq Attention 注意力机制 Bahdanau Luong Beam Search 集束搜索",
+      "douyinQuery": "Seq2Seq 注意力机制 Beam Search 原理",
+      "tip": "Seq2Seq 定长上下文向量造成信息瓶颈，Attention 动态加权源端全序列；Beam Search 保留 Top-k 路径并常配合长度归一化防偏好短句！"
+    },
+    {
+      "chapter": "第6章 Transformer与预训练语言模型",
+      "tag": "Transformer 11",
+      "title": "Transformer 缩放点积注意力、多头机制、RoPE 位置编码、LN 与 BERT/GPT/T5 演进",
+      "keywords": [
+        "Transformer",
+        "Self-Attention",
+        "Multi-Head",
+        "RoPE",
+        "LayerNorm",
+        "BERT",
+        "GPT"
+      ],
+      "bilibiliQuery": "Transformer 详解 Scaled Dot-Product Attention RoPE LayerNorm BERT GPT T5",
+      "douyinQuery": "Transformer 注意力 除以根号dk BERT GPT 区别",
+      "tip": "除以 √dk 将点积方差由 dk 拉回 1，避免 Softmax 进入梯度接近 0 的饱和区！BERT 双向 MLM 强理解，GPT 因果单向 CLM 强生成！"
+    },
+    {
+      "chapter": "第7章 大语言模型、对齐、RAG与评测指标",
+      "tag": "大模型前沿 12",
+      "title": "LLM Scaling Laws、KV Cache 显存、LoRA 微调、RLHF/PPO/DPO 对齐、RAG 与 BLEU/ROUGE",
+      "keywords": [
+        "Scaling Laws",
+        "KV Cache",
+        "LoRA",
+        "RLHF",
+        "DPO",
+        "RAG",
+        "BLEU",
+        "ROUGE"
+      ],
+      "bilibiliQuery": "大语言模型 KV Cache LoRA 原理计算 RLHF DPO 对齐 RAG BLEU ROUGE 评测",
+      "douyinQuery": "大模型 LoRA KV Cache DPO RAG BLEU",
+      "tip": "LoRA 合并 W'=W0+(α/r)BA 推理零开销；KV Cache = 2·L·B·S·n_kv·d_h·bytes；BLEU 重精确率加简短惩罚 BP，ROUGE 重召回率！"
+    }
+  ]
+}

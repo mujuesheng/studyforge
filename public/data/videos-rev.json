@@ -1,0 +1,174 @@
+{
+  "courseId": "rev",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 逆向工程基础与 x86 体系架构",
+      "tag": "架构基础 01",
+      "title": "x86-32 通用寄存器高低位划分、小端序内存字节布局与 SIB 寻址精讲",
+      "keywords": [
+        "x86寄存器",
+        "小端序",
+        "SIB寻址",
+        "静态与动态分析"
+      ],
+      "bilibiliQuery": "软件逆向工程 x86 寄存器 小端序 寻址模式 教程",
+      "douyinQuery": "逆向工程 x86 寄存器 小端序 入门",
+      "tip": "牢记口诀「低对低、高对高」：DWORD 0x12345678 在低地址起依次存 78 56 34 12；修改 AL/AX 不会清零 EAX 高位！"
+    },
+    {
+      "chapter": "第1章 逆向工程基础与 x86 体系架构",
+      "tag": "标志位专题 02",
+      "title": "EFLAGS 状态标志位（CF / ZF / SF / OF / PF）双视角秒算与常考易错坑",
+      "keywords": [
+        "EFLAGS",
+        "CF与OF区分",
+        "ZF与SF",
+        "NEG溢出"
+      ],
+      "bilibiliQuery": "汇编语言 EFLAGS 标志位 CF OF SF ZF 判断 例题",
+      "douyinQuery": "汇编 标志位 CF OF 怎么区分",
+      "tip": "CF 只管无符号进位/借位，OF 只管有符号补码超范围！牢记特例：INC/DEC 不改 CF，8 位 NEG -128 (0x80) 会置 OF=1 且 CF=1！"
+    },
+    {
+      "chapter": "第2章 x86 核心指令系统与语义精解",
+      "tag": "核心指令 03",
+      "title": "MOV / MOVZX / MOVSX / LEA 深度辨析、乘除 EDX:EAX 与移位循环移位全家桶",
+      "keywords": [
+        "MOVZX与MOVSX",
+        "LEA取有效地址",
+        "SHL/SHR/SAR/ROL",
+        "MUL/DIV/CDQ"
+      ],
+      "bilibiliQuery": "x86 汇编 LEA MOVZX MOVSX SAR SHR ROR CDQ IDIV 精讲",
+      "douyinQuery": "汇编 LEA 和 MOV 区别 SAR SHR 移位",
+      "tip": "LEA 只算地址不访存且不改标志位！32 位无符号 DIV 前必先 XOR EDX, EDX，有符号 IDIV 前必先 CDQ 将符号位扩展到 EDX！"
+    },
+    {
+      "chapter": "第2章 x86 核心指令系统与语义精解",
+      "tag": "跳转与串操作 04",
+      "title": "CMP / TEST 与有符号（JG/JL）vs 无符号（JA/JB）条件跳转及 REP 串指令",
+      "keywords": [
+        "CMP与TEST",
+        "JG与JA区别",
+        "REP MOVSB",
+        "ASCII位运算转换"
+      ],
+      "bilibiliQuery": "x86 条件跳转 有符号 JG JL 无符号 JA JB CMP TEST 逆向",
+      "douyinQuery": "汇编 JG 和 JA 区别 TEST 指令作用",
+      "tip": "无符号用 Above/Below（看 CF/ZF），有符号用 Greater/Less（看 SF/OF/ZF）！ASCII 大小写互转只需第 5 位：OR 20h 转小写、AND DFh 转大写！"
+    },
+    {
+      "chapter": "第3章 函数调用约定与栈帧结构",
+      "tag": "栈帧与ABI 05",
+      "title": "CALL / RET / LEAVE 堆栈演化全过程与 cdecl / stdcall / fastcall / thiscall 四大约定",
+      "keywords": [
+        "函数栈帧",
+        "EBP偏移",
+        "cdecl与stdcall",
+        "fastcall与thiscall"
+      ],
+      "bilibiliQuery": "逆向工程 函数栈帧 调用约定 cdecl stdcall fastcall thiscall",
+      "douyinQuery": "逆向 函数栈帧 cdecl stdcall 区别",
+      "tip": "看平栈一眼认调用约定：CALL 后有 ADD ESP, N 是 cdecl（支持变参）；被调末尾用 RET N 是 stdcall（Win32 API 标准）；前两参放 ECX/EDX 是 fastcall！"
+    },
+    {
+      "chapter": "第4章 高级语言控制流与数据结构逆向还原",
+      "tag": "控制流反编译 06",
+      "title": "从 x86 反汇编精准还原 if-else、switch 跳转表与 for / while / do-while 循环",
+      "keywords": [
+        "反汇编还原C代码",
+        "switch跳转表",
+        "循环识别",
+        "无符号JA边界检查"
+      ],
+      "bilibiliQuery": "软件逆向 反汇编 还原 if else switch 跳转表 for while 循环",
+      "douyinQuery": "逆向工程 switch 跳转表 汇编识别",
+      "tip": "见到 SUB EAX, min; CMP EAX, range; JA default; JMP [Table+EAX*4] 立刻锁定密集 switch 跳转表！一条无符号 JA 同时拦住上下越界！"
+    },
+    {
+      "chapter": "第4章 高级语言控制流与数据结构逆向还原",
+      "tag": "数据结构逆向 07",
+      "title": "多维数组行优先寻址、结构体字节对齐偏移与 C++ this 指针/虚函数表（vtable）逆向",
+      "keywords": [
+        "二维数组寻址",
+        "结构体对齐",
+        "C++虚函数表",
+        "vptr动态派发"
+      ],
+      "bilibiliQuery": "C++ 逆向 虚函数表 vtable vptr 结构体内存对齐 汇编分析",
+      "douyinQuery": "C++ 虚函数表 内存布局 逆向",
+      "tip": "含虚函数的类对象首偏移 +0 恒为 vptr！见到 MOV EAX, [ECX]; CALL DWORD PTR [EAX+4*k] 就是教科书级的 C++ 虚函数多态调用！"
+    },
+    {
+      "chapter": "第5章 PE 文件格式与 RVA↔FOA 精算",
+      "tag": "PE核心计算 08",
+      "title": "PE 文件 DOS 头、NT 头、节表解析与 RVA ↔ VA ↔ FOA 零失误换算实战",
+      "keywords": [
+        "PE文件结构",
+        "RVA转FOA",
+        "SectionAlignment",
+        "FileAlignment"
+      ],
+      "bilibiliQuery": "PE文件结构详解 DOS头 NT头 节表 RVA FOA 换算 逆向",
+      "douyinQuery": "PE结构 RVA 转 FOA 公式 节表",
+      "tip": "RVA→FOA 三步法：先判是否小于 SizeOfHeaders（头内 FOA=RVA）；再定位节算偏移 Δ=RVA-VA；最后必查 Δ<SizeOfRawData，否则落入零填充 BSS 无物理 FOA！"
+    },
+    {
+      "chapter": "第5章 PE 文件格式与 RVA↔FOA 精算",
+      "tag": "PE三大数据表 09",
+      "title": "PE 导入表（INT vs IAT 加载前后对比）、导出表三数组查表与基址重定位表精讲",
+      "keywords": [
+        "导入表IAT与INT",
+        "导出表三数组",
+        "基址重定位",
+        "LoadLibrary"
+      ],
+      "bilibiliQuery": "PE 导入表 INT IAT 导出表 三张表 重定位表 详解",
+      "douyinQuery": "PE 导入表 IAT 和 INT 区别 导出表",
+      "tip": "导入表加载前 INT=IAT，加载后 PE Loader 覆写 IAT 为真实 API 地址！导出表按名查表千万别跳过 2 字节的 AddressOfNameOrdinals 中间桥梁！"
+    },
+    {
+      "chapter": "第6章 动态调试原理、断点机制与手动脱壳",
+      "tag": "调试与断点 10",
+      "title": "软件断点 INT 3 (0xCC) 回退 EIP、硬件断点 DR0–DR7 与内存页属性断点底层原理解析",
+      "keywords": [
+        "INT3软件断点",
+        "硬件断点DR0-DR7",
+        "内存断点PAGE_GUARD",
+        "调试事件循环"
+      ],
+      "bilibiliQuery": "Windows 调试原理 软件断点 0xCC 硬件断点 DR0 DR7 内存断点",
+      "douyinQuery": "逆向 软件断点 硬件断点 内存断点 区别",
+      "tip": "软件断点改写 0xCC 命中后必须回退 EIP 1 字节；硬件断点靠 DR0–DR3 最多 4 个且不改代码字节，天然免疫 CRC 校验！"
+    },
+    {
+      "chapter": "第6章 动态调试原理、断点机制与手动脱壳",
+      "tag": "脱壳专题 11",
+      "title": "压缩壳 vs 加密壳工作原理、ESP 栈平衡定律找 OEP 与内存 Dump / IAT 修复全流程",
+      "keywords": [
+        "压缩壳与加密壳",
+        "ESP定律",
+        "寻找OEP",
+        "Dump与IAT修复"
+      ],
+      "bilibiliQuery": "手动脱壳 原理 ESP定律 PUSHAD POPAD 找OEP Dump IAT修复",
+      "douyinQuery": "逆向脱壳 ESP定律 找OEP 原理",
+      "tip": "ESP 定律本质是栈平衡：壳入口 PUSHAD 压入 8 个寄存器（ESP-0x20），对当前栈顶下 4 字节硬件访问断点，POPAD 恢复现场瞬间断下直达 JMP OEP！"
+    },
+    {
+      "chapter": "第7章 软件保护、反逆向与对抗技术",
+      "tag": "保护与对抗 12",
+      "title": "花指令、不透明谓词、控制流平坦化、VMP、PEB/SEH 反调试与 CrackMe 算法逆向",
+      "keywords": [
+        "花指令与平坦化",
+        "PEB反调试",
+        "SEH异常链",
+        "CrackMe算法求逆"
+      ],
+      "bilibiliQuery": "软件保护 代码混淆 花指令 控制流平坦化 反调试 PEB SEH CrackMe",
+      "douyinQuery": "逆向 反调试 PEB 花指令 控制流平坦化",
+      "tip": "反调试三大常考点：FS:[30h]+2 是 BeingDebugged，+68h 是 NtGlobalFlag (0x70)，FS:[0] 是 SEH 链！CrackMe 可逆算法求逆严格按正向运算的完全逆序剥壳！"
+    }
+  ]
+}

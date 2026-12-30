@@ -1,0 +1,850 @@
+{
+  "courseId": "crypto",
+  "courseName": "现代密码学",
+  "docs": [
+    {
+      "id": "crypto-overview",
+      "fileName": "现代密码学全章数论公式、密码体制对比与攻击模型总览.md",
+      "shortLabel": "★ 现代密码学全章数论公式、密码体制对比与攻击模型总览",
+      "role": "高频速查",
+      "resourceType": "guide",
+      "note": "系统贯通现代密码学第 1 至第 7 章数论根基、核心算法构造、典型攻击模型与 6 幅高清结构图谱：覆盖 Shannon 信息论与古典密码分析、LFSR/BM/Geffe/RC4/ZUC、Feistel/DES/AES/SM4/工作模式/差分线性分析、数论六大支柱、RSA/ElGamal/Rabin/ECC/SM2、MD/Sponge/SM3/HMAC 及签名 k 复用/盲签名/DH-MITM/Shamir/Fiat-Shamir。",
+      "sizeKB": 43.8,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "crypto-ov-ch1",
+          "title": "第 1 章 密码学基础与古典密码分析",
+          "sections": [
+            {
+              "id": "crypto-ov-ch1-sec",
+              "title": "第 1 章 密码学基础与古典密码分析",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "密码学发展三阶段、体制五元组、Kerckhoffs 原则与安全模型",
+                  "text": "• 密码学发展三大里程碑：1949 年之前为古典艺术阶段；1949–1975 年成为科学阶段（1949 年 Shannon《保密系统的通信理论》、1967 年 David Kahn《The Codebreakers》、1971–1973 年 IBM Horst Feistel 分组密码报告）；1976 年后进入公钥密码时代（1976 年 Diffie 与 Hellman《密码学中的新方向》提出非对称密码思想，1977 年 Rivest-Shamir-Adleman 提出 RSA 算法且 DES 成为美国标准）。\n• 密码体制五元组：$(M, C, K, E, D)$，分别为明文空间、密文空间、密钥空间、加密算法族与解密算法族，且满足 $\\forall k\\in K, m\\in M,\\ D_k(E_k(m))=m$。密钥空间中不同密钥个数称为密钥量。Kerckhoffs 原则指出密码系统的安全性只能依赖于密钥的保密，而不能依赖于加密算法的保密。\n• 密码分析四类攻击方式（攻击者能力递增）：唯密文攻击（COA）< 已知明文攻击（KPA）< 选择明文攻击（CPA）< 选择密文攻击（CCA，含自适应 CCA2）；常见攻击方法分为穷举攻击、统计分析攻击与解密变换/数学分析攻击。\n• 三级安全性定义：无条件安全（信息论安全，即使攻击者拥有无限计算能力也无法破译，代表为一次一密 OTP）、计算安全（用已知最优算法破译所需计算量远超现实算力或成本超过信息价值）、可证明安全（将破译体制的难度严格归约到公认数学难题如大整数分解 IFP 或离散对数 DLP）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "Shannon 信息论保密、完善保密性、语言冗余度与唯一解距离",
+                  "text": "• 信息熵与条件熵：明文熵 $H(M) = -\\sum P(m)\\log_2 P(m)$，密钥熵 $H(K) = -\\sum P(k)\\log_2 P(k)$，密钥疑义度 $H(K\\mid C) = H(K) + H(M) - H(C)$（因给定 $k$ 时 $m$ 与 $c$ 一一对应，故 $H(M,K,C)=H(K,M)=H(K,C)$）。\n• Shannon 完善保密性（Perfect Secrecy）：$\\forall m\\in M, c\\in C,\\ P(M=m\\mid C=c) = P(M=m)$，等价于互信息 $I(M; C) = 0$（即 $H(M\\mid C)=H(M)$）。必要条件为 $|K|\\ge |M|$ 且 $H(K)\\ge H(M)$。Shannon 定理指出：当 $|M|=|C|=|K|$ 时，体制具完善保密性当且仅当密钥均匀等概分布且对任意 $(m,c)$ 存在唯一密钥 $k$ 使 $E_k(m)=c$。一次一密（Vernam OTP，$c_i = m_i\\oplus k_i$）满足完善保密，但密钥必须真随机、长度不短于明文且绝不重用（否则 $c_1\\oplus c_2 = m_1\\oplus m_2$ 立即泄露明文异或关系）。\n• 语言冗余度与唯一解距离（Unicity Distance）：对于含 $|\\Sigma|$ 个字符的语言，绝对速率 $R_0 = \\log_2 |\\Sigma|$（英文 $\\log_2 26 \\approx 4.70\\,\\text{bit/字母}$），语言真实信息率 $R_L = \\lim_{n\\to\\infty} H(M^n)/n$（英文约 $1.0\\sim 1.5\\,\\text{bit/字母}$），绝对冗余度 $D = R_0 - R_L$（英文约 $3.2\\,\\text{bit/字母}$）。在唯密文攻击下，期望伪密钥个数 $\\bar{s}_n \\approx |K|\\cdot 2^{-nD} - 1$，令 $\\bar{s}_n = 0$ 得唯一解距离：\n$$U = n_0 \\approx \\frac{H(K)}{D} = \\frac{\\log_2 |K|}{D}$$\n其物理含义是：唯密文攻击条件下能够唯一确定密钥（伪密钥期望归零）所需的最小密文长度（如英文单表随机代换 $|K|=26!$，$H(K)\\approx 88.38\\,\\text{bit}$，$U\\approx 27.6\\approx 28$ 字母）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "古典密码体制",
+                      "数学映射与密钥量",
+                      "单表/多表分类与典型破译法"
+                    ],
+                    [
+                      "加法 / 凯撒密码",
+                      "$c = (m + k) \\bmod 26$，密钥量 $26$（有效 $25$）",
+                      "单表代换；仅 25 次穷举或单字母频率统计即可秒破"
+                    ],
+                    [
+                      "仿射密码（Affine）",
+                      "$c = (am + b) \\bmod 26$，$\\gcd(a,26)=1$，密钥量 $\\varphi(26)\\times 26 = 12\\times 26 = 312$",
+                      "单表代换；知两对高频明密字母联立同余方程组求 $a,b$；解密 $m = a^{-1}(c-b)\\bmod 26$"
+                    ],
+                    [
+                      "标准字头 / 单表置换",
+                      "由密钥字构造 26 字母双射置换，总空间 $26! \\approx 4\\times 10^{26}$",
+                      "单表代换；保留字母频率分布，单/双/三字母统计分析在约 28 字母以上可破"
+                    ],
+                    [
+                      "Playfair 双字母密码",
+                      "$5\\times 5$ 矩阵（I/J 合并）；明文成对分组（同字母插 X/Q），同行右移、同列下移、矩形取同行对角",
+                      "多字母代换；平坦化单字母频率，但仍留双字母统计规律与对称互换特征"
+                    ],
+                    [
+                      "Vigenère 与 Beaufort",
+                      "Vigenère：$c_i=(m_i+k_{i\\bmod t})\\bmod 26$；Beaufort：$c_i=(k_{i\\bmod t}+25-m_i)\\bmod 26$（或 $k-m$）",
+                      "周期多表代换；先用 Kasiski 测试或重合指数（IC）确定周期 $t$，再按列拟重合指数恢复子密钥"
+                    ],
+                    [
+                      "Hill $m\\times m$ 矩阵密码",
+                      "$C = K M \\bmod 26$，可逆条件 $\\gcd(\\det K, 26)=1$；解密 $M = K^{-1} C \\bmod 26$",
+                      "线性多字母代换；隐藏单字母频率，但抗不了已知明文攻击（$m$ 对线性无关分组即解出 $K = C P^{-1}\\bmod 26$）"
+                    ],
+                    [
+                      "置换 / 换位密码",
+                      "仅重排明文字符位置（如列换位/栅栏），不改变字符本身",
+                      "字母出现频率与明文完全一致（重合指数保持英文 $0.065$），易与代换区分；乘积密码通过交替代换与置换提升安全"
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "title": "重合指数（IC）与 Kasiski 测试破译多表代换密码",
+                  "text": "• 重合指数（Index of Coincidence）定义：从长度为 $N$ 的字符串中随机抽取两个字母恰好相同的概率：\n$$\\text{IC}(x) = \\frac{\\sum_{i=0}^{25} f_i (f_i - 1)}{N(N - 1)}$$\n其中 $f_i$ 为第 $i$ 个字母的出现频数。对于完全均匀随机字母流，$\\text{IC} \\approx 1/26 \\approx 0.0385$；对于自然英文文本（或单表代换/纯置换密文），$\\text{IC} = \\sum p_i^2 \\approx 0.065$。\n• 破译 Vigenère 两步法：① 先用 Kasiski 测试（寻找长度 $\\ge 3$ 的相同密文片段间距的最大公约数）或按候选密钥长度 $t$ 将密文排成 $t$ 列，计算各列平均 $\\text{IC}$——当 $t$ 等于真实密钥长度时，每列退化为凯撒单表加密，平均 $\\text{IC}$ 跃升至 $\\approx 0.065$；② 确定 $t$ 后，对每列计算与英文标准频率的拟重合指数 $M_g = \\sum_{i=0}^{25} p_i \\frac{f_{i+g}}{n'}$，取使 $M_g \\approx 0.065$ 的偏移 $g$ 即为该位子密钥。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch2",
+          "title": "第 2 章 序列密码与线性反馈移位寄存器",
+          "sections": [
+            {
+              "id": "crypto-ov-ch2-sec",
+              "title": "第 2 章 序列密码与线性反馈移位寄存器",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "序列密码（流密码）分类、LFSR 多项式与 m-序列核心定理",
+                  "text": "• 序列密码基本原理：将明文逐比特（或逐字符）与伪随机密钥流异或加密 $c_i = m_i \\oplus z_i$，解密 $m_i = c_i \\oplus z_i$。按密钥流生成器内部状态是否依赖先前密文分为：同步序列密码（密钥流仅由密钥和初态决定，无错误传播但失步需重同步，如 RC4、ZUC）与自同步序列密码（密钥流依赖有限个历史密文比特，具备有限错误传播与自动恢复同步能力）。\n• $n$ 级线性反馈移位寄存器（LFSR）：满足 $GF(2)$ 上线性递推关系\n$$a_{k+n} = c_1 a_{k+n-1} \\oplus c_2 a_{k+n-2} \\oplus \\cdots \\oplus c_n a_k$$\n定义联系多项式（连接多项式）$C(D) = 1 + c_1 D + c_2 D^2 + \\cdots + c_n D^n$，特征多项式 $f(x) = x^n + c_1 x^{n-1} + \\cdots + c_{n-1}x + c_n$（二者互为倒多项式 $C(D)=D^n f(1/D)$）。\n• 最大周期与本原多项式判定：$n$ 级 LFSR 共有 $2^n - 1$ 个非零状态，故输出周期 $T \\le 2^n - 1$。输出达到最大周期 $T = 2^n - 1$（称为 m-序列，最大长度序列）的充要条件是：特征多项式 $f(x)$ 为 $GF(2)$ 上的 $n$ 次本原多项式（既不可约，且使 $f(x) \\mid (x^m - 1)$ 的最小正整数阶 $m = 2^n - 1$）。\n• Golomb 伪随机三公设（m-序列天然满足）：① 均衡性：每周期含 $2^{n-1}$ 个 `1` 和 $2^{n-1}-1$ 个 `0`；② 游程分布性：长度为 $k$（$1\\le k\\le n-2$）的游程占总游程数的 $2^{-k}$，且含 1 个长 $n$ 的 `1`-游程与 1 个长 $n-1$ 的 `0`-游程；③ 理想双值自相关性：同相自相关为 $1$，异相自相关恒为 $-1/(2^n-1)$。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-lfsr-geffe.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 2-1：4 级本原 LFSR 反馈逻辑框图（左）与 Geffe 非线性组合生成器相关性漏洞（右）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "线性复杂度、Berlekamp-Massey（BM）算法与非线性密钥流生成器",
+                  "text": "• 线性复杂度（Linear Complexity, $L$）：能够生成给定二元序列的最短 LFSR 的级数。单条 $n$ 级 LFSR 的线性复杂度仅为 $L = n$，极其脆弱——只要敌手截获连续 $2n$ 比特密钥流（已知明文攻击），即可建立 $n$ 元线性方程组或运行复杂度仅 $O(n^2)$ 的 Berlekamp-Massey（BM）综合算法，唯一还原最短联系多项式 $C(D)$ 并预测全部后续密钥流！\n• BM 算法核心迭代规则：逐位扫描 $s_N$，计算偏差 $d_N = s_N \\oplus \\sum_{i=1}^{L} c_i s_{N-i}$。若 $d_N = 0$ 则多项式与 $L$ 不变；若 $d_N = 1$ 则修正 $C(D) \\leftarrow C(D) + D^{N-m} B(D)$，且仅当 $2L \\le N$ 时更新线性复杂度 $L \\leftarrow N + 1 - L$ 并记录上次跃升点 $m \\leftarrow N$ 与旧多项式 $B(D)$。\n• 抵抗线性分析的三大非线性增强架构：\n  1. 非线性组合生成器（如 Geffe 生成器 $z = x_1 x_2 \\oplus (1\\oplus x_2) x_3$）：将多条 LFSR 输出送入非线性布尔函数 $F$，大幅提升周期 $T=\\text{lcm}(T_1,T_2,T_3)$ 与线性复杂度 $L = L_1 L_2 + L_2 L_3 + L_3$；但若 $F$ 未达到足够高的相关免疫阶（如 Geffe 存在 $P(z=x_1)=P(z=x_3)=3/4$），将遭 Siegenthaler 相关攻击分而治之！\n  2. 非线性滤波生成器：对单条长 LFSR 的多个抽头施加高代数次数、高非线性度布尔函数输出。\n  3. 钟控生成器（如停走生成器 Stop-and-Go、缩减生成器 Shrinking Generator）：用一条 LFSR 的输出控制另一条 LFSR 的时钟步进或输出抽取，破坏线性递推规律。\n• 经典与国密现代序列密码：RC4 基于 256 字节可变置换 S 盒（含 KSA 密钥调度与 PRGA 伪随机生成两阶段），因初始密钥流偏差（FMS/Fluhrer-Mantin-Shamir 等攻击）已遭 TLS 1.3 淘汰；我国自主商用序列密码标准 ZUC（祖冲之算法，3GPP 4G/5G 国际标准核心算法）采用定义在素域 $GF(2^{31}-1)$ 上的 16 级 LFSR + 比特重组（BR）+ 含双 S 盒与 32 位线性变换的非线性函数 $F$，实现软硬件高速与高抗攻击能力。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "序列密码组件 / 算法",
+                      "核心结构与关键参数",
+                      "安全性特点与高频考点"
+                    ],
+                    [
+                      "单条 $n$ 级本原 LFSR",
+                      "周期 $T=2^n-1$，线性复杂度 $L=n$",
+                      "满足 Golomb 三公设，但已知 $2n$ 比特即可由 BM 算法或方程组彻底攻破"
+                    ],
+                    [
+                      "Geffe 组合生成器",
+                      "$z=x_1 x_2\\oplus (1\\oplus x_2)x_3$，$T=T_1 T_2 T_3$，$L=L_1 L_2+L_2 L_3+L_3$",
+                      "周期与线性复杂度高，但 $P(z=x_1)=P(z=x_3)=3/4$，易遭相关性攻击"
+                    ],
+                    [
+                      "停走 / 缩减钟控生成器",
+                      "LFSR1 控制 LFSR2 步进或丢弃比特",
+                      "线性复杂度指数级增长，需防范时钟侧信道/定时攻击"
+                    ],
+                    [
+                      "RC4 流密码",
+                      "256 字节 S 盒：KSA 初始化 + PRGA 交换输出",
+                      "结构极简软件极快，但存在初始字节统计偏差与 WEP IV 弱密钥漏洞，已弃用"
+                    ],
+                    [
+                      "ZUC 祖冲之算法",
+                      "128 bit 密钥/IV，三层结构：$GF(2^{31}-1)$ 上 16 级 LFSR → 比特重组 → 非线性函数 $F$",
+                      "中国自主设计并入选 3GPP LTE/5G 国际移动通信机密性（EEA3）与完整性（EIA3）标准"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch3",
+          "title": "第 3 章 分组密码与现代对称加密",
+          "sections": [
+            {
+              "id": "crypto-ov-ch3-sec",
+              "title": "第 3 章 分组密码与现代对称加密",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "Shannon 混淆与扩散、Feistel vs SPN 结构、DES 与多重 DES",
+                  "text": "• 分组密码设计两大原则（Shannon 1949）：混淆（Confusion，使密文与密钥之间的统计关系尽可能复杂，主要靠非线性代换 S 盒实现）与扩散（Diffusion，使明文或密钥的每一位变化迅速影响密文多位即严格雪崩准则 SAC，主要靠置换 P 盒、行移位与列混合实现）。\n• Feistel 网络 vs SPN（代换-置换网络）：Feistel 轮变换 $L_i = R_{i-1},\\ R_i = L_{i-1} \\oplus F(R_{i-1}, K_i)$，最大优势是轮函数 $F$ 无需可逆，加解密电路完全相同，仅需将轮子密钥逆序使用（代表：DES、SM4 为非平衡 Feistel）；SPN 每轮对整个分组并行执行可逆 S 盒、线性扩散与轮密钥加，扩散速度更快但解密需使用逆 S 盒与逆线性层（代表：AES）。\n• DES 核心参数与性质：分组 64 bit，密钥 64 bit（含 8 位奇偶校验位，实际有效 56 bit），16 轮 Feistel。轮函数 $F$ 四步：① E 扩展（32→48 bit）；② 与 48 bit 子密钥异或；③ 8 个 S 盒并行非线性压缩（48→32 bit，每个 S 盒 6 进 4 出：首尾 2 位 $(b_1 b_6)_2$ 定行 0–3，中间 4 位 $(b_2 b_3 b_4 b_5)_2$ 定列 0–15）；④ P 置换（32→32 bit 扩散）。\n• DES 两大经典代数弱点：① 存在 4 个弱密钥（全 0、全 1 及半 0 半 1 使所有 16 轮子密钥相同，导致 $E_K(E_K(M))=M$ 自逆）与 12 个半弱密钥（6 对满足 $E_{K_1}(E_{K_2}(M))=M$）；② 互补性质 $E_{\\bar{K}}(\\bar{M}) = \\overline{E_K(M)}$，在选择明文攻击下可将 56 位穷举搜索量减半至 $2^{55}$。\n• 双重 DES 中间相遇攻击（MITM）与 3DES：双重 DES $C = E_{K_2}(E_{K_1}(P))$ 并非 $2^{112}$ 强度——攻击者预计算所有 $2^{56}$ 个 $X = E_{K_1}(P_1)$ 建哈希表，再枚举 $K_2$ 计算 $D_{K_2}(C_1)$ 查表碰撞，时间复杂度仅 $O(2^{57})$、空间 $O(2^{56})$！对 1 对明密文约有 $2^{112-64}=2^{48}$ 个假密钥对，需 2 对明密文即可唯一锁定真密钥（假阳性率 $2^{-16}$）。3DES 采用 EDE 模式 $C = E_{K_3}(D_{K_2}(E_{K_1}(P)))$（令 $K_1=K_2=K_3$ 向下兼容单 DES）：2-key 3DES 有效强度约 80–112 bit，3-key 3DES 抵御 MITM 有效强度约 112 bit。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-aes-modes.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：AES-128 SPN 四步轮变换流水线（左）与 CBC / CTR / GCM 工作模式对比（右）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "AES 有限域 GF(2^8) 算术、国密 SM4、工作模式与差分/线性密码分析",
+                  "text": "• AES（Rijndael）核心参数：分组恒为 128 bit（$4\\times 4$ 字节状态矩阵），密钥长度 128 / 192 / 256 bit 对应 10 / 12 / 14 轮。底层运算定义在有限域 $GF(2^8) = GF(2)[x]/(m(x))$，不可约多项式 $m(x) = x^8 + x^4 + x^3 + x + 1$（十六进制 `0x11B`）。\n• AES 四步轮变换：① `SubBytes`（字节代换）：先求 $GF(2^8)$ 乘法逆元（0 映至 0）再做 $GF(2)$ 仿射变换，是唯一非线性部件；② `ShiftRows`（行移位）：第 0/1/2/3 行循环左移 0/1/2/3 字节；③ `MixColumns`（列混合，末轮省略）：每列左乘 MDS 矩阵（分支数 5），`xtime` 乘 `0x02` 等价于左移 1 位、若原最高位为 1 则再异或 `0x1B`，乘 `0x03` 等价于 `xtime(a) ⊕ a`；④ `AddRoundKey`（轮密钥加）：与扩展子密钥逐位异或。密钥扩展使用字循环 `RotWord`、字节代换 `SubWord` 与轮常量 `Rcon` 消除对称性。\n• 国密 SM4 分组密码：分组 128 bit、密钥 128 bit，采用 32 轮非平衡 Feistel 结构：$X_{i+4} = X_i \\oplus T(X_{i+1} \\oplus X_{i+2} \\oplus X_{i+3} \\oplus rk_i)$，合成置换 $T = L \\circ \\tau$ 由 4 个并行 8 bit S 盒与 32 位线性变换 $L(B) = B \\oplus (B\\lll 2) \\oplus (B\\lll 10) \\oplus (B\\lll 18) \\oplus (B\\lll 24)$ 构成，加解密结构完全一致（子密钥逆序）。\n• 现代分组密码分析两大里程碑：① 差分密码分析（Biham & Shamir 1990，属选择明文攻击 CPA）：追踪输入差分 $\\Delta X = X \\oplus X'$ 经非线性 S 盒产生特定输出差分 $\\Delta Y$ 的高概率差分特征路径，筛选末轮候选子密钥；DES S 盒被证明事前已针对差分分析专门优化。② 线性密码分析（Matsui 1993，属已知明文攻击 KPA）：寻找明文、密文与密钥比特之间偏离 $1/2$ 最大的线性逼近式（偏差 $\\varepsilon = |p - 1/2|$），堆积引理给出 $n$ 轮独立逼近总偏差 $\\varepsilon_{1\\dots n} = 2^{n-1}\\prod \\varepsilon_i$，所需明密文对约为 $O(\\varepsilon^{-2})$（破译 16 轮 DES 约需 $2^{43}$ 对已知明密文）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "工作模式",
+                      "加密公式 / 核心机制",
+                      "并行性、错误传播与安全隐患"
+                    ],
+                    [
+                      "ECB（电子密码本）",
+                      "$C_i = E_K(P_i)$",
+                      "加解密全并行；错误仅限本块；暴露相同明文模式，严禁加密多块真实数据"
+                    ],
+                    [
+                      "CBC（密码分组链接）",
+                      "$C_i = E_K(P_i \\oplus C_{i-1}),\\ C_0=\\text{IV}$",
+                      "加密串行、解密并行；密文块 $C_i$ 错损毁 $P_i$ 全部及 $P_{i+1}$ 对应位（2 块自同步）；需防 Padding Oracle 与 CBC 比特翻转篡改"
+                    ],
+                    [
+                      "CFB（密码反馈）",
+                      "$C_i = P_i \\oplus \\text{MSB}_j(E_K(S_i))$，密文反馈",
+                      "仅用加密盒，可按 $j$ 位流式加密；加密串行、解密并行；有限错误传播（$\\lceil b/j\\rceil+1$ 块）且自同步"
+                    ],
+                    [
+                      "OFB（输出反馈）",
+                      "$O_i = E_K(O_{i-1}),\\ C_i = P_i \\oplus O_i$",
+                      "密钥流独立于明密文可预计算；无错误传播（1 比特错仅错 1 比特），不可自同步且不防比特翻转"
+                    ],
+                    [
+                      "CTR（计数器模式）",
+                      "$C_i = P_i \\oplus E_K(\\text{Nonce}\\|i)$",
+                      "加解密全并行、随机寻址、仅用加密盒、无填充无错误传播；绝对禁止同一密钥下 Nonce 复用！"
+                    ],
+                    [
+                      "GCM（伽罗瓦/计数器）",
+                      "CTR 加密 + $GF(2^{128})$ 上 GHASH 认证标签",
+                      "AEAD 认证加密标准，同时保障机密性与完整性（含关联数据 AAD），TLS 1.3 主力；Nonce 复用将直接泄露认证密钥 $H$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch4",
+          "title": "第 4 章 公钥密码学数论基础",
+          "sections": [
+            {
+              "id": "crypto-ov-ch4-sec",
+              "title": "第 4 章 公钥密码学数论基础",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "欧几里得/扩展欧几里得、欧拉定理、费马小定理与中国剩余定理（CRT）",
+                  "text": "• 扩展欧几里得算法（Extended Euclidean Algorithm）：对任意正整数 $a, b$，在 $O(\\log \\min(a,b))$ 步内同时求出最大公约数 $g = \\gcd(a,b)$ 及贝祖（Bézout）系数 $s, t$ 使 $s a + t b = g$。当 $\\gcd(a, m) = 1$ 时，$s \\bmod m$ 即为 $a$ 模 $m$ 的唯一乘法逆元 $a^{-1}\\bmod m$（RSA 私钥 $d$、仿射/Hill/ECC 逆元计算的万能核心）。\n• 欧拉函数 $\\varphi(n)$：计算 $[1, n]$ 内与 $n$ 互素的整数个数。若 $n = \\prod p_i^{e_i}$，则 $\\varphi(n) = n \\prod (1 - 1/p_i) = \\prod p_i^{e_i - 1}(p_i - 1)$；特别地，素数 $\\varphi(p)=p-1$，双素数积 $\\varphi(pq)=(p-1)(q-1)$。\n• 费马小定理与欧拉定理：若 $p$ 为素数且 $p \\nmid a$，则 $a^{p-1} \\equiv 1 \\pmod p$（且对任意整数 $a^p \\equiv a \\pmod p$）；推广到一般模数 $n$，若 $\\gcd(a, n) = 1$，则\n$$a^{\\varphi(n)} \\equiv 1 \\pmod n$$\n重要应用：当底数与模数互素时，高次模幂的指数可按模 $\\varphi(n)$ 降幂：$a^k \\equiv a^{k \\bmod \\varphi(n)} \\pmod n$。\n• 中国剩余定理（CRT）：设 $m_1, m_2, \\dots, m_k$ 两两互素，$M = \\prod_{i=1}^k m_i$，$M_i = M / m_i$，$y_i = M_i^{-1} \\bmod m_i$，则同余方程组 $x \\equiv a_i \\pmod{m_i}$ 在模 $M$ 下有唯一解：\n$$x \\equiv \\sum_{i=1}^{k} a_i M_i y_i \\pmod M$$\n在代数上建立环同构 $\\mathbb{Z}_M \\cong \\mathbb{Z}_{m_1} \\times \\cdots \\times \\mathbb{Z}_{m_k}$，是 RSA-CRT 解密加速、Rabin 四根求解与 Hastad 广播攻击的数学引擎。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-number-theory-map.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：公钥密码学数论基础层级依赖图谱：从扩展欧几里得到三大数学难题。"
+                },
+                {
+                  "type": "callout",
+                  "title": "原根与离散对数、二次剩余与 Legendre/Jacobi 符号、Miller-Rabin 素性检测",
+                  "text": "• 元素的阶与原根：在乘法群 $\\mathbb{Z}_n^*$ 中，使 $a^r \\equiv 1 \\pmod n$ 的最小正整数 $r$ 称为 $a$ 模 $n$ 的阶 $\\text{ord}_n(a)$，必有 $\\text{ord}_n(a) \\mid \\varphi(n)$。当 $\\text{ord}_n(a) = \\varphi(n)$ 时称 $a$ 为模 $n$ 的原根（生成元）。存在原根的充要条件为 $n \\in \\{2, 4, p^k, 2p^k\\}$（$p$ 为奇素数），且一旦存在，共有 $\\varphi(\\varphi(n))$ 个原根（如奇素数 $p$ 恰有 $\\varphi(p-1)$ 个原根）。判定 $g$ 是奇素数 $p$ 的原根只需检验对 $p-1$ 的每个素因子 $q_i$ 均有 $g^{(p-1)/q_i} \\not\\equiv 1 \\pmod p$。\n• 离散对数问题（DLP）与小步大步法（BSGS）：已知素数 $p$、原根 $g$ 与 $y \\equiv g^x \\pmod p$ 求 $x$。Shanks 小步大步法（BSGS）令 $m = \\lceil\\sqrt{p-1}\\rceil$，写 $x = im + j$（$0\\le i,j < m$），将 $g^j\\bmod p$ 存入哈希表（小步），再依次计算 $y\\cdot (g^{-m})^i\\bmod p$ 查找碰撞（大步），时间与空间复杂度均为 $O(\\sqrt{p})$。\n• 二次剩余、欧拉判别法与二次互反律：对奇素数 $p$ 与 $p\\nmid a$，若 $x^2 \\equiv a \\pmod p$ 有解称 $a$ 为模 $p$ 二次剩余（QR，共 $(p-1)/2$ 个），否则为二次非剩余（QNR，共 $(p-1)/2$ 个）。勒让德（Legendre）符号满足欧拉判别法：\n$$\\left(\\frac{a}{p}\\right) \\equiv a^{(p-1)/2} \\pmod p \\in \\{+1, -1\\}$$\n核心计算法则：① 完全积性 $\\left(\\frac{ab}{p}\\right)=\\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$；② 第一补充律 $\\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}$；③ 第二补充律 $\\left(\\frac{2}{p}\\right) = (-1)^{(p^2-1)/8}$；④ 高斯二次互反律（奇素数 $p\\neq q$）：$\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}$。雅可比（Jacobi）符号将分母推广为任意奇合数 $n = \\prod p_i^{e_i}$：$\\left(\\frac{a}{n}\\right) = \\prod \\left(\\frac{a}{p_i}\\right)^{e_i}$，无需分解 $n$ 即可用同样互反律计算！重要考场陷阱：$\\left(\\frac{a}{n}\\right)=-1$ 必非二次剩余，但当 $n$ 为合数时 $\\left(\\frac{a}{n}\\right)=+1$ 未必是二次剩余（如 $\\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1)=+1$，但 $2$ 不是模 $15$ 的二次剩余！）。\n• Miller-Rabin 概率素性检测：用于生成 RSA/DH 大素数。对奇整数 $n>2$，分解 $n - 1 = 2^k q$（$q$ 为奇数），随机选底数 $a \\in [2, n-2]$：① 若 $a^q \\equiv 1 \\pmod n$，通过；② 否则检验是否存在 $0\\le j\\le k-1$ 使 $a^{2^j q} \\equiv -1 \\pmod n$，若存在则通过；③ 均不满足则 $a$ 为合数见证人，$n$ 必为合数！相比费马检测（会被 Carmichael 卡迈克尔合数如 $561=3\\times 11\\times 17$ 骗过），Miller-Rabin 不存在强卡迈克尔数，单轮对任意奇合数误判为素数的概率 $\\le 1/4$，独立运行 $t$ 轮误判率 $\\le (1/4)^t$（如 $t=40$ 时误判率 $<2^{-80}$）。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "数论工具 / 定理",
+                      "核心公式与判定条件",
+                      "典型密码学应用场景"
+                    ],
+                    [
+                      "扩展欧几里得算法",
+                      "$sa + tb = \\gcd(a,b)$；$\\gcd(a,m)=1 \\Rightarrow s\\bmod m = a^{-1}$",
+                      "RSA 求私钥 $d$、仿射/Hill 求逆、DSA/ECC 模逆、RSA 共模攻击"
+                    ],
+                    [
+                      "欧拉定理 / 费马小定理",
+                      "$a^{\\varphi(n)} \\equiv 1 \\pmod n$（$\\gcd(a,n)=1$）",
+                      "RSA 加解密正确性证明、大指数模幂快速降幂"
+                    ],
+                    [
+                      "中国剩余定理（CRT）",
+                      "$x \\equiv \\sum a_i M_i (M_i^{-1}\\bmod m_i) \\pmod M$",
+                      "RSA-CRT 解密加速约 4 倍、Rabin 四根解密、Hastad 广播攻击"
+                    ],
+                    [
+                      "原根与 BSGS 算法",
+                      "$\\text{ord}_p(g)=p-1$，原根数 $\\varphi(p-1)$；BSGS 复杂度 $O(\\sqrt{p})$",
+                      "Diffie-Hellman、ElGamal、DSA 公开群参数生成与离散对数求解"
+                    ],
+                    [
+                      "Legendre / Jacobi 符号",
+                      "$\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right)=(-1)^{\\frac{p-1}{2}\\frac{q-1}{2}}$；合数模 Jacobi=+1 未必 QR",
+                      "Rabin 平方根判定、Goldwasser-Micali 语义安全加密、Solovay-Strassen 检验"
+                    ],
+                    [
+                      "Miller-Rabin 素性检测",
+                      "$n-1=2^k q$；查 $a^q\\equiv 1$ 或 $a^{2^j q}\\equiv -1\\pmod n$，单轮误差 $\\le 1/4$",
+                      "克服 Carmichael 数（如 561），RSA/ECC 安全大素数生成核心算法"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch5",
+          "title": "第 5 章 公钥密码体制",
+          "sections": [
+            {
+              "id": "crypto-ov-ch5-sec",
+              "title": "第 5 章 公钥密码体制",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "RSA 密码体制、RSA-CRT 加速、OAEP 填充与经典攻击全景",
+                  "text": "• RSA 核心流程：① 选两个保密大素数 $p, q$，算 $n=pq$ 与 $\\varphi(n)=(p-1)(q-1)$；② 选公钥指数 $e$ 使 $\\gcd(e, \\varphi(n))=1$（工程常用 $e=65537=2^{16}+1$，二进制仅两个 1 加密极快）；③ 用扩展欧几里得算私钥 $d = e^{-1}\\bmod\\varphi(n)$。公钥 $(n, e)$，私钥 $(p, q, d)$。加密 $C = M^e\\bmod n$，解密 $M = C^d\\bmod n$。\n• RSA-CRT 加速解密：预先存储 $d_p = d\\bmod(p-1)$、$d_q = d\\bmod(q-1)$、$q_{\\text{inv}} = q^{-1}\\bmod p$。解密时分别在半字长模数下算 $m_p = C^{d_p}\\bmod p$ 与 $m_q = C^{d_q}\\bmod q$，再用 Garner 公式 $h = q_{\\text{inv}}(m_p - m_q)\\bmod p$，$M = m_q + h\\cdot q$。因模乘复杂度为 $O((\\log n)^2)$、指数长度减半，总运算量降至直接计算的约 $1/4$（加速约 4 倍）。\n• 教科书 RSA 的脆弱性与 OAEP 防护：裸 RSA 是确定性加密且具乘法同态性 $E(M_1)E(M_2) \\equiv E(M_1 M_2)\\pmod n$，既不满足 IND-CPA 语义安全也易遭选择密文攻击（CCA）；工程中必须配合随机化填充 RSA-OAEP 实现 IND-CCA2 安全。\n• RSA 五大高频攻击模型：\n  1. 共模攻击（Common Modulus）：同一模数 $n$ 用两互素公钥 $e_1, e_2$ 加密同一明文 $M$ 得 $C_1, C_2$；由扩展欧几里得求 $s e_1 + t e_2 = 1$，直接得 $M \\equiv C_1^s C_2^t \\pmod n$，无需分解 $n$！\n  2. 低加密指数 Hastad 广播攻击：若 $e=3$ 且向 3 位用户用两两互素模数 $n_1, n_2, n_3$ 发送同一明文 $M$（$M < \\min n_i$），联立 $X \\equiv C_i \\pmod{n_i}$ 用 CRT 求唯一解 $X = M^3 < n_1 n_2 n_3$，直接整数开立方即得 $M$！\n  3. Wiener 低解密指数攻击：若私钥过小满足 $d < \\frac{1}{3} n^{1/4}$（且 $q < p < 2q$），由 $ed - k\\varphi(n) = 1$ 得 $|\\frac{e}{n} - \\frac{k}{d}| < \\frac{1}{2d^2}$，故 $k/d$ 必为 $e/n$ 的连分数渐近分数，多项式时间直接找回 $d$ 并分解 $n$！\n  4. 已知 $\\varphi(n)$ 或 $e,d$ 等价分解 $n$：知 $n$ 与 $\\varphi(n)$ 时 $p+q = n - \\varphi(n) + 1$，解一元二次方程 $x^2 - (p+q)x + n = 0$ 立刻分解 $p, q$。\n  5. 计时/故障注入侧信道攻击：如 Bellcore 攻击在 RSA-CRT 单分支注入故障得错明文 $M'$，则 $\\gcd(M' - M, n)$ 直接泄露素因子 $p$ 或 $q$！"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-rsa-ecc-attacks.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：RSA-CRT 4 倍加速与三大经典攻击面（左）vs 椭圆曲线点群几何弦切法（右）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "ElGamal 加密与随机数复用、Rabin 密码、椭圆曲线 ECC 与国密 SM2",
+                  "text": "• ElGamal 公钥加密体制（基于有限域 DLP/CDH）：公开大素数 $p$、原根 $g$，私钥 $x\\in[1,p-2]$，公钥 $y = g^x\\bmod p$。加密明文 $m\\in\\mathbb{Z}_p^*$ 时每次必须选全新随机数 $k$，输出密文对 $(c_1, c_2) = (g^k\\bmod p,\\ m\\cdot y^k\\bmod p)$；解密计算 $m = c_2 \\cdot (c_1^x)^{-1} \\bmod p$。特点：概率加密（同明文每次密文不同，满足 IND-CPA），密文膨胀 2 倍。致命随机数 $k$ 复用攻击：若用同一 $k$ 加密 $m_1, m_2$ 得 $(c_1, c_{2,1})$ 与 $(c_1, c_{2,2})$，则共享掩码 $y^k$ 相同，只要知晓 $m_1$ 立得 $m_2 = m_1 \\cdot c_{2,2} \\cdot c_{2,1}^{-1} \\bmod p$！\n• Rabin 公钥密码体制（安全性严格等价于大整数分解 IFP）：选双素数 $p \\equiv q \\equiv 3 \\pmod 4$，$n = pq$；加密仅一次平方 $C = M^2 \\bmod n$（比 RSA 更快）；解密分别算 $m_p = C^{(p+1)/4}\\bmod p$ 与 $m_q = C^{(q+1)/4}\\bmod q$，经扩展欧几里得 $y_p p + y_q q = 1$ 与 CRT 组合出 4 个平方根（需在明文加冗余校验位消歧）。弱点：易遭选择密文攻击（CCA），攻击者任选 $r$ 送 $r^2\\bmod n$ 解密有 $1/2$ 概率获得非平凡平方根 $x \\not\\equiv \\pm r$，进而 $\\gcd(x-r, n)$ 直接分解 $n$！\n• 椭圆曲线密码 ECC（基于 ECDLP）：素域 $\\mathbb{F}_p$（$p>3$）上 Weierstrass 方程 $E: y^2 \\equiv x^3 + ax + b \\pmod p$（非奇异判别式 $4a^3 + 27b^2 \\not\\equiv 0 \\pmod p$），所有曲线点与无穷远点 $\\mathcal{O}$（加法单位元）构成阿贝尔群。点 $P=(x_1, y_1)$ 的逆元为 $-P=(x_1, -y_1\\bmod p)$；点加 $P+Q$（$P\\neq \\pm Q$）斜率 $\\lambda = (y_2-y_1)(x_2-x_1)^{-1}\\bmod p$，倍点 $2P$（$y_1\\neq 0$）斜率 $\\lambda = (3x_1^2 + a)(2y_1)^{-1}\\bmod p$，新坐标 $x_3 = (\\lambda^2 - x_1 - x_2)\\bmod p$，$y_3 = (\\lambda(x_1 - x_3) - y_1)\\bmod p$。因 ECDLP 目前无亚指数级通用解法（最优为 $O(\\sqrt{n})$ 的 Pollard-Rho），256 bit ECC 安全强度即可媲美 3072 bit RSA！\n• 国密 SM2 椭圆曲线公钥标准：基于 256 bit 素域推荐曲线 `sm2p256v1`，完整涵盖数字签名（引入用户身份哈希杂凑值 $Z_A$ 防未知密钥共享攻击）、密钥交换与基于 KDF+SM3 的 IND-CCA 安全公钥加密，是我国商用密码非对称核心标准。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "公钥体制",
+                      "数学难题与密文膨胀",
+                      "核心优缺点与高频攻击考向"
+                    ],
+                    [
+                      "RSA / RSA-CRT",
+                      "大整数分解 IFP；无密文膨胀（1:1）",
+                      "支持加密与签名；CRT 解密提速 ~4 倍；裸 RSA 具乘法同态性，怕共模 / Hastad / Wiener 攻击，工程必配 OAEP/PSS"
+                    ],
+                    [
+                      "ElGamal",
+                      "有限域离散对数 DLP/CDH；密文膨胀 2 倍",
+                      "天然概率加密（语义安全 IND-CPA）；绝对禁止复用随机数 $k$，否则已知一明文即泄露同 $k$ 另一明文"
+                    ],
+                    [
+                      "Rabin 密码",
+                      "模合数开平方（可证明严格等价于 IFP）；1:1",
+                      "加密仅 1 次平方运算极快；解密产生 4 个平方根须加冗余消歧；裸体制无法抵抗 CCA 选择密文攻击"
+                    ],
+                    [
+                      "ECC / ECDH / SM2",
+                      "椭圆曲线离散对数 ECDLP；密钥极短",
+                      "256 bit ECC ≈ 3072 bit RSA；无亚指数级攻击，带宽与算力开销极低，广泛用于 TLS 1.3 与国密 SM2"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch6",
+          "title": "第 6 章 哈希函数与消息认证码",
+          "sections": [
+            {
+              "id": "crypto-ov-ch6-sec",
+              "title": "第 6 章 哈希函数与消息认证码",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "密码学哈希函数三大安全属性、生日攻击与分组密码构造",
+                  "text": "• 密码学哈希函数 $H: \\{0,1\\}^* \\to \\{0,1\\}^n$ 将任意长度消息压缩为定长摘要，核心功能是保障数据完整性与配合私钥/签名实现消息认证。除压缩性、易计算与雪崩抗修改性外，必须满足三大密码学安全属性（强度递进）：\n  1. 单向性 / 抗原像攻击（Preimage Resistance）：给定摘要 $y$，难以找到任意 $x$ 使 $H(x)=y$（暴力复杂度 $O(2^n)$）；\n  2. 弱抗碰撞性 / 抗第二原像攻击（Second-Preimage Resistance）：给定消息 $x_1$，难以找到 $x_2 \\neq x_1$ 使 $H(x_2)=H(x_1)$（暴力复杂度 $O(2^n)$）；\n  3. 强抗碰撞性（Collision Resistance）：难以找到任意一对不同消息 $(x_1, x_2)$ 使 $H(x_1)=H(x_2)$。注意：强抗碰撞必蕴含弱抗碰撞，反之不成立。\n• 生日攻击（Birthday Attack）与碰撞复杂度：根据生日悖论，对 $n$ bit 哈希输出随机采样 $q$ 个消息，至少产生一对碰撞的概率为 $p \\approx 1 - e^{-q(q-1)/(2\\cdot 2^n)}$，反解得达到概率 $p$ 所需样本数：\n$$q \\approx \\sqrt{2 \\ln\\!\\left(\\frac{1}{1-p}\\right) \\cdot 2^n}$$\n当 $p=50\\%$ 时，$q \\approx 1.1774 \\cdot 2^{n/2} = O(2^{n/2})$！因此为达到 128 bit 强抗碰撞安全强度，哈希输出长度至少须为 256 bit（如 SHA-256、SM3）；MD5（128 bit，已被王小云团队提出模块化差分分析快速构造碰撞）和 SHA-1（160 bit，2017 年 SHAttered 碰撞）均已不再安全。\n• 基于分组密码构造压缩函数（PGV 结构）：典型代表为 Davies-Meyer 构造 $H_i = E_{M_i}(H_{i-1}) \\oplus H_{i-1}$（消息块作密钥、前链接值作明文并前馈异或，防止单步可逆求原像）、Matyas-Meyer-Oseas 与 Miyaguchi-Preneel 构造。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-md-sponge-hmac.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 6-1：Merkle-Damgård 长度扩展攻击机理（上）vs SHA-3 海绵结构（左下）与 HMAC 双层防线（右下）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "Merkle-Damgård 长度扩展漏洞、SHA-3 海绵结构、国密 SM3、CBC-MAC 与 HMAC",
+                  "text": "• Merkle-Damgård（MD）迭代结构（MD5 / SHA-1 / SHA-256 / SM3）：消息末尾先补 1 位 `1`、若干个 `0` 至模分组长余特定值（如 512 bit 块余 448 bit，即使原长恰余 448 也必须再补满一整块 512 bit！），再附加 64 bit 原始位长（MD 强化填充）；各块依次经压缩函数 $H_i = f(H_{i-1}, M_i)$ 迭代输出最终状态 $H_k$。Merkle-Damgård 定理证明：若压缩函数 $f$ 抗碰撞，则整个迭代哈希抗碰撞。\n• 长度扩展攻击（Length Extension Attack）：因为 MD 输出摘要直接暴露了完整内部链接变量 $H_k$，若误用 $H(K \\| M)$ 作为消息认证码，攻击者在不知道密钥 $K$、仅知 $H(K\\|M)$ 与 $K\\|M$ 长度的前提下，可直接把 $H(K\\|M)$ 设为压缩函数的新初始值 `IV'`，继续压缩任意后缀 $M'$ 与新长度填充，合法伪造出 $H(K \\| M \\| \\text{pad}_1 \\| M')$！\n• SHA-3（Keccak）海绵结构（Sponge）：内部状态总宽 $b = r + c = 1600\\,\\text{bit}$（速率 $r$ 管吞吐，容量 $c$ 管安全且从不直接与输入异或或输出）。经「吸收（Absorb）」与「挤出（Squeeze）」两阶段，因容量 $c$ 永不外泄，天然彻底免疫长度扩展攻击！其碰撞安全界为 $2^{c/2}$（如 SHA3-256 取 $c=512, r=1088$）。\n• 国密 SM3 密码杂凑算法：分组长度 512 bit，输出摘要 256 bit（8 个 32 位寄存器 A–H）；采用 Merkle-Damgård 结构，经 64 轮消息扩展（将 16 字扩展为 68 个 $W_j$ 与 64 个 $W'_j$）和 64 步压缩函数（引入布尔函数 $FF_j, GG_j$ 与置换 $P_0, P_1$），安全性与抗碰撞强度对标并优于 SHA-256。\n• 消息认证码（CBC-MAC vs CMAC vs HMAC）：\n  1. 基本 CBC-MAC（取 `IV=0` 的 CBC 加密末块作为标签）仅对定长消息安全！对变长消息极易遭受拼接伪造：已知 $T_1 = \\text{MAC}_K(M_1)$ 与 $T_2 = \\text{MAC}_K(M_2)$，攻击者可直接伪造两块消息 $M_1 \\| (M_2 \\oplus T_1)$，其合法标签必恰为 $T_2$！修复方案为在末块加密使用独立密钥（EMAC）或采用标准 CMAC（OMAC1，引入子密钥 $K_1, K_2$ 区分是否填充）。\n  2. HMAC（RFC 2104）：采用双层嵌套散列\n$$\\text{HMAC}_K(M) = H\\big((K^+ \\oplus \\text{opad}) \\,\\|\\, H((K^+ \\oplus \\text{ipad}) \\,\\|\\, M)\\big)$$\n其中 `ipad = 0x36` 重复、`opad = 0x5C` 重复（填充至哈希块长 $B$）。外层封口彻底阻断了 MD 内部状态外泄，完全免疫长度扩展攻击；即使底层 MD5 已有碰撞，HMAC-MD5 仍因仅依赖压缩函数的伪随机性（PRF）而保持较高安全裕度。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "哈希 / MAC 体制",
+                      "底层结构与输出位数",
+                      "抗长度扩展性与核心安全要点"
+                    ],
+                    [
+                      "MD5 / SHA-1",
+                      "Merkle-Damgård；128 / 160 bit",
+                      "易遭长度扩展；碰撞已被彻底攻破（MD5 秒级、SHA-1 SHAttered），严禁用于签名与证书"
+                    ],
+                    [
+                      "SHA-256 / SM3",
+                      "Merkle-Damgård；256 bit（512 bit 块）",
+                      "强抗碰撞界 $2^{128}$；仍受 MD 长度扩展影响，做认证必用 HMAC 封装而非裸 $H(K\\|M)$"
+                    ],
+                    [
+                      "SHA-3 (Keccak)",
+                      "海绵结构 Sponge（$b=r+c=1600$）",
+                      "容量 $c$ 隐藏不外泄，天然免疫长度扩展攻击，支持可扩展输出 XOF（SHAKE128/256）"
+                    ],
+                    [
+                      "CBC-MAC / CMAC",
+                      "基于分组密码 CBC 末块（IV=0）",
+                      "基本 CBC-MAC 仅限固定长度（变长可拼接伪造 $M_1\\|(M_2\\oplus T_1)$）；CMAC 支持任意长度"
+                    ],
+                    [
+                      "HMAC",
+                      "双层哈希嵌套（`ipad=0x36`, `opad=0x5C`）",
+                      "彻底免疫长度扩展，可证明归约至底层压缩函数 PRF 性质，广泛用于 TLS/IPSec/JWT"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-ov-ch7",
+          "title": "第 7 章 数字签名、密钥管理与前沿密码协议",
+          "sections": [
+            {
+              "id": "crypto-ov-ch7-sec",
+              "title": "第 7 章 数字签名、密钥管理与前沿密码协议",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "数字签名五大特性、RSA/ElGamal/DSA/Schnorr 签名与随机数 k 重用灾难",
+                  "text": "• 数字签名核心五大特性：可信的（易于验证）、不可伪造的（仅私钥持有者可签）、不可复制的（与特定消息绑定）、不可改变的（防篡改）、不可抵赖的（提供第三方可仲裁的不可否认性——这是对称 MAC 无法实现的！）。核心口诀：「签名用发送方私钥，验签用发送方公钥；加密用接收方公钥，解密用接收方私钥」。\n• 四大核心数字签名体制：\n  1. RSA 签名：签 $S = H(m)^d\\bmod n$，验 $H(m) \\stackrel{?}{=} S^e\\bmod n$（裸教科书 RSA 签名存在存在性伪造 $S\\to m=S^e$ 与乘性伪造 $S_1 S_2$，工程必须先哈希并配 PSS 概率填充）。\n  2. ElGamal 签名：参数 $(p, g, y=g^x\\bmod p)$，选随机 $k$ 使 $\\gcd(k, p-1)=1$，算 $r = g^k\\bmod p$，$s = k^{-1}(H(m) - xr)\\bmod(p-1)$；验签核对 $y^r r^s \\equiv g^{H(m)} \\pmod p$。\n  3. DSA（数字签名标准）：引入 $q \\mid (p-1)$ 的素数阶子群（压缩签名至 $2|q|$ 比特，极大缩短签名长度），算 $r = (g^k\\bmod p)\\bmod q$，$s = k^{-1}(H(m) + xr)\\bmod q$；验签算 $w = s^{-1}\\bmod q$，$u_1 = H(m)w\\bmod q$，$u_2 = rw\\bmod q$，核对 $((g^{u_1} y^{u_2}\\bmod p)\\bmod q) \\stackrel{?}{=} r$。ECDSA 为其椭圆曲线版本。\n  4. Schnorr 签名：选随机 $k$ 算 $r = g^k\\bmod p$，哈希挑战 $e = H(m \\| r)$，响应 $s = (k + xe)\\bmod q$（无需算模逆 $k^{-1}$！）；验签核对 $g^s y^{-e} \\bmod p$ 对应哈希是否等于 $e$，且天然支持线性聚合与多重签名。\n• 灾难性随机数 $k$ 重用私钥泄露攻击（ElGamal / DSA / ECDSA / Schnorr 通用命门）：若对两条不同消息 $h_1 \\neq h_2$ 重用了同一临时随机数 $k$，则两个签名分量 $r$ 完全相同！以 DSA 为例，由 $k s_1 \\equiv h_1 + xr$ 与 $k s_2 \\equiv h_2 + xr \\pmod q$ 两式相减消去私钥 $x$，立得 $k \\equiv (h_1 - h_2)(s_1 - s_2)^{-1} \\pmod q$，再回代即彻底恢复签名者长期私钥 $x \\equiv (s_1 k - h_1)r^{-1} \\pmod q$！（历史著名案例：PS3 ECDSA 静态 $k$ 破译与比特币钱包弱 RNG 失窃；现代工程采用 RFC 6979 确定性派生 $k$ 彻底根治）。"
+                },
+                {
+                  "type": "img",
+                  "src": "/images/crypto/crypto-sig-shamir-zkp.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：DSA/ElGamal 随机数复用私钥恢复（左上）、Shamir 门限插值（左下）与 Fiat-Shamir 零知识认证（右）。"
+                },
+                {
+                  "type": "callout",
+                  "title": "特殊数字签名、Diffie-Hellman 与 MITM、Shamir 门限共享与零知识证明",
+                  "text": "• 三大特殊数字签名对比：\n  1. 盲签名（Chaum RSA Blind Signature）：用户选盲化因子 $r$（$\\gcd(r,n)=1$）发送盲消息 $m' = m\\cdot r^e\\bmod n$ 给签名者；签名者不获知明文 $m$ 直接签得 $s' = (m')^d\\bmod n$；用户去盲 $s = s'\\cdot r^{-1}\\bmod n = m^d\\bmod n$。满足盲性（签名者不可见内容）与不可追踪性（事后无法关联 $(m',s')$ 与 $(m,s)$），用于电子现金与匿名电子投票。\n  2. 群签名（Group Signature）：群内任一成员可代表群体匿名签名，验证者仅知签自合法成员但不知具体是谁；遇纠纷时唯有可信群管理员可打开签名追踪真实签署人（可控匿名性）。\n  3. 不可否认签名（Undeniable Signature）：没有签名者在线交互配合无法自行验证签名真伪，防止签名被任意复制传播；同时配备否认协议防签名者抵赖合法签名。\n• Diffie-Hellman（DH）密钥协商与中间人攻击（MITM）：公开 $(p, g)$，Alice 发 $A=g^a\\bmod p$，Bob 发 $B=g^b\\bmod p$，双方算出共享密钥 $K = g^{ab}\\bmod p$。因纯 DH 缺乏双方身份认证，主动中间人 Eve 可截获 $A, B$ 并分别回传 $E_1=g^{e_1}, E_2=g^{e_2}$，建立两段独立密钥 $K_{AE}=g^{a e_1}$ 与 $K_{BE}=g^{b e_2}$ 实现透明解密篡改！防御：引入 CA 证书与数字签名构成 STS（端到端认证密钥交换）协议或 TLS 认证握手。\n• Shamir $(t, n)$ 门限秘密共享：在素域 $\\mathbb{F}_p$（$p > \\max(s, n)$）上随机选取 $t-1$ 次多项式 $f(x) = s + a_1 x + \\cdots + a_{t-1} x^{t-1} \\pmod p$，向 $n$ 位参与者分发影子 $(x_i, y_i = f(x_i))$。任意 $t$ 位参与者用拉格朗日插值常数项公式即可精确重构秘密：\n$$s = f(0) \\equiv \\sum_{i=1}^{t} y_i \\prod_{j\\neq i} \\frac{-x_j}{x_i - x_j} \\pmod p$$\n而少于 $t$ 位参与者对秘密 $s$ 不获得任何信息（信息论完善保密性）。\n• 零知识证明（ZKP）与 Fiat-Shamir 身份认证协议：零知识证明需同时满足三大核心性质：① 完备性（诚实证明者掌握秘密必令验证者接受）；② 可靠性（不掌握秘密的作弊者仅能以极小概率骗过验证者）；③ 零知识性（交互过程不泄露关于秘密的任何额外知识，存在不握秘密的模拟器可生成计算不可区分的交互记录）。Fiat-Shamir 协议基于模合数 $n=pq$ 求平方根困难性（$v \\equiv s^2\\bmod n$）：每轮执行「承诺 $x=r^2\\bmod n$ → 挑战 $e\\in\\{0,1\\}$ → 应答 $y=r s^e\\bmod n$ → 验证 $y^2\\equiv x v^e\\pmod n$」，单轮作弊成功概率为 $1/2$，独立重复 $t$ 轮后作弊概率指数衰减至 $2^{-t}$。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "协议 / 签名方案",
+                      "核心验证公式 / 数学机理",
+                      "关键安全属性与高频考坑"
+                    ],
+                    [
+                      "RSA / ElGamal / DSA / Schnorr",
+                      "DSA：$r=(g^k\\bmod p)\\bmod q,\\ s=k^{-1}(h+xr)\\bmod q$；Schnorr 无模逆",
+                      "ElGamal/DSA/Schnorr 严禁重用随机数 $k$，否则两条签名直接解出私钥 $x$"
+                    ],
+                    [
+                      "盲签名 / 群签名 / 不可否认签名",
+                      "RSA 盲化 $m'=m r^e\\bmod n$，去盲 $s = s' r^{-1}\\bmod n$",
+                      "盲签名防追踪（电子现金）；群签名可匿名签+管理员可打开；不可否认签名需在线协作验证"
+                    ],
+                    [
+                      "DH 密钥协商 & STS 防御",
+                      "$K=g^{ab}\\bmod p$；STS 用证书+签名绑定 $(g^a, g^b)$",
+                      "纯 DH 仅防被动窃听不防主动 MITM 中间人替换公钥"
+                    ],
+                    [
+                      "Shamir $(t, n)$ 门限共享",
+                      "$t-1$ 次多项式模 $p$，拉格朗日插值求 $f(0)$",
+                      "满 $t$ 人重构、少于 $t$ 人零泄露（完善保密）；插值除法必转为模 $p$ 乘法逆元"
+                    ],
+                    [
+                      "Fiat-Shamir 零知识认证",
+                      "三步交互 $(x=r^2, e\\in\\{0,1\\}, y=rs^e)$，验 $y^2\\equiv xv^e$",
+                      "单轮欺骗概率 $1/2$，$t$ 轮降至 $2^{-t}$；同一承诺 $x$ 绝不可回答两次不同挑战 $e=0,1$，否则 $y_1 y_0^{-1}\\bmod n = s$ 直接泄密！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto-big-guide",
+      "fileName": "现代密码学7大高频手演与数论攻防大题通关宝典.md",
+      "shortLabel": "★ 现代密码学 7 大高频手演与数论攻防大题通关宝典",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "直击现代密码学高难度数学计算与攻防推导 7 大专题：熵与唯一解距离/仿射/Hill、LFSR/BM/Geffe/RC4、DES 互补与 2DES 中途相遇/AES GF(2^8) 逆元与列混合、扩展欧几里得/CRT/原根 BSGS/Legendre/Miller-Rabin、RSA-CRT 与共模/Hastad/Wiener/ElGamal/Rabin/ECC、生日界/长度扩展/CBC-MAC 伪造、DSA k 复用/盲签名/Shamir/Fiat-Shamir。",
+      "sizeKB": 17.8,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "crypto-big-ch1",
+          "title": "专题一：Shannon 熵/唯一解距离与古典密码分析手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch1-sec",
+              "title": "专题一：Shannon 熵/唯一解距离与古典密码分析手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "信息论熵、仿射频率攻击与 Hill 已知明文攻击满分四步模板",
+                  "text": "• 熵与唯一解距离模板：① 算 $H(M) = -\\sum p(m)\\log_2 p(m)$ 与 $H(K)$；② 由联合概率 $P(c)=\\sum_{E_k(m)=c} P(k)P(m)$ 算 $H(C)$；③ 代入 Shannon 恒等式 $H(K\\mid C) = H(K) + H(M) - H(C)$ 得密钥疑义度；④ 算语言冗余度 $D = \\log_2|\\Sigma| - R_L$，唯一解距离 $U = H(K)/D$。\n• 仿射频率攻击模板：设 $c \\equiv am + b \\pmod{26}$，代入两对最高频字母映射 $(m_1, c_1), (m_2, c_2)$，两式相减消去 $b$ 得 $(m_2 - m_1)a \\equiv c_2 - c_1 \\pmod{26}$；求差值模 26 逆元得 $a$，回代求 $b$，再求 $a^{-1}\\bmod 26$ 写解密式 $m \\equiv a^{-1}(c - b)\\pmod{26}$。\n• Hill $2\\times 2$ 已知明文攻击模板：将 4 个明文字母和对应 4 个密文字母按列排成 $2\\times 2$ 矩阵 $P, C$（满足 $C \\equiv K P \\pmod{26}$）；检查 $\\gcd(\\det P, 26)=1$，算 $P^{-1} \\equiv (\\det P)^{-1}\\begin{pmatrix}p_{22} & -p_{12}\\\\-p_{21} & p_{11}\\end{pmatrix}\\pmod{26}$；右乘即得密钥矩阵 $K \\equiv C P^{-1} \\pmod{26}$！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典大题场景",
+                      "关键中间校验值",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "英文单表随机代换唯一解距离",
+                      "$H(K)=\\log_2(26!)\\approx 88.38\\,\\text{bit}$，$D=4.7004-1.5=3.2004$",
+                      "$U \\approx 88.38 / 3.2004 \\approx 27.62$（约 $28$ 字母）"
+                    ],
+                    [
+                      "玩具密码 $P(a)=1/4, P(b)=3/4$，$P(k)=\\{1/2,1/4,1/4\\}$",
+                      "$H(M)=0.8113$，$H(K)=1.5000$，$P(C)=\\{5/16, 7/16, 1/4\\}$",
+                      "$H(C)=1.5462\\,\\text{bit}$，$H(K\\mid C)=0.7651\\,\\text{bit}$"
+                    ],
+                    [
+                      "仿射频率攻破：`E(4)→M(12)`, `T(19)→N(13)`",
+                      "$15a \\equiv 1 \\pmod{26} \\Rightarrow a=7, b=10$，$7^{-1}\\equiv 15\\pmod{26}$",
+                      "加密 `CRYPTO` → `YZWLNE`；解密 $15(c-10)\\bmod 26$"
+                    ],
+                    [
+                      "Hill 已知明文：`HELP` → `BLDE`",
+                      "$P=\\begin{pmatrix}7&11\\\\4&15\\end{pmatrix},\\det P=9, 9^{-1}=3, P^{-1}=\\begin{pmatrix}19&19\\\\14&21\\end{pmatrix}$",
+                      "$K = C P^{-1}\\bmod 26 = \\begin{pmatrix}9&4\\\\5&7\\end{pmatrix}$，$K^{-1}=\\begin{pmatrix}5&12\\\\15&25\\end{pmatrix}$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch2",
+          "title": "专题二：LFSR 周期分析、BM 线性复杂度与 Geffe/RC4 手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch2-sec",
+              "title": "专题二：LFSR 周期分析、BM 线性复杂度与 Geffe/RC4 手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "LFSR 递推、Berlekamp-Massey 逐轮迭代与 Geffe 相关攻击模板",
+                  "text": "• LFSR 读图与递推法则：给定联系多项式 $C(D) = 1 + c_1 D + \\cdots + c_n D^n$，直接写递推式 $a_{k+n} = c_1 a_{k+n-1} \\oplus \\cdots \\oplus c_n a_k$；每周期检验初态首次重现位置即得周期 $T$，且验证本原 m-序列满足 $T=2^n-1$ 与 $2^{n-1}$ 个 `1`、$2^{n-1}-1$ 个 `0`。\n• BM 算法手算防错四列法：维护 $(N, s_N, d_N, L, C(D), m, B(D))$。初始 $C(D)=1, B(D)=1, L=0, m=-1$。每步先算 $d_N = s_N \\oplus \\sum_{i=1}^L c_i s_{N-i}$；若 $d_N=1$ 则先保存旧 $T(D)=C(D)$，更新 $C(D) \\leftarrow C(D) + D^{N-m} B(D)$，再检查是否满足 $2L \\le N$：满足才更新 $L\\leftarrow N+1-L, m\\leftarrow N, B(D)\\leftarrow T(D)$！\n• Geffe 指标与相关攻击：3 条两两互素周期的本原 LFSR（级数 $L_1, L_2, L_3$），组合函数 $z = x_1 x_2 \\oplus (1\\oplus x_2)x_3$ 的周期 $T = (2^{L_1}-1)(2^{L_2}-1)(2^{L_3}-1)$，线性复杂度 $L = L_1 L_2 + L_2 L_3 + L_3$；列 8 行真值表立得 $P(z=x_1)=6/8=3/4$、$P(z=x_3)=6/8=3/4$，敌手可分别穷举 $2^{L_1}$ 与 $2^{L_3}$ 独立攻破 LFSR1/LFSR3！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典大题场景",
+                      "核心推导校验",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "4 级本原 LFSR $C(D)=1+D+D^4$，初态 `1001`",
+                      "$a_{k+4}=a_{k+3}\\oplus a_k$，15 个非零状态遍历无重复",
+                      "周期 $T=15$，一周期 `100100011110101`（8 个 1，7 个 0）"
+                    ],
+                    [
+                      "BM 综合序列 `10111001`（已知明文攻击）",
+                      "$N=0\\to L=1, N=2\\to L=2, N=4\\to L=3, N=5\\to 1+D^2+D^3$",
+                      "线性复杂度 $L=3$，$C(D)=1+D^2+D^3$（$a_{k+3}=a_{k+1}\\oplus a_k$）"
+                    ],
+                    [
+                      "Geffe $(L_1,L_2,L_3)=(3,4,5)$",
+                      "$T_1=7, T_2=15, T_3=31$ 两两互素",
+                      "总周期 $T=3255$，线性复杂度 $L=37$，$P(z=x_1)=P(z=x_3)=3/4$"
+                    ],
+                    [
+                      "4 元素玩具 RC4（$N=4, K=[1,3]$）",
+                      "KSA 交换 4 步后状态 $S=[2,1,3,0]$",
+                      "PRGA 前 4 步输出密钥流：`3, 1, 3, 0`"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch3",
+          "title": "专题三：DES/Feistel、中间相遇、AES GF(2^8) 与工作模式手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch3-sec",
+              "title": "专题三：DES/Feistel、中间相遇、AES GF(2^8) 与工作模式手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "DES S 盒与互补性、2DES MITM、AES GF(2^8) 逆元与 MixColumns 模板",
+                  "text": "• DES 互补性证明核心：利用 $E(\\bar{R}) = \\overline{E(R)}$ 以及异或双取反不变 $\\overline{A} \\oplus \\overline{B} = A \\oplus B$，故轮函数 $F(\\bar{R}, \\bar{K}) = F(R, K)$ 完全不变！代入 Feistel 递推 $R_i' = \\overline{L_{i-1}} \\oplus F(R_{i-1}, K_i) = \\overline{R_i}$，归纳 16 轮即证 $E_{\\bar{K}}(\\bar{M}) = \\overline{E_K(M)}$。\n• 双重 DES 中间相遇（MITM）量化公式：对 56 位密钥、64 位分组，1 对明密文需时间 $2\\times 2^{56} = 2^{57}$、空间 $2^{56}$ 项；因总密钥对 $2^{112}$ 映射到 $2^{64}$ 中间值，期望误报假密钥对 $= 2^{112}/2^{64} = 2^{48}$；用第 2 对明密文过滤后期望误报降至 $2^{48-64} = 2^{-16} \\ll 1$。\n• AES $GF(2^8)$ 扩展欧几里得求逆与 `MixColumns`：域模多项式 $m(x) = x^8+x^4+x^3+x+1$（`0x11B`），加减均等价按位异或。求 `a` 的逆元做多项式带余除法直至余式为 `1`；列混合记死口诀：「`0x01` 不变，`0x02` 左移 1 位遇最高位 1 则异或 `0x1B`，`0x03` 等于 `xtime(x) ⊕ x`」！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典大题场景",
+                      "关键手算步骤",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "DES S1 盒查表：`101101` 与 `011011`",
+                      "`101101`→行 `(11)_2=3`、列 `(0110)_2=6`；`011011`→行 1、列 13",
+                      "`S1(101101)=1 (0001)`；`S1(011011)=5 (0101)`"
+                    ],
+                    [
+                      "AES $GF(2^8)$ 求 `0x53` 与 `0x95` 逆元",
+                      "模 `0x11B` 多项式扩展欧几里得 3 步求余至 1",
+                      "`inv(0x53) = 0xCA`；`inv(0x95) = 0x8A`（乘积均恒为 `0x01`）"
+                    ],
+                    [
+                      "AES MixColumns 列 `[87, 6E, 46, A6]`",
+                      "首行 `02·87=15`、`03·6E=B2`、`01·46=46`、`01·A6=A6` 异或得 `47`",
+                      "整列输出 `[0x47, 0x37, 0x94, 0xED]`"
+                    ],
+                    [
+                      "CBC 密文比特翻转篡改攻击",
+                      "将前块密文 $C_{i-1}$ 改为 $C'_{i-1} = C_{i-1} \\oplus \\Delta$",
+                      "$P'_i = D_K(C_i)\\oplus C'_{i-1} = P_i \\oplus \\Delta$（精确定向篡改 $P_i$！）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch4",
+          "title": "专题四：扩展欧几里得、CRT、原根/BSGS、Legendre 与 Miller-Rabin 手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch4-sec",
+              "title": "专题四：扩展欧几里得、CRT、原根/BSGS、Legendre 与 Miller-Rabin 手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "数论五大必考手算题型零失误操作清单",
+                  "text": "• 扩展欧几里得表格法：列出每步商 $q_i$ 与余数 $r_i$，正向迭代 $t_i = t_{i-2} - q_i t_{i-1}$（初值 $t_0=0, t_1=1$），当余数归 1 时 $t_k \\bmod m$ 即为精确逆元，无需繁琐回代！\n• CRT 三步规范写法：① 逐项验证模数两两互素并算总模 $M = \\prod m_i$；② 对每项算 $M_i = M/m_i$ 并先将 $M_i$ 模 $m_i$ 化简后再求逆元 $y_i = M_i^{-1}\\bmod m_i$；③ 算 $x = (\\sum a_i M_i y_i)\\bmod M$，并务必把结果代回原方程组逐一验算！\n• 原根判定与 BSGS：判 $g$ 是素数 $p$ 原根只需算 $g^{(p-1)/q_i}\\bmod p \\neq 1$（$q_i$ 遍历 $p-1$ 的全部素因子）；BSGS 令 $m=\\lceil\\sqrt{p-1}\\rceil$，建小步表 $\\{g^j: j\\}$ 后用大步乘子 $g^{-m}\\bmod p$ 查找碰撞得 $x=im+j$。\n• Legendre/Jacobi 符号与 Miller-Rabin：遇合数先用完全积性拆因子，遇 2 用 $(-1)^{(p^2-1)/8}$，遇奇素数翻转时仅当两者均 $\\equiv 3\\pmod 4$ 才变号！Miller-Rabin 先拆 $n-1=2^k q$，从 $a^q\\bmod n$ 开始连乘平方 $k-1$ 次：若初值非 $1$ 且全程未出现 $-1$（即 $n-1$），立即判定 $n$ 为合数！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典数论算例",
+                      "关键中间校验值",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "扩展欧几里得求 $43^{-1}\\bmod 120$ + 欧拉降幂 $7^{123}\\bmod 25$",
+                      "$43(-53)+120(19)=1$；$\\varphi(25)=20, 123\\equiv 3\\pmod{20}$",
+                      "$43^{-1}\\equiv 67\\pmod{120}$；$7^{123}\\equiv 7^3=343\\equiv 18\\pmod{25}$"
+                    ],
+                    [
+                      "CRT：$x\\equiv 3\\pmod 5,\\ 5\\pmod 7,\\ 7\\pmod{11}$",
+                      "$M=385$；$(M_i, y_i)=(77,3), (55,6), (35,6)$",
+                      "$x \\equiv 348 \\pmod{385}$（逐一验算余数 3, 5, 7 均吻合）"
+                    ],
+                    [
+                      "模 $19$ 原根判定与 BSGS 解 $2^x\\equiv 14\\pmod{19}$",
+                      "$18=2\\times 3^2$ 测 $2^9=18, 2^6=7$；BSGS $m=5, 2^{-5}\\equiv 3$",
+                      "共 $\\varphi(18)=6$ 个原根；大步 $i=1$ 撞小步 $j=2 \\Rightarrow x=7$"
+                    ],
+                    [
+                      "互反律 $\\left(\\frac{19}{73}\\right), \\left(\\frac{15}{37}\\right), \\left(\\frac{2}{15}\\right)$",
+                      "$73\\equiv 1\\pmod 4$；$\\left(\\frac{2}{15}\\right)=\\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right)=(-1)(-1)=+1$",
+                      "$+1$、$-1$、$+1$（注意 $2$ 并非模 $15$ 二次剩余！）"
+                    ],
+                    [
+                      "Miller-Rabin 检验卡迈克尔数 $n=561$（基 $a=2$）",
+                      "$560 = 2^4 \\times 35$；序列 $2^{35}, 2^{70}, 2^{140}, 2^{280}\\bmod 561$",
+                      "$263 \\to 166 \\to 67 \\to 1$（未见 $560$ 却现非平凡平方根 $67$，必合数！）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch5",
+          "title": "专题五：RSA-CRT/经典攻击、ElGamal 复用、Rabin 四根与 ECC/SM2 手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch5-sec",
+              "title": "专题五：RSA-CRT/经典攻击、ElGamal 复用、Rabin 四根与 ECC/SM2 手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "公钥密码加解密与攻防手演五大黄金公式",
+                  "text": "• RSA-CRT 解密三步：$d_p=d\\bmod(p-1), d_q=d\\bmod(q-1), q_{\\text{inv}}=q^{-1}\\bmod p$ → $m_p=C^{d_p}\\bmod p, m_q=C^{d_q}\\bmod q$ → $h=q_{\\text{inv}}(m_p-m_q)\\bmod p,\\ M=m_q+hq$。\n• RSA 共模攻击：$s e_1 + t e_2 = 1$（遇负指数如 $s<0$，必须先求模 $n$ 乘法逆元 $C_1^{-1}\\bmod n$ 再算 $(C_1^{-1})^{-s} C_2^t \\bmod n$！）。\n• Wiener 连分数攻击：展开 $e/n = [a_0; a_1, a_2, \\dots]$，逐个检验渐近分数 $k/d$：若 $k\\mid (ed-1)$ 得候选 $\\varphi=(ed-1)/k$，算 $b = n - \\varphi + 1$，检验判别式 $b^2 - 4n$ 是否为完全平方数即解出 $p, q$！\n• Rabin 四根解密：$m_p = C^{(p+1)/4}\\bmod p,\\ m_q = C^{(q+1)/4}\\bmod q$，求 $y_p p + y_q q = 1$，由 $x=(y_p p m_q + y_q q m_p)\\bmod n$ 与 $y=(y_p p m_q - y_q q m_p)\\bmod n$ 立得四根 $\\{\\pm x, \\pm y\\}\\bmod n$。\n• ECC 有限域倍点与点加：每步先检查分母模 $p$ 逆元，牢记斜率公式倍点用 $\\frac{3x_1^2+a}{2y_1}$、点加用 $\\frac{y_2-y_1}{x_2-x_1}$，算完坐标立即代回 $y_3^2 \\stackrel{?}{=} x_3^3+ax_3+b\\pmod p$ 验算！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典公钥计算与攻击案例",
+                      "核心中间过程",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "RSA-CRT（$p=17,q=23,e=3,M=42$）",
+                      "$n=391,\\varphi=352,d=235,C=189$；$d_p=11,d_q=15,q_{\\text{inv}}=3$",
+                      "$m_p=8, m_q=19, h=1 \\Rightarrow M=19+23=42$"
+                    ],
+                    [
+                      "RSA 共模攻击（$n=143, e_1=7, e_2=11, C_1=47, C_2=60$）",
+                      "$(-3)\\cdot 7 + 2\\cdot 11 = 1$，$47^{-1}\\equiv 70\\pmod{143}$",
+                      "$M = 70^3 \\cdot 60^2 \\bmod 143 = 5$"
+                    ],
+                    [
+                      "Hastad 广播攻击（$e=3, n=(33,85,667), C=(5,24,76)$）",
+                      "三模两两互素，CRT 合并得 $X = 2744 < 33\\cdot 85\\cdot 667$",
+                      "$M = \\sqrt[3]{2744} = 14$"
+                    ],
+                    [
+                      "Wiener 攻击（$N=90581, e=17993$）",
+                      "连分数 $[0; 5, 29, \\dots]$，渐近分数 $1/5 \\Rightarrow \\varphi=89964, p+q=618$",
+                      "$\\Delta = 19600 = 140^2 \\Rightarrow p=379, q=239, d=5$"
+                    ],
+                    [
+                      "ElGamal $k$ 复用（$p=23, m_1=10, c_{2,1}=5, c_{2,2}=21$）",
+                      "$5^{-1}\\equiv 14\\pmod{23}$",
+                      "$m_2 = 10\\times 21\\times 14 \\bmod 23 = 19$"
+                    ],
+                    [
+                      "Rabin 解密（$p=7,q=11,n=77, C=15$）",
+                      "$m_p=1, m_q=9$，$(-3)7+2(11)=1$",
+                      "四个平方根：$\\{13, 20, 57, 64\\}$（原明文 $20$）"
+                    ],
+                    [
+                      "ECC $E(\\mathbb{F}_{17}): y^2=x^3+2x+2, G=(5,1)$",
+                      "$2G=(6,3), 3G=(10,6), 4G=(3,1)$；ECDH $n_A=3, n_B=4$",
+                      "共享点 $S = 12G = (0, 11)$（阶 $19$）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch6",
+          "title": "专题六：生日攻击定量推导、长度扩展攻击、SHA-3 与 HMAC/CBC-MAC 分析",
+          "sections": [
+            {
+              "id": "crypto-big-ch6-sec",
+              "title": "专题六：生日攻击定量推导、长度扩展攻击、SHA-3 与 HMAC/CBC-MAC 分析",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "哈希与 MAC 攻防大题必拿满分三大框架",
+                  "text": "• 生日界精确计算：给定输出位数 $n$ 与目标碰撞概率 $p$，必写公式 $q \\approx \\sqrt{2\\ln\\frac{1}{1-p}\\cdot 2^n}$：$p=50\\%$ 系数 $1.1774$（32 位哈希约 $77{,}163$ 次）；$p=90\\%$ 时 $\\sqrt{2\\ln 10} \\approx 2.1460$（32 位约 $140{,}638$ 次）；同时对比抗第二原像/抗原像所需 $O(2^n)$（32 位为 $2^{32}\\approx 4.29\\times 10^9$ 次）。\n• Merkle-Damgård 长度扩展攻击四步叙述：① 拦截合法消息 $M$ 及其裸哈希认证码 $T = H(K\\|M)$，并获知（或猜测）密钥长度 $|K|$；② 按 MD 规范算出 $K\\|M$ 的完整填充字节串 $\\text{pad}_1$（含 10...0 与原位长）；③ 将公开 $T$ 直接装载为压缩函数的初始状态寄存器 `IV'`；④ 构造任意恶意扩展数据 $M'$ 及其对应总长填充 $\\text{pad}_2$，跑一遍压缩函数即得 $M_{\\text{forge}} = M\\|\\text{pad}_1\\|M'$ 的合法签名 $T'$！\n• CBC-MAC 拼接伪造推导：记 $T_1 = E_K(M_1)$、$T_2 = E_K(M_2)$，构造两分组消息 $M^* = M_1 \\| (M_2 \\oplus T_1)$，其第 1 块输出为 $T_1$，第 2 块加密输入为 $(M_2 \\oplus T_1) \\oplus T_1 = M_2$，故最终输出 $E_K(M_2) = T_2$，攻击者无需知道密钥 $K$ 即成功伪造合法 MAC！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "哈希 / MAC 攻击与对比",
+                      "关键数学公式 / 构造",
+                      "根本防御方案"
+                    ],
+                    [
+                      "生日碰撞攻击（$n$ bit）",
+                      "$q_{50\\%} \\approx 1.1774\\cdot 2^{n/2}$，$q_{90\\%} \\approx 2.146\\cdot 2^{n/2}$",
+                      "采用 $\\ge 256$ bit 摘要（SHA-256 / SHA3-256 / SM3），使碰撞界达 $2^{128}$"
+                    ],
+                    [
+                      "MD 长度扩展攻击",
+                      "利用 $H(K\\|M)$ 作为新 IV 续算 $H(K\\|M\\|\\text{pad}_1\\|M')$",
+                      "改用 HMAC 双层嵌套，或换用 SHA-3 海绵结构（容量 $c$ 永不输出）"
+                    ],
+                    [
+                      "CBC-MAC 变长伪造",
+                      "知 $(M_1, T_1), (M_2, T_2)$ 伪造 $M_1\\|(M_2\\oplus T_1) \\mapsto T_2$",
+                      "限固定长度消息、长度前置防歧义，或改用 CMAC / HMAC"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crypto-big-ch7",
+          "title": "专题七：签名 k 复用私钥泄露、盲签名、DH-MITM、Shamir 与 Fiat-Shamir 手演",
+          "sections": [
+            {
+              "id": "crypto-big-ch7-sec",
+              "title": "专题七：签名 k 复用私钥泄露、盲签名、DH-MITM、Shamir 与 Fiat-Shamir 手演",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "现代密码协议与签名攻防四大满分计算模板",
+                  "text": "• DSA / ElGamal 随机数 $k$ 复用恢复私钥三步法：① 观察两签名首分量 $r_1 = r_2 = r$ 锁定随机数复用；② 两式相减消私钥算 $k = (h_1 - h_2)(s_1 - s_2)^{-1}\\bmod q$（ElGamal 则为模 $p-1$，需注意 $\\gcd(s_1-s_2, p-1)$）；③ 回代算长期私钥 $x = (s_1 k - h_1) r^{-1} \\bmod q$（并验算 $g^x \\equiv y \\pmod p$ 百分百确认！）。\n• RSA 盲签名验证：盲化 $m' = m r^e\\bmod n$ → 签 $s' = (m')^d\\bmod n = m^d r^{ed}\\equiv m^d r\\pmod n$ → 去盲 $s = s' r^{-1}\\equiv m^d\\pmod n$；验算 $s^e\\equiv m\\pmod n$。\n• Shamir $(t,n)$ 门限重构：给定 $t$ 组份额 $(x_i, y_i)$，先逐项算拉格朗日零点系数 $\\lambda_i = \\prod_{j\\neq i} (-x_j)(x_i - x_j)^{-1} \\bmod p$（注意分子负号与分母求模 $p$ 逆元！），再算内积 $s = \\sum y_i \\lambda_i \\bmod p$。\n• Fiat-Shamir 零知识证明：公开 $(n, v=s^2\\bmod n)$，承诺 $x=r^2\\bmod n$，挑战 $e=0$ 应答 $y=r$（验 $y^2\\equiv x$），挑战 $e=1$ 应答 $y=rs\\bmod n$（验 $y^2\\equiv xv$）；同时谨记若证明者重用同一 $r$ 回答 $e=0$ 和 $e=1$，验证者立刻算出 $s = y_1 y_0^{-1}\\bmod n$ 彻底破译秘密！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "经典协议与签名大题",
+                      "核心中间计算校验",
+                      "Python 精确核验终值"
+                    ],
+                    [
+                      "DSA $k$ 复用破私钥（$p=23,q=11,g=4,y=8$）",
+                      "两签名 $(h_1,r,s_1)=(5,7,7)$、$(h_2,r,s_2)=(9,7,1)$",
+                      "$k=(5-9)(7-1)^{-1}\\equiv 3\\pmod{11}$，$x=(21-5)\\cdot 7^{-1}\\equiv 7\\pmod{11}$"
+                    ],
+                    [
+                      "RSA 盲签名（$n=143,e=7,d=103,m=19,r=5$）",
+                      "$r^e=47, m'=35, s'=74, r^{-1}=86$",
+                      "去盲签名 $s = 74\\times 86\\bmod 143 = 72$，验签 $72^7\\bmod 143 = 19$"
+                    ],
+                    [
+                      "DH 与 MITM（$p=29,g=2,a=5,b=9,e_1=6,e_2=8$）",
+                      "$A=3,B=19,K_{\\text{真}}=21$；伪公钥 $E_1=6,E_2=24$",
+                      "两段中间人密钥 $K_{AE}=4$、$K_{BE}=25$（互不相等却完全受控）"
+                    ],
+                    [
+                      "Shamir $(3,5)$ over $\\mathbb{F}_{19}$，$f(x)=13+5x+8x^2$",
+                      "5 份 $(1,7),(2,17),(3,5),(4,9),(5,10)$；选 $x=1,2,4$ 得 $\\lambda=(9,17,13)$",
+                      "$s = (7\\cdot 9+17\\cdot 17+9\\cdot 13)\\bmod 19 = 13$"
+                    ],
+                    [
+                      "Fiat-Shamir（$n=77,s=9,v=4,r=13$）",
+                      "承诺 $x=13^2\\bmod 77 = 15$",
+                      "$e=0\\to y=13\\ (13^2\\equiv 15)$；$e=1\\to y=40\\ (40^2\\equiv 60\\equiv xv)$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

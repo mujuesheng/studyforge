@@ -1,0 +1,963 @@
+{
+  "courseId": "opt",
+  "courseName": "最优化技术",
+  "docs": [
+    {
+      "id": "opt-core-overview",
+      "fileName": "最优化技术全章凸分析最优性条件与算法收敛率速查总览.md",
+      "shortLabel": "★ 最优化技术全章凸分析、最优性条件与算法收敛率速查总览",
+      "role": "核心总览",
+      "resourceType": "guide",
+      "note": "系统涵盖最优化技术 7 大核心章节：凸分析基础、一维精确与非精确线搜索、无约束一阶/二阶/共轭/拟牛顿算法、线性规划单纯形与对偶、KKT 与拉格朗日强对偶、罚函数/内点/ALM/ADMM/SQP 及次梯度/近端/Adam 现代优化，配有 6 幅高清几何图解与全套收敛率对比速查表。",
+      "sizeKB": 32.6,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "opt-core-ch1",
+          "title": "第1章 最优化数学基础与凸分析",
+          "sections": [
+            {
+              "id": "opt-core-ch1-sec",
+              "title": "梯度与 Hesse 矩阵、凸集分离定理、凸函数判定与强凸/L-光滑",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "核心框架：凸优化何以「局部即全局」",
+                  "text": "• 优化问题标准要素：决策变量 $x\\in\\mathbb{R}^n$、目标函数 $f(x)$ 与可行域约束集合 $\\Omega$；无约束优化即 $\\Omega=\\mathbb{R}^n$，约束优化分等式约束 $h_j(x)=0$ 与不等式约束 $g_i(x)\\le 0$。\n• 梯度与 Hesse（Hessian）矩阵：$\\nabla f(x)=(\\frac{\\partial f}{\\partial x_1},\\dots,\\frac{\\partial f}{\\partial x_n})^T$ 指向函数上升最快的方向（$-\\nabla f(x)$ 为最速下降方向）；二阶偏导对称矩阵 $\\nabla^2 f(x)=\\left[\\frac{\\partial^2 f}{\\partial x_i\\partial x_j}\\right]$ 刻画局部曲率。\n• 凸集（Convex Set）：集合 $C$ 内任意两点连线均落于 $C$ 内，即 $\\forall x,y\\in C,\\ \\theta\\in[0,1],\\ \\theta x+(1-\\theta)y\\in C$；凸包（Convex Hull）是包含某集合的最小凸集；半空间、超平面、多面体、范数球、半正定锥均为凸集，且任意多个凸集的交集仍为凸集（注意：凸集的并集一般不是凸集！）。\n• 超平面分离定理（Separating Hyperplane Theorem）：若两个非空凸集 $C_1, C_2$ 不相交，则存在非零法向量 $a\\neq 0$ 与常数 $b$，使 $a^T x \\le b\\ (\\forall x\\in C_1)$ 且 $a^T x \\ge b\\ (\\forall x\\in C_2)$；支撑超平面定理保证闭凸集边界每一点必有支撑超平面。\n• 极小值存在性（Weierstrass 极值定理）：连续函数在非空紧集（有界闭集）上必达全局极小值；若 $f$ 连续且强制（Coercive，即 $\\|x\\|\\to\\infty\\Rightarrow f(x)\\to+\\infty$），则在非空闭集上必存在全局极小点。"
+                },
+                {
+                  "type": "h3",
+                  "text": "凸函数等价判定条件与保凸运算速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "判定维度 / 性质",
+                      "数学充要条件或定义",
+                      "高频考点与几何直观"
+                    ],
+                    [
+                      "零阶定义（Jensen 不等式）",
+                      "$f(\\theta x+(1-\\theta)y)\\le \\theta f(x)+(1-\\theta)f(y),\\ \\theta\\in[0,1]$",
+                      "弦恒在曲线上方；上方图 $\\text{epi}\\,f=\\{(x,t):t\\ge f(x)\\}$ 为凸集"
+                    ],
+                    [
+                      "一阶条件（可微）",
+                      "$f(y)\\ge f(x)+\\nabla f(x)^T(y-x)$",
+                      "切线/切超平面构成函数的全局仿射下界；驻点 $\\nabla f(x^*)=0$ 即全局极小点"
+                    ],
+                    [
+                      "二阶条件（二阶可微）",
+                      "$\\nabla^2 f(x)\\succeq 0$（半正定）$\\Leftrightarrow$ 凸；$\\nabla^2 f(x)\\succ 0$ $\\Rightarrow$ 严格凸",
+                      "用顺序主子式全 $>0$ 判正定；注意 $x^4$ 在 $0$ 处二阶导为 $0$ 但仍严格凸"
+                    ],
+                    [
+                      "$\\mu$-强凸（Strong Convexity）",
+                      "$\\nabla^2 f(x)\\succeq \\mu I\\ (\\mu>0)$，即 $f(y)\\ge f(x)+\\nabla f^T(y-x)+\\frac{\\mu}{2}\\|y-x\\|^2$",
+                      "保证全局极小点唯一存在，蕴含 Polyak-Łojasiewicz (PL) 不等式 $\\frac{1}{2}\\|\\nabla f\\|^2\\ge \\mu(f-f^*)$"
+                    ],
+                    [
+                      "$L$-光滑（Lipschitz 梯度）",
+                      "$\\|\\nabla f(x)-\\nabla f(y)\\|\\le L\\|x-y\\|$，二阶等价于 $\\nabla^2 f(x)\\preceq L I$",
+                      "给出全局二次上界 $f(y)\\le f(x)+\\nabla f^T(y-x)+\\frac{L}{2}\\|y-x\\|^2$；条件数 $\\kappa=L/\\mu$"
+                    ],
+                    [
+                      "常见保凸运算",
+                      "非负加权和、仿射复合 $f(Ax+b)$、逐点最大 $\\max_i f_i(x)$、透视函数",
+                      "对数和指数 $\\text{lse}(x)=\\ln\\sum e^{x_i}$、负熵 $x\\ln x$、范数 $\\|x\\|_p\\ (p\\ge 1)$ 均为凸函数"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "无约束与凸约束一阶/二阶最优性条件及欧氏投影"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "问题情形",
+                      "一阶必要条件 (FONC)",
+                      "二阶必要/充分条件 (SONC / SOSC)"
+                    ],
+                    [
+                      "无约束光顺问题",
+                      "$\\nabla f(x^*)=0$（驻点/平稳点）",
+                      "必要：$\\nabla^2 f(x^*)\\succeq 0$；充分：$\\nabla f(x^*)=0$ 且 $\\nabla^2 f(x^*)\\succ 0$（严格局部极小）"
+                    ],
+                    [
+                      "一般凸集约束 $x\\in C$",
+                      "$\\nabla f(x^*)^T(y-x^*)\\ge 0,\\ \\forall y\\in C$（变分不等式）",
+                      "凸函数下该一阶变分不等式直接成为全局最优的充要条件"
+                    ],
+                    [
+                      "欧氏投影 $P_C(y)=\\arg\\min_{x\\in C}\\|x-y\\|_2^2$",
+                      "$(y-P_C(y))^T(x-P_C(y))\\le 0,\\ \\forall x\\in C$（钝角条件）",
+                      "到超平面 $a^Tx=b$ 闭式投影：$P_H(y)=y+\\frac{b-a^Ty}{\\|a\\|_2^2}a$；投影算子非扩张"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-convexity-epigraph.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 1-1：左为凸集分离超平面定理与凸组合几何示意；右为凸函数上方图、Jensen 弦不等式与一阶支撑切线全局下界。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch2",
+          "title": "第2章 一维精确与非精确线搜索",
+          "sections": [
+            {
+              "id": "opt-core-ch2-sec",
+              "title": "进退法、黄金分割/斐波那契、牛顿/割线法与 Armijo/Goldstein/Wolfe 准则",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "一维搜索全链路：先定单峰区间，再精准缩区间或满足充分下降",
+                  "text": "• 单峰函数（Unimodal）：在区间 $[a,b]$ 上存在唯一极小点 $\\alpha^*$，且在 $[a,\\alpha^*]$ 严格递减、在 $[\\alpha^*,b]$ 严格递增；单峰性是试探法（消去法）安全砍区间的理论基石。\n• 进退法（成功-失败法）：从初点 $\\alpha_0$ 与步长 $h_0$ 出发，若 $\\varphi(\\alpha_0+h_0)<\\varphi(\\alpha_0)$ 则加倍步长前进（$h\\leftarrow 2h$）直至函数值回升；若初次前进即上升则反向退回（$h\\leftarrow -h$），最终锁定满足「高-低-高」三点特征的搜索区间。\n• 试探法（直接法）vs 插值法（导数法）区别：试探法（黄金分割法、斐波那契法）仅需函数值比较、不要求可微、稳健但呈线性收敛；插值法（牛顿法、割线法、二次/三次插值）利用一二阶导数或多项式逼近，收敛极快（超线性或二阶）但对初始点与光滑性有要求。\n• 精确线搜索与非精确线搜索：高维迭代 $x^{k+1}=x^k+\\alpha_k d^k$ 中精确求 $\\arg\\min_{\\alpha>0}\\varphi(\\alpha)$ 代价高昂，工程中广泛采用非精确线搜索（Armijo 回溯、Goldstein、Wolfe、强 Wolfe 准则）在低计算量下确保全局收敛。"
+                },
+                {
+                  "type": "h3",
+                  "text": "一维精确搜索方法核心公式与压缩特性对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "方法名称",
+                      "核心迭代 / 试探点公式",
+                      "压缩比 / 收敛阶与核心特点"
+                    ],
+                    [
+                      "进退法（外推法）",
+                      "$\\alpha_{k+1}=\\alpha_k+h_k$，成功则 $h\\leftarrow 2h$，首步失败则 $h\\leftarrow -h$",
+                      "用于无界区间快速圈定「高-低-高」初始单峰区间"
+                    ],
+                    [
+                      "黄金分割法（0.618 法）",
+                      "$x_L=b-r(b-a),\\ x_R=a+r(b-a),\\ r=\\frac{\\sqrt{5}-1}{2}\\approx 0.618$",
+                      "每步区间等比缩为 $0.618$ 倍，严格复用 1 个旧内点，仅新增 1 次函数求值；$k$ 步后长 $(0.618)^k(b-a)$"
+                    ],
+                    [
+                      "斐波那契法（Fibonacci）",
+                      "第 $k$ 步压缩比 $F_{n-k}/F_{n-k+1}$（$F_0=F_1=1,F_2=2,F_3=3,\\dots$）",
+                      "在给定函数求值次数 $n$ 下具有极大极小意义上的最优区间压缩率，但需预先指定总步数 $n$"
+                    ],
+                    [
+                      "二分法（Bisection）",
+                      "取中点 $m=(a+b)/2$，若 $\\varphi'(m)>0$ 弃右半，若 $\\varphi'(m)<0$ 弃左半",
+                      "每步精确减半（压缩比 $0.5$），需一阶导数符号信息"
+                    ],
+                    [
+                      "一维牛顿法（切线法）",
+                      "$\\alpha_{k+1}=\\alpha_k-\\frac{\\varphi'(\\alpha_k)}{\\varphi''(\\alpha_k)}$",
+                      "局部二阶收敛；需一阶与二阶导数且 $\\varphi''(\\alpha_k)>0$，初值不当可能发散"
+                    ],
+                    [
+                      "一维割线法（Secant）",
+                      "$\\alpha_{k+1}=\\alpha_k-\\frac{\\alpha_k-\\alpha_{k-1}}{\\varphi'(\\alpha_k)-\\varphi'(\\alpha_{k-1})}\\varphi'(\\alpha_k)$",
+                      "用一阶导差商替代二阶导 $\\varphi''$，无需二阶导数，具有超线性收敛阶 $\\frac{1+\\sqrt{5}}{2}\\approx 1.618$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "非精确线搜索四大准则精确公式（设 $\\varphi(\\alpha)=f(x_k+\\alpha d_k),\\ \\varphi'(0)=\\nabla f_k^T d_k<0$）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "准则名称",
+                      "数学不等式条件",
+                      "几何含义与工程作用"
+                    ],
+                    [
+                      "Armijo 充分下降条件",
+                      "$\\varphi(\\alpha)\\le \\varphi(0)+c_1\\alpha\\varphi'(0),\\ c_1\\in(0,1)$（常取 $10^{-4}$）",
+                      "限制步长不能过大，确保目标值有与步长成比例的充分下降；需配合回溯 $\\alpha=\\rho^m\\alpha_0$ 防止步长过小"
+                    ],
+                    [
+                      "Goldstein 准则",
+                      "$\\varphi(0)+(1-c)\\alpha\\varphi'(0)\\le \\varphi(\\alpha)\\le \\varphi(0)+c\\alpha\\varphi'(0),\\ c\\in(0,\\frac{1}{2})$",
+                      "上下两条射线夹出可接受区间，既防步长过大又防过小；缺点是可能把精确极小点排除在外"
+                    ],
+                    [
+                      "标准 Wolfe 准则",
+                      "Armijo 条件 $+$ 曲率条件 $\\varphi'(\\alpha)\\ge c_2\\varphi'(0)$（$0<c_1<c_2<1$）",
+                      "既防过大又防过小，且对拟牛顿法直接保证 $s_k^T y_k>0$（正定保持）！"
+                    ],
+                    [
+                      "强 Wolfe 准则",
+                      "Armijo 条件 $+$ 强曲率条件 $|\\varphi'(\\alpha)|\\le c_2|\\varphi'(0)|$",
+                      "强制新点切线不能太陡（包括正斜率不能过大），使步长更贴近驻点，是 BFGS/CG 的首选准则"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-line-search-armijo.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 2-1：左为黄金分割法在 [0, 5] 上的首步压缩与内点复用；右为 Armijo 充分下降上界线与强 Wolfe 曲率可接受区间。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch3",
+          "title": "第3章 无约束优化：最速下降、牛顿与拟牛顿法",
+          "sections": [
+            {
+              "id": "opt-core-ch3-sec",
+              "title": "最速下降锯齿与收敛率、牛顿/修正牛顿、共轭梯度 FR/PR、DFP/BFGS/L-BFGS 与信赖域",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "无约束优化四大范式：一阶梯度 → 二阶牛顿 → 共轭方向 → 拟牛顿与信赖域",
+                  "text": "• 下降方向充要条件：方向 $d_k$ 为下降方向当且仅当 $\\nabla f(x_k)^T d_k < 0$；对任意正定矩阵 $D_k\\succ 0$，方向 $d_k=-D_k\\nabla f(x_k)$ 必为下降方向。\n• 最速下降法（Steepest Descent / 梯度下降法）：取 $d_k=-\\nabla f(x_k)$，时空复杂度极低（仅 $O(n)$），但呈一阶线性收敛；精确线搜索下相邻梯度严格正交（$g_{k+1}^T g_k=0$），面对狭长椭球等高线产生剧烈「之字形（锯齿）」震荡，二次函数能量范数收敛率为 $\\left(\\frac{\\kappa-1}{\\kappa+1}\\right)^2$。\n• 经典牛顿法（Newton's Method）：二阶泰勒展开求极小得 $d_k=-[\\nabla^2 f(x_k)]^{-1}\\nabla f(x_k)$，具有局部二阶收敛速度，且对正定二次函数仅需 1 步即精确到达全局最优解！缺陷：每步求逆代价 $O(n^3)$、局部收敛（初值远时易发散）、$\\nabla^2 f$ 奇异或非正定时方向可能不是下降方向，需改用阻尼牛顿法（加线搜索）或修正牛顿法（Levenberg-Marquardt：$\\nabla^2 f+\\mu I\\succ 0$）。\n• 共轭梯度法（Conjugate Gradient, CG）：搜索方向两两关于正定矩阵 $A$ 共轭（$d^{(i)T}Ad^{(j)}=0,\\ i\\neq j$），首步取负梯度 $d^{(0)}=-g_0$，后续 $d^{(k+1)}=-g_{k+1}+\\beta_k d^{(k)}$，对 $n$ 维正定二次型至多 $n$ 步精确终止且仅需 $O(n)$ 内存！常用公式：Fletcher-Reeves (FR) $\\beta_k^{\\text{FR}}=\\frac{\\|g_{k+1}\\|^2}{\\|g_k\\|^2}$ 与 Polak-Ribière (PR) $\\beta_k^{\\text{PR}}=\\frac{g_{k+1}^T(g_{k+1}-g_k)}{\\|g_k\\|^2}$（PR 具备自动重启能力）。\n• 拟牛顿法（Quasi-Newton）：用对称正定矩阵 $B_k\\approx\\nabla^2 f$（或其逆 $H_k\\approx[\\nabla^2 f]^{-1}$）近似 Hessian，满足拟牛顿方程（割线方程）$B_{k+1}s_k=y_k$（等价 $H_{k+1}y_k=s_k$），其中 $s_k=x_{k+1}-x_k,\\ y_k=g_{k+1}-g_k$；保持正定性的充要条件是曲率条件 $s_k^T y_k>0$！\n• 信赖域方法（Trust-Region Method）：先定步长上界（半径 $\\Delta_k$）再求二次模型子问题 $\\min_{\\|p\\|\\le\\Delta_k} m_k(p)$，通过实际下降与预测下降之比 $\\rho_k=\\frac{f(x_k)-f(x_k+p_k)}{m_k(0)-m_k(p_k)}$ 动态缩放 $\\Delta_k$，即使 Hessian 不定也能稳健全局收敛。"
+                },
+                {
+                  "type": "h3",
+                  "text": "无约束优化核心算法收敛率、存储复杂度与更新公式全景对比"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "算法名称",
+                      "搜索方向 / 更新核心公式",
+                      "收敛阶与二次终止性",
+                      "每步存储与计算复杂度"
+                    ],
+                    [
+                      "最速下降法（SD）",
+                      "$d_k=-g_k$，精确步长 $\\alpha_k=\\frac{g_k^T g_k}{g_k^T Q g_k}$",
+                      "线性收敛，因子 $\\left(\\frac{\\kappa-1}{\\kappa+1}\\right)^2$；锯齿慢",
+                      "存储 $O(n)$，计算 $O(n)$"
+                    ],
+                    [
+                      "经典/阻尼牛顿法",
+                      "$d_k=-H_k^{-1}g_k$（修正：$d_k=-(H_k+\\mu I)^{-1}g_k$）",
+                      "局部二阶收敛；正定二次型 1 步终止",
+                      "存储 $O(n^2)$，求逆 $O(n^3)$"
+                    ],
+                    [
+                      "共轭梯度法（FR / PR）",
+                      "$d_{k+1}=-g_{k+1}+\\beta_k d_k$，$\\alpha_k=-\\frac{g_k^T d_k}{d_k^T A d_k}$",
+                      "超线性（重启）；$n$ 维正定二次型 $\\le n$ 步终止",
+                      "存储 $O(n)$，计算 $O(n)$（矩阵向量乘）"
+                    ],
+                    [
+                      "DFP 拟牛顿法",
+                      "$H_{k+1}=H_k+\\frac{s_k s_k^T}{s_k^T y_k}-\\frac{H_k y_k y_k^T H_k}{y_k^T H_k y_k}$",
+                      "超线性收敛；精确搜索下二次型 $\\le n$ 步终止",
+                      "存储 $O(n^2)$，更新 $O(n^2)$"
+                    ],
+                    [
+                      "BFGS 拟牛顿法",
+                      "$H_{k+1}=(I-\\rho_k s_k y_k^T)H_k(I-\\rho_k y_k s_k^T)+\\rho_k s_k s_k^T$（$\\rho_k=\\frac{1}{y_k^T s_k}$）",
+                      "超线性收敛；比 DFP 具更强自校正性，最主流",
+                      "存储 $O(n^2)$，更新 $O(n^2)$"
+                    ],
+                    [
+                      "L-BFGS（有限内存）",
+                      "仅保存最近 $m$（如 $5\\sim 20$）对 $(s_i,y_i)$，两循环递归算 $H_k g_k$",
+                      "线性/超线性，适合百万维大规模光滑优化",
+                      "存储 $O(mn)$，计算 $O(mn)$"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-gd-cg-newton-contours.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 3-1：条件数 κ=10 的病态椭球二次型上，最速下降法正交锯齿慢收敛、共轭梯度法 2 步精确终止、经典牛顿法 1 步直达全局最优解的几何对比。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch4",
+          "title": "第4章 线性规划与单纯形法",
+          "sections": [
+            {
+              "id": "opt-core-ch4-sec",
+              "title": "LP 标准型、基可行解与极点、单纯形表、大 M/两阶段法、对偶与灵敏度分析",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "线性规划基本定理与单纯形法核心机理",
+                  "text": "• LP 标准型（Standard Form）四特征：① 目标函数统一（运筹学教材常统一为 $\\max z=c^T x$，凸优化教材常写作 $\\min c^T x$，审题务必看清检验数符号惯例！）；② 全部约束为等式 $Ax=b$（$\\le$ 加松弛变量 $+s_i\\ge 0$，$\\ge$ 减剩余变量 $-s_i\\ge 0$）；③ 右端项 $b\\ge 0$（负值整行乘 $-1$）；④ 所有变量非负 $x\\ge 0$（无约束自由变量拆为 $x_j=x_j'-x_j'',\\ x_j',x_j''\\ge 0$）。\n• 几何与代数一一对应：线性规划可行域是凸多面体；可行域的每一个**极点（顶点）**严格对应代数上的一个**基可行解（BFS）**；若 LP 存在最优解，则必在某个极点（基可行解）上达到。\n• 单纯形法（Simplex Method）本质：从一个基可行解沿多面体棱边移动到目标值更优的相邻基可行解。对 $\\max z=c^T x$：检验数 $\\sigma_j=c_j-c_B^T B^{-1}P_j$；基变量检验数恒为 $0$；选最大正检验数对应非基变量入基，按最小非负比值 $\\theta=\\min\\{b_i/a_{ik}\\mid a_{ik}>0\\}$ 确定出基变量。\n• 人工变量法（无现成单位基阵时）：注意 $\\text{diag}(1,-1)$ 不是单位阵！遇到 $\\ge$ 或 $=$ 约束缺单位列向量时，引入人工变量 $a_i\\ge 0$，可用**大 M 法**（$\\max$ 目标中加 $-M a_i$ 惩罚）或**两阶段法**（第一阶段 $\\max w=-\\sum a_i$，最优值 $w^*=0$ 且无人工变量留基则转入第二阶段恢复原目标；若 $w^*<0$ 则原 LP 无可行解）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "线性规划解的四种分类与单纯形表终止判据（以 max 型为例）"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "解的类型",
+                      "单纯形表判别特征",
+                      "几何含义与考场易错点"
+                    ],
+                    [
+                      "唯一最优解",
+                      "所有检验数 $\\sigma_j\\le 0$，且所有非基变量严格满足 $\\sigma_j<0$",
+                      "目标等值超平面仅与可行域单个极点相交"
+                    ],
+                    [
+                      "无穷多最优解",
+                      "所有 $\\sigma_j\\le 0$，但存在至少一个**非基变量**的 $\\sigma_k=0$（且该列有正元）",
+                      "目标超平面与可行域某条棱边或面平行，两最优极点凸组合全为最优解"
+                    ],
+                    [
+                      "无界解（Unbounded）",
+                      "存在入基变量 $\\sigma_k>0$，但其对应列系数全部 $a_{ik}\\le 0$",
+                      "沿该方向可无限增大变量而不破坏可行性，目标值趋于 $+\\infty$"
+                    ],
+                    [
+                      "无可行解（Infeasible）",
+                      "大 M 法最优表中仍有非零人工变量留在基内，或两阶段法阶段一最优值 $w^*<0$",
+                      "约束相互矛盾，可行域为空集 $\\emptyset$"
+                    ],
+                    [
+                      "退化（Degeneracy）与循环",
+                      "某基变量取值为 $0$（$b_i=0$），可能出现原地换基",
+                      "可用 Bland 规则（选最小下标入基/出基）彻底避免循环"
+                    ]
+                  ]
+                },
+                {
+                  "type": "h3",
+                  "text": "LP 对偶理论（弱对偶、强对偶、互补松弛）与灵敏度分析速查"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "核心定理 / 工具",
+                      "精确数学表述（原 $\\max c^Tx,\\ Ax\\le b,\\ x\\ge 0$；对偶 $\\min b^Ty,\\ A^Ty\\ge c,\\ y\\ge 0$）",
+                      "考场实战秒杀用法"
+                    ],
+                    [
+                      "对偶对应规则",
+                      "原 $\\max\\leftrightarrow$ 偶 $\\min$；约束 $\\le\\leftrightarrow y_i\\ge 0$，$\\ge\\leftrightarrow y_i\\le 0$，$=$ $\\leftrightarrow y_i$ 自由",
+                      "变量符号与对偶约束方向完全镜像对称，写完务必核对约束个数与变量个数互换"
+                    ],
+                    [
+                      "弱对偶定理",
+                      "任意原可行解 $x$ 与对偶可行解 $y$ 恒满足 $c^T x \\le b^T y$",
+                      "原无界 $\\Rightarrow$ 偶无可行；偶无界 $\\Rightarrow$ 原无可行（注意：两者可同时无可行！）"
+                    ],
+                    [
+                      "强对偶定理",
+                      "若原/偶一方有有限最优解，则另一方必有最优解且 $c^T x^* = b^T y^*$",
+                      "最终单纯形表中松弛变量检验数的相反数 $-\\sigma_{s_i}$ 正是对偶最优解（影子价格）$y_i^*$"
+                    ],
+                    [
+                      "互补松弛定理",
+                      "$x_j^*>0\\Rightarrow (A^Ty^*)_j=c_j$；$y_i^*>0\\Rightarrow (Ax^*)_i=b_i$（等价 $x^{*T}(A^Ty^*-c)=0,\\ y^{*T}(b-Ax^*)=0$）",
+                      "已知原最优解秒解对偶最优解的终极捷径，只需解小型线性方程组！"
+                    ],
+                    [
+                      "灵敏度分析",
+                      "右端项变化保持原最优基可行：$B^{-1}(b+\\Delta b)\\ge 0$；价值系数变化保持最优：$\\sigma_N(\\Delta c)\\le 0$",
+                      "影子价格 $y_i^*=\\frac{\\partial z^*}{\\partial b_i}$ 仅在 $b_i$ 允许变动区间内有效"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-lp-feasible-region-setup.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 4-1：二维线性规划可行域凸多面体、约束边界、全部极点与目标梯度方向示意。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch5",
+          "title": "第5章 约束优化最优性条件与对偶理论",
+          "sections": [
+            {
+              "id": "opt-core-ch5-sec",
+              "title": "可行方向锥、约束规范 LICQ/Slater、Lagrange 乘子、KKT 条件与拉格朗日对偶",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "约束优化核心灵魂：KKT 一阶必要条件、约束规范与拉格朗日强对偶",
+                  "text": "• 约束优化标准问题：$\\min f(x)$ s.t. $g_i(x)\\le 0\\ (i=1,\\dots,m),\\ h_j(x)=0\\ (j=1,\\dots,p)$；拉格朗日函数 $L(x,\\lambda,\\nu)=f(x)+\\sum_{i=1}^m\\lambda_i g_i(x)+\\sum_{j=1}^p\\nu_j h_j(x)$。\n• 有效集（Active Set）$\\mathcal{A}(x^*)=\\{i\\mid g_i(x^*)=0\\}$ 与约束规范（Constraint Qualification, CQ）：仅当可行点满足一定正则性条件（最常用 **LICQ**：所有等式约束梯度 $\\nabla h_j(x^*)$ 与有效不等式约束梯度 $\\nabla g_i(x^*)$ 线性无关；或凸问题下的 **Slater 条件**：存在严格内点使 $g_i(\\tilde{x})<0$ 且仿射等式成立）时，局部极小点才必然满足 KKT 条件！若 CQ 失效（如可行域出现尖点），最优解可能不存在任何 KKT 乘子。\n• KKT 四大条件（一阶必要条件，凸问题下直接升级为全局最优充分条件）：\n  ① **平稳性（Stationarity）**：$\\nabla_x L(x^*,\\lambda^*,\\nu^*)=\\nabla f(x^*)+\\sum\\lambda_i^*\\nabla g_i(x^*)+\\sum\\nu_j^*\\nabla h_j(x^*)=0$；\n  ② **原始可行性（Primal Feasibility）**：$g_i(x^*)\\le 0,\\ h_j(x^*)=0$；\n  ③ **对偶可行性（Dual Feasibility）**：$\\lambda_i^*\\ge 0$（注意等式乘子 $\\nu_j^*$ 符号不受限！）；\n  ④ **互补松弛性（Complementary Slackness）**：$\\lambda_i^* g_i(x^*)=0\\ (\\forall i)$。\n• 几何意义：在最优点 $x^*$，目标函数的负梯度 $-\\nabla f(x^*)$ 必须落入有效约束梯度张成的非负法锥内，不存在既可行又下降的方向（可行方向锥与下降方向锥交集为空）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "Lagrange 乘子、KKT 二阶条件与拉格朗日对偶理论全景表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "理论模块",
+                      "精确公式 / 判定条件",
+                      "考场关键结论与陷阱"
+                    ],
+                    [
+                      "等式约束二阶充分条件",
+                      "存在 $\\nu^*$ 使 $\\nabla_x L=0$，且对切空间 $M=\\{d\\neq 0:\\nabla h(x^*)^T d=0\\}$ 恒有 $d^T\\nabla_{xx}^2 L\\,d>0$",
+                      "无需整个 $\\nabla_{xx}^2 L$ 正定！只需在切空间 $M$ 上正定即可保证严格局部极小"
+                    ],
+                    [
+                      "不等式 KKT 二阶充分条件",
+                      "在临界锥 $C(x^*,\\lambda^*)$（满足强有效约束 $\\lambda_i^*>0$ 切方向 $\\nabla g_i^Td=0$ 及弱有效 $\\nabla g_i^Td\\le 0$）上 $d^T\\nabla_{xx}^2 L\\,d>0$",
+                      "对凸优化问题，$\\nabla^2 f\\succeq 0,\\ \\nabla^2 g_i\\succeq 0,\\ \\lambda_i^*\\ge 0$ 自动蕴含全局最优"
+                    ],
+                    [
+                      "拉格朗日对偶函数",
+                      "$g(\\lambda,\\nu)=\\inf_{x\\in\\mathcal{D}} L(x,\\lambda,\\nu)$，对偶问题 $\\max_{\\lambda\\ge 0,\\,\\nu} g(\\lambda,\\nu)$",
+                      "无论原问题是否凸，$g(\\lambda,\\nu)$ 作为关于 $(\\lambda,\\nu)$ 的仿射函数逐点下确界，**永远是凹函数**（对偶问题永远是凸优化）！"
+                    ],
+                    [
+                      "弱对偶与对偶间隙",
+                      "$d^*=\\max_{\\lambda\\ge 0,\\nu}g(\\lambda,\\nu)\\le p^*$ 恒成立；差值 $p^*-d^*\\ge 0$ 称最优对偶间隙",
+                      "对任何原问题（哪怕非凸、离散）弱对偶均成立；非凸问题可能存在严格正对偶间隙 $p^*>d^*$"
+                    ],
+                    [
+                      "Slater 强对偶定理",
+                      "原问题为凸优化且存在相对内点 $\\tilde{x}$ 使非仿射不等式严格满足 $g_i(\\tilde{x})<0$ 且 $A\\tilde{x}=b$",
+                      "保证强对偶 $p^*=d^*$ 成立且对偶最优解可达；仿射不等式约束只需 $\\le 0$ 即可放宽"
+                    ],
+                    [
+                      "凸二次规划（QP）",
+                      "$\\min \\frac{1}{2}x^T Q x + c^T x$ s.t. $Ax\\le b,\\ Ex=d$（$Q\\succeq 0$）",
+                      "所有约束仿射且目标凸，只要可行就强对偶成立，KKT 为全局最优充要条件"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-kkt-geometry-barrier.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 5-1：左为 KKT 几何条件（负梯度落入有效不等式梯度张成的法锥）；右为内点对数障碍法随 μ→0+ 沿中心路径逼近边界最优解。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch6",
+          "title": "第6章 约束优化算法：罚函数、增广拉格朗日与内点法",
+          "sections": [
+            {
+              "id": "opt-core-ch6-sec",
+              "title": "外点罚函数、内点对数障碍、增广拉格朗日 ALM、ADMM、投影梯度/Frank-Wolfe 与 SQP",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "约束转无约束（或易解子问题）六大核心算法思想",
+                  "text": "• 外点罚函数法（Exterior Penalty Method）：对违反约束的点施加二次惩罚 $P(x,\\sigma)=f(x)+\\frac{\\sigma}{2}\\left(\\sum h_j(x)^2+\\sum [\\max(0,g_i(x))]^2\\right)$，令罚因子 $\\sigma_k\\to+\\infty$ 从**可行域外部**逼近最优解。优点：兼容等式与不等式、初点无需可行；致命缺陷：$\\sigma\\to\\infty$ 导致子问题 Hessian 条件数 $\\kappa(\\sigma)=O(\\sigma)\\to\\infty$（严重病态，数值难以求解）。\n• 内点障碍函数法（Interior-Point / Barrier Method）：仅用于含非空严格内点的不等式约束，加对数障碍 $B(x,\\mu)=f(x)-\\mu\\sum_{i=1}^m\\ln(-g_i(x))$（或倒数障碍 $-\\mu\\sum\\frac{1}{g_i(x)}$），在边界处趋于 $+\\infty$ 筑起“高墙”，令 $\\mu_k\\to 0^+$ 迫使迭代点始终留在**严格可行域内部**沿**中心路径（Central Path）** $x^*(\\mu)$ 收敛；其对偶间隙满足精确上界 $f(x^*(\\mu))-p^*\\le m\\mu$！\n• 增广拉格朗日法（ALM / 乘子法）：将外点二次罚项与线性拉格朗日项结合 $L_\\rho(x,\\lambda)=f(x)+\\lambda^T h(x)+\\frac{\\rho}{2}\\|h(x)\\|_2^2$，每轮先极小化 $x^{k+1}=\\arg\\min_x L_\\rho(x,\\lambda^k)$ 再更新乘子 $\\lambda^{k+1}=\\lambda^k+\\rho h(x^{k+1})$；核心突破：无需令 $\\rho\\to\\infty$，在**有限适中罚参数**下即可通过乘子更新精确收敛，彻底消除外点法病态性！\n• 交替方向乘子法（ADMM）：针对可分离结构 $\\min f(x)+g(z)$ s.t. $Ax+Bz=c$，在增广拉格朗日上采用 Gauss-Seidel 式交替更新 $x^{k+1}\\to z^{k+1}\\to u^{k+1}$，极其适合分布式优化与 LASSO/稀疏建模。\n• 投影梯度法（PGD）与 Frank-Wolfe（条件梯度法）：PGD 每步先走负梯度再做欧氏投影 $x^{k+1}=P_C(x^k-\\alpha\\nabla f(x^k))$；Frank-Wolfe 免投影，每步在可行域上解线性规划子问题 $s^k=\\arg\\min_{s\\in C}\\nabla f(x^k)^T s$ 并做凸组合 $x^{k+1}=(1-\\gamma_k)x^k+\\gamma_k s^k$，天然产生稀疏低秩解。\n• 序列二次规划（SQP）：被誉为非线性约束优化的「牛顿法」，在当前点将约束一阶线性化、对拉格朗日函数做二阶泰勒近似，求解 QP 子问题获得搜索方向 $d_k$，具备局部超线性/二阶收敛速度。"
+                },
+                {
+                  "type": "h3",
+                  "text": "六大约束优化算法适用约束、可行性路径与优缺点总表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "算法类别",
+                      "支持约束类型",
+                      "迭代路径与核心机制",
+                      "核心优势与主要瓶颈"
+                    ],
+                    [
+                      "外点罚函数法",
+                      "等式 + 不等式",
+                      "从可行域外部逼近，$\\sigma\\to+\\infty$",
+                      "实现极简、无需可行初点；$\\sigma$ 过大时 Hessian 严重病态"
+                    ],
+                    [
+                      "内点障碍法（对数障碍）",
+                      "严格内点不等式（可配仿射等式）",
+                      "始终在严格内部沿中心路径 $\\mu\\to 0^+$，间隙 $\\le m\\mu$",
+                      "多项式时间复杂性，现代 LP/SOCP/SDP 求解器核心；需严格可行初点"
+                    ],
+                    [
+                      "增广拉格朗日法（ALM）",
+                      "等式（加松弛可扩不等式）",
+                      "$\\lambda^{k+1}=\\lambda^k+\\rho h(x^{k+1})$，有限 $\\rho$ 精确收敛",
+                      "彻底避免外点法病态性；对大耦合问题不易直接分解"
+                    ],
+                    [
+                      "ADMM（交替方向乘子法）",
+                      "块可分离线性等式 $Ax+Bz=c$",
+                      "交替更新 $x$、$z$ 与对偶变量 $u$（缩放形式）",
+                      "支持大规模并行分布式；中等精度快，超高精度收敛偏慢"
+                    ],
+                    [
+                      "投影梯度 / Frank-Wolfe",
+                      "简单闭凸集 $C$（盒子/单纯形/核范数球）",
+                      "PGD 做欧氏投影；FW 解线性子问题做凸组合",
+                      "PGD 适合投影廉价集合；FW 免投影、低成本、解天然稀疏"
+                    ],
+                    [
+                      "序列二次规划（SQP）",
+                      "一般光滑非线性等式/不等式",
+                      "每步解一个拉格朗日二次近似 + 线性化约束 QP 子问题",
+                      "中小型光滑非线性约束问题最精确快速（超线性/二阶）；每步解 QP 开销较高"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-core-ch7",
+          "title": "第7章 大规模与非光滑优化",
+          "sections": [
+            {
+              "id": "opt-core-ch7-sec",
+              "title": "次梯度与次微分、近端算子软阈值 ISTA/FISTA、SGD/Momentum/Adam 与启发式优化",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "非光滑凸优化与现代大规模随机优化核心支柱",
+                  "text": "• 次梯度（Subgradient）与次微分（Subdifferential）：对不一定可微的凸函数 $f$，若向量 $g$ 满足 $\\forall y,\\ f(y)\\ge f(x)+g^T(y-x)$，则称 $g$ 为 $f$ 在 $x$ 处的次梯度，全体次梯度构成闭凸集 $\\partial f(x)$。可微点处 $\\partial f(x)=\\{\\nabla f(x)\\}$；对 $|x|$，在 $x=0$ 处 $\\partial|0|=[-1,1]$。\n• 非光滑全局最优充要条件（Fermat 推广）：凸函数 $f$ 在 $x^*$ 处取全局极小当且仅当 $0\\in\\partial f(x^*)$！注意：负次梯度 $-g_k$ **不一定是下降方向**（可能导致某步函数值上升），因此次梯度法需采用衰减步长（如 $\\alpha_k\\to 0,\\ \\sum\\alpha_k=\\infty$）并记录历史最优值，收敛率为慢速的 $O(1/\\sqrt{k})$。\n• 近端算子（Proximal Operator）与近端梯度法（ISTA / FISTA）：针对复合优化 $\\min F(x)=g(x)+h(x)$（$g$ 为 $L$-光滑凸函数，$h$ 为简单非光滑凸函数如 $\\lambda\\|x\\|_1$），定义 $\\text{prox}_{\\gamma h}(v)=\\arg\\min_x\\left\\{h(x)+\\frac{1}{2\\gamma}\\|x-v\\|_2^2\\right\\}$。\n  - 指示函数 $\\iota_C(x)$ 的近端算子就是欧氏投影 $P_C(v)$；\n  - $\\ell_1$ 范数的近端算子正是闭式**软阈值算子（Soft-Thresholding）**：$[\\mathcal{S}_\\gamma(v)]_i=\\text{sign}(v_i)\\max(|v_i|-\\gamma,0)$，将 $|v_i|\\le\\gamma$ 的分量严格置零从而诱导稀疏解！\n  - ISTA 迭代 $x^{k+1}=\\text{prox}_{t h}(x^k-t\\nabla g(x^k))$（步长 $t\\le 1/L$）收敛率 $O(1/k)$；加入 Nesterov 外推加速的 **FISTA** 将收敛率提升至最优一阶速率 $O(1/k^2)$！\n• 大规模随机梯度族（BGD / SGD / MBGD / Momentum / AdaGrad / RMSProp / Adam）：SGD 每次仅用单样本（MBGD 用小批量）估计无偏梯度，方差导致震荡但单步代价降至 $O(1)$；Momentum 引入指数滑动一阶动量抑制振荡并冲过平缓区；AdaGrad 累积梯度平方和自适应衰减学习率（利好稀疏特征但后期学习率过小）；RMSProp 改用指数滑动平均修复衰减过快；**Adam** 同时维护一阶矩 $m_t$（动量）与二阶矩 $v_t$（自适应缩放）并做零偏修正 $\\hat{m}_t=\\frac{m_t}{1-\\beta_1^t},\\ \\hat{v}_t=\\frac{v_t}{1-\\beta_2^t}$，成为深度学习最通用的一阶优化器。\n• 智能启发式与离散组合优化：面对非凸、不可微、离散组合难题（如 0-1 背包、TSP、设备分配），可用动态规划（最优子结构 + 状态转移方程）求精确解，或采用启发式元算法：遗传算法 GA（初始种群 → 轮盘赌选择 → 交叉 → 变异）、粒子群优化 PSO（个体极值 $p_{\\text{best}}$ 与群体极值 $g_{\\text{best}}$ 牵引速度更新）、模拟退火 SA（以 Metropolis 准则 $P=\\exp(-\\Delta E/T)$ 概率接受劣解以跳出局部极小）。"
+                },
+                {
+                  "type": "h3",
+                  "text": "非光滑与随机优化算法更新公式与收敛率速查表"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "方法名称",
+                      "核心更新规则",
+                      "凸问题收敛速率 / 核心优势与缺陷"
+                    ],
+                    [
+                      "次梯度法（Subgradient）",
+                      "$x^{k+1}=x^k-\\alpha_k g_k,\\ g_k\\in\\partial f(x^k)$",
+                      "$O(1/\\sqrt{k})$；不保证单调下降，需追踪 $\\min_{i\\le k} f(x^i)$"
+                    ],
+                    [
+                      "近端梯度法（ISTA）",
+                      "$x^{k+1}=\\text{prox}_{t h}(x^k-t\\nabla g(x^k)),\\ t\\le 1/L$",
+                      "$O(1/k)$；求解 LASSO 时简化为「梯度步 + 软阈值置零」"
+                    ],
+                    [
+                      "加速近端梯度（FISTA）",
+                      "$y^k=x^k+\\frac{t_{k-1}-1}{t_k}(x^k-x^{k-1})$ 后对 $y^k$ 做近端步",
+                      "$O(1/k^2)$（达到一阶黑箱理论最优速率），可能非单调微震荡"
+                    ],
+                    [
+                      "SGD / MBGD",
+                      "$\\theta_{t}=\\theta_{t-1}-\\alpha_t \\tilde{g}_t$（单样本/小批量无偏梯度）",
+                      "单步成本与样本总量 $N$ 无关，可在线学习；方差大需衰减步长"
+                    ],
+                    [
+                      "Momentum（动量法）",
+                      "$v_t=\\rho v_{t-1}+g_t,\\ \\theta_t=\\theta_{t-1}-\\alpha v_t$（$\\rho\\approx 0.9$）",
+                      "加速一致方向、抑制垂直震荡，助推冲出浅局部极小与鞍点"
+                    ],
+                    [
+                      "AdaGrad / RMSProp",
+                      "AdaGrad：$s_t=s_{t-1}+g_t^2$；RMSProp：$s_t=\\rho s_{t-1}+(1-\\rho)g_t^2$",
+                      "分维自适应步长利好稀疏梯度；RMSProp 解决 AdaGrad 学习率单调衰减至 0 问题"
+                    ],
+                    [
+                      "Adam（自适应矩估计）",
+                      "$m_t=\\beta_1 m_{t-1}+(1-\\beta_1)g_t,\\ v_t=\\beta_2 v_{t-1}+(1-\\beta_2)g_t^2$，偏差修正后更新",
+                      "融合惯性保持与环境感知；默认 $\\beta_1=0.9,\\beta_2=0.999$，对稀疏/非平稳目标高效"
+                    ],
+                    [
+                      "模拟退火 SA / 遗传算法 GA",
+                      "SA：$\\Delta E>0$ 时以 $e^{-\\Delta E/T}$ 接受；GA：选择-交叉-变异",
+                      "无导数全局概率搜索，能跳出局部极小，但无严格多项式全局最优保证"
+                    ]
+                  ]
+                },
+                {
+                  "type": "img",
+                  "src": "/images/opt/opt-subgradient-soft-threshold.png"
+                },
+                {
+                  "type": "p",
+                  "text": "图 7-1：左为非光滑函数 |x| 在 x=0 处的次微分支撑线族 [-1, 1]；右为 L1 软阈值近端算子死区稀疏置零与 L2 收缩的本质差异。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opt-big-guide",
+      "fileName": "最优化技术7大高频手演计算与证明大题通关宝典.md",
+      "shortLabel": "★ 最优化技术 7 大高频手演计算与证明大题通关宝典",
+      "role": "核心专题",
+      "resourceType": "guide",
+      "note": "直击最优化技术 7 大高频计算与证明压轴大题专题，提供 3 秒题型定型信号、标准得分步骤、考场黄金自检锚点与致命避坑红线，全部例题与验算规则经符号与数值双重验证。",
+      "sizeKB": 24.4,
+      "modifiedDate": "2026-12-30",
+      "chapterCount": 7,
+      "sectionCount": 7,
+      "chapters": [
+        {
+          "id": "opt-big-ch1",
+          "title": "专题一：凸性、Hessian 正定判定、强凸/L-光滑常数与凸集欧氏投影",
+          "sections": [
+            {
+              "id": "opt-big-ch1-sec",
+              "title": "专题一：多元凸性判定、强凸/L-光滑常数与超平面投影大题模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场 3 秒定型与防错口诀",
+                  "text": "• 含参二次型凸性判定三步走：① 写出对称 Hessian 矩阵 $H=\\nabla^2 f(x)$（切记交叉项 $2c\\,x_i x_j$ 对应非对角元 $c$，平方项 $a x_i^2$ 对应对角元 $2a$！）；② 算各阶顺序主子式 $\\Delta_1,\\Delta_2,\\dots,\\Delta_n$，全 $>0$ 判严格凸（全局极小唯一）；③ 判半正定（凸）绝不能只看顺序主子式 $\\ge 0$，必须检验**全部主子式 $\\ge 0$** 或特征值全 $\\ge 0$！\n• 强凸常数 $\\mu$ 与光滑常数 $L$ 速算：对二次函数 $f(x)=\\frac{1}{2}x^T Q x+b^T x+c$，直接求 $Q=\\nabla^2 f$ 的特征值，得 $\\mu=\\lambda_{\\min}(Q),\\ L=\\lambda_{\\max}(Q),\\ \\kappa=L/\\mu$，固定步长梯度下降收敛步长上界为 $2/L$，最优定步长为 $\\frac{2}{\\mu+L}$。\n• 对数和指数 $\\text{lse}(x)=\\ln\\sum e^{x_i}$ 凸性证明：求 Hessian 得 $\\nabla^2 f=\\text{diag}(p)-pp^T$（$p_i=\\frac{e^{x_i}}{\\sum e^{x_k}}$ 为 Softmax 概率），由 Cauchy-Schwarz 不等式证 $v^T H v = \\sum p_i v_i^2 - (\\sum p_i v_i)^2 \\ge 0$（方差非负！），堪称最优雅满分证明。\n• 点 $y$ 到超平面 $a^T x=b$ 欧氏投影：列 KKT 或几何垂足一步写 $P_H(y)=y+\\frac{b-a^T y}{\\|a\\|_2^2}a$，距超平面距离 $\\frac{|a^T y-b|}{\\|a\\|_2}$，最后代入检验 $a^T P_H(y)=b$ 与正交性 $(y-P_H(y))\\perp(x-P_H(y))$！"
+                },
+                {
+                  "type": "h3",
+                  "text": "专题一必考题型与致命丢分红线"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "题型子类",
+                      "标准得分流程",
+                      "致命丢分红线"
+                    ],
+                    [
+                      "含参 Hessian 正定与极小点",
+                      "求 $\\nabla f$ 与 $H$ → 顺序主子式全 $>0$ 定参数范围 → 解 $Hx^*=-b$ 得全局极小点",
+                      "交叉项系数忘记除以 2 或平方项忘记乘 2；把顺序主子式 $\\ge 0$ 当成半正定充分条件！"
+                    ],
+                    [
+                      "复合/特殊函数凸性证明",
+                      "求一二阶导或用保凸运算（非负加权/仿射复合/逐点最大），验 $v^T H v\\ge 0$",
+                      "证明 $x\\ln x$ 凸性时漏写定义域 $x>0$"
+                    ],
+                    [
+                      "$\\mu$-强凸 / $L$-光滑与 PL 检验",
+                      "求 $H$ 特征值 $\\lambda_{\\min},\\lambda_{\\max}$ → 写 $\\mu,L,\\kappa,2/L$ → 代点验证 $\\frac{1}{2}\\|\\nabla f\\|^2\\ge \\mu(f-f^*)$",
+                      "忘记二次型 $x^T A x$ 的 Hessian 是 $2A$ 而非 $A$！"
+                    ],
+                    [
+                      "点到闭凸集欧氏投影",
+                      "构造 $\\min \\frac{1}{2}\\|x-y\\|^2$ s.t. $a^Tx=b$ → 闭式公式求解 → 验算变分不等式",
+                      "公式分母漏平方 $\\|a\\|_2^2$ 或分子写反 $a^Ty-b$ 符号出错"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch2",
+          "title": "专题二：进退法、黄金分割/斐波那契、一维牛顿/割线与 Armijo/Wolfe 线搜索",
+          "sections": [
+            {
+              "id": "opt-big-ch2-sec",
+              "title": "专题二：一维精确搜索与 Armijo/Wolfe 非精确线搜索手演模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "一维搜索手演零失误四大铁律",
+                  "text": "• 进退法防错：必须先比较 $\\varphi(\\alpha_0+h_0)$ 与 $\\varphi(\\alpha_0)$！若前进反而变大，**切勿继续前进**，立即置 $h=-h_0$ 反向退回，并让退回后的旧点作为右边界，直到出现严格「高-低-高」三点为止。\n• 黄金分割法手算提速：记 $r=\\frac{\\sqrt{5}-1}{2}\\approx 0.6180$，每轮保留一侧区间后，**旧的另一个内点恰好是新区间的一个黄金分割点**，只需重新算 1 个新内点！问「压至长度 $\\le\\varepsilon$ 需最少迭代次数 $k$」时解 $(0.618)^k(b-a)\\le\\varepsilon$ 并向上取整，总函数求值次数为 $k+1$（首轮 2 次，之后每轮 1 次）。\n• 斐波那契法精确整点：若 $[a,b]$ 长度恰好等于某斐波那契数 $F_N$（$F_0=1,F_1=1,F_2=2,F_3=3,F_4=5,F_5=8,\\dots$），所有试探点全部落在漂亮整数上！\n• Armijo 与 Wolfe 回溯验算：先算 $\\varphi(0)$ 与 $\\varphi'(0)=\\nabla f_k^T d_k<0$，对 $\\alpha=\\alpha_0\\rho^m\\ (m=0,1,2,\\dots)$ 逐个比较 $\\varphi(\\alpha)$ 与 $\\varphi(0)+c_1\\alpha\\varphi'(0)$；验 Wolfe 务必把 $\\varphi'(\\alpha)$ 与 $c_2\\varphi'(0)$（负数！）比较大小，强 Wolfe 则比绝对值 $|\\varphi'(\\alpha)|\\le c_2|\\varphi'(0)|$！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "手演题型",
+                      "核心公式与验算锚点",
+                      "高频扣分陷阱"
+                    ],
+                    [
+                      "进退法确定搜索区间",
+                      "满足 $\\varphi(\\alpha_L)>\\varphi(\\alpha_M)<\\varphi(\\alpha_R)$ 输出 $[\\alpha_L,\\alpha_R]$",
+                      "忘记按「步长加倍 $h\\leftarrow 2h$」递推，或方向反向后把区间左右端点写颠倒"
+                    ],
+                    [
+                      "黄金分割法多步迭代",
+                      "$x_L=b-0.618(b-a),\\ x_R=a+0.618(b-a)$；若 $\\varphi(x_L)\\le\\varphi(x_R)$ 舍 $[x_R,b]$",
+                      "把最小迭代次数 $k$ 与总函数求值次数 $k+1$ 混为一谈"
+                    ],
+                    [
+                      "一维牛顿 vs 割线法",
+                      "牛顿 $\\alpha_{k+1}=\\alpha_k-\\frac{\\varphi'(\\alpha_k)}{\\varphi''(\\alpha_k)}$；割线用 $\\frac{\\varphi'(\\alpha_k)-\\varphi'(\\alpha_{k-1})}{\\alpha_k-\\alpha_{k-1}}$ 代 $\\varphi''$",
+                      "把求极值 $\\varphi'(\\alpha)=0$ 误写成求零点 $\\varphi(\\alpha)=0$（错用 $\\varphi/\\varphi'$）！"
+                    ],
+                    [
+                      "Armijo / Wolfe 准则判定",
+                      "Armijo：$\\varphi(\\alpha)\\le\\varphi(0)+c_1\\alpha\\varphi'(0)$；强 Wolfe：$|\\varphi'(\\alpha)|\\le c_2|\\varphi'(0)|$",
+                      "忽略 $\\varphi'(0)<0$ 导致不等号方向判反！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch3",
+          "title": "专题三：最速下降锯齿、牛顿/修正牛顿、共轭梯度与 DFP/BFGS 拟牛顿手演",
+          "sections": [
+            {
+              "id": "opt-big-ch3-sec",
+              "title": "专题三：四大无约束迭代算法手演计算通关模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "考场满分验算铁律（每步自带黄金自检！）",
+                  "text": "• 最速下降法自检：对正定二次型 $f(x)=\\frac{1}{2}x^T Q x-b^T x$，精确步长闭式公式 $\\alpha_k=\\frac{g_k^T g_k}{g_k^T Q g_k}$；算出 $x^{k+1}$ 和新梯度 $g_{k+1}$ 后，立刻核对 $g_{k+1}^T g_k = 0$（正交性），若不为 0 必有计算错！\n• 牛顿法自检：对正定二次型，$x^1=x^0-Q^{-1}g_0$ 必满足 $g_1=0$（1 步精确到位）；对非二次函数，先查 $H_k$ 特征值是否全 $>0$，若不定则加 $\\mu I$（要求 $\\mu>-\\lambda_{\\min}(H_k)$）实施 Levenberg-Marquardt 修正。\n• 共轭梯度法（FR-CG）自检：第 1 步必为负梯度 $d^{(0)}=-g_0$，第 2 步起按 $\\beta_k=\\frac{\\|g_{k+1}\\|^2}{\\|g_k\\|^2},\\ d^{(k+1)}=-g_{k+1}+\\beta_k d^{(k)}$；对二维正定二次型，务必在算出 $d^{(1)}$ 后 3 秒验算共轭性 $d^{(0)T} A d^{(1)}=0$，并在第 2 步直接校验 $\\nabla f(x^{(2)})=0$！\n• 拟牛顿法（BFGS / DFP）自检：从 $H_0=I$ 出发，算 $s_0=x^1-x^0,\\ y_0=g_1-g_0$，先查曲率条件 $s_0^T y_0>0$，更新 $H_1$ 后**立刻右乘 $y_0$ 验算拟牛顿方程 $H_1 y_0 = s_0$**，并核对 $H_1$ 对称正定！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "迭代算法",
+                      "关键手演公式",
+                      "3 秒自检校验锚点"
+                    ],
+                    [
+                      "最速下降法（精确搜索）",
+                      "$d_k=-g_k,\\ \\alpha_k=\\frac{\\|g_k\\|^2}{g_k^T Q g_k}$；收敛率 $\\left(\\frac{\\kappa-1}{\\kappa+1}\\right)^2$",
+                      "检验相邻梯度严格正交：$g_{k+1}^T g_k=0$"
+                    ],
+                    [
+                      "牛顿法 & LM 修正",
+                      "$d_k=-H_k^{-1}g_k$；不定则 $(H_k+\\mu I)d_k=-g_k\\ (\\mu>-\\lambda_{\\min})$",
+                      "检验 $g_k^T d_k<0$（下降方向）；正定二次型 1 步得 $g_1=0$"
+                    ],
+                    [
+                      "FR 共轭梯度法",
+                      "$\\alpha_k=-\\frac{g_k^T d_k}{d_k^T A d_k},\\ \\beta_k=\\frac{\\|g_{k+1}\\|^2}{\\|g_k\\|^2},\\ d_{k+1}=-g_{k+1}+\\beta_k d_k$",
+                      "检验 $d_0^T A d_1=0$ 且 $n$ 维正定二次型第 $n$ 步必得 $g_n=0$"
+                    ],
+                    [
+                      "BFGS / DFP 拟牛顿法",
+                      "$H_1^{\\text{BFGS}}=(I-\\rho s y^T)H_0(I-\\rho y s^T)+\\rho s s^T$（$\\rho=\\frac{1}{s^Ty}$）",
+                      "检验 $H_1=H_1^T$ 且精确满足 $H_1 y_0 = s_0$，二维二次型 2 步直达 $x^*$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch4",
+          "title": "专题四：线性规划标准型、单纯形表、大 M/两阶段法、对偶互补松弛与灵敏度分析",
+          "sections": [
+            {
+              "id": "opt-big-ch4-sec",
+              "title": "专题四：单纯形表、大 M/两阶段、互补松弛与灵敏度分析满分模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "单纯形表零算错四大核对纪律",
+                  "text": "• 化标准型先查现成单位阵：遇到 $\\le$ 加松弛 $+x_s$，遇到 $\\ge$ 减剩余 $-x_s$；**千万看清 $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ 不是单位阵**，凡缺单位列必须加人工变量 $a_i$ 启动大 M 法或两阶段法！\n• 单纯形表（$\\max$ 型）四步循环：① 算检验数 $\\sigma_j=c_j-\\sum c_{B_i}a_{ij}$（基变量必为 0）；② 全 $\\sigma_j\\le 0$ 停止，否则选最大正 $\\sigma_k$ 入基；③ 只对 $a_{ik}>0$ 的行算比值 $\\theta_i=b_i/a_{ik}$（$a_{ik}\\le 0$ 绝不算比值！），选最小 $\\theta_r$ 出基；④ 主元行除以主元化 1，其余行消元使主元列变单位向量。\n• 最终最优值双重验算：把最优表 $b$ 列读出的基变量代回**原始目标函数**算 $z^*$，并与每条原始约束代入核对是否可行——绝不盲信中途行变换的口算！\n• 互补松弛秒杀对偶 + 灵敏度分析：由 $x_j^*>0\\Rightarrow (A^Ty^*)_j=c_j$ 与 $(Ax^*)_i<b_i\\Rightarrow y_i^*=0$ 两行方程秒解 $y^*$，再验证 $c^Tx^*=b^Ty^*$；灵敏度分析从最终表直接读出 $B^{-1}$（原初始单位基对应列），用 $B^{-1}(b+\\Delta b)\\ge 0$ 定 $b$ 范围、用新检验数 $\\le 0$ 定 $c$ 范围！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "LP 大题类型",
+                      "标准解题步骤",
+                      "高频致命失分点"
+                    ],
+                    [
+                      "标准单纯形表迭代",
+                      "加松弛 → 写初表 → 找最大 $\\sigma_k>0$ 入基 → 最小正比值 $\\theta$ 出基 → 迭代至全 $\\sigma_j\\le 0$",
+                      "对负元素 $a_{ik}<0$ 误算负 $\\theta$；最终算 $z^*$ 时粗心算错通分"
+                    ],
+                    [
+                      "大 M 法 & 两阶段法",
+                      "大 M 法目标减 $Ma_i$；两阶段法先 $\\max w=-\\sum a_i$ 剔除 $a_i$ 再换回原 $c_j$ 重算 $\\sigma_j$",
+                      "两阶段法进第二阶段忘记删人工变量列或忘记用原 $c_j$ 重算检验数"
+                    ],
+                    [
+                      "对偶构造与互补松弛",
+                      "镜像写出对偶问题 → 用 $x_j^*>0$ 列等式、松弛约束定 $y_i^*=0$ → 验 $c^Tx^*=b^Ty^*$",
+                      "把 $\\le$ 与 $\\ge$ 对应的对偶变量正负号写反"
+                    ],
+                    [
+                      "最终表灵敏度分析",
+                      "提取 $B^{-1}$ → 算 $B^{-1}(b+\\Delta b)\\ge 0$ 得 $b$ 范围 → 重算非基检验数 $\\le 0$ 得 $c$ 范围",
+                      "更改基变量 $c_B$ 时忘记它同时影响全部非基变量的检验数 $\\sigma_j$！"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch5",
+          "title": "专题五：Lagrange 乘子法、KKT 有效集分类讨论、拉格朗日对偶与 Slater 强对偶",
+          "sections": [
+            {
+              "id": "opt-big-ch5-sec",
+              "title": "专题五：KKT 分类讨论、拉格朗日对偶推导与对偶间隙证明模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "KKT 求解与对偶推导考场必杀流程",
+                  "text": "• 等式约束 Lagrange 乘子法三步：① 构造 $L(x,\\nu)=f(x)+\\sum\\nu_j h_j(x)$；② 联立 $\\nabla_x L=0$ 与 $h(x)=0$ 求解驻点与乘子；③ 检验 LICQ（$\\nabla h_j$ 线性无关）及切空间 $M=\\{d:\\nabla h^Td=0\\}$ 上的二阶充分条件 $d^T\\nabla_{xx}^2 L\\,d>0$。\n• 不等式 KKT 四件套 + 有效集穷举法：把全部约束统一改写为 $g_i(x)\\le 0$！写出平稳性、原始可行、$\\lambda_i\\ge 0$、$\\lambda_i g_i(x)=0$。若有 $m$ 个不等式约束，分 $2^m$ 种有效/非有效情形逐一排查（对凸问题一旦找到满足全部 4 项 KKT 的点即为全局唯一/全局最优解！）。\n• 拉格朗日对偶函数推导三步：① 写 $L(x,\\lambda,\\nu)$；② 固定 $(\\lambda,\\nu)$ 对 $x$ 无约束求下确界（令 $\\nabla_x L=0$ 解出 $x(\\lambda,\\nu)$，若 $L$ 线性于 $x$ 则提取隐含等式约束使系数为 0！）；③ 代回得凹函数 $g(\\lambda,\\nu)$，在 $\\lambda\\ge 0$ 下最大化得 $d^*$，并验 Slater 条件与 $p^*=d^*$。\n• 非凸对偶间隙与 CQ 失效：对非凸问题直接分别求原最优值 $p^*$ 与对偶最大值 $d^*$ 显示 $p^*-d^*>0$；对 CQ 失效反例，验证最优点处有效约束梯度线性相关导致 KKT 平稳方程无解！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "约束优化大题",
+                      "必写核心步骤",
+                      "致命避坑红线"
+                    ],
+                    [
+                      "等式 Lagrange 求解",
+                      "写 $L(x,\\nu)$ → 解驻点 → 验证 LICQ 与切空间 $d^T\\nabla_{xx}^2 L\\,d>0$",
+                      "切空间条件写成整个 $\\nabla_{xx}^2 L$ 正定（过强，容易误判有效极小点）"
+                    ],
+                    [
+                      "不等式 KKT 分类讨论",
+                      "统一成 $g_i(x)\\le 0$ → 列 4 项 KKT → 枚举有效集并淘汰违背 $g_i\\le 0$ 或 $\\lambda_i\\ge 0$ 的分支",
+                      "没把 $g_i(x)\\ge 0$ 翻成 $-g_i(x)\\le 0$ 导致乘子符号 $\\lambda\\ge 0$ 全反！"
+                    ],
+                    [
+                      "拉格朗日对偶与强对偶",
+                      "对 $x$ 求 $\\inf L$ 得 $g(\\lambda,\\nu)$ → 注明 $\\lambda\\ge 0$ 隐含域 → 检验 Slater 内点 $\\tilde{x}$",
+                      "忘记等式乘子 $\\nu\\in\\mathbb{R}$ 无符号约束，误给 $\\nu$ 加 $\\nu\\ge 0$！"
+                    ],
+                    [
+                      "对偶间隙与 CQ 反例",
+                      "分别算 $p^*$ 和 $d^*=\\max g$ 展示严格差值；检有效约束梯度秩亏",
+                      "非凸问题直接套用 KKT 充分性（非凸下 KKT 既非充分，缺 CQ 时甚至非必要！）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch6",
+          "title": "专题六：外点罚函数病态性、对数障碍中心路径、增广拉格朗日 ALM/ADMM 与 SQP",
+          "sections": [
+            {
+              "id": "opt-big-ch6-sec",
+              "title": "专题六：罚函数、内点障碍、ALM/ADMM 与 SQP 手演计算模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "约束算法大题四大计算套路",
+                  "text": "• 外点罚函数解析题：构造 $P(x,\\sigma)=f(x)+\\frac{\\sigma}{2}\\|h(x)\\|^2$，令 $\\nabla_x P=0$ 解出显式函数 $x(\\sigma)$，取 $\\lim_{\\sigma\\to+\\infty}x(\\sigma)=x^*$，同时求 Hessian $\\nabla^2 P(x,\\sigma)$ 的最大/最小特征值算条件数 $\\kappa(\\sigma)$ 证明 $\\kappa(\\sigma)\\to\\infty$ 病态发散！\n• 内点对数障碍中心路径题：构造 $B(x,\\mu)=f(x)-\\mu\\sum\\ln(-g_i(x))$，令 $\\nabla B=0$ 在严格内点域 $g_i(x)<0$ 中解出中心路径 $x^*(\\mu)$，同时写出隐含对偶变量 $\\lambda_i(\\mu)=\\frac{\\mu}{-g_i(x^*(\\mu))}>0$，代入对偶函数即可漂亮地验证对偶间隙精确满足 $f(x^*(\\mu))-g(\\lambda(\\mu))=m\\mu$！\n• 增广拉格朗日（ALM）vs 外点法：固定适中罚参数 $\\rho$（如 $\\rho=2$），按 $x^{k+1}=\\arg\\min L_\\rho(x,\\lambda^k)$ 与 $\\lambda^{k+1}=\\lambda^k+\\rho h(x^{k+1})$ 迭代，展示无需增大 $\\rho$ 即可线性/几何级数逼近精确解 $x^*$ 与真乘子 $\\lambda^*$；ADMM 则对 LASSO 引入分裂变量 $z=x$，写出 $x$-二次解析步、$z$-软阈值步与 $u$-对偶累积步！\n• 投影梯度法 & SQP 单步：PGD 先算 $x^k-\\alpha\\nabla f(x^k)$ 再逐维截断到盒子 $[l_i,u_i]$；SQP 在 $x^k$ 处写二次目标 $\\nabla f_k^T d+\\frac{1}{2}d^T H_k d$ 与线性化约束 $h(x^k)+\\nabla h(x^k)^T d=0$，用等式 Lagrange 乘子法秒解 $d_k$ 更新 $x^{k+1}=x^k+d_k$！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "约束算法大题",
+                      "核心构造公式",
+                      "考场自检锚点"
+                    ],
+                    [
+                      "外点罚函数 + 病态分析",
+                      "$P(x,\\sigma)=f(x)+\\frac{\\sigma}{2}\\|h(x)\\|^2$，$\\kappa(\\sigma)=\\lambda_{\\max}/\\lambda_{\\min}$",
+                      "极限 $\\lim_{\\sigma\\to\\infty}x(\\sigma)$ 必须与 KKT 真解精确一致"
+                    ],
+                    [
+                      "对数障碍中心路径",
+                      "$B(x,\\mu)=f(x)-\\mu\\sum\\ln(-g_i(x)),\\ \\lambda_i(\\mu)=\\frac{\\mu}{-g_i(x^*(\\mu))}$",
+                      "检验 $x^*(\\mu)$ 始终严格可行且间隙 $f(x^*(\\mu))-g(\\lambda(\\mu))=m\\mu$"
+                    ],
+                    [
+                      "ALM 有限罚参数迭代",
+                      "$L_\\rho=f+\\lambda^T h+\\frac{\\rho}{2}\\|h\\|^2,\\ \\lambda^{k+1}=\\lambda^k+\\rho h(x^{k+1})$",
+                      "检验每轮残差 $|h(x^{k+1})|$ 严格按等比收缩且 $\\lambda^k\\to\\lambda^*$"
+                    ],
+                    [
+                      "PGD 与 SQP 单步子问题",
+                      "SQP：$\\min \\nabla f_k^T d+\\frac{1}{2}d^T H_k d$ s.t. $h_k+\\nabla h_k^T d=0$",
+                      "检查 $d_k$ 满足线性化约束，PGD 检查不动点 $x^*=P_C(x^*-\\alpha\\nabla f(x^*))$"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-big-ch7",
+          "title": "专题七：次微分最优性、近端算子软阈值 ISTA/FISTA、SGD/Adam 与启发式/动态规划",
+          "sections": [
+            {
+              "id": "opt-big-ch7-sec",
+              "title": "专题七：非光滑次微分、近端软阈值、Adam 手演与 SA/DP 综合模板",
+              "blocks": [
+                {
+                  "type": "callout",
+                  "title": "非光滑与现代优化大题四大满分套路",
+                  "text": "• 次微分求非光滑极值：先按不可微拐点分段写出 $\\partial f(x)$（对逐点最大 $h(x)=\\max_i f_i(x)$，在多支同时取最大处 $\\partial h(x)=\\text{conv}\\{\\nabla f_i(x)\\mid f_i(x)=h(x)\\}$），再利用 $0\\in\\partial f(x^*)$ 分 $x>0,\\ x<0,\\ x=0$ 三支检验，**尤其别漏检不可微点 $x=0$**！\n• 软阈值推导与 LASSO ISTA 手演：由 $0\\in\\partial_x\\left(\\gamma|x|+\\frac{1}{2}(x-v)^2\\right)=\\gamma\\partial|x|+(x-v)$ 三段分类立得闭式软阈值 $\\mathcal{S}_\\gamma(v)=\\text{sign}(v)\\max(|v|-\\gamma,0)$；执行 ISTA 时，先确定光滑部分 Lipschitz 常数 $L=\\lambda_{\\max}(A^T A)$ 与步长 $t\\le 1/L$，再做「梯度步 $v^k=x^k-tA^T(Ax^k-b)$ + 软阈值步 $x^{k+1}=\\mathcal{S}_{t\\lambda}(v^k)$」！\n• Adam 数值手演超级技巧：牢记 4 步公式 $m_t=\\beta_1 m_{t-1}+(1-\\beta_1)g_t,\\ v_t=\\beta_2 v_{t-1}+(1-\\beta_2)g_t^2,\\ \\hat{m}_t=\\frac{m_t}{1-\\beta_1^t},\\ \\hat{v}_t=\\frac{v_t}{1-\\beta_2^t},\\ \\theta_t=\\theta_{t-1}-\\alpha\\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t}+\\varepsilon}$；**第 1 步（$t=1$）偏差修正后必有 $\\hat{m}_1=g_1,\\ \\hat{v}_1=g_1^2$，故当 $\\varepsilon\\approx 0$ 时第 1 步有效步幅恒为 $\\alpha\\cdot\\text{sign}(g_1)$（与梯度大小无关）**！\n• 模拟退火 Metropolis 与多阶段资源分配 DP：SA 遇更优解（$\\Delta E\\le 0$）概率 $1$ 接受，遇劣解（$\\Delta E>0$）以 $P=e^{-\\Delta E/T}$ 接受（温度 $T$ 越高接受概率越大）；动态规划资源分配列状态方程 $f_k(x)=\\max_{0\\le y\\le x}\\{g_k(y)+f_{k-1}(x-y)\\}$，逐表填满后务必反向回溯核对各阶段利润总和精确一致！"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "专题七大题",
+                      "核心公式",
+                      "致命避坑红线"
+                    ],
+                    [
+                      "次微分与最优性判定",
+                      "$0\\in\\partial f(x^*)$；$\\partial\\max_i f_i(x)=\\text{conv}\\{\\nabla f_i:f_i=\\max\\}$",
+                      "只求可微段导数为 0，遗漏不可微拐点处 $0\\in[a,b]$ 的真极小解"
+                    ],
+                    [
+                      "近端软阈值与 ISTA",
+                      "$x^{k+1}=\\mathcal{S}_{t\\lambda}(x^k-t\\nabla g(x^k)),\\ L=\\lambda_{\\max}(A^TA)$",
+                      "把阈值写错成 $\\lambda$ 而漏乘步长 $t$（正确阈值是 $\\gamma=t\\lambda$！）"
+                    ],
+                    [
+                      "SGD / Momentum / Adam",
+                      "$\\hat{m}_t=\\frac{m_t}{1-\\beta_1^t},\\ \\hat{v}_t=\\frac{v_t}{1-\\beta_2^t},\\ \\theta_t=\\theta_{t-1}-\\alpha\\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t}+\\varepsilon}$",
+                      "忘记除以偏差修正分母 $1-\\beta_1^t,1-\\beta_2^t$，导致 $t=1$ 时步长缩小 10 倍！"
+                    ],
+                    [
+                      "模拟退火 & DP 资源分配",
+                      "Metropolis $P=e^{-\\Delta E/T}$；DP $f_k(x)=\\max_y\\{g_k(y)+f_{k-1}(x-y)\\}$",
+                      "DP 填表粗心算错加法（务必用最终分配方案逐项加回验算总利润！）"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
