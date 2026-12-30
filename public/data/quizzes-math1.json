@@ -380,7 +380,7 @@
         "kind": "objective",
         "shortAnswer": "$2$",
         "oneLineReason": "有理化得 $\\frac{4x}{\\sqrt{x^2+4x}+x} \\to \\frac{4}{2} = 2$（也可配方 $\\sqrt{(x+2)^2-4}-x\\to 2$）。",
-        "quickTrick": "秒杀公式：$x\\to +\\infty$ 时 $\\sqrt{x^2 + ax + b} - x \\to \\frac{a}{2}$（注意 $x\\to -\\infty$ 要变号）！"
+        "quickTrick": "秒杀公式：$x\\to +\\infty$ 时 $\\sqrt{x^2 + ax + b} - x \\to \\frac{a}{2}$；注意 $x\\to -\\infty$ 时需配 $+x$，即 $\\sqrt{x^2 + ax + b} + x \\to -\\frac{a}{2}$！"
       },
       "videoQuery": "高数上 根式有理化 无穷减无穷 极限 宋浩"
     },
@@ -3236,7 +3236,7 @@
       "correctAnswer": "（1）收敛，值为 $\\dfrac{\\pi}{4}$；（2）收敛，值为 $\\pi$。",
       "analysis": "同时演练「无穷限有理函数反常积分」与「双端点瑕积分（$x=0$ 与 $x=1$ 均为瑕点）」！第（1）题部分分式拆完必须合并对数后再取 $+\\infty$ 极限（绝不可拆成 $\\infty - \\infty$）；第（2）题用 $x = \\sin^2 t$ 瞬间消除两个瑕点！",
       "formulaGuide": {
-        "why": "第（1）题中 $\\ln(x+1)$ 与 $\\frac{1}{2}\\ln(x^2+1)$ 各自在 $+\\infty$ 发散，合并为 $\\frac{1}{2}\\ln\\frac{(x+1)^2}{x^2+1}$ 后极限为 $0$！第（2）题 $x = \\sin^2 t$ 使 $\\sqrt{x(1-x)} = \\sin t\\cos t$ 与 $\\mathrm{d}x = 2\\sin t\\cos t\\,\\mathrm{d}t$ 完整抵消！",
+        "why": "第（1）题中 $\\frac{1}{2}\\ln(x+1)$ 与 $-\\frac{1}{4}\\ln(x^2+1)$ 各自在 $+\\infty$ 发散，合并为 $\\frac{1}{4}\\ln\\frac{(x+1)^2}{x^2+1}$ 后极限为 $0$！第（2）题 $x = \\sin^2 t$ 使 $\\sqrt{x(1-x)} = \\sin t\\cos t$ 与 $\\mathrm{d}x = 2\\sin t\\cos t\\,\\mathrm{d}t$ 完整抵消！",
         "formula": "（1）$\\frac{1}{(x+1)(x^2+1)} = \\frac{1}{2}\\left(\\frac{1}{x+1} + \\frac{1 - x}{x^2+1}\\right)$；（2）$x = \\sin^2 t \\implies \\mathrm{d}x = 2\\sin t\\cos t\\,\\mathrm{d}t$",
         "variables": [
           {
@@ -3571,7 +3571,7 @@
         "kind": "objective",
         "shortAnswer": "$6a$",
         "oneLineReason": "第一象限 $\\sqrt{x'^2+y'^2}=3a\\sin t\\cos t$，积分得 $\\frac{3}{2}a$，乘 4 得全长 $6a$！",
-        "quickTrick": "必背三大经典曲线全长：圆 $2\\pi a$、星形线 $6a$、心形线 $8a$、摆线一拱 $8a$！"
+        "quickTrick": "必背四大经典曲线全长：圆 $2\\pi a$、星形线 $6a$、心形线 $8a$、摆线一拱 $8a$！"
       },
       "videoQuery": "高数上 星形线 弧长 参数方程 宋浩"
     },

@@ -96,8 +96,9 @@ export function stripMarkdownForSnippet(text: string): string {
     .replace(/``\s*([^`\n]+?)\s*``/g, '$1')
     .replace(/`([^`\n]+)`/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
-    .replace(/\$\$([\s\S]+?)\$\$/g, '$1')
-    .replace(/\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$/g, '$1');
+    .replace(/\$\$((?:\\\$|[\s\S])+?)\$\$/g, '$1')
+    .replace(/\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$/g, '$1')
+    .replace(/\\\$/g, '$');
 
   // Humanize common LaTeX tokens if present (use (?![A-Za-z]) so subscripted tokens like \mu_0, \oint_S, \varepsilon_r match!)
   if (s.includes('\\') || s.includes('^') || s.includes('_')) {
@@ -217,7 +218,7 @@ export function renderInlineRichText(
   }
 
   const tokens = normalized.split(
-    /(\$\$[^$\n]+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|``[^`\n]+``|`[^`\n]+`)/g
+    /(\$\$(?:\\\$|[^$\n])+?\$\$|\$(?!\s)(?:\\\$|[^$\n])+?(?<!\s)\$|\*\*(?:[^*\n]|\*(?!\*))+\*\*|``[^`\n]+``|`[^`\n]+`)/g
   );
   return (
     <>
@@ -307,7 +308,7 @@ function replaceOutsideInlineMarkdown(input: string, regex: RegExp): string {
     const before = full.slice(0, offset + p1.length);
     const boldMarks = (before.match(/\*\*/g) || []).length;
     const codeMarks = (before.match(/`/g) || []).length;
-    const singleDollars = (before.replace(/\$\$/g, '').match(/\$/g) || []).length;
+    const singleDollars = (before.replace(/\\\$/g, '').replace(/\$\$/g, '').match(/\$/g) || []).length;
     if (boldMarks % 2 === 1 || codeMarks % 2 === 1 || singleDollars % 2 === 1) {
       return match;
     }

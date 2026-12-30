@@ -4790,7 +4790,7 @@
         "步骤 1（离散区间映射与先验概率）：待测样本 $x$ 对应离散特征为 $x = (\\text{Female},\\ >80,\\ 31\\sim 50)$。由训练集总计 $14$ 条样本得先验概率：$P(\\text{Yes}) = \\frac{9}{14}$，$P(\\text{No}) = \\frac{5}{14}$。",
         "步骤 2（计算 $\\text{Yes}$ 类条件概率与分子得分）：\n  - $P(\\text{Female}\\mid\\text{Yes}) = \\frac{5}{9}$，$P(>80\\mid\\text{Yes}) = \\frac{3}{9} = \\frac{1}{3}$，$P(31\\sim 50\\mid\\text{Yes}) = \\frac{5}{9}$；\n  - $\\text{Score}(\\text{Yes}) = \\frac{9}{14}\\times\\frac{5}{9}\\times\\frac{1}{3}\\times\\frac{5}{9} = \\frac{25}{14\\times 27} = \\frac{25}{378} \\approx 0.06614$。",
         "步骤 3（计算 $\\text{No}$ 类条件概率与分子得分）：\n  - $P(\\text{Female}\\mid\\text{No}) = \\frac{2}{5}$，$P(>80\\mid\\text{No}) = \\frac{1}{5}$，$P(31\\sim 50\\mid\\text{No}) = \\frac{1}{5}$；\n  - $\\text{Score}(\\text{No}) = \\frac{5}{14}\\times\\frac{2}{5}\\times\\frac{1}{5}\\times\\frac{1}{5} = \\frac{2}{14\\times 25} = \\frac{1}{175} \\approx 0.00571$。",
-        "步骤 4（判别类别与归一化后验概率）：因 $0.06614 > 0.00571$，故判定该客户属于 **Yes** 类。进一步归一化得：\n  $$P(\\text{Yes}\\mid x) = \\frac{0.06614}{0.06614 + 0.00571} = \\frac{0.06614}{0.07185} \\approx 0.9205 \\approx 0.920,$$\n  $$P(\\text{No}\\mid x) = 1 - 0.9205 = 0.0795 \\approx 0.080.$$"
+        "步骤 4（判别类别与归一化后验概率）：因 $0.06614 > 0.00571$，故判定该客户属于 **Yes** 类。进一步归一化得：\n  $$P(\\text{Yes}\\mid x) = \\frac{25/378}{25/378 + 1/175} = \\frac{625}{679} \\approx 0.92047 \\approx 0.920,$$\n  $$P(\\text{No}\\mid x) = 1 - \\frac{625}{679} = \\frac{54}{679} \\approx 0.07953 \\approx 0.080.$$"
       ],
       "examMode": {
         "kind": "big",

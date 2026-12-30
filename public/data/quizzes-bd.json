@@ -1948,10 +1948,10 @@
       "schoolBadge": "HDFS 容错",
       "stem": "HDFS 能够部署在普通廉价商用硬件集群上而保持高可靠性，其内置的容错与恢复机制包括（ ）。",
       "options": [
-        "A. **数据节点故障恢复**：DataNode 定期发送心跳（默认每 $3\\text{s}$），超时失联被标为宕机后，NameNode 自动触发欠副本数据块的冗余再复制",
-        "B. **数据静默损坏校验**：客户端读取数据块时会验证校验和（Checksum，如 CRC/MD5/SHA1），发现损坏立即切换其他健康副本并向 NameNode 汇报",
-        "C. **名称节点高可用（HA）**：通过部署 Active/Standby 双 NameNode 配合共享编辑日志（QJM JournalNode）与 ZooKeeper 实现自动故障转移",
-        "D. **写入管线节点故障忽略**：写入过程中只要任意一个副本节点崩溃，客户端必须立刻放弃整个文件写入并清空磁盘"
+        "A. 数据节点故障恢复：DataNode 定期发送心跳（默认每 $3\\text{s}$），超时失联被标为宕机后，NameNode 自动触发欠副本数据块的冗余再复制",
+        "B. 数据静默损坏校验：客户端读取数据块时会验证校验和（Checksum，如 CRC/MD5/SHA1），发现损坏立即切换其他健康副本并向 NameNode 汇报",
+        "C. 名称节点高可用（HA）：通过部署 Active/Standby 双 NameNode 配合共享编辑日志（QJM JournalNode）与 ZooKeeper 实现自动故障转移",
+        "D. 写入管线节点故障忽略：写入过程中只要任意一个副本节点崩溃，客户端必须立刻放弃整个文件写入并清空磁盘"
       ],
       "correctAnswer": "ABC",
       "analysis": "正确答案：ABC。HDFS 从 DataNode 心跳补副本、Checksum 端到端数据校验、NameNode HA 双机热备三个层面构建完备容错。D 项错误：HDFS 写入管线（Pipeline）若中途某 DataNode 故障，客户端会关闭当前管线、把未确认包放回队列头、将故障节点从管线移除后继续向剩余健康节点完成写入，随后由 NameNode 后台异步补齐副本数，作业不会中断！",
@@ -2338,7 +2338,7 @@
       "type": "综合大题",
       "sourceTag": "老师作业原题",
       "schoolBadge": "专题三 · HDFS 读写大题",
-      "stem": "结合下方 HDFS 写入管线与机架感知示意图，系统回答以下关于 HDFS 文件读写机制的核心问题：\n（1）详细描述客户端向 HDFS **写入**一个文件块（默认 3 副本）的完整步骤（需体现 RPC、64KB Packet、Pipeline 管线转发与逆向 ACK）；\n（2）详细描述客户端从 HDFS **读取**一个跨多块大文件的完整步骤，以及读到损坏块时的自动容错处理；\n（3）若集群有 2 个机架 Rack1（含 DN1、DN2）和 Rack2（含 DN3、DN4），且客户端运行在 DN1 上，请写出默认 3 副本的放置节点组合，并计算各段写入传输的拓扑距离总和。",
+      "stem": "系统回答以下关于 HDFS 文件读写机制与机架感知放置的核心问题：\n（1）详细描述客户端向 HDFS **写入**一个文件块（默认 3 副本）的完整步骤（需体现 RPC、64KB Packet、Pipeline 管线转发与逆向 ACK）；\n（2）详细描述客户端从 HDFS **读取**一个跨多块大文件的完整步骤，以及读到损坏块时的自动容错处理；\n（3）若集群有 2 个机架 Rack1（含 DN1、DN2）和 Rack2（含 DN3、DN4），且客户端运行在 DN1 上，请写出默认 3 副本的放置节点组合，并计算各段写入传输的拓扑距离总和。",
       "correctAnswer": "（1）**HDFS 文件写入完整步骤**：\n   ① 客户端调用 `DistributedFileSystem.create()`，通过 RPC 请求 NameNode 在命名空间新建文件；\n   ② NameNode 执行重名检查与权限校验，通过后记录元数据并返回 `FSDataOutputStream`（此时尚无数据块）；\n   ③ 客户端写入数据经 `FSDataOutputStream` 切分为默认 $64\\text{KB}$ 的数据包（Packet）进入队列，`DataStreamer` 向 NameNode 申请分配新 Block 及 3 个目标 DataNode 列表（如 DN1→DN2→DN3）；\n   ④ 客户端与 DN1、DN1 与 DN2、DN2 与 DN3 依次建立 TCP **写入管线（Pipeline）**；客户端仅将数据包传给 DN1，由 DN1 边写本地磁盘边流式转发给 DN2，DN2 再转发给 DN3；\n   ⑤ 每个节点落盘成功后，确认包（ACK）按 DN3→DN2→DN1→Client 逆向逐级回传；全部块写完后客户端调用 `close()`，通知 NameNode 提交完成。\n（2）**HDFS 文件读取完整步骤与容错**：\n   ① 客户端调用 `DistributedFileSystem.open()`，通过 RPC 向 NameNode 请求该文件各数据块的位置列表；\n   ② NameNode 返回每个 Block 对应副本的 DataNode 地址，并**按与客户端的网络拓扑距离由近及远排序**，返回 `FSDataInputStream`；\n   ③ 客户端调用 `read()` 直接连接距自己最近的健康 DataNode 流式读取第 1 块数据，读完后关闭该连接并顺次连接下一块最近的 DataNode 直至全部读完后 `close()`。\n   - **读容错**：客户端逐块核对校验和（Checksum），若发现某副本损坏或节点断连，立刻记录故障节点避免后续重复访问，自动切换至该块的下一个最近副本重读，并向 NameNode 汇报损坏块。\n（3）**3 副本放置方案与拓扑距离总和**：\n   - 客户端在 Rack1 的 DN1 上，按机架感知策略：**副本 1 放本地 DN1（Rack1）**，**副本 2 放跨机架 Rack2 的 DN3（或 DN4）**，**副本 3 放与副本 2 同机架 Rack2 的另一节点 DN4（或 DN3）**。\n   - 管线各段拓扑距离：Client(DN1)→DN1 $= 0$；DN1(Rack1)→DN3(Rack2) $= 4$；DN3(Rack2)→DN4(Rack2) $= 2$。总写入拓扑距离 $= 0 + 4 + 2 = 6$（仅跨 1 次机架，兼顾容灾与写带宽）。",
       "analysis": "【满分核心破题】写靠 Pipeline 顺向传包逆向 ACK，读靠按拓扑距离就近直连，全程数据流不经 NameNode！\n\n【关键得分踩点】\n1. 完整写出 HDFS 写入 5 步（含 64KB Packet、Pipeline、逆向 ACK）\n2. 完整写出 HDFS 读取步骤及 Checksum 损坏切换容错\n3. 正确给出 DN1→DN3→DN4 放置并算得总拓扑距离 0+4+2=6\n\n【考场避坑红线】写流程最容易写错的细节：不是客户端同时分别发 3 份给 3 个 DataNode，而是客户端只发给 DN1，由 DN1→DN2→DN3 管线接力转发！",
       "videoQuery": "HDFS 写数据流程 读数据流程 Pipeline 机架感知",
@@ -2388,7 +2388,7 @@
         "分步梳理读取流程：RPC 获取按距离排序的副本位置 → 就近直连 DN 读块 → Checksum 校验故障自动切换并通知 NN。",
         "根据 DN1 位于 Rack1 确定放置组合（DN1, DN3, DN4），按 0 + 4 + 2 = 6 算出管线总拓扑距离。"
       ],
-      "stemImages": [
+      "answerImages": [
         {
           "src": "/quiz-images/bd/bd-hdfs-rack-pipeline.png",
           "caption": "HDFS 文件写入管线（Pipeline）与三副本机架感知放置策略示意图"
@@ -3180,7 +3180,7 @@
       "type": "综合大题",
       "sourceTag": "老师作业原题",
       "schoolBadge": "专题四 · Shuffle 全链路大题",
-      "stem": "Shuffle 是 MapReduce 性能调优与原理考查的重中之重。结合下方 MapReduce Shuffle 流程图，完成以下两部分作答：\n（1）分 **Map 端** 与 **Reduce 端** 完整梳理 Shuffle 阶段的 6 个核心步骤（务必注明环形缓冲区大小、溢写阈值、排序方式、落盘位置与网络拉取协议）；\n（2）假设有 3 个 Map 分片分别输出以下原始键值对：\n   - Map 1：`<Hello,1>, <World,1>, <Bye,1>, <World,1>`\n   - Map 2：`<Hello,1>, <Hadoop,1>, <Bye,1>, <Hadoop,1>`\n   - Map 3：`<Bye,1>, <Hadoop,1>, <Hello,1>, <Hadoop,1>`\n   请分别写出**不启用 Combiner** 与**启用 Combiner** 时，从各 Map 经网络发往 Reduce 的键值对总条数及内容，并写出最终按 Key 字典序排列的 Reduce 输出结果。",
+      "stem": "Shuffle 是 MapReduce 性能调优与原理考查的重中之重。请完成以下两部分作答：\n（1）分 **Map 端** 与 **Reduce 端** 完整梳理 Shuffle 阶段的 6 个核心步骤（务必注明环形缓冲区大小、溢写阈值、排序方式、落盘位置与网络拉取协议）；\n（2）假设有 3 个 Map 分片分别输出以下原始键值对：\n   - Map 1：`<Hello,1>, <World,1>, <Bye,1>, <World,1>`\n   - Map 2：`<Hello,1>, <Hadoop,1>, <Bye,1>, <Hadoop,1>`\n   - Map 3：`<Bye,1>, <Hadoop,1>, <Hello,1>, <Hadoop,1>`\n   请分别写出**不启用 Combiner** 与**启用 Combiner** 时，从各 Map 经网络发往 Reduce 的键值对总条数及内容，并写出最终按 Key 字典序排列的 Reduce 输出结果。",
       "correctAnswer": "（1）**Shuffle 全链路 6 大核心步骤**：\n   - **【Map 端】**\n     ① **环形内存缓冲与溢写**：Map 输出 `<k2, v2>` 写入默认 $100\\text{MB}$ 环形内存缓冲区；当使用率达 **$80\\%$** 时，后台线程锁定并溢写（Spill）到**本地磁盘**。\n     ② **分区与快速排序**：溢写前先调用默认 `HashPartitioner` 计算目标 Reduce 分区号，并在每个分区内按 Key 进行快速排序（QuickSort）。\n     ③ **可选 Combiner 预聚合**：排序后若配置了 Combiner，在本地对相同 Key 做局部聚合，压缩溢写体积。\n     ④ **多路归并（Merge）**：Map 结束前将所有溢写小文件归并成一个按分区与 Key 有序的大文件（若溢写文件数 $\\ge 3$，可再次触发 Combiner）。\n   - **【Reduce 端】**\n     ⑤ **并发拉取（Copy）**：当达标比例（默认 $5\\%$）Map 完成后，Reduce 经 **HTTP 协议**从各 Map 节点并行拉取属于自己分区的数据段。\n     ⑥ **归并排序与分组（Merge & Group）**：将多台 Map 拉来的数据段先入内存缓存、满阈值溢盘并做多路归并保持全局按 Key 有序，最后按同 Key 分组生成 `<k2, List(v2)>` 迭代器送入 `reduce()` 输出到 HDFS。\n（2）**有无 Combiner 推演对比**：\n   - **不启用 Combiner**：3 个 Map 原样发送全部 $4 + 4 + 4 = 12$ 条键值对：\n     - Map 1 发 4 条：`<Bye,1>, <Hello,1>, <World,1>, <World,1>`；\n     - Map 2 发 4 条：`<Bye,1>, <Hadoop,1>, <Hadoop,1>, <Hello,1>`；\n     - Map 3 发 4 条：`<Bye,1>, <Hadoop,1>, <Hadoop,1>, <Hello,1>`。\n   - **启用 Combiner**：各 Map 先在本地合并重复词，网络传输条数从 $12$ 条降至 **$9$ 条**（传输量减少 $25\\%$）：\n     - Map 1 发 3 条：`<Bye,1>, <Hello,1>, <World,2>`；\n     - Map 2 发 3 条：`<Bye,1>, <Hadoop,2>, <Hello,1>`；\n     - Map 3 发 3 条：`<Bye,1>, <Hadoop,2>, <Hello,1>`。\n   - **最终 Reduce 输出（按 Key 字典序，两种方案完全一致）**：\n     `<Bye, 3>`, `<Hadoop, 4>`, `<Hello, 3>`, `<World, 2>`。",
       "analysis": "【满分核心破题】背熟「100MB/80%溢写/分区快排/Combiner/本地归并 → HTTP拉取/多路归并/分组」六步链路！\n\n【关键得分踩点】\n1. 分 Map 端与 Reduce 端写齐 6 步及 100MB/80%/本地磁盘/HTTP 等关键参数\n2. 准确推演无 Combiner(12条) vs 有 Combiner(9条) 的中间传输内容\n3. 按字典序正确输出 <Bye,3>, <Hadoop,4>, <Hello,3>, <World,2>\n\n【考场避坑红线】最终结果必须按 Key 的**字典序**排序（`Bye < Hadoop < Hello < World`），因为 Shuffle 默认按键排序！",
       "videoQuery": "MapReduce Shuffle 详细流程 环形缓冲区 Combiner 推演",
@@ -3212,7 +3212,7 @@
         "梳理 Reduce 端 Shuffle 2 步：HTTP 并发拉取分区段 → 内存/磁盘多路归并排序并分组为 `<k2, List(v2)>`。",
         "分别统计 3 个 Map 在无 Combiner（12 条）与有 Combiner（9 条）下的发送数据，并汇总字典序结果 `<Bye,3>, <Hadoop,4>, <Hello,3>, <World,2>`。"
       ],
-      "stemImages": [
+      "answerImages": [
         {
           "src": "/quiz-images/bd/bd-mr-shuffle-flow.png",
           "caption": "MapReduce 核心 Shuffle 阶段全链路流程图（Map 端溢写归并 → Reduce 端拉取归并）"
@@ -3686,9 +3686,9 @@
       "schoolBadge": "最高频考点",
       "stem": "在迭代式机器学习（如 K-Means、ALS）和交互式查询场景中，Apache Spark 通常比传统 Hadoop MapReduce 快 $10\\sim 100$ 倍，其核心架构原因包括（ ）。",
       "options": [
-        "A. **内存优先计算**：中间结果优先缓存在分布式内存中，免除了 MapReduce 每个阶段结束必写 HDFS 磁盘的昂贵 I/O 开销",
-        "B. **DAG 全局优化与流水线执行**：将多步连续窄依赖算子合并至同一 Stage 在内存流水线化执行，不必拆分成多个独立 MapReduce 作业反复落盘",
-        "C. **轻量线程复用模型**：Task 作为线程运行在常驻 Executor JVM 进程池中，避免 MapReduce 为每个任务频繁启停独立 JVM 进程的开销",
+        "A. 内存优先计算：中间结果优先缓存在分布式内存中，免除了 MapReduce 每个阶段结束必写 HDFS 磁盘的昂贵 I/O 开销",
+        "B. DAG 全局优化与流水线执行：将多步连续窄依赖算子合并至同一 Stage 在内存流水线化执行，不必拆分成多个独立 MapReduce 作业反复落盘",
+        "C. 轻量线程复用模型：Task 作为线程运行在常驻 Executor JVM 进程池中，避免 MapReduce 为每个任务频繁启停独立 JVM 进程的开销",
         "D. Spark 完全抛弃了分布式集群，仅靠单台超大内存服务器运行"
       ],
       "correctAnswer": "ABC",
@@ -3741,9 +3741,9 @@
       "schoolBadge": "课堂测验多选",
       "stem": "关于 Apache Flink 的流式窗口、状态管理与容错机制，下列叙述正确的有（ ）。",
       "options": [
-        "A. **滚动窗口（Tumbling Window）**大小固定且相邻窗口首尾相接互不重叠；**滑动窗口（Sliding Window）**按步长滑动，当步长小于窗口长度时相邻窗口存在重叠",
-        "B. **Checkpoint** 由 Flink 框架按固定周期自动触发，用于任务意外宕机后的轻量级状态故障恢复",
-        "C. **Savepoint** 通常由运维/开发人员手动触发，采用标准二进制格式长期保存，用于代码升级、集群迁移或扩缩容",
+        "A. 滚动窗口（Tumbling Window）大小固定且相邻窗口首尾相接互不重叠；滑动窗口（Sliding Window）按步长滑动，当步长小于窗口长度时相邻窗口存在重叠",
+        "B. Checkpoint 由 Flink 框架按固定周期自动触发，用于任务意外宕机后的轻量级状态故障恢复",
+        "C. Savepoint 通常由运维/开发人员手动触发，采用标准二进制格式长期保存，用于代码升级、集群迁移或扩缩容",
         "D. 使用 Keyed State 保存历史状态时无需关注状态清理，内存会自动无限免费扩容永不 OOM"
       ],
       "correctAnswer": "ABC",
@@ -4034,7 +4034,7 @@
       "type": "综合大题",
       "sourceTag": "老师作业原题",
       "schoolBadge": "专题五 · Spark DAG 切分大题",
-      "stem": "阅读以下 Spark RDD 数据处理代码片段（假设初始文件切分为 $3$ 个分区）：\n```python\nrddA = sc.textFile(\"hdfs:///logs/access.log\", 3)\nrddB = rddA.flatMap(lambda line: line.split(\" \"))\nrddC = rddB.map(lambda w: (w, 1)).filter(lambda kv: kv[0] != \"\")\nrddD = rddC.reduceByKey(lambda a, b: a + b, numPartitions=3)\nrddE = rddD.mapValues(lambda cnt: cnt * 2)\nresult = rddE.collect()\n```\n结合下方 Spark DAG 与 Stage 切分示意图，回答以下问题：\n（1）指出上述代码中哪些是 **Transformation** 算子，哪个是 **Action** 算子？代码执行到 `rddE = ...` 这一行时，集群是否已经开始读取 HDFS 文件？为什么？\n（2）逐一判定 `rddA→rddB`、`rddB→rddC`、`rddC→rddD`、`rddD→rddE` 各自的依赖类型（窄依赖还是宽依赖）；\n（3）画出/写出 DAGScheduler 反向回溯切分出的 **Stage 总数**、每个 Stage 包含的 RDD 流水线以及各 Stage 派生的 **Task 数量**；\n（4）若运行中 `rddE` 的第 1 号分区所在节点突然宕机，而 `rddD` 的 Shuffle 落地文件仍健在，Spark 只需重算哪些分区即可恢复？这体现了 RDD 什么特性？",
+      "stem": "阅读以下 Spark RDD 数据处理代码片段（假设初始文件切分为 $3$ 个分区）：\n```python\nrddA = sc.textFile(\"hdfs:///logs/access.log\", 3)\nrddB = rddA.flatMap(lambda line: line.split(\" \"))\nrddC = rddB.map(lambda w: (w, 1)).filter(lambda kv: kv[0] != \"\")\nrddD = rddC.reduceByKey(lambda a, b: a + b, numPartitions=3)\nrddE = rddD.mapValues(lambda cnt: cnt * 2)\nresult = rddE.collect()\n```\n请基于 Spark RDD 血缘图（DAG）与 Stage 切分原理，回答以下问题：\n（1）指出上述代码中哪些是 **Transformation** 算子，哪个是 **Action** 算子？代码执行到 `rddE = ...` 这一行时，集群是否已经开始读取 HDFS 文件？为什么？\n（2）逐一判定 `rddA→rddB`、`rddB→rddC`、`rddC→rddD`、`rddD→rddE` 各自的依赖类型（窄依赖还是宽依赖）；\n（3）画出/写出 DAGScheduler 反向回溯切分出的 **Stage 总数**、每个 Stage 包含的 RDD 流水线以及各 Stage 派生的 **Task 数量**；\n（4）若运行中 `rddE` 的第 1 号分区所在节点突然宕机，而 `rddD` 的 Shuffle 落地文件仍健在，Spark 只需重算哪些分区即可恢复？这体现了 RDD 什么特性？",
       "correctAnswer": "（1）**算子分类与惰性求值**：\n   - **Transformation 算子**：`textFile`、`flatMap`、`map`、`filter`、`reduceByKey`、`mapValues`；\n   - **Action 算子**：仅最后一行的 `collect()`。\n   - 执行到 `rddE` 定义完毕时，集群**尚未读取 HDFS 文件也未执行任何计算**。因为所有 Transformation 均遵循**惰性求值（Lazy Evaluation）**，仅在 Driver 端记录 RDD 血缘关系构建逻辑 DAG，直到遇到 `collect()` 这个 Action 算子才触发 Job 提交执行。\n（2）**逐段依赖类型判定**：\n   - `rddA → rddB`（`flatMap`）：**窄依赖**（单分区逐行切词，1 对 1）；\n   - `rddB → rddC`（`map` + `filter`）：**窄依赖**（逐元素映射过滤，1 对 1）；\n   - `rddC → rddD`（`reduceByKey`）：**宽依赖（Shuffle Dependency）**（需按单词哈希重分区汇聚，父 1 分区流向子多个分区）；\n   - `rddD → rddE`（`mapValues`）：**窄依赖**（仅变换 Value 不改 Key 也不破坏分区，1 对 1）。\n（3）**DAG Stage 切分与 Task 数计算**：\n   - 全 DAG 共存在 **$1$ 个宽依赖**（`rddC → rddD`），由 `Stage 数 = 宽依赖数 + 1` 可知共切分为 **$2$ 个 Stage**：\n     - **Stage 0（ShuffleMapStage）**：包含 `rddA (textFile) → rddB (flatMap) → rddC (map + filter)` + Map 端预聚合写 Shuffle 文件。因 `rddC` 分区数为 $3$，故派生 **$3$ 个 ShuffleMapTask**；\n     - **Stage 1（ResultStage）**：包含 `rddD (reduceByKey 拉取聚合) → rddE (mapValues) → collect`。因 `rddD/rddE` 分区数为 $3$，故派生 **$3$ 个 ResultTask**。\n（4）**分区故障局部恢复分析**：\n   - 因为 `rddD → rddE` 是窄依赖且 `rddD` 的 Shuffle 输出已落盘，Spark 只需沿着血缘**仅重算 `rddD` 第 1 号分区对应的 `reduceByKey` 拉取与 `rddE` 第 1 号分区的 `mapValues`**，完全不需要重新运行 Stage 0 或重算第 0、2 号分区。这充分体现了 RDD 基于**血缘（Lineage）的细粒度分区级容错**与 Shuffle 落盘天然充当隐式检查点的优势。",
       "analysis": "【满分核心破题】找宽依赖定切分点：`reduceByKey` 一刀切开 2 个 Stage，每个 Stage 的 Task 数等于该 Stage 最后一个 RDD 的分区数！\n\n【关键得分踩点】\n1. 准确区分 6 个 Transformation 与 1 个 Action 并解释惰性求值\n2. 准确判定 3 处窄依赖与 1 处宽依赖（reduceByKey）\n3. 切分出 Stage 0(3 Task) 和 Stage 1(3 Task) 并分析单分区局部重算恢复\n\n【考场避坑红线】特别注意：`mapValues` 只改 Value 不改 Key 也不改变分区器，因此属于**窄依赖**，不会切分新 Stage！",
       "videoQuery": "Spark DAG Stage 划分例题 Task 数量计算 宽窄依赖",
@@ -4084,7 +4084,7 @@
         "逐个判定依赖：`flatMap`/`map`/`filter`/`mapValues` 均窄依赖，仅 `reduceByKey` 触发宽依赖。",
         "切分出 Stage 0（3 个 ShuffleMapTask）与 Stage 1（3 个 ResultTask），并说明坏分区沿血缘局部重算恢复过程。"
       ],
-      "stemImages": [
+      "answerImages": [
         {
           "src": "/quiz-images/bd/bd-spark-dag-stages.png",
           "caption": "Spark RDD 血缘图（DAG）、窄依赖 vs 宽依赖与 Stage 切分原理示意图"
@@ -4476,10 +4476,10 @@
       "schoolBadge": "课堂测验多选",
       "stem": "与传统基于行式存储的关系型数据库（如 MySQL）相比，面向列族存储的 HBase 具有以下哪些显著特性？（ ）",
       "options": [
-        "A. **稀疏列零空间浪费**：空值列根本不占用物理存储空间，非常适合每行动态增减数千列的半结构化松散数据",
-        "B. **高数据压缩率与按列读取高效**：同一列族数据特征相似、物理连续存放，分析特定列时无需扫描无关列且压缩比更高",
-        "C. **天然全自动水平扩展**：单表按 RowKey 字典序自动切分为多个 Region 并在过大时自动 Split 分裂迁移，可支撑十亿行、百万列 PB 级存储",
-        "D. **原生支持复杂多表 Join 事务与任意非主键列的 B+ 树二级索引**"
+        "A. 稀疏列零空间浪费：空值列根本不占用物理存储空间，非常适合每行动态增减数千列的半结构化松散数据",
+        "B. 高数据压缩率与按列读取高效：同一列族数据特征相似、物理连续存放，分析特定列时无需扫描无关列且压缩比更高",
+        "C. 天然全自动水平扩展：单表按 RowKey 字典序自动切分为多个 Region 并在过大时自动 Split 分裂迁移，可支撑十亿行、百万列 PB 级存储",
+        "D. 原生支持复杂多表 Join 事务与任意非主键列的 B+ 树二级索引"
       ],
       "correctAnswer": "ABC",
       "analysis": "正确答案：ABC。HBase 凭借列族物理分离、空列不存、自动 Region Split 轻松应对十亿行百万列海量稀疏数据。D 项错误：HBase 为了极致水平扩展，**刻意放弃了复杂多表 Join、跨行 ACID 事务以及原生多列二级索引**，默认仅支持基于 RowKey 的主键字典序索引（若需复杂条件检索常配合 Elasticsearch 或 Phoenix）。",
@@ -4531,10 +4531,10 @@
       "schoolBadge": "HBase 调优高频",
       "stem": "在 HBase 建表设计 RowKey 时，如果直接使用单调递增的时间戳（如 `20261229100001`）或自增用户 ID 作为 RowKey 前缀，会导致所有最新写入请求集中打向末尾唯一一个 RegionServer 形成严重「写热点」。以下哪些 RowKey 设计技巧可以有效打散写入热点？（ ）",
       "options": [
-        "A. **加盐（Salting）**：在原 RowKey 前拼接随机或取模散列前缀（如 `01_`、`02_`、`03_`）将写入均匀分散到多个预分区 Region",
-        "B. **哈希（Hashing）**：对关键字段取 MD5/MurmurHash 的前几位作为前缀（如 `md5(userId).substr(0,4) + \"_\" + timestamp`），既打散热点又支持定点精确 Get",
-        "C. **反转（Reversing）**：对固定长度且尾数变化快的前缀字段做字符串反转（如将手机号 `13800138952` 反转为 `25983100831`）",
-        "D. **加长前缀**：将每个 RowKey 扩展到 $500\\text{KB}$ 以上以减少每块行数"
+        "A. 加盐（Salting）：在原 RowKey 前拼接随机或取模散列前缀（如 `01_`、`02_`、`03_`）将写入均匀分散到多个预分区 Region",
+        "B. 哈希（Hashing）：对关键字段取 MD5/MurmurHash 的前几位作为前缀（如 `md5(userId).substr(0,4) + \"_\" + timestamp`），既打散热点又支持定点精确 Get",
+        "C. 反转（Reversing）：对固定长度且尾数变化快的前缀字段做字符串反转（如将手机号 `13800138952` 反转为 `25983100831`）",
+        "D. 加长前缀：将每个 RowKey 扩展到 $500\\text{KB}$ 以上以减少每块行数"
       ],
       "correctAnswer": "ABC",
       "analysis": "正确答案：ABC。HBase RowKey 防热点「三板斧」：**加盐（Salting）、哈希（Hashing）、反转（Reversing）**，再配合建表预分区（Pre-splitting）彻底消除单 RegionServer 热点。D 项错误：HBase 的每一个单元格 KeyValue 都会完整冗余存储一份 RowKey！因此 RowKey 必须遵循**长度原则（越短越好，建议 $10\\sim 100\\text{B}$）**，过长会造成海量内存与 HFile 磁盘空间浪费！",
@@ -4880,7 +4880,7 @@
       "type": "综合大题",
       "sourceTag": "老师作业原题",
       "schoolBadge": "专题六 · HBase LSM 读写大题",
-      "stem": "结合下方 HBase RegionServer 内部存储与 LSM-Tree 架构图，系统回答以下核心架构问题：\n（1）详细描述一条 `Put` 写入请求从客户端出发，直至数据最终持久化到 HDFS 底层文件的完整 **LSM-Tree 写路径**（涵盖 ZooKeeper、HLog/WAL、MemStore、Flush、StoreFile/HFile）；\n（2）当不断执行 Flush 后，某个 Store 下累积了越来越多的小 HFile 时会产生什么性能问题？HBase 通过哪两种 **Compaction（合并）** 机制解决该问题，二者的核心差异是什么？\n（3）随着单表数据持续写入，某个 Region 合并后的 StoreFile 体积不断增大直至超过分裂阈值时，HBase 如何通过 **Region Split（分裂）** 实现全自动水平扩容？请结合 `StoreFile` 大小变化简述过程。",
+      "stem": "围绕 HBase RegionServer 内部存储与 LSM-Tree 读写机制，系统回答以下核心架构问题：\n（1）详细描述一条 `Put` 写入请求从客户端出发，直至数据最终持久化到 HDFS 底层文件的完整 **LSM-Tree 写路径**（涵盖 ZooKeeper、HLog/WAL、MemStore、Flush、StoreFile/HFile）；\n（2）当不断执行 Flush 后，某个 Store 下累积了越来越多的小 HFile 时会产生什么性能问题？HBase 通过哪两种 **Compaction（合并）** 机制解决该问题，二者的核心差异是什么？\n（3）随着单表数据持续写入，某个 Region 合并后的 StoreFile 体积不断增大直至超过分裂阈值时，HBase 如何通过 **Region Split（分裂）** 实现全自动水平扩容？请结合 `StoreFile` 大小变化简述过程。",
       "correctAnswer": "（1）**HBase LSM-Tree 完整写路径**：\n   ① **寻址路由**：Client 先查本地缓存（若未命中则问 ZooKeeper 获取 `hbase:meta` 位置并查表），定位目标 RowKey 所属的 Region 及托管该 Region 的 RegionServer；\n   ② **预写日志（HLog/WAL）**：RegionServer 收到 `Put` 请求后，首先将变更记录**顺序追加写入**所属 RegionServer 共用的 **HLog（WAL）** 并同步落盘至 HDFS，防止内存掉电丢数；\n   ③ **写内存缓存（MemStore）**：随后将数据写入该 Region 对应列族 Store 的内存结构 **MemStore** 中（按 RowKey 字典序在内存排序维持有序性），至此即向客户端返回写入成功（高吞吐核心原因：无随机磁盘写）；\n   ④ **异步刷盘（Flush）**：当单个 MemStore 占用达到刷盘阈值（如 $128\\text{MB}$）或全节点 MemStore 总占比触发上限时，后台线程将其异步刷写（Flush）到 HDFS 上，生成一个**不可变、全局按 RowKey 有序的只读 StoreFile（底层格式为 HFile）**，随后清空该 MemStore 并在 HLog 中记录检查点标记。\n（2）**小 HFile 堆积危害与 Minor / Major Compaction 对比**：\n   - **危害**：HBase 读数据需合并扫描 MemStore、BlockCache 以及 Store 下的多个 HFile。若小 HFile 数量无限增多，一次随机 `Get` 或 `Scan` 需打开大量文件句柄并多路归并，**读延迟（读放大）急剧恶化**。\n   - **Minor Compaction（小合并）**：仅挑选相邻的若干个较小的 HFile 归并成一个较大的 HFile；**耗时短、I/O 压力小**，但**不会清理**已标记删除（Tombstone）或过期/超版本数据。\n   - **Major Compaction（大合并）**：将该 Store 下的**全部 HFile** 一次性合并为一个单一的超大 HFile，并在重写过程中**彻底物理清除 Tombstone 删除标记、过期 TTL 数据及超出最大保留版本数的旧数据**；大幅提升读性能并释放磁盘，但磁盘与网络 I/O 开销巨大，生产环境通常关闭自动触发、改在业务低峰期（如凌晨）手工调度执行。\n（3）**Region Split（分裂）实现全自动水平扩容**：\n   - 当某 Region 内 Store 经 Compaction 合并后的单个 StoreFile 体积超过分裂阈值（例如图中 $4$ 个 $64\\text{MB}$ 合并成 $256\\text{MB}$，生产常设为 $1\\sim 10\\text{GB}$）时，RegionServer 自动触发 **Region Split**；\n   - 系统按该 Region 内部 RowKey 的中位切分点将原父 Region 一分为二，拆成两个区间连续且互不重叠的子 Region（如 $128\\text{MB}$ 的 `5A` 与 `5B`），父 Region 下线，两子 Region 在 `hbase:meta` 注册并上线；\n   - 随后 **HMaster** 的负载均衡器感知集群负载不均，自动将其中一个子 Region 迁移调度到另一台较空闲的 RegionServer 上提供服务——整个扩容过程全自动无需停机，实现线性水平扩展！",
       "analysis": "【满分核心破题】背牢 LSM-Tree 三大动作：「Flush（内存→小HFile）」、「Compaction（小HFile合并，Major清墓碑）」、「Split（大Region一分为二水平扩容）」！\n\n【关键得分踩点】\n1. 写清 ZK 寻址 → WAL → MemStore → Flush → HFile 完整 LSM 写路径\n2. 准确区分 Minor Compaction 与 Major Compaction 的范围、清理能力与调度策略\n3. 阐明 Region Split 一分为二与 HMaster 迁移实现水平扩容的完整闭环\n\n【考场避坑红线】Major Compaction 因重写全 Store 数据会导致剧烈 I/O 抖动影响线上延迟，答出「生产常禁自动 Major Compaction、改为凌晨业务低峰期手动触发」是极佳的工程加分点！",
       "videoQuery": "HBase LSM-Tree Flush Minor Major Compaction Region Split",
@@ -4912,7 +4912,7 @@
         "分析小 HFile 堆积带来的读放大问题，对比 Minor Compaction（局部合并快）与 Major Compaction（全合并清墓碑、低峰执行）。",
         "阐述 StoreFile 超阈值触发 Region Split 一分为二，由 HMaster 负载均衡迁移子 Region 完成无缝水平扩容。"
       ],
-      "stemImages": [
+      "answerImages": [
         {
           "src": "/quiz-images/bd/bd-hbase-lsm-write.png",
           "caption": "HBase 分布式架构与 RegionServer LSM-Tree 读写路径架构图"
@@ -4930,7 +4930,7 @@
       "stem": "关于向量数据库（Vector Database）与传统关系型数据库、全文搜索引擎的核心区别，下列描述最准确的是（ ）。",
       "options": [
         "A. 向量数据库使用 B+ 树执行 `WHERE id = 123` 精确等值匹配",
-        "B. 向量数据库专门存储高维嵌入向量（Embedding），通过 ANN 近似最近邻索引实现毫秒级**语义相似度检索**",
+        "B. 向量数据库专门存储高维嵌入向量（Embedding），通过 ANN 近似最近邻索引实现毫秒级语义相似度检索",
         "C. 向量数据库每次查询都强制扫描全部十亿条向量以保证 $100\\%$ 精确结果",
         "D. 向量数据库仅支持关键词倒排索引 BM25，无法理解同义词意图"
       ],
@@ -5204,10 +5204,10 @@
       "schoolBadge": "向量库工程选型",
       "stem": "在向量数据库的架构设计与工程选型中，下列说法正确的有（ ）。",
       "options": [
-        "A. **Milvus** 采用存算分离的云原生分布式架构（接入层 Proxy + 协调层 Coordinator + 执行层 Query/Data/IndexNode + 存储层 etcd/MinIO/Pulsar），适合十亿级生产环境",
-        "B. **Faiss**（Meta 开源）本质上是高性能底层向量检索算法库（支持 GPU 加速），而非开箱即用的完整分布式数据库系统",
+        "A. Milvus 采用存算分离的云原生分布式架构（接入层 Proxy + 协调层 Coordinator + 执行层 Query/Data/IndexNode + 存储层 etcd/MinIO/Pulsar），适合十亿级生产环境",
+        "B. Faiss（Meta 开源）本质上是高性能底层向量检索算法库（支持 GPU 加速），而非开箱即用的完整分布式数据库系统",
         "C. 标量+向量混合查询中，「后置过滤（Post-filtering）」先做向量 Top-$K$ 检索再按标量条件过滤，速度快但可能因过滤掉过多项导致最终返回不足 $K$ 条",
-        "D. **Pinecone** 是开源可完全私有化部署到本地内网的轻量级嵌入式向量数据库"
+        "D. Pinecone 是开源可完全私有化部署到本地内网的轻量级嵌入式向量数据库"
       ],
       "correctAnswer": "ABC",
       "analysis": "正确答案：ABC。Milvus 是开源云原生分布式向量库代表；Faiss 是底层检索库（常被 Milvus 等封装为引擎）；后置过滤先向量后标量存在结果不足 Top-$K$ 缺陷（生产最佳为 Filterable HNSW / Bitset 单阶段过滤）。D 项错误：**Pinecone 是闭源的全托管云服务**，无法私有化本地部署；开源轻量化本地原型首选是 **Chroma** 或 **Milvus Lite**。",
@@ -5259,8 +5259,8 @@
       "schoolBadge": "标注质控",
       "stem": "在构建高质量 AI 监督微调（SFT）与分类标注数据集时，以下关于标注质量控制与降本增效方法的叙述正确的有（ ）。",
       "options": [
-        "A. **Cohen's Kappa 系数（$\\kappa$）** 用于衡量两位标注员之间剔除随机巧合后的一致性程度，$\\kappa \\in [0.6, 0.8]$ 一般表示高度一致",
-        "B. **主动学习（Active Learning）** 优先挑选模型预测最不确定（如二分类预测概率最接近 $0.5$）或最具代表性的样本交由人工标注，通常可节省 $50\\%\\sim 80\\%$ 标注成本",
+        "A. Cohen's Kappa 系数（$\\kappa$） 用于衡量两位标注员之间剔除随机巧合后的一致性程度，$\\kappa \\in [0.6, 0.8]$ 一般表示高度一致",
+        "B. 主动学习（Active Learning） 优先挑选模型预测最不确定（如二分类预测概率最接近 $0.5$）或最具代表性的样本交由人工标注，通常可节省 $50\\%\\sim 80\\%$ 标注成本",
         "C. 在标注流水线中混入已知标准答案的「黄金样本（Golden Samples）」，可用于客观评估并监控各标注员的实时准确率",
         "D. 多人标注产生严重分歧时应随机丢弃所有困难样本，且无需编写标注边界规范指南"
       ],

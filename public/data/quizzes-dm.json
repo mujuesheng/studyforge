@@ -1444,7 +1444,7 @@
       "type": "填空",
       "sourceTag": "经典教材母题",
       "schoolBadge": "谓词逻辑 · 唯一性表达",
-      "stem": "在谓词逻辑中，命题“恰好存在一个 $x$ 满足性质 $P(x)$”用一阶谓词公式可表示为 $(\\exists x)\\big(P(x) \\land (\\forall y)(P(y) \\to \\text{____})\\big)$。",
+      "stem": "在谓词逻辑中，命题“恰好存在一个 $x$ 满足性质 $P(x)$”用一阶谓词公式可表示为 $(\\exists x)\\big(P(x) \\land (\\forall y)(P(y) \\to \\underline{\\quad})\\big)$。",
       "correctAnswer": "$y = x$（或 $x = y$）",
       "analysis": "唯一存在 $\\exists! x\\, P(x)$ 包含两层含义：存在性（存在 $x$ 使 $P(x)$ 成立）和唯一性（任何满足 $P(y)$ 的个体 $y$ 都必须等于这个 $x$，即 $P(y) \\to (y = x)$）。",
       "examMode": {
@@ -4398,11 +4398,11 @@
       "stem": "设 $G$ 是 $n$（$n \\ge 3$）阶无向简单图，下列条件中能**充分保证** $G$ 一定是哈密顿图（存在哈密顿回路）的是（ ）。",
       "options": [
         "A. $G$ 中每个顶点的度数均为偶数",
-        "B. 对 $G$ 中任意两个**不相邻**的顶点 $u, v$，均有 $d(u) + d(v) \\ge n$",
+        "B. 对 $G$ 中任意两个不相邻的顶点 $u, v$，均有 $d(u) + d(v) \\ge n$",
         "C. 对 $G$ 中任意非空真子集 $S \\subset V$，均有 $p(G - S) \\le |S|$",
         "D. $G$ 是连通的且不含割点"
       ],
-      "correctAnswer": "B. 对 $G$ 中任意两个**不相邻**的顶点 $u, v$，均有 $d(u) + d(v) \\ge n$",
+      "correctAnswer": "B. 对 $G$ 中任意两个不相邻的顶点 $u, v$，均有 $d(u) + d(v) \\ge n$",
       "analysis": "正确答案：B。B 是著名的 **Ore 充分条件**（推论为 Dirac 定理：$\\forall v,\\ d(v) \\ge n/2$）。注意大坑：**C 是哈密顿图的必要条件而非充分条件**（例如著名的 10 阶彼得森图满足 $p(G-S) \\le |S|$ 且无割点，但它不是哈密顿图！）；A 是欧拉图条件（如蝴蝶图全偶度但含割点，非哈密顿图）。",
       "examMode": {
         "kind": "objective",
