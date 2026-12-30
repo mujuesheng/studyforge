@@ -1,0 +1,174 @@
+{
+  "courseId": "cyber",
+  "itemCount": 12,
+  "items": [
+    {
+      "chapter": "第1章 信息安全基础与物理安全",
+      "tag": "安全基础 01",
+      "title": "CIA 三元组、P2DR/WPDRRC 动态安全模型、定量风险 SLE/ALE 与 TEMPEST 物理防线",
+      "keywords": [
+        "CIA三元组",
+        "P2DR模型",
+        "SLE与ALE",
+        "TEMPEST防电磁泄漏"
+      ],
+      "bilibiliQuery": "网络空间安全概论 CIA三元组 P2DR模型 物理安全 TEMPEST",
+      "douyinQuery": "信息安全概论 CIA模型 风险评估",
+      "tip": "牢记四大威胁对应关系：中断→可用性、截获→保密性、篡改→完整性、伪造→可认证性！"
+    },
+    {
+      "chapter": "第2章 数据安全：古典密码与对称加密",
+      "tag": "古典密码 02",
+      "title": "凯撒/仿射/维吉尼亚/Playfair/Hill 矩阵加密手算与一次一密完善保密性",
+      "keywords": [
+        "仿射密码",
+        "维吉尼亚",
+        "Playfair",
+        "Hill矩阵密码"
+      ],
+      "bilibiliQuery": "密码学 古典密码 仿射 维吉尼亚 Playfair Hill 矩阵 例题",
+      "douyinQuery": "密码学 古典密码 仿射 维吉尼亚 计算",
+      "tip": "仿射与 Hill 解密必须先求模 26 乘法逆元，绝不能直接做普通实数除法！"
+    },
+    {
+      "chapter": "第2章 数据安全：古典密码与对称加密",
+      "tag": "分组加密 03",
+      "title": "Feistel 网络、DES 轮函数与 S 盒查表、AES GF(2^8) 列混合与五大工作模式对比",
+      "keywords": [
+        "Feistel结构",
+        "DES S盒",
+        "AES列混合",
+        "CBC与CTR模式"
+      ],
+      "bilibiliQuery": "现代密码学 Feistel DES S盒 AES GF2^8 xtime ECB CBC CTR",
+      "douyinQuery": "密码学 DES S盒 AES 列混合 工作模式",
+      "tip": "DES S 盒「首尾 2 位定行、中间 4 位定列」；AES 乘 0x02 左移遇溢出异或 0x1B！"
+    },
+    {
+      "chapter": "第3章 数据安全：公钥密码、消息鉴别与数字签名",
+      "tag": "公钥密码 04",
+      "title": "欧拉定理与扩展欧几里得求逆、RSA 加解密/签名手演、DH 密钥交换与 MITM",
+      "keywords": [
+        "RSA算法",
+        "扩展欧几里得",
+        "Diffie-Hellman",
+        "中间人攻击"
+      ],
+      "bilibiliQuery": "密码学 RSA计算 扩展欧几里得 Diffie-Hellman 中间人攻击",
+      "douyinQuery": "密码学 RSA 计算题 DH密钥交换",
+      "tip": "RSA 加密用「收方公钥」、签名用「发方私钥」；高次模幂务必拆分平方求模防算错！"
+    },
+    {
+      "chapter": "第3章 数据安全：公钥密码、消息鉴别与数字签名",
+      "tag": "哈希签名 05",
+      "title": "ElGamal 与椭圆曲线 ECC、MD5/SHA-256 填充与生日攻击、MAC/HMAC 与 DSA 签名",
+      "keywords": [
+        "哈希函数",
+        "生日攻击",
+        "HMAC",
+        "数字签名DSA"
+      ],
+      "bilibiliQuery": "密码学 哈希函数 生日攻击 MD5填充 HMAC 数字签名 ElGamal ECC",
+      "douyinQuery": "信息安全 哈希函数 生日攻击 MAC 数字签名",
+      "tip": "MD5 即使原长已模 512 余 448 也必须再补满 512 位；强碰撞生日界为 2^(n/2)！"
+    },
+    {
+      "chapter": "第4章 数据安全：密钥管理与信息隐藏",
+      "tag": "密钥与PKI 06",
+      "title": "KDC 与 Kerberos 票据认证、PKI X.509 证书链/CRL/OCSP 与 Shamir 门限秘密共享",
+      "keywords": [
+        "Kerberos协议",
+        "PKI数字证书",
+        "CRL与OCSP",
+        "Shamir门限"
+      ],
+      "bilibiliQuery": "网络安全 Kerberos 认证流程 PKI CA X.509证书链 Shamir秘密共享",
+      "douyinQuery": "网络安全 PKI 数字证书 Kerberos 原理",
+      "tip": "PKI 证书不是为了加密公钥，而是用 CA 私钥签名绑定「公钥与实体身份」的真实性！"
+    },
+    {
+      "chapter": "第4章 数据安全：密钥管理与信息隐藏",
+      "tag": "信息隐藏 07",
+      "title": "信息隐藏 vs 加密、隐写术 vs 数字水印、空域 LSB 替换/卡方分析与频域 DCT 水印",
+      "keywords": [
+        "数字水印",
+        "LSB隐写",
+        "卡方分析",
+        "DCT中频水印"
+      ],
+      "bilibiliQuery": "信息隐藏 数字水印 LSB替换隐写 卡方检测 DCT频域水印",
+      "douyinQuery": "信息隐藏 LSB隐写 数字水印 原理",
+      "tip": "DCT 水印必嵌中频系数：低频改了肉眼一眼看穿（损透明性），高频易被 JPEG 压缩抹除！"
+    },
+    {
+      "chapter": "第5章 网络安全：网络攻击、防火墙、入侵检测与安全协议",
+      "tag": "网络攻防 08",
+      "title": "SYN Flood 与 DDoS 防御、ARP 欺骗防护、SQL 注入/XSS/CSRF 原理与纵深防御",
+      "keywords": [
+        "SYN Flood",
+        "SQL注入防御",
+        "XSS与CSRF",
+        "ARP防护"
+      ],
+      "bilibiliQuery": "网络安全 SYN Flood防御 SQL注入预编译 XSS CSRF 原理与防护",
+      "douyinQuery": "网络安全 SQL注入 XSS CSRF 区别 防御",
+      "tip": "防 SQL 注入铁律是参数化预编译查询；防 XSS 靠输出编码与 CSP；防 CSRF 靠防伪 Token 与 SameSite！"
+    },
+    {
+      "chapter": "第5章 网络安全：网络攻击、防火墙、入侵检测与安全协议",
+      "tag": "防火墙IDS 09",
+      "title": "包过滤/状态检测/应用代理、DMZ 屏蔽子网拓扑与 IDS 误用/异常检测及基率谬误",
+      "keywords": [
+        "防火墙DMZ",
+        "包过滤ACL",
+        "入侵检测IDS",
+        "误用与异常检测"
+      ],
+      "bilibiliQuery": "网络安全 防火墙 屏蔽子网 DMZ 包过滤 入侵检测 误用检测 异常检测",
+      "douyinQuery": "网络安全 防火墙 DMZ IDS 误用 异常检测",
+      "tip": "防火墙 ACL 首次命中即停，具体规则必须放宽泛规则前面；误用检测误报低漏报高，异常检测反之！"
+    },
+    {
+      "chapter": "第5章 网络安全：网络攻击、防火墙、入侵检测与安全协议",
+      "tag": "安全协议 10",
+      "title": "IPSec AH/ESP 传输与隧道模式封装、SSL/TLS 四阶段握手与 PGP 混合安全邮件",
+      "keywords": [
+        "IPSec AH ESP",
+        "传输与隧道模式",
+        "SSL/TLS握手",
+        "PGP流程"
+      ],
+      "bilibiliQuery": "网络安全 IPSec AH ESP 传输模式 隧道模式 SSL TLS 握手协议 PGP",
+      "douyinQuery": "网络安全 IPSec TLS握手 流程 精讲",
+      "tip": "AH 只认证不加密且不兼容 NAT；ESP 隧道模式封装新 IP 头隐藏内网地址，是企业 VPN 首选！"
+    },
+    {
+      "chapter": "第6章 系统安全：身份认证、访问控制与恶意代码",
+      "tag": "系统安全 11",
+      "title": "加盐哈希与 S/Key、DAC/MAC/RBAC、BLP vs Biba 安全格判定与恶意代码/溢出防御",
+      "keywords": [
+        "BLP模型",
+        "Biba模型",
+        "RBAC职责分离",
+        "恶意代码与溢出防护"
+      ],
+      "bilibiliQuery": "系统安全 BLP模型 Biba模型 RBAC 访问控制 恶意代码 缓冲区溢出防御",
+      "douyinQuery": "信息安全 BLP Biba 不上读不下写 口诀",
+      "tip": "秒杀口诀：BLP 保密「不上读、不下写」；Biba 完整「不下读、不上写」，二者严格对偶！"
+    },
+    {
+      "chapter": "第7章 内容安全、区块链与信息安全管理",
+      "tag": "区块链管理 12",
+      "title": "区块链 Merkle 树 SPV 验证、PoW/PoS/PBFT 共识、ISO 27001 PDCA 与等保 2.0 定级",
+      "keywords": [
+        "Merkle树SPV",
+        "PoW与PBFT",
+        "ISO27001 PDCA",
+        "等级保护2.0"
+      ],
+      "bilibiliQuery": "区块链原理 Merkle树 SPV PoW PBFT 51%攻击 ISO27001 等保2.0",
+      "douyinQuery": "区块链 Merkle树 共识机制 等保2.0 五级",
+      "tip": "PBFT 容错公式 n >= 3f + 1；等保 2.0 五步流程：定级→备案→建设整改→等级测评→监督检查！"
+    }
+  ]
+}

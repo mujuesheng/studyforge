@@ -3422,6 +3422,164 @@
       ]
     },
     {
+      "id": "cyber",
+      "name": "网络空间安全概论",
+      "shortName": "网络空间安全",
+      "guideFile": "/data/course-cyber.json",
+      "quizFile": "/data/quizzes-cyber.json",
+      "deckFile": null,
+      "videoFile": "/data/videos-cyber.json",
+      "drawStudio": "none",
+      "searchPlaceholder": "RSA / AES / PKI / IPSec / BLP / Merkle / 等保2.0",
+      "defaultGuideCount": 2,
+      "questionCount": 130,
+      "defaultGroupMode": "chapter",
+      "bigTopicCategories": [
+        {
+          "label": "1. 定量风险评估（SLE/ALE）、物理防线与灾备 SLA",
+          "questionIds": [
+            "cyber-ch01-big-01",
+            "cyber-ch01-big-02",
+            "cyber-ch01-big-03"
+          ],
+          "keywords": [
+            "CIA",
+            "SLE",
+            "ALE",
+            "RTO",
+            "RPO",
+            "TEMPEST",
+            "物理安全"
+          ]
+        },
+        {
+          "label": "2. 古典密码、Feistel/DES S盒、AES GF(2^8) 与工作模式",
+          "questionIds": [
+            "cyber-ch02-big-01",
+            "cyber-ch02-big-02",
+            "cyber-ch02-big-03",
+            "cyber-ch02-big-04",
+            "cyber-ch02-big-05"
+          ],
+          "keywords": [
+            "仿射",
+            "Hill",
+            "维吉尼亚",
+            "Playfair",
+            "Feistel",
+            "DES",
+            "AES",
+            "GF(2^8)",
+            "CBC",
+            "CTR",
+            "LFSR"
+          ]
+        },
+        {
+          "label": "3. RSA/DH/ElGamal/ECC 手演、生日攻击与混合加密",
+          "questionIds": [
+            "cyber-ch03-big-01",
+            "cyber-ch03-big-02",
+            "cyber-ch03-big-03",
+            "cyber-ch03-big-04",
+            "cyber-ch03-big-05"
+          ],
+          "keywords": [
+            "RSA",
+            "Diffie-Hellman",
+            "MITM",
+            "ElGamal",
+            "ECC",
+            "生日攻击",
+            "MD5",
+            "HMAC",
+            "数字签名"
+          ]
+        },
+        {
+          "label": "4. Shamir 门限重构、PKI/Kerberos 与 LSB/Patchwork 隐写",
+          "questionIds": [
+            "cyber-ch04-big-01",
+            "cyber-ch04-big-02",
+            "cyber-ch04-big-03",
+            "cyber-ch04-big-04"
+          ],
+          "keywords": [
+            "Shamir",
+            "拉格朗日",
+            "PKI",
+            "X.509",
+            "Kerberos",
+            "LSB",
+            "PSNR",
+            "卡方",
+            "Patchwork"
+          ]
+        },
+        {
+          "label": "5. 防火墙 ACL 阴影、IDS 基率谬误与 IPSec/纵深防御",
+          "questionIds": [
+            "cyber-ch05-big-01",
+            "cyber-ch05-big-02",
+            "cyber-ch05-big-03",
+            "cyber-ch05-big-04"
+          ],
+          "keywords": [
+            "ACL",
+            "规则阴影",
+            "DMZ",
+            "IDS",
+            "基率谬误",
+            "IPSec",
+            "ESP",
+            "隧道模式",
+            "TLS",
+            "纵深防御"
+          ]
+        },
+        {
+          "label": "6. BLP/Biba 安全格、口令熵/S/Key、RBAC 与系统溢出防御",
+          "questionIds": [
+            "cyber-ch06-big-01",
+            "cyber-ch06-big-02",
+            "cyber-ch06-big-03",
+            "cyber-ch06-big-04"
+          ],
+          "keywords": [
+            "BLP",
+            "Biba",
+            "安全格",
+            "口令熵",
+            "S/Key",
+            "RBAC",
+            "职责分离",
+            "中国墙",
+            "Canary",
+            "ASLR"
+          ]
+        },
+        {
+          "label": "7. Merkle 树 SPV、PoW/PBFT 定量分析与等保 2.0/ISMS 合规",
+          "questionIds": [
+            "cyber-ch07-big-01",
+            "cyber-ch07-big-02",
+            "cyber-ch07-big-03"
+          ],
+          "keywords": [
+            "Merkle",
+            "SPV",
+            "PoW",
+            "难度调整",
+            "PBFT",
+            "51%攻击",
+            "等保2.0",
+            "ISO27001",
+            "PDCA"
+          ]
+        }
+      ]
+    },
+    {
       "id": "xi",
       "name": "习近平新时代中国特色社会主义思想概论",
       "shortName": "习概",
