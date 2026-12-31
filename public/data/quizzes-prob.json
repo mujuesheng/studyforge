@@ -1,6 +1,6 @@
 {
   "courseId": "prob",
-  "questionCount": 128,
+  "questionCount": 142,
   "questions": [
     {
       "id": "prob-ch01-mcq-01",
@@ -9,7 +9,7 @@
       "knowledgePoint": "条件概率乘法公式与加法公式",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "随机事件 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第1题",
       "stem": "已知事件 $A, B$ 满足 $P(A) = 0.3$，$P(B) = 0.4$，$P(B \\mid A) = 0.5$，则 $P(A \\cup B) =$（ ）。",
       "options": [
         "A. $0.50$",
@@ -47,7 +47,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 条件概率 乘法公式 加法公式 宋浩"
+      "videoQuery": "概率论 条件概率 乘法公式 加法公式 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 1
     },
     {
       "id": "prob-ch01-mcq-02",
@@ -56,7 +58,7 @@
       "knowledgePoint": "德摩根律与条件概率",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "随机事件 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第1题",
       "stem": "设 $A, B$ 为两个随机事件，且 $P(A) = 0.6$，$P(A \\cup B) = 0.8$，则 $P(\\bar{B} \\mid \\bar{A}) =$（ ）。",
       "options": [
         "A. $0.25$",
@@ -94,7 +96,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 德摩根律 条件概率 宋浩"
+      "videoQuery": "概率论 德摩根律 条件概率 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 1
     },
     {
       "id": "prob-ch01-mcq-03",
@@ -197,7 +201,7 @@
       "knowledgePoint": "事件运算与容斥原理（恰有一个发生）",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "随机事件 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第1题",
       "stem": "设 $A, B, C$ 为三个随机事件，且 $P(A) = P(B) = P(C) = \\frac{1}{4}$，$P(AB) = 0$，$P(AC) = P(BC) = \\frac{1}{12}$，则 $A, B, C$ 中**恰有一个事件发生**的概率为（ ）。",
       "options": [
         "A. $\\frac{1}{3}$",
@@ -235,7 +239,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 恰有一个发生 文氏图 容斥原理 余丙森"
+      "videoQuery": "概率论 恰有一个发生 文氏图 容斥原理 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 1
     },
     {
       "id": "prob-ch01-mcq-06",
@@ -244,7 +250,7 @@
       "knowledgePoint": "古典概型与插空法",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "古典概型 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第5题",
       "stem": "将两个数字 $1$ 和四个数字 $2$ 随机排成一排，则两个 $1$ **不相邻**的概率为（ ）。",
       "options": [
         "A. $\\frac{1}{3}$",
@@ -282,7 +288,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 古典概型 插空法 捆绑法 宋浩"
+      "videoQuery": "概率论 古典概型 插空法 捆绑法 宋浩",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch01-mcq-07",
@@ -432,7 +440,7 @@
       "knowledgePoint": "独立事件与条件概率综合运算",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "随机事件 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第1题",
       "stem": "设事件 $A, B$ 相互独立，且 $P(A) = 0.5$，$P(B) = 0.6$，则 $P(\\bar{A} \\cup \\bar{B} \\mid A \\cup B) =$（ ）。",
       "options": [
         "A. $\\frac{3}{8}$",
@@ -470,7 +478,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 独立事件 条件概率 德摩根律 宋浩"
+      "videoQuery": "概率论 独立事件 条件概率 德摩根律 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 1
     },
     {
       "id": "prob-ch01-fill-01",
@@ -479,7 +489,7 @@
       "knowledgePoint": "样本空间完备划分与概率规范性",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "随机事件 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第2题",
       "stem": "设某地夏季天气只有三种互斥状态：晴天、阴天和雨天。已知晴天的概率是阴天的 $2$ 倍，雨天的概率是阴天的一半，则该地某日为雨天的概率为 ____。",
       "correctAnswer": "$\\frac{1}{7}$",
       "analysis": "设某日为雨天的概率为 $p$，则阴天的概率为 $2p$，晴天的概率为 $2 \\times 2p = 4p$。由三种天气互斥且构成完备样本空间，得 $p + 2p + 4p = 1$，解得 $p = \\frac{1}{7}$。",
@@ -489,7 +499,9 @@
         "oneLineReason": "设雨天为 $p$，则阴天 $2p$、晴天 $4p$，由 $7p=1$ 得 $p=\\frac{1}{7}$。",
         "quickTrick": "遇比例关系设最小量为 $p$，利用完备事件组概率和等于 $1$ 秒解！"
       },
-      "videoQuery": "概率论 概率公理化定义 完备事件组 宋浩"
+      "videoQuery": "概率论 概率公理化定义 完备事件组 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 2
     },
     {
       "id": "prob-ch01-fill-02",
@@ -498,7 +510,7 @@
       "knowledgePoint": "古典概型（分球入盒/电梯下人模型）",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "古典概型 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第2题",
       "stem": "有 $3$ 位乘客进入电梯，每位乘客在 $1\\sim 10$ 层楼下电梯是等可能的且相互独立，则他们在不同楼层下电梯的概率为 ____。",
       "correctAnswer": "$0.72$",
       "analysis": "每位乘客均有 10 种下电梯选择，总样本点数为 $10^3 = 1000$。三人在不同楼层下电梯即从 10 个楼层中选 3 层进行排列，有利样本点数为 $A_{10}^3 = 10 \\times 9 \\times 8 = 720$。故所求概率为 $\\frac{720}{1000} = 0.72$（或 $\\frac{18}{25}$）。",
@@ -508,7 +520,9 @@
         "oneLineReason": "古典概型 $\\frac{A_{10}^3}{10^3} = \\frac{10\\times 9\\times 8}{1000} = 0.72$。",
         "quickTrick": "$k$ 人在 $n$ 层全不同楼层下电梯，直接套生日问题模型 $\\frac{A_n^k}{n^k}$！"
       },
-      "videoQuery": "概率论 古典概型 电梯下人 生日问题 宋浩"
+      "videoQuery": "概率论 古典概型 电梯下人 生日问题 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 2
     },
     {
       "id": "prob-ch01-fill-03",
@@ -517,7 +531,7 @@
       "knowledgePoint": "古典概型（含重复元素不放回排列）",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "古典概型 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第3题",
       "stem": "在 $11$ 张卡片上分别写有单词 `mathematics` 的 $11$ 个字母（每张写一个字母），从中任意不放回连抽 $4$ 张依次排开，其排列结果恰好为 `math` 的概率为 ____。",
       "correctAnswer": "$\\frac{1}{990}$",
       "analysis": "统计 `mathematics` 中各字母频次：`m` 有 2 张，`a` 有 2 张，`t` 有 2 张，`h` 有 1 张，其余 4 张。将 11 张卡片视为不同个体，依次不放回抽取 4 张总排列数为 $A_{11}^4 = 11\\times 10\\times 9\\times 8$；依次抽到 `m, a, t, h` 的方法数为 $2 \\times 2 \\times 2 \\times 1 = 8$。因此概率为 $\\frac{8}{11\\times 10\\times 9\\times 8} = \\frac{1}{990}$。",
@@ -527,7 +541,9 @@
         "oneLineReason": "依次条件概率连乘：$\\frac{2}{11}\\cdot\\frac{2}{10}\\cdot\\frac{2}{9}\\cdot\\frac{1}{8} = \\frac{1}{990}$。",
         "quickTrick": "抽卡片拼单词，把相同字母编号区分为不同卡片，直接逐位乘条件概率最快且绝不出错！"
       },
-      "videoQuery": "概率论 古典概型 卡片字母排列 宋浩"
+      "videoQuery": "概率论 古典概型 卡片字母排列 宋浩",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 3
     },
     {
       "id": "prob-ch01-fill-04",
@@ -536,7 +552,7 @@
       "knowledgePoint": "独立射击与条件概率",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "条件概率 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第2题",
       "stem": "设甲、乙两人各自独立射击一次，击中目标的概率分别为 $0.6$ 和 $0.7$，则恰有 $1$ 人击中目标的概率为 ____；在已知目标被击中的条件下，目标由甲击中的概率为 ____。",
       "correctAnswer": "$0.46$；$\\frac{15}{22}$",
       "analysis": "记 $A, B$ 分别表示甲、乙击中目标，则 $A, B$ 独立。恰有 1 人击中的概率为 $P(A\\bar{B} + \\bar{A}B) = 0.6 \\times 0.3 + 0.4 \\times 0.7 = 0.18 + 0.28 = 0.46$。目标被击中即事件 $A \\cup B$，$P(A \\cup B) = 1 - 0.4 \\times 0.3 = 0.88$。由于 $A \\subset A\\cup B$，故 $P(A \\mid A \\cup B) = \\frac{P(A)}{P(A \\cup B)} = \\frac{0.6}{0.88} = \\frac{15}{22}$。",
@@ -546,7 +562,9 @@
         "oneLineReason": "恰1人：$0.6\\times 0.3+0.4\\times 0.7=0.46$；甲击中条件概率：$\\frac{P(A)}{P(A\\cup B)}=\\frac{0.6}{0.88}=\\frac{15}{22}$。",
         "quickTrick": "注意“目标由甲击中”是 $A$（包含两人都击中的情况），不是“仅甲击中”$A\\bar{B}$！"
       },
-      "videoQuery": "概率论 独立射击 条件概率 宋浩"
+      "videoQuery": "概率论 独立射击 条件概率 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 2
     },
     {
       "id": "prob-ch01-fill-05",
@@ -593,7 +611,7 @@
       "knowledgePoint": "二项分布与全概率、贝叶斯公式综合",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题一 · 全概率与贝叶斯真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第16题",
       "image": "/quiz-images/prob/prob-bayes-tree.png",
       "stem": "某仪器装有 $3$ 个独立工作的核心零件，每个零件损坏的概率均为 $0.2$。已知当有 $1$ 个零件损坏时，仪器发生故障的概率为 $0.25$；当有 $2$ 个零件损坏时，仪器发生故障的概率为 $0.6$；当有 $3$ 个零件损坏时，仪器发生故障的概率为 $0.9$；当零件全部完好时仪器不会故障。求：\n（1）该仪器发生故障的概率；\n（2）在已知该仪器发生故障的条件下，恰好是三个零件全部损坏的概率。",
       "correctAnswer": "（1）$0.1608$；（2）$\\dfrac{3}{67} \\approx 0.0448$。",
@@ -644,7 +662,9 @@
         ],
         "watchout": "求 $P(B_1), P(B_2)$ 时切勿漏乘组合数 $C_3^1=3$ 与 $C_3^2=3$！做完必须检验 $\\sum_{k=0}^3 P(B_k) = 1$。"
       },
-      "videoQuery": "概率论 全概率公式 贝叶斯公式 大题 宋浩"
+      "videoQuery": "概率论 全概率公式 贝叶斯公式 大题 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 16
     },
     {
       "id": "prob-ch01-big-02",
@@ -712,7 +732,7 @@
       "knowledgePoint": "全概率公式与贝叶斯最大后验决策",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题一 · 全概率与贝叶斯真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第3题",
       "stem": "据统计，某小区网购中食品、图书、日用品、服饰四类商品的包裹占比分别为 $20\\%, 30\\%, 40\\%, 10\\%$。已知这四类商品由甲快递公司配送的比例分别为 $24\\%, 21\\%, 23\\%, 18\\%$，其余包裹均由乙快递公司配送。现有一件快递送达小区快递柜，求：\n（1）该快递由甲公司配送的概率；\n（2）开柜后发现该快递是由乙公司配送的，问其中最可能属于哪一类商品？并计算四类商品各自的后验概率。",
       "correctAnswer": "（1）$22.1\\%$（$0.221$）；（2）最可能是**日用品**，四类商品后验概率依次为食品 $\\dfrac{152}{779}\\approx 19.51\\%$、图书 $\\dfrac{237}{779}\\approx 30.42\\%$、日用品 $\\dfrac{308}{779}\\approx 39.54\\%$、服饰 $\\dfrac{82}{779}\\approx 10.53\\%$。",
       "analysis": "本题取材自经典期末真题，考查多分支全概率公式及贝叶斯最大后验概率（MAP）判定。判断“最可能属于哪一类”只需比较各分子 $P(B_i)P(\\bar{A}\\mid B_i)$ 的大小，完整求出后验分布可确保答题步骤零扣分。",
@@ -762,7 +782,9 @@
         ],
         "watchout": "注意第（2）问问的是“乙公司（非甲）”，必须用 $1 - P(A\\mid B_i)$ 而不是直接拿 $P(A\\mid B_i)$ 去乘；且不能只看条件概率最大（服饰 $82\\%$）而忽略先验占比！"
       },
-      "videoQuery": "概率论 全概率 贝叶斯 最大后验决策 宋浩"
+      "videoQuery": "概率论 全概率 贝叶斯 最大后验决策 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 3
     },
     {
       "id": "prob-ch02-mcq-01",
@@ -959,7 +981,7 @@
       "knowledgePoint": "泊松分布性质与概率计算",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "泊松分布 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第2题",
       "stem": "设随机变量 $X$ 服从参数为 $\\lambda$ 的泊松分布，已知 $E[(X - 1)(X - 2)] = 1$，则 $P(X > 2) =$（ ）。",
       "options": [
         "A. $1 - 2e^{-1}$",
@@ -997,7 +1019,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 泊松分布 期望方差 概率计算 宋浩"
+      "videoQuery": "概率论 泊松分布 期望方差 概率计算 宋浩",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 2
     },
     {
       "id": "prob-ch02-mcq-06",
@@ -1006,7 +1030,7 @@
       "knowledgePoint": "连续型密度规范性与线性函数变换 $Y=aX+b$",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "函数分布 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第3题",
       "stem": "设连续型随机变量 $X$ 的概率密度为 $f_X(x) = \\begin{cases} c e^{-3x}, & x > 0 \\\\ 0, & x \\le 0 \\end{cases}$，令 $Y = \\frac{1}{2}(X + 1)$，则常数 $c$ 与当 $y > \\frac{1}{2}$ 时 $Y$ 的概率密度 $f_Y(y)$ 分别为（ ）。",
       "options": [
         "A. $c = 3,\\ f_Y(y) = 3e^{-6y+3}$",
@@ -1044,7 +1068,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 随机变量函数的分布 公式法 宋浩"
+      "videoQuery": "概率论 随机变量函数的分布 公式法 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 3
     },
     {
       "id": "prob-ch02-mcq-07",
@@ -1053,7 +1079,7 @@
       "knowledgePoint": "泊松分布的可加性",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "泊松分布 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第4题",
       "stem": "某城市有三条相互独立运行的地铁线路，每月发生故障的次数分别服从参数为 $1, 2, 3$ 的泊松分布，则某月该城市地铁总共发生故障恰好 $3$ 次的概率为（ ）。",
       "options": [
         "A. $6e^{-6}$",
@@ -1091,7 +1117,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 泊松分布 可加性 宋浩"
+      "videoQuery": "概率论 泊松分布 可加性 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 4
     },
     {
       "id": "prob-ch02-mcq-08",
@@ -1241,17 +1269,19 @@
       "knowledgePoint": "由分布函数求概率密度与区间概率",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "密度与分布 · 期末真题",
-      "stem": "设连续型随机变量 $X$ 的分布函数为 $F(x) = \\begin{cases} 1 - (1 + x)e^{-x}, & x > 0 \\\\ 0, & x \\le 0 \\end{cases}$，则当 $x > 0$ 时 $X$ 的概率密度 $f_X(x) =$ ____，概率 $P(X > 2) =$ ____。",
-      "correctAnswer": "$xe^{-x}$；$3e^{-2}$",
-      "analysis": "当 $x > 0$ 时，对 $F(x)$ 求导：$f_X(x) = F'(x) = -[1\\cdot e^{-x} + (1+x)(-e^{-x})] = xe^{-x}$。直接利用分布函数算概率：$P(X > 2) = 1 - F(2) = 1 - [1 - (1+2)e^{-2}] = 3e^{-2}$。",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第5题",
+      "stem": "设连续型随机变量 $X$ 的分布函数为 $F(x) = \\begin{cases} 1 - (1 + x)e^{-x}, & x > 0 \\\\ 0, & x \\le 0 \\end{cases}$，则当 $x > 0$ 时 $X$ 的概率密度 $f_X(x) =$ ____，概率 $P(X > 2) =$ ____，随机变量 $Y = 2X - 1$ 当 $y > -1$ 时的概率密度 $f_Y(y) =$ ____。",
+      "correctAnswer": "$xe^{-x}$；$3e^{-2}$；$\\frac{y + 1}{4}e^{-\\frac{y + 1}{2}}$",
+      "analysis": "（1）当 $x > 0$ 时，对 $F(x)$ 求导：$f_X(x) = F'(x) = -[1\\cdot e^{-x} + (1+x)(-e^{-x})] = xe^{-x}$（$x \\le 0$ 时为 $0$）。（2）直接利用分布函数算概率：$P(X > 2) = 1 - F(2) = 1 - [1 - (1+2)e^{-2}] = 3e^{-2}$。（3）由 $Y = 2X - 1$ 反解 $x = \\frac{y+1}{2}$，当 $x > 0$ 时对应 $y > -1$，且 $\\left|\\frac{\\mathrm{d}x}{\\mathrm{d}y}\\right| = \\frac{1}{2}$，故当 $y > -1$ 时 $f_Y(y) = f_X\\left(\\frac{y+1}{2}\\right)\\cdot\\frac{1}{2} = \\frac{y+1}{2}e^{-\\frac{y+1}{2}}\\cdot\\frac{1}{2} = \\frac{y+1}{4}e^{-\\frac{y+1}{2}}$（$y \\le -1$ 时为 $0$）。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "$xe^{-x}$；$3e^{-2}$",
-        "oneLineReason": "$F'(x)=xe^{-x}$；算 $P(X>2)$ 直接用 $1-F(2)=3e^{-2}$ 无需再积分。",
+        "shortAnswer": "$xe^{-x}$；$3e^{-2}$；$\\frac{y+1}{4}e^{-\\frac{y+1}{2}}$",
+        "oneLineReason": "求导得 $f_X(x)=xe^{-x}$，尾概率 $1-F(2)=3e^{-2}$，线性变换 $Y=2X-1$ 得 $f_Y(y)=\\frac{1}{2}f_X\\left(\\frac{y+1}{2}\\right)=\\frac{y+1}{4}e^{-\\frac{y+1}{2}}$。",
         "quickTrick": "已知 $F(x)$ 求概率一律直接代 $F(x)$，绝不要傻傻重新积分 $f(x)$！"
       },
-      "videoQuery": "概率论 分布函数求密度函数 宋浩"
+      "videoQuery": "概率论 分布函数求密度函数 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch02-fill-02",
@@ -1260,17 +1290,19 @@
       "knowledgePoint": "从正态密度辨识参数并计算区间概率",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "正态分布 · 期末真题",
-      "stem": "已知测量某一距离时的随机误差 $X$（单位：$\\text{cm}$）的密度函数为 $f(x) = \\frac{1}{40\\sqrt{2\\pi}} e^{-\\frac{(x-20)^2}{3200}}$（$x \\in \\mathbb{R}$），则误差的绝对值不超过 $30\\,\\text{cm}$ 的概率 $P(|X| \\le 30) =$ ____。（已知 $\\Phi(0.25) = 0.5987,\\ \\Phi(1.25) = 0.8944$）",
-      "correctAnswer": "$0.4931$",
-      "analysis": "对照正态分布密度标准式 $\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$，立刻识别 $\\mu = 20,\\ \\sigma = 40$（校验 $2\\sigma^2 = 3200$ 吻合），故 $X \\sim N(20, 40^2)$。所求 $P(|X| \\le 30) = P(-30 \\le X \\le 30) = \\Phi\\left(\\frac{30-20}{40}\\right) - \\Phi\\left(\\frac{-30-20}{40}\\right) = \\Phi(0.25) - \\Phi(-1.25) = \\Phi(0.25) + \\Phi(1.25) - 1 = 0.5987 + 0.8944 - 1 = 0.4931$。",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第4题",
+      "stem": "已知测量某一距离时的随机误差 $X$（单位：$\\text{cm}$）的密度函数为 $f(x) = \\frac{1}{40\\sqrt{2\\pi}} e^{-\\frac{(x-20)^2}{3200}}$（$x \\in \\mathbb{R}$），则误差的绝对值不超过 $30\\,\\text{cm}$ 的概率 $P(|X| \\le 30) =$ ____，$\\frac{X - 20}{40} \\sim$ ____，$D\\left[\\frac{(X - 20)^2}{1600}\\right] =$ ____。（已知 $\\Phi(0.25) = 0.599,\\ \\Phi(1.25) = 0.894$）",
+      "correctAnswer": "$0.493$（精确四位为 $0.4931$）；$N(0, 1)$；$2$",
+      "analysis": "对照正态分布密度标准式 $\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$，立刻识别 $\\mu = 20,\\ \\sigma = 40$（校验 $2\\sigma^2 = 3200$ 吻合），故 $X \\sim N(20, 40^2)$。（1）$P(|X| \\le 30) = P(-30 \\le X \\le 30) = \\Phi\\left(\\frac{30-20}{40}\\right) - \\Phi\\left(\\frac{-30-20}{40}\\right) = \\Phi(0.25) - \\Phi(-1.25) = \\Phi(0.25) + \\Phi(1.25) - 1 = 0.599 + 0.894 - 1 = 0.493$（若用四位表值 $0.5987 + 0.8944 - 1 = 0.4931$）；（2）标准化变量 $Z = \\frac{X - 20}{40} \\sim N(0, 1)$；（3）$\\frac{(X - 20)^2}{1600} = Z^2 \\sim \\chi^2(1)$，由自由度为 $n$ 的卡方分布方差为 $2n$，得 $D(Z^2) = 2 \\times 1 = 2$。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "$0.4931$",
-        "oneLineReason": "辨识 $X\\sim N(20,40^2)$，$P(-30\\le X\\le 30)=\\Phi(0.25)+\\Phi(1.25)-1=0.4931$。",
+        "shortAnswer": "$0.493$；$N(0, 1)$；$2$",
+        "oneLineReason": "$X\\sim N(20,40^2)$：$P(|X|\\le 30)=\\Phi(0.25)+\\Phi(1.25)-1=0.493$，标准化服从 $N(0,1)$，其平方服从 $\\chi^2(1)$ 故方差为 $2$。",
         "quickTrick": "负分位转换铁律：$\\Phi(-a) = 1 - \\Phi(a)$，故 $\\Phi(b) - \\Phi(-a) = \\Phi(b) + \\Phi(a) - 1$！"
       },
-      "videoQuery": "概率论 正态分布密度识别 标准化查表 宋浩"
+      "videoQuery": "概率论 正态分布密度识别 标准化查表 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 4
     },
     {
       "id": "prob-ch02-fill-03",
@@ -1279,17 +1311,19 @@
       "knowledgePoint": "密度规范性定参及分段积分求分布函数",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "密度与分布 · 期末真题",
-      "stem": "已知连续型随机变量 $X$ 的概率密度为 $f(x) = \\begin{cases} a\\left(1 - \\frac{1}{x^2}\\right), & 1 \\le x \\le 2 \\\\ 0, & \\text{其他} \\end{cases}$，则常数 $a =$ ____；当 $1 \\le x \\le 2$ 时，分布函数 $F(x) =$ ____。",
-      "correctAnswer": "$2$；$2x + \\frac{2}{x} - 4$",
-      "analysis": "由规范性 $\\int_1^2 a\\left(1 - \\frac{1}{x^2}\\right)\\mathrm{d}x = a\\left[x + \\frac{1}{x}\\right]_1^2 = a\\left(\\frac{5}{2} - 2\\right) = \\frac{a}{2} = 1$，解得 $a = 2$。当 $1 \\le x \\le 2$ 时，$F(x) = \\int_1^x 2\\left(1 - \\frac{1}{t^2}\\right)\\mathrm{d}t = 2\\left[t + \\frac{1}{t}\\right]_1^x = 2x + \\frac{2}{x} - 4$。（检验端点：$F(1)=0,\\ F(2)=4+1-4=1$，无误！）",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第4题",
+      "stem": "已知连续型随机变量 $X$ 的概率密度为 $f(x) = \\begin{cases} a\\left(1 - \\frac{1}{x^2}\\right), & 1 \\le x \\le 2 \\\\ 0, & \\text{其他} \\end{cases}$，则常数 $a =$ ____；当 $1 \\le x \\le 2$ 时，分布函数 $F(x) =$ ____；随机变量 $Y = 2X - 1$ 当 $1 \\le y \\le 3$ 时的概率密度 $f_Y(y) =$ ____。",
+      "correctAnswer": "$2$；$2x + \\frac{2}{x} - 4$；$1 - \\frac{4}{(y + 1)^2}$",
+      "analysis": "（1）由规范性 $\\int_1^2 a\\left(1 - \\frac{1}{x^2}\\right)\\mathrm{d}x = a\\left[x + \\frac{1}{x}\\right]_1^2 = a\\left(\\frac{5}{2} - 2\\right) = \\frac{a}{2} = 1$，解得 $a = 2$。（2）当 $1 \\le x \\le 2$ 时，$F(x) = \\int_1^x 2\\left(1 - \\frac{1}{t^2}\\right)\\mathrm{d}t = 2\\left[t + \\frac{1}{t}\\right]_1^x = 2x + \\frac{2}{x} - 4$（完整形式：$x<1$ 为 $0$，$x>2$ 为 $1$）。（3）$Y = 2X - 1$ 严格单调递增，反函数 $x = \\frac{y+1}{2}$，当 $1 \\le x \\le 2$ 时对应 $1 \\le y \\le 3$，由公式法得 $f_Y(y) = f_X\\left(\\frac{y+1}{2}\\right)\\cdot\\frac{1}{2} = 2\\left[1 - \\frac{4}{(y+1)^2}\\right]\\cdot\\frac{1}{2} = 1 - \\frac{4}{(y+1)^2}$（$1 \\le y \\le 3$，其他区间为 $0$）。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "$2$；$2x + \\frac{2}{x} - 4$",
-        "oneLineReason": "$\\int_1^2 (1-x^{-2})\\mathrm{d}x=\\frac{1}{2}\\Rightarrow a=2$；变上限积分得 $F(x)=2x+\\frac{2}{x}-4$。",
+        "shortAnswer": "$2$；$2x + \\frac{2}{x} - 4$；$1 - \\frac{4}{(y+1)^2}$",
+        "oneLineReason": "规范性定 $a=2$，积分得 $F(x)=2x+\\frac{2}{x}-4$，单调变换公式 $f_Y(y)=\\frac{1}{2}f_X\\left(\\frac{y+1}{2}\\right)=1-\\frac{4}{(y+1)^2}$。",
         "quickTrick": "求完 $F(x)$ 务必代入左右端点检验 $F(1)=0$、$F(2)=1$，1 秒查出算术错误！"
       },
-      "videoQuery": "概率论 密度函数求分布函数 规范性 宋浩"
+      "videoQuery": "概率论 密度函数求分布函数 规范性 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 4
     },
     {
       "id": "prob-ch02-fill-04",
@@ -1298,17 +1332,19 @@
       "knowledgePoint": "对称三角分布的概率与数学期望",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "常见分布 · 期末真题",
-      "stem": "已知连续型随机变量 $X$ 的概率密度为 $f(x) = \\begin{cases} x, & 0 \\le x < 1 \\\\ 2 - x, & 1 \\le x < 2 \\\\ 0, & \\text{其他} \\end{cases}$，则概率 $P(0.5 < X < 1.5) =$ ____，数学期望 $E(X) =$ ____。",
-      "correctAnswer": "$\\frac{3}{4}$（或 $0.75$）；$1$",
-      "analysis": "密度图像是底边 $[0,2]$、高为 $1$、关于 $x=1$ 左右对称的等腰三角形（总面积 $1$）。$P(0.5 < X < 1.5) = 1 - P(X \\le 0.5) - P(X \\ge 1.5) = 1 - 2 \\times \\frac{1}{2}(0.5)^2 = 1 - \\frac{1}{4} = \\frac{3}{4}$。由对称性直接得 $E(X) = 1$（也可直接积分 $\\int_0^1 x^2\\mathrm{d}x + \\int_1^2 x(2-x)\\mathrm{d}x = \\frac{1}{3} + \\frac{2}{3} = 1$）。",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第5题",
+      "stem": "已知连续型随机变量 $X$ 的概率密度为 $f(x) = \\begin{cases} x, & 0 \\le x < 1 \\\\ 2 - x, & 1 \\le x < 2 \\\\ 0, & \\text{其他} \\end{cases}$，则 $X$ 的分布函数 $F(x) =$ ____，$X$ 的数学期望 $E(X) =$ ____。",
+      "correctAnswer": "$F(x) = \\begin{cases} 0, & x < 0 \\\\ \\frac{1}{2}x^2, & 0 \\le x < 1 \\\\ 2x - \\frac{1}{2}x^2 - 1, & 1 \\le x < 2 \\\\ 1, & x \\ge 2 \\end{cases}$；$1$",
+      "analysis": "分段积分求分布函数 $F(x) = \\int_{-\\infty}^{x} f(t)\\,\\mathrm{d}t$：当 $x < 0$ 时 $F(x) = 0$；当 $0 \\le x < 1$ 时 $F(x) = \\int_0^x t\\,\\mathrm{d}t = \\frac{1}{2}x^2$；当 $1 \\le x < 2$ 时 $F(x) = \\int_0^1 t\\,\\mathrm{d}t + \\int_1^x (2 - t)\\,\\mathrm{d}t = \\frac{1}{2} + \\left[2t - \\frac{1}{2}t^2\\right]_1^x = 2x - \\frac{1}{2}x^2 - 1$；当 $x \\ge 2$ 时 $F(x) = 1$（验算节点连续性：$F(0)=0,\\ F(1)=\\frac{1}{2},\\ F(2)=1$ 全部无缝衔接）。密度图像是底边 $[0, 2]$、高为 $1$、关于 $x = 1$ 左右对称的等腰三角形，故由对称性直接得 $E(X) = 1$（也可直接积分 $\\int_0^1 x^2\\,\\mathrm{d}x + \\int_1^2 x(2-x)\\,\\mathrm{d}x = \\frac{1}{3} + \\frac{2}{3} = 1$）。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "$\\frac{3}{4}$；$1$",
-        "oneLineReason": "等腰三角密度关于 $x=1$ 对称，故 $E(X)=1$；扣去两角小三角形面积各 $\\frac{1}{8}$ 得 $\\frac{3}{4}$。",
+        "shortAnswer": "分段 $F(x)$（$0,\\ \\frac{x^2}{2},\\ 2x-\\frac{x^2}{2}-1,\\ 1$）；$E(X)=1$",
+        "oneLineReason": "逐段累加积分得 $F(x)$（注意 $1\\le x<2$ 段要加上前段面积 $\\frac{1}{2}$），密度关于 $x=1$ 对称直接得 $E(X)=1$。",
         "quickTrick": "三角分布画图秒杀面积和对称中心，比硬算分段积分快 10 倍！"
       },
-      "videoQuery": "概率论 分段密度函数 概率与期望 宋浩"
+      "videoQuery": "概率论 分段密度函数 概率与期望 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch02-fill-05",
@@ -1317,7 +1353,7 @@
       "knowledgePoint": "指数分布与二项分布嵌套",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "常见分布 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第3题",
       "stem": "假设某种产品的寿命 $X$（单位：小时）服从参数为 $\\lambda = \\frac{1}{200}$ 的指数分布，从中**有放回**地抽取 $5$ 件，用 $Y$ 表示抽到寿命不超过 $180$ 小时的产品件数，则 $P(X \\le 180) =$ ____，随机变量 $Y$ 服从 ____ 分布（写出具体参数）。",
       "correctAnswer": "$1 - e^{-0.9}$；$B(5,\\ 1 - e^{-0.9})$",
       "analysis": "指数分布的分布函数为 $F(x) = 1 - e^{-\\lambda x}\\ (x > 0)$，代入 $\\lambda = \\frac{1}{200},\\ x = 180$ 得 $P(X \\le 180) = 1 - e^{-180/200} = 1 - e^{-0.9}$。有放回抽取 5 件构成 5 重独立伯努利试验，每次成功概率为 $p = 1 - e^{-0.9}$，故 $Y \\sim B(5,\\ 1 - e^{-0.9})$。",
@@ -1327,7 +1363,9 @@
         "oneLineReason": "$F(180)=1-e^{-0.9}$；5 次独立重复抽样中事件发生次数服从 $B(5, 1-e^{-0.9})$。",
         "quickTrick": "“独立抽取 $n$ 件（或有放回抽 $n$ 次），计满足某条件的件数” $\\Rightarrow$ 秒判二项分布 $B(n, p)$！"
       },
-      "videoQuery": "概率论 指数分布 二项分布 嵌套 宋浩"
+      "videoQuery": "概率论 指数分布 二项分布 嵌套 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 3
     },
     {
       "id": "prob-ch02-fill-06",
@@ -1355,54 +1393,55 @@
       "knowledgePoint": "非单调函数 $Y=X^2$ 的分段分布函数与密度推导",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题二 · 随机变量函数分布真题",
-      "stem": "设连续型随机变量 $X$ 的概率密度为\n$$f_X(x) = \\begin{cases} \\dfrac{1}{2}, & -1 < x < 0, \\\\[6pt] \\dfrac{1}{4}, & 0 \\le x < 2, \\\\[6pt] 0, & \\text{其他}. \\end{cases}$$\n令 $Y = X^2$，求：\n（1）$Y$ 的分布函数 $F_Y(y)$ 与概率密度 $f_Y(y)$；\n（2）概率 $P\\left(\\dfrac{1}{4} < Y < 1\\right)$；\n（3）数学期望 $E(Y)$（并用直接定义与 $f_Y(y)$ 两种方法验证）。",
-      "correctAnswer": "（1）$f_Y(y) = \\begin{cases} \\dfrac{3}{8\\sqrt{y}}, & 0 < y < 1, \\\\ \\dfrac{1}{8\\sqrt{y}}, & 1 \\le y < 4, \\\\ 0, & \\text{其他} \\end{cases}$；（2）$\\dfrac{3}{8}$；（3）$E(Y) = \\dfrac{5}{6}$。",
-      "analysis": "本题是经典期末真题改造：当 $X$ 的非零支撑区间 $(-1, 2)$ 关于原点**不对称**时，做非单调变换 $Y = X^2$ 必须把 $y$ 分成 $(0, 1)$（对应左右两支 $x=\\pm\\sqrt{y}$）与 $[1, 4)$（仅对应右侧一支 $x=\\sqrt{y}$）两段讨论！",
+      "schoolBadge": "期末模拟试卷 · 第12题",
+      "stem": "设连续型随机变量 $X$ 的概率密度为\n$$f_X(x) = \\begin{cases} \\dfrac{1}{2}, & -1 < x < 0, \\\\[6pt] \\dfrac{1}{4}, & 0 \\le x < 2, \\\\[6pt] 0, & \\text{其他}. \\end{cases}$$\n令 $Y = X^2$，$F(x, y)$ 为二维随机变量 $(X, Y)$ 的联合分布函数，求：\n（1）$Y$ 的概率密度函数 $f_Y(y)$；\n（2）$X$ 与 $Y$ 的协方差 $\\mathrm{Cov}(X, Y)$；\n（3）联合分布函数值 $F\\left(-\\dfrac{1}{2},\\ 4\\right)$。",
+      "correctAnswer": "（1）$f_Y(y) = \\begin{cases} \\dfrac{3}{8\\sqrt{y}}, & 0 < y < 1, \\\\ \\dfrac{1}{8\\sqrt{y}}, & 1 \\le y < 4, \\\\ 0, & \\text{其他} \\end{cases}$；（2）$\\mathrm{Cov}(X, Y) = \\dfrac{2}{3}$；（3）$F\\left(-\\dfrac{1}{2},\\ 4\\right) = \\dfrac{1}{4}$。",
+      "analysis": "本题是期末模拟试卷第三大题：先用分布函数法分段求非单调变换 $Y = X^2$ 的概率密度（支撑区间 $(-1, 2)$ 不对称，必须拆成 $(0,1)$ 与 $[1,4)$ 两段），再结合 $Y = X^2$ 直接计算高阶矩得 $\\mathrm{Cov}(X, Y) = E(X^3) - E(X)E(X^2)$，最后把二维联合分布函数 $F(-\\frac{1}{2}, 4)$ 化归为关于 $X$ 的一维事件概率！",
       "formulaGuide": {
-        "why": "遇到非单调函数 $Y=X^2$ 且 $X$ 支撑不对称，首选万能“分布函数法”（先求 $F_Y(y)=P(-\\sqrt{y} \\le X \\le \\sqrt{y})$ 再对 $y$ 求导），绝不遗漏分段点 $y=1$。",
-        "formula": "$F_Y(y) = P(X^2 \\le y) = P(-\\sqrt{y} \\le X \\le \\sqrt{y}) = \\int_{-\\sqrt{y}}^{\\sqrt{y}} f_X(x)\\,\\mathrm{d}x\\quad (y > 0)$",
+        "why": "对非单调函数 $Y=X^2$ 先用分布函数法求 $f_Y(y)$；协方差直接利用 $Y=X^2$ 化为一维矩 $E(X^3)-E(X)E(X^2)$；联合分布函数值利用事件包含关系化简。",
+        "formula": "$F_Y(y) = P(-\\sqrt{y} \\le X \\le \\sqrt{y}),\\quad \\mathrm{Cov}(X, X^2) = E(X^3) - E(X)E(X^2),\\quad F(x, y) = P(X \\le x,\\ X^2 \\le y)$",
         "variables": [
           {
-            "symbol": "$y$ 分段点",
-            "value": "$y=0,\\ y=1,\\ y=4$",
-            "source": "derived",
-            "meaning": "由 $X$ 支撑端点 $(-1)^2=1$ 和 $2^2=4$ 决定"
+            "symbol": "$f_X(x)$",
+            "value": "$-1<x<0$ 为 $\\frac{1}{2}$，$0\\le x<2$ 为 $\\frac{1}{4}$",
+            "source": "given",
+            "meaning": "分段常数密度（验证总面积 $\\frac{1}{2}+\\frac{1}{2}=1$）"
           },
           {
-            "symbol": "$0 < y < 1$",
-            "value": "$-\\sqrt{y} \\in (-1,0),\\ \\sqrt{y} \\in (0,1)$",
+            "symbol": "$E(X),\\ E(X^2),\\ E(X^3)$",
+            "value": "$\\frac{1}{4},\\ \\frac{5}{6},\\ \\frac{7}{8}$",
             "source": "derived",
-            "meaning": "左右两段均落在 $f_X(x)$ 非零区域内"
+            "meaning": "分段积分所得一至三阶原点矩"
           },
           {
-            "symbol": "$1 \\le y < 4$",
-            "value": "$-\\sqrt{y} \\le -1,\\ \\sqrt{y} \\in [1,2)$",
+            "symbol": "$F(-\\frac{1}{2}, 4)$",
+            "value": "$\\frac{1}{4}$",
             "source": "derived",
-            "meaning": "负半轴已全部覆盖 $(-1,0)$，积分固定贡献 $\\frac{1}{2}$"
+            "meaning": "$P(X \\le -\\frac{1}{2},\\ X^2 \\le 4) = P(-2 \\le X \\le -\\frac{1}{2})$"
           }
         ]
       },
       "stepByStep": [
-        "步骤 1（定 $Y$ 的取值范围与分段）：因 $X \\in (-1, 2)$，故 $Y = X^2 \\in [0, 4)$。当 $y \\le 0$ 时 $F_Y(y) = 0$；当 $y \\ge 4$ 时 $F_Y(y) = 1$。",
-        "步骤 2（分两段求 $F_Y(y)$）：\n• 当 $0 < y < 1$ 时，$F_Y(y) = \\int_{-\\sqrt{y}}^0 \\frac{1}{2}\\,\\mathrm{d}x + \\int_0^{\\sqrt{y}} \\frac{1}{4}\\,\\mathrm{d}x = \\frac{1}{2}\\sqrt{y} + \\frac{1}{4}\\sqrt{y} = \\frac{3}{4}\\sqrt{y}$；\n• 当 $1 \\le y < 4$ 时，$-\\sqrt{y} \\le -1$，故 $F_Y(y) = \\int_{-1}^0 \\frac{1}{2}\\,\\mathrm{d}x + \\int_0^{\\sqrt{y}} \\frac{1}{4}\\,\\mathrm{d}x = \\frac{1}{2} + \\frac{1}{4}\\sqrt{y}$。",
-        "步骤 3（求导得 $f_Y(y)$ 并检验规范性）：对 $y$ 求导得 $f_Y(y) = \\frac{3}{8\\sqrt{y}}$（$0<y<1$），$f_Y(y) = \\frac{1}{8\\sqrt{y}}$（$1\\le y<4$），其他为 $0$。（检验：$\\int_0^1 \\frac{3}{8\\sqrt{y}}\\mathrm{d}y + \\int_1^4 \\frac{1}{8\\sqrt{y}}\\mathrm{d}y = \\frac{3}{4} + \\frac{1}{4} = 1$，完全吻合！）",
-        "步骤 4（求概率与期望）：（2）$P(\\frac{1}{4} < Y < 1) = F_Y(1) - F_Y(\\frac{1}{4}) = \\frac{3}{4} - \\frac{3}{4}\\cdot\\frac{1}{2} = \\frac{3}{8}$。（3）法一（直接用 $f_X$）：$E(Y) = E(X^2) = \\int_{-1}^0 \\frac{1}{2}x^2\\mathrm{d}x + \\int_0^2 \\frac{1}{4}x^2\\mathrm{d}x = \\frac{1}{6} + \\frac{2}{3} = \\frac{5}{6}$；法二（用 $f_Y$）：$E(Y) = \\int_0^1 \\frac{3}{8}\\sqrt{y}\\mathrm{d}y + \\int_1^4 \\frac{1}{8}\\sqrt{y}\\mathrm{d}y = \\frac{1}{4} + \\frac{7}{12} = \\frac{5}{6}$，交叉验证一致！"
+        "步骤 1（分布函数法求 $f_Y(y)$）：因 $X \\in (-1, 2)$，故 $Y = X^2 \\in [0, 4)$。对 $y > 0$，$F_Y(y) = P(X^2 \\le y) = P(-\\sqrt{y} \\le X \\le \\sqrt{y}) = F_X(\\sqrt{y}) - F_X(-\\sqrt{y})$。求导得 $f_Y(y) = \\frac{1}{2\\sqrt{y}}[f_X(\\sqrt{y}) + f_X(-\\sqrt{y})]$。",
+        "步骤 2（分两段代密度）：当 $0 < y < 1$ 时，$0 < \\sqrt{y} < 1$ 且 $-1 < -\\sqrt{y} < 0$，两支均落在支撑内，故 $f_Y(y) = \\frac{1}{2\\sqrt{y}}(\\frac{1}{4} + \\frac{1}{2}) = \\frac{3}{8\\sqrt{y}}$；当 $1 \\le y < 4$ 时，$1 \\le \\sqrt{y} < 2$ 而 $-\\sqrt{y} \\le -1$（左侧密度为 $0$），故 $f_Y(y) = \\frac{1}{2\\sqrt{y}}(\\frac{1}{4} + 0) = \\frac{1}{8\\sqrt{y}}$；其余 $y$ 上 $f_Y(y) = 0$。",
+        "步骤 3（算原点矩求协方差）：$E(X) = \\int_{-1}^0 \\frac{x}{2}\\mathrm{d}x + \\int_0^2 \\frac{x}{4}\\mathrm{d}x = -\\frac{1}{4} + \\frac{1}{2} = \\frac{1}{4}$；$E(X^2) = \\int_{-1}^0 \\frac{x^2}{2}\\mathrm{d}x + \\int_0^2 \\frac{x^2}{4}\\mathrm{d}x = \\frac{1}{6} + \\frac{2}{3} = \\frac{5}{6}$；$E(X^3) = \\int_{-1}^0 \\frac{x^3}{2}\\mathrm{d}x + \\int_0^2 \\frac{x^3}{4}\\mathrm{d}x = -\\frac{1}{8} + 1 = \\frac{7}{8}$。故 $\\mathrm{Cov}(X, Y) = E(X^3) - E(X)E(X^2) = \\frac{7}{8} - \\frac{1}{4}\\times\\frac{5}{6} = \\frac{21 - 5}{24} = \\frac{2}{3}$。",
+        "步骤 4（求联合分布函数值）：$F\\left(-\\frac{1}{2}, 4\\right) = P\\left(X \\le -\\frac{1}{2},\\ X^2 \\le 4\\right) = P\\left(-2 \\le X \\le -\\frac{1}{2}\\right) = \\int_{-1}^{-1/2} \\frac{1}{2}\\mathrm{d}x = \\frac{1}{4}$。"
       ],
       "examMode": {
         "kind": "big",
-        "shortAnswer": "（1）$0<y<1$ 时 $\\frac{3}{8\\sqrt{y}}$，$1\\le y<4$ 时 $\\frac{1}{8\\sqrt{y}}$；（2）$\\frac{3}{8}$；（3）$\\frac{5}{6}$。",
-        "oneLineReason": "不对称区间做 $Y=X^2$ 必在 $y=1$ 处分段：$(0,1)$ 叠两支得 $\\frac{3}{8\\sqrt{y}}$，$[1,4)$ 剩右支得 $\\frac{1}{8\\sqrt{y}}$。",
+        "shortAnswer": "（1）$0<y<1$ 为 $\\frac{3}{8\\sqrt{y}}$，$1\\le y<4$ 为 $\\frac{1}{8\\sqrt{y}}$；（2）$\\frac{2}{3}$；（3）$\\frac{1}{4}$。",
+        "oneLineReason": "不对称区间 $Y=X^2$ 分 $(0,1)$（双支）和 $[1,4)$（单支）求导；协方差用 $E(X^3)-E(X)E(X^2)=\\frac{7}{8}-\\frac{1}{4}\\cdot\\frac{5}{6}=\\frac{2}{3}$；$F(-\\frac{1}{2},4)=P(-1<X\\le -\\frac{1}{2})=\\frac{1}{4}$。",
         "triggers": [
-          "已知分段 $f_X(x)$ 且支撑区间正负不对称，求 $Y=X^2$ 或 $Y=|X|$ 的密度"
+          "非对称分段密度 $f_X(x)$ 下求非单调变换 $Y=X^2$ 的密度",
+          "求函数关系 $(X, X^2)$ 的协方差与某点联合分布函数值"
         ],
-        "template": "1. 写 $F_Y(y)=P(-\\sqrt{y}\\le X\\le\\sqrt{y})$；\n2. 画数轴标出 $-\\sqrt{y}, \\sqrt{y}$ 跨过 $f_X$ 端点的临界 $y$ 值；\n3. 分段积分出 $F_Y(y)$ 再逐段求导得 $f_Y(y)$；\n4. 校验 $\\int f_Y(y)\\mathrm{d}y=1$。",
+        "template": "1. 写 $f_Y(y)=\\frac{1}{2\\sqrt{y}}[f_X(\\sqrt{y})+f_X(-\\sqrt{y})]$，按支撑端点分 $(0,1)$ 与 $[1,4)$ 两段代入；\n2. 分别分段积分算 $E(X), E(X^2), E(X^3)$ 并代入 $\\mathrm{Cov}(X,Y)=E(X^3)-E(X)E(X^2)$；\n3. 把 $F(x,y)=P(X\\le x, X^2\\le y)$ 化为 $X$ 的交集区间再积分。",
         "steps": [
-          "$0<y<1$: $F_Y(y)=\\frac{3}{4}\\sqrt{y}\\Rightarrow f_Y(y)=\\frac{3}{8\\sqrt{y}}$",
-          "$1\\le y<4$: $F_Y(y)=\\frac{1}{2}+\\frac{1}{4}\\sqrt{y}\\Rightarrow f_Y(y)=\\frac{1}{8\\sqrt{y}}$",
-          "$P(\\frac{1}{4}<Y<1)=\\frac{3}{8}$，$E(Y)=E(X^2)=\\frac{1}{6}+\\frac{2}{3}=\\frac{5}{6}$"
+          "$f_Y(y)=\\frac{3}{8\\sqrt{y}}\\ (0<y<1)$，$\\frac{1}{8\\sqrt{y}}\\ (1\\le y<4)$",
+          "$E(X)=\\frac{1}{4},\\ E(X^2)=\\frac{5}{6},\\ E(X^3)=\\frac{7}{8} \\Rightarrow \\mathrm{Cov}(X,Y)=\\frac{2}{3}$",
+          "$F(-\\frac{1}{2}, 4) = P(-2\\le X\\le -\\frac{1}{2}) = \\int_{-1}^{-1/2}\\frac{1}{2}\\mathrm{d}x = \\frac{1}{4}$"
         ],
-        "watchout": "最大失分坑：在 $1 \\le y < 4$ 段忘记 $-\\sqrt{y} < -1$ 处 $f_X$ 已为 $0$，误把负半轴也继续套 $\\frac{1}{2}$ 积分！"
+        "watchout": "求 $f_Y(y)$ 时切记对 $y\\in[1,4)$ 仅有正支 $\\sqrt{y}$ 落在 $(-1,2)$ 内，$-\\sqrt{y}\\le -1$ 处密度为 $0$！算 $E(X)$ 和 $E(X^3)$ 时注意 $(-1,0)$ 上奇次幂积分为负值！"
       },
       "videoQuery": "概率论 随机变量函数的分布 Y=X^2 分布函数法 宋浩",
       "stemImages": [
@@ -1410,7 +1449,9 @@
           "src": "/quiz-images/prob/prob-big-piecewise-pdf.png",
           "caption": "随机变量 X 的已知分段概率密度函数 f_X(x) 图像"
         }
-      ]
+      ],
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 12
     },
     {
       "id": "prob-ch02-big-02",
@@ -1419,7 +1460,7 @@
       "knowledgePoint": "二项分布精确计算、泊松定理近似与抽样量设计",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题二 · 二项与泊松近似真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第14题",
       "stem": "设某自动生产线上产品的不合格率为 $p = 0.02$，各件产品是否合格相互独立。现进行抽样检验：\n（1）随机抽检 $30$ 件产品，分别用**二项分布精确公式**与**泊松定理近似公式**求不合格品不少于 $2$ 件的概率 $\\alpha$（保留四位小数，参考值：$0.98^{29}\\approx 0.5566,\\ e^{-0.6}\\approx 0.5488$）；\n（2）为使抽到不合格品件数为 $0$ 的概率不大于 $0.1$，至少需要抽检多少件产品？（参考值：$\\ln 0.1 \\approx -2.3026,\\ \\ln 0.98 \\approx -0.02020$）",
       "correctAnswer": "（1）精确值 $\\alpha \\approx 0.1205$，泊松近似值 $\\alpha \\approx 0.1219$；（2）至少需要抽检 $114$ 件产品。",
       "analysis": "本题为经典期末原题，同时考查“大 $n$ 小 $p$”场景下的泊松近似（$n \\ge 20,\\ p \\le 0.05$ 且 $\\lambda = np$ 适中）以及利用对数不等式确定最小样本容量。",
@@ -1469,7 +1510,9 @@
         ],
         "watchout": "计算 $0.98^n \\le 0.1$ 若误用泊松近似 $e^{-0.02n}\\le 0.1$ 会算出 $n\\ge 115.13\\Rightarrow 116$，本题 $0.98^n$ 可直接精确取对数，应优先用精确式得 $114$！"
       },
-      "videoQuery": "概率论 泊松定理 二项分布近似 宋浩"
+      "videoQuery": "概率论 泊松定理 二项分布近似 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 14
     },
     {
       "id": "prob-ch02-big-03",
@@ -1478,7 +1521,7 @@
       "knowledgePoint": "均匀分布随机变量函数期望与报童最优决策",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题二 · 期望最优化应用真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第14题",
       "stem": "国内市场对某种进口原材料的需求量 $X$（单位：吨）服从均匀分布 $U[1000, 3000]$。已知每售出一吨该原材料可获利 $2000$ 元，每积压一吨将产生 $1000$ 元亏损。问进口经销商应进货多少吨（记为 $a$ 吨），才能使平均利润达到最大？并求出最大平均利润。",
       "correctAnswer": "最优进货量 $a^* = \\dfrac{7000}{3} \\approx 2333.33$ 吨，最大平均利润为 $\\dfrac{10^7}{3} \\approx 333.33$ 万元。",
       "analysis": "本题为经典期末应用压轴题（运筹学“报童问题”原型）。核心技巧是按 $X < a$（供大于求有积压）与 $X \\ge a$（供不应求全售罄）分段写出利润函数 $Y=g(X)$，对 $E(Y)$ 关于 $a$ 求导找驻点——其本质恰对应临界分位条件 $F(a^*) = \\frac{c_u}{c_u + c_o} = \\frac{2000}{2000+1000} = \\frac{2}{3}$！",
@@ -1528,7 +1571,9 @@
         ],
         "watchout": "超级秒杀验算口诀（报童定理）：对任意连续需求分布 $F(x)$，最优进货量必满足 $F(a^*) = \\frac{\\text{单位利润}}{\\text{单位利润}+\\text{单位亏损}}$！此处 $\\frac{a^*-1000}{2000}=\\frac{2}{3}\\Rightarrow a^*=\\frac{7000}{3}$，3 秒验算防算错！"
       },
-      "videoQuery": "概率论 均匀分布 最优进货量 报童问题 数学期望 宋浩"
+      "videoQuery": "概率论 均匀分布 最优进货量 报童问题 数学期望 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 14
     },
     {
       "id": "prob-ch03-mcq-01",
@@ -1537,7 +1582,7 @@
       "knowledgePoint": "二维离散联合分布律与独立性定参",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维离散 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第5题",
       "stem": "设二维离散型随机变量 $(X, Y)$ 的联合分布律为：$P(X=1, Y=1)=\\frac{1}{6}$，$P(X=1, Y=2)=\\frac{1}{9}$，$P(X=1, Y=3)=\\frac{1}{18}$，$P(X=2, Y=1)=\\frac{1}{3}$，$P(X=2, Y=2)=\\alpha$，$P(X=2, Y=3)=\\beta$。若 $X$ 与 $Y$ 相互独立，则 $\\alpha\\beta =$（ ）。",
       "options": [
         "A. $\\frac{1}{81}$",
@@ -1575,7 +1620,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 二维离散随机变量 独立性 求参数 宋浩"
+      "videoQuery": "概率论 二维离散随机变量 独立性 求参数 宋浩",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch03-mcq-02",
@@ -1584,7 +1631,7 @@
       "knowledgePoint": "联合分布律推演与概率约束",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维离散 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第4题",
       "stem": "已知随机变量 $X_1, X_2$ 具有相同的分布律：$P(X_i=-1)=0.25$，$P(X_i=0)=0.5$，$P(X_i=1)=0.25$（$i=1,2$），且满足 $P(X_1 + X_2 = 0) = 1$，则 $P(X_1 = X_2) =$（ ）。",
       "options": [
         "A. $0$",
@@ -1622,7 +1669,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 联合分布律 边缘分布 宋浩"
+      "videoQuery": "概率论 联合分布律 边缘分布 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 4
     },
     {
       "id": "prob-ch03-mcq-03",
@@ -1631,7 +1680,7 @@
       "knowledgePoint": "边缘事件全分解（不受相关性干扰）",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维分布 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第5题",
       "stem": "设相关系数为 $-\\frac{\\sqrt{2}}{2}$ 的两个随机变量分别服从 $X \\sim U[0, 2]$，$Y \\sim E(1)$（参数为 $1$ 的指数分布），则 $P(X < 1,\\ Y < 1) + P(X < 1,\\ Y \\ge 1) =$（ ）。",
       "options": [
         "A. $0.25$",
@@ -1669,7 +1718,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 边缘分布 联合概率 期末陷阱题 宋浩"
+      "videoQuery": "概率论 边缘分布 联合概率 期末陷阱题 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch03-mcq-04",
@@ -1678,7 +1729,7 @@
       "knowledgePoint": "支撑域边界下的必然事件与不可能事件化简",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维分布 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第6题",
       "stem": "设相关系数为 $-\\frac{\\sqrt{2}}{2}$ 的两个随机变量分别服从 $X \\sim U[0, 2]$，$Y \\sim E(1)$，则 $P(X \\le 2,\\ Y > 1) + P(X < 1,\\ Y \\le 0) =$（ ）。",
       "options": [
         "A. $e^{-1}$",
@@ -1716,7 +1767,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 指数分布 均匀分布 支撑域化简 宋浩"
+      "videoQuery": "概率论 指数分布 均匀分布 支撑域化简 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch03-mcq-05",
@@ -1725,7 +1778,7 @@
       "knowledgePoint": "二维事件并集与德摩根对立转化",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维事件 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第1题",
       "stem": "已知随机变量 $(X, Y)$ 满足 $P(X > 1) = \\frac{1}{3}$，$P(Y < 2) = \\frac{1}{2}$，$P(X > 1,\\ Y < 2) = \\frac{1}{12}$，则 $P(X \\le 1,\\ Y \\ge 2) =$（ ）。",
       "options": [
         "A. $\\frac{1}{12}$",
@@ -1763,7 +1816,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 二维随机变量 事件概率 德摩根律 宋浩"
+      "videoQuery": "概率论 二维随机变量 事件概率 德摩根律 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 1
     },
     {
       "id": "prob-ch03-mcq-06",
@@ -1772,7 +1827,7 @@
       "knowledgePoint": "二维正态分布的线性组合分布",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维正态 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第6题",
       "stem": "设二维正态随机变量 $(X, Y) \\sim N(3, 16;\\ 3, 9;\\ 0.5)$（即 $\\mu_1=3,\\ \\sigma_1^2=16,\\ \\mu_2=3,\\ \\sigma_2^2=9,\\ \\rho=0.5$），若 $Z = X - Y$，则 $Z$ 的概率密度函数 $f_Z(z)$ 为（ ）。",
       "options": [
         "A. $\\frac{1}{5\\sqrt{2\\pi}}e^{-\\frac{z^2}{50}}$",
@@ -1810,7 +1865,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 二维正态分布 线性组合 余丙森"
+      "videoQuery": "概率论 二维正态分布 线性组合 余丙森",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch03-mcq-07",
@@ -1828,7 +1885,7 @@
         "D. 不再服从指数分布"
       ],
       "correctAnswer": "A. 参数为 $\\lambda_1 + \\lambda_2$ 的指数分布",
-      "analysis": "正确答案：A。求最小值的分布函数用“$1 - $ 全大于”技巧：对 $z > 0$，$F_M(z) = P(\\min(X_1, X_2) \\le z) = 1 - P(X_1 > z, X_2 > z) = 1 - P(X_1 > z)P(X_2 > z) = 1 - e^{-\\lambda_1 z}\\cdot e^{-\\lambda_2 z} = 1 - e^{-(\\lambda_1 + \\lambda_2)z}$；对 $z \\le 0$ 有 $F_M(z) = 0$。故 $M \\sim E(\\lambda_1 + \\lambda_2)$。（推广：$n$ 个独立指数元件串联系统寿命服从 $E(\\sum \\lambda_i)$！）",
+      "analysis": "正确答案：A。求最小值的分布函数用“$1 -$ 全大于”技巧：对 $z > 0$，$F_M(z) = P(\\min(X_1, X_2) \\le z) = 1 - P(X_1 > z, X_2 > z) = 1 - P(X_1 > z)P(X_2 > z) = 1 - e^{-\\lambda_1 z}\\cdot e^{-\\lambda_2 z} = 1 - e^{-(\\lambda_1 + \\lambda_2)z}$；对 $z \\le 0$ 有 $F_M(z) = 0$。故 $M \\sim E(\\lambda_1 + \\lambda_2)$。（推广：$n$ 个独立指数元件串联系统寿命服从 $E(\\sum \\lambda_i)$！）",
       "examMode": {
         "kind": "objective",
         "shortAnswer": "A",
@@ -1866,7 +1923,7 @@
       "knowledgePoint": "离散与连续独立混合变量的概率（全概率分解）",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "混合分布 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第15题",
       "stem": "已知随机变量 $X$ 与 $Y$ 相互独立，且 $X \\sim N(0, 4)$，$P(Y = -1) = \\frac{1}{4}$，$P(Y = 1) = \\frac{3}{4}$，已知 $\\Phi(1) = 0.8413$，则 $P(X - Y \\le 1) \\approx$（ ）。",
       "options": [
         "A. $0.6826$",
@@ -1904,7 +1961,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 离散加连续 随机变量分布 全概率公式 余丙森"
+      "videoQuery": "概率论 离散加连续 随机变量分布 全概率公式 余丙森",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 15
     },
     {
       "id": "prob-ch03-mcq-09",
@@ -1960,7 +2019,7 @@
       "knowledgePoint": "零均值正态随机变量绝对值的数学期望",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "二维正态 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第7题",
       "stem": "设二维正态随机变量 $(X, Y) \\sim N(3, 16;\\ 3, 9;\\ 0.5)$，则数学期望 $E(|X - Y|) =$ ____。",
       "correctAnswer": "$\\sqrt{\\frac{26}{\\pi}}$",
       "analysis": "记 $Z = X - Y$，由二维正态线性组合性质得 $E(Z) = 0$，$D(Z) = 16 + 9 - 2(0.5)(4)(3) = 13$，即 $Z \\sim N(0, 13)$（$\\sigma = \\sqrt{13}$）。对任意零均值正态变量 $Z \\sim N(0, \\sigma^2)$，有常用结论 $E(|Z|) = 2\\int_0^{+\\infty} z\\cdot\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{z^2}{2\\sigma^2}}\\,\\mathrm{d}z = \\sigma\\sqrt{\\frac{2}{\\pi}}$。代入 $\\sigma = \\sqrt{13}$ 得 $E(|X - Y|) = \\sqrt{\\frac{26}{\\pi}}$。",
@@ -1970,7 +2029,9 @@
         "oneLineReason": "$Z=X-Y\\sim N(0,13)$，套零均值正态绝对值期望公式 $E|Z|=\\sigma\\sqrt{\\frac{2}{\\pi}}=\\sqrt{\\frac{26}{\\pi}}$。",
         "quickTrick": "必背神器公式：若 $Z \\sim N(0, \\sigma^2)$，则 $E(|Z|) = \\sigma\\sqrt{\\frac{2}{\\pi}}$（考场省 5 分钟凑微分积分！）"
       },
-      "videoQuery": "概率论 正态分布 绝对值期望 公式 余丙森"
+      "videoQuery": "概率论 正态分布 绝对值期望 公式 余丙森",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 7
     },
     {
       "id": "prob-ch03-fill-02",
@@ -1979,7 +2040,7 @@
       "knowledgePoint": "离散与连续独立乘积 $Z=XY$ 的概率密度",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "函数分布 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第3题",
       "stem": "已知随机变量 $X$ 与 $Y$ 相互独立，$X$ 服从参数为 $\\lambda > 0$ 的指数分布，$Y$ 分别以概率 $p$ 与 $1 - p$ 取 $-1$ 和 $1$，则 $Z = XY$ 当 $z > 0$ 时的密度函数 $f_Z(z) =$ ____；当 $z < 0$ 时的密度函数 $f_Z(z) =$ ____。",
       "correctAnswer": "$(1 - p)\\lambda e^{-\\lambda z}$；$p\\lambda e^{\\lambda z}$",
       "analysis": "按 $Y = \\pm 1$ 用全概率公式求 $F_Z(z) = P(XY \\le z) = p P(-X \\le z) + (1-p) P(X \\le z)$。当 $z > 0$ 时，$P(-X \\le z) = 1$，$P(X \\le z) = 1 - e^{-\\lambda z}$，求导得 $f_Z(z) = (1-p)\\lambda e^{-\\lambda z}$；当 $z < 0$ 时，$P(X \\le z) = 0$，$P(-X \\le z) = P(X \\ge -z) = e^{\\lambda z}$，求导得 $f_Z(z) = p\\lambda e^{\\lambda z}$。（特别当 $p=\\frac{1}{2}$ 时即双指数/拉普拉斯分布！）",
@@ -1989,7 +2050,9 @@
         "oneLineReason": "正半轴仅由 $Y=1$ 贡献 $(1-p)\\lambda e^{-\\lambda z}$，负半轴仅由 $Y=-1$ 翻转贡献 $p\\lambda e^{\\lambda z}$。",
         "quickTrick": "正半轴加权 $(1-p)$，负半轴把指数密度镜像翻过去乘 $p$，注意 $z<0$ 时指数项是 $+\\lambda z < 0$！"
       },
-      "videoQuery": "概率论 指数分布 符号随机变量 乘积密度 余丙森"
+      "videoQuery": "概率论 指数分布 符号随机变量 乘积密度 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 3
     },
     {
       "id": "prob-ch03-fill-03",
@@ -1998,7 +2061,7 @@
       "knowledgePoint": "两正态随机变量最大值的数学期望",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "极值与期望 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第8题",
       "stem": "已知随机变量 $X_1, X_2$ 相互独立且均服从正态分布 $N(1, 1)$，则数学期望 $E[\\max(X_1, X_2)] =$ ____。",
       "correctAnswer": "$1 + \\frac{1}{\\sqrt{\\pi}}$",
       "analysis": "巧妙利用代数恒等式 $\\max(X_1, X_2) = \\frac{X_1 + X_2 + |X_1 - X_2|}{2}$！两边取期望：$E[\\max(X_1, X_2)] = \\frac{E(X_1) + E(X_2) + E(|X_1 - X_2|)}{2} = 1 + \\frac{1}{2}E(|X_1 - X_2|)$。由于 $X_1, X_2$ 独立同 $N(1, 1)$，故 $X_1 - X_2 \\sim N(0, 2)$（标准差 $\\sigma = \\sqrt{2}$），从而 $E(|X_1 - X_2|) = \\sqrt{2}\\cdot\\sqrt{\\frac{2}{\\pi}} = \\frac{2}{\\sqrt{\\pi}}$。代入得 $E[\\max(X_1, X_2)] = 1 + \\frac{1}{\\sqrt{\\pi}}$。",
@@ -2008,7 +2071,9 @@
         "oneLineReason": "神恒等式 $\\max(X_1,X_2)=\\frac{X_1+X_2+|X_1-X_2|}{2}$，$X_1-X_2\\sim N(0,2)\\Rightarrow E|X_1-X_2|=\\frac{2}{\\sqrt{\\pi}}$。",
         "quickTrick": "见到两变量求 $E[\\max]$ 或 $E[\\min]$，永远别求极值密度！直接上 $\\frac{X_1+X_2 \\pm |X_1-X_2|}{2}$ 10 秒出答案！"
       },
-      "videoQuery": "概率论 E(max(X,Y)) 正态分布 恒等式 余丙森"
+      "videoQuery": "概率论 E(max(X,Y)) 正态分布 恒等式 余丙森",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch03-fill-04",
@@ -2055,7 +2120,7 @@
       "knowledgePoint": "二维连续三角形区域边缘密度、独立性与卷积 $Z=X+Y$",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题三 · 二维连续与卷积压轴真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第13题",
       "image": "/quiz-images/prob/prob-2d-convolution.png",
       "stem": "设二维随机变量 $(X, Y)$ 具有联合概率密度函数\n$$f(x, y) = \\begin{cases} A x y^2, & 0 < y < x < 1, \\\\[4pt] 0, & \\text{其他}. \\end{cases}$$\n求：\n（1）常数 $A$ 的值；\n（2）边缘密度函数 $f_X(x),\\ f_Y(y)$，并判断 $X$ 与 $Y$ 是否相互独立；\n（3）随机变量 $Z = X + Y$ 的概率密度函数 $f_Z(z)$。",
       "correctAnswer": "（1）$A = 15$；（2）$f_X(x) = 5x^4\\ (0<x<1)$，$f_Y(y) = \\frac{15}{2}(y^2 - y^4)\\ (0<y<1)$，$X$ 与 $Y$ 不独立；（3）$f_Z(z) = \\begin{cases} \\frac{25}{64}z^4, & 0 < z \\le 1, \\\\ -\\frac{55}{64}z^4 + \\frac{15}{2}z^2 - 10z + \\frac{15}{4}, & 1 < z < 2, \\\\ 0, & \\text{其他} \\end{cases}$。",
@@ -2112,7 +2177,9 @@
           "src": "/quiz-images/prob/prob-big-triangle-domain.png",
           "caption": "二维联合密度支集三角形积分区域 D = {(x,y) | 0 < y < x < 1}"
         }
-      ]
+      ],
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 13
     },
     {
       "id": "prob-ch03-big-02",
@@ -2121,7 +2188,7 @@
       "knowledgePoint": "无界楔形域 $-y<x<y$ 的边缘密度与卷积 $Z=X+Y$",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题三 · 无界区域卷积真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第11题",
       "stem": "设二维随机变量 $(X, Y)$ 的联合概率密度函数为\n$$f(x, y) = \\begin{cases} A(y - x)e^{-y}, & -y < x < y,\\ y > 0, \\\\[4pt] 0, & \\text{其他}. \\end{cases}$$\n求：\n（1）常数 $A$；\n（2）$X, Y$ 的边缘概率密度 $f_X(x)$ 与 $f_Y(y)$；\n（3）判断 $X$ 与 $Y$ 是否相互独立；\n（4）随机变量 $Z = X + Y$ 的概率密度函数 $f_Z(z)$。",
       "correctAnswer": "（1）$A = \\dfrac{1}{4}$；（2）$f_X(x) = \\begin{cases} \\frac{1-2x}{4}e^x, & x < 0, \\\\ \\frac{1}{4}e^{-x}, & x \\ge 0 \\end{cases}$，$f_Y(y) = \\begin{cases} \\frac{1}{2}y^2 e^{-y}, & y > 0, \\\\ 0, & y \\le 0 \\end{cases}$；（3）不独立；（4）$f_Z(z) = \\begin{cases} \\dfrac{1}{2}e^{-\\frac{z}{2}}, & z > 0, \\\\ 0, & z \\le 0 \\end{cases}$（即 $Z \\sim E\\left(\\dfrac{1}{2}\\right)$）。",
       "analysis": "本题为经典的无界区域二维连续压轴题。难点有三：①求 $f_X(x)$ 时因 $|x| < y$，必须分 $x < 0$（$y$ 从 $-x$ 积到 $+\\infty$）与 $x \\ge 0$（$y$ 从 $x$ 积到 $+\\infty$）两段；②求卷积 $f_Z(z)$ 时优先选对 $y$ 积分，换元 $u = y - \\frac{z}{2}$ 可 3 秒算出精确结果 $\\frac{1}{2}e^{-z/2}$ 并检验积分和等于 $1$。",
@@ -2177,7 +2244,9 @@
           "src": "/quiz-images/prob/prob-big-wedge-domain.png",
           "caption": "二维联合密度支集无界楔形域 D = {(x,y) | -y < x < y, y > 0}"
         }
-      ]
+      ],
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 11
     },
     {
       "id": "prob-ch03-big-03",
@@ -2186,7 +2255,7 @@
       "knowledgePoint": "正方形区域密度、卷积 $Z=X+Y$ 与最小均方误差估计",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题三 · 卷积与均方误差真题",
+      "schoolBadge": "期末模拟试卷 · 第11题",
       "stem": "设二维随机变量 $(X, Y)$ 的联合概率密度函数为\n$$f(x, y) = \\begin{cases} C(x + y), & 0 < x < 1,\\ 0 < y < 1, \\\\[4pt] 0, & \\text{其他}. \\end{cases}$$\n求：\n（1）常数 $C$ 的值；\n（2）边缘密度函数 $f_X(x),\\ f_Y(y)$，并判断 $X$ 与 $Y$ 是否独立；\n（3）随机变量 $Z = X + Y$ 的概率密度函数 $f_Z(z)$；\n（4）常数 $a$ 取何值时，均方误差 $E[(Y - aX)^2]$ 达到最小？并求其最小值。",
       "correctAnswer": "（1）$C = 1$；（2）$f_X(x) = x + \\frac{1}{2}\\ (0<x<1)$，$f_Y(y) = y + \\frac{1}{2}\\ (0<y<1)$，不独立；（3）$f_Z(z) = \\begin{cases} z^2, & 0 < z \\le 1, \\\\ z(2-z), & 1 < z < 2, \\\\ 0, & \\text{其他} \\end{cases}$；（4）$a = \\dfrac{4}{5}$ 时最小，最小值为 $\\dfrac{3}{20}$。",
       "analysis": "本题为经典期末全能压轴题，把“二维定参 + 边缘独立 + 卷积公式 + 最小均方误差（线性预测）”串联于一题。注意即使支撑域是正方形，由于 $x + y$ 无法拆成 $g(x)h(y)$ 的乘积形式，$X$ 与 $Y$ 依然不独立！",
@@ -2236,7 +2305,9 @@
         ],
         "watchout": "注意本题是**无截距**线性预测 $E[(Y-aX)^2]$，最优 $a^* = \\frac{E(XY)}{E(X^2)}$，切勿套成有截距回归斜率 $\\frac{\\mathrm{Cov}(X,Y)}{D(X)}$！"
       },
-      "videoQuery": "概率论 二维连续 卷积 最小均方误差 E(Y-aX)^2 余丙森"
+      "videoQuery": "概率论 二维连续 卷积 最小均方误差 E(Y-aX)^2 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 11
     },
     {
       "id": "prob-ch03-big-04",
@@ -2245,7 +2316,7 @@
       "knowledgePoint": "变量可分离二维密度独立性判定与半带状域卷积",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题三 · 独立与卷积真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第10题",
       "stem": "设二维随机变量 $(X, Y)$ 的联合概率密度函数为\n$$f(x, y) = \\begin{cases} a e^{-(x+y)}, & 0 \\le x \\le 1,\\ y > 0, \\\\[4pt] 0, & \\text{其他}. \\end{cases}$$\n求：\n（1）常数 $a$；\n（2）边缘概率密度 $f_X(x),\\ f_Y(y)$，并判断 $X$ 与 $Y$ 是否相互独立；\n（3）随机变量 $Z = X + Y$ 的概率密度函数 $f_Z(z)$。",
       "correctAnswer": "（1）$a = \\dfrac{e}{e - 1}$（或 $\\dfrac{1}{1 - e^{-1}}$）；（2）$f_X(x) = \\frac{e}{e-1}e^{-x}\\ (0\\le x\\le 1)$，$f_Y(y) = e^{-y}\\ (y>0)$，$X$ 与 $Y$ **相互独立**；（3）$f_Z(z) = \\begin{cases} \\frac{e}{e-1} z e^{-z}, & 0 < z \\le 1, \\\\ \\frac{e}{e-1} e^{-z}, & z > 1, \\\\ 0, & z \\le 0 \\end{cases}$。",
       "analysis": "本题为经典期末真题，与前一题形成鲜明对比：此处支撑域 $[0,1]\\times(0,+\\infty)$ 是正放半带状矩形，且密度可因子分解为 $a e^{-x}\\cdot e^{-y}$，故 $X$ 与 $Y$ 严格相互独立！求卷积时 $f(x, z-x) = a e^{-z}$ 恰好与积分变量 $x$ 无关，是考场送分大题。",
@@ -2295,7 +2366,9 @@
         ],
         "watchout": "千万别顺手把 $a$ 写成 $1$！因为 $x$ 的范围是有限区间 $[0,1]$（积分是 $1-e^{-1}$）而不是 $(0,+\\infty)$！"
       },
-      "videoQuery": "概率论 二维指数分布 卷积公式 独立性 宋浩"
+      "videoQuery": "概率论 二维指数分布 卷积公式 独立性 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch03-big-05",
@@ -2304,7 +2377,7 @@
       "knowledgePoint": "离散随机变量最大/最小值 $(U,V)$ 联合分布律、独立性与协方差",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题三 · 二维离散极值真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第10题",
       "stem": "设随机变量 $X, Y$ 相互独立同分布，且 $X$ 的分布律为 $P(X = 1) = \\frac{2}{3}$，$P(X = 2) = \\frac{1}{3}$。令 $U = \\max(X, Y)$，$V = \\min(X, Y)$。求：\n（1）$(U, V)$ 的联合分布律及边缘分布律；\n（2）判断 $U$ 与 $V$ 是否相互独立；\n（3）求 $U$ 与 $V$ 的协方差 $\\mathrm{Cov}(U, V)$。",
       "correctAnswer": "（1）$P(U=1,V=1)=\\frac{4}{9}$，$P(U=1,V=2)=0$，$P(U=2,V=1)=\\frac{4}{9}$，$P(U=2,V=2)=\\frac{1}{9}$；（2）不独立；（3）$\\mathrm{Cov}(U, V) = \\dfrac{4}{81}$。",
       "analysis": "本题为经典期末真题，展示如何把 $(X, Y)$ 的 4 个离散样本点映射到 $(U, V) = (\\max, \\min)$。注意 $U \\ge V$ 恒成立导致 $P(U=1, V=2) = 0$，仅凭这一个零格点即可一秒判定 $U, V$ 不独立！",
@@ -2353,7 +2426,9 @@
         ],
         "watchout": "算 $P(U=2, V=1)$ 千万别漏掉 $(X=2, Y=1)$ 与 $(X=1, Y=2)$ 两种对称顺序，漏乘 2 会导致总概率和不为 1！"
       },
-      "videoQuery": "概率论 max min 联合分布律 协方差 宋浩"
+      "videoQuery": "概率论 max min 联合分布律 协方差 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch04-mcq-01",
@@ -2362,7 +2437,7 @@
       "knowledgePoint": "独立变量线性组合的方差与相关系数",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第7题",
       "stem": "设随机变量 $X$ 与 $Y$ 相互独立且均服从均匀分布 $U[2, 8]$，令 $Z = 2X - Y$，则 $D(Z)$ 与相关系数 $\\rho(Z, Y)$ 分别为（ ）。",
       "options": [
         "A. $9,\\ -\\frac{\\sqrt{5}}{5}$",
@@ -2400,7 +2475,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 方差性质 相关系数 线性组合 宋浩"
+      "videoQuery": "概率论 方差性质 相关系数 线性组合 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 7
     },
     {
       "id": "prob-ch04-mcq-02",
@@ -2409,7 +2486,7 @@
       "knowledgePoint": "切比雪夫不等式概率下界估计",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "切比雪夫 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第8题",
       "stem": "已知随机变量 $X$ 满足 $E(X) = 5$，$D(X) = 4$，利用切比雪夫不等式估计概率 $P(0 \\le X \\le 10)$ 的下界为（ ）。",
       "options": [
         "A. $0.16$",
@@ -2447,7 +2524,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 切比雪夫不等式 估计概率 宋浩"
+      "videoQuery": "概率论 切比雪夫不等式 估计概率 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch04-mcq-03",
@@ -2503,7 +2582,7 @@
       "knowledgePoint": "利用泊松分布二阶原点矩巧算无穷级数",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第6题",
       "stem": "利用概率论知识计算无穷级数 $\\displaystyle \\sum_{k=0}^{+\\infty} (k^2 + 1)\\frac{4^k}{k!}e^{-4}$ 的值为（ ）。",
       "options": [
         "A. $5$",
@@ -2541,7 +2620,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 泊松分布 求级数和 E(X^2) 余丙森"
+      "videoQuery": "概率论 泊松分布 求级数和 E(X^2) 余丙森",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch04-mcq-05",
@@ -2550,7 +2631,7 @@
       "knowledgePoint": "协方差双线性性与指数/二项方差综合",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第7题",
       "stem": "设随机变量 $X$ 服从参数为 $\\lambda = \\frac{1}{2}$ 的指数分布（即 $\\Gamma(1, \\frac{1}{2})$），$Y \\sim B(100, 0.03)$，且 $X$ 与 $Y$ 相互独立，则 $\\mathrm{Cov}(2X - 3Y + 1,\\ X + Y) =$（ ）。",
       "options": [
         "A. $-0.73$",
@@ -2588,7 +2669,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 协方差 性质 双线性 宋浩"
+      "videoQuery": "概率论 协方差 性质 双线性 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 7
     },
     {
       "id": "prob-ch04-mcq-06",
@@ -2597,7 +2680,7 @@
       "knowledgePoint": "严格线性关系下的相关系数 $\\rho=\\pm 1$",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "相关系数 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第4题",
       "stem": "将一段长度为 $L$ 的木棒从中随机折断成两段，记两段长度的较大值为 $X$，较小值为 $Y$，则 $X$ 与 $Y$ 的相关系数 $\\rho_{XY} =$（ ）。",
       "options": [
         "A. $0$",
@@ -2635,7 +2718,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 相关系数 等于正负1 线性关系 宋浩"
+      "videoQuery": "概率论 相关系数 等于正负1 线性关系 宋浩",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 4
     },
     {
       "id": "prob-ch04-mcq-07",
@@ -2644,7 +2729,7 @@
       "knowledgePoint": "几何分布与负二项分布的期望（期望可加性）",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第2题",
       "stem": "向目标独立重复射击直至累计命中 $6$ 次为止，已知每次射击命中的概率均为 $\\frac{3}{4}$，则总射击次数 $X$ 的数学期望 $E(X) =$（ ）。",
       "options": [
         "A. $4.5$",
@@ -2682,7 +2767,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 几何分布 负二项分布 数学期望 余丙森"
+      "videoQuery": "概率论 几何分布 负二项分布 数学期望 余丙森",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 2
     },
     {
       "id": "prob-ch04-mcq-08",
@@ -2691,7 +2778,7 @@
       "knowledgePoint": "示性随机变量分解法求数学期望（分球入盒）",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期望分解 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第6题",
       "stem": "将 $n$ 只球相互独立且等可能地放入 $N$ 个盒子中，则最终**有球的盒子数** $X$ 的数学期望 $E(X) =$（ ）。",
       "options": [
         "A. $N\\left(1 - \\frac{1}{N}\\right)^n$",
@@ -2729,7 +2816,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 示性随机变量 分球入盒 期望分解 宋浩"
+      "videoQuery": "概率论 示性随机变量 分球入盒 期望分解 宋浩",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch04-mcq-09",
@@ -2785,7 +2874,7 @@
       "knowledgePoint": "泊松分布与切比雪夫不等式",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "切比雪夫 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第5题",
       "stem": "设随机变量 $X \\sim P(\\lambda)\\ (\\lambda > 0)$，由切比雪夫不等式可得 $P(|X - \\lambda| < 3\\sqrt{\\lambda}) \\ge$（ ）。",
       "options": [
         "A. $\\frac{1}{9}$",
@@ -2823,7 +2912,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 切比雪夫不等式 k倍标准差 宋浩"
+      "videoQuery": "概率论 切比雪夫不等式 k倍标准差 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 5
     },
     {
       "id": "prob-ch04-fill-01",
@@ -2832,7 +2923,7 @@
       "knowledgePoint": "二维正态线性组合二阶矩与相关系数",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第6题",
       "stem": "设二维随机变量 $(X, Y) \\sim N(1, 4;\\ 0, 16;\\ 0.5)$，令 $U = 2X - Y$，$V = X + Y$，则 $E[(2X - Y + 4)^2] =$ ____，相关系数 $\\rho(U, V) =$ ____。",
       "correctAnswer": "$52$；$-\\frac{\\sqrt{7}}{14}$",
       "analysis": "由题知 $E(X)=1,\\ D(X)=4\\ (\\sigma_1=2)$；$E(Y)=0,\\ D(Y)=16\\ (\\sigma_2=4)$；$\\mathrm{Cov}(X,Y) = 0.5\\times 2\\times 4 = 4$。于是 $E(U) = 2(1)-0 = 2$，$D(U) = 4D(X) + D(Y) - 4\\mathrm{Cov}(X,Y) = 16 + 16 - 16 = 16$，从而 $E[(U+4)^2] = D(U+4) + [E(U+4)]^2 = 16 + (2+4)^2 = 52$。再算 $D(V) = 4 + 16 + 2(4) = 28$，$\\mathrm{Cov}(U,V) = \\mathrm{Cov}(2X-Y, X+Y) = 2D(X) + \\mathrm{Cov}(X,Y) - D(Y) = 8 + 4 - 16 = -4$，故 $\\rho(U,V) = \\frac{-4}{\\sqrt{16\\times 28}} = -\\frac{1}{2\\sqrt{7}} = -\\frac{\\sqrt{7}}{14}$。",
@@ -2842,7 +2933,9 @@
         "oneLineReason": "$\\mathrm{Cov}(X,Y)=4$，$D(U)=16\\Rightarrow E[(U+4)^2]=16+6^2=52$；$D(V)=28,\\mathrm{Cov}(U,V)=-4\\Rightarrow\\rho=-\\frac{\\sqrt{7}}{14}$。",
         "quickTrick": "算 $E[(U+4)^2]$ 永远用 $D(U)+[E(U)+4]^2$，绝不要硬展开三项平方！"
       },
-      "videoQuery": "概率论 二维正态 线性组合 协方差 相关系数 宋浩"
+      "videoQuery": "概率论 二维正态 线性组合 协方差 相关系数 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch04-fill-02",
@@ -2851,7 +2944,7 @@
       "knowledgePoint": "泊松分布四阶原点矩与独立平方和方差",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "高阶矩 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第6题",
       "stem": "设总体 $X \\sim P(3)$，$X_1, X_2, \\dots, X_n$ 是来自 $X$ 的简单随机样本，令 $Y = X_1^2 + X_2^2 + \\cdots + X_n^2$，则 $D(Y) =$ ____。",
       "correctAnswer": "$165n$",
       "analysis": "因 $X_1,\\dots,X_n$ 独立同分布，$D(Y) = n D(X^2) = n\\{E(X^4) - [E(X^2)]^2\\}$。利用泊松分布下降阶乘矩公式 $E[X(X-1)\\cdots(X-k+1)] = \\lambda^k$（对 $X \\sim P(3)$）：$E(X)=3$，$E[X(X-1)]=9 \\Rightarrow E(X^2)=12$；$E[X(X-1)(X-2)]=27 \\Rightarrow E(X^3)=27+3(12)-2(3)=57$；$E[X(X-1)(X-2)(X-3)]=81 \\Rightarrow E(X^4)=81+6(57)-11(12)+6(3)=309$。故 $D(X^2) = 309 - 12^2 = 165$，$D(Y) = 165n$。",
@@ -2861,7 +2954,9 @@
         "oneLineReason": "泊松下降阶乘矩 $E[X^{\\underline{k}}]=\\lambda^k$ 算出 $E(X^2)=12,\\ E(X^4)=309\\Rightarrow D(X^2)=165\\Rightarrow D(Y)=165n$。",
         "quickTrick": "泊松分布高阶矩神技：$E[X(X-1)\\cdots(X-k+1)]=\\lambda^k$，通用公式 $D(X^2)=\\lambda(4\\lambda^2+6\\lambda+1)$，代 $\\lambda=3$ 秒出 $165$！"
       },
-      "videoQuery": "概率论 泊松分布 四阶矩 下降阶乘矩 余丙森"
+      "videoQuery": "概率论 泊松分布 四阶矩 下降阶乘矩 余丙森",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 6
     },
     {
       "id": "prob-ch04-fill-03",
@@ -2870,7 +2965,7 @@
       "knowledgePoint": "二项总体样本方差与样本均值平方的期望",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "数字特征 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第9题",
       "stem": "某多雨城市冬季每周下雨天数 $X \\sim B(7, 0.6)$，现从中随机抽取容量为 $7$ 的简单随机样本 $X_1, X_2, \\dots, X_7$，设 $\\bar{X}, S^2$ 为样本均值与样本方差，则 $E(S^2 + \\bar{X}^2) =$ ____。",
       "correctAnswer": "$19.56$（或 $\\frac{489}{25}$）",
       "analysis": "总体 $X \\sim B(7, 0.6)$ 的期望 $\\mu = 7 \\times 0.6 = 4.2$，方差 $\\sigma^2 = 7 \\times 0.6 \\times 0.4 = 1.68$。对任意二阶矩存在的总体，样本方差无偏即 $E(S^2) = \\sigma^2 = 1.68$；样本均值满足 $E(\\bar{X}) = \\mu = 4.2$，$D(\\bar{X}) = \\frac{\\sigma^2}{n} = \\frac{1.68}{7} = 0.24$，故 $E(\\bar{X}^2) = D(\\bar{X}) + [E(\\bar{X})]^2 = 0.24 + 4.2^2 = 17.88$。相加得 $E(S^2 + \\bar{X}^2) = 1.68 + 17.88 = 19.56$。",
@@ -2880,7 +2975,9 @@
         "oneLineReason": "$E(S^2)=\\sigma^2=1.68$，$E(\\bar{X}^2)=\\frac{\\sigma^2}{7}+\\mu^2=0.24+17.64=17.88$，相加得 $19.56$。",
         "quickTrick": "永远记住 $E(\\bar{X}^2) = \\frac{\\sigma^2}{n} + \\mu^2$，千万别把 $E(\\bar{X}^2)$ 漏加方差写成 $\\mu^2$！"
       },
-      "videoQuery": "概率论 样本均值平方期望 样本方差期望 宋浩"
+      "videoQuery": "概率论 样本均值平方期望 样本方差期望 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch04-fill-04",
@@ -2927,7 +3024,7 @@
       "knowledgePoint": "离散联合分布表缺参定值、条件概率与 $E(X^2+Y^2)$",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题四 · 联合分布与数字特征真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第11题",
       "stem": "设二维离散型随机变量 $(X, Y)$ 的联合分布律如下：\n- 当 $X = -1$ 时：$P(-1,-1)=\\frac{1}{8}$，$P(-1,0)=\\frac{1}{12}$，$P(-1,1)=c$；\n- 当 $X = 0$ 时：$P(0,-1)=a$，$P(0,0)=b$，$P(0,1)=\\frac{1}{6}$；\n- 当 $X = 1$ 时：$P(1,-1)=\\frac{1}{6}$，$P(1,0)=\\frac{1}{8}$，$P(1,1)=\\frac{1}{12}$。\n设 $F(x, y)$ 为 $(X, Y)$ 的联合分布函数，已知 $F\\left(\\frac{1}{2}, \\frac{1}{2}\\right) = \\frac{1}{3}$ 且 $\\mathrm{Cov}(X, Y) = -\\frac{49}{576}$。求：\n（1）常数 $a, b, c$ 的值；\n（2）条件概率 $P(X \\ge 0 \\mid Y = 1)$；\n（3）数学期望 $E(X^2 + Y^2)$。",
       "correctAnswer": "（1）$a = \\dfrac{1}{24},\\ b = \\dfrac{1}{12},\\ c = \\dfrac{1}{8}$；（2）$\\dfrac{2}{3}$；（3）$\\dfrac{17}{12}$。",
       "analysis": "本题为经典的 15 分离散综合真题！核心突破口是把 $F(\\frac{1}{2}, \\frac{1}{2}) = P(X \\le 0, Y \\le 0) = \\frac{1}{3}$ 与总概率和为 $1$ 相减，先一秒解出 $c = \\frac{1}{8}$，再利用 $\\mathrm{Cov}(X, Y)$ 方程把 $a$ 解出来，最后回代求 $b$，完全避免三元硬联立！",
@@ -2977,7 +3074,9 @@
         ],
         "watchout": "算 $E(X)$ 时 $X=-1$ 与 $X=1$ 的符号千万别搞反（$E(X)=\\frac{3}{8}-\\frac{1}{3}=+\\frac{1}{24}$）；算 $E(X^2+Y^2)$ 务必拆分 $E(X^2)+E(Y^2)$，不要逐个乘 9 个格子！"
       },
-      "videoQuery": "概率论 离散联合分布律 协方差 反求参数 宋浩"
+      "videoQuery": "概率论 离散联合分布律 协方差 反求参数 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 11
     },
     {
       "id": "prob-ch04-big-02",
@@ -2986,7 +3085,7 @@
       "knowledgePoint": "多项分布（有放回取球）联合分布律与协方差计算",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题四 · 取球模型与协方差真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第12题",
       "stem": "设一袋中有 $1$ 个红球、$2$ 个白球、$3$ 个黑球，现**有放回**地从袋中先后随机取两次球（每次取 1 球）。记 $X, Y, Z$ 分别表示两次取得的红球、白球、黑球的个数。求：\n（1）$(X, Y)$ 的联合分布律及边缘分布律；\n（2）$X$ 与 $Y$ 的协方差 $\\mathrm{Cov}(X, Y)$，以及 $X$ 与 $Z$ 的协方差 $\\mathrm{Cov}(X, Z)$。",
       "correctAnswer": "（1）$P(0,0)=\\frac{1}{4},\\ P(0,1)=\\frac{1}{3},\\ P(0,2)=\\frac{1}{9},\\ P(1,0)=\\frac{1}{6},\\ P(1,1)=\\frac{1}{9},\\ P(2,0)=\\frac{1}{36}$，其余为 $0$；（2）$\\mathrm{Cov}(X, Y) = -\\dfrac{1}{9}$，$\\mathrm{Cov}(X, Z) = -\\dfrac{1}{6}$。",
       "analysis": "本题为经典多项分布取球模型（2020年期末原题）。利用 $Z = 2 - X - Y$ 结合协方差线性性质 $\\mathrm{Cov}(X, Z) = -D(X) - \\mathrm{Cov}(X, Y)$ 即可一步求出结果；更可用多项分布通用结论 $\\mathrm{Cov}(X_i, X_j) = -n p_i p_j$ 一秒交叉验算防算错！",
@@ -3035,7 +3134,9 @@
         ],
         "watchout": "算 $D(X)$ 时最易算错 $E(X^2)-[E(X)]^2$，直接用二项方差 $2\\cdot\\frac{1}{6}\\cdot\\frac{5}{6}=\\frac{5}{18}$ 且用多项分布公式 $-n p_1 p_3 = -\\frac{1}{6}$ 交叉验算！"
       },
-      "videoQuery": "概率论 取球问题 联合分布律 协方差 多项分布 宋浩"
+      "videoQuery": "概率论 取球问题 联合分布律 协方差 多项分布 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 12
     },
     {
       "id": "prob-ch04-big-03",
@@ -3044,7 +3145,7 @@
       "knowledgePoint": "二维连续分布诱导的示性变量 $(U,V)$ 联合分布、方差与相关系数",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题四 · 几何概型转离散特征真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第12题",
       "stem": "假设随机变量 $X$ 与 $Y$ 相互独立，同服从区间 $[0, 2]$ 上的均匀分布。定义两个示性随机变量：\n$$U = \\begin{cases} 0, & X + Y < 1, \\\\ 1, & X + Y \\ge 1; \\end{cases}\\qquad V = \\begin{cases} 0, & X + Y < 2, \\\\ 1, & X + Y \\ge 2. \\end{cases}$$\n求：\n（1）$(U, V)$ 的联合分布律及边缘分布律；\n（2）$D(U + V)$；\n（3）$U$ 与 $V$ 的相关系数 $\\rho(U, V)$。",
       "correctAnswer": "（1）$P(0,0)=\\frac{1}{8},\\ P(0,1)=0,\\ P(1,0)=\\frac{3}{8},\\ P(1,1)=\\frac{1}{2}$；（2）$D(U+V) = \\dfrac{31}{64}$；（3）$\\rho(U, V) = \\dfrac{\\sqrt{7}}{7}$。",
       "analysis": "本题为经典连续转离散（几何面积 -> 联合分布表 -> 数字特征）真题。在边长为 2 的正方形 $[0,2]\\times[0,2]$ 内画出两条平行线 $x+y=1$ 与 $x+y=2$，三块面积占比一目了然！",
@@ -3100,7 +3201,9 @@
           "src": "/quiz-images/prob/prob-big-indicator-square.png",
           "caption": "区域 [0, 2]² 上示性随机变量 (U, V) 的几何分区示意图"
         }
-      ]
+      ],
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 12
     },
     {
       "id": "prob-ch04-big-04",
@@ -3600,7 +3703,7 @@
       "knowledgePoint": "均方误差收敛与样本容量确定",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "大数定律 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第8题",
       "stem": "设 $X_1, X_2, \\dots, X_n$ 为来自正态总体 $N(\\mu, 4)$ 的简单随机样本，为使样本均值的均方误差满足 $E(|\\bar{X} - \\mu|^2) \\le 0.1$，则样本容量 $n$ 至少应取 ____。",
       "correctAnswer": "$40$",
       "analysis": "因为 $E(\\bar{X}) = \\mu$，故 $E(|\\bar{X} - \\mu|^2) = D(\\bar{X}) = \\frac{\\sigma^2}{n} = \\frac{4}{n}$。令 $\\frac{4}{n} \\le 0.1$，解得 $n \\ge 40$，即样本容量至少应取 $40$。",
@@ -3610,7 +3713,9 @@
         "oneLineReason": "$E(|\\bar{X}-\\mu|^2)=D(\\bar{X})=\\frac{4}{n}\\le 0.1\\Rightarrow n\\ge 40$。",
         "quickTrick": "认清 $E(|\\bar{X}-\\mu|^2)$ 就是样本均值方差 $D(\\bar{X})=\\frac{\\sigma^2}{n}$，一秒解出！"
       },
-      "videoQuery": "概率论 样本均值方差 均方收敛 宋浩"
+      "videoQuery": "概率论 样本均值方差 均方收敛 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch05-big-01",
@@ -3619,7 +3724,7 @@
       "knowledgePoint": "蒙特卡洛法估计 $\\pi$：切比雪夫不等式与中心极限定理样本量对比",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题五 · 切比雪夫 vs CLT 压轴真题",
+      "schoolBadge": "期末模拟试卷 · 第7题",
       "stem": "设 $X_1, X_2, \\dots, X_{2n}$ 是来自均匀分布 $U(0, 1)$ 的 $2n$ 个独立样本，将其两两配对构造随机变量（蒙特卡洛法估计圆周率 $\\pi$）：\n$$Y_k = \\begin{cases} 4, & X_{2k-1}^2 + X_{2k}^2 < 1, \\\\ 0, & \\text{其他}, \\end{cases}\\qquad (k = 1, 2, \\dots, n),\\qquad \\bar{Y} = \\frac{1}{n}\\sum_{k=1}^n Y_k.$$\n求：\n（1）数学期望 $E(\\bar{Y})$ 与单个变量的方差 $D(Y_k)$；\n（2）利用**切比雪夫不等式**估计 $n$ 至少应取多少，才能保证 $P(|\\bar{Y} - E(\\bar{Y})| \\le 0.1) \\ge 0.9$；\n（3）利用**中心极限定理**估计 $n$ 至少应取多少，才能保证 $P(|\\bar{Y} - E(\\bar{Y})| \\le 0.1) \\ge 0.9$。（取 $\\pi \\approx 3.1416,\\ u_{0.05} = 1.645$）",
       "correctAnswer": "（1）$E(\\bar{Y}) = \\pi$，$D(Y_k) = \\pi(4 - \\pi) \\approx 2.6968$；（2）切比雪夫不等式至少取 $n = 2697$；（3）中心极限定理至少取 $n = 730$。",
       "analysis": "本题取材自经典期末压轴真题，完美呈现了蒙特卡洛随机模拟估计 $\\pi$ 的数学原理，并直观对比了“保守的切比雪夫界（需 2697 组）”与“精确的中心极限定理近似（仅需 730 组，样本量减少约 73%）”之间的威力差距！",
@@ -3674,7 +3779,9 @@
           "src": "/quiz-images/prob/prob-big-montecarlo-pi.png",
           "caption": "蒙特卡洛法估计圆周率 π 的单位正方形投点模型"
         }
-      ]
+      ],
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 7
     },
     {
       "id": "prob-ch05-big-02",
@@ -3835,7 +3942,7 @@
       "knowledgePoint": "由二维正态密度配方识别独立边缘并构造 $F$ 分布",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第10题",
       "stem": "已知二维随机变量 $(X, Y)$ 的联合概率密度为 $f(x, y) = \\frac{1}{12\\pi} e^{-\\frac{1}{72}(9x^2 + 4y^2 - 8y + 4)}$（$-\\infty < x, y < +\\infty$），则统计量 $\\frac{9X^2}{4(Y - 1)^2}$ 服从（ ）。",
       "options": [
         "A. $\\chi^2(2)$",
@@ -3873,7 +3980,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 二维正态配方 F分布 抽样分布 余丙森"
+      "videoQuery": "概率论 二维正态配方 F分布 抽样分布 余丙森",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch06-mcq-04",
@@ -3882,7 +3991,7 @@
       "knowledgePoint": "线性组合标准化构造 $\\chi^2(2)$ 分布",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 综合测试真题",
+      "schoolBadge": "综合测试卷 · 第9题",
       "stem": "设 $X_1, X_2, X_3, X_4$ 是来自正态总体 $N(0, 3^2)$ 的简单随机样本，若统计量 $W = m(3X_1 - 2X_2)^2 + n(4X_3 - X_4)^2 \\sim \\chi^2(2)$，则常数 $m, n$ 分别为（ ）。",
       "options": [
         "A. $m = \\frac{1}{13},\\ n = \\frac{1}{17}$",
@@ -3920,7 +4029,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 抽样分布 卡方分布待定系数 宋浩"
+      "videoQuery": "概率论 抽样分布 卡方分布待定系数 宋浩",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch06-mcq-05",
@@ -3929,7 +4040,7 @@
       "knowledgePoint": "正态样本构造 $t$ 分布统计量与自由度判定",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第8题",
       "stem": "设 $X_1, X_2, \\dots, X_{11}$ 为来自总体 $X \\sim N(0, 4)$ 的简单随机样本，则统计量 $T = \\frac{3}{\\sqrt{2}}\\cdot\\frac{X_1 - X_2}{\\sqrt{\\sum_{i=3}^{11} X_i^2}}$ 服从（ ）。",
       "options": [
         "A. $N(0, 1)$",
@@ -3967,7 +4078,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 抽样分布 t分布自由度判定 宋浩"
+      "videoQuery": "概率论 抽样分布 t分布自由度判定 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch06-mcq-06",
@@ -3976,7 +4089,7 @@
       "knowledgePoint": "零均值正态样本 $\\bar{X}^2$ 与 $S^2$ 的线性无偏组合",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第9题",
       "stem": "设简单随机样本 $X_1, X_2, \\dots, X_n$ 来自正态总体 $N(0, \\sigma^2)$，当常数 $c =$（ ）时，有 $E(\\bar{X}^2 + c S^2) = \\sigma^2$。",
       "options": [
         "A. $\\frac{1}{n}$",
@@ -4014,7 +4127,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 样本均值平方期望 样本方差无偏性 宋浩"
+      "videoQuery": "概率论 样本均值平方期望 样本方差无偏性 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch06-mcq-07",
@@ -4070,7 +4185,7 @@
       "knowledgePoint": "正交线性组合独立性与 $t(1)$ 分布构造",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第10题",
       "stem": "已知 $X_1, X_2, X_3$ 相互独立且同服从 $N(0, \\sigma^2)$，若统计量 $T = \\frac{k(X_1 + X_2 + X_3)}{|X_2 - X_3|}$ 服从 $t(1)$ 分布，则正常数 $k =$（ ）。",
       "options": [
         "A. $\\frac{\\sqrt{6}}{3}$",
@@ -4108,7 +4223,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 正态样本 正交独立 t(1)分布 构造 余丙森"
+      "videoQuery": "概率论 正态样本 正交独立 t(1)分布 构造 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch06-mcq-09",
@@ -4164,7 +4281,7 @@
       "knowledgePoint": "正态样本 $\\bar{X}$ 与 $S^2$ 独立性及差平方和期望",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第8题",
       "stem": "设 $X_1, X_2, \\dots, X_{10}$ 是来自正态总体 $N(3, 4)$ 的简单随机样本，$\\bar{X}, S^2$ 为样本均值与样本方差，则 $E\\left[\\sum_{i=1}^5 (X_{2i} - X_{2i-1})^2\\right] =$ ____，$E(\\bar{X} S^2) =$ ____。",
       "correctAnswer": "$40$；$12$",
       "analysis": "每一对差 $X_{2i} - X_{2i-1} \\sim N(3 - 3,\\ 4 + 4) = N(0, 8)$，故 $E[(X_{2i} - X_{2i-1})^2] = D(X_{2i} - X_{2i-1}) + 0^2 = 8$，5 项求和期望为 $5 \\times 8 = 40$。又因总体为正态分布，由费希尔定理 $\\bar{X}$ 与 $S^2$ 相互独立，故 $E(\\bar{X} S^2) = E(\\bar{X})E(S^2) = \\mu\\sigma^2 = 3 \\times 4 = 12$。",
@@ -4174,7 +4291,9 @@
         "oneLineReason": "每对差方差为 $8$ 故 5 对平方和期望为 $40$；正态样本 $\\bar{X}$ 与 $S^2$ 独立故 $E(\\bar{X}S^2)=3\\times 4=12$。",
         "quickTrick": "见到正态样本算 $E(\\bar{X} S^2)$ 立刻用费希尔定理拆成 $E(\\bar{X})E(S^2) = \\mu\\sigma^2$！"
       },
-      "videoQuery": "概率论 正态样本 样本均值与样本方差独立 E(Xbar S^2) 宋浩"
+      "videoQuery": "概率论 正态样本 样本均值与样本方差独立 E(Xbar S^2) 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch06-fill-02",
@@ -4183,7 +4302,7 @@
       "knowledgePoint": "样本二阶中心矩 $M_2^*$ 的期望、方差及与 $\\bar{X}$ 的独立性",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第10题",
       "stem": "已知总体 $X \\sim N(1, \\sigma^2)$，$X_1, X_2, \\dots, X_n$ 是一组简单随机样本，记样本二阶中心矩 $M_2^* = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\bar{X})^2$，则 $E(\\bar{X} M_2^*) =$ ____，$D(M_2^*) =$ ____。",
       "correctAnswer": "$\\frac{n-1}{n}\\sigma^2$；$\\frac{2(n-1)}{n^2}\\sigma^4$",
       "analysis": "注意到 $M_2^* = \\frac{n-1}{n}S^2$，因总体正态故 $\\bar{X}$ 与 $M_2^*$ 相互独立，于是 $E(\\bar{X} M_2^*) = E(\\bar{X})E(M_2^*) = 1\\cdot\\frac{n-1}{n}\\sigma^2 = \\frac{n-1}{n}\\sigma^2$。又由 $\\frac{n M_2^*}{\\sigma^2} = \\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n - 1)$ 知其方差为 $2(n - 1)$，提取常数平方得 $D(M_2^*) = \\frac{\\sigma^4}{n^2} \\cdot 2(n - 1) = \\frac{2(n - 1)}{n^2}\\sigma^4$。",
@@ -4193,7 +4312,9 @@
         "oneLineReason": "$M_2^*=\\frac{n-1}{n}S^2$ 与 $\\bar{X}$ 独立；由 $\\frac{nM_2^*}{\\sigma^2}\\sim\\chi^2(n-1)$ 提系数平方秒出 $D(M_2^*)$。",
         "quickTrick": "算 $D(S^2)$ 或 $D(M_2^*)$ 永远利用 $\\chi^2(n-1)$ 方差等于 $2(n-1)$，绝不要硬展开四次方！"
       },
-      "videoQuery": "概率论 样本方差的方差 D(S^2) 卡方分布 宋浩"
+      "videoQuery": "概率论 样本方差的方差 D(S^2) 卡方分布 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch06-fill-03",
@@ -4202,7 +4323,7 @@
       "knowledgePoint": "非正态总体样本均值二阶原点矩",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "抽样分布 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第9题",
       "stem": "设总体 $X \\sim U[0, 2]$，$X_1, X_2, \\dots, X_n$ 为来自总体 $X$ 的简单随机样本，则 $E(\\bar{X}^2) =$ ____。",
       "correctAnswer": "$1 + \\frac{1}{3n}$",
       "analysis": "总体 $X \\sim U[0, 2]$ 的期望 $\\mu = 1$，方差 $\\sigma^2 = \\frac{(2 - 0)^2}{12} = \\frac{1}{3}$。对任意总体均有 $E(\\bar{X}) = \\mu = 1$，$D(\\bar{X}) = \\frac{\\sigma^2}{n} = \\frac{1}{3n}$，因此 $E(\\bar{X}^2) = D(\\bar{X}) + [E(\\bar{X})]^2 = 1 + \\frac{1}{3n}$。",
@@ -4212,7 +4333,9 @@
         "oneLineReason": "$E(\\bar{X})=1,\\ D(\\bar{X})=\\frac{1}{3n} \\Rightarrow E(\\bar{X}^2)=1+\\frac{1}{3n}$。",
         "quickTrick": "$E(\\bar{X})=\\mu,\\ D(\\bar{X})=\\frac{\\sigma^2}{n},\\ E(S^2)=\\sigma^2$ 三条公式对**任意分布**（无需正态）都成立！"
       },
-      "videoQuery": "概率论 样本均值期望与方差 任意总体 宋浩"
+      "videoQuery": "概率论 样本均值期望与方差 任意总体 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch06-fill-04",
@@ -4259,7 +4382,7 @@
       "knowledgePoint": "样本方差的抽样分布、方差计算与相合性证明",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题六 · 抽样分布与相合性证明真题",
+      "schoolBadge": "综合测试卷 · 第15题",
       "image": "/quiz-images/prob/prob-sampling-dists.png",
       "stem": "设 $X_1, X_2, \\dots, X_n$（$n \\ge 2$）是来自正态总体 $N(\\mu, \\sigma^2)$ 的简单随机样本，$\\bar{X}$ 与 $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$ 分别为样本均值与样本方差。试完成以下推导与证明：\n（1）写出统计量 $\\frac{(n - 1)S^2}{\\sigma^2}$ 服从的抽样分布，并由此计算 $E(S^2)$ 与 $D(S^2)$；\n（2）证明：$S^2$ 是总体方差 $\\sigma^2$ 的**相合（一致）估计量**，即对任意 $\\varepsilon > 0$，有 $\\displaystyle \\lim_{n \\to \\infty} P(|S^2 - \\sigma^2| < \\varepsilon) = 1$；\n（3）记样本二阶中心矩 $M_2^* = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\bar{X})^2$，若 $\\mu = 2$，求 $E(\\bar{X} M_2^*)$ 并判断 $M_2^*$ 是否也是 $\\sigma^2$ 的相合估计量。",
       "correctAnswer": "（1）$\\chi^2(n-1)$，$E(S^2)=\\sigma^2$，$D(S^2)=\\dfrac{2\\sigma^4}{n-1}$；（2）由切比雪夫不等式 $P(|S^2-\\sigma^2|<\\varepsilon)\\ge 1 - \\frac{2\\sigma^4}{(n-1)\\varepsilon^2}\\to 1$ 得证；（3）$E(\\bar{X}M_2^*)=\\dfrac{2(n-1)}{n}\\sigma^2$，$M_2^*$ 虽有偏但仍为**相合估计量**。",
@@ -4310,7 +4433,9 @@
         ],
         "watchout": "用切比雪夫不等式证相合性时，务必写全双边夹逼 $1 \\ge P(|S^2-\\sigma^2|<\\varepsilon) \\ge 1 - \\frac{D(S^2)}{\\varepsilon^2}$，只写右半边不严谨会被扣 1-2 分！"
       },
-      "videoQuery": "概率论 证明样本方差是相合估计量 切比雪夫 余丙森"
+      "videoQuery": "概率论 证明样本方差是相合估计量 切比雪夫 余丙森",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 15
     },
     {
       "id": "prob-ch06-big-02",
@@ -4377,7 +4502,7 @@
       "knowledgePoint": "无偏估计量的待定系数求解",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "点估计 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第7题",
       "stem": "设 $\\bar{X}$ 和 $S^2$ 为总体 $X \\sim B(m, p)$（$m$ 已知，$p$ 未知）的样本均值和样本方差，若 $\\bar{X} - k S^2$ 为 $m p^2$ 的无偏估计量，则常数 $k =$（ ）。",
       "options": [
         "A. $\\frac{1}{m}$",
@@ -4415,7 +4540,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 无偏估计量 求常数 宋浩"
+      "videoQuery": "概率论 无偏估计量 求常数 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 7
     },
     {
       "id": "prob-ch07-mcq-02",
@@ -4424,7 +4551,7 @@
       "knowledgePoint": "均匀分布最大次序统计量构造无偏估计量",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "点估计 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第8题",
       "stem": "设总体 $X \\sim U(0, \\theta)$（$\\theta > 0$ 为未知参数），$X_1, \\dots, X_n$（$n \\ge 2$）为简单随机样本，记 $\\hat{\\theta} = X_{(n)} = \\max(X_1, \\dots, X_n)$，则基于 $X_{(n)}$ 构造的 $\\frac{1}{\\theta}$ 的无偏估计量为（ ）。",
       "options": [
         "A. $\\frac{1}{X_{(n)}}$",
@@ -4462,7 +4589,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 均匀分布 最大次序统计量 无偏估计 余丙森"
+      "videoQuery": "概率论 均匀分布 最大次序统计量 无偏估计 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 8
     },
     {
       "id": "prob-ch07-mcq-03",
@@ -4471,7 +4600,7 @@
       "knowledgePoint": "给定拒绝域反算第一类错误（弃真）概率 $\\alpha$",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "假设检验 · 期末真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第9题",
       "stem": "设 $X_1, X_2, \\dots, X_{16}$ 是来自正态总体 $N(\\mu, 4)$ 的简单随机样本，对假设检验问题 $H_0: \\mu = 1,\\ H_1: \\mu \\neq 1$，取拒绝域为 $\\{|\\bar{X} - 1| > 0.98\\}$，则在判断中犯弃真错误（第一类错误）的概率为（ ）。（已知 $u_{0.025} = 1.96,\\ u_{0.05} = 1.645$）",
       "options": [
         "A. $0.01$",
@@ -4509,7 +4638,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 假设检验 第一类错误概率 拒绝域 宋浩"
+      "videoQuery": "概率论 假设检验 第一类错误概率 拒绝域 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch07-mcq-04",
@@ -4518,7 +4649,7 @@
       "knowledgePoint": "两类错误概念与文字表述陷阱",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "假设检验 · 概念真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第10题",
       "stem": "在统计假设检验中，当作出**拒绝备择假设 $H_1$**的决策时，该决策可能犯（ ）。",
       "options": [
         "A. 第一类错误（弃真错误）",
@@ -4556,7 +4687,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 假设检验 两类错误 弃真取伪 宋浩"
+      "videoQuery": "概率论 假设检验 两类错误 弃真取伪 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 10
     },
     {
       "id": "prob-ch07-mcq-05",
@@ -4565,7 +4698,7 @@
       "knowledgePoint": "计算第二类错误（取伪）概率 $\\beta$",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "假设检验 · 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第11题",
       "stem": "设 $X_1, X_2, \\dots, X_9$ 为来自正态总体 $N(\\mu, 1)$ 的样本，检验 $H_0: \\mu = 0$ vs $H_1: \\mu = 1$，取拒绝域为 $\\{3\\bar{X} > 1.645\\}$，则犯第二类错误的概率 $\\beta =$（ ）。（已知 $\\Phi(1.355) = 0.9123$）",
       "options": [
         "A. $0.0500$",
@@ -4603,7 +4736,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 第二类错误概率 beta计算 余丙森"
+      "videoQuery": "概率论 第二类错误概率 beta计算 余丙森",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 11
     },
     {
       "id": "prob-ch07-mcq-06",
@@ -4706,7 +4841,7 @@
       "knowledgePoint": "均值已知时正态总体标准差（及线性函数 $A=1.96\\sigma$）的置信区间",
       "type": "单选",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "区间估计 · 期末真题",
+      "schoolBadge": "期末模拟试卷 · 第9题",
       "stem": "设 $X_1, \\dots, X_n$ 是来自正态总体 $N(\\mu, \\sigma^2)$（$\\mu$ 已知，$\\sigma^2$ 未知）的简单随机样本，参数 $A > 0$ 满足 $P(|X - \\mu| < A) = 0.95$（已知 $u_{0.025} = 1.96$），则 $A$ 的置信度为 $1 - \\alpha$ 的双侧置信区间为（ ）。",
       "options": [
         "A. $\\left(1.96\\sqrt{\\frac{\\sum_{i=1}^n (X_i-\\mu)^2}{\\chi^2_{\\alpha/2}(n)}},\\ 1.96\\sqrt{\\frac{\\sum_{i=1}^n (X_i-\\mu)^2}{\\chi^2_{1-\\alpha/2}(n)}}\\right)$",
@@ -4744,7 +4879,9 @@
           }
         ]
       },
-      "videoQuery": "概率论 正态总体方差置信区间 均值已知 自由度n 余丙森"
+      "videoQuery": "概率论 正态总体方差置信区间 均值已知 自由度n 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 9
     },
     {
       "id": "prob-ch07-mcq-09",
@@ -4847,7 +4984,7 @@
       "knowledgePoint": "二项分布参数变换与 MLE 不变性",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "极大似然 · 期末真题",
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第12题",
       "stem": "假设一批产品的不合格品数与合格品数之比为未知正常数 $R$。现按有放回方式随机抽取 $n$ 件产品，发现其中恰有 $k$ 件不合格品（$0 < k < n$），则参数 $R$ 的极大似然估计量 $\\hat{R} =$ ____。",
       "correctAnswer": "$\\frac{k}{n - k}$",
       "analysis": "由题设，单件产品不合格的概率 $p = \\frac{R}{1 + R}$，合格概率 $1 - p = \\frac{1}{1 + R}$。似然函数为 $L(R) = C_n^k \\left(\\frac{R}{1+R}\\right)^k \\left(\\frac{1}{1+R}\\right)^{n-k} = C_n^k R^k (1+R)^{-n}$。取对数求导 $\\frac{\\mathrm{d}\\ln L}{\\mathrm{d}R} = \\frac{k}{R} - \\frac{n}{1 + R} = 0$，解得 $\\hat{R} = \\frac{k}{n - k}$。（也可用 MLE 不变性：$\\hat{p} = \\frac{k}{n} \\implies \\hat{R} = \\frac{\\hat{p}}{1 - \\hat{p}} = \\frac{k}{n - k}$！）",
@@ -4857,7 +4994,9 @@
         "oneLineReason": "不合格率 MLE $\\hat{p}=\\frac{k}{n}$，由不变性得优势比 $\\hat{R}=\\frac{\\hat{p}}{1-\\hat{p}}=\\frac{k}{n-k}$。",
         "quickTrick": "遇到概率比 $R = \\frac{p}{1-p}$，直接用 MLE 不变性把 $\\hat{p} = \\frac{k}{n}$ 代入，3 秒出答案！"
       },
-      "videoQuery": "概率论 极大似然估计 二项分布 不变性 宋浩"
+      "videoQuery": "概率论 极大似然估计 二项分布 不变性 宋浩",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 12
     },
     {
       "id": "prob-ch07-fill-02",
@@ -4942,7 +5081,7 @@
       "knowledgePoint": "幂律分布 $f(x)=\\lambda x^{\\lambda-1}$ 的矩估计与极大似然估计",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 矩估计与 MLE 期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第14题",
       "stem": "设 $X_1, X_2, \\dots, X_n$ 是来自总体 $X$ 的简单随机样本，总体 $X$ 的概率密度函数为\n$$f(x; \\lambda) = \\begin{cases} \\lambda x^{\\lambda - 1}, & 0 < x < 1, \\\\[4pt] 0, & \\text{其他}, \\end{cases}$$\n其中 $\\lambda > 0$ 为未知参数。求：\n（1）参数 $\\lambda$ 的矩估计量 $\\hat{\\lambda}_1$；\n（2）参数 $\\lambda$ 的极大似然估计量 $\\hat{\\lambda}_2$。",
       "correctAnswer": "（1）$\\hat{\\lambda}_1 = \\dfrac{\\bar{X}}{1 - \\bar{X}}$；（2）$\\hat{\\lambda}_2 = -\\dfrac{n}{\\sum_{i=1}^n \\ln X_i}$。",
       "analysis": "本题为期末试卷最标准、出现频率最高的 12 分点估计母题！注意 $0 < X_i < 1$ 使得 $\\ln X_i < 0$，因此极大似然估计量前面的负号使得 $\\hat{\\lambda}_2 > 0$，千万别把负号看错或漏写！",
@@ -4991,7 +5130,9 @@
         ],
         "watchout": "两大考场扣分细节：①结果写“估计**量**”必须用大写 $\\bar{X}, X_i$；②$0<X_i<1$ 时 $\\ln X_i < 0$，千万别把 MLE 里的负号擅自删掉！"
       },
-      "videoQuery": "概率论 矩估计 极大似然估计 经典例题 宋浩"
+      "videoQuery": "概率论 矩估计 极大似然估计 经典例题 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 14
     },
     {
       "id": "prob-ch07-big-02",
@@ -5000,7 +5141,7 @@
       "knowledgePoint": "帕累托（Pareto）分布的矩估计与极大似然估计",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 帕累托分布点估计真题",
+      "schoolBadge": "2018.4 概率统计I A卷 · 第12题",
       "stem": "设总体 $X$ 的分布函数为\n$$F(x; \\theta) = \\begin{cases} 1 - \\dfrac{1}{x^\\theta}, & x > 1, \\\\[6pt] 0, & x \\le 1, \\end{cases}$$\n其中 $\\theta > 1$ 为未知参数，$X_1, X_2, \\dots, X_n$ 为来自该总体的简单随机样本。求：\n（1）参数 $\\theta$ 的矩估计量 $\\hat{\\theta}_1$；\n（2）参数 $\\theta$ 的极大似然估计量 $\\hat{\\theta}_2$。",
       "correctAnswer": "（1）$\\hat{\\theta}_1 = \\dfrac{\\bar{X}}{\\bar{X} - 1}$；（2）$\\hat{\\theta}_2 = \\dfrac{n}{\\sum_{i=1}^n \\ln X_i}$。",
       "analysis": "本题与上一题形成绝佳镜像对照：题干给的是**分布函数 $F(x)$** 而非密度函数，第一步必须先求导得到概率密度 $f(x) = \\theta x^{-\\theta - 1}\\ (x > 1)$！因为 $X_i > 1$ 故 $\\ln X_i > 0$，MLE 为正号 $\\frac{n}{\\sum \\ln X_i}$！",
@@ -5049,7 +5190,9 @@
         ],
         "watchout": "本题给的是**分布函数 $F(x)$** 而不是密度函数！千万不要直接把 $1 - x^{-\\theta}$ 拿去连乘当似然函数！"
       },
-      "videoQuery": "概率论 帕累托分布 分布函数求极大似然估计 宋浩"
+      "videoQuery": "概率论 帕累托分布 分布函数求极大似然估计 宋浩",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 12
     },
     {
       "id": "prob-ch07-big-03",
@@ -5058,7 +5201,7 @@
       "knowledgePoint": "双参数移位指数分布的矩估计、边界极大似然估计与分位数 MLE 不变性",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 双参数含边界 MLE 压轴真题",
+      "schoolBadge": "期末模拟试卷 · 第13题",
       "stem": "设总体 $X$ 的概率密度函数为\n$$f(x; \\lambda, \\theta) = \\begin{cases} \\dfrac{1}{\\lambda} e^{-\\frac{x - \\theta}{\\lambda}}, & x \\ge \\theta, \\\\[6pt] 0, & x < \\theta, \\end{cases}$$\n其中 $\\lambda > 0,\\ -\\infty < \\theta < +\\infty$ 为两个未知参数，$X_1, \\dots, X_n$ 为简单随机样本。求：\n（1）$\\lambda, \\theta$ 的矩估计量 $\\hat{\\lambda}_1, \\hat{\\theta}_1$；\n（2）$\\lambda, \\theta$ 的极大似然估计量 $\\hat{\\lambda}_2, \\hat{\\theta}_2$；\n（3）若中位数 $\\nu_{0.5}$ 满足 $P(X > \\nu_{0.5}) = 0.5$，根据 $\\hat{\\lambda}_2, \\hat{\\theta}_2$ 求 $\\nu_{0.5}$ 的极大似然估计量 $\\hat{\\nu}_{0.5}$。",
       "correctAnswer": "（1）$\\hat{\\lambda}_1 = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n (X_i - \\bar{X})^2} = \\sqrt{M_2^*}$，$\\hat{\\theta}_1 = \\bar{X} - \\sqrt{M_2^*}$；（2）$\\hat{\\theta}_2 = X_{(1)} = \\min(X_1, \\dots, X_n)$，$\\hat{\\lambda}_2 = \\bar{X} - X_{(1)}$；（3）$\\hat{\\nu}_{0.5} = X_{(1)} + (\\bar{X} - X_{(1)})\\ln 2$。",
       "analysis": "本题为 15 分压轴难度巅峰真题！同时考透了三大高级考点：①双参数矩估计直接用“均值 + 方差”联立，比硬算二阶原点矩快三倍；②支撑域 $x \\ge \\theta$ 含未知参数 $\\theta$ 时，似然函数关于 $\\theta$ 严格单调递增，**不能求导令零**，必须在边界 $\\theta \\le X_{(1)}$ 处取最大值 $\\hat{\\theta}_2 = X_{(1)}$；③第（3）问用 MLE 不变性秒杀中位数估计！",
@@ -5108,7 +5251,9 @@
         ],
         "watchout": "见到 $x \\ge \\theta$ 千万别盲目对 $\\theta$ 求偏导 $\\frac{\\partial\\ln L}{\\partial\\theta} = \\frac{n}{\\lambda} = 0$（无解卡死！）——支集依赖参数时极值点一定在次序统计量边界 $X_{(1)}$ 或 $X_{(n)}$！"
       },
-      "videoQuery": "概率论 移位指数分布 边界极大似然估计 中位数估计 余丙森"
+      "videoQuery": "概率论 移位指数分布 边界极大似然估计 中位数估计 余丙森",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 13
     },
     {
       "id": "prob-ch07-big-04",
@@ -5117,7 +5262,7 @@
       "knowledgePoint": "拉普拉斯分布（一阶矩失效转二阶矩估计）与极大似然估计",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 一阶矩失效点估计真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第13题",
       "stem": "设总体 $X$ 的概率密度函数为拉普拉斯（双指数）分布\n$$f(x; \\beta) = \\frac{1}{2\\beta} e^{-\\frac{|x|}{\\beta}},\\qquad -\\infty < x < +\\infty,$$\n其中 $\\beta > 0$ 为未知参数，$X_1, X_2, \\dots, X_n$ 为来自该总体的简单随机样本。求：\n（1）$\\beta$ 的矩估计量 $\\hat{\\beta}_1$；\n（2）$\\beta$ 的极大似然估计量 $\\hat{\\beta}_2$。",
       "correctAnswer": "（1）$\\hat{\\beta}_1 = \\sqrt{\\dfrac{1}{2n}\\sum_{i=1}^n X_i^2}$；（2）$\\hat{\\beta}_2 = \\dfrac{1}{n}\\sum_{i=1}^n |X_i|$。",
       "analysis": "本题为经典期末陷阱真题！由于密度函数关于原点偶对称，一阶原点矩 $E(X) \\equiv 0$ 完全不含参数 $\\beta$，一阶矩方程失效！此时必须自动升级用**二阶原点矩** $E(X^2) = 2\\beta^2$ 令其等于样本二阶原点矩 $A_2 = \\frac{1}{n}\\sum_{i=1}^n X_i^2$ 来求解矩估计！",
@@ -5166,7 +5311,9 @@
         ],
         "watchout": "见到 $|x_i|$ 别以为似然函数不可导——绝对值里是样本数据 $x_i$，而求导变量是参数 $\\beta$，关于 $\\beta$ 光滑可导！"
       },
-      "videoQuery": "概率论 拉普拉斯分布 一阶矩为0 二阶矩估计 极大似然 余丙森"
+      "videoQuery": "概率论 拉普拉斯分布 一阶矩为0 二阶矩估计 极大似然 余丙森",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 13
     },
     {
       "id": "prob-ch07-big-05",
@@ -5175,7 +5322,7 @@
       "knowledgePoint": "单正态总体均值双边 $t$ 检验与 $95\\%$ 置信区间（对偶关系）",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 双边 t 检验与置信区间真题",
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第14题",
       "image": "/quiz-images/prob/prob-hypothesis-errors.png",
       "stem": "飞机起飞系统由一种固体推进物提供动力，规格要求其平均燃烧速度必须为 $50\\,\\text{cm/s}$。某实验者随机抽取容量为 $n = 25$ 的推进物样本，测得样本平均燃烧速度为 $\\bar{x} = 51.3\\,\\text{cm/s}$，样本标准差为 $s = 2\\,\\text{cm/s}$。设推进物燃烧速度服从正态分布 $N(\\mu, \\sigma^2)$（已知 $t_{0.025}(24) = 2.064$）。\n（1）在显著性水平 $\\alpha = 0.05$ 下，能否认为这种推进物的燃烧速度符合规格？\n（2）求置信度为 $95\\%$ 时，这种推进物平均燃烧速度 $\\mu$ 的双侧置信区间，并说明置信区间与第（1）问检验结论的对应关系。",
       "correctAnswer": "（1）检验统计量 $|t| = 3.25 > t_{0.025}(24) = 2.064$，**拒绝 $H_0$**，不能认为符合规格；（2）$95\\%$ 置信区间为 $[50.4744,\\ 52.1256]$（单位：$\\text{cm/s}$），规格值 $50$ 未落入该区间，与拒绝 $H_0$ 完全等价。",
@@ -5225,7 +5372,9 @@
         ],
         "watchout": "题干写“样本标准差 $s=2$”而不是“总体标准差 $\\sigma=2$”，必须用 $t(n-1)=t(24)$ 而绝不能用 $u_{0.025}=1.96$！且置信区间和双边检验必须互相印证（$50$ 不在区间内 $\\Leftrightarrow$ 拒绝 $H_0$）！"
       },
-      "videoQuery": "概率论 假设检验 双边t检验 置信区间 宋浩"
+      "videoQuery": "概率论 假设检验 双边t检验 置信区间 宋浩",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 14
     },
     {
       "id": "prob-ch07-big-06",
@@ -5234,7 +5383,7 @@
       "knowledgePoint": "单正态总体均值左侧单边 $t$ 检验（临床疗效评估）",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 单边 t 检验期末真题",
+      "schoolBadge": "2020.12 概率统计II A卷 · 第15题",
       "stem": "医学研究表明，某类肾功能障碍患者的尿蛋白含量均值大于 $130\\,\\text{mg/24h}$。某种新药用于降低患者的尿蛋白含量，为检验其疗效，临床随机抽取 $n = 12$ 名患者试服该药 8 周后，测得尿蛋白含量的样本均值为 $\\bar{x} = 126\\,\\text{mg/24h}$，样本方差为 $s^2 = 81$。假设患者尿蛋白含量服从正态分布 $N(\\mu, \\sigma^2)$，问在显著性水平 $\\alpha = 0.05$ 下，能否根据试验数据认为该新药对降低尿蛋白有显著效果？（已知 $t_{0.05}(11) = 1.796,\\ t_{0.025}(11) = 2.201$）",
       "correctAnswer": "检验统计量观测值 $t = -\\dfrac{8\\sqrt{3}}{9} \\approx -1.540 > -t_{0.05}(11) = -1.796$，未落入拒绝域，**不能拒绝 $H_0$**，故在 $\\alpha = 0.05$ 水平下**尚不能认为**该新药具有显著疗效。",
       "analysis": "本题是经典的单边假设检验期末原题！注意两大易错点：①临床想证明的“新药有效（尿蛋白显著降低 $\\mu < 130$）”必须放在**备择假设 $H_1$**，因为假设检验遵循“保护原假设、严控把无效药误判为有效（第一类错误 $\\alpha$）”的原则；②本题为**单边检验**，临界值查 $t_{\\alpha}(11) = t_{0.05}(11) = 1.796$ 而非 $t_{0.025}(11)$！",
@@ -5284,7 +5433,9 @@
         ],
         "watchout": "三大高频失分雷区：①把样本方差 $81$ 没开根号直接放分母；②单边检验错查了双边临界值 $t_{0.025}(11)=2.201$；③负数比较大小看反了（$-1.540$ 比 $-1.796$ **大**，在右侧接受域内！）。"
       },
-      "videoQuery": "概率论 假设检验 单边t检验 左侧检验 宋浩"
+      "videoQuery": "概率论 假设检验 单边t检验 左侧检验 宋浩",
+      "paperGroup": "2020.12 概率统计II A卷",
+      "paperOrder": 15
     },
     {
       "id": "prob-ch07-big-07",
@@ -5293,7 +5444,7 @@
       "knowledgePoint": "正态总体方差单边 $\\chi^2$ 检验与方差 $95\\%$ 置信区间",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "专题七 · 方差卡方检验与区间真题",
+      "schoolBadge": "综合测试卷 · 第17题",
       "stem": "某种工业导线要求其电阻的标准差不超过 $\\sigma_0 = 0.005\\,\\Omega$。现从新生产的一批导线中随机抽取 $n = 11$ 根，测得电阻的样本标准差为 $s = 0.007\\,\\Omega$。假设导线电阻服从正态分布 $N(\\mu, \\sigma^2)$（$\\mu, \\sigma^2$ 均未知），已知 $\\chi^2_{0.025}(10) = 20.48$，$\\chi^2_{0.975}(10) = 3.25$。\n（1）在显著性水平 $\\alpha = 0.025$ 下，能否认为这批导线的标准差显著增大？\n（2）求这批导线电阻方差 $\\sigma^2$ 的置信度为 $95\\%$ 的双侧置信区间（用科学记数法保留三位有效数字）。",
       "correctAnswer": "（1）$\\chi^2 = 19.6 < \\chi^2_{0.025}(10) = 20.48$，未落入拒绝域，**不能拒绝 $H_0$**，尚不能认为标准差显著增大；（2）$\\sigma^2$ 的 $95\\%$ 置信区间为 $[2.39 \\times 10^{-5},\\ 1.51 \\times 10^{-4}]$（单位：$\\Omega^2$）。",
       "analysis": "本题为经典的方差 $\\chi^2$ 检验与方差置信区间综合真题！核心在于两处细节：①卡方统计量里一定是**平方比** $\\frac{(n-1)s^2}{\\sigma_0^2}$ 且自由度为 $n - 1 = 10$；②算双侧置信区间时，大数 $\\chi^2_{0.025}(10)=20.48$ 放左下界分母，小数 $\\chi^2_{0.975}(10)=3.25$ 放右上界分母！",
@@ -5349,7 +5500,576 @@
           "src": "/quiz-images/prob/prob-big-chi2-setup.png",
           "caption": "χ²(10) 分布已知上侧分位点与双尾面积示意图"
         }
-      ]
+      ],
+      "paperGroup": "综合测试卷",
+      "paperOrder": 17
+    },
+    {
+      "id": "prob-paper-2009-02",
+      "courseId": "prob",
+      "chapter": "第1章 随机事件与概率",
+      "knowledgePoint": "事件独立性与恰有一件发生的概率",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 2,
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第2题",
+      "stem": "设投篮比赛中，甲、乙两人每次投中的概率分别为 $0.65$ 和 $0.7$，那么甲、乙两人各独立地投 $1$ 次，恰有 $1$ 人投中的概率是 ____。",
+      "correctAnswer": "$0.44$",
+      "analysis": "记事件 $A$ 为“甲投中”，$B$ 为“乙投中”，由独立性知 $A$ 与 $\\bar{B}$、$\\bar{A}$ 与 $B$ 均相互独立。恰有 $1$ 人投中即互斥事件 $A\\bar{B} \\cup \\bar{A}B$，故所求概率为 $P(A\\bar{B} \\cup \\bar{A}B) = P(A)P(\\bar{B}) + P(\\bar{A})P(B) = 0.65 \\times (1 - 0.7) + (1 - 0.65) \\times 0.7 = 0.195 + 0.245 = 0.44$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$0.44$",
+        "oneLineReason": "$0.65\\times 0.3 + 0.35\\times 0.7 = 0.195 + 0.245 = 0.44$。",
+        "quickTrick": "独立两事件“恰有一件发生”公式：$p_1(1-p_2) + (1-p_1)p_2 = p_1 + p_2 - 2p_1p_2$！"
+      },
+      "videoQuery": "概率论 独立事件 恰有一人击中 宋浩"
+    },
+    {
+      "id": "prob-paper-2009-03",
+      "courseId": "prob",
+      "chapter": "第1章 随机事件与概率",
+      "knowledgePoint": "条件概率乘法公式",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 3,
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第3题",
+      "stem": "已知一批产品的次品率为 $4\\%$，而非次品中有 $75\\%$ 的优等品。从这批产品中任取一件产品，则取到优等品的概率为 ____。",
+      "correctAnswer": "$0.72$（或 $72\\%$）",
+      "analysis": "设 $A$ 表示“取到非次品”，$B$ 表示“取到优等品”。显然优等品必为非次品（$B \\subset A$），故 $P(B) = P(AB) = P(A)P(B \\mid A) = (1 - 0.04) \\times 0.75 = 0.96 \\times 0.75 = 0.72$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$0.72$",
+        "oneLineReason": "先抽到非次品（$0.96$）再在其中抽到优等品（$0.75$）：$0.96\\times 0.75 = 0.72$。",
+        "quickTrick": "包含关系 $B\\subset A$ 直接用乘法公式 $P(B)=P(A)P(B\\mid A)$，一步出答案！"
+      },
+      "videoQuery": "概率论 条件概率 乘法公式 次品率 宋浩"
+    },
+    {
+      "id": "prob-paper-2009-11",
+      "courseId": "prob",
+      "chapter": "第3章 多维随机变量及其分布",
+      "knowledgePoint": "二维连续边缘密度、独立性、卷积与线性变换",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2009-2010 第1学期 A卷",
+      "paperOrder": 11,
+      "schoolBadge": "2009-2010 第1学期 A卷 · 第11题",
+      "stem": "设二维随机变量 $(X, Y)$ 的联合概率密度函数为\n$$f(x, y) = \\begin{cases} e^{-y}, & 0 \\le x \\le 1,\\ y \\ge 0, \\\\[4pt] 0, & \\text{其他}. \\end{cases}$$\n求：\n（1）$(X, Y)$ 的边缘密度函数 $f_X(x),\\ f_Y(y)$；\n（2）判断 $X$ 与 $Y$ 是否相关，是否独立；\n（3）求 $Z = X + Y$ 的概率密度函数 $f_{X+Y}(z)$；\n（4）令 $U = 2X,\\ V = 5Y$，求 $(U, V)$ 的联合概率密度函数 $h(u, v)$。",
+      "correctAnswer": "（1）$f_X(x) = \\begin{cases} 1, & 0 \\le x \\le 1, \\\\ 0, & \\text{其他} \\end{cases}$，$f_Y(y) = \\begin{cases} e^{-y}, & y \\ge 0, \\\\ 0, & y < 0 \\end{cases}$；（2）$X$ 与 $Y$ **相互独立**，因此也**不相关**；（3）$f_{X+Y}(z) = \\begin{cases} 1 - e^{-z}, & 0 \\le z < 1, \\\\ (e - 1)e^{-z}, & z \\ge 1, \\\\ 0, & z < 0 \\end{cases}$；（4）$h(u, v) = \\begin{cases} \\dfrac{1}{10}e^{-\\frac{v}{5}}, & 0 \\le u \\le 2,\\ v \\ge 0, \\\\ 0, & \\text{其他} \\end{cases}$。",
+      "analysis": "本题一题串起二维连续随机变量的四大核心考点：边缘密度、独立与不相关的逻辑关系、均匀分布与指数分布的卷积公式，以及雅可比行列式（或独立性缩放）求二维变换的联合密度。",
+      "formulaGuide": {
+        "why": "联合密度在矩形区域 $0\\le x\\le 1,\\ y\\ge 0$ 上可分离为 $1\\cdot e^{-y}$，直接判定 $X\\sim U[0,1]$ 与 $Y\\sim E(1)$ 相互独立；再套用卷积公式与二维变量变换雅可比公式。",
+        "formula": "$f_{X+Y}(z) = \\int_{-\\infty}^{+\\infty} f_X(t)f_Y(z-t)\\,\\mathrm{d}t,\\qquad h(u, v) = f(x(u,v),\\ y(u,v))\\cdot |J|$",
+        "variables": [
+          {
+            "symbol": "$f_X(x),\\ f_Y(y)$",
+            "value": "$U[0,1]$ 与 $E(1)$",
+            "source": "derived",
+            "meaning": "对另一变量全空间积分所得边缘密度"
+          },
+          {
+            "symbol": "$t$ 的有效积分限",
+            "value": "$0 \\le t \\le \\min(1, z)$",
+            "source": "derived",
+            "meaning": "同时满足 $0\\le t\\le 1$ 与 $z-t\\ge 0$"
+          },
+          {
+            "symbol": "$|J|$",
+            "value": "$\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| = \\frac{1}{10}$",
+            "source": "derived",
+            "meaning": "线性变换 $x=\\frac{u}{2},\\ y=\\frac{v}{5}$ 的雅可比行列式绝对值"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（求边缘密度）：当 $0 \\le x \\le 1$ 时，$f_X(x) = \\int_0^{+\\infty} e^{-y}\\,\\mathrm{d}y = 1$（其他处为 $0$），即 $X \\sim U[0, 1]$；当 $y \\ge 0$ 时，$f_Y(y) = \\int_0^1 e^{-y}\\,\\mathrm{d}x = e^{-y}$（$y < 0$ 时为 $0$），即 $Y \\sim E(1)$。",
+        "步骤 2（判断独立性与相关性）：对任意 $(x, y) \\in \\mathbb{R}^2$，均有 $f(x, y) = f_X(x)f_Y(y)$，故 $X$ 与 $Y$ **相互独立**；又由“相互独立必不相关”（且二者二阶矩均有限），故 $X$ 与 $Y$ **不相关**（$\\rho_{XY} = 0$）。",
+        "步骤 3（卷积公式求 $f_{X+Y}(z)$）：$f_{X+Y}(z) = \\int_{-\\infty}^{+\\infty} f_X(t)f_Y(z - t)\\,\\mathrm{d}t$。被积函数非零当且仅当 $0 \\le t \\le 1$ 且 $z - t \\ge 0$（即 $t \\le z$）。当 $z < 0$ 时无解，$f_{X+Y}(z) = 0$；当 $0 \\le z < 1$ 时，$f_{X+Y}(z) = \\int_0^z e^{-(z-t)}\\,\\mathrm{d}t = e^{-z}(e^z - 1) = 1 - e^{-z}$；当 $z \\ge 1$ 时，$f_{X+Y}(z) = \\int_0^1 e^{-(z-t)}\\,\\mathrm{d}t = e^{-z}(e - 1) = (e - 1)e^{-z}$。",
+        "步骤 4（求 $(U, V)$ 的联合密度）：由 $U = 2X,\\ V = 5Y$ 得逆变换 $x = \\frac{u}{2},\\ y = \\frac{v}{5}$，雅可比行列式 $J = \\begin{vmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{vmatrix} = \\frac{1}{10}$。支撑区域 $0 \\le \\frac{u}{2} \\le 1,\\ \\frac{v}{5} \\ge 0$ 即 $0 \\le u \\le 2,\\ v \\ge 0$，故在此区域上 $h(u, v) = f\\left(\\frac{u}{2}, \\frac{v}{5}\\right)|J| = \\frac{1}{10}e^{-\\frac{v}{5}}$，其他处为 $0$（也可直接由 $U \\sim U[0,2]$ 与 $V \\sim E(\\frac{1}{5})$ 相互独立直接相乘得到）。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$X\\sim U[0,1],\\ Y\\sim E(1)$；（2）独立且不相关；（3）$0\\le z<1$ 为 $1-e^{-z}$，$z\\ge 1$ 为 $(e-1)e^{-z}$；（4）$\\frac{1}{10}e^{-v/5}\\ (0\\le u\\le 2, v\\ge 0)$。",
+        "oneLineReason": "矩形支撑且密度可拆 $\\Rightarrow$ 独立且不相关；卷积按 $z\\in[0,1)$ 与 $z\\ge 1$ 分段；伸缩变换乘以雅可比 $\\frac{1}{2}\\times\\frac{1}{5}=\\frac{1}{10}$。",
+        "triggers": [
+          "矩形区域上 $f(x,y)=e^{-y}$ 求边缘、独立性、和的密度与缩放联合密度"
+        ],
+        "template": "1. 对另一变量积分得 $f_X, f_Y$；\n2. 验证 $f=f_Xf_Y$ 得独立 $\\Rightarrow$ 不相关；\n3. 卷积求 $0\\le t\\le \\min(1, z)$ 分段积分；\n4. 雅可比或独立分布缩放直接写 $h(u,v)$。",
+        "steps": [
+          "$f_X(x)=1\\ (0\\le x\\le 1)$，$f_Y(y)=e^{-y}\\ (y\\ge 0)$，独立故不相关",
+          "$f_{X+Y}(z) = 1-e^{-z}\\ (0\\le z<1)$，$(e-1)e^{-z}\\ (z\\ge 1)$",
+          "$h(u,v) = \\frac{1}{10}e^{-v/5}\\ (0\\le u\\le 2,\\ v\\ge 0)$"
+        ],
+        "watchout": "卷积积分限 $0\\le t\\le 1$ 与 $t\\le z$ 交集必须在 $z=1$ 处分界，且做完务必验算 $\\int_0^1 (1-e^{-z})\\mathrm{d}z + \\int_1^\\infty (e-1)e^{-z}\\mathrm{d}z = e^{-1} + (1 - e^{-1}) = 1$！"
+      },
+      "videoQuery": "概率论 二维连续 卷积公式 雅可比行列式 宋浩"
+    },
+    {
+      "id": "prob-paper-2010-13",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "已知方差正态总体的区间估计与单侧 U 检验",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2010-2011 第1学期 A卷",
+      "paperOrder": 13,
+      "schoolBadge": "2010-2011 第1学期 A卷 · 第13题",
+      "stem": "过去资料显示，产品 A 的购买者年龄服从正态分布 $N(35, 25)$。最近对这种产品的购买者进行了调查，抽查了 $16$ 人，测得其平均年龄为 $30$ 岁。假定总体方差保持不变，已知标准正态分位数 $u_{0.95} = 1.65$（即 $\\Phi(1.65)=0.95$），$u_{0.975} = 1.96$（即 $\\Phi(1.96)=0.975$），试分析：\n（1）在 $95\\%$ 置信度下，目前购买者的平均年龄 $\\mu$ 的置信区间是多少？（同时给出按当前均值估计 $\\hat{\\mu}=30$ 推算的 $95\\%$ 买主个体年龄段）\n（2）由抽样结果，能否认为目前这种产品购买者的年龄有明显下降？（取显著性水平 $\\alpha = 0.05$）",
+      "correctAnswer": "（1）目前购买者平均年龄 $\\mu$ 的 $95\\%$ 置信区间为 $[27.55,\\ 32.45]$ 岁（若按个体分布 $N(30, 25)$ 估计 $95\\%$ 买主所在年龄段，则为 $[20.2,\\ 39.8]$ 岁）；（2）检验统计量 $u = -4 < -1.65$，**拒绝原假设 $H_0$**，可以认为目前购买者的年龄有明显下降。",
+      "analysis": "本题综合考查总体方差 $\\sigma^2 = 25$ 已知时正态总体均值的双侧置信区间与单侧（左侧）$U$ 检验。注意区分“总体均值 $\\mu$ 的 $95\\%$ 置信区间”（半径 $\\frac{\\sigma}{\\sqrt{n}}u_{0.975}$）与“总体个体 $X$ 的 $95\\%$ 中心分布区间”（半径 $\\sigma u_{0.975}$）的差异。",
+      "formulaGuide": {
+        "why": "总体方差 $\\sigma^2 = 25$（即 $\\sigma = 5$）已知，故区间估计与假设检验均采用正态枢轴量 / $U$ 检验统计量；第（2）问“明显下降”对应左侧备择假设 $H_1: \\mu < 35$。",
+        "formula": "$\\left[\\bar{x} - \\frac{\\sigma}{\\sqrt{n}}u_{1-\\alpha/2},\\ \\bar{x} + \\frac{\\sigma}{\\sqrt{n}}u_{1-\\alpha/2}\\right],\\qquad U = \\frac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}} \\sim N(0, 1)$",
+        "variables": [
+          {
+            "symbol": "$\\mu_0,\\ \\sigma$",
+            "value": "$\\mu_0 = 35,\\ \\sigma = \\sqrt{25} = 5$",
+            "source": "given",
+            "meaning": "历史均值与已知总体标准差"
+          },
+          {
+            "symbol": "$n,\\ \\bar{x}$",
+            "value": "$n = 16,\\ \\bar{x} = 30$",
+            "source": "given",
+            "meaning": "本次抽查人数与样本平均年龄"
+          },
+          {
+            "symbol": "$u$",
+            "value": "$-4.0$",
+            "source": "derived",
+            "meaning": "左侧 $U$ 检验统计量观测值"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（明确总体模型与参数）：设目前购买者年龄 $X \\sim N(\\mu, \\sigma^2)$，其中 $\\sigma = \\sqrt{25} = 5$ 已知，样本容量 $n = 16$，样本均值 $\\bar{x} = 30$。",
+        "步骤 2（解答第 1 问）：① 总体平均年龄 $\\mu$ 的 $95\\%$ 双侧置信区间（$\\alpha = 0.05,\\ u_{0.975} = 1.96$）为 $\\left[30 - \\frac{5}{\\sqrt{16}}\\times 1.96,\\ 30 + \\frac{5}{\\sqrt{16}}\\times 1.96\\right] = [30 - 2.45,\\ 30 + 2.45] = [27.55,\\ 32.45]$ 岁；② 若按点估计 $\\hat{\\mu} = \\bar{x} = 30$ 考察 $95\\%$ 买主个体的中心年龄范围，由 $P(|X - 30| \\le 1.96\\sigma) = 0.95$ 得 $[30 - 1.96\\times 5,\\ 30 + 1.96\\times 5] = [20.2,\\ 39.8]$ 岁。",
+        "步骤 3（建立第 2 问统计假设）：要检验年龄是否“明显下降”，建立左侧检验假设 $H_0: \\mu \\ge 35$（或 $\\mu = 35$），$H_1: \\mu < 35$。",
+        "步骤 4（计算检验统计量并作决策）：由于 $\\sigma = 5$ 已知，选用 $U = \\frac{\\bar{X} - 35}{5/\\sqrt{16}}$，在 $H_0$ 成立时 $U \\sim N(0, 1)$。在显著性水平 $\\alpha = 0.05$ 下，左侧拒绝域为 $W = \\{u < -u_{0.95}\\} = \\{u < -1.65\\}$。代入样本值计算得 $u = \\frac{30 - 35}{5 / 4} = -4 < -1.65$，落入拒绝域，故**拒绝原假设 $H_0$**，认为目前购买者的年龄有明显下降。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）均值 $95\\%$ 置信区间 $[27.55, 32.45]$ 岁（个体 $95\\%$ 年龄段 $[20.2, 39.8]$ 岁）；（2）$u=-4 < -1.65$，拒绝 $H_0$，年龄有明显下降。",
+        "oneLineReason": "方差已知 $\\sigma=5$：$95\\%$ 均值区间 $30\\pm 1.25\\times 1.96=[27.55, 32.45]$；左侧 $U$ 检验 $u=\\frac{30-35}{1.25}=-4<-1.65$ 拒绝 $H_0$。",
+        "triggers": [
+          "正态总体方差已知（$N(35, 25)$），抽样测均值问年龄段与是否显著下降"
+        ],
+        "template": "1. 提取 $\\sigma=5,\\ n=16,\\ \\bar{x}=30$；\n2. 算双侧 $95\\%$ 置信区间（区分均值区间 $\\bar{x}\\pm\\frac{\\sigma}{\\sqrt{n}}u_{0.975}$ 与个体区间 $\\bar{x}\\pm\\sigma u_{0.975}$）；\n3. 设 $H_0:\\mu\\ge 35,\\ H_1:\\mu<35$，算 $u=\\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt{n}}$ 与 $-u_{0.95}$ 比较下结论。",
+        "steps": [
+          "$\\frac{\\sigma}{\\sqrt{n}}u_{0.975} = 1.25\\times 1.96 = 2.45 \\Rightarrow [27.55, 32.45]$",
+          "$H_0:\\mu\\ge 35,\\ H_1:\\mu<35$，拒绝域 $\\{u < -1.65\\}$",
+          "$u = \\frac{30-35}{5/4} = -4 < -1.65$，拒绝 $H_0$"
+        ],
+        "watchout": "切忌把 $N(35, 25)$ 中的 $25$ 当成标准差 $\\sigma$（它是方差 $\\sigma^2$，标准差为 $5$）！单侧检验临界值用 $u_{0.95}=1.65$ 而非 $1.96$！"
+      },
+      "videoQuery": "概率论 单侧U检验 置信区间 正态总体方差已知 宋浩"
+    },
+    {
+      "id": "prob-paper-2018-13",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "未知方差正态总体大样本单侧 t 检验（正态近似）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2018.4 概率统计I A卷",
+      "paperOrder": 13,
+      "schoolBadge": "2018.4 概率统计I A卷 · 第13题",
+      "stem": "据报道，高校大学生平均每周上网时间为 $8$ 小时。某统计小组随机调查了 $100$ 名学生，得知他们平均每周上网时间为 $6.5$ 小时，样本标准差为 $2$ 小时。设大学生每周上网时间服从正态分布 $N(\\mu, \\sigma^2)$，问在显著性水平 $\\alpha = 0.05$ 下，能否认为该群体学生每周上网时间明显低于 $8$ 小时？（已知 $u_{0.95} = 1.645$，$u_{0.975} = 1.96$）",
+      "correctAnswer": "检验统计量观测值 $t = -7.5 < -1.645$（精确 $t_{0.05}(99) \\approx 1.660$），落入拒绝域，**拒绝原假设 $H_0$**，可以认为该群体学生每周上网时间明显低于 $8$ 小时。",
+      "analysis": "本题是未知方差单正态总体的单侧 $t$ 检验。当自由度 $n - 1 = 99$ 很大时，$t$ 分布上 $\\alpha$ 分位数可用标准正态上 $\\alpha$ 分位数 $u_{1-\\alpha}$ 近似（试卷附表未列 $t(99)$ 正是为了考查大自由度正态近似）。",
+      "formulaGuide": {
+        "why": "总体方差 $\\sigma^2$ 未知，需用样本标准差 $S$ 构造单侧 $t$ 检验统计量；因自由度 $n-1=99 > 45$，$t_{0.05}(99) \\approx u_{0.95} = 1.645$。",
+        "formula": "$T = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}} \\sim t(n - 1),\\qquad W = \\{t < -t_{\\alpha}(n - 1) \\approx -u_{1-\\alpha}\\}$",
+        "variables": [
+          {
+            "symbol": "$\\mu_0$",
+            "value": "$8$ 小时",
+            "source": "given",
+            "meaning": "原假设基准均值"
+          },
+          {
+            "symbol": "$n,\\ \\bar{x},\\ s$",
+            "value": "$100,\\ 6.5,\\ 2$",
+            "source": "given",
+            "meaning": "样本容量、样本均值与样本标准差"
+          },
+          {
+            "symbol": "$t$",
+            "value": "$-7.5$",
+            "source": "derived",
+            "meaning": "$T$ 统计量样本观测值"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（设立统计假设）：设学生每周上网时间 $X \\sim N(\\mu, \\sigma^2)$，要检验是否“明显低于 $8$ 小时”，提出左侧检验假设：$H_0: \\mu \\ge 8$（或 $\\mu = 8$），$H_1: \\mu < 8$。",
+        "步骤 2（构造检验统计量）：因总体方差 $\\sigma^2$ 未知，选用 $t$ 检验统计量 $T = \\frac{\\bar{X} - 8}{S / \\sqrt{n}}$，在 $H_0$ 成立时 $T \\sim t(n - 1) = t(99)$。",
+        "步骤 3（确定拒绝域）：在 $\\alpha = 0.05$ 下，左侧拒绝域为 $W = \\{t < -t_{0.05}(99)\\}$。由于自由度 $99$ 较大，$t_{0.05}(99) \\approx u_{0.95} = 1.645$（精确值 $t_{0.05}(99) \\approx 1.660$），故拒绝域为 $W = \\{t < -1.645\\}$。",
+        "步骤 4（计算观测值并作判断）：代入 $n = 100,\\ \\bar{x} = 6.5,\\ s = 2$，得 $t = \\frac{6.5 - 8}{2 / \\sqrt{100}} = \\frac{-1.5}{0.2} = -7.5 < -1.645$，落入拒绝域。因此**拒绝原假设 $H_0$**，在 $\\alpha = 0.05$ 水平下认为该群体学生每周上网时间明显低于 $8$ 小时。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$t = -7.5 < -1.645$，拒绝 $H_0$，每周上网时间明显低于 $8$ 小时。",
+        "oneLineReason": "方差未知用 $T=\\frac{6.5-8}{2/10}=-7.5$，大样本下 $-t_{0.05}(99)\\approx -1.645$，$-7.5<-1.645$ 拒绝 $H_0$。",
+        "triggers": [
+          "未知方差大样本（$n=100$）检验总体均值是否明显低于某值"
+        ],
+        "template": "1. 写 $H_0:\\mu\\ge 8,\\ H_1:\\mu<8$；\n2. 写 $T=\\frac{\\bar{X}-8}{S/\\sqrt{n}}\\sim t(99)$；\n3. 确定拒绝域 $t < -t_{0.05}(99)\\approx -u_{0.95}=-1.645$；\n4. 算 $t=-7.5$ 落入拒绝域，拒绝 $H_0$。",
+        "steps": [
+          "$H_0:\\mu\\ge 8,\\ H_1:\\mu<8$",
+          "$W = \\{t < -t_{0.05}(99) \\approx -1.645\\}$",
+          "$t = \\frac{6.5 - 8}{2/\\sqrt{100}} = -7.5 \\in W \\Rightarrow$ 拒绝 $H_0$"
+        ],
+        "watchout": "题干给的是“样本标准差 $s = 2$”而非样本方差 $s^2 = 2$，代入分母时直接用 $2 / \\sqrt{100} = 0.2$，不要多开一次根号！"
+      },
+      "videoQuery": "概率论 单侧t检验 大样本正态近似 宋浩"
+    },
+    {
+      "id": "prob-paper-sim-14",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "绝对误差（半正态分布）密度、矩估计与极大似然估计",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "期末模拟试卷",
+      "paperOrder": 14,
+      "schoolBadge": "期末模拟试卷 · 第14题",
+      "stem": "某工程师为了解一台天平的精度，用该天平对一物体的质量做 $n$ 次独立测量。该物体的真实质量 $\\mu$ 是已知的，设 $n$ 次测量结果 $X_1, X_2, \\dots, X_n$ 相互独立且均服从正态分布 $N(\\mu, \\sigma^2)$（$\\sigma > 0$ 未知）。该工程师仅记录了 $n$ 次测量的绝对误差 $Z_i = |X_i - \\mu|$（$i = 1, 2, \\dots, n$），试利用样本 $Z_1, Z_2, \\dots, Z_n$ 估计 $\\sigma$：\n（1）求 $Z_1$ 的概率密度函数 $f_{Z_1}(z)$；\n（2）利用一阶矩求 $\\sigma$ 的矩估计量 $\\hat{\\sigma}_1$；\n（3）求 $\\sigma$ 的极大似然估计量 $\\hat{\\sigma}_2$。",
+      "correctAnswer": "（1）$f_{Z_1}(z) = \\begin{cases} \\dfrac{\\sqrt{2}}{\\sqrt{\\pi}\\sigma} e^{-\\frac{z^2}{2\\sigma^2}}, & z > 0, \\\\ 0, & z \\le 0 \\end{cases}$；（2）$\\hat{\\sigma}_1 = \\sqrt{\\dfrac{\\pi}{2}}\\,\\bar{Z}$；（3）$\\hat{\\sigma}_2 = \\sqrt{\\dfrac{1}{n}\\sum_{i=1}^n Z_i^2}$。",
+      "analysis": "本题把随机变量函数的分布（半正态分布 $|X - \\mu|$）与点估计（矩估计、极大似然估计）完美融合：注意 $\\bar{Z}$ 对应的一阶矩估计与直接基于 $Z_i^2 = (X_i - \\mu)^2$ 的极大似然估计形式截然不同，且二者均为 $\\sigma$ 的相合估计。",
+      "formulaGuide": {
+        "why": "先用分布函数法对 $Z_1 = |X_1 - \\mu|$ 求导得半正态密度；再利用 $E(Z_1) = \\sqrt{\\frac{2}{\\pi}}\\sigma$ 求解一阶矩估计；最后写出对数似然函数并对 $\\sigma$ 求导得 MLE。",
+        "formula": "$F_{Z_1}(z) = 2\\Phi\\left(\\frac{z}{\\sigma}\\right) - 1\\ (z > 0),\\qquad E(Z_1) = \\sqrt{\\frac{2}{\\pi}}\\sigma,\\qquad \\frac{\\mathrm{d}\\ln L(\\sigma)}{\\mathrm{d}\\sigma} = 0$",
+        "variables": [
+          {
+            "symbol": "$Z_i$",
+            "value": "$|X_i - \\mu| \\ge 0$",
+            "source": "given",
+            "meaning": "第 $i$ 次测量的绝对误差"
+          },
+          {
+            "symbol": "$E(Z_1)$",
+            "value": "$\\sqrt{\\frac{2}{\\pi}}\\sigma$",
+            "source": "derived",
+            "meaning": "半正态分布的一阶原点矩"
+          },
+          {
+            "symbol": "$\\bar{Z}$",
+            "value": "$\\frac{1}{n}\\sum_{i=1}^n Z_i$",
+            "source": "derived",
+            "meaning": "绝对误差的样本均值"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（分布函数法求 $f_{Z_1}(z)$）：当 $z \\le 0$ 时，$F_{Z_1}(z) = P(|X_1 - \\mu| \\le z) = 0$；当 $z > 0$ 时，$F_{Z_1}(z) = P\\left(\\left|\\frac{X_1 - \\mu}{\\sigma}\\right| \\le \\frac{z}{\\sigma}\\right) = 2\\Phi\\left(\\frac{z}{\\sigma}\\right) - 1$。对 $z$ 求导得 $f_{Z_1}(z) = \\frac{2}{\\sigma}\\varphi\\left(\\frac{z}{\\sigma}\\right) = \\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}e^{-\\frac{z^2}{2\\sigma^2}}$（$z > 0$），$z \\le 0$ 时为 $0$。",
+        "步骤 2（一阶矩估计）：计算总体一阶矩 $E(Z_1) = \\int_0^{+\\infty} z\\cdot\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}e^{-\\frac{z^2}{2\\sigma^2}}\\,\\mathrm{d}z = \\sqrt{\\frac{2}{\\pi}}\\sigma\\int_0^{+\\infty} e^{-u}\\,\\mathrm{d}u = \\sqrt{\\frac{2}{\\pi}}\\sigma$（令 $u = \\frac{z^2}{2\\sigma^2}$）。令 $E(Z_1) = \\bar{Z}$，解得 $\\sigma$ 的矩估计量为 $\\hat{\\sigma}_1 = \\sqrt{\\frac{\\pi}{2}}\\,\\bar{Z} = \\frac{1}{n}\\sqrt{\\frac{\\pi}{2}}\\sum_{i=1}^n Z_i$。",
+        "步骤 3（写似然函数与对数似然）：当 $z_i > 0$（$i=1,\\dots,n$）时，似然函数 $L(\\sigma) = \\prod_{i=1}^n \\left(\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}e^{-\\frac{z_i^2}{2\\sigma^2}}\\right) = \\left(\\frac{2}{\\pi}\\right)^{\\frac{n}{2}} \\sigma^{-n} \\exp\\left(-\\frac{1}{2\\sigma^2}\\sum_{i=1}^n z_i^2\\right)$。取对数得 $\\ln L(\\sigma) = \\frac{n}{2}\\ln\\frac{2}{\\pi} - n\\ln\\sigma - \\frac{1}{2\\sigma^2}\\sum_{i=1}^n z_i^2$。",
+        "步骤 4（求导得极大似然估计）：令 $\\frac{\\mathrm{d}\\ln L(\\sigma)}{\\mathrm{d}\\sigma} = -\\frac{n}{\\sigma} + \\frac{1}{\\sigma^3}\\sum_{i=1}^n z_i^2 = 0$，解得唯一驻点 $\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n z_i^2}$（且左侧导数为正、右侧为负，确为极大值点）。故 $\\sigma$ 的极大似然估计量为 $\\hat{\\sigma}_2 = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n Z_i^2}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$f_{Z_1}(z)=\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}e^{-\\frac{z^2}{2\\sigma^2}}\\; (z>0)$；（2）$\\hat{\\sigma}_1=\\sqrt{\\frac{\\pi}{2}}\\,\\bar{Z}$；（3）$\\hat{\\sigma}_2=\\sqrt{\\frac{1}{n}\\sum_{i=1}^n Z_i^2}$。",
+        "oneLineReason": "半正态密度是单边正态密度的 $2$ 倍；$E|N(0,\\sigma^2)|=\\sqrt{\\frac{2}{\\pi}}\\sigma$ 给出一阶矩估计；对数似然求导得均方根 MLE。",
+        "triggers": [
+          "正态测量绝对误差 $Z_i = |X_i - \\mu|$ 求密度、一阶矩估计与极大似然估计"
+        ],
+        "template": "1. 分布函数法 $F_{Z_1}(z)=2\\Phi(z/\\sigma)-1$ 求导得半正态密度；\n2. 换元 $u=z^2/(2\\sigma^2)$ 算 $E(Z_1)=\\sqrt{2/\\pi}\\,\\sigma=\\bar{Z}$ 解 $\\hat{\\sigma}_1$；\n3. 写 $\\ln L(\\sigma)$ 求导得 $\\hat{\\sigma}_2=\\sqrt{\\frac{1}{n}\\sum Z_i^2}$。",
+        "steps": [
+          "$f_{Z_1}(z) = \\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}e^{-z^2/(2\\sigma^2)}\\ (z > 0)$",
+          "$E(Z_1)=\\sqrt{\\frac{2}{\\pi}}\\sigma \\Rightarrow \\hat{\\sigma}_1 = \\sqrt{\\frac{\\pi}{2}}\\,\\bar{Z}$",
+          "$\\frac{\\mathrm{d}\\ln L}{\\mathrm{d}\\sigma} = -\\frac{n}{\\sigma}+\\frac{\\sum z_i^2}{\\sigma^3}=0 \\Rightarrow \\hat{\\sigma}_2 = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n Z_i^2}$"
+        ],
+        "watchout": "半正态分布密度前面的系数是 $\\sqrt{\\frac{2}{\\pi}}\\frac{1}{\\sigma}$（普通正态的 $2$ 倍），写漏 $2$ 会导致 $E(Z_1)$ 和矩估计系数全部差一倍！"
+      },
+      "videoQuery": "概率论 绝对误差 矩估计 极大似然估计 半正态 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-01",
+      "courseId": "prob",
+      "chapter": "第1章 随机事件与概率",
+      "knowledgePoint": "两两独立事件与三事件加法公式",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 1,
+      "schoolBadge": "综合测试卷 · 第1题",
+      "stem": "已知事件 $A, B, C$ 两两独立，满足 $ABC = \\emptyset$，$P(A) = P(\\bar{B}) = P(\\bar{C}) > \\frac{2}{3}$，且 $P(A \\cup B \\cup C) = \\frac{13}{16}$，则 $P(A) =$ ____。",
+      "correctAnswer": "$\\frac{3}{4}$",
+      "analysis": "（注：原卷印刷“相互独立”在 $ABC = \\emptyset$ 且各概率非零下矛盾，按经典题义应为“两两独立”。）设 $P(A) = p > \\frac{2}{3}$，则 $P(B) = P(C) = 1 - p$。由两两独立与 $P(ABC) = 0$，代入三事件加法公式：$P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(AB) - P(AC) - P(BC) + P(ABC) = p + 2(1 - p) - 2p(1 - p) - (1 - p)^2 + 0 = p^2 - p + 1 = \\frac{13}{16}$。整理得 $p^2 - p + \\frac{3}{16} = 0$，即 $\\left(p - \\frac{1}{4}\\right)\\left(p - \\frac{3}{4}\\right) = 0$。结合条件 $p > \\frac{2}{3}$，舍去 $\\frac{1}{4}$，故 $P(A) = \\frac{3}{4}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{3}{4}$",
+        "oneLineReason": "设 $P(A)=p$，则 $P(B)=P(C)=1-p$，由加法公式得 $p^2-p+1=\\frac{13}{16}$，结合 $p>\\frac{2}{3}$ 解得 $p=\\frac{3}{4}$。",
+        "quickTrick": "见到 $P(A)=P(\\bar{B})=P(\\bar{C})$ 立即设 $P(A)=p,\\ P(B)=P(C)=1-p$，展开三事件容斥化为一元二次方程！"
+      },
+      "videoQuery": "概率论 两两独立 容斥原理 加法公式 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-04",
+      "courseId": "prob",
+      "chapter": "第2章 随机变量及其分布",
+      "knowledgePoint": "泊松分布的二项稀疏化（全概率与级数求和）",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 4,
+      "schoolBadge": "综合测试卷 · 第4题",
+      "stem": "一条自动生产线连续生产 $n$ 件产品不出故障的概率为 $\\frac{3^n}{n!}e^{-3}$（$n = 0, 1, 2, \\dots$），每件产品为优质品的概率为 $\\frac{1}{3}$。若各产品是否为优质品相互独立，则生产线在两次故障间生产 $k$ 件优质品的概率为 ____（$k = 0, 1, 2, \\dots$）。",
+      "correctAnswer": "$\\frac{1}{k!}e^{-1}$",
+      "analysis": "设两次故障间生产的产品总件数为 $N \\sim P(3)$，优质品件数为 $K$。给定 $N = n$（$n \\ge k$）时，$K \\mid (N = n) \\sim B\\left(n, \\frac{1}{3}\\right)$。由全概率公式：\n$$P(K = k) = \\sum_{n=k}^{\\infty} P(N = n)P(K = k \\mid N = n) = \\sum_{n=k}^{\\infty} \\frac{3^n}{n!}e^{-3}\\cdot \\frac{n!}{k!(n-k)!}\\left(\\frac{1}{3}\\right)^k\\left(\\frac{2}{3}\\right)^{n-k} = \\frac{e^{-3}}{k!}\\sum_{m=0}^{\\infty} \\frac{2^m}{m!} = \\frac{e^{-3}\\cdot e^2}{k!} = \\frac{1}{k!}e^{-1}.$$\n即泊松分布经概率 $p$ 的独立稀疏化后仍服从泊松分布 $P(\\lambda p) = P(3 \\times \\frac{1}{3}) = P(1)$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{1}{k!}e^{-1}$",
+        "oneLineReason": "泊松稀疏化定理：$N\\sim P(3)$ 且每件独立以 $p=\\frac{1}{3}$ 保留，则 $K\\sim P(3\\times\\frac{1}{3})=P(1)$。",
+        "quickTrick": "必背秒杀结论：总数 $N\\sim P(\\lambda)$，每个个体独立以概率 $p$ 属于某类，则该类个数 $K\\sim P(\\lambda p)$！"
+      },
+      "videoQuery": "概率论 泊松分布 稀疏化 全概率公式 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-07",
+      "courseId": "prob",
+      "chapter": "第4章 数字特征",
+      "knowledgePoint": "阿波罗尼斯圆与二维均匀分布数学期望",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 7,
+      "schoolBadge": "综合测试卷 · 第7题",
+      "stem": "在平面三角形 $ABC$ 中，固定底边 $BC = 2$，若顶点 $A$ 在满足 $AB \\ge 2AC$ 的平面区域内服从均匀分布，则该三角形面积的均值（数学期望）为 ____。",
+      "correctAnswer": "$\\frac{16}{9\\pi}$",
+      "analysis": "建立直角坐标系，令 $B(-1, 0),\\ C(1, 0)$，设顶点 $A(x, y)$。由 $AB \\ge 2AC$ 得 $(x+1)^2 + y^2 \\ge 4[(x-1)^2 + y^2]$，化简为 $\\left(x - \\frac{5}{3}\\right)^2 + y^2 \\le \\left(\\frac{4}{3}\\right)^2$，这是以 $\\left(\\frac{5}{3}, 0\\right)$ 为圆心、半径 $R = \\frac{4}{3}$ 的阿波罗尼斯圆盘 $D$。三角形面积 $S = \\frac{1}{2}\\cdot BC\\cdot |y| = |y|$。因区域关于 $x$ 轴对称，利用极坐标（以圆心为原点）在半圆盘 $D^+$ 上积分：\n$$E(S) = E(|Y|) = \\frac{\\iint_{D^+} y\\,\\mathrm{d}x\\mathrm{d}y}{\\frac{1}{2}\\pi R^2} = \\frac{\\int_0^\\pi \\sin\\theta\\,\\mathrm{d}\\theta \\int_0^R r^2\\,\\mathrm{d}r}{\\frac{1}{2}\\pi R^2} = \\frac{2 \\cdot \\frac{1}{3}R^3}{\\frac{1}{2}\\pi R^2} = \\frac{4R}{3\\pi} = \\frac{4 \\times \\frac{4}{3}}{3\\pi} = \\frac{16}{9\\pi}.$$",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\frac{16}{9\\pi}$",
+        "oneLineReason": "$AB\\ge 2AC$ 围出半径 $R=\\frac{4}{3}$ 的阿波罗尼斯圆，面积 $S=|y|$ 的均值即半圆质心高 $\\frac{4R}{3\\pi}=\\frac{16}{9\\pi}$。",
+        "quickTrick": "阿波罗尼斯圆求半径 $R=\\frac{4}{3}$ 后，圆内点到直径平均距离直接套半圆质心公式 $\\frac{4R}{3\\pi}$！"
+      },
+      "videoQuery": "概率论 二维均匀分布 数学期望 阿波罗尼斯圆 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-11",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "对数正态总体变换与参数单调函数的置信区间",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 11,
+      "schoolBadge": "综合测试卷 · 第11题",
+      "stem": "已知 $Y \\sim N(\\mu, 1)$，$X = e^Y$，设 $0.50,\\ 0.80,\\ 1.25,\\ 2.00$ 是来自总体 $X$ 的简单随机样本观测值，则 $\\mu$ 的置信度为 $0.95$ 的双侧置信区间为 ____；根据此结果，总体均值 $E(X)$ 的置信度为 $0.95$ 的双侧置信区间为 ____。（已知 $\\Phi(1.96) = 0.975$）",
+      "correctAnswer": "$[-0.98,\\ 0.98]$；$[e^{-0.48},\\ e^{1.48}]$（约 $[0.6188,\\ 4.3929]$）",
+      "analysis": "（1）令 $Y_i = \\ln X_i \\sim N(\\mu, 1)$，由 $0.50 \\times 2.00 = 1$ 与 $0.80 \\times 1.25 = 1$ 得样本均值 $\\bar{y} = \\frac{1}{4}\\ln(0.50 \\times 0.80 \\times 1.25 \\times 2.00) = \\frac{1}{4}\\ln 1 = 0$。因 $\\sigma = 1$ 已知、$n = 4$、$u_{0.975} = 1.96$，故 $\\mu$ 的 $95\\%$ 置信区间为 $\\bar{y} \\pm \\frac{1}{\\sqrt{4}}\\times 1.96 = [-0.98,\\ 0.98]$。\n（2）利用正态分布矩母函数计算对数正态期望：$E(X) = E(e^Y) = \\int_{-\\infty}^{+\\infty} e^y \\frac{1}{\\sqrt{2\\pi}}e^{-\\frac{(y-\\mu)^2}{2}}\\,\\mathrm{d}y = e^{\\mu + \\frac{1}{2}}$。因 $g(\\mu) = e^{\\mu + 0.5}$ 关于 $\\mu$ 严格单调递增，将区间端点直接代入得 $E(X)$ 的 $95\\%$ 置信区间为 $[e^{-0.98 + 0.5},\\ e^{0.98 + 0.5}] = [e^{-0.48},\\ e^{1.48}] \\approx [0.6188,\\ 4.3929]$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$[-0.98,\\ 0.98]$；$[e^{-0.48},\\ e^{1.48}]$",
+        "oneLineReason": "$\\prod x_i=1\\Rightarrow \\bar{y}=0$，得 $\\mu\\in[-0.98, 0.98]$；再由 $E(e^Y)=e^{\\mu+0.5}$ 单调映射得 $[e^{-0.48}, e^{1.48}]$。",
+        "quickTrick": "对数正态必记公式：$Y\\sim N(\\mu,\\sigma^2)\\Rightarrow E(e^Y)=e^{\\mu+\\frac{1}{2}\\sigma^2}$！先算 $\\bar{y}=\\frac{1}{n}\\ln(\\prod x_i)$ 常藏有乘积为 $1$ 的巧算！"
+      },
+      "videoQuery": "概率论 对数正态分布 置信区间 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-12",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "简单假设检验的第二类错误概率计算",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 12,
+      "schoolBadge": "综合测试卷 · 第12题",
+      "stem": "在正态总体 $X \\sim N(\\mu, 1)$ 中抽取容量为 $100$ 的样本，测得样本均值为 $5.32$。取显著性水平 $\\alpha = 0.01$，检验假设 $H_0: \\mu = 5$，$H_1: \\mu = 4.8$，则在此检验下犯第二类错误的概率 $\\beta =$ ____。（已知 $u_{0.99} = 2.33$，$\\Phi(0.33) \\approx 0.6293$）",
+      "correctAnswer": "$\\Phi(0.33) \\approx 0.6293$",
+      "analysis": "注意：第二类错误概率 $\\beta$ 仅由拒绝域与备择假设 $H_1$ 决定，与本次具体样本观测值 $\\bar{x} = 5.32$ 无关（$5.32$ 为干扰项）。因 $\\mu_1 = 4.8 < \\mu_0 = 5$，为左侧检验，在 $\\alpha = 0.01$ 下拒绝域为 $\\frac{\\bar{X} - 5}{1 / \\sqrt{100}} < -u_{0.99} = -2.33$，即 $\\bar{X} < 4.767$。接受域为 $\\bar{X} \\ge 4.767$。当 $H_1: \\mu = 4.8$ 为真时，$\\bar{X} \\sim N(4.8, 0.1^2)$，故犯第二类错误（$H_1$ 真却接受 $H_0$）的概率为 $\\beta = P_{\\mu=4.8}(\\bar{X} \\ge 4.767) = P\\left(\\frac{\\bar{X} - 4.8}{0.1} \\ge \\frac{4.767 - 4.8}{0.1}\\right) = P(Z \\ge -0.33) = \\Phi(0.33) \\approx 0.6293$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\Phi(0.33) \\approx 0.6293$",
+        "oneLineReason": "左侧拒绝域 $\\bar{X}<4.767$，在 $\\mu=4.8$ 下 $\\beta=P(\\bar{X}\\ge 4.767)=P(Z\\ge -0.33)=\\Phi(0.33)\\approx 0.6293$。",
+        "quickTrick": "算第二类错误 $\\beta$ 三步走：忽略具体 $\\bar{x}$ 观测值 $\\to$ 写出 $H_0$ 下的接受域 $\\to$ 在 $H_1$ 真实分布下标准化求概率！"
+      },
+      "videoQuery": "概率论 第二类错误概率 功效函数 假设检验 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-13",
+      "courseId": "prob",
+      "chapter": "第3章 多维随机变量及其分布",
+      "knowledgePoint": "无界第一象限二维密度、独立性判断与卷积",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 13,
+      "schoolBadge": "综合测试卷 · 第13题",
+      "stem": "设二维随机变量 $(X, Y)$ 的概率密度函数为\n$$f(x, y) = \\begin{cases} a(x + y)e^{-(x+y)}, & x > 0,\\ y > 0, \\\\[4pt] 0, & \\text{其他}, \\end{cases}$$\n其中 $a > 0$ 为常数。求：\n（1）常数 $a$ 的值；\n（2）判断 $X$ 与 $Y$ 的独立性，并说明理由；\n（3）求 $Z = X + Y$ 的概率密度函数 $f_Z(z)$ 和数学期望 $E(Z)$。",
+      "correctAnswer": "（1）$a = \\dfrac{1}{2}$；（2）$X$ 与 $Y$ **不相互独立**（边缘密度 $f_X(x)=\\frac{1}{2}(x+1)e^{-x},\\ f_Y(y)=\\frac{1}{2}(y+1)e^{-y}$，显然 $f(x,y) \\neq f_X(x)f_Y(y)$）；（3）$f_Z(z) = \\begin{cases} \\dfrac{1}{2}z^2 e^{-z}, & z > 0, \\\\ 0, & z \\le 0 \\end{cases}$（即 $Z \\sim \\Gamma(3, 1)$），$E(Z) = 3$。",
+      "analysis": "本题是第一象限含 $(x+y)e^{-(x+y)}$ 结构的经典二维连续大题：借助伽马函数 $\\int_0^\\infty t^k e^{-t}\\mathrm{d}t = k!$ 可飞速求常数 $a$ 与边缘密度，而卷积后 $Z = X + Y$ 恰好服从伽马分布 $\\Gamma(3, 1)$（爱尔朗分布），期望立得 $3$。",
+      "formulaGuide": {
+        "why": "利用 $\\int_0^{+\\infty} x^n e^{-x}\\mathrm{d}x = n!$ 算二重积分与边缘密度；卷积时 $x + y = z$ 恰好提到积分号外，化简极快。",
+        "formula": "$\\int_0^{+\\infty} t^k e^{-t}\\,\\mathrm{d}t = k!,\\qquad f_Z(z) = \\int_0^z f(x,\\ z - x)\\,\\mathrm{d}x\\ (z > 0)$",
+        "variables": [
+          {
+            "symbol": "$a$",
+            "value": "$\\frac{1}{2}$",
+            "source": "derived",
+            "meaning": "由归一化积分 $2a = 1$ 确定"
+          },
+          {
+            "symbol": "$f_X(x),\\ f_Y(y)$",
+            "value": "$\\frac{x+1}{2}e^{-x}\\ (x>0)$ 与 $\\frac{y+1}{2}e^{-y}\\ (y>0)$",
+            "source": "derived",
+            "meaning": "由对称性两边缘密度同形"
+          },
+          {
+            "symbol": "$Z = X + Y$",
+            "value": "$\\Gamma(3, 1)$，$E(Z) = 3$",
+            "source": "derived",
+            "meaning": "卷积所得密度为 $\\frac{1}{2}z^2 e^{-z}\\ (z>0)$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（归一化求常数 $a$）：$\\int_0^{+\\infty}\\int_0^{+\\infty} a(x+y)e^{-x}e^{-y}\\,\\mathrm{d}x\\mathrm{d}y = a\\left(\\int_0^{+\\infty} xe^{-x}\\mathrm{d}x\\int_0^{+\\infty} e^{-y}\\mathrm{d}y + \\int_0^{+\\infty} e^{-x}\\mathrm{d}x\\int_0^{+\\infty} ye^{-y}\\mathrm{d}y\\right) = a(1\\cdot 1 + 1\\cdot 1) = 2a = 1$，解得 $a = \\frac{1}{2}$。",
+        "步骤 2（求边缘密度并判独立）：当 $x > 0$ 时，$f_X(x) = \\int_0^{+\\infty} \\frac{1}{2}(x+y)e^{-x}e^{-y}\\,\\mathrm{d}y = \\frac{1}{2}e^{-x}\\left(x\\int_0^{+\\infty}e^{-y}\\mathrm{d}y + \\int_0^{+\\infty}ye^{-y}\\mathrm{d}y\\right) = \\frac{1}{2}(x+1)e^{-x}$（$x\\le 0$ 为 $0$）。由对称性，$f_Y(y) = \\frac{1}{2}(y+1)e^{-y}$（$y > 0$，其余为 $0$）。因 $f_X(x)f_Y(y) = \\frac{1}{4}(x+1)(y+1)e^{-(x+y)} \\neq \\frac{1}{2}(x+y)e^{-(x+y)} = f(x, y)$，故 $X$ 与 $Y$ **不独立**。",
+        "步骤 3（卷积求 $f_Z(z)$）：当 $z \\le 0$ 时，$f_Z(z) = 0$。当 $z > 0$ 时，$x > 0$ 且 $z - x > 0 \\iff 0 < x < z$，故 $f_Z(z) = \\int_0^z \\frac{1}{2}[x + (z - x)]e^{-z}\\,\\mathrm{d}x = \\int_0^z \\frac{1}{2}z e^{-z}\\,\\mathrm{d}x = \\frac{1}{2}z^2 e^{-z}$。",
+        "步骤 4（求 $E(Z)$）：$E(Z) = \\int_0^{+\\infty} z\\cdot \\frac{1}{2}z^2 e^{-z}\\,\\mathrm{d}z = \\frac{1}{2}\\int_0^{+\\infty} z^3 e^{-z}\\,\\mathrm{d}z = \\frac{1}{2}\\cdot 3! = 3$（也可由 $E(X)=E(Y)=\\frac{1}{2}(2!+1!)=\\frac{3}{2}$ 得 $E(Z)=E(X)+E(Y)=3$ 双重验算）。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$a=\\frac{1}{2}$；（2）不独立；（3）$f_Z(z)=\\frac{1}{2}z^2 e^{-z}\\ (z>0)$，$E(Z)=3$。",
+        "oneLineReason": "用 $\\int_0^\\infty t^k e^{-t}\\mathrm{d}t=k!$ 秒算 $a=\\frac{1}{2}$ 与 $f_X=\\frac{x+1}{2}e^{-x}$；卷积得 $\\frac{1}{2}z^2 e^{-z}\\sim\\Gamma(3,1)$，$E(Z)=3$。",
+        "triggers": [
+          "第一象限联合密度 $a(x+y)e^{-(x+y)}$ 求常数、独立性与 $Z=X+Y$"
+        ],
+        "template": "1. 拆分 $xe^{-x}e^{-y}+e^{-x}ye^{-y}$ 用 $k!$ 求 $a=\\frac{1}{2}$；\n2. 积分算 $f_X, f_Y$，对比乘积证不独立；\n3. 卷积 $0<x<z$ 积分得 $f_Z(z)=\\frac{1}{2}z^2e^{-z}$；\n4. 用 $\\Gamma(3,1)$ 或 $E(X)+E(Y)$ 得 $E(Z)=3$。",
+        "steps": [
+          "$2a=1 \\Rightarrow a=\\frac{1}{2}$",
+          "$f_X(x)=\\frac{x+1}{2}e^{-x},\\ f_Y(y)=\\frac{y+1}{2}e^{-y}$，$f\\neq f_Xf_Y$ 故不独立",
+          "$f_Z(z)=\\frac{1}{2}z^2 e^{-z}\\ (z>0)$，$E(Z)=\\frac{3!}{2}=3$"
+        ],
+        "watchout": "不要只看支撑区域是第一象限（矩形）就误以为 $X,Y$ 独立！因子 $(x+y)$ 不可分解为 $g(x)h(y)$，故必然不独立！"
+      },
+      "videoQuery": "概率论 二维连续 卷积 伽马分布 独立性 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-14",
+      "courseId": "prob",
+      "chapter": "第4章 数字特征",
+      "knowledgePoint": "二维均匀分布转示性随机变量的相关系数",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 14,
+      "schoolBadge": "综合测试卷 · 第14题",
+      "stem": "二维随机变量 $(X, Y)$ 在平面区域 $D = \\{(x, y) \\mid 0 \\le y \\le \\sqrt{x},\\ 0 \\le x \\le 1\\}$ 上服从均匀分布，记两个示性随机变量\n$$U = \\begin{cases} 0, & X \\le Y, \\\\ 1, & Y < X, \\end{cases}\\qquad V = \\begin{cases} 0, & X \\le 2Y, \\\\ 1, & X > 2Y. \\end{cases}$$\n求 $U$ 与 $V$ 的相关系数 $\\rho(U, V)$。",
+      "correctAnswer": "$\\rho(U, V) = \\dfrac{\\sqrt{5}}{5}$。",
+      "analysis": "本题是“连续区域均匀分布 $\\to$ 二维离散 $0$-$1$ 分布 $\\to$ 相关系数”的典型跨章压轴题。关键在于画图看清三条曲线 $y = \\sqrt{x}$、$y = x$、$y = \\frac{x}{2}$ 在 $[0, 1]$ 上的严格上下位置关系：$0 \\le \\frac{x}{2} \\le x \\le \\sqrt{x}$，因此事件 $\\{V = 1\\}$ 完全包含于 $\\{U = 1\\}$！",
+      "formulaGuide": {
+        "why": "在 $[0, 1]$ 上恒有 $\\frac{x}{2} \\le x \\le \\sqrt{x}$，故 $U, V$ 均服从 $0$-$1$ 分布且 $UV = V$，只须算三条曲线围出的子区域面积比即可秒出所有期望、方差与协方差。",
+        "formula": "$\\rho(U, V) = \\frac{E(UV) - E(U)E(V)}{\\sqrt{D(U)}\\sqrt{D(V)}},\\qquad D(U) = p_U(1 - p_U)$",
+        "variables": [
+          {
+            "symbol": "$S_D$",
+            "value": "$\\int_0^1 \\sqrt{x}\\,\\mathrm{d}x = \\frac{2}{3}$",
+            "source": "derived",
+            "meaning": "均匀分布区域 $D$ 的总面积"
+          },
+          {
+            "symbol": "$E(U),\\ E(V)$",
+            "value": "$\\frac{3}{4},\\ \\frac{3}{8}$",
+            "source": "derived",
+            "meaning": "$P(U=1)$ 与 $P(V=1)$ 的面积比"
+          },
+          {
+            "symbol": "$E(UV)$",
+            "value": "$P(U=1, V=1) = P(V=1) = \\frac{3}{8}$",
+            "source": "derived",
+            "meaning": "由 $y<\\frac{x}{2}\\Rightarrow y<x$ 知 $UV=V$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（求区域 $D$ 的面积）：$S_D = \\int_0^1 \\sqrt{x}\\,\\mathrm{d}x = \\left[\\frac{2}{3}x^{3/2}\\right]_0^1 = \\frac{2}{3}$，故 $(X, Y)$ 的联合密度在 $D$ 上为常数 $\\frac{3}{2}$。",
+        "步骤 2（求 $(U, V)$ 的联合分布律）：在 $[0, 1]$ 上恒有 $0 \\le \\frac{x}{2} \\le x \\le \\sqrt{x}$（零测度边界线不影响连续型概率）。\n• $P(U=1) = P(Y < X) = \\frac{1}{S_D}\\int_0^1 x\\,\\mathrm{d}x = \\frac{1/2}{2/3} = \\frac{3}{4}$；\n• $P(V=1) = P\\left(Y < \\frac{X}{2}\\right) = \\frac{1}{S_D}\\int_0^1 \\frac{x}{2}\\,\\mathrm{d}x = \\frac{1/4}{2/3} = \\frac{3}{8}$；\n• 因 $Y < \\frac{X}{2} \\Rightarrow Y < X$，故 $P(U=0, V=1) = 0$，$P(U=1, V=1) = P(V=1) = \\frac{3}{8}$，$P(U=1, V=0) = \\frac{3}{4} - \\frac{3}{8} = \\frac{3}{8}$，$P(U=0, V=0) = 1 - \\frac{3}{4} = \\frac{1}{4}$。",
+        "步骤 3（算期望、方差与协方差）：$U \\sim B(1, \\frac{3}{4})$，$V \\sim B(1, \\frac{3}{8})$，故 $E(U) = \\frac{3}{4},\\ D(U) = \\frac{3}{4}\\times\\frac{1}{4} = \\frac{3}{16}$；$E(V) = \\frac{3}{8},\\ D(V) = \\frac{3}{8}\\times\\frac{5}{8} = \\frac{15}{64}$；$E(UV) = P(U=1, V=1) = \\frac{3}{8}$，$\\mathrm{Cov}(U, V) = E(UV) - E(U)E(V) = \\frac{3}{8} - \\frac{3}{4}\\times\\frac{3}{8} = \\frac{3}{32}$。",
+        "步骤 4（求相关系数）：$\\rho(U, V) = \\frac{\\mathrm{Cov}(U, V)}{\\sqrt{D(U)}\\sqrt{D(V)}} = \\frac{3/32}{\\sqrt{\\frac{3}{16}\\times\\frac{15}{64}}} = \\frac{3/32}{\\frac{3\\sqrt{5}}{32}} = \\frac{1}{\\sqrt{5}} = \\frac{\\sqrt{5}}{5}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\rho(U, V) = \\frac{\\sqrt{5}}{5}$。",
+        "oneLineReason": "面积比得 $P(U=1)=\\frac{3}{4},\\ P(V=1)=P(UV=1)=\\frac{3}{8}$，代 $0$-$1$ 分布公式得 $\\mathrm{Cov}=\\frac{3}{32},\\ \\rho=\\frac{\\sqrt{5}}{5}$。",
+        "triggers": [
+          "二维均匀分布区域内定义两个 $0$-$1$ 示性变量 $U, V$ 求相关系数"
+        ],
+        "template": "1. 积分算总面积 $S_D = \\frac{2}{3}$；\n2. 画图排曲线顺序 $\\frac{x}{2}\\le x\\le\\sqrt{x}$，用面积比求 $p_U, p_V$ 并识别 $UV=V$；\n3. 套 $0$-$1$ 分布 $D=p(1-p)$ 与 $\\mathrm{Cov}=p_V(1-p_U)$；\n4. 代入 $\\rho=\\frac{\\mathrm{Cov}}{\\sqrt{D(U)D(V)}}$ 化简。",
+        "steps": [
+          "$S_D=\\frac{2}{3}$，$P(U=1)=\\frac{3}{4}$，$P(V=1)=P(UV=1)=\\frac{3}{8}$",
+          "$D(U)=\\frac{3}{16},\\ D(V)=\\frac{15}{64},\\ \\mathrm{Cov}(U,V)=\\frac{3}{32}$",
+          "$\\rho(U,V) = \\frac{3/32}{3\\sqrt{5}/32} = \\frac{\\sqrt{5}}{5}$"
+        ],
+        "watchout": "注意 $0\\le x\\le 1$ 上 $\\sqrt{x} \\ge x$（不要画反成抛物线在直线下方！）且 $V=1 \\subset U=1$ 使 $E(UV)$ 等于 $P(V=1)$ 而不是 $P(U=1)P(V=1)$！"
+      },
+      "videoQuery": "概率论 示性随机变量 相关系数 二维均匀分布 宋浩"
+    },
+    {
+      "id": "prob-paper-comp-16",
+      "courseId": "prob",
+      "chapter": "第7章 参数估计与假设检验",
+      "knowledgePoint": "多项分布计数统计量的极大似然估计与线性无偏估计方差",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "综合测试卷",
+      "paperOrder": 16,
+      "schoolBadge": "综合测试卷 · 第16题",
+      "stem": "设离散型总体 $X$ 的分布律为\n$$X \\sim \\begin{pmatrix} 1 & 2 & 3 \\\\ 1 - \\theta & \\theta - \\theta^2 & \\theta^2 \\end{pmatrix},\\qquad (0 < \\theta < 1).$$\n从总体 $X$ 中选取容量为 $n$ 的简单随机样本，$N_i$ 表示样本中等于 $i$ 的个数（$i = 1, 2, 3$，且 $N_1 + N_2 + N_3 = n$）。令 $T = \\sum_{i=1}^3 a_i N_i$（$a_1, a_2, a_3$ 为未知常数）。\n（1）试求 $\\theta$ 的极大似然估计量 $\\hat{\\theta}$（用含 $N_i$ 的式子表示）；\n（2）若 $T$ 为 $\\theta$ 的无偏估计量，求常数 $a_1, a_2, a_3$ 及 $T$ 的方差 $D(T)$。",
+      "correctAnswer": "（1）$\\hat{\\theta} = \\dfrac{N_2 + 2N_3}{N_1 + 2N_2 + 2N_3}$（等价写为 $\\dfrac{N_2 + 2N_3}{2n - N_1}$）；（2）$a_1 = 0,\\ a_2 = a_3 = \\dfrac{1}{n}$（即 $T = \\dfrac{N_2 + N_3}{n} = 1 - \\dfrac{N_1}{n}$），方差 $D(T) = \\dfrac{\\theta(1 - \\theta)}{n}$。",
+      "analysis": "本题是离散型多项计数样本的经典参数估计综合题：第（1）问通过把 $\\theta - \\theta^2$ 拆成 $\\theta(1 - \\theta)$ 合并指数，让似然方程一目了然；第（2）问用关于 $\\theta$ 的恒等多项式系数比较唯一确定 $a_1, a_2, a_3$，随后利用 $N_2 + N_3 = n - N_1 \\sim B(n, \\theta)$ 一秒求出 $D(T)$！",
+      "formulaGuide": {
+        "why": "离散样本的似然函数按取值频数 $N_1, N_2, N_3$ 归类为幂次乘积；无偏性要求 $E(T) \\equiv \\theta$ 对任意 $\\theta\\in(0,1)$ 恒成立，比较 $\\theta$ 各次幂系数即可唯一解出 $a_i$。",
+        "formula": "$L(\\theta) = (1-\\theta)^{N_1}[\\theta(1-\\theta)]^{N_2}(\\theta^2)^{N_3} = (1-\\theta)^{N_1+N_2}\\theta^{N_2+2N_3},\\qquad E(N_i) = n p_i(\\theta)$",
+        "variables": [
+          {
+            "symbol": "$N_1, N_2, N_3$",
+            "value": "样本中取 $1, 2, 3$ 的频数，满足 $N_1+N_2+N_3=n$",
+            "source": "given",
+            "meaning": "服从多项分布，边缘均为二项分布 $N_i\\sim B(n, p_i)$"
+          },
+          {
+            "symbol": "$\\hat{\\theta}$",
+            "value": "$\\frac{N_2+2N_3}{N_1+2N_2+2N_3}$",
+            "source": "derived",
+            "meaning": "对数似然方程的唯一解"
+          },
+          {
+            "symbol": "$T$",
+            "value": "$\\frac{N_2+N_3}{n} = 1 - \\frac{N_1}{n}$",
+            "source": "derived",
+            "meaning": "唯一线性无偏估计量，由 $N_2+N_3\\sim B(n,\\theta)$ 秒算方差"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（构造似然函数与对数似然）：似然函数为 $L(\\theta) = (1 - \\theta)^{N_1}(\\theta - \\theta^2)^{N_2}(\\theta^2)^{N_3} = (1 - \\theta)^{N_1 + N_2}\\theta^{N_2 + 2N_3}$。取对数得 $\\ln L(\\theta) = (N_1 + N_2)\\ln(1 - \\theta) + (N_2 + 2N_3)\\ln\\theta$。",
+        "步骤 2（求导解 MLE）：令 $\\frac{\\mathrm{d}\\ln L(\\theta)}{\\mathrm{d}\\theta} = -\\frac{N_1 + N_2}{1 - \\theta} + \\frac{N_2 + 2N_3}{\\theta} = 0$，交叉相乘得 $\\theta(N_1 + N_2) = (1 - \\theta)(N_2 + 2N_3)$，整理得 $\\theta(N_1 + 2N_2 + 2N_3) = N_2 + 2N_3$，故极大似然估计量为 $\\hat{\\theta} = \\frac{N_2 + 2N_3}{N_1 + 2N_2 + 2N_3} = \\frac{N_2 + 2N_3}{2n - N_1}$。",
+        "步骤 3（由无偏性定常数 $a_1, a_2, a_3$）：因 $N_i \\sim B(n, p_i)$，有 $E(N_1) = n(1 - \\theta)$，$E(N_2) = n(\\theta - \\theta^2)$，$E(N_3) = n\\theta^2$。代入 $E(T)$ 得：$E(T) = n[a_1(1 - \\theta) + a_2(\\theta - \\theta^2) + a_3\\theta^2] = n[a_1 + (a_2 - a_1)\\theta + (a_3 - a_2)\\theta^2]$。要使 $E(T) \\equiv \\theta$ 对一切 $\\theta \\in (0, 1)$ 恒成立，必须满足 $a_1 = 0$，$n(a_2 - a_1) = 1$，$a_3 - a_2 = 0$，唯一解得 $a_1 = 0,\\ a_2 = a_3 = \\frac{1}{n}$。",
+        "步骤 4（计算方差 $D(T)$）：此时 $T = \\frac{N_2 + N_3}{n} = 1 - \\frac{N_1}{n}$。注意到 $N_1$ 是 $n$ 次独立试验中事件 $\\{X = 1\\}$ 发生的次数，故 $N_1 \\sim B(n, 1 - \\theta)$，其方差 $D(N_1) = n\\theta(1 - \\theta)$。因此 $D(T) = D\\left(1 - \\frac{N_1}{n}\\right) = \\frac{1}{n^2}D(N_1) = \\frac{\\theta(1 - \\theta)}{n}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$\\hat{\\theta} = \\frac{N_2+2N_3}{N_1+2N_2+2N_3}$；（2）$T = \\frac{N_2+N_3}{n}$，$D(T) = \\frac{\\theta(1-\\theta)}{n}$。",
+        "oneLineReason": "把 $\\theta-\\theta^2=\\theta(1-\\theta)$ 合并指数求导得 MLE；恒等式比较系数得 $a_1=0, a_2=a_3=\\frac{1}{n}$，用 $N_1\\sim B(n,1-\\theta)$ 秒得方差。",
+        "triggers": [
+          "三值离散总体频数 $N_1, N_2, N_3$ 求极大似然估计与线性无偏估计方差"
+        ],
+        "template": "1. 因式分解概率写出 $(1-\\theta)^A \\theta^B$ 形式似然函数，直接套 $\\hat{\\theta} = \\frac{B}{A+B}$；\n2. 展开 $E(T)$ 为 $\\theta$ 的二次多项式，令常数项和 $\\theta^2$ 项为 $0$、$\\theta$ 项为 $1$ 解 $a_i$；\n3. 把 $T=\\frac{N_2+N_3}{n}$ 改写成 $1-\\frac{N_1}{n}$ 避免算协方差，直接由二项方差得 $\\frac{\\theta(1-\\theta)}{n}$。",
+        "steps": [
+          "$L(\\theta)=(1-\\theta)^{N_1+N_2}\\theta^{N_2+2N_3} \\Rightarrow \\hat{\\theta}=\\frac{N_2+2N_3}{N_1+2N_2+2N_3}$",
+          "$E(T)\\equiv\\theta \\Rightarrow a_1=0,\\ a_2=a_3=\\frac{1}{n} \\Rightarrow T=1-\\frac{N_1}{n}$",
+          "$N_1\\sim B(n,1-\\theta) \\Rightarrow D(T)=\\frac{D(N_1)}{n^2}=\\frac{\\theta(1-\\theta)}{n}$"
+        ],
+        "watchout": "千万不要把 $N_2$ 和 $N_3$ 当作相互独立去算 $D(N_2+N_3)=D(N_2)+D(N_3)$！它们负相关；最巧妙且零失误的做法是写成 $N_2+N_3 = n - N_1 \\sim B(n, \\theta)$！"
+      },
+      "videoQuery": "概率论 离散总体 极大似然估计 无偏估计 方差 宋浩"
     }
   ]
 }

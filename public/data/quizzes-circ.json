@@ -1,6 +1,6 @@
 {
   "courseId": "circ",
-  "questionCount": 126,
+  "questionCount": 145,
   "questions": [
     {
       "id": "circ-ch01-mcq-01",
@@ -141,7 +141,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 基尔霍夫电流定律 KCL 广义节点"
+      "videoQuery": "电路原理 基尔霍夫电流定律 KCL 广义节点",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 1,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q01.png",
+          "caption": "五支路节点 KCL 电路图（图 1）"
+        }
+      ]
     },
     {
       "id": "circ-ch01-mcq-04",
@@ -235,7 +243,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 受控源 端口等效电阻 外加电源法"
+      "videoQuery": "电路原理 受控源 端口等效电阻 外加电源法",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 2,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q02.png",
+          "caption": "含受控电压源二端网络端口等效电阻图（图 2）"
+        }
+      ]
     },
     {
       "id": "circ-ch01-mcq-06",
@@ -329,7 +345,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 电位计算 串联分压 参考点"
+      "videoQuery": "电路原理 电位计算 串联分压 参考点",
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 4,
+      "stemImages": [
+        {
+          "src": "/images/circ/2022a-q04.png",
+          "caption": "含开关支路电位计算电路图（原卷图 1.2）"
+        }
+      ]
     },
     {
       "id": "circ-ch01-mcq-08",
@@ -426,10 +450,12 @@
       "videoQuery": "电路原理 惠斯通电桥 平衡条件 对称电路",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig02-bridge-ydelta.png",
-          "caption": "惠斯通平衡电桥与对称 Y-Δ 等效变换示意图"
+          "src": "/images/circ/2022a-q02.png",
+          "caption": "惠斯通电桥电路图（原卷图 1.1）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 2
     },
     {
       "id": "circ-ch01-mcq-10",
@@ -498,10 +524,12 @@
       "videoQuery": "电路原理 电流源功率计算 受控源 KCL",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig01-power-kcl.png",
-          "caption": "含独立电流源与受控源电路示意图"
+          "src": "/images/circ/2022a-q05.png",
+          "caption": "含独立源与受控源功率计算电路图（原卷图 1.3）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 5
     },
     {
       "id": "circ-ch01-fill-02",
@@ -520,7 +548,9 @@
         "oneLineReason": "独立节点数 $= n - 1$，独立回路数 $= b - n + 1$，两者之和恰好等于支路数 $b$。",
         "quickTrick": "记忆核验：$(n-1) + (b-n+1) = b$，总独立方程数必须刚好等于待求支路数 $b$！"
       },
-      "videoQuery": "电路原理 独立节点数 独立回路数 树支 连支"
+      "videoQuery": "电路原理 独立节点数 独立回路数 树支 连支",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 3
     },
     {
       "id": "circ-ch01-fill-03",
@@ -539,7 +569,15 @@
         "oneLineReason": "直流稳态 C 开路 L 短路：$i = 12/(1+5) = 2\\text{ A}$，$u_C = 10\\text{ V}$，$W_C = \\frac{1}{2}Cu_C^2 = 50\\text{ J}$。",
         "quickTrick": "直流稳态口诀「容开感短」；电容储能 $\\frac{1}{2}Cu_C^2$、电感储能 $\\frac{1}{2}Li_L^2$，别漏系数 $\\frac{1}{2}$！"
       },
-      "videoQuery": "电路原理 直流稳态 电容储能 电感储能"
+      "videoQuery": "电路原理 直流稳态 电容储能 电感储能",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 5,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q05.png",
+          "caption": "直流稳态含电容电感电路图（图 4）"
+        }
+      ]
     },
     {
       "id": "circ-ch01-fill-04",
@@ -558,7 +596,9 @@
         "oneLineReason": "$i_L(t) = 0.01(1-e^{-100t})\\text{ A}$，$t=0.01\\text{ s}$ 时 $W_L = 5 i_L^2 \\approx 1.998\\times 10^{-4}\\text{ J}$。",
         "quickTrick": "已知电感电压求储能必须先积分得 $i_L(t)$，再代 $\\frac{1}{2}Li_L^2$，切勿直接对电压平方！"
       },
-      "videoQuery": "电路原理 电感元件 积分关系 磁场能量"
+      "videoQuery": "电路原理 电感元件 积分关系 磁场能量",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 5
     },
     {
       "id": "circ-ch01-big-01",
@@ -738,7 +778,9 @@
           "src": "/quiz-images/circ/circ-fig02-bridge-ydelta.png",
           "caption": "惠斯通平衡电桥与对称 Y-Δ 等效变换示意图"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 1
     },
     {
       "id": "circ-ch02-mcq-02",
@@ -1199,7 +1241,15 @@
         "oneLineReason": "节点 1：$0.5 U_1 = -1 + 4 + 3 = 6 \\Rightarrow U_1 = 12\\text{ V}$；节点 2：$U_2 = -3 - 2 = -5\\text{ V}$；$U = 17\\text{ V}$。",
         "quickTrick": "两节点间跨接无伴电流源时，两节点方程彻底解耦，互电导为 $0$，分别单方程秒解！"
       },
-      "videoQuery": "电路原理 节点电压法 跨接电流源 电位差"
+      "videoQuery": "电路原理 节点电压法 跨接电流源 电位差",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 8,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q08.png",
+          "caption": "含电流源与电压源节点电压电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch02-fill-03",
@@ -1221,10 +1271,12 @@
       "videoQuery": "电路原理 网孔电流方程 自电阻 互电阻",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig05-mesh-cccs.png",
-          "caption": "三网孔电流法电路示意图"
+          "src": "/images/circ/sprint-q04.png",
+          "caption": "三网孔电流方程电路图"
         }
-      ]
+      ],
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 4
     },
     {
       "id": "circ-ch02-fill-04",
@@ -1243,7 +1295,15 @@
         "oneLineReason": "平衡桥等效 $4\\parallel 4 = 2\\text{ k}\\Omega$，并 $2\\text{ k}\\Omega$ 得 $1\\text{ k}\\Omega$，与 $1\\text{ k}\\Omega$ 对半分压得 $5\\text{ V}$。",
         "quickTrick": "遇到复杂网格别慌：先判对称/平衡桥，逐层等效往往化为极简整数分压！"
       },
-      "videoQuery": "电路原理 平衡电桥 串联分压 等效化简"
+      "videoQuery": "电路原理 平衡电桥 串联分压 等效化简",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 3,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q03.png",
+          "caption": "含对称电桥电阻网络电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch02-big-01",
@@ -1306,10 +1366,12 @@
       "videoQuery": "电路原理 节点电压法 含受控源 无伴电压源 例题",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig03-nodal-2022.png",
-          "caption": "三节点电压法真题电路示意图"
+          "src": "/images/circ/2022a-q11.png",
+          "caption": "三节点电压法真题电路图（原卷图二）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 11
     },
     {
       "id": "circ-ch02-big-02",
@@ -1372,10 +1434,12 @@
       "videoQuery": "电路原理 节点电压法 双受控源 CCVS CCCS",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig04-nodal-vcvs.png",
-          "caption": "含受控电压源与受控电流源的节点分析电路"
+          "src": "/images/circ/simb-q12.png",
+          "caption": "含受控源节点电压法电路图（图 7）"
         }
-      ]
+      ],
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 12
     },
     {
       "id": "circ-ch02-big-03",
@@ -1595,7 +1659,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 齐性定理 线性电阻网络 替代定理"
+      "videoQuery": "电路原理 齐性定理 线性电阻网络 替代定理",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 4,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q04.png",
+          "caption": "线性电阻网络齐性定理电路图（图 3）"
+        }
+      ]
     },
     {
       "id": "circ-ch03-mcq-03",
@@ -1642,7 +1714,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 最大功率传输定理 效率 50%"
+      "videoQuery": "电路原理 最大功率传输定理 效率 50%",
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 3
     },
     {
       "id": "circ-ch03-mcq-04",
@@ -1689,7 +1763,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 最大功率传输 电源发出功率 易错辨析"
+      "videoQuery": "电路原理 最大功率传输 电源发出功率 易错辨析",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 1
     },
     {
       "id": "circ-ch03-mcq-05",
@@ -1736,7 +1812,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 戴维南等效 开路短路法 最大功率"
+      "videoQuery": "电路原理 戴维南等效 开路短路法 最大功率",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 4
     },
     {
       "id": "circ-ch03-mcq-06",
@@ -1830,7 +1908,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 叠加定理 线性仿射关系 电流表读数"
+      "videoQuery": "电路原理 叠加定理 线性仿射关系 电流表读数",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 3,
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q03.png",
+          "caption": "有源网络三位置开关切换电路图（图 2）"
+        }
+      ]
     },
     {
       "id": "circ-ch03-mcq-08",
@@ -1943,7 +2029,15 @@
         "oneLineReason": "$3\\text{ A}$ 开路成单回路，KVL：$25i' + 6 - 10i' = 0 \\Rightarrow i' = -6/15 = -0.4\\text{ A}$。",
         "quickTrick": "叠加分图中受控源必须原样保留，且控制量改为当前分图的分量 $i'$！"
       },
-      "videoQuery": "电路原理 叠加定理 含受控源 单独作用"
+      "videoQuery": "电路原理 叠加定理 含受控源 单独作用",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 6,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q06.png",
+          "caption": "含受控源叠加定理电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch03-fill-02",
@@ -1962,7 +2056,15 @@
         "oneLineReason": "$R_{eq} = 16 + 5\\parallel 20 = 20\\text{ k}\\Omega$，$U_{oc} = -8 + 12 = 4\\text{ V}$，$P_{\\max} = 16/(80\\text{k}) = 0.2\\text{ mW}$。",
         "quickTrick": "单位联动速查：电压 $\\text{V}$、电阻 $\\text{k}\\Omega$ 时，电流自然是 $\\text{mA}$，功率自然是 $\\text{mW}$！"
       },
-      "videoQuery": "电路原理 戴维南等效电路 最大功率 单位换算"
+      "videoQuery": "电路原理 戴维南等效电路 最大功率 单位换算",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 5,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q05.png",
+          "caption": "戴维宁等效与最大功率传输电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch03-fill-03",
@@ -1981,7 +2083,15 @@
         "oneLineReason": "外加 $1\\text{ A}$：$4i_1 = 2(1-i_1) + 4i_1 \\Rightarrow i_1 = 1\\text{ A}$，$U_{ab} = 1 + 4 = 5\\text{ V} \\Rightarrow R_{in} = 5\\ \\Omega$。",
         "quickTrick": "端口串有首段电阻（如 $1\\ \\Omega$）时，直接外加 $1\\text{ A}$ 测试电流源，首段压降立刻是 $1\\text{ V}$，极度顺手！"
       },
-      "videoQuery": "电路原理 输入电阻 外加电流源法 受控源"
+      "videoQuery": "电路原理 输入电阻 外加电流源法 受控源",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 7,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q07.png",
+          "caption": "含受控源二端网络输入电阻电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch03-fill-04",
@@ -2129,10 +2239,12 @@
       "videoQuery": "电路原理 戴维南定理 含受控源 最大功率传输",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig07-thevenin-2022.png",
-          "caption": "含 CCVS 受控源的戴维南等效与最大功率传输电路"
+          "src": "/images/circ/2022a-q12.png",
+          "caption": "含受控源戴维宁等效电路真题图（原卷图三）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 12
     },
     {
       "id": "circ-ch03-big-03",
@@ -2195,10 +2307,12 @@
       "videoQuery": "电路原理 诺顿定理 含受控源 短路电流",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig08-norton-vccs.png",
-          "caption": "含 VCCS 受控源的诺顿等效分析电路"
+          "src": "/images/circ/sima-q09.png",
+          "caption": "含受控源诺顿定理电路图（图 8）"
         }
-      ]
+      ],
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 9
     },
     {
       "id": "circ-ch03-big-04",
@@ -2257,7 +2371,15 @@
         ],
         "watchout": "别被 $3\\ \\Omega$ 电阻迷惑！因为 $2I_1$ 在置零时变为 $0$（开路），左侧 $3\\ \\Omega$ 与右侧彻底断联，绝不能把 $3\\ \\Omega$ 并联进 $R_{eq}$！"
       },
-      "videoQuery": "电路原理 受控电流源 戴维南等效 最大功率传输"
+      "videoQuery": "电路原理 受控电流源 戴维南等效 最大功率传输",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 11,
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q11.png",
+          "caption": "含受控电流源最大功率传输电路图（图 6）"
+        }
+      ]
     },
     {
       "id": "circ-ch03-big-05",
@@ -2410,7 +2532,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 一阶电路 时间常数 暂态过程"
+      "videoQuery": "电路原理 一阶电路 时间常数 暂态过程",
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 6
     },
     {
       "id": "circ-ch04-mcq-03",
@@ -2551,7 +2675,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 零输入响应 零状态响应 稳态分量 暂态分量"
+      "videoQuery": "电路原理 零输入响应 零状态响应 稳态分量 暂态分量",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 11
     },
     {
       "id": "circ-ch04-mcq-06",
@@ -2598,7 +2724,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 一阶线性电路 零输入 零状态 叠加性"
+      "videoQuery": "电路原理 一阶线性电路 零输入 零状态 叠加性",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 3
     },
     {
       "id": "circ-ch04-mcq-07",
@@ -2858,7 +2986,15 @@
         "oneLineReason": "$i_L(0_+)=25/5=5\\text{ A}$，闭合后 $\\tau = L/R = 4/2 = 2\\text{ s}$，故 $i_L(2)=5/e\\text{ A}$。",
         "quickTrick": "开关闭合将中间节点接地后，电感与左侧电源彻底隔离，化为最简零输入放电！"
       },
-      "videoQuery": "电路原理 一阶 RL 零输入响应 时间常数"
+      "videoQuery": "电路原理 一阶 RL 零输入响应 时间常数",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 6,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q06.png",
+          "caption": "一阶 RL 开关动态电路图（图 5）"
+        }
+      ]
     },
     {
       "id": "circ-ch04-fill-02",
@@ -2877,7 +3013,15 @@
         "oneLineReason": "$u_C(0_+)=4\\text{ V}$，$\\tau = (4\\parallel 4)\\times 1 = 2\\text{ s}$，$i(0_+)=-4/4=-1\\text{ A} \\Rightarrow i(t) = -e^{-0.5t}\\text{ A}$。",
         "quickTrick": "求非状态变量 $i(t)$ 绝不可用 $i(0_-)$ 代替 $i(0_+)$！必须先求 $u_C(0_+)$，再在 $0_+$ 图中算 $i(0_+)$！"
       },
-      "videoQuery": "电路原理 三要素法 非状态变量 初始值跳变"
+      "videoQuery": "电路原理 三要素法 非状态变量 初始值跳变",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 9,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q09.png",
+          "caption": "一阶 RC 开关换路三要素法电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch04-fill-03",
@@ -2896,7 +3040,15 @@
         "oneLineReason": "标准式 $u'' + (R/L)u' + (1/LC)u = 0$ 得系数 $2, 2$；$u'(0_+) = i(0_+)/C = 5\\text{ V/s}$。",
         "quickTrick": "标准归一化二阶微分方程：$u'' + 2\\alpha u' + \\omega_0^2 u = 0$，其中 $2\\alpha = R/L$、$\\omega_0^2 = 1/(LC)$！"
       },
-      "videoQuery": "电路原理 RLC 串联 微分方程 初始导数"
+      "videoQuery": "电路原理 RLC 串联 微分方程 初始导数",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 10,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q10.png",
+          "caption": "RLC 串联二阶动态电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch04-fill-04",
@@ -2997,10 +3149,12 @@
       "videoQuery": "电路原理 三要素法 双一阶动态电路 开关解耦",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig09-transient-2022.png",
-          "caption": "双一阶动态电路三要素法分析示意图"
+          "src": "/images/circ/2022a-q13.png",
+          "caption": "双一阶 RC/RL 解耦动态电路真题图（原卷图四）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 13
     },
     {
       "id": "circ-ch04-big-02",
@@ -3062,10 +3216,12 @@
       "videoQuery": "电路原理 三要素法 零输入 零状态 稳态 暂态",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig10-transient-rc-switch.png",
-          "caption": "一阶 RC 电路全响应与四分量分解电路图"
+          "src": "/images/circ/sima-q11.png",
+          "caption": "一阶 RC 开关换路电路图（图 10）"
         }
-      ]
+      ],
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 11
     },
     {
       "id": "circ-ch04-big-03",
@@ -3125,7 +3281,15 @@
         ],
         "watchout": "最惨重的失分就是把右侧下正上负的 $10\\text{ V}$ 源看成 $+10\\text{ V}$，导致全题系数从 $-13$ 错成 $+7$！读图时务必用笔圈出所有电源的「$+$」号位置。"
       },
-      "videoQuery": "电路原理 一阶 RC 电路 反极性换路 三要素法"
+      "videoQuery": "电路原理 一阶 RC 电路 反极性换路 三要素法",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 13,
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q13.png",
+          "caption": "单刀双掷开关一阶 RC 动态电路图（图 8）"
+        }
+      ]
     },
     {
       "id": "circ-ch04-big-04",
@@ -3238,7 +3402,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 正弦稳态 相位差 sin转cos"
+      "videoQuery": "电路原理 正弦稳态 相位差 sin转cos",
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 7
     },
     {
       "id": "circ-ch05-mcq-02",
@@ -3285,7 +3451,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 正弦稳态 有功功率 无功功率 储能元件"
+      "videoQuery": "电路原理 正弦稳态 有功功率 无功功率 储能元件",
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 9
     },
     {
       "id": "circ-ch05-mcq-03",
@@ -3332,7 +3500,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 复阻抗 感性 容性 容抗 感抗"
+      "videoQuery": "电路原理 复阻抗 感性 容性 容抗 感抗",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 12,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q12.png",
+          "caption": "RLC 串联复阻抗分析电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch05-mcq-04",
@@ -3379,7 +3555,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 RLC 串联 电压三角形 有效值"
+      "videoQuery": "电路原理 RLC 串联 电压三角形 有效值",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 8,
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q08.png",
+          "caption": "RLC 串联正弦电路电压表测量图（图 4）"
+        }
+      ]
     },
     {
       "id": "circ-ch05-mcq-05",
@@ -3426,7 +3610,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 并联 LC 电路 相量电流 反相相减"
+      "videoQuery": "电路原理 并联 LC 电路 相量电流 反相相减",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 13,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q13.png",
+          "caption": "电感电容并联电流表测量电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch05-mcq-06",
@@ -3479,7 +3671,9 @@
           "src": "/quiz-images/circ/circ-fig14-rlc-resonance.png",
           "caption": "RLC 串联谐振电路与幅频响应谐振曲线"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 8
     },
     {
       "id": "circ-ch05-mcq-07",
@@ -3526,7 +3720,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 谐振定义 纯电阻 电压电流同相"
+      "videoQuery": "电路原理 谐振定义 纯电阻 电压电流同相",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 10
     },
     {
       "id": "circ-ch05-mcq-08",
@@ -3720,7 +3916,9 @@
           }
         ]
       },
-      "videoQuery": "电路原理 串联谐振 通频带 品质因数 Q值"
+      "videoQuery": "电路原理 串联谐振 通频带 品质因数 Q值",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 17
     },
     {
       "id": "circ-ch05-fill-01",
@@ -3739,7 +3937,9 @@
         "oneLineReason": "$i(t) = 16\\sin(377t + 128^\\circ)\\text{ A} \\Rightarrow \\psi_u - \\psi_i = 50^\\circ - 128^\\circ = -78^\\circ$。",
         "quickTrick": "负号统一加 $180^\\circ$，若两角相减超出 $\\pm 180^\\circ$ 再加减 $360^\\circ$ 折回主值区间！"
       },
-      "videoQuery": "电路原理 相位差 负幅值正弦量"
+      "videoQuery": "电路原理 相位差 负幅值正弦量",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 7
     },
     {
       "id": "circ-ch05-fill-02",
@@ -3758,7 +3958,15 @@
         "oneLineReason": "$R = U^2/P = 100\\ \\Omega$，$I_C = \\sqrt{I^2 - I_R^2} = 1\\text{ A} \\Rightarrow C = 1/(100\\pi \\cdot 100) \\approx 31.8\\ \\mu\\text{F}$。",
         "quickTrick": "串联负载先算 $R = P/I^2$；并联负载先算 $R = U^2/P$——切勿搞混串并联拓扑！"
       },
-      "videoQuery": "电路原理 三表法测阻抗 并联 RC 功率表"
+      "videoQuery": "电路原理 三表法测阻抗 并联 RC 功率表",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 7,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q07.png",
+          "caption": "三表法测量并联 RC 负载电路图（图 6）"
+        }
+      ]
     },
     {
       "id": "circ-ch05-fill-03",
@@ -3777,7 +3985,15 @@
         "oneLineReason": "流过电容电流仅 $0.5\\dot{I}$，输入阻抗 $Z = j(\\omega L - \\frac{0.5}{\\omega C}) = 0 \\Rightarrow \\omega_0 = 100\\text{ rad/s}$。",
         "quickTrick": "遇到含受控源或混联电路求谐振频率，绝不盲背 $1/\\sqrt{LC}$！一律先算输入阻抗 $Z(j\\omega)$ 再令 $\\operatorname{Im}[Z(j\\omega_0)] = 0$！"
       },
-      "videoQuery": "电路原理 含受控源 谐振角频率 输入阻抗"
+      "videoQuery": "电路原理 含受控源 谐振角频率 输入阻抗",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 6,
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q06.png",
+          "caption": "含受控电流源 RLC 谐振网络（题 6 图）"
+        }
+      ]
     },
     {
       "id": "circ-ch05-fill-04",
@@ -3796,7 +4012,15 @@
         "oneLineReason": "$C = \\frac{10^4}{314.16 \\times 380^2}(\\sqrt{3} - 0.4843) \\approx 275\\ \\mu\\text{F}$。",
         "quickTrick": "无计算器求 $\\tan(\\arccos x)$ 直接用 $\\dfrac{\\sqrt{1-x^2}}{x}$，精准且不怕角度舍入误差！"
       },
-      "videoQuery": "电路原理 功率因数提高 并联电容 计算公式"
+      "videoQuery": "电路原理 功率因数提高 并联电容 计算公式",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 14,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q14.png",
+          "caption": "感性负载并联电容提高功率因数电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch05-fill-05",
@@ -3815,7 +4039,15 @@
         "oneLineReason": "串联谐振电路高频时感抗胜出呈感性（$\\omega > \\omega_0$ 感性，$\\omega < \\omega_0$ 容性）。",
         "quickTrick": "串联与并联恰相反：串联「高于谐振呈感性，低于谐振呈容性」；并联「高于谐振呈容性，低于谐振呈感性」！"
       },
-      "videoQuery": "电路原理 串联谐振 频率特性 感性 容性"
+      "videoQuery": "电路原理 串联谐振 频率特性 感性 容性",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 2,
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q02.png",
+          "caption": "变频率正弦交流电路图（题 2 图）"
+        }
+      ]
     },
     {
       "id": "circ-ch05-big-01",
@@ -3877,10 +4109,12 @@
       "videoQuery": "电路原理 相量图 交流表计 感抗 容抗 功率因数",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig12-ac-phasor-diagram.png",
-          "caption": "R 与 L//C 正弦交流电路及对应相量图"
+          "src": "/images/circ/sima-q13.png",
+          "caption": "正弦交流电路及三电流表测量图（图 12）"
         }
-      ]
+      ],
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 13
     },
     {
       "id": "circ-ch05-big-02",
@@ -3942,10 +4176,12 @@
       "videoQuery": "电路原理 复功率 并联电容 功率因数提高 例题",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig13-pf-correction.png",
-          "caption": "感性负载并联电容提高功率因数及功率三角形对照图"
+          "src": "/images/circ/simb-q15.png",
+          "caption": "工频并联感性负载功率因数补偿图（图 10）"
         }
-      ]
+      ],
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 15
     },
     {
       "id": "circ-ch05-big-03",
@@ -4004,7 +4240,15 @@
         ],
         "watchout": "复数导纳最大杀手就是把互导纳 $-Y_L$ 的负号漏掉！因为 $Y_L = -j1$，所以互导纳 $Y_{12} = -Y_L = +j1$，正负号一步错满盘输！"
       },
-      "videoQuery": "电路原理 正弦稳态 节点电压法 受控源 相量"
+      "videoQuery": "电路原理 正弦稳态 节点电压法 受控源 相量",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 12,
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q12.png",
+          "caption": "含受控源正弦相量节点分析电路图（图 11）"
+        }
+      ]
     },
     {
       "id": "circ-ch05-big-04",
@@ -4216,7 +4460,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 耦合电感 并联等效 去耦法"
+      "videoQuery": "电路原理 耦合电感 并联等效 去耦法",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 15,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q15.png",
+          "caption": "耦合电感同侧并联等效电感电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch06-mcq-04",
@@ -4266,10 +4518,12 @@
       "videoQuery": "电路原理 理想变压器 阻抗变换 n平方ZL",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig16-ideal-transformer.png",
-          "caption": "理想变压器阻抗变换电路示意图"
+          "src": "/images/circ/2022a-q10.png",
+          "caption": "变比为 n:1 的理想变压器电路图（原卷图 1.4）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 10
     },
     {
       "id": "circ-ch06-mcq-05",
@@ -4363,7 +4617,15 @@
           }
         ]
       },
-      "videoQuery": "电路原理 理想变压器 阻抗折合 变比 1:10"
+      "videoQuery": "电路原理 理想变压器 阻抗折合 变比 1:10",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 16,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q16.png",
+          "caption": "变比 1:10 理想变压器电压计算电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch06-mcq-07",
@@ -4595,7 +4857,15 @@
         "oneLineReason": "$|Z_{in}| = 10/10 = 1\\ \\Omega = R$，故必谐振 $n^2 Z = +j100\\ \\Omega \\Rightarrow Z = j1\\ \\Omega$！",
         "quickTrick": "看到 $|Z| = R$ 立刻亮红灯：电抗总和必为 $0$（谐振）！一步秒杀不用解二次方程！"
       },
-      "videoQuery": "电路原理 理想变压器 阻抗变换 串联谐振"
+      "videoQuery": "电路原理 理想变压器 阻抗变换 串联谐振",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 9,
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q09.png",
+          "caption": "含 10:1 理想变压器交流电路图（图 5）"
+        }
+      ]
     },
     {
       "id": "circ-ch06-fill-03",
@@ -4696,10 +4966,12 @@
       "videoQuery": "电路原理 耦合电感 去耦等效 正弦稳态 有功无功功率",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig15-coupled-2022.png",
-          "caption": "同名端共点耦合电感 T 形去耦等效与正弦稳态电路"
+          "src": "/images/circ/2022a-q14.png",
+          "caption": "含耦合电感正弦稳态电路真题图（原卷图五）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 14
     },
     {
       "id": "circ-ch06-big-02",
@@ -5292,7 +5564,15 @@
         "oneLineReason": "直流时电感短路 $U_{L0}=0$；交流 $X_L = 5\\ \\Omega = R$，故 $U_{L1} = 10\\sqrt{2}/\\sqrt{2} = 10\\text{ V}$！",
         "quickTrick": "见到直流+交流加在电感上求电感电压，第一步秒判「直流电感短路 $\\Rightarrow U_{L0}=0$」！"
       },
-      "videoQuery": "电路原理 非正弦激励 电感电压 有效值"
+      "videoQuery": "电路原理 非正弦激励 电感电压 有效值",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 18,
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q18.png",
+          "caption": "非正弦周期激励 RL 串联电路图"
+        }
+      ]
     },
     {
       "id": "circ-ch07-fill-02",
@@ -5359,8 +5639,8 @@
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "专题七 · 非正弦谐波压轴大题",
-      "stem": "如图所示非正弦周期电路，已知 $R = 20\\ \\Omega$，基波角频率 $\\omega$ 下 $\\omega L_1 = \\omega L_2 = 100\\ \\Omega$，$\\dfrac{1}{\\omega C_1} = 400\\ \\Omega$，$\\dfrac{1}{\\omega C_2} = 100\\ \\Omega$，电源电压 $u_s(t) = [30 + 60\\sin(\\omega t) + 80\\sin(2\\omega t + 45^\\circ)]\\text{ V}$。\n（1）分别分析直流、基波（$\\omega$）和二次谐波（$2\\omega$）单独作用时的电路谐振选频特性，求干路总电流 $i(t)$ 及有效值 $I$（同时给出 $L_1$ 支路电流 $i_{L1}(t)$ 与有效值 $I_{L1}$ 作对照）；\n（2）求电阻 $R$ 两端电压 $u_R(t)$ 及电阻 $R$ 吸收的平均功率 $P_R$。",
-      "correctAnswer": "（1）干路总电流 $i(t) = [1.5 + 0.45\\sin(\\omega t - 90^\\circ)]\\text{ A}$，有效值 $I \\approx 1.533\\text{ A}$（对比：$L_1$ 支路电流 $i_{L1}(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I_{L1} \\approx 1.58\\text{ A}$）；（2）$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
+      "stem": "如图所示非正弦周期电路，已知 $R = 20\\ \\Omega$，基波角频率 $\\omega$ 下 $\\omega L_1 = \\omega L_2 = 100\\ \\Omega$，$\\dfrac{1}{\\omega C_1} = 400\\ \\Omega$，$\\dfrac{1}{\\omega C_2} = 100\\ \\Omega$，电源电压 $u_s(t) = [30 + 60\\sin(\\omega t) + 80\\sin(2\\omega t + 45^\\circ)]\\text{ V}$。\n（1）求电感 $L_1$ 支路电流 $i(t)$（见图中标注）及其有效值 $I$；\n（2）求电阻 $R$ 两端电压 $u_R(t)$ 和电阻 $R$ 吸收的平均功率 $P_R$。",
+      "correctAnswer": "（1）$i(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I \\approx 1.58\\text{ A}$；（2）$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
       "analysis": "本题是期末试卷 18 分的绝对经典压轴真题！巧妙利用了**基波串联谐振短路**（$L_2$-$C_2$ 在 $\\omega$ 处谐振把 $R$ 短路）与**二次谐波并联谐振开路**（$L_1 \\parallel C_1$ 在 $2\\omega$ 处谐振把干路阻断）两大滤波机制，让所有交流成分全被滤除，$R$ 上奇迹般只剩纯直流 $30\\text{ V}$！同时精准区分了干路电流 $i(t)$ 与谐振槽路内部支路电流 $i_{L1}(t)$ 的关键差异！",
       "formulaGuide": {
         "why": "激励含直流、基波、二次谐波三个频率，必须用谐波分析法分三个频率独立求解（注意各频率下感抗乘 $k$、容抗除 $k$），最后转时域叠加。",
@@ -5387,15 +5667,15 @@
         ]
       },
       "stepByStep": [
-        "步骤 1（直流分量 $U_{s0} = 30\\text{ V}$ 单独作用）：直流下 $L_1, L_2$ 短路、$C_1, C_2$ 开路，电路仅剩 $30\\text{ V}$ 源直接接在 $R = 20\\ \\Omega$ 两端。故 $u_{R0} = 30\\text{ V}$，干路与 $L_1$ 支路直流电流均为 $I_0 = I_{L1,0} = \\dfrac{30}{20} = 1.5\\text{ A}$。",
-        "步骤 2（基波分量 $60\\sin(\\omega t)\\text{ V}$ 单独作用）：右侧 $L_2$-$C_2$ 串联阻抗 $Z_{2,1} = j100 - j100 = 0\\ \\Omega$，发生**串联谐振**相当于短路，将 $R$ 完全短接，故 $u_{R1}(t) = 0$！此时电源电压全部加在 $L_1 \\parallel C_1$ 两端：并联总阻抗 $Z_{1,1} = \\dfrac{(j100)(-j400)}{j100 - j400} = j\\dfrac{400}{3}\\ \\Omega$，故干路基波电流相量（幅值）$\\dot{I}_{m1} = \\dfrac{60\\angle 0^\\circ}{j400/3} = 0.45\\angle(-90^\\circ)\\text{ A}$，即 $i_1(t) = 0.45\\sin(\\omega t - 90^\\circ)\\text{ A}$。（对照：$L_1$ 支路自身基波电流为 $\\frac{60}{j100} \\to 0.6\\sin(\\omega t - 90^\\circ)\\text{ A}$，$C_1$ 支路为 $-0.15\\sin(\\omega t - 90^\\circ)\\text{ A}$，两者叠加恰为干路 $0.45\\sin(\\omega t - 90^\\circ)\\text{ A}$！）",
-        "步骤 3（二次谐波 $80\\sin(2\\omega t + 45^\\circ)\\text{ V}$ 单独作用）：在 $2\\omega$ 下，$2\\omega L_1 = 200\\ \\Omega$，$\\dfrac{1}{2\\omega C_1} = \\dfrac{400}{2} = 200\\ \\Omega$！$L_1 \\parallel C_1$ 并联导纳 $Y_{1,2} = \\dfrac{1}{j200} + \\dfrac{1}{-j200} = 0$，发生**并联谐振**相当于**开路**！因此干路二次谐波电流 $i_2(t) = 0$，电阻两端二次谐波电压 $u_{R2}(t) = 0$！（对照：此时全部 $80\\sin(2\\omega t+45^\\circ)$ 压在开路的 $L_1\\parallel C_1$ 槽路上，槽路内部 $L_1$ 支路有环流 $i_{L1,2}(t) = \\frac{80}{200}\\sin(2\\omega t + 45^\\circ - 90^\\circ) = 0.4\\sin(2\\omega t - 45^\\circ)\\text{ A}$，与 $C_1$ 环流大小相等方向相反，对外抵消为零！）",
-        "步骤 4（时域叠加、有效值与电阻功率）：\n• 干路电流：$i(t) = [1.5 + 0.45\\sin(\\omega t - 90^\\circ)]\\text{ A}$，有效值 $I = \\sqrt{1.5^2 + \\left(\\frac{0.45}{\\sqrt{2}}\\right)^2} = \\sqrt{2.35125} \\approx 1.533\\text{ A}$；\n• （若题目问 $L_1$ 支路电流，则 $i_{L1}(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I_{L1} = \\sqrt{1.5^2 + (0.6/\\sqrt{2})^2 + (0.4/\\sqrt{2})^2} \\approx 1.58\\text{ A}$）；\n• 电阻电压与功率：$u_R(t) = 30 + 0 + 0 = 30\\text{ V}$，$P_R = \\dfrac{30^2}{20} = 45\\text{ W}$。"
+        "步骤 1（直流分量 $U_{s0} = 30\\text{ V}$ 单独作用）：直流下 $L_1, L_2$ 短路、$C_1, C_2$ 开路，电源 $30\\text{ V}$ 直接加在 $R = 20\\ \\Omega$ 两端。故 $u_{R0} = 30\\text{ V}$，$L_1$ 支路直流电流 $i_0 = \\dfrac{30}{20} = 1.5\\text{ A}$。",
+        "步骤 2（基波分量 $60\\sin(\\omega t)\\text{ V}$ 单独作用）：$L_2$ 与 $C_2$ 串联阻抗 $Z_{2,1} = j100 - j100 = 0\\ \\Omega$，发生**串联谐振**相当于短路，将电阻 $R$ 完全短接，故 $u_{R1}(t) = 0$。此时基波电源直接加在 $L_1 \\parallel C_1$ 两端，$L_1$ 支路基波电流相量 $\\dot{I}_1 = \\dfrac{60/\\sqrt{2}\\angle 0^\\circ}{j100} = \\dfrac{0.6}{\\sqrt{2}}\\angle(-90^\\circ)\\text{ A}$，即 $i_1(t) = 0.6\\sin(\\omega t - 90^\\circ)\\text{ A}$。（提示：若问干路总电流，需与 $C_1$ 支路相抵，幅值为 $0.45\\text{ A}$。）",
+        "步骤 3（二次谐波 $80\\sin(2\\omega t + 45^\\circ)\\text{ V}$ 单独作用）：$2\\omega L_1 = 200\\ \\Omega$，$\\dfrac{1}{2\\omega C_1} = 200\\ \\Omega$，$L_1 \\parallel C_1$ 发生**并联谐振**相当于开路，干路电流为 $0$，故 $u_{R2}(t) = 0$。二次谐波电压全部加在 $L_1 \\parallel C_1$ 槽路两端，$L_1$ 支路内部环流相量 $\\dot{I}_2 = \\dfrac{80/\\sqrt{2}\\angle 45^\\circ}{j200} = \\dfrac{0.4}{\\sqrt{2}}\\angle(-45^\\circ)\\text{ A}$，即 $i_2(t) = 0.4\\sin(2\\omega t - 45^\\circ)\\text{ A}$。",
+        "步骤 4（时域叠加、有效值与电阻功率）：$i(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I = \\sqrt{1.5^2 + (0.6/\\sqrt{2})^2 + (0.4/\\sqrt{2})^2} = \\sqrt{2.25 + 0.18 + 0.08} = \\sqrt{2.51} \\approx 1.58\\text{ A}$；$u_R(t) = 30\\text{ V}$，$P_R = \\dfrac{30^2}{20} = 45\\text{ W}$。"
       ],
       "examMode": {
         "kind": "big",
-        "shortAnswer": "（1）干路总电流 $i(t) = [1.5 + 0.45\\sin(\\omega t - 90^\\circ)]\\text{ A}$，有效值 $I \\approx 1.533\\text{ A}$（对比：$L_1$ 支路电流 $i_{L1}(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I_{L1} \\approx 1.58\\text{ A}$）；（2）$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
-        "oneLineReason": "$i(t) = 1.5 + 0.45\\sin(\\omega t - 90^\\circ)\\text{ A}$（$I \\approx 1.533\\text{ A}$）；$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
+        "shortAnswer": "（1）$i(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$，有效值 $I \\approx 1.58\\text{ A}$；（2）$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
+        "oneLineReason": "$i(t) = [1.5 + 0.6\\sin(\\omega t - 90^\\circ) + 0.4\\sin(2\\omega t - 45^\\circ)]\\text{ A}$（$I \\approx 1.58\\text{ A}$）；$u_R(t) = 30\\text{ V}$，$P_R = 45\\text{ W}$。",
         "triggers": [
           "电源含直流+基波+高次谐波的多频非正弦电路",
           "电路含 $L_1\\parallel C_1$ 或 $L_2$-$C_2$ 串联选频支路"
@@ -5412,10 +5692,12 @@
       "videoQuery": "电路原理 非正弦周期电路 串联谐振 并联谐振 滤波",
       "stemImages": [
         {
-          "src": "/quiz-images/circ/circ-fig18-nonsin-2022.png",
-          "caption": "非正弦周期激励含谐振选频支路电路图"
+          "src": "/images/circ/2022a-q15.png",
+          "caption": "非正弦周期含串并联谐振电路真题图（原卷图六）"
         }
-      ]
+      ],
+      "paperGroup": "2022秋 期末A卷",
+      "paperOrder": 15
     },
     {
       "id": "circ-ch07-big-02",
@@ -5603,6 +5885,956 @@
         "watchout": "记住 $H$ 参数四个元素的量纲各不相同：$h_{11}$ 是电阻（$\\Omega$）、$h_{12}$ 与 $h_{21}$ 无量纲、$h_{22}$ 是电导（$\\text{S}$），切勿统统标成 $\\Omega$！"
       },
       "videoQuery": "电路原理 二端口网络 H参数 混合参数 受控源 互易性"
+    },
+    {
+      "id": "circ-2022sim-01",
+      "courseId": "circ",
+      "chapter": "第1章 电路模型与基本定律",
+      "knowledgePoint": "KCL、KVL 与节点电位综合计算",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 电位与欧姆定律",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 1,
+      "stem": "如图所示电路，已知 $U_1 = 20\\text{ V}$，$U_2 = -100\\text{ V}$，$R_1 = 10\\ \\Omega$。当 $I = 1\\text{ A}$ 时，$A, C$ 两点间电压 $U_{AC} = 0$，则此时 $I_1 =$ ____ $\\text{A}$，$R_2 =$ ____ $\\Omega$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q01.png",
+          "caption": "节点电位与 KCL 计算电路图（题 1 图）"
+        }
+      ],
+      "correctAnswer": "$2$；$100$",
+      "analysis": "以节点 $C$ 为参考点（$V_C = 0$），因 $U_{AC} = 0$，故 $V_A = 0\\text{ V}$。电阻 $R_1$ 两端电压为 $U_1 - V_A = 20\\text{ V}$，由欧姆定律得 $I_1 = \\dfrac{20}{10} = 2\\text{ A}$。对节点 $A$ 列 KCL，流经 $R_2$ 向右的电流为 $I_{R2} = I_1 - I = 2 - 1 = 1\\text{ A}$。又 $V_B = U_2 = -100\\text{ V}$，故 $R_2$ 两端压降为 $V_A - V_B = 0 - (-100) = 100\\text{ V}$，从而 $R_2 = \\dfrac{100}{1} = 100\\ \\Omega$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$2$；$100$",
+        "oneLineReason": "$U_{AC}=0 \\Rightarrow I_1 = 20/10 = 2\\text{ A}$，$I_{R2} = I_1 - I = 1\\text{ A}$，故 $R_2 = [0 - (-100)]/1 = 100\\ \\Omega$。",
+        "quickTrick": "遇到未知网络 $N$ 时，直接利用 $U_{AC}=0$ 把节点 $A$ 当作虚地，不必理会 $N$ 内部结构！"
+      },
+      "videoQuery": "电路原理 KCL KVL 节点电位 未知网络"
+    },
+    {
+      "id": "circ-2022sim-04",
+      "courseId": "circ",
+      "chapter": "第2章 电阻电路的等效变换与一般分析",
+      "knowledgePoint": "平衡电桥、对称等电位与短接导线化简等效电阻",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 等效电阻三联图",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 4,
+      "stem": "求如图所示三个电路的入端等效电阻 $R_{ab}$：（a）____ $\\Omega$；（b）____ $\\Omega$；（c）____ $\\Omega$（非整数保留两位小数）。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q04.png",
+          "caption": "三组典型电阻网络入端等效电阻图（题 4 图 a/b/c）"
+        }
+      ],
+      "correctAnswer": "$4.67$（或 $\\dfrac{14}{3}$）；$40$；$14$",
+      "analysis": "（a）对角乘积 $4 \\times 6 = 8 \\times 3 = 24$，为平衡电桥，中臂 $2\\ \\Omega$ 电流为零可开路，故 $R_{ab} = (4+3) \\parallel (8+6) = 7 \\parallel 14 = \\dfrac{14}{3} \\approx 4.67\\ \\Omega$。\n（b）由对称性，第一级上下两中点相对 $a, b$ 完全对称（各经 $20\\ \\Omega$ 接 $a$、经 $60\\ \\Omega$ 接 $b$），两中点等电位，故跨接其后的右半部交叉支路无电流通过可断开，得 $R_{ab} = (20+60) \\parallel (20+60) = 80 \\parallel 80 = 40\\ \\Omega$。\n（c）上方跨线将第 1 个与第 3 个竖直支路顶点短接为公共节点 $X$，下方跨线将第 2 个与第 4 个竖直支路顶点短接为公共节点 $Y$。于是 $X$ 对 $b$ 为 $6\\parallel 6 = 3\\ \\Omega$，$Y$ 对 $b$ 为 $4\\parallel 4 = 2\\ \\Omega$，$X$ 与 $Y$ 间并联三只 $12\\ \\Omega$ 电阻等效为 $4\\ \\Omega$，最终 $R_{ab} = 12 + [3 \\parallel (4 + 2)] = 12 + (3 \\parallel 6) = 14\\ \\Omega$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$4.67$；$40$；$14$",
+        "oneLineReason": "（a）平衡桥 $7\\parallel 14=4.67\\ \\Omega$；（b）等电位对称 $80\\parallel 80=40\\ \\Omega$；（c）标同节点缩并得 $12+(3\\parallel 6)=14\\ \\Omega$。",
+        "quickTrick": "复杂无源电阻网三板斧：① 查平衡桥；② 找对称等电位点；③ 给短接导线两端标同一字母重新画图！"
+      },
+      "videoQuery": "电路原理 等效电阻 对称电路 节点法化简"
+    },
+    {
+      "id": "circ-2022sim-05",
+      "courseId": "circ",
+      "chapter": "第1章 电路模型与基本定律",
+      "knowledgePoint": "理想运算放大器虚短与虚断分析",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 理想运放",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 5,
+      "stem": "如图所示的运算放大器为理想运算放大器，则电路中流经 $10\\text{ k}\\Omega$ 电阻向上的电流 $I =$ ____ $\\text{mA}$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q05.png",
+          "caption": "理想运算放大器同相比例电路图（题 5 图）"
+        }
+      ],
+      "correctAnswer": "$4.2$",
+      "analysis": "由图知 $6\\text{ V}$ 电压源上负下正（正端接地），故同相输入端电位 $u_+ = -6\\text{ V}$。由理想运放「虚短」得反相输入端电位 $u_- = u_+ = -6\\text{ V}$；由「虚断」知反相端无输入电流，故流过 $2\\text{ k}\\Omega$ 向下的电流与流过 $12\\text{ k}\\Omega$ 的电流相等：$i_f = \\dfrac{u_-}{2\\text{ k}\\Omega} = \\dfrac{-6}{2} = -3\\text{ mA}$。因此运放输出端电位 $u_o = u_- + i_f \\times 12\\text{ k}\\Omega = -6 + (-3)\\times 12 = -42\\text{ V}$。最后对 $10\\text{ k}\\Omega$ 支路（电流 $I$ 自地指向上端输出点）应用欧姆定律：$I = \\dfrac{0 - u_o}{10\\text{ k}\\Omega} = \\dfrac{42}{10} = 4.2\\text{ mA}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$4.2$",
+        "oneLineReason": "$u_- = u_+ = -6\\text{ V} \\Rightarrow u_o = (1 + 12/2)(-6) = -42\\text{ V} \\Rightarrow I = (0 - (-42))/10\\text{ k}\\Omega = 4.2\\text{ mA}$。",
+        "quickTrick": "先用同相放大公式 $u_o = (1 + R_f/R_1)u_+$ 一步出输出电压，再盯紧输入电源与电流 $I$ 的正负方向！"
+      },
+      "videoQuery": "电路原理 理想运算放大器 虚短虚断 例题"
+    },
+    {
+      "id": "circ-2022sim-07",
+      "courseId": "circ",
+      "chapter": "第2章 电阻电路的等效变换与一般分析",
+      "knowledgePoint": "节点电压法求解含受控源电路的受控源功率",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 节点分析与功率",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 7,
+      "stem": "采用节点分析法求如图所示电路中受控电流源 $2I$ 发出的功率。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q07.png",
+          "caption": "含无伴电压源与 CCCS 受控源电路图（解答题 1）"
+        }
+      ],
+      "correctAnswer": "$U_1 = U_2 = U_3 = 10\\text{ V}$，$I = 0\\text{ A}$，受控电流源 $2I$ 发出的功率 $P = 0\\text{ W}$。",
+      "analysis": "本题综合考查含无伴电压源、有伴电压源及串联电阻受控电流源的节点电压法列写与联立求解。关键在于识别 $5\\ \\Omega$ 与 $2I$ 串联不计入节点 2 自电导，并正确列写控制量 $I$ 的补充方程。",
+      "formulaGuide": {
+        "why": "选取底边为参考节点后，右侧节点 3 电位直接被 $10\\text{ V}$ 无伴电压源锁定，只需解两个线性方程即可求得所有节点电位与受控源电流。",
+        "formula": "$G_{ii}U_i - \\sum_{j\\neq i}G_{ij}U_j = \\sum I_{si},\\quad U_3 = 10\\text{ V},\\quad I = \\dfrac{U_2 - U_3}{4}$",
+        "variables": [
+          {
+            "symbol": "$U_1, U_2, U_3$",
+            "value": "$10\\text{ V},\\ 10\\text{ V},\\ 10\\text{ V}$",
+            "source": "derived",
+            "meaning": "左、中、右三个独立节点的对地电压"
+          },
+          {
+            "symbol": "$I$",
+            "value": "$0\\text{ A}$",
+            "source": "derived",
+            "meaning": "右侧 $4\\ \\Omega$ 电阻支路的控制电流"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（选定参考节点并编号）：取底边导线为参考节点，自左向右将三个独立节点依次编号为 1、2、3。",
+        "步骤 2（列写节点电压方程与补充方程）：\n节点 1：$\\left(\\dfrac{1}{2}+\\dfrac{1}{4}+\\dfrac{1}{2}\\right)U_1 - \\dfrac{1}{4}U_2 - \\dfrac{1}{2}U_3 = 3 + \\dfrac{4}{2} = 5$；\n节点 2（注意 $5\\ \\Omega$ 与 $2I$ 串联不入自电导）：$-\\dfrac{1}{4}U_1 + \\left(\\dfrac{1}{4}+\\dfrac{1}{4}\\right)U_2 - \\dfrac{1}{4}U_3 = -2I$；\n节点 3：$U_3 = 10\\text{ V}$；\n补充方程：$I = \\dfrac{U_2 - U_3}{4}$。",
+        "步骤 3（联立求解节点电压）：将 $U_3 = 10$ 及 $I = \\dfrac{U_2 - 10}{4}$ 代入前两式并化简，得 $5U_1 - U_2 = 40$ 与 $-U_1 + 4U_2 = 30$，解得 $U_1 = 10\\text{ V}$，$U_2 = 10\\text{ V}$，$U_3 = 10\\text{ V}$。",
+        "步骤 4（计算受控源功率）：$I = \\dfrac{U_2 - U_3}{4} = 0\\text{ A}$，故受控电流源电流 $2I = 0\\text{ A}$，其发出的功率 $P = U_{2I} \\cdot (2I) = 0\\text{ W}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$U_1 = U_2 = U_3 = 10\\text{ V}$，$I = 0\\text{ A}$，$P = 0\\text{ W}$。",
+        "oneLineReason": "节点法解得 $U_1=U_2=U_3=10\\text{ V}$，控制电流 $I=0$，故受控源发出功率为 $0\\text{ W}$。",
+        "triggers": [
+          "节点分析法",
+          "求受控电流源发出的功率"
+        ],
+        "template": "1. 标参考地与独立节点；\n2. 串电流源的电阻不入电导矩阵，接地的无伴压源直接定电位；\n3. 代入控制量方程解出 $U_k$ 与 $I$，再算 $P$。",
+        "steps": [
+          "节点 1：$1.25U_1 - 0.25U_2 - 0.5U_3 = 5$",
+          "节点 2：$-0.25U_1 + 0.5U_2 - 0.25U_3 = -2I$，$U_3=10$，$I=(U_2-U_3)/4$",
+          "解得 $U_1=U_2=U_3=10\\text{ V} \\Rightarrow I=0 \\Rightarrow P=0\\text{ W}$"
+        ],
+        "watchout": "顶部 $4\\text{ V}$ 串联 $2\\ \\Omega$ 支路左正右负，等效为指向节点 1 的 $2\\text{ A}$ 电流源；切勿漏掉 $5\\ \\Omega$ 不计入 $G_{22}$ 的规则。"
+      },
+      "videoQuery": "电路原理 节点电压法 受控源功率"
+    },
+    {
+      "id": "circ-2022sim-08",
+      "courseId": "circ",
+      "chapter": "第3章 电路定理",
+      "knowledgePoint": "叠加定理求解独立源端电压（注意电流源参考方向）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 叠加定理",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 8,
+      "stem": "如图所示电路，使用叠加定理求图中 $1\\text{ A}$ 电流源（箭头向下）两端的电压 $U$（上正下负）。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q08.png",
+          "caption": "双独立源直流电阻电路叠加定理图（解答题 2）"
+        }
+      ],
+      "correctAnswer": "$U' = -4\\text{ V}$，$U'' = 2\\text{ V}$，$U = U' + U'' = -2\\text{ V}$。",
+      "analysis": "使用叠加定理时，分别令一个独立源单独作用、另一个独立源置零（电压源短路、电流源开路）。本题最易出错处是图中 $1\\text{ A}$ 电流源箭头**向下**，导致其单独作用时端口电压 $U'$ 与参考极性相反，取负号 $-4\\text{ V}$。",
+      "formulaGuide": {
+        "why": "线性电路中两个独立源共同产生的电压等于各自单独作用所产生分量的代数和。",
+        "formula": "$U = U' + U''$",
+        "variables": [
+          {
+            "symbol": "$U'$",
+            "value": "$-4\\text{ V}$",
+            "source": "derived",
+            "meaning": "$1\\text{ A}$ 电流源单独作用（$4\\text{ V}$ 短路）时的分量"
+          },
+          {
+            "symbol": "$U''$",
+            "value": "$+2\\text{ V}$",
+            "source": "derived",
+            "meaning": "$4\\text{ V}$ 电压源单独作用（$1\\text{ A}$ 开路）时的分量"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（$1\\text{ A}$ 电流源单独作用，$4\\text{ V}$ 电压源短路）：右侧 $4\\ \\Omega$ 电阻被短路的电压源直接短接，顶部 $2\\ \\Omega$ 与中间 $2\\ \\Omega$ 并联得 $2\\parallel 2 = 1\\ \\Omega$，再与左侧 $3\\ \\Omega$ 串联得总电阻 $R_{\\text{eq}} = 3 + 1 = 4\\ \\Omega$。因 $1\\text{ A}$ 箭头向下，电流自下端流出并经外电路流回上端（自右向左流过 $3\\ \\Omega$），故上端电位低于下端：$U' = -1 \\times 4 = -4\\text{ V}$。",
+        "步骤 2（$4\\text{ V}$ 电压源单独作用，$1\\text{ A}$ 电流源开路）：$3\\ \\Omega$ 电阻无电流（压降为 $0$），$U''$ 即中间 $2\\ \\Omega$ 电阻上的电压。顶部 $2\\ \\Omega$ 与中间 $2\\ \\Omega$ 串联分压 $4\\text{ V}$，得 $U'' = 4 \\times \\dfrac{2}{2 + 2} = 2\\text{ V}$。",
+        "步骤 3（叠加求和）：$U = U' + U'' = -4 + 2 = -2\\text{ V}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$U = U' + U'' = -4\\text{ V} + 2\\text{ V} = -2\\text{ V}$。",
+        "oneLineReason": "$1\\text{ A}$ 向下产生 $U'=-4\\text{ V}$，$4\\text{ V}$ 分压产生 $U''=+2\\text{ V}$，叠加得 $U=-2\\text{ V}$。",
+        "triggers": [
+          "叠加定理",
+          "多独立源线性直流电路"
+        ],
+        "template": "1. 电流源单独作用：压源短路，算端口电阻与极性；\n2. 电压源单独作用：流源开路，分压求端口电压；\n3. 同参考极性代数相加。",
+        "steps": [
+          "$4\\text{ V}$ 短路：$R_{eq}=3+(2\\parallel 2)=4\\ \\Omega$，$1\\text{ A}$ 向下故 $U'=-4\\text{ V}$",
+          "$1\\text{ A}$ 开路：$3\\ \\Omega$ 无电流，$U''=4\\times\\frac{2}{2+2}=+2\\text{ V}$",
+          "叠加：$U = -4 + 2 = -2\\text{ V}$"
+        ],
+        "watchout": "务必看清图中 $1\\text{ A}$ 电流源箭头指向**下方**！若误看成向上就会错算成 $+4+2=6\\text{ V}$。"
+      },
+      "videoQuery": "电路原理 叠加定理 独立电流源电压"
+    },
+    {
+      "id": "circ-2022sim-09",
+      "courseId": "circ",
+      "chapter": "第4章 一阶与二阶动态电路",
+      "knowledgePoint": "含受控源分段一阶动态电路（双换路时刻 $t=0$ 与 $t=1\\text{ s}$）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 分段动态电路",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 9,
+      "stem": "如图所示电路中电容的原始储能为零（$u_C(0_-) = 0$），电源为 $8\\varepsilon(t)\\text{ V}$，开关 $K$ 在 $t = 1\\text{ s}$ 时闭合。用时域分析法求解开关 $K$ 闭合后（$t \\ge 1\\text{ s}$）的电容电压 $u_C(t)$ 和开关支路电流 $i_k(t)$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q09.png",
+          "caption": "含受控源及 t=1s 开关动作一阶动态电路图（解答题 3）"
+        }
+      ],
+      "correctAnswer": "$u_C(t) = 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\varepsilon(t-1)\\text{ V}$；$i_k(t) = \\left[4 + 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\right]\\varepsilon(t-1)\\text{ A}$。",
+      "analysis": "本题是两阶段换路的一阶含受控源动态电路：第一阶段（$0 \\le t < 1\\text{ s}$）$8\\varepsilon(t)$ 激励使电容充电，求出 $t=1_-$ 时的电容电压作为第二阶段初值；第二阶段（$t \\ge 1\\text{ s}$）开关 $K$ 闭合将左、右电路解耦，右侧成为含受控源 $2i(t)$ 的无源放电回路。",
+      "formulaGuide": {
+        "why": "电路在 $t=0$ 和 $t=1\\text{ s}$ 发生两次拓扑/激励变化，须分段建立一阶电路三要素并利用电容电压连续性 $u_C(1_+)=u_C(1_-)$ 衔接。",
+        "formula": "$u_C(t) = u_C(\\infty) + [u_C(t_0^+) - u_C(\\infty)]e^{-(t-t_0)/\\tau},\\quad i_k(t) = i_{\\text{左}} - i_{\\text{右}}$",
+        "variables": [
+          {
+            "symbol": "$u_C(1_-)$",
+            "value": "$2(1 - e^{-1})\\text{ V}$",
+            "source": "derived",
+            "meaning": "第一阶段 $0\\le t < 1\\text{ s}$ 充电至 $t=1\\text{ s}$ 时刻的电容电压"
+          },
+          {
+            "symbol": "$\\tau_1,\\ \\tau_2$",
+            "value": "$1\\text{ s},\\ \\frac{2}{3}\\text{ s}$",
+            "source": "derived",
+            "meaning": "换路前等效电阻 $R_{eq1}=1\\ \\Omega$，换路后 $R_{eq2}=\\frac{2}{3}\\ \\Omega$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（$0 \\le t < 1\\text{ s}$，$K$ 断开）：设流入上方 $2\\ \\Omega$ 电阻的电流为 $i_s = i(t) + C\\dfrac{du_C}{dt} = \\dfrac{u_C}{2} + \\dfrac{du_C}{dt}$。列外回路 KVL：$8 = (2+2)i_s + 2i(t) + u_C = 4\\left(\\dfrac{u_C}{2} + \\dfrac{du_C}{dt}\\right) + u_C + u_C$，整理得 $4\\dfrac{du_C}{dt} + 4u_C = 8 \\implies \\dfrac{du_C}{dt} + u_C = 2$。由 $u_C(0_+)=0$ 解得 $u_C(t) = 2(1 - e^{-t})\\text{ V}\\ (0 \\le t \\le 1\\text{ s})$，故 $u_C(1_+) = u_C(1_-) = 2(1 - e^{-1})\\text{ V}$。",
+        "步骤 2（$t \\ge 1\\text{ s}$，$K$ 闭合求 $u_C(t)$）：$K$ 闭合将中间支路接地，左右解耦。右侧无独立源，故 $u_C(\\infty) = 0$。设自开关顶部向右流入 $2\\ \\Omega$ 的电流为 $i_{\\text{右}} = \\dfrac{u_C}{2} + \\dfrac{du_C}{dt}$，列右侧 KVL：$0 - 2i_{\\text{右}} - 2i(t) = u_C \\implies -2\\left(\\dfrac{u_C}{2}+\\dfrac{du_C}{dt}\\right) - u_C = u_C \\implies 2\\dfrac{du_C}{dt} + 3u_C = 0$，即时间常数 $\\tau_2 = \\dfrac{2}{3}\\text{ s}$（$R_{eq2} = \\dfrac{2}{3}\\ \\Omega$）。由此得：$$u_C(t) = 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\varepsilon(t-1)\\text{ V}$$",
+        "步骤 3（求开关支路电流 $i_k(t)$）：$t \\ge 1\\text{ s}$ 时，左侧 $8\\text{ V}$ 经 $2\\ \\Omega$ 直接接地，流入开关顶部节点的电流 $i_{\\text{左}} = \\dfrac{8}{2} = 4\\text{ A}$。右侧支路电流 $i_{\\text{右}} = \\dfrac{u_C}{2} + \\dfrac{du_C}{dt} = \\dfrac{u_C}{2} - \\dfrac{3}{2}u_C = -u_C$（也可写为 $\\dfrac{2}{3}\\dfrac{du_C}{dt}$）。由 KCL 得：$$i_k(t) = i_{\\text{左}} - i_{\\text{右}} = 4 + u_C(t) = \\left[4 + 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\right]\\varepsilon(t-1)\\text{ A}$$"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$u_C(t) = 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\varepsilon(t-1)\\text{ V}$；$i_k(t) = \\left[4 + 2(1 - e^{-1})e^{-\\frac{3}{2}(t-1)}\\right]\\varepsilon(t-1)\\text{ A}$。",
+        "oneLineReason": "先求 $0\\le t<1\\text{ s}$ 得 $u_C(1_-)=2(1-e^{-1})\\text{ V}$；$K$ 闭合后右侧 $\\tau=2/3\\text{ s}$ 放电，$i_k=4+u_C(t)$。",
+        "triggers": [
+          "开关在 $t=1\\text{ s}$ 闭合",
+          "阶跃电源与延时开关分段动态电路"
+        ],
+        "template": "1. 先解 $0\\le t<t_1$ 阶段，代入 $t=t_1$ 得衔接初值 $u_C(t_1^-)$；\n2. 再解 $t\\ge t_1$ 阶段（注意时间偏移 $t-t_1$）；\n3. 由 KCL 用 $u_C(t)$ 及 $du_C/dt$ 表达开关电流。",
+        "steps": [
+          "$0\\le t<1\\text{ s}$：$u_C'+u_C=2 \\Rightarrow u_C(1_-)=2(1-e^{-1})\\text{ V}$",
+          "$t\\ge 1\\text{ s}$：$2u_C'+3u_C=0 \\Rightarrow \\tau_2=\\frac{2}{3}\\text{ s}$，$u_C(t)=2(1-e^{-1})e^{-1.5(t-1)}\\varepsilon(t-1)\\text{ V}$",
+          "KCL 得 $i_k(t)=4 - (u_C/2 + u_C') = 4 + u_C(t)$"
+        ],
+        "watchout": "不要忘记时间延迟因子 $(t-1)$ 和单位阶跃函数 $\\varepsilon(t-1)$，也不要在 $K$ 闭合后漏算受控源 $2i(t)$ 对时间常数的影响！"
+      },
+      "videoQuery": "电路原理 分段换路 一阶动态电路 含受控源"
+    },
+    {
+      "id": "circ-2022sim-10",
+      "courseId": "circ",
+      "chapter": "第4章 一阶与二阶动态电路",
+      "knowledgePoint": "含受控源一阶电路在矩形脉冲激励下的全响应（零输入+零状态叠加）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 矩形脉冲全响应",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 10,
+      "stem": "如图所示电路（a）在开关动作前已达到稳定状态，$t = 0$ 时开关 $S$ 由 $b$ 倒向 $a$，电压源 $u_s(t)$ 的矩形脉冲波形如图（b）所示，求 $t > 0$ 时的电容电压 $u_C(t)$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q10.png",
+          "caption": "含受控源一阶电路与矩形脉冲激励波形图（解答题 4）"
+        }
+      ],
+      "correctAnswer": "$u_C(t) = 8e^{-5000t}\\varepsilon(t) + 20\\left[1 - e^{-5000(t-1)}\\right]\\varepsilon(t-1) - 20\\left[1 - e^{-5000(t-3)}\\right]\\varepsilon(t-3)\\text{ V}$。",
+      "analysis": "本题综合考查含受控源端口等效电阻（求时间常数 $\\tau$）与矩形脉冲分解为阶跃响应叠加的核心方法。全响应等于「$u_C(0_+)=8\\text{ V}$ 产生的零输入响应」加上「$u_s(t) = 20\\varepsilon(t-1) - 20\\varepsilon(t-3)$ 产生的零状态响应」。",
+      "formulaGuide": {
+        "why": "矩形脉冲可拆成两个延时阶跃之差，分别套用线性时不变系统的阶跃响应并叠加零输入分量即可一步写出全局解析式。",
+        "formula": "$u_s(t) = 20[\\varepsilon(t-1) - \\varepsilon(t-3)],\\quad u_C(t) = u_{zi}(t) + u_{zs}(t),\\quad \\tau = R_{eq}C$",
+        "variables": [
+          {
+            "symbol": "$u_C(0_+)$",
+            "value": "$8\\text{ V}$",
+            "source": "derived",
+            "meaning": "换路前 $S$ 接 $b$，由 $2\\text{ A}$ 与 $4\\ \\Omega$ 决定的初始电容电压"
+          },
+          {
+            "symbol": "$R_{eq},\\ \\tau$",
+            "value": "$40\\ \\Omega,\\ 2\\times 10^{-4}\\text{ s}$",
+            "source": "derived",
+            "meaning": "外加电源法求得左端含受控源网络等效电阻，$1/\\tau = 5000\\text{ s}^{-1}$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（求初始值 $u_C(0_+)$）：$t = 0_-$ 时开关 $S$ 接在 $b$ 处达直流稳态，电容开路，$2\\text{ A}$ 电流全部流过 $4\\ \\Omega$ 电阻，故 $u_C(0_+) = u_C(0_-) = 2 \\times 4 = 8\\text{ V}$。",
+        "步骤 2（求换路后戴维宁等效电阻 $R_{eq}$ 与时间常数 $\\tau$）：$t > 0$ 时令 $u_s(t) = 0$（短路），对电容端口外加电压 $U_t$（上正下负）并设向左流入受控网络的电流为 $I_t$。左侧 $20\\ \\Omega$ 上控制电流 $i_x$ 向上，故 $i_x = -\\dfrac{U_t}{20}$。由节点 KCL：$I_t = (-i_x) + 0.5i_x = -0.5i_x = \\dfrac{U_t}{40}$，得 $R_{eq} = \\dfrac{U_t}{I_t} = 40\\ \\Omega$。从而 $\\tau = R_{eq}C = 40 \\times 5\\times 10^{-6} = 2\\times 10^{-4}\\text{ s}$，$\\dfrac{1}{\\tau} = 5000\\text{ s}^{-1}$。",
+        "步骤 3（分别求零输入与单位阶跃零状态响应）：\n• 零输入响应：$u_{zi}(t) = u_C(0_+)e^{-t/\\tau} = 8e^{-5000t}\\varepsilon(t)\\text{ V}$；\n• 当 $u_s(t) = 20\\varepsilon(t)\\text{ V}$（右正左负）作用且初始储能为零时，直流稳态下电容开路，左侧无源网络电流为零（压降为 $0$），故 $u_C(\\infty) = +20\\text{ V}$，单阶跃零状态响应为 $20(1 - e^{-5000t})\\varepsilon(t)\\text{ V}$。",
+        "步骤 4（脉冲分解与全响应叠加）：由图（b）知 $u_s(t) = 20\\varepsilon(t-1) - 20\\varepsilon(t-3)\\text{ V}$，由线性时不变性叠加得：$$u_C(t) = 8e^{-5000t}\\varepsilon(t) + 20\\left[1 - e^{-5000(t-1)}\\right]\\varepsilon(t-1) - 20\\left[1 - e^{-5000(t-3)}\\right]\\varepsilon(t-3)\\text{ V}$$"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$u_C(t) = 8e^{-5000t}\\varepsilon(t) + 20[1 - e^{-5000(t-1)}]\\varepsilon(t-1) - 20[1 - e^{-5000(t-3)}]\\varepsilon(t-3)\\text{ V}$。",
+        "oneLineReason": "$u_C(0_+)=8\\text{ V}$，$R_{eq}=40\\ \\Omega$（$1/\\tau=5000$），叠加零输入与 $t=1,3\\text{ s}$ 阶跃脉冲响应。",
+        "triggers": [
+          "矩形脉冲波形",
+          "含受控源求时间常数",
+          "单刀双掷开关切换"
+        ],
+        "template": "1. 由换路前稳态求 $u_C(0_+)$；\n2. 独立源置零，外加电源法求含受控源 $R_{eq}$ 与 $\\tau=R_{eq}C$；\n3. 把脉冲拆成阶跃之和，按「零输入 + 延时阶跃零状态」直接叠加。",
+        "steps": [
+          "$u_C(0_+)=2\\times 4=8\\text{ V}$",
+          "外加电源法：$I_t = -0.5i_x = U_t/40 \\Rightarrow R_{eq}=40\\ \\Omega$，$1/\\tau = 5000\\text{ s}^{-1}$",
+          "脉冲 $u_s(t)=20[\\varepsilon(t-1)-\\varepsilon(t-3)]$，叠加零输入 $8e^{-5000t}\\varepsilon(t)$ 得全响应"
+        ],
+        "watchout": "注意 $i_x$ 箭头**向上**，与外加电压 $U_t$（上正下负）是非关联方向，故 $i_x = -U_t/20$；若符号写反会错算出负电阻！"
+      },
+      "videoQuery": "电路原理 矩形脉冲激励 阶跃响应 叠加"
+    },
+    {
+      "id": "circ-2022sim-11",
+      "courseId": "circ",
+      "chapter": "第5章 正弦稳态电路与相量法",
+      "knowledgePoint": "功率表/电压表/电流表综合测算交流参数与相量图",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 仪表测算与相量图",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 11,
+      "stem": "如图所示正弦电路，已知功率表 $\\text{W}$ 的读数为 $2338\\text{ W}$，电流表 $\\text{A}$ 的读数为 $10\\text{ A}$，电压表 $\\text{V}$ 和 $\\text{V}_1$ 的读数分别为 $270\\text{ V}$ 和 $250\\text{ V}$，且总电压 $\\dot{U}$ 滞后于总电流 $\\dot{I}$。\n（1）求出 $R_1$、$R_2$、$X_C$ 的值；\n（2）以 $\\dot{I}$ 为参考相量，说明包含 $\\dot{U}$、$\\dot{U}_{R1}$、$\\dot{U}_L$、$\\dot{U}_1$、$\\dot{U}_2$、$\\dot{I}_{R2}$、$\\dot{I}_C$ 的相量图各关键相量坐标与夹角关系。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q11.png",
+          "caption": "串并联混合正弦交流电路与仪表连接图（解答题 5）"
+        }
+      ],
+      "correctAnswer": "（1）$R_1 = 15\\ \\Omega$，$R_2 \\approx 142.3\\ \\Omega$，$X_C \\approx 35.60\\ \\Omega$；（2）以 $\\dot{I} = 10\\angle 0^\\circ\\text{ A}$ 为参考：$\\dot{U}_{R1} = 150\\angle 0^\\circ\\text{ V}$，$\\dot{U}_L = 200\\angle 90^\\circ\\text{ V}$，$\\dot{U}_1 = 250\\angle 53.13^\\circ\\text{ V}$，$\\dot{U} = 270\\angle(-30.01^\\circ)\\text{ V}$，$\\dot{U}_2 = \\dot{U} - \\dot{U}_1 \\approx 345.3\\angle(-76.00^\\circ)\\text{ V}$，$\\dot{I}_{R2}$ 与 $\\dot{U}_2$ 同相（$2.43\\angle(-76.00^\\circ)\\text{ A}$），$\\dot{I}_C$ 超前 $\\dot{U}_2$ $90^\\circ$（$9.70\\angle 14.00^\\circ\\text{ A}$）。",
+      "analysis": "本题是经典的正弦交流电路仪表反推参数大题。突破口是先利用左半串联段（$R_1$ 串 $j20\\ \\Omega$）的电压表读数 $V_1=250\\text{ V}$ 与电流 $I=10\\text{ A}$ 勾股秒出 $R_1=15\\ \\Omega$，再由总功率 $P$ 与容性条件（$\\dot{U}$ 滞后 $\\dot{I}$）精准确定总电压相量 $\\dot{U}$，作差得右半并联段电压 $\\dot{U}_2$，最后用导纳 $Y_2 = \\dot{I}/\\dot{U}_2 = \\frac{1}{R_2} + j\\frac{1}{X_C}$ 一次出齐 $R_2$ 和 $X_C$！",
+      "formulaGuide": {
+        "why": "以干路公共电流 $\\dot{I}$ 为参考相量，可一次性把串联支路电压 $\\dot{U}_1$ 与总电压 $\\dot{U}$ 全部定位在复平面上，再用 KVL 相量差求出并联支路导纳。",
+        "formula": "$|Z_1| = \\dfrac{V_1}{I} = \\sqrt{R_1^2 + X_L^2},\\quad \\cos\\varphi = \\dfrac{P}{UI},\\quad Y_2 = \\dfrac{\\dot{I}}{\\dot{U} - \\dot{U}_1} = \\dfrac{1}{R_2} + j\\dfrac{1}{X_C}$",
+        "variables": [
+          {
+            "symbol": "$R_1$",
+            "value": "$15\\ \\Omega$",
+            "source": "derived",
+            "meaning": "由 $\\sqrt{(250/10)^2 - 20^2} = 15\\ \\Omega$ 求得"
+          },
+          {
+            "symbol": "$\\varphi$",
+            "value": "$-30.01^\\circ$",
+            "source": "derived",
+            "meaning": "总阻抗角，$\\cos\\varphi = 2338/2700 \\approx 0.8659$ 且容性取负"
+          },
+          {
+            "symbol": "$\\dot{U}_2$",
+            "value": "$83.80 - j335.0\\text{ V}$",
+            "source": "derived",
+            "meaning": "右端并联支路电压相量 $\\dot{U} - \\dot{U}_1$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（求 $R_1$）：左段 $R_1$ 与 $j20\\ \\Omega$ 串联，其总阻抗模 $|Z_1| = \\dfrac{V_1}{I} = \\dfrac{250}{10} = 25\\ \\Omega$，故 $R_1 = \\sqrt{25^2 - 20^2} = 15\\ \\Omega$。",
+        "步骤 2（建立参考相量并求 $\\dot{U}$ 与 $\\dot{U}_1$）：取 $\\dot{I} = 10\\angle 0^\\circ\\text{ A}$ 为参考相量，则 $\\dot{U}_{R1} = 150\\text{ V}$，$\\dot{U}_L = j200\\text{ V}$，$\\dot{U}_1 = 150 + j200 = 250\\angle 53.13^\\circ\\text{ V}$。全电路功率因数 $\\cos\\varphi = \\dfrac{P}{UI} = \\dfrac{2338}{270 \\times 10} \\approx 0.8659$，因 $\\dot{U}$ 滞后于 $\\dot{I}$，故 $\\varphi \\approx -30.01^\\circ$，从而 $\\dot{U} = 270\\angle(-30.01^\\circ) \\approx (233.80 - j135.05)\\text{ V}$。",
+        "步骤 3（由 KVL 求 $\\dot{U}_2$ 并反推 $R_2, X_C$）：$$\\dot{U}_2 = \\dot{U} - \\dot{U}_1 = (233.80 - 150) + j(-135.05 - 200) \\approx 83.80 - j335.05 \\approx 345.37\\angle(-75.96^\\circ)\\text{ V}$$右段并联导纳为：$$Y_2 = \\frac{\\dot{I}}{\\dot{U}_2} = \\frac{10}{83.80 - j335.05} \\approx (0.007025 + j0.02809)\\text{ S}$$因此 $R_2 = \\dfrac{1}{0.007025} \\approx 142.3\\ \\Omega$，$X_C = \\dfrac{1}{0.02809} \\approx 35.60\\ \\Omega$（官方答案取 $35.59\\ \\Omega$，属四舍五入差异）。",
+        "步骤 4（绘制相量图要点）：以水平向右为 $\\dot{I}$ 方向，画出同向的 $\\dot{U}_{R1}(150\\text{ V})$ 与竖直向上的 $\\dot{U}_L(200\\text{ V})$，合成斜向第一象限的 $\\dot{U}_1(250\\angle 53.13^\\circ\\text{ V})$；在第四象限画出 $\\dot{U}(270\\angle-30.01^\\circ\\text{ V})$，由 $\\dot{U}_1$ 箭头指向 $\\dot{U}$ 箭头即为 $\\dot{U}_2$；最后分解 $\\dot{I} = \\dot{I}_{R2} + \\dot{I}_C$，其中 $\\dot{I}_{R2}$ 平行于 $\\dot{U}_2$（$-76^\\circ$），$\\dot{I}_C$ 垂直超前 $\\dot{U}_2$ $90^\\circ$（$+14^\\circ$），二者构成直角三角形斜边为 $\\dot{I}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$R_1 = 15\\ \\Omega$，$R_2 \\approx 142.3\\ \\Omega$，$X_C \\approx 35.60\\ \\Omega$；（2）以 $\\dot{I}=10\\angle 0^\\circ\\text{ A}$ 为参考画出 $\\dot{U}_1=250\\angle 53.1^\\circ$、$\\dot{U}=270\\angle -30^\\circ$、$\\dot{U}_2=\\dot{U}-\\dot{U}_1$ 及正交电流分量 $\\dot{I}_{R2}, \\dot{I}_C$。",
+        "oneLineReason": "先由 $V_1/I=25\\ \\Omega$ 得 $R_1=15\\ \\Omega$，再由 $\\cos\\varphi=2338/2700$ 定 $\\dot{U}$ 后求 $Y_2=\\dot{I}/(\\dot{U}-\\dot{U}_1)$ 得 $R_2, X_C$。",
+        "triggers": [
+          "已知功率表/电流表/双电压表读数",
+          "要求画含全部支路电压电流的相量图"
+        ],
+        "template": "1. 先由单段串联表计勾股求 $R_1$；\n2. 由 $P=UI\\cos\\varphi$ 和容性/感性条件锁定总电压 $\\dot{U}$ 象限；\n3. 作差 $\\dot{U}_2 = \\dot{U} - \\dot{U}_1$，用 $Y_2 = \\dot{I}/\\dot{U}_2$ 一步求并联 $R_2, X_C$。",
+        "steps": [
+          "$|Z_1|=250/10=25\\ \\Omega \\Rightarrow R_1=\\sqrt{25^2-20^2}=15\\ \\Omega$",
+          "$\\dot{U}_1=150+j200\\text{ V}$，$\\varphi=-\\arccos(2338/2700)=-30.01^\\circ \\Rightarrow \\dot{U}=233.8-j135.0\\text{ V}$",
+          "$\\dot{U}_2=\\dot{U}-\\dot{U}_1=83.8-j335.0\\text{ V} \\Rightarrow Y_2=\\dot{I}/\\dot{U}_2 \\Rightarrow R_2\\approx 142.3\\ \\Omega,\\ X_C\\approx 35.6\\ \\Omega$"
+        ],
+        "watchout": "题干明确写「$\\dot{U}$ 滞后于 $\\dot{I}$」，意味着总电路呈容性，阻抗角 $\\varphi$ 必须取**负值**（第四象限）！若误画在第一象限将满盘皆错。"
+      },
+      "videoQuery": "电路原理 正弦交流电路 相量图 功率表读数"
+    },
+    {
+      "id": "circ-2022sim-12",
+      "courseId": "circ",
+      "chapter": "第7章 非正弦周期、拉普拉斯运算法与二端口网络",
+      "knowledgePoint": "非正弦周期激励下的交流电桥平衡与戴维宁最大平均功率传输",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 非正弦交流桥与最大功率",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 12,
+      "stem": "如图所示电路，已知非正弦周期电压源 $u_s(t) = [2 + 6\\sqrt{2}\\sin(t + 30^\\circ) + 10\\sqrt{2}\\sin(2t)]\\text{ V}$，其中 $R_2$ 和负载阻抗 $Z$ 均可调。\n（1）调节 $R_2$，使电流 $i(t)$ 中不含基波分量，求该 $R_2$ 的值；\n（2）保持（1）中 $R_2$ 不变，调节 $Z$（实部和虚部分别可调），使其获得最大平均功率，求此时 $Z$ 的值及其吸收的最大平均功率 $P_{\\max}$；\n（3）求电源电压 $u_s(t)$ 的有效值 $U_s$ 和第（2）问条件下电流 $i(t)$ 的时域表达式。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q12.png",
+          "caption": "非正弦周期激励可调交流电桥电路图（解答题 6）"
+        }
+      ],
+      "correctAnswer": "（1）$R_2 = 10\\ \\Omega$；（2）$Z = (2.5 + j4.5)\\ \\Omega$，$P_{\\max} = 9\\text{ W}$；（3）$U_s = \\sqrt{140} \\approx 11.83\\text{ V}$，$i(t) = \\dfrac{6\\sqrt{5}}{5}\\sin(2t + 71.57^\\circ)\\text{ A}$。",
+      "analysis": "本题堪称电路原理压轴题的巅峰组合：把「交流电桥基波平衡」「直流分量自然清零」「二次谐波戴维宁共轭匹配最大功率」三大核心考点融于一炉！神奇之处在于直流与基波在负载 $Z$ 处的开路电压均为零，因此最大功率匹配只需针对二次谐波（$\\omega = 2\\text{ rad/s}$）进行复共轭匹配即可！",
+      "formulaGuide": {
+        "why": "分直流、基波、二次谐波三频分析：直流下电容开路电感短路使桥臂两端均接地（$U_{oc0}=0$）；基波通过调节 $R_2$ 实现电桥平衡（$U_{oc1}=0$）；仅剩二次谐波在 $Z$ 上做功，直接用戴维宁共轭匹配求解。",
+        "formula": "$Z_{11}Z_{22} = Z_{12}Z_{21},\\quad Z_{\\text{opt}} = Z_{eq2}^*,\\quad P_{\\max} = \\dfrac{|\\dot{U}_{oc2}|^2}{4R_{eq2}}$",
+        "variables": [
+          {
+            "symbol": "$R_2$",
+            "value": "$10\\ \\Omega$",
+            "source": "derived",
+            "meaning": "由基波电桥平衡 $(-j10)(j1) = R_2 \\cdot 1$ 求得"
+          },
+          {
+            "symbol": "$\\dot{U}_{oc2},\\ Z_{eq2}$",
+            "value": "$(3 + j9)\\text{ V},\\ (2.5 - j4.5)\\ \\Omega$",
+            "source": "derived",
+            "meaning": "二次谐波（$\\omega=2$）下负载端口的戴维宁等效参数"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（基波 $\\omega = 1\\text{ rad/s}$ 电桥平衡求 $R_2$）：左上臂 $Z_1 = \\dfrac{1}{j\\cdot 0.1} = -j10\\ \\Omega$，左下臂 $Z_2 = R_2$，右上臂 $Z_3 = 1\\ \\Omega$，右下臂为 $\\frac{1}{2}\\text{ H}$ 与 $1\\text{ F}$ 并联：$Z_4 = (j0.5) \\parallel (-j1) = \\dfrac{(j0.5)(-j1)}{j0.5 - j1} = j1\\ \\Omega$。令 $i(t)$ 不含基波即满足电桥平衡 $Z_1 Z_4 = Z_2 Z_3$，得 $(-j10)(j1) = R_2 \\times 1 \\implies R_2 = 10\\ \\Omega$。",
+        "步骤 2（检查直流与二次谐波在端口的戴维宁等效）：\n• 直流分量（$2\\text{ V}$）：电容 $\\frac{1}{10}\\text{ F}$ 与 $1\\text{ F}$ 开路，电感 $\\frac{1}{2}\\text{ H}$ 短路，$Z$ 左右两端均经无源路径接地，故开路电压 $U_{oc0} = 0\\text{ V}$，直流电流为 $0$；\n• 基波分量：已调至平衡，$U_{oc1} = 0\\text{ V}$；\n• 二次谐波（$\\omega = 2\\text{ rad/s}$，有效值相量 $\\dot{U}_{s2} = 10\\angle 0^\\circ\\text{ V}$）：各桥臂阻抗为 $Z_1 = -j5\\ \\Omega$，$Z_2 = 10\\ \\Omega$，$Z_3 = 1\\ \\Omega$，$Z_4 = (j1) \\parallel (-j0.5) = -j1\\ \\Omega$。计算开路电压（左正右负）：$$\\dot{U}_{oc2} = \\dot{U}_{s2}\\left(\\frac{10}{10 - j5} - \\frac{-j1}{1 - j1}\\right) = 10\\left(\\frac{2}{2-j} + \\frac{j}{1-j}\\right) = (8 + j4) + (-5 + j5) = (3 + j9)\\text{ V}$$计算戴维宁等效阻抗：$$Z_{eq2} = (10 \\parallel -j5) + (1 \\parallel -j1) = (2 - j4) + (0.5 - j0.5) = (2.5 - j4.5)\\ \\Omega$$",
+        "步骤 3（共轭匹配求 $Z$ 与 $P_{\\max}$）：因只有二次谐波对 $Z$ 供电，当 $Z = Z_{eq2}^* = (2.5 + j4.5)\\ \\Omega$ 时获最大平均功率：$$P_{\\max} = \\frac{|\\dot{U}_{oc2}|^2}{4R_{eq2}} = \\frac{3^2 + 9^2}{4 \\times 2.5} = \\frac{90}{10} = 9\\text{ W}$$",
+        "步骤 4（求 $U_s$ 和 $i(t)$）：\n• 电源电压有效值：$U_s = \\sqrt{2^2 + 6^2 + 10^2} = \\sqrt{140} = 2\\sqrt{35} \\approx 11.83\\text{ V}$；\n• 匹配时二次谐波电流有效值相量：$\\dot{I}_2 = \\dfrac{\\dot{U}_{oc2}}{2R_{eq2}} = \\dfrac{3 + j9}{5} = \\dfrac{3\\sqrt{10}}{5}\\angle 71.57^\\circ\\text{ A}$，乘以 $\\sqrt{2}$ 得幅值 $\\dfrac{6\\sqrt{5}}{5}\\text{ A}$，写回时域：$i(t) = \\dfrac{6\\sqrt{5}}{5}\\sin(2t + 71.57^\\circ)\\text{ A}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$R_2 = 10\\ \\Omega$；（2）$Z = (2.5 + j4.5)\\ \\Omega$，$P_{\\max} = 9\\text{ W}$；（3）$U_s = 2\\sqrt{35} \\approx 11.83\\text{ V}$，$i(t) = \\frac{6\\sqrt{5}}{5}\\sin(2t + 71.57^\\circ)\\text{ A}$。",
+        "oneLineReason": "基波桥平衡得 $R_2=10\\ \\Omega$，直流与基波在 $Z$ 端开路电压均为零，仅二次谐波共轭匹配得 $Z=2.5+j4.5\\ \\Omega$、$P_{\\max}=9\\text{ W}$。",
+        "triggers": [
+          "非正弦交流电桥",
+          "某次谐波为零",
+          "可调阻抗最大平均功率"
+        ],
+        "template": "1. 由指定谐波桥平衡 $Z_1Z_4=Z_2Z_3$ 求可调电阻；\n2. 验算直流与其他谐波是否在负载端口开路电压为零；\n3. 对剩余唯一有效谐波求戴维宁 $\\dot{U}_{oc}, Z_{eq}$ 并共轭匹配。",
+        "steps": [
+          "$\\omega=1$：$Z_4=j0.5\\parallel(-j1)=j1\\ \\Omega$，平衡 $(-j10)(j1)=R_2\\cdot 1 \\Rightarrow R_2=10\\ \\Omega$",
+          "DC 与 $\\omega=1$ 均使 $U_{oc}=0$；$\\omega=2$ 得 $\\dot{U}_{oc2}=3+j9\\text{ V}$，$Z_{eq2}=2.5-j4.5\\ \\Omega$",
+          "$Z=2.5+j4.5\\ \\Omega$，$P_{\\max}=90/10=9\\text{ W}$，$i(t)=\\frac{6\\sqrt{5}}{5}\\sin(2t+71.57^\\circ)\\text{ A}$"
+        ],
+        "watchout": "算完有效值相量 $\\dot{I}_2 = \\frac{3\\sqrt{10}}{5}\\angle 71.57^\\circ\\text{ A}$ 写回时域 $i(t)$ 时，千万别漏乘 $\\sqrt{2}$ 化为幅值 $\\frac{6\\sqrt{5}}{5}\\text{ A}$！"
+      },
+      "videoQuery": "电路原理 非正弦周期电路 交流电桥 最大功率传输"
+    },
+    {
+      "id": "circ-2022sim-13",
+      "courseId": "circ",
+      "chapter": "第6章 含耦合电感与三相电路",
+      "knowledgePoint": "异频双电源叠加 + 耦合电感去耦 + 交流电桥平衡综合大题",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "期末模拟 · 耦合电感异频压轴",
+      "paperGroup": "2022 期末模拟卷",
+      "paperOrder": 13,
+      "stem": "如图所示电路中，已知 $i_s(t) = (1 + \\sqrt{2}\\sin t)\\text{ A}$，$u_s(t) = 8\\sqrt{2}\\sin\\left(\\dfrac{1}{\\sqrt{2}}t + 23^\\circ\\right)\\text{ V}$，$R_1 = R_2 = R_3 = 1\\ \\Omega$，$R_4 = \\dfrac{2}{3}\\ \\Omega$，$C = 1\\text{ F}$，$L_1 = 5\\text{ H}$，$L_2 = 2\\text{ H}$，$|M| = 1\\text{ H}$。求交流电压表 $\\text{V}$ 的读数（有效值）及电阻 $R_4$ 消耗的平均功率。",
+      "stemImages": [
+        {
+          "src": "/images/circ/2022sim-q13.png",
+          "caption": "异频双电源含耦合电感电路图（解答题 7）"
+        }
+      ],
+      "correctAnswer": "电压表读数 $U \\approx 4.94\\text{ V}$（精确值 $4.945\\text{ V}$）；电阻 $R_4$ 消耗的平均功率 $P_{R4} = \\dfrac{192}{19} \\approx 10.11\\text{ W}$（参考答案取近似值 $10\\text{ W}$）。",
+      "analysis": "本题汇集了三个不同频率（直流 $\\omega=0$、$\\omega_1 = 1\\text{ rad/s}$、$\\omega_2 = \\frac{1}{\\sqrt{2}}\\text{ rad/s}$），必须按频率叠加计算各分量有效值再方和根合成！最精妙的隐藏结构在于：$\\omega_1 = 1\\text{ rad/s}$ 时去耦后的电路恰好构成一个**平衡交流电桥**，使 $R_4$ 上该频率电流严格为零！",
+      "formulaGuide": {
+        "why": "电路受三种不同频率激励，利用叠加定理分三频独立求解，再按不同频率有效值平方和开方（电压表读数）与各频功率直接相加（平均功率）合成。",
+        "formula": "$U = \\sqrt{U_0^2 + U_1^2 + U_2^2},\\quad P_{R4} = (I_{R4,0}^2 + I_{R4,1}^2 + I_{R4,2}^2)R_4$",
+        "variables": [
+          {
+            "symbol": "$U_0,\\ I_{R4,0}$",
+            "value": "$0\\text{ V},\\ 0\\text{ A}$",
+            "source": "derived",
+            "meaning": "直流下 $L_1, L_2$ 短路将 $R_1, R_4$ 旁路"
+          },
+          {
+            "symbol": "$U_1,\\ I_{R4,1}$",
+            "value": "$\\sqrt{19.4} \\approx 4.405\\text{ V},\\ 0\\text{ A}$",
+            "source": "derived",
+            "meaning": "$\\omega_1=1$ 时 T 形去耦后构成平衡交流桥"
+          },
+          {
+            "symbol": "$U_2,\\ I_{R4,2}$",
+            "value": "$2.248\\text{ V},\\ 3.893\\text{ A}$",
+            "source": "derived",
+            "meaning": "$\\omega_2=1/\\sqrt{2}$ 时 $i_s$ 开路，电压表仅测互感电压 $j\\omega_2 M \\dot{I}_{L2}$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（直流分量 $I_{s0} = 1\\text{ A}$ 单独作用）：直流下 $L_1, L_2$ 相当于短路、$C$ 开路、$u_s$ 短路。由于 $L_1$ 短路，其两端电压 $U_0 = 0\\text{ V}$；又 $L_2$ 短路将 $R_1$-$R_4$ 支路完全短接，故 $I_{R4,0} = 0\\text{ A}$。",
+        "步骤 2（$\\omega_1 = 1\\text{ rad/s}$，$\\dot{I}_{s1} = 1\\angle 0^\\circ\\text{ A}$ 单独作用，$u_s$ 短路）：两耦合电感同名端在外端（同侧共点），做 T 形去耦：左臂 $j(L_1-M) = j4\\ \\Omega$，右臂 $j(L_2-M) = j1\\ \\Omega$，公共中臂 $+jM = j1\\ \\Omega$。观察中臂与右臂向下构成的桥式网络（跨接桥臂为 $R_4$）：左上臂 $Z_{lt} = R_1 + j1 = 1 + j1\\ \\Omega$，左下臂 $Z_{lb} = R_2 - j1 = 1 - j1\\ \\Omega$，右上臂 $Z_{rt} = j1\\ \\Omega$，右下臂 $Z_{rb} = R_3 = 1\\ \\Omega$。检验交叉乘积：$(1+j1)\\times 1 = (1-j1)(j1) = 1+j1$，**电桥严格平衡**！故 $I_{R4,1} = 0\\text{ A}$。此时两支路分流得流入 $L_2$ 右端的电流（进同名端方向取负）：$\\dot{I}_{L2} = -\\dfrac{2}{3+j1} = -0.6 + j0.2\\text{ A}$，故原 $L_1$ 两端电压 $\\dot{U}_{L1,1} = j5(1) + j1(-0.6 + j0.2) = -0.2 + j4.4\\text{ V}$，有效值 $U_1 = \\sqrt{0.2^2 + 4.4^2} = \\sqrt{19.4} \\approx 4.4045\\text{ V}$。",
+        "步骤 3（$\\omega_2 = \\frac{1}{\\sqrt{2}}\\text{ rad/s}$，$\\dot{U}_{s2} = 8\\angle 23^\\circ\\text{ V}$ 单独作用，$i_s$ 开路）：此时 $\\dot{I}_{L1} = 0$，电压表读数纯为互感电压 $|j\\omega_2 M \\dot{I}_{L2}|$。对 $u_s$ 与 $R_4$ 端口向右看，上方串联支路 $Z_{\\text{上}} = R_1 + j\\omega_2 L_2 = 1 + j\\sqrt{2}\\ \\Omega$，下方串联支路 $Z_{\\text{下}} = R_2 + \\frac{1}{j\\omega_2 C} + R_3 = 2 - j\\sqrt{2}\\ \\Omega$，两者并联为 $Z_{\\text{并}} = \\dfrac{(1+j\\sqrt{2})(2-j\\sqrt{2})}{3} = \\dfrac{4 + j\\sqrt{2}}{3}\\ \\Omega$。串联 $R_4 = \\frac{2}{3}\\ \\Omega$ 得总阻抗 $Z_{\\text{总}} = 2 + j\\dfrac{\\sqrt{2}}{3}\\ \\Omega$（$|Z_{\\text{总}}|^2 = \\dfrac{38}{9}$）。由此得 $I_{R4,2} = \\dfrac{8}{\\sqrt{38/9}} = \\dfrac{24}{\\sqrt{38}} \\approx 3.8933\\text{ A}$，分流得 $|\\dot{I}_{L2,2}| = I_{R4,2}\\cdot\\dfrac{|2-j\\sqrt{2}|}{3} = \\dfrac{8\\sqrt{6}}{\\sqrt{38}}\\text{ A}$，故 $U_2 = \\omega_2 M |\\dot{I}_{L2,2}| = \\dfrac{1}{\\sqrt{2}}\\cdot\\dfrac{8\\sqrt{6}}{\\sqrt{38}} = \\dfrac{8\\sqrt{3}}{\\sqrt{38}} \\approx 2.2478\\text{ V}$。",
+        "步骤 4（合成最终结果）：\n• 电压表读数：$U = \\sqrt{U_0^2 + U_1^2 + U_2^2} = \\sqrt{0 + 19.4 + \\dfrac{192}{38}} \\approx 4.945\\text{ V} \\approx 4.94\\text{ V}$；\n• $R_4$ 消耗功率：$P_{R4} = I_{R4,2}^2 R_4 = \\dfrac{576}{38} \\times \\dfrac{2}{3} = \\dfrac{192}{19} \\approx 10.11\\text{ W}$（参考答案取近似值 $10\\text{ W}$）。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$U \\approx 4.94\\text{ V}$；$P_{R4} = \\frac{192}{19} \\approx 10.11\\text{ W}$（参考答案约 $10\\text{ W}$）。",
+        "oneLineReason": "三频叠加：DC 为零；$\\omega=1$ 去耦后构成平衡交流桥（$I_{R4,1}=0, U_1=4.405\\text{ V}$）；$\\omega=1/\\sqrt{2}$ 得 $U_2=2.248\\text{ V}, P_{R4}=10.11\\text{ W}$。",
+        "triggers": [
+          "异频双电源",
+          "耦合电感",
+          "交流电压表有效值"
+        ],
+        "template": "1. 按 3 个不同频率拆解叠加；\n2. $\\omega=1$ 时 T 形去耦检查交流电桥是否平衡；\n3. 注意电压表接在原耦合电感 $L_1$ 两端，须用 $\\dot{U}_{L1}=j\\omega L_1\\dot{I}_1+j\\omega M\\dot{I}_2$ 计算而非去耦后的臂电压！",
+        "steps": [
+          "直流：$U_0=0,\\ I_{R4,0}=0$",
+          "$\\omega=1$：去耦成平衡桥 $\\Rightarrow I_{R4,1}=0$，$U_1 = \\sqrt{19.4}\\approx 4.405\\text{ V}$",
+          "$\\omega=1/\\sqrt{2}$：$Z_{\\text{总}}=2+j\\frac{\\sqrt{2}}{3}\\ \\Omega \\Rightarrow I_{R4,2}=3.893\\text{ A},\\ U_2=2.248\\text{ V}$",
+          "合成：$U = \\sqrt{U_1^2+U_2^2} \\approx 4.94\\text{ V}$，$P_{R4} = 10.11\\text{ W}$"
+        ],
+        "watchout": "最大陷阱：T 形去耦后左臂 $j(L_1-M)$ 的端电压**不等于**原电感 $L_1$ 的端电压！求电压表读数必须回到耦合方程 $\\dot{U}_{L1} = j\\omega L_1 \\dot{I}_1 + j\\omega M \\dot{I}_2$ 计算！"
+      },
+      "videoQuery": "电路原理 耦合电感 异频电源 叠加定理 交流电桥"
+    },
+    {
+      "id": "circ-sima-08",
+      "courseId": "circ",
+      "chapter": "第6章 含耦合电感与三相电路",
+      "knowledgePoint": "耦合电感回路/去耦法求端口等效电感",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 A卷 · 耦合电感等效",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 8,
+      "stem": "如图所示含互感电路中，已知串联电感 $4\\text{ H}$，两耦合电感 $L_1 = 12\\text{ H}$、$L_2 = 16\\text{ H}$、互感 $M = 8\\text{ H}$（同名端如图所示），右侧并联电感 $20\\text{ H}$，则端口等效电感 $L_{eq} =$ ____ $\\text{H}$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q08.png",
+          "caption": "含耦合电感一端口等效电感电路图（图 7）"
+        }
+      ],
+      "correctAnswer": "$\\dfrac{128}{9} \\approx 14.22$（注：原卷参考答案因算术误差写作 $14.4$）",
+      "analysis": "方法一（反映阻抗/回路法）：对左侧施加激励电压 $\\dot{U}$、电流 $\\dot{I}_1$（向下流入 $12\\text{ H}$ 同名端），右侧回路电流 $\\dot{I}_2$ 逆时针（向上流入 $16\\text{ H}$ 同名端），列两回路方程：$\\dot{U} = j\\omega(4 + 12)\\dot{I}_1 + j\\omega 8\\dot{I}_2$，$0 = j\\omega 8\\dot{I}_1 + j\\omega(16 + 20)\\dot{I}_2$。由第二式得 $\\dot{I}_2 = -\\dfrac{8}{36}\\dot{I}_1 = -\\dfrac{2}{9}\\dot{I}_1$，代入第一式得 $L_{eq} = 4 + 12 - \\dfrac{8^2}{16 + 20} = 16 - \\dfrac{64}{36} = \\dfrac{128}{9} \\approx 14.22\\text{ H}$。\n方法二（异侧共点 T 形去耦校验）：$12\\text{ H}$ 与 $16\\text{ H}$ 在底边异侧共点，去耦后三臂为 $12+8=20\\text{ H}$、$16+8=24\\text{ H}$、公共臂 $-8\\text{ H}$，故 $L_{eq} = 4 + 20 + [(-8) \\parallel (24 + 20)] = 24 - \\dfrac{8 \\times 44}{36} = \\dfrac{128}{9} \\approx 14.22\\text{ H}$。（注：原卷参考答案将 $24 - \\frac{352}{36}$ 误算为 $14.4\\text{ H}$，精确值严格为 $\\frac{128}{9}\\text{ H}$。）",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$\\dfrac{128}{9} \\approx 14.22\\text{ H}$",
+        "oneLineReason": "反映电感法：$L_{eq} = L_0 + L_1 - \\dfrac{M^2}{L_2 + L_3} = 4 + 12 - \\dfrac{8^2}{16+20} = \\dfrac{128}{9} \\approx 14.22\\text{ H}$。",
+        "quickTrick": "副边纯电感闭环时，直接套反映电感公式 $L_{eq} = L_{\\text{原总}} - \\dfrac{M^2}{L_{\\text{副总}}}$，与同名端正负无关且一步到位！"
+      },
+      "videoQuery": "电路原理 耦合电感 等效电感 反映阻抗 去耦"
+    },
+    {
+      "id": "circ-sima-10",
+      "courseId": "circ",
+      "chapter": "第2章 电阻电路的等效变换与一般分析",
+      "knowledgePoint": "含无伴受控电压源与受控电流源的三节点电压方程",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 A卷 · 节点电压方程",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 10,
+      "stem": "按图中标注的参考节点及节点 ①、②、③，列写图 9 电路的节点电压方程（并整理化简、求解各节点电压 $U_1, U_2, U_3$）。",
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q10.png",
+          "caption": "含双受控源三节点电路图（图 9）"
+        }
+      ],
+      "correctAnswer": "整理后的节点方程：$5U_1 - 2U_2 - U_3 = 4$，$0.5U_1 + 0.5U_2 = 0$（即 $U_1 + U_2 = 0$），$-3U_1 + 4U_3 = 9$；联立解得 $U_1 = 1\\text{ V}$，$U_2 = -1\\text{ V}$，$U_3 = 3\\text{ V}$。",
+      "analysis": "本题同时考查三类典型支路的节点方程列写：节点 1 左侧的「有伴电压源（$2\\text{ V}$ 串 $0.5\\ \\Omega$）」、节点 2 对地的「无伴受控电压源（$0.5U$，下正上负）」、以及节点 3 对地的「有伴受控电压源（$2I_2$ 串 $1\\ \\Omega$）」。",
+      "formulaGuide": {
+        "why": "节点 2 对参考节点直接接有无伴受控电压源，不必对节点 2 列 KCL，直接写电压约束 $U_2 = -0.5U$ 即可大幅降阶。",
+        "formula": "$G_{11}U_1 - G_{12}U_2 - G_{13}U_3 = I_{s1},\\quad U_2 = -0.5U,\\quad U = U_1 - U_2,\\quad I_2 = U_1 - U_3$",
+        "variables": [
+          {
+            "symbol": "$U$",
+            "value": "$U_1 - U_2$",
+            "source": "derived",
+            "meaning": "节点 1、2 间 $0.5\\ \\Omega$ 电阻的控制电压（左正右负）"
+          },
+          {
+            "symbol": "$I_2$",
+            "value": "$\\frac{U_1 - U_3}{1}$",
+            "source": "derived",
+            "meaning": "顶部 $1\\ \\Omega$ 电阻向右的控制电流"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（列写节点 1 方程）：连接节点 1 的电导为 $\\frac{1}{0.5} + \\frac{1}{0.5} + \\frac{1}{1} = 5\\text{ S}$，左侧 $2\\text{ V}$ 串 $0.5\\ \\Omega$ 向上注入等效电流源 $\\frac{2}{0.5} = 4\\text{ A}$。故：$$(2 + 2 + 1)U_1 - 2U_2 - U_3 = 4 \\implies 5U_1 - 2U_2 - U_3 = 4$$",
+        "步骤 2（列写节点 2 约束方程与控制量 $U$）：节点 2 直接经无伴 VCVS $0.5U$（下正上负）接地，故 $U_2 = -0.5U$。又 $U = U_1 - U_2$，代入得 $U_2 = -0.5(U_1 - U_2) \\implies 0.5U_1 + 0.5U_2 = 0$（即 $U_1 + U_2 = 0$）。",
+        "步骤 3（列写节点 3 方程与控制量 $I_2$）：连接节点 3 的电导为顶部 $1\\ \\Omega$ 与下方 $1\\ \\Omega$（串联 $2I_2$，上正下负），$9\\text{ A}$ 电流源向右流入节点 3，$2I_2$ 串 $1\\ \\Omega$ 等效注入 $+2I_2$。故：$$-U_1 + (1 + 1)U_3 = 9 + 2I_2$$代入补充方程 $I_2 = \\dfrac{U_1 - U_3}{1} = U_1 - U_3$，整理得 $-3U_1 + 4U_3 = 9$。",
+        "步骤 4（联立求解验证）：由 $U_2 = -U_1$ 代入节点 1 得 $7U_1 - U_3 = 4 \\Rightarrow U_3 = 7U_1 - 4$，再代入 $-3U_1 + 4(7U_1 - 4) = 9 \\Rightarrow 25U_1 = 25 \\Rightarrow U_1 = 1\\text{ V}$，$U_2 = -1\\text{ V}$，$U_3 = 3\\text{ V}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$5U_1 - 2U_2 - U_3 = 4$；$0.5U_1 + 0.5U_2 = 0$；$-3U_1 + 4U_3 = 9$（解得 $U_1=1\\text{ V}, U_2=-1\\text{ V}, U_3=3\\text{ V}$）。",
+        "oneLineReason": "节点 1、3 列 KCL，节点 2 写无伴受控源约束 $U_2=-0.5(U_1-U_2)$，代入 $I_2=U_1-U_3$ 整理求解。",
+        "triggers": [
+          "列写节点电压方程",
+          "含无伴 VCVS 与有伴 CCVS"
+        ],
+        "template": "1. 对接地的无伴压源节点直接写电位约束，不列 KCL；\n2. 有伴压源换电流源注入（留串联电导）；\n3. 补写所有控制量方程并代入消元。",
+        "steps": [
+          "节点 1：$5U_1 - 2U_2 - U_3 = 4$",
+          "节点 2：$U_2 = -0.5(U_1 - U_2) \\Rightarrow U_1 + U_2 = 0$",
+          "节点 3：$-U_1 + 2U_3 = 9 + 2(U_1 - U_3) \\Rightarrow -3U_1 + 4U_3 = 9$",
+          "联立解得 $U_1=1\\text{ V}, U_2=-1\\text{ V}, U_3=3\\text{ V}$"
+        ],
+        "watchout": "盯紧节点 2 下方受控源 $0.5U$ 的极性是「下正上负」，故 $U_2 = -0.5U$ 而非 $+0.5U$！"
+      },
+      "videoQuery": "电路原理 节点电压方程 受控电压源 例题"
+    },
+    {
+      "id": "circ-sima-14",
+      "courseId": "circ",
+      "chapter": "第7章 非正弦周期、拉普拉斯运算法与二端口网络",
+      "knowledgePoint": "非正弦周期激励下的基波并联谐振与二次谐波串联谐振",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 A卷 · 非正弦谐振滤波",
+      "paperGroup": "模拟试题 A卷",
+      "paperOrder": 14,
+      "stem": "图 13 所示电路为非正弦周期电流电路，已知 $R = 100\\ \\Omega$，$\\omega_1 L_A = 90\\ \\Omega$，$\\omega_1 L_B = 30\\ \\Omega$，$\\dfrac{1}{\\omega_1 C} = 120\\ \\Omega$，电源电压为 $u_s(t) = [100 + 180\\sin(\\omega_1 t) + 50\\sin(2\\omega_1 t + 90^\\circ)]\\text{ V}$。试求电感 $L_A$ 支路中电流的时间函数式 $i_A(t)$ 及其有效值 $I_A$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/sima-q14.png",
+          "caption": "非正弦周期电流电路图（图 13）"
+        }
+      ],
+      "correctAnswer": "$i_A(t) = [1 + 2\\sin(\\omega_1 t - 90^\\circ)]\\text{ A}$；有效值 $I_A = \\sqrt{3} \\approx 1.732\\text{ A}$。",
+      "analysis": "这是一道极其经典的「双频双谐振」题型：基波（$\\omega_1$）下 $(L_B\\text{-}C) \\parallel L_A$ 发生**并联谐振**使总阻抗无穷大、$R$ 上无压降，基波电压 100% 落在 $L_A$ 上；二次谐波（$2\\omega_1$）下 $L_B\\text{-}C$ 支路发生**串联谐振**相当于短路，将 $L_A$ 完全旁路掉！",
+      "formulaGuide": {
+        "why": "分别计算直流、基波与二次谐波下的电抗值，快速识别并联谐振（开路）与串联谐振（短路），化繁为简。",
+        "formula": "$X_{Lk} = k\\omega_1 L,\\quad X_{Ck} = \\dfrac{1}{k\\omega_1 C},\\quad I_A = \\sqrt{I_{A0}^2 + I_{A1}^2 + I_{A2}^2}$",
+        "variables": [
+          {
+            "symbol": "基波并联谐振",
+            "value": "$(j30 - j120) + j90 = 0$",
+            "source": "derived",
+            "meaning": "并联支路呈开路，故 $R$ 上无基波压降，$\\dot{U}_{A1} = \\dot{U}_{s1}$"
+          },
+          {
+            "symbol": "二次谐波串联谐振",
+            "value": "$j60 - j60 = 0$",
+            "source": "derived",
+            "meaning": "$L_B$-$C$ 支路短路将 $L_A$ 短接，$i_{A2}(t) = 0$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（直流分量 $100\\text{ V}$ 单独作用）：直流下 $L_A$ 短路、$C$ 开路，电路等效为 $100\\text{ V}$ 直接加在 $R = 100\\ \\Omega$ 两端，电流全部经 $L_A$ 流回，故 $i_{A0} = \\dfrac{100}{100} = 1\\text{ A}$。",
+        "步骤 2（基波分量 $180\\sin(\\omega_1 t)\\text{ V}$ 单独作用）：$L_B$-$C$ 支路电抗为 $j30 - j120 = -j90\\ \\Omega$，与 $L_A$（$+j90\\ \\Omega$）并联后的导纳为 $\\dfrac{1}{-j90} + \\dfrac{1}{j90} = 0$，发生**并联谐振**（等效开路）！因此干路电流为 $0$，电阻 $R$ 上压降为 $0$，基波电源电压全部加在 $L_A$ 两端。$L_A$ 支路基波电流有效值相量：$$\\dot{I}_{A1} = \\frac{180/\\sqrt{2}\\angle 0^\\circ}{j90} = \\sqrt{2}\\angle(-90^\\circ)\\text{ A}$$写回时域（幅值 $\\sqrt{2} \\times \\sqrt{2} = 2\\text{ A}$）：$i_{A1}(t) = 2\\sin(\\omega_1 t - 90^\\circ)\\text{ A}$。",
+        "步骤 3（二次谐波 $50\\sin(2\\omega_1 t + 90^\\circ)\\text{ V}$ 单独作用）：此时 $2\\omega_1 L_B = 60\\ \\Omega$，$\\dfrac{1}{2\\omega_1 C} = \\dfrac{120}{2} = 60\\ \\Omega$，$L_B$-$C$ 支路阻抗 $j60 - j60 = 0\\ \\Omega$，发生**串联谐振**（等效短路），直接将并联的 $L_A$ 短接，故 $i_{A2}(t) = 0$。",
+        "步骤 4（叠加与有效值）：$i_A(t) = [1 + 2\\sin(\\omega_1 t - 90^\\circ)]\\text{ A}$，有效值 $I_A = \\sqrt{1^2 + \\left(\\dfrac{2}{\\sqrt{2}}\\right)^2} = \\sqrt{1 + 2} = \\sqrt{3} \\approx 1.732\\text{ A}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$i_A(t) = [1 + 2\\sin(\\omega_1 t - 90^\\circ)]\\text{ A}$；$I_A = \\sqrt{3} \\approx 1.732\\text{ A}$。",
+        "oneLineReason": "DC 得 $1\\text{ A}$；基波并联谐振使 $\\dot{U}_{A1}=\\dot{U}_{s1}$ 得 $2\\sin(\\omega_1 t-90^\\circ)\\text{ A}$；二次谐波串联谐振短接 $L_A$ 得 $0$。",
+        "triggers": [
+          "非正弦周期电流",
+          "直流+基波+二次谐波",
+          "电感电容串并联"
+        ],
+        "template": "1. DC：电感短路、电容开路；\n2. 基波：查 $Z_{LB}+Z_C$ 与 $Z_{LA}$ 是否并联谐振；\n3. 二次谐波：查 $Z_{LB}+Z_C$ 是否串联谐振短路；\n4. 转时域叠加再算有效值。",
+        "steps": [
+          "DC：$i_{A0} = 100/100 = 1\\text{ A}$",
+          "基波：$(-j90)\\parallel(j90)=\\infty \\Rightarrow i_{A1} = \\frac{180}{90}\\sin(\\omega_1 t-90^\\circ)=2\\sin(\\omega_1 t-90^\\circ)\\text{ A}$",
+          "二次谐波：$j60-j60=0$ 短路 $\\Rightarrow i_{A2}=0$",
+          "$I_A = \\sqrt{1^2 + (2/\\sqrt{2})^2} = \\sqrt{3} \\approx 1.732\\text{ A}$"
+        ],
+        "watchout": "题干给的 $180\\sin(\\omega_1 t)$ 中 $180$ 是**幅值**而非有效值！计算有效值 $I_A$ 时基波幅值 $2\\text{ A}$ 必须先除以 $\\sqrt{2}$ 再平方！"
+      },
+      "videoQuery": "电路原理 非正弦周期电路 并联谐振 串联谐振"
+    },
+    {
+      "id": "circ-simb-02",
+      "courseId": "circ",
+      "chapter": "第2章 电阻电路的等效变换与一般分析",
+      "knowledgePoint": "平衡电桥识别与桥支路零电流判定",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 B卷 · 平衡电桥",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 2,
+      "stem": "图 1 电路中，底部 $6\\ \\Omega$ 桥支路的电流 $I =$ ____ $\\text{A}$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q02.png",
+          "caption": "平衡惠斯通电桥电路图（图 1）"
+        }
+      ],
+      "correctAnswer": "$0$",
+      "analysis": "把图 1 重新整理为标准惠斯通电桥：电压源支路接在上方节点与中间下方节点之间，桥的四条臂依次为左侧上臂 $3\\ \\Omega$、左侧下臂 $2\\ \\Omega$、右侧上臂 $6\\ \\Omega$、右侧下臂 $4\\ \\Omega$，底部 $6\\ \\Omega$ 跨接在左右两桥中点之间。验证对角乘积：$3 \\times 4 = 6 \\times 2 = 12$，电桥严格平衡，左右中点等电位，故流过底部 $6\\ \\Omega$ 桥电阻的电流 $I = 0\\text{ A}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$0$",
+        "oneLineReason": "四桥臂满足 $3\\times 4 = 6\\times 2 = 12$，电桥平衡，桥支路电流 $I = 0\\text{ A}$。",
+        "quickTrick": "看到 5 只电阻围成「田/目」字形且只求某一条跨接支路电流，第一秒先验算对臂乘积是否相等！"
+      },
+      "videoQuery": "电路原理 平衡电桥 识别 变形电桥"
+    },
+    {
+      "id": "circ-simb-06",
+      "courseId": "circ",
+      "chapter": "第4章 一阶与二阶动态电路",
+      "knowledgePoint": "换路定则与电容电压一阶导数初始值 $u_C'(0_+)$ 计算",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 B卷 · 初始导数计算",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 6,
+      "stem": "图 3 电路换路前已工作了很长时间，$t = 0$ 时开关 $S$ 打开，则开关打开后电容电压一阶导数的初始值 $u_C'(0_+) =$ ____ $\\text{V/s}$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q06.png",
+          "caption": "一阶 RC 电路初始导数计算图（图 3）"
+        }
+      ],
+      "correctAnswer": "$-3 \\times 10^7$",
+      "analysis": "① 求 $u_C(0_+)$：换路前 $S$ 长期闭合且达稳态，电容开路，左侧 $100\\text{ V}$ 经 $40\\ \\Omega$ 与 $60\\ \\Omega$ 分压，电容左端电位为 $100 \\times \\dfrac{60}{60 + 40} = 60\\text{ V}$，右端无独立源故电位为 $0\\text{ V}$，得 $u_C(0_+) = u_C(0_-) = 60\\text{ V}$。\n② 求 $i_C(0_+)$：$t = 0_+$ 时开关 $S$ 打开，左侧 $100\\text{ V}$ 与 $40\\ \\Omega$ 断开，电容经左侧 $60\\ \\Omega$ 与右侧 $[80 \\parallel (20 + 60)] = 80 \\parallel 80 = 40\\ \\Omega$ 构成总电阻 $R_{eq} = 60 + 40 = 100\\ \\Omega$ 的放电回路。故流过电容（与 $u_C$ 关联，自左向右）的初始电流 $i_C(0_+) = -\\dfrac{u_C(0_+)}{R_{eq}} = -\\dfrac{60}{100} = -0.6\\text{ A}$。\n③ 求 $u_C'(0_+)$：由 $i_C = C\\dfrac{du_C}{dt}$ 得 $u_C'(0_+) = \\dfrac{i_C(0_+)}{C} = \\dfrac{-0.6}{0.02 \\times 10^{-6}} = -3 \\times 10^7\\text{ V/s}$。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "$-3 \\times 10^7$",
+        "oneLineReason": "$u_C(0_+)=60\\text{ V}$，$S$ 打开后经 $60+(80\\parallel 80)=100\\ \\Omega$ 放电，$i_C(0_+)=-0.6\\text{ A} \\Rightarrow u_C'(0_+)=-0.6/(0.02\\mu\\text{F})=-3\\times 10^7\\text{ V/s}$。",
+        "quickTrick": "算 $u_C'(0_+)$ 固定三步：① $t=0_-$ 算 $u_C(0_+)$；② 画 $t=0_+$ 等效图（电容换电压源）算 $i_C(0_+)$；③ 除以 $C$（盯紧微法 $10^{-6}$ 和负号）！"
+      },
+      "videoQuery": "电路原理 初始值 电容电压一阶导数 换路定则"
+    },
+    {
+      "id": "circ-simb-14",
+      "courseId": "circ",
+      "chapter": "第5章 正弦稳态电路与相量法",
+      "knowledgePoint": "含无伴电压源与 VCCS 受控源的正弦稳态广义节点法",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 B卷 · 相量广义节点法",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 14,
+      "stem": "求图 9 正弦稳态相量电路中的电压相量 $\\dot{V}_o$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q14.png",
+          "caption": "含受控源与无伴电压源相量电路图（图 9）"
+        }
+      ],
+      "correctAnswer": "$\\dot{V}_o = \\dfrac{12j}{1.2 + j} = \\dfrac{300 + j360}{61} \\approx 7.682\\angle 50.19^\\circ\\text{ V}$。",
+      "analysis": "电路中 $12\\angle 0^\\circ\\text{ V}$ 独立电压源跨接在两个非参考节点（节点 1 与节点 2）之间，属于典型的**无伴电压源**。使用「广义节点法（超节点）」把节点 1、2 合并为一个广义节点列写一条 KCL，再补充 $\\dot{V}_1 - \\dot{V}_2 = 12\\angle 0^\\circ$ 与节点 3 的 KCL，即可优雅避开未知支路电流。",
+      "formulaGuide": {
+        "why": "两个非参考节点之间跨接理想电压源时，采用广义节点（Supernode）法可直接消去电压源支路电流，仅需 2 个 KCL 方程 + 1 个电压约束即可解出 $\\dot{V}_o$。",
+        "formula": "$\\left(\\dfrac{1}{2}+\\dfrac{1}{j2}\\right)\\dot{V}_1 + \\left(\\dfrac{1}{4}+\\dfrac{1}{-j4}\\right)\\dot{V}_2 - \\left(\\dfrac{1}{4}+\\dfrac{1}{j2}\\right)\\dot{V}_3 = 0,\\quad \\dot{V}_1 - \\dot{V}_2 = 12$",
+        "variables": [
+          {
+            "symbol": "$\\dot{V}_1, \\dot{V}_2, \\dot{V}_3$",
+            "value": "底边为参考点",
+            "source": "given",
+            "meaning": "左、中、右三个独立节点电位，且 $\\dot{V}_o = \\dot{V}_1$"
+          },
+          {
+            "symbol": "$0.2\\dot{V}_o$",
+            "value": "向上注入节点 3",
+            "source": "given",
+            "meaning": "右侧电压控制电流源（VCCS）"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（标节点并列广义节点 1-2 的 KCL 方程）：取底边为参考节点，记 $2\\ \\Omega$ 顶端为节点 1（$\\dot{V}_1 = \\dot{V}_o$），$-j4\\ \\Omega$ 顶端为节点 2，右侧受控源顶端为节点 3。将节点 1、2 构成广义节点，流出电流之和为零：$$\\left(\\frac{1}{2} + \\frac{1}{j2}\\right)\\dot{V}_1 + \\left(\\frac{1}{4} + \\frac{1}{-j4}\\right)\\dot{V}_2 - \\left(\\frac{1}{4} + \\frac{1}{j2}\\right)\\dot{V}_3 = 0$$两边同乘 $4$ 化简得：$(2 - j2)\\dot{V}_1 + (1 + j1)\\dot{V}_2 - (1 - j2)\\dot{V}_3 = 0$。",
+        "步骤 2（列节点 3 方程与电压约束）：对节点 3 列 KCL：$$-\\frac{1}{j2}\\dot{V}_1 - \\frac{1}{4}\\dot{V}_2 + \\left(\\frac{1}{4} + \\frac{1}{j2}\\right)\\dot{V}_3 = 0.2\\dot{V}_1$$两边同乘 $4$ 化简得：$(-0.8 + j2)\\dot{V}_1 - \\dot{V}_2 + (1 - j2)\\dot{V}_3 = 0$。补充电压源约束：$\\dot{V}_1 - \\dot{V}_2 = 12 \\implies \\dot{V}_2 = \\dot{V}_1 - 12$。",
+        "步骤 3（两式直接相加消去 $\\dot{V}_3$！）：注意到两方程中 $\\dot{V}_3$ 系数恰好互为相反数 $\\mp(1-j2)$，直接相加立即消去 $\\dot{V}_3$：$$(2 - j2 - 0.8 + j2)\\dot{V}_1 + (1 + j1 - 1)\\dot{V}_2 = 0 \\implies 1.2\\dot{V}_1 + j\\dot{V}_2 = 0$$",
+        "步骤 4（代入 $\\dot{V}_2 = \\dot{V}_1 - 12$ 求 $\\dot{V}_o$）：$$1.2\\dot{V}_1 + j(\\dot{V}_1 - 12) = 0 \\implies (1.2 + j)\\dot{V}_1 = j12 \\implies \\dot{V}_o = \\dot{V}_1 = \\frac{j12}{1.2 + j} = \\frac{300 + j360}{61} \\approx 7.682\\angle 50.19^\\circ\\text{ V}$$"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\dot{V}_o = \\dfrac{j12}{1.2 + j} \\approx 7.682\\angle 50.19^\\circ\\text{ V}$。",
+        "oneLineReason": "广义节点 1-2 与节点 3 方程相加直接消去 $\\dot{V}_3$，得 $1.2\\dot{V}_1+j\\dot{V}_2=0$，结合 $\\dot{V}_1-\\dot{V}_2=12$ 秒解 $\\dot{V}_o$。",
+        "triggers": [
+          "相量电路",
+          "两非参考节点间跨接理想电压源"
+        ],
+        "template": "1. 把无伴电压源两端打包成广义节点列 1 条 KCL；\n2. 补写电压源压差约束 $\\dot{V}_1 - \\dot{V}_2 = \\dot{U}_s$；\n3. 观察与其他节点方程相加是否能一键消去中间节点电压！",
+        "steps": [
+          "广义节点 1-2：$(2-j2)\\dot{V}_1+(1+j)\\dot{V}_2-(1-j2)\\dot{V}_3=0$",
+          "节点 3：$(-0.8+j2)\\dot{V}_1-\\dot{V}_2+(1-j2)\\dot{V}_3=0$",
+          "两式相加消 $\\dot{V}_3$ 得 $1.2\\dot{V}_1+j\\dot{V}_2=0$，代入 $\\dot{V}_2=\\dot{V}_1-12$",
+          "$\\dot{V}_o = \\frac{j12}{1.2+j} \\approx 7.682\\angle 50.19^\\circ\\text{ V}$"
+        ],
+        "watchout": "把广义节点方程与节点 3 方程直接相加，其实等价于对包含节点 1、2、3 的大闭合面列 KCL——所有对地支路电流之和等于零（$0.5\\dot{V}_1 + j0.25\\dot{V}_2 - 0.2\\dot{V}_1 = 0$），三行就能秒出答案！"
+      },
+      "videoQuery": "电路原理 正弦稳态 广义节点法 含受控源"
+    },
+    {
+      "id": "circ-simb-16",
+      "courseId": "circ",
+      "chapter": "第7章 非正弦周期、拉普拉斯运算法与二端口网络",
+      "knowledgePoint": "非正弦周期激励（直流+基波并联谐振）电流有效值与电源平均功率",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "模拟 B卷 · 非正弦有效值与功率",
+      "paperGroup": "2023改 模拟试题 B卷",
+      "paperOrder": 16,
+      "stem": "图 11 所示电路为非正弦周期电流电路，已知 $R = \\omega L_2 = \\dfrac{1}{\\omega C} = 20\\ \\Omega$，$\\omega L_1 = 30\\ \\Omega$，电源电压为 $u_s(t) = [30 + 100\\sqrt{2}\\sin(\\omega t)]\\text{ V}$。试求：\n（1）最右侧电阻 $R$ 支路电流 $i(t)$ 及其有效值 $I$；\n（2）电压源 $u_s(t)$ 发出的平均功率 $P$。",
+      "stemImages": [
+        {
+          "src": "/images/circ/simb-q16.png",
+          "caption": "非正弦周期电路含并联谐振支路图（图 11）"
+        }
+      ],
+      "correctAnswer": "（1）$i(t) = [0.5 + 2\\sqrt{2}\\sin(\\omega t - 36.87^\\circ)]\\text{ A}$，有效值 $I = \\sqrt{4.25} \\approx 2.06\\text{ A}$；（2）$P = 190\\text{ W}$。",
+      "analysis": "本题重点考查直流分量与基波分量的分别求解，以及**干路电源电流与支路电流 $i(t)$ 的区分**（求电源发出功率 $P$ 时，直流分量下干路电流是支路电流 $i_0$ 的 2 倍！）。基波下 $L_2 \\parallel C$ 恰好发生并联谐振相当于开路，使中间支路断开，大幅简化计算。",
+      "formulaGuide": {
+        "why": "按直流和基波分别计算电路，基波中 $L_2 \\parallel C$ 并联谐振开路，总平均功率由直流功率与基波有功功率直接相加。",
+        "formula": "$I = \\sqrt{I_0^2 + I_1^2},\\quad P = U_{s0} I_{s0} + U_{s1} I_{s1} \\cos\\varphi_1$",
+        "variables": [
+          {
+            "symbol": "$i_0,\\ I_{s0}$",
+            "value": "$0.5\\text{ A},\\ 1\\text{ A}$",
+            "source": "derived",
+            "meaning": "直流下两只 $20\\ \\Omega$ 并联分流，干路电流 $1\\text{ A}$，支路 $i_0 = 0.5\\text{ A}$"
+          },
+          {
+            "symbol": "$\\dot{I}_1$",
+            "value": "$2\\angle(-36.87^\\circ)\\text{ A}$",
+            "source": "derived",
+            "meaning": "基波下中间支路因 $L_2\\parallel C$ 谐振开路，干路与支路电流相等"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（直流分量 $U_{s0} = 30\\text{ V}$ 单独作用）：直流下 $L_1, L_2$ 短路、$C$ 开路，中间 $R = 20\\ \\Omega$ 与右侧 $R = 20\\ \\Omega$ 并联（等效 $10\\ \\Omega$），再与左侧 $R = 20\\ \\Omega$ 串联，总电阻 $R_{\\text{总}} = 20 + 10 = 30\\ \\Omega$。电源输出直流电流 $I_{s0} = \\dfrac{30}{30} = 1\\text{ A}$，经等值并联分流得 $i_0 = \\dfrac{1}{2} I_{s0} = 0.5\\text{ A}$。直流功率 $P_0 = U_{s0} I_{s0} = 30 \\times 1 = 30\\text{ W}$。",
+        "步骤 2（基波分量 $100\\sqrt{2}\\sin(\\omega t)\\text{ V}$ 单独作用，有效值相量 $\\dot{U}_{s1} = 100\\angle 0^\\circ\\text{ V}$）：中间支路下部 $L_2$ 与 $C$ 并联导纳 $Y_{L2C} = \\dfrac{1}{j20} + \\dfrac{1}{-j20} = 0$，发生**并联谐振**相当于开路，中间支路电流为 $0$。于是仅剩外环串联回路：$Z_1 = R + j\\omega L_1 + R = (40 + j30)\\ \\Omega = 50\\angle 36.87^\\circ\\ \\Omega$。电流有效值相量 $\\dot{I}_1 = \\dot{I}_{s1} = \\dfrac{100\\angle 0^\\circ}{50\\angle 36.87^\\circ} = 2\\angle(-36.87^\\circ)\\text{ A}$，时域为 $i_1(t) = 2\\sqrt{2}\\sin(\\omega t - 36.87^\\circ)\\text{ A}$。基波功率 $P_1 = U_{s1} I_{s1}\\cos 36.87^\\circ = 100 \\times 2 \\times 0.8 = 160\\text{ W}$。",
+        "步骤 3（合成 $i(t)$、有效值 $I$ 与总平均功率 $P$）：\n• $i(t) = [0.5 + 2\\sqrt{2}\\sin(\\omega t - 36.87^\\circ)]\\text{ A}$；\n• $I = \\sqrt{0.5^2 + 2^2} = \\sqrt{4.25} \\approx 2.06\\text{ A}$；\n• $P = P_0 + P_1 = 30 + 160 = 190\\text{ W}$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$i(t) = [0.5 + 2\\sqrt{2}\\sin(\\omega t - 36.87^\\circ)]\\text{ A}$，$I \\approx 2.06\\text{ A}$；（2）$P = 190\\text{ W}$。",
+        "oneLineReason": "DC 下 $I_{s0}=1\\text{ A}, i_0=0.5\\text{ A}$（$P_0=30\\text{ W}$）；基波中间支路并联谐振开路得 $\\dot{I}_1=2\\angle-36.87^\\circ\\text{ A}$（$P_1=160\\text{ W}$），总 $P=190\\text{ W}$。",
+        "triggers": [
+          "非正弦直流+基波",
+          "支路电流与电源总功率"
+        ],
+        "template": "1. DC 算清干路电流 $I_{s0}$ 和分流后的支路电流 $i_0$；\n2. 基波检出 $L_2\\parallel C$ 并联谐振开路；\n3. 算电源功率 $P = U_{s0}I_{s0} + U_{s1}I_{s1}\\cos\\varphi_1$ 务必用干路电流！",
+        "steps": [
+          "DC：$R_{\\text{总}}=20+20\\parallel 20=30\\ \\Omega \\Rightarrow I_{s0}=1\\text{ A}, i_0=0.5\\text{ A}, P_0=30\\text{ W}$",
+          "基波：$L_2\\parallel C$ 开路 $\\Rightarrow Z_1=40+j30\\ \\Omega \\Rightarrow \\dot{I}_1=2\\angle-36.87^\\circ\\text{ A}, P_1=160\\text{ W}$",
+          "合成：$I=\\sqrt{0.5^2+2^2}\\approx 2.06\\text{ A}$，$P=30+160=190\\text{ W}$"
+        ],
+        "watchout": "求电源直流功率 $P_0$ 时必须用电源干路电流 $I_{s0}=1\\text{ A}$（得 $30\\text{ W}$），切勿错用支路电流 $i_0=0.5\\text{ A}$ 少算一半直流功率！"
+      },
+      "videoQuery": "电路原理 非正弦周期电路 有效值 平均功率"
+    },
+    {
+      "id": "circ-sprint-01",
+      "courseId": "circ",
+      "chapter": "第1章 电路模型与基本定律",
+      "knowledgePoint": "电路基本概念综合辨析（电流方向、理想电源、网孔数、导纳性质、策动点函数、耦合磁链）",
+      "type": "多选",
+      "sourceTag": "考点模拟练习",
+      "schoolBadge": "期末冲刺 · 核心概念多选",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 1,
+      "stem": "下列关于电路基本概念的 8 条描述中，有 3 处**不正确**，请选出所有不正确的选项（ ）。",
+      "options": [
+        "A. 带电粒子的定向运动形成电流；规定正电荷运动的方向为电流的实际方向",
+        "B. 电压源的端电压随电流变化不大",
+        "C. 无源二端网络的输入电阻为二端网络端电压与端电流的比值",
+        "D. 网孔电流法的网孔电流变量数等于电路的节点数减一",
+        "E. 一个电路与外电路仅有两个端钮相连接，称为二端网络",
+        "F. 当电路网络的总导纳中的电纳 $B > 0$ 时，该网络为感性电路",
+        "G. 策动点函数描述了同一端口响应与激励的关系",
+        "H. 对耦合电感而言，当施感电流从异名端流入时，互感磁链与自感磁链的方向相反"
+      ],
+      "correctAnswer": "BDF",
+      "analysis": "正确答案：B、D、F（这三项描述不正确）。\n• B 错：理想电压源的端电压恒定不变，与流过的电流完全无关（而非「变化不大」）；\n• D 错：节点电压法的独立变量数是 $n - 1$，而网孔电流法的独立网孔变量数应为 $b - n + 1$；\n• F 错：复导纳 $Y = G + jB$ 中，电纳 $B = \\omega C - \\dfrac{1}{\\omega L}$，当 $B > 0$ 时电流超前电压，该网络应为**容性**电路（感性电路对应 $B < 0$，或复阻抗中电抗 $X > 0$）。\n其余 A、C、E、G、H 均符合电路原理标准定义。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "BDF",
+        "oneLineReason": "B（理想电压源电压恒定不变）、D（网孔数应为 $b-n+1$ 而非 $n-1$）、F（导纳 $B>0$ 为容性而非感性）三处错误。",
+        "quickTrick": "阻抗看 $X$（$X>0$ 感性），导纳看 $B$（$B>0$ 容性，与 $X$ 符号恰好相反）！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "描述正确（电流实际方向定义为正电荷定向移动方向）。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "描述错误：理想电压源端电压严格恒定，与电流无关。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": false,
+            "reason": "描述正确（关联参考方向下 $R_{in}=u/i$）。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": true,
+            "reason": "描述错误：独立网孔数为 $b-n+1$，$n-1$ 是独立节点数。"
+          },
+          {
+            "letter": "E",
+            "isCorrect": false,
+            "reason": "描述正确（二端网络/一端口网络定义）。"
+          },
+          {
+            "letter": "F",
+            "isCorrect": true,
+            "reason": "描述错误：$Y=G+jB$ 中 $B>0$ 表示电流超前电压，呈容性。"
+          },
+          {
+            "letter": "G",
+            "isCorrect": false,
+            "reason": "描述正确（同一端口激励与响应之比为策动点函数）。"
+          },
+          {
+            "letter": "H",
+            "isCorrect": false,
+            "reason": "描述正确（两电流分别从同名端和异名端流入时磁通削弱，方向相反）。"
+          }
+        ]
+      },
+      "videoQuery": "电路原理 导纳 阻抗 容性感性 网孔数 基本概念"
+    },
+    {
+      "id": "circ-sprint-02",
+      "courseId": "circ",
+      "chapter": "第1章 电路模型与基本定律",
+      "knowledgePoint": "关联参考方向与非关联参考方向判别",
+      "type": "填空",
+      "sourceTag": "考点模拟练习",
+      "schoolBadge": "期末冲刺 · 关联参考方向",
+      "paperGroup": "期末冲刺模拟卷",
+      "paperOrder": 2,
+      "stem": "如图所示电路中，电压 $U$ 与电流 $i$ 构成**关联参考方向**的电路单元为 ____（请填入 A 或 B）。",
+      "stemImages": [
+        {
+          "src": "/images/circ/sprint-q02.png",
+          "caption": "两并联二端单元电压电流参考方向判别图"
+        }
+      ],
+      "correctAnswer": "B",
+      "analysis": "观察图中电压参考极性 $U$ 为上正下负，电流 $i$ 在顶部导线自左向右流动。对单元 A 而言，电流 $i$ 从其上端「$+$」极**流出**，故电压与电流为**非关联**参考方向；对单元 B 而言，电流 $i$ 从其上端「$+$」极**流入**、下端「$-$」极流出，故为**关联**参考方向。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "B",
+        "oneLineReason": "电流 $i$ 从单元 B 的「$+$」端流入、「$-$」端流出，故单元 B 为关联参考方向。",
+        "quickTrick": "口诀「正进负出即关联」：盯住顶部箭头看它进谁的「$+$」端！"
+      },
+      "videoQuery": "电路原理 关联参考方向 非关联参考方向"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "drawStudio": "os",
       "searchPlaceholder": "PV / 银行家 / openEuler",
       "defaultGuideCount": 19,
-      "questionCount": 481
+      "questionCount": 514
     },
     {
       "id": "cn",
@@ -429,7 +429,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "卡诺循环 / 波动方程 / 牛顿环 / 光栅缺级 / 光电效应",
       "defaultGuideCount": 2,
-      "questionCount": 126,
+      "questionCount": 127,
       "bigTopicCategories": [
         {
           "label": "气体动理论与速率分布",
@@ -529,7 +529,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "泰勒展开 / 洛必达 / 中值定理 / 分部积分 / 微分方程",
       "defaultGuideCount": 2,
-      "questionCount": 181,
+      "questionCount": 183,
       "bigTopicCategories": [
         {
           "label": "1. 极限计算、泰勒展开与连续性证明",
@@ -897,7 +897,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "IEEE754 / 流水线 / Cache映射 / 指令格式 / AMAT",
       "defaultGuideCount": 2,
-      "questionCount": 132,
+      "questionCount": 231,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -1042,7 +1042,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "SQL / 关系代数 / BCNF / B+树 / 冲突可串行化",
       "defaultGuideCount": 2,
-      "questionCount": 144,
+      "questionCount": 228,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -1183,7 +1183,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "信息增益 / SVM / 朴素贝叶斯 / F1-ROC / PCA / AdaBoost",
       "defaultGuideCount": 3,
-      "questionCount": 128,
+      "questionCount": 160,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -1341,7 +1341,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "人生观 / 理想信念 / 中国精神 / 核心价值观 / 法治",
       "defaultGuideCount": 2,
-      "questionCount": 124,
+      "questionCount": 147,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2013,7 +2013,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "主定理 / 动态规划 / 矩阵连乘 / LCS / 0-1背包 / 分支限界 / NPC",
       "defaultGuideCount": 2,
-      "questionCount": 116,
+      "questionCount": 150,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2148,7 +2148,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "贝叶斯 / 边缘密度 / 期望方差 / 极大似然 / 抽样分布 / 置信区间",
       "defaultGuideCount": 2,
-      "questionCount": 128,
+      "questionCount": 142,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2278,7 +2278,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "主析取范式 / 谓词推理 / 哈斯图 / Warshall / 群论 / 欧拉图",
       "defaultGuideCount": 2,
-      "questionCount": 126,
+      "questionCount": 130,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2418,7 +2418,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "节点电压 / 戴维南 / 三要素法 / 相量功率 / 谐振 / 三相 / 二端口",
       "defaultGuideCount": 2,
-      "questionCount": 126,
+      "questionCount": 145,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2712,7 +2712,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "活的灵魂 / 三大法宝 / 一化三改 / 社会主义本质 / 科学发展观",
       "defaultGuideCount": 2,
-      "questionCount": 126,
+      "questionCount": 277,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -2979,7 +2979,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "Amdahl / Tomasulo / ROB / VIPT / Roofline / MESI",
       "defaultGuideCount": 3,
-      "questionCount": 128,
+      "questionCount": 157,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {
@@ -4646,7 +4646,7 @@
       "drawStudio": "none",
       "searchPlaceholder": "有效数字 / 牛顿法 / LU分解 / SOR / 差商表 / 高斯求积 / RK4 / 幂法",
       "defaultGuideCount": 3,
-      "questionCount": 128,
+      "questionCount": 147,
       "defaultGroupMode": "chapter",
       "bigTopicCategories": [
         {

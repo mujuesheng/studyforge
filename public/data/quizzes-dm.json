@@ -1,6 +1,6 @@
 {
   "courseId": "dm",
-  "questionCount": 126,
+  "questionCount": 130,
   "questions": [
     {
       "id": "dm-ch01-mcq-01",
@@ -47,7 +47,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 命题符号化 只要就 只有才 除非"
+      "videoQuery": "离散数学 命题符号化 只要就 只有才 除非",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 4
     },
     {
       "id": "dm-ch01-mcq-02",
@@ -94,7 +96,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 命题逻辑 等值演算 输出律"
+      "videoQuery": "离散数学 命题逻辑 等值演算 输出律",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 2
     },
     {
       "id": "dm-ch01-mcq-03",
@@ -104,44 +108,46 @@
       "type": "单选",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "命题逻辑 · 真值赋值",
-      "stem": "命题公式 $\\neg(P \\land Q) \\to R$ 的成真赋值（按 $P, Q, R$ 顺序写成 3 位二进制串）共有（ ）组。",
+      "stem": "命题公式 $\\neg(p \\land q) \\to r$ 的成真赋值（按 $p, q, r$ 顺序写成 3 位二进制串）为（ ）。",
       "options": [
-        "A. 3",
-        "B. 4",
-        "C. 5",
-        "D. 6"
+        "A. `000, 001, 110`",
+        "B. `001, 011, 101, 110, 111`",
+        "C. 全体赋值",
+        "D. 无"
       ],
-      "correctAnswer": "C. 5",
-      "analysis": "正确答案：C。先找成假赋值最快捷！蕴含式 $\\neg(P \\land Q) \\to R$ 为假，当且仅当前件 $\\neg(P \\land Q) = 1$ 且后件 $R = 0$。$\\neg(P \\land Q) = 1$ 即 $(P, Q) \\in \\{00, 01, 10\\}$，配 $R = 0$ 得 3 组成假赋值：`000, 010, 100`。3 个变元共 $2^3 = 8$ 组赋值，故成真赋值有 $8 - 3 = 5$ 组（`001, 011, 101, 110, 111`）。",
+      "correctAnswer": "B. `001, 011, 101, 110, 111`",
+      "analysis": "正确答案：B。先找成假赋值最快捷！蕴含式 $\\neg(p \\land q) \\to r$ 为假，当且仅当前件 $\\neg(p \\land q) = 1$ 且后件 $r = 0$。$\\neg(p \\land q) = 1$ 即 $(p, q) \\in \\{00, 01, 10\\}$，配 $r = 0$ 得 3 组成假赋值：`000, 010, 100`。从全部 $2^3 = 8$ 组赋值中剔除这 3 组，余下 5 组即为全部成真赋值：`001, 011, 101, 110, 111`（也可直接等价变形为 $(p \\land q) \\lor r$ 一眼读出：$r=1$ 的 4 组加 $p=q=1, r=0$ 的 `110`）。",
       "examMode": {
         "kind": "objective",
-        "shortAnswer": "C",
-        "oneLineReason": "正难则反：成假赋值仅 `000, 010, 100` 共 3 组，故成真赋值 $= 8 - 3 = 5$ 组。",
-        "quickTrick": "求蕴含式 $A \\to B$ 的成真赋值个数，一律先算“前真后假”的成假个数，再用 $2^n$ 减！",
+        "shortAnswer": "B",
+        "oneLineReason": "$\\neg(p \\land q) \\to r \\iff (p \\land q) \\lor r$，成真赋值为 $r=1$ 的 4 组加 `110`，共 5 组：`001, 011, 101, 110, 111`。",
+        "quickTrick": "遇蕴含式 $\\neg A \\to B$ 直接用等值式化为 $A \\lor B$：这里秒变 $(p \\land q) \\lor r$，所有末位为 1 的 4 组加上 `110` 瞬间锁定 B！",
         "optionReasons": [
           {
             "letter": "A",
             "isCorrect": false,
-            "reason": "3 是成假赋值个数，审题看清问的是“成真赋值”。"
+            "reason": "`000` 使前件 $\\neg(0\\land 0)=1$、后件 $r=0$，为成假赋值，且漏了 `011, 101, 111`。"
           },
           {
             "letter": "B",
-            "isCorrect": false,
-            "reason": "漏算了前件为假时的 `110`（此时假推假为真）。"
+            "isCorrect": true,
+            "reason": "剔除 3 组成假赋值 `000, 010, 100` 后，余下恰好是 `001, 011, 101, 110, 111`。"
           },
           {
             "letter": "C",
-            "isCorrect": true,
-            "reason": "$8 - 3 = 5$ 组，分别为 `001, 011, 101, 110, 111`。"
+            "isCorrect": false,
+            "reason": "公式不是重言式（如赋值 `000` 使公式为假）。"
           },
           {
             "letter": "D",
             "isCorrect": false,
-            "reason": "多算了成真赋值个数。"
+            "reason": "公式是可满足式而非矛盾式（例如 $r=1$ 时恒真）。"
           }
         ]
       },
-      "videoQuery": "离散数学 真值表 成真赋值 成假赋值"
+      "videoQuery": "离散数学 真值表 成真赋值 成假赋值",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 3
     },
     {
       "id": "dm-ch01-mcq-04",
@@ -188,7 +194,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 重言式 矛盾式 可满足式 判定"
+      "videoQuery": "离散数学 重言式 矛盾式 可满足式 判定",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 1
     },
     {
       "id": "dm-ch01-mcq-05",
@@ -429,7 +437,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 命题等值演算 吸收律 主析取范式"
+      "videoQuery": "离散数学 命题等值演算 吸收律 主析取范式",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 1
     },
     {
       "id": "dm-ch01-mul-02",
@@ -482,7 +492,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 逻辑推理 命题真假判定"
+      "videoQuery": "离散数学 逻辑推理 命题真假判定",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 3
     },
     {
       "id": "dm-ch01-tf-01",
@@ -766,7 +778,9 @@
         ],
         "watchout": "务必在开头注明变元顺序 $(P, Q, R)$，写极大项 $M_k$ 时牢记「二进制 1 写否定、0 写原变元」，如 $M_2(010) = P \\lor \\neg Q \\lor R$！"
       },
-      "videoQuery": "离散数学 主析取范式 主合取范式 计算题 例题"
+      "videoQuery": "离散数学 主析取范式 主合取范式 计算题 例题",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 6
     },
     {
       "id": "dm-ch01-big-02",
@@ -824,7 +838,9 @@
         ],
         "watchout": "每一步必须在右侧规范标明依据（P 规则、T 规则及引用的行号和定律名），漏写依据会扣步骤分！"
       },
-      "videoQuery": "离散数学 命题逻辑 推理证明 析取三段论 拒取式"
+      "videoQuery": "离散数学 命题逻辑 推理证明 析取三段论 拒取式",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 17
     },
     {
       "id": "dm-ch01-big-03",
@@ -875,9 +891,11 @@
           "化简为简洁析取范式 $(\\neg P \\land \\neg R) \\lor (\\neg P \\land S) \\lor (Q \\land \\neg R)$",
           "在满足“恰选 2 门”的条件下写出全部极小项 $m_3, m_5, m_{12}$ 并逐一验算"
         ],
-        "watchout": "最大失分坑：把“$Q$ 和 $S$ 可以同时选修”误写成 $Q \\land S$（那就强迫必须选 $Q$ 和 $S$，直接丢掉 $(P,Q)$ 和 $(R,S)$ 两个解）！"
+        "watchout": "最大失分坑：把“$Q$ 和 $S$ 可以同时选修”误写成 $Q \\land S$（强迫必选会丢掉 $(P,Q)$ 和 $(R,S)$ 两个解）；另注：按本题原卷约束记作 $P \\to Q$ 得 $(P,Q),(Q,S),(R,S)$；若在其他题目中把“$P$ 是 $Q$ 的先导课”严格理解为“选 $Q$ 必须选 $P$”（$Q \\to P$），则合法方案对应为 $(P,Q),(P,S),(R,S)$，审题时须写明符号化约定。"
       },
-      "videoQuery": "离散数学 主析取范式 实际应用 选课方案"
+      "videoQuery": "离散数学 主析取范式 实际应用 选课方案",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 7
     },
     {
       "id": "dm-ch01-big-04",
@@ -928,7 +946,9 @@
         ],
         "watchout": "命名原子命题时务必全部设为肯定句（如 $S$ = 灯灭了，而不是“灯没灭”），否则双重否定极易把正反逻辑绕晕！"
       },
-      "videoQuery": "离散数学 命题逻辑 破案推理 自然推理 例题"
+      "videoQuery": "离散数学 命题逻辑 破案推理 自然推理 例题",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 10
     },
     {
       "id": "dm-ch02-mcq-01",
@@ -1022,7 +1042,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 谓词等值式 辖域收缩与扩张"
+      "videoQuery": "离散数学 谓词等值式 辖域收缩与扩张",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 5
     },
     {
       "id": "dm-ch02-mcq-03",
@@ -1263,7 +1285,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 谓词公式真值 实数论域 量词顺序"
+      "videoQuery": "离散数学 谓词公式真值 实数论域 量词顺序",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 2
     },
     {
       "id": "dm-ch02-mul-02",
@@ -1574,7 +1598,9 @@
         ],
         "watchout": "致命丢分点：千万不要把 $(\\forall x)F(x,y)$ 和 $(\\forall y)\\neg G(x,y)$ 未改名就直接合并或前移，否则自由变元 $x, y$ 被量词强行绑定，逻辑意义完全改变！"
       },
-      "videoQuery": "离散数学 前束合取范式 前束析取范式 改名规则 例题"
+      "videoQuery": "离散数学 前束合取范式 前束析取范式 改名规则 例题",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 13
     },
     {
       "id": "dm-ch02-big-02",
@@ -1630,7 +1656,9 @@
         ],
         "watchout": "若结论要求证明 $(\\forall x)A(x)$，则 US 时须指定为自由变元 $y$（不依赖任何特指常元），最后才能合法使用 UG！"
       },
-      "videoQuery": "离散数学 谓词逻辑 推理证明 US EG 规则"
+      "videoQuery": "离散数学 谓词逻辑 推理证明 US EG 规则",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 9
     },
     {
       "id": "dm-ch02-big-03",
@@ -1734,7 +1762,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 集合 属于 包含 幂集 辨析"
+      "videoQuery": "离散数学 集合 属于 包含 幂集 辨析",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 1
     },
     {
       "id": "dm-ch03-mcq-02",
@@ -1781,7 +1811,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 二元关系 个数 计数公式"
+      "videoQuery": "离散数学 二元关系 个数 计数公式",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 2
     },
     {
       "id": "dm-ch03-mcq-03",
@@ -1828,7 +1860,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 二元关系 传递性 判定"
+      "videoQuery": "离散数学 二元关系 传递性 判定",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 3
     },
     {
       "id": "dm-ch03-mcq-04",
@@ -1875,7 +1909,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 关系复合 矩阵乘法 左复合 右复合"
+      "videoQuery": "离散数学 关系复合 矩阵乘法 左复合 右复合",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 4
     },
     {
       "id": "dm-ch03-mcq-05",
@@ -1922,7 +1958,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 偏序集 自反 反对称 传递"
+      "videoQuery": "离散数学 偏序集 自反 反对称 传递",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 5
     },
     {
       "id": "dm-ch03-mcq-06",
@@ -2116,7 +2154,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 空集 属于 包含 多层集合"
+      "videoQuery": "离散数学 空集 属于 包含 多层集合",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 4
     },
     {
       "id": "dm-ch03-mul-02",
@@ -2175,7 +2215,9 @@
           "src": "/quiz-images/dm/dm-hasse-12.png",
           "caption": "偏序集 <X, |> 的哈斯图：红边标出元素 6 所盖住的元素 2 和 3"
         }
-      ]
+      ],
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 5
     },
     {
       "id": "dm-ch03-tf-01",
@@ -2464,54 +2506,56 @@
       "id": "dm-ch03-big-01",
       "courseId": "dm",
       "chapter": "第3章 集合与二元关系",
-      "knowledgePoint": "自反/对称闭包与 Warshall 算法求传递闭包（测验原题）",
+      "knowledgePoint": "自反/对称闭包与 Warshall 算法求对称传递闭包 ts(R)",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
       "schoolBadge": "专题三 · 闭包与Warshall大题",
-      "stem": "设集合 $A = \\{a, b, c, d\\}$，二元关系 $R = \\{\\langle a, b\\rangle, \\langle b, a\\rangle, \\langle b, c\\rangle, \\langle c, c\\rangle, \\langle c, d\\rangle\\}$。\n(1) 求 $R$ 的自反闭包 $r(R)$ 和对称闭包 $s(R)$；\n(2) 利用 Warshall 算法求 $R$ 的传递闭包 $t(R)$，要求写出每一步的中间矩阵 $W_0, W_1, W_2, W_3, W_4$ 及最终序偶集合。",
-      "correctAnswer": "(1) $r(R) = R \\cup I_A = \\{\\langle a,a\\rangle,\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,b\\rangle,\\langle b,c\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle,\\langle d,d\\rangle\\}$；\n$s(R) = R \\cup R^{-1} = \\{\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,c\\rangle,\\langle c,b\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle,\\langle d,c\\rangle\\}$。\n(2) 经 Warshall 算法 4 步迭代得 $W_4 = \\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$，故 $t(R)$ 共含 10 个序偶：$\\{\\langle a,a\\rangle,\\langle a,b\\rangle,\\langle a,c\\rangle,\\langle a,d\\rangle,\\langle b,a\\rangle,\\langle b,b\\rangle,\\langle b,c\\rangle,\\langle b,d\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle\\}$。",
-      "analysis": "集合关系部分最经典的必考计算大题！严格执行「看第 $k$ 列，加第 $k$ 行」口诀，步步写出 $W_0 \\to W_1 \\to W_2 \\to W_3 \\to W_4$，尤其别漏掉 $k=1$ 时由 $\\langle b,a\\rangle$ 和 $\\langle a,b\\rangle$ 产生的自环 $\\langle b,b\\rangle$，以及 $k=2$ 时由 $\\langle a,b\\rangle$ 和 $\\langle b,a\\rangle$ 产生的自环 $\\langle a,a\\rangle$！",
+      "stem": "设集合 $A = \\{a, b, c, d\\}$，二元关系 $R = \\{\\langle a, b\\rangle, \\langle b, a\\rangle, \\langle b, c\\rangle, \\langle c, d\\rangle\\}$。\n(1) 求 $R$ 的自反闭包 $r(R)$ 和对称闭包 $s(R)$；\n(2) 利用 Warshall 算法求 $ts(R) = t(s(R))$，要求写出所有中间矩阵过程（$W_0, W_1, W_2, W_3, W_4$）及最终结果。",
+      "correctAnswer": "(1) $r(R) = R \\cup I_A = \\{\\langle a,a\\rangle,\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,b\\rangle,\\langle b,c\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle,\\langle d,d\\rangle\\}$（共 8 个序偶）；\n$s(R) = R \\cup R^{-1} = \\{\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,c\\rangle,\\langle c,b\\rangle,\\langle c,d\\rangle,\\langle d,c\\rangle\\}$（共 6 个序偶）。\n(2) 以 $W_0 = M_{s(R)}$ 为起点执行 Warshall 算法 4 步迭代，第 3 步起即变为全 $1$ 矩阵 $W_3 = W_4 = \\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\end{pmatrix}$，故 $ts(R) = A \\times A$（共 16 个序偶的全域关系）。",
+      "analysis": "集合关系专题最经典的必考计算大题！审题第一关键是看清第 (2) 问求的是 $ts(R) = t(s(R))$（先取对称闭包再求传递闭包），因此 Warshall 算法的初始矩阵 $W_0$ 必须是 $M_{s(R)}$ 而不是 $M_R$！严格执行「看第 $k$ 列找 $1$，把第 $k$ 行逻辑或上去」口诀，步步写出 $W_0 \\to W_1 \\to W_2 \\to W_3 \\to W_4$，再用无向图连通性一眼验算：$s(R)$ 构成连通路径 $a-b-c-d$，任意两点（含自身来回）皆可达，故 $ts(R)$ 必为全 $1$ 矩阵 $A \\times A$！",
       "formulaGuide": {
-        "why": "Warshall 算法每轮 $k$ 只做一次列扫描和行逻辑或，比手算矩阵布尔幂次 $M_R \\lor M_R^2 \\lor M_R^3 \\lor M_R^4$ 少算一半且极易查错！",
-        "formula": "$r(R)=R\\cup I_A,\\quad s(R)=R\\cup R^{-1},\\quad W_k[i][j]=W_{k-1}[i][j]\\lor(W_{k-1}[i][k]\\land W_{k-1}[k][j])$",
+        "why": "Warshall 算法每轮 $k$ 仅做一次列扫描与行逻辑或，比直接算布尔矩阵幂次更省时且极易核验；注意 $ts(R)$ 的初始矩阵是 $M_{s(R)}$。",
+        "formula": "$r(R)=R\\cup I_A,\\quad s(R)=R\\cup R^{-1},\\quad W_0=M_{s(R)},\\quad W_k[i][j]=W_{k-1}[i][j]\\lor(W_{k-1}[i][k]\\land W_{k-1}[k][j])$",
         "variables": [
           {
-            "symbol": "初始矩阵 $W_0$",
-            "value": "$\\begin{pmatrix}0&1&0&0\\\\1&0&1&0\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$",
-            "source": "given",
-            "meaning": "按 $(a,b,c,d)$ 排定行列顺序"
+            "symbol": "初始矩阵 $W_0 = M_{s(R)}$",
+            "value": "$\\begin{pmatrix}0&1&0&0\\\\1&0&1&0\\\\0&1&0&1\\\\0&0&1&0\\end{pmatrix}$",
+            "source": "derived",
+            "meaning": "按 $(a,b,c,d)$ 顺序由对称闭包 $s(R)$ 写出"
           },
           {
             "symbol": "最终矩阵 $W_4$",
-            "value": "$\\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$",
+            "value": "$\\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\end{pmatrix}$",
             "source": "derived",
-            "meaning": "共 10 个 1，注意第 4 行全 0（$d$ 无出边）"
+            "meaning": "全 $1$ 矩阵，对应全域关系 $ts(R) = A \\times A$（16 个序偶）"
           }
         ]
       },
       "stepByStep": [
-        "步骤 1（求自反闭包与对称闭包）：\n• $r(R) = R \\cup I_A$，补齐缺失的 $\\langle a,a\\rangle, \\langle b,b\\rangle, \\langle d,d\\rangle$，得 8 个序偶；\n• $s(R) = R \\cup R^{-1}$，补齐缺失的逆序偶 $\\langle c,b\\rangle, \\langle d,c\\rangle$，得 7 个序偶。",
-        "步骤 2（写初始矩阵 $W_0$ 并算 $W_1, W_2$）：\n$$W_0 = \\begin{pmatrix}0&1&0&0\\\\1&0&1&0\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$$\n• $k=1$（扫第 1 列仅第 2 行为 1，把第 1 行 `(0,1,0,0)` 或到第 2 行）：\n$$W_1 = \\begin{pmatrix}0&1&0&0\\\\1&1&1&0\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$$\n• $k=2$（扫第 2 列第 1、2 行为 1，把第 2 行 `(1,1,1,0)` 或到第 1、2 行）：\n$$W_2 = \\begin{pmatrix}1&1&1&0\\\\1&1&1&0\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$$",
-        "步骤 3（算 $W_3, W_4$）：\n• $k=3$（扫第 3 列第 1、2、3 行为 1，把第 3 行 `(0,0,1,1)` 或到第 1、2、3 行）：\n$$W_3 = \\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\0&0&1&1\\\\0&0&0&0\\end{pmatrix}$$\n• $k=4$（第 4 行全为 0，逻辑或后矩阵不变）：$W_4 = W_3$。",
-        "步骤 4（转回序偶集并检查）：由 $W_4$ 读出全部 10 个序偶：$t(R) = \\{\\langle a,a\\rangle,\\langle a,b\\rangle,\\langle a,c\\rangle,\\langle a,d\\rangle,\\langle b,a\\rangle,\\langle b,b\\rangle,\\langle b,c\\rangle,\\langle b,d\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle\\}$。图论验算：$a \\leftrightarrow b \\to c \\to d$ 且 $c$ 有自环，从 $a,b$ 可达全部 4 点，从 $c$ 可达 $c,d$，从 $d$ 不可达任何点，$4+4+2+0=10$，完全吻合！"
+        "步骤 1（求自反闭包与对称闭包）：\n• $r(R) = R \\cup I_A$，在 $R$ 的 4 个序偶基础上补齐 $\\langle a,a\\rangle, \\langle b,b\\rangle, \\langle c,c\\rangle, \\langle d,d\\rangle$，得 8 个序偶：$r(R) = \\{\\langle a,a\\rangle,\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,b\\rangle,\\langle b,c\\rangle,\\langle c,c\\rangle,\\langle c,d\\rangle,\\langle d,d\\rangle\\}$；\n• $s(R) = R \\cup R^{-1}$，在 $R$ 基础上补齐缺失逆序偶 $\\langle c,b\\rangle, \\langle d,c\\rangle$，得 6 个序偶：$s(R) = \\{\\langle a,b\\rangle,\\langle b,a\\rangle,\\langle b,c\\rangle,\\langle c,b\\rangle,\\langle c,d\\rangle,\\langle d,c\\rangle\\}$。",
+        "步骤 2（写初始矩阵 $W_0 = M_{s(R)}$ 并算 $W_1, W_2$）：\n$$W_0 = M_{s(R)} = \\begin{pmatrix}0&1&0&0\\\\1&0&1&0\\\\0&1&0&1\\\\0&0&1&0\\end{pmatrix}$$\n• $k=1$（扫第 1 列仅第 2 行为 1，把第 1 行 `(0,1,0,0)` 逻辑或到第 2 行）：\n$$W_1 = \\begin{pmatrix}0&1&0&0\\\\1&1&1&0\\\\0&1&0&1\\\\0&0&1&0\\end{pmatrix}$$\n• $k=2$（扫第 2 列第 1、2、3 行为 1，把第 2 行 `(1,1,1,0)` 逻辑或到第 1、2、3 行）：\n$$W_2 = \\begin{pmatrix}1&1&1&0\\\\1&1&1&0\\\\1&1&1&1\\\\0&0&1&0\\end{pmatrix}$$",
+        "步骤 3（算 $W_3, W_4$）：\n• $k=3$（扫第 3 列第 1、2、3、4 行为 1，把第 3 行 `(1,1,1,1)` 逻辑或到全部 4 行）：\n$$W_3 = \\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\end{pmatrix}$$\n• $k=4$（矩阵已全为 1，逻辑或后不变）：\n$$W_4 = \\begin{pmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\end{pmatrix}$$",
+        "步骤 4（写出序偶集并交叉验算）：由全 $1$ 矩阵 $W_4$ 可知，$ts(R) = A \\times A$（包含全部 $4 \\times 4 = 16$ 个序偶）。图论验算：$s(R)$ 对应的无向图是一条包含全部 4 个顶点的连通链 $a - b - c - d$，任意两顶点之间（含每个顶点通过相邻边往返自身）都存在长度 $\\ge 1$ 的通路，因此传递闭包必为全域关系 $A \\times A$，且顺带已自动满足自反性（即 $ts(R) = tsr(R)$）！"
       ],
       "examMode": {
         "kind": "big",
-        "shortAnswer": "$r(R)$ 8 项，$s(R)$ 7 项；Warshall 得 $W_4$ 含 10 个 1（第 1、2 行全 1，第 3 行 `0011`，第 4 行全 0）。",
-        "oneLineReason": "Warshall 严格按 $k=1..4$「扫第 $k$ 列找 1，加第 $k$ 行」，并用有向图可达性反验 $4+4+2+0=10$ 个序偶！",
+        "shortAnswer": "$r(R)$ 含 8 项，$s(R)$ 含 6 项；以 $W_0=M_{s(R)}$ 运行 Warshall 得 $W_3=W_4=$ 全 $1$ 矩阵，故 $ts(R) = A \\times A$（16 项）。",
+        "oneLineReason": "先求 $s(R)$ 写出 $W_0=M_{s(R)}$，按 $k=1..4$ 逐轮「扫第 $k$ 列、或第 $k$ 行」得全 $1$ 矩阵 $A\\times A$。",
         "triggers": [
-          "利用 Warshall 算法求传递闭包",
-          "写出所有中间矩阵过程"
+          "求自反闭包 r(R) 和对称闭包 s(R)",
+          "利用 Warshall 算法求 ts(R) 并写出中间过程"
         ],
-        "template": "1. 写清 $W_0$；2. 逐轮标注「扫第 $k$ 列哪些行为 1，把第 $k$ 行或上去」；3. 最后把 $W_n$ 翻译回序偶集，并用有向图可达性复核总数！",
+        "template": "1. 先套公式写出 $r(R)=R\\cup I_A$ 与 $s(R)=R\\cup R^{-1}$；2. 取 $W_0=M_{s(R)}$；3. 严格按 $k=1..n$ 写出 $W_1..W_n$；4. 用图连通性反验最终结果！",
         "steps": [
-          "直接套公式写出 $r(R) = R \\cup I_A$ 与 $s(R) = R \\cup R^{-1}$",
-          "写出 $W_0$，严格按 $k=1,2,3,4$ 依次计算 $W_1, W_2, W_3, W_4$",
-          "将 $W_4$ 中所有为 1 的位置转成序偶并画有向图复核可达点"
+          "由定义写出 $r(R)$（8 项）与 $s(R)$（6 项）",
+          "将 $M_{s(R)}$ 记作 $W_0$，依次计算 $W_1, W_2, W_3, W_4$",
+          "由全 1 矩阵 $W_4$ 得出 $ts(R) = A \\times A$ 并用路径连通性验算"
         ],
-        "watchout": "极易犯错：第 $k$ 步一定要在最新的 $W_{k-1}$ 上操作，而不是退回原矩阵 $W_0$！且千万别把“自反闭包”里的 $\\langle d,d\\rangle$ 混进“传递闭包”里（$d$ 无出边故 $\\langle d,d\\rangle \\notin t(R)$）！"
+        "watchout": "头号高频失分坑：题目问的是 $ts(R) = t(s(R))$ 而非 $t(R)$！不少同学把 $M_R$ 当作 $W_0$ 直接跑 Warshall，导致漏掉 $\\langle c,b\\rangle, \\langle d,c\\rangle$ 进而算出错误结果！"
       },
-      "videoQuery": "离散数学 Warshall算法 传递闭包 例题 矩阵过程"
+      "videoQuery": "离散数学 Warshall算法 传递闭包 例题 矩阵过程",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 6
     },
     {
       "id": "dm-ch03-big-02",
@@ -2569,7 +2613,9 @@
           "src": "/quiz-images/dm/dm-hasse-24.png",
           "caption": "偏序集 <A, |>（A={1,2,3,6,8,24}）哈斯图及子集 B={2,3,6} 特殊元素标注"
         }
-      ]
+      ],
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 14
     },
     {
       "id": "dm-ch03-big-03",
@@ -2622,7 +2668,9 @@
         ],
         "watchout": "注意顺序不可颠倒：如果不先证对称性，直接证传递性只会卡在 $\\langle c, a\\rangle \\in R$ 翻不回 $\\langle a, c\\rangle \\in R$！"
       },
-      "videoQuery": "离散数学 自反 循环性 等价关系 证明"
+      "videoQuery": "离散数学 自反 循环性 等价关系 证明",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 18
     },
     {
       "id": "dm-ch03-big-04",
@@ -2672,7 +2720,9 @@
         ],
         "watchout": "如果采用元素法证必要性，切勿只证了 $R\\circ S \\subseteq S\\circ R$ 就停笔——集合相等必须双向包含（或写清同理反包含的完整依据）！"
       },
-      "videoQuery": "离散数学 复合关系 对称性 证明"
+      "videoQuery": "离散数学 复合关系 对称性 证明",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 7
     },
     {
       "id": "dm-ch03-big-05",
@@ -2777,7 +2827,9 @@
         ],
         "watchout": "举反例时必须同时写明全集 $X$（如 $X=\\{1,2\\}$）和关系 $S$，并验证“满足题设条件”与“违背结论”两件事，只写一个集合会扣分！"
       },
-      "videoQuery": "离散数学 自反 传递 复合幂等 反例 证明"
+      "videoQuery": "离散数学 自反 传递 复合幂等 反例 证明",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 8
     },
     {
       "id": "dm-ch04-mcq-01",
@@ -3112,7 +3164,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 复合函数 满射 单射 性质"
+      "videoQuery": "离散数学 复合函数 满射 单射 性质",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 6
     },
     {
       "id": "dm-ch04-tf-01",
@@ -3410,7 +3464,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 广群 半群 独异点 群 封闭性"
+      "videoQuery": "离散数学 广群 半群 独异点 群 封闭性",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 7
     },
     {
       "id": "dm-ch05-mcq-02",
@@ -3463,7 +3519,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 代数系统 幺元 零元 幂集"
+      "videoQuery": "离散数学 代数系统 幺元 零元 幂集",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 8
     },
     {
       "id": "dm-ch05-mcq-03",
@@ -3751,7 +3809,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 模n加法群 子群 左陪集 拉格朗日定理"
+      "videoQuery": "离散数学 模n加法群 子群 左陪集 拉格朗日定理",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 9
     },
     {
       "id": "dm-ch05-mul-02",
@@ -4080,7 +4140,9 @@
         ],
         "watchout": "考场极易漏写两个平凡子群 $\\{I\\}$ 和 $G$（导致写成 4 个），或者把每个矩阵重复手抄时算错 $A^2=-I$！务必先设字母记号并在文末写清楚字母与矩阵的对应！"
       },
-      "videoQuery": "离散数学 四元数群 Q8 所有子群 拉格朗日定理"
+      "videoQuery": "离散数学 四元数群 Q8 所有子群 拉格朗日定理",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 15
     },
     {
       "id": "dm-ch05-big-02",
@@ -4133,7 +4195,9 @@
         ],
         "watchout": "严禁在未证明交换律的情况下随意调换 $x$ 和 $y$ 的次序——我们只知道 $x, y$ 各自与固定的 $a$ 可交换，绝不能写 $x * y = y * x$！"
       },
-      "videoQuery": "离散数学 子群证明 中心化子 x*a=a*x"
+      "videoQuery": "离散数学 子群证明 中心化子 x*a=a*x",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 19
     },
     {
       "id": "dm-ch05-big-03",
@@ -4673,7 +4737,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 握手定理 简单连通图 度数 判定"
+      "videoQuery": "离散数学 握手定理 简单连通图 度数 判定",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 10
     },
     {
       "id": "dm-ch06-mul-02",
@@ -4726,7 +4792,9 @@
           }
         ]
       },
-      "videoQuery": "离散数学 树的等价定义 割边 连通"
+      "videoQuery": "离散数学 树的等价定义 割边 连通",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 12
     },
     {
       "id": "dm-ch06-tf-01",
@@ -5039,7 +5107,9 @@
           "src": "/quiz-images/dm/dm-mst-2024-ans.png",
           "caption": "Kruskal 最小生成树标准答案（红实边 7 条，总树权 W = 10）"
         }
-      ]
+      ],
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 16
     },
     {
       "id": "dm-ch06-big-02",
@@ -5091,7 +5161,9 @@
         ],
         "watchout": "注意不等号方向！在 $r - \\frac{1}{3}e$ 中 $-\\frac{1}{3}e$ 带负号，所以用 $e \\ge \\frac{5}{2}r$ 放大时正好变成 $-\\frac{1}{3}e \\le -\\frac{5}{6}r$，方向完全一致，切勿写反！"
       },
-      "videoQuery": "离散数学 平面图 欧拉公式 面数小于12 证明"
+      "videoQuery": "离散数学 平面图 欧拉公式 面数小于12 证明",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 20
     },
     {
       "id": "dm-ch06-big-03",
@@ -5304,6 +5376,232 @@
         "watchout": "第 ④ 步最易走神：合并完 $7+10=17$ 后，池里剩下的是 $\\{11, 13, 17\\}$，最小的俩是 $11$ 和 $13$（合成 $24$），千万别顺手把 $17$ 和 $11$ 合并（那样会得错误 WPL=101）！"
       },
       "videoQuery": "离散数学 最优二叉树 哈夫曼树 WPL 前缀码 例题"
+    },
+    {
+      "id": "dm-ch06-mul-03",
+      "courseId": "dm",
+      "chapter": "第6章 图论",
+      "knowledgePoint": "图同构判定（K_{3,3} 与三棱柱图的二部性/三角形不变量区分）",
+      "type": "多选",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "图论 · 期末真题原题",
+      "paperGroup": "2024春 期末A卷",
+      "paperOrder": 11,
+      "stem": "给定无向简单图 $G$（如下图中蓝色框内所示），请从下列候选图 A～E 中选出所有与图 $G$ **同构**的图（ ）。",
+      "stemImages": [
+        {
+          "src": "/images/dm/dm-2024a-q11-iso.png",
+          "caption": "给定图 G（左上蓝框）与候选图 A、B、C、D、E"
+        }
+      ],
+      "options": [
+        "A. 候选图 A",
+        "B. 候选图 B",
+        "C. 候选图 C",
+        "D. 候选图 D",
+        "E. 候选图 E"
+      ],
+      "correctAnswer": "BCE",
+      "analysis": "正确答案：BCE。先提取图 $G$ 的结构不变量：图 $G$ 与候选图 A～E 均具有 $6$ 个顶点、$9$ 条边且每个顶点度数均为 $3$（3-正则图），因此顶点数、边数和度数序列完全相同，必须用**圈结构（是否含三角形 $C_3$）与二部性**来区分！\n• 剖析图 $G$：将 $6$ 个顶点分为两组——$U = \\{\\text{外顶点},\\ \\text{底边中点},\\ \\text{内下点}\\}$ 与 $V = \\{\\text{左下角},\\ \\text{右下角},\\ \\text{内上点}\\}$。核对全部 9 条边发现，$U$ 中每个顶点恰与 $V$ 中全部 3 个顶点相连、同组内无边，故 **$G \\cong K_{3,3}$（完全二部图，不含任何奇圈/三角形）**！\n• 候选图 A：外圈与内圈各有一个明显的三角形 $C_3$（实为三棱柱图 $K_3 \\square K_2$，非二部图），与 $G$ 不同构。\n• 候选图 B：正六边形外圈加 3 条主对角线。沿六边形红蓝交替二染色，每条主对角线两端恰为异色点，故为 3-正则二部图 $\\cong K_{3,3} \\cong G$！\n• 候选图 C：上下各 3 点、两两全连，正是 $K_{3,3}$ 的标准画法，与 $G$ 同构！\n• 候选图 D：左右两侧各形成一个明显的三角形 $C_3$（与 A 同构，均为三棱柱图），非二部图，与 $G$ 不同构。\n• 候选图 E：外框构成一个 6-圈，中间竖边与两条大对角线恰为该 6-圈的 3 条主对角线（按外圈交替二染色即得 $3+3$ 完全二部图），与 B、C 及 $G$ 全部同构于 $K_{3,3}$！",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "BCE",
+        "oneLineReason": "6 阶 3-正则简单图仅有两种同构类：无三角形的 $K_{3,3}$（G, B, C, E）与含三角形的三棱柱图（A, D）。",
+        "quickTrick": "6 个点、9 条边、全 3 度的简单图必是「$K_{3,3}$（无三角形）」或「三棱柱（有三角形）」二选一！一眼找三角形即可 10 秒秒杀：A、D 有三角形淘汰，B、C、E 无三角形全选！",
+        "optionReasons": [
+          {
+            "letter": "A",
+            "isCorrect": false,
+            "reason": "内外各含一个三角形 $C_3$，是三棱柱图而非二部图 $K_{3,3}$。"
+          },
+          {
+            "letter": "B",
+            "isCorrect": true,
+            "reason": "6-圈加 3 条对径弦，交替二染色即得完全二部图 $K_{3,3} \\cong G$。"
+          },
+          {
+            "letter": "C",
+            "isCorrect": true,
+            "reason": "标准 $3 \\times 3$ 完全二部图 $K_{3,3}$ 画法，与 $G$ 同构。"
+          },
+          {
+            "letter": "D",
+            "isCorrect": false,
+            "reason": "左右两端各含一个三角形 $C_3$，与 A 同构（三棱柱图），不与 $G$ 同构。"
+          },
+          {
+            "letter": "E",
+            "isCorrect": true,
+            "reason": "外围是 6-圈，内部三条线恰好连接三对对径顶点，与 B 同为 $K_{3,3} \\cong G$。"
+          }
+        ]
+      },
+      "videoQuery": "离散数学 图同构 K33 三棱柱 判定方法"
+    },
+    {
+      "id": "dm-ch01-big-05",
+      "courseId": "dm",
+      "chapter": "第1章 命题逻辑",
+      "knowledgePoint": "命题逻辑自然推理（归谬法/直接证法综合证明）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题一 · 命题逻辑推理证明",
+      "paperGroup": "2019 逻辑专题测验卷",
+      "paperOrder": 8,
+      "stem": "请利用命题逻辑自然推理理论证明下列推理的有效性：\n$$S \\to \\neg Q,\\quad S \\lor R,\\quad \\neg R \\leftrightarrow Q \\implies R$$",
+      "correctAnswer": "采用归谬法（引入附加前提 $\\neg R$）：由 $\\neg R$ 与 $\\neg R \\leftrightarrow Q$ 推出 $Q$；再结合 $S \\to \\neg Q$ 用拒取式推出 $\\neg S$；再结合 $S \\lor R$ 用析取三段论推出 $R$；与附加前提 $\\neg R$ 构成矛盾 $R \\land \\neg R$，故原推理有效（亦可直接利用逆否命题与假言三段论推出 $\\neg R \\to R \\iff R$）。",
+      "analysis": "高频小测验推理证明原题！前提含双条件 $\\neg R \\leftrightarrow Q$ 且结论是单个原子命题 $R$，首选**归谬法（反证法）**：把结论的否定 $\\neg R$ 当作附加前提，立刻激活双条件 $\\neg R \\leftrightarrow Q$ 推得 $Q$，一路顺藤摸瓜推出 $\\neg S$ 和 $R$，形成 $R \\land \\neg R$ 矛盾，丝滑无阻！",
+      "formulaGuide": {
+        "why": "双条件 $\\neg R \\leftrightarrow Q$ 拆出 $\\neg R \\to Q$ 后，正好被归谬附加前提 $\\neg R$ 触发，形成一条无分支的直线推导链！",
+        "formula": "$\\neg R \\xrightarrow{\\neg R \\to Q} Q \\xrightarrow{S \\to \\neg Q} \\neg S \\xrightarrow{S \\lor R} R \\implies R \\land \\neg R$（矛盾）",
+        "variables": [
+          {
+            "symbol": "附加前提",
+            "value": "$\\neg R$",
+            "source": "derived",
+            "meaning": "归谬法假设待证结论 $R$ 的否定成立"
+          },
+          {
+            "symbol": "双条件拆解",
+            "value": "$(\\neg R \\leftrightarrow Q) \\iff (\\neg R \\to Q) \\land (Q \\to \\neg R)$",
+            "source": "derived",
+            "meaning": "用化简律提取所需方向的蕴含式 $\\neg R \\to Q$"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（引入归谬附加前提并拆解双条件）：\n(1) $\\neg R$　（P，附加前提/结论的否定）\n(2) $\\neg R \\leftrightarrow Q$　（P，前提）\n(3) $(\\neg R \\to Q) \\land (Q \\to \\neg R)$　（T，(2)，双条件等值式）\n(4) $\\neg R \\to Q$　（T，(3)，化简律 I）",
+        "步骤 2（推出 $Q$ 与 $\\neg S$）：\n(5) $Q$　（T，(1)(4)，假言推理 MP）\n(6) $S \\to \\neg Q$　（P，前提）\n(7) $\\neg S$　（T，(5)(6)，拒取式 MT，结合 $Q \\iff \\neg\\neg Q$）",
+        "步骤 3（推出 $R$ 并导出矛盾）：\n(8) $S \\lor R$　（P，前提）\n(9) $R$　（T，(7)(8)，析取三段论 DS）\n(10) $R \\land \\neg R$　（T，(1)(9)，合取引入，导出矛盾！）",
+        "步骤 4（归谬结论与直接证法对照）：由前提集与 $\\neg R$ 推出了矛盾式 $R \\land \\neg R$，故按归谬法原推理有效！（附直接证法思路：由 $\\neg R \\to Q$ 与 $Q \\to \\neg S$ 得 $\\neg R \\to \\neg S$，等价于 $S \\to R$；又前提 $S \\lor R \\iff \\neg R \\to S$，两式假言三段论得 $\\neg R \\to R \\iff R \\lor R \\iff R$。）"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "归谬法引入 $\\neg R$：$\\neg R \\Rightarrow Q \\Rightarrow \\neg S \\Rightarrow R$，得矛盾 $R \\land \\neg R$，证毕。",
+        "oneLineReason": "归谬法引入 $\\neg R$ 直接触发 $\\neg R \\leftrightarrow Q$，沿 $Q \\to \\neg S \\to R$ 三步撞出矛盾 $R \\land \\neg R$！",
+        "triggers": [
+          "前提含双条件且结论为单个变元",
+          "命题逻辑自然推理有效性证明"
+        ],
+        "template": "见结论为单命题 $R$ 且前提含 $\\neg R \\leftrightarrow Q$ → 果断归谬加 $\\neg R$ → 拆双条件 → MP/MT/DS 三连击出 $R \\land \\neg R$！",
+        "steps": [
+          "引入归谬附加前提 $\\neg R$，将 $\\neg R \\leftrightarrow Q$ 拆解并化简出 $\\neg R \\to Q$",
+          "由 $\\neg R$ 与 $\\neg R \\to Q$ 得 $Q$，再结合 $S \\to \\neg Q$ 由拒取式得 $\\neg S$",
+          "结合 $S \\lor R$ 由析取三段论得 $R$，与 $\\neg R$ 合取得矛盾 $R \\land \\neg R$，证毕"
+        ],
+        "watchout": "书面上使用双条件前提 $\\neg R \\leftrightarrow Q$ 时，别直接跳步写“由 $\\neg R$ 得 $Q$”，应规范写出等价展开 $(\\neg R \\to Q) \\land (Q \\to \\neg R)$ 与化简律步骤，防止扣步骤分！"
+      },
+      "videoQuery": "离散数学 命题逻辑 归谬法 双条件 推理证明"
+    },
+    {
+      "id": "dm-ch03-big-07",
+      "courseId": "dm",
+      "chapter": "第3章 集合与二元关系",
+      "knowledgePoint": "等价关系判定证明（对称+传递+全域性推自反性）",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题三 · 等价关系经典证明",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 9,
+      "stem": "设 $R$ 是集合 $A$ 上具有**对称性**和**传递性**的二元关系。请证明：如果对于 $A$ 中每个元素 $a$，在 $A$ 中都必定存在一个元素 $b$，使得 $\\langle a, b\\rangle \\in R$，则 $R$ 是 $A$ 上的等价关系。",
+      "correctAnswer": "已知 $R$ 已满足对称性和传递性，只需证自反性：任取 $a \\in A$，由题设存在 $b \\in A$ 使 $\\langle a, b\\rangle \\in R$；由对称性得 $\\langle b, a\\rangle \\in R$；再由传递性，从 $\\langle a, b\\rangle \\in R$ 且 $\\langle b, a\\rangle \\in R$ 推出 $\\langle a, a\\rangle \\in R$。故 $R$ 自反，从而 $R$ 是 $A$ 上的等价关系。",
+      "analysis": "离散数学最经典的“堵漏洞”证明题！教科书上著名的伪证“对称 + 传递 $\\Rightarrow$ 自反”之所以错误，就是因为没有保证每个 $a \\in A$ 都有搭档 $b$ 使 $\\langle a, b\\rangle \\in R$。本题补上了这一关键条件（即关系 $R$ 的定义域 $\\operatorname{dom}(R) = A$，无孤立点），于是“对称翻回 + 传递首尾相接”就完全严密成立！",
+      "formulaGuide": {
+        "why": "等价关系 = 自反 + 对称 + 传递；对称与传递已给，唯一目标是用给定存在条件证出 $\\forall a \\in A,\\ \\langle a, a\\rangle \\in R$。",
+        "formula": "$\\forall a\\in A,\\ \\exists b\\in A:\\ \\langle a,b\\rangle\\in R \\xrightarrow{\\text{对称}} \\langle b,a\\rangle\\in R \\xrightarrow{\\text{传递}} \\langle a,a\\rangle\\in R$",
+        "variables": [
+          {
+            "symbol": "全域性条件",
+            "value": "$\\forall a \\in A,\\ \\exists b \\in A,\\ \\langle a, b\\rangle \\in R$",
+            "source": "given",
+            "meaning": "确保每个元素 $a$ 至少发出一条关系边，杜绝孤立元"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（明确待证目标）：要证明 $R$ 是 $A$ 上的等价关系，需证 $R$ 同时满足自反性、对称性和传递性。由已知条件，$R$ 已经满足对称性和传递性，因此只需证明 $R$ 满足**自反性**，即 $\\forall a \\in A,\\ \\langle a, a\\rangle \\in R$。",
+        "步骤 2（引入存在元素 $b$）：任取 $a \\in A$。根据题目给定条件，在 $A$ 中必定存在某个元素 $b \\in A$，使得 $\\langle a, b\\rangle \\in R$。",
+        "步骤 3（先用对称性，再用传递性）：\n• 因为 $R$ 具有对称性，由 $\\langle a, b\\rangle \\in R$ 必得 $\\langle b, a\\rangle \\in R$；\n• 因为 $R$ 具有传递性，由 $\\langle a, b\\rangle \\in R$ 且 $\\langle b, a\\rangle \\in R$，必得 $\\langle a, a\\rangle \\in R$。",
+        "步骤 4（归纳得证）：由于 $a \\in A$ 具有任意性，故 $\\forall a \\in A,\\ \\langle a, a\\rangle \\in R$，即 $R$ 在 $A$ 上满足自反性。结合已知的对称性与传递性，$R$ 是集合 $A$ 上的等价关系。证毕！"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "已知对称与传递，只需证自反：任取 $a\\in A$，存在 $b$ 使 $\\langle a,b\\rangle\\in R \\xrightarrow{\\text{对称}} \\langle b,a\\rangle\\in R \\xrightarrow{\\text{传递}} \\langle a,a\\rangle\\in R$。",
+        "oneLineReason": "先用题设找搭档 $b$（$\\langle a,b\\rangle\\in R$），对称翻成 $\\langle b,a\\rangle\\in R$，传递拼回 $\\langle a,a\\rangle\\in R$ 即证自反！",
+        "triggers": [
+          "已知对称和传递，每个元素都有关系",
+          "证明关系是等价关系"
+        ],
+        "template": "先声明已有性质（对称、传递）→ 任取 $a\\in A$ → 援引题设取 $b$ → 对称得 $\\langle b,a\\rangle\\in R$ → 传递得 $\\langle a,a\\rangle\\in R$ → 总结三性齐备！",
+        "steps": [
+          "指出只需补证自反性 $\\forall a \\in A,\\ \\langle a,a\\rangle \\in R$",
+          "任取 $a \\in A$，由题设取存在元素 $b \\in A$ 满足 $\\langle a,b\\rangle \\in R$",
+          "依次运用对称性得 $\\langle b,a\\rangle \\in R$ 与传递性得 $\\langle a,a\\rangle \\in R$，证毕"
+        ],
+        "watchout": "务必记住反例对比：若删去“每个 $a$ 都存在 $b$ 使 $\\langle a,b\\rangle\\in R$”这一条件，命题立刻为假（如 $A=\\{1,2\\}, R=\\{\\langle 1,1\\rangle\\}$ 对称且传递，但 $\\langle 2,2\\rangle \\notin R$ 不自反）！"
+      },
+      "videoQuery": "离散数学 对称 传递 等价关系 自反性 证明"
+    },
+    {
+      "id": "dm-ch03-big-08",
+      "courseId": "dm",
+      "chapter": "第3章 集合与二元关系",
+      "knowledgePoint": "EKG 序列构造、整除偏序集哈斯图与子集八大特殊元素",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "专题三 · EKG序列与哈斯图综合题",
+      "paperGroup": "2019 集合关系专题测验卷",
+      "paperOrder": 10,
+      "stem": "EKG 序列是一个由正整数构成的序列，前两个数为 $x_1 = 1,\\ x_2 = 2$；此后每一个数都选自“与前一个数有大于 $1$ 的公因子、且尚未在序列中出现过的正整数”中的最小数（该序列具有两项有趣特性：① 所有正整数都会出现在序列中；② 所有素数按升序排列）。\n(1) 请按照 EKG 序列的构造方式，依次写出 $x_3 \\sim x_7$ 的正整数值；\n(2) 在集合 $A = \\{x_1, x_2, \\dots, x_7\\}$ 上定义整除关系 $R$（即 $\\langle u, v\\rangle \\in R \\iff u \\mid v$），试画出偏序集 $\\langle A, R\\rangle$ 的哈斯图；\n(3) 指出子集 $B = \\{x_3, x_4, x_6, x_7\\}$ 的极大元、极小元、最大元、最小元、上界、下界、上确界、下确界（不存在则写“无”）。",
+      "answerImages": [
+        {
+          "src": "/images/dm/dm-2019set-q10-hasse.png",
+          "caption": "偏序集 <A, |>（A={1, 2, 3, 4, 6, 9, 12}）哈斯图及子集 B={4, 6, 9, 12} 特殊元素标注"
+        }
+      ],
+      "correctAnswer": "(1) $x_3 = 4,\\ x_4 = 6,\\ x_5 = 3,\\ x_6 = 9,\\ x_7 = 12$，故 $A = \\{1, 2, 3, 4, 6, 9, 12\\}$。\n(2) 哈斯图盖住边共 8 条：$\\langle 1,2\\rangle, \\langle 1,3\\rangle, \\langle 2,4\\rangle, \\langle 2,6\\rangle, \\langle 3,6\\rangle, \\langle 3,9\\rangle, \\langle 4,12\\rangle, \\langle 6,12\\rangle$（详见配图）。\n(3) 子集 $B = \\{x_3, x_4, x_6, x_7\\} = \\{4, 6, 9, 12\\}$ 的八大特殊元素：\n• 极大元：$9, 12$；极小元：$4, 6, 9$；\n• 最大元：无；最小元：无；\n• 上界：无；下界：$1$；\n• 上确界：无；下确界：$1$。",
+      "analysis": "设计非常巧妙的一道综合压轴题！将数论中的 EKG（心电图）序列与偏序集哈斯图结合：第 (1) 步最容易在 $x_5$ 处手快写成 $8$，却漏掉了还没出现过且与 $x_4=6$ 共享公因子 $3$ 的更小数 $3$！一旦 $x_3 \\sim x_7$ 算准，后两问立刻转化为标准的整除哈斯图与八大元素读取题，尤其注意 $9$ 在子集 $B=\\{4,6,9,12\\}$ 中与其余三数互不整除（既是极小元又是极大元）！",
+      "formulaGuide": {
+        "why": "EKG 递推式为 $x_n = \\min\\{k \\in \\mathbb{Z}^+ \\setminus \\{x_1,\\dots,x_{n-1}\\} \\mid \\gcd(x_{n-1}, k) > 1\\}$；求完集合 $A$ 后，用质因数分解个数分层画哈斯图，绝不漏边也绝不多画跨层边。",
+        "formula": "$x_1..x_7 = (1, 2, 4, 6, 3, 9, 12),\\quad B = \\{4, 6, 9, 12\\},\\quad \\operatorname{lcm}(B)=36 \\notin A,\\quad \\gcd(B)=1 \\in A$",
+        "variables": [
+          {
+            "symbol": "集合 $A$",
+            "value": "$\\{1, 2, 3, 4, 6, 9, 12\\}$",
+            "source": "derived",
+            "meaning": "由 EKG 前 7 项构成，按质因子重数分 4 层：$\\{1\\}, \\{2,3\\}, \\{4,6,9\\}, \\{12\\}$"
+          },
+          {
+            "symbol": "子集 $B$",
+            "value": "$\\{x_3, x_4, x_6, x_7\\} = \\{4, 6, 9, 12\\}$",
+            "source": "derived",
+            "meaning": "注意下标不含 $x_5=3$，且 $9$ 与 $4,6,12$ 均不可比"
+          }
+        ]
+      },
+      "stepByStep": [
+        "步骤 1（逐步构造 EKG 序列 $x_3 \\sim x_7$）：已知 $x_1 = 1,\\ x_2 = 2$：\n• $x_3$：与 $2$ 有公因子 $>1$ 且未出现的最小正整数为 $4$（$2$ 已用，$3$ 与 $2$ 互素）；\n• $x_4$：与 $4$ 有公因子 $>1$ 且未出现的最小正整数为 $6$（$2,4$ 已用，$3,5$ 与 $4$ 互素）；\n• $x_5$：与 $6$ 有公因子 $>1$ 且未出现的最小正整数为 $3$（$\\gcd(6,3)=3>1$ 且 $3$ 尚未出现！）；\n• $x_6$：与 $3$ 有公因子 $>1$ 且未出现的最小正整数为 $9$（$3,6$ 已用）；\n• $x_7$：与 $9$ 有公因子 $>1$ 且未出现的最小正整数为 $12$（$3,6,9$ 已用，$\\gcd(9,12)=3>1$）。\n故 $x_3=4, x_4=6, x_5=3, x_6=9, x_7=12$，$A = \\{1, 2, 3, 4, 6, 9, 12\\}$。",
+        "步骤 2（按质因子重数分层画哈斯图）：\n• 第 0 层（0 个质因子）：$1$；\n• 第 1 层（1 个质因子）：$2, 3$，连边 $\\langle 1,2\\rangle, \\langle 1,3\\rangle$；\n• 第 2 层（2 个质因子）：$4=2^2, 6=2\\cdot 3, 9=3^2$，连边 $\\langle 2,4\\rangle, \\langle 2,6\\rangle, \\langle 3,6\\rangle, \\langle 3,9\\rangle$；\n• 第 3 层（3 个质因子）：$12=2^2\\cdot 3$，连边 $\\langle 4,12\\rangle, \\langle 6,12\\rangle$（注意 $9 \\nmid 12$，不连 $\\langle 9,12\\rangle$！）。共 8 条盖住边。",
+        "步骤 3（读取子集 $B = \\{4, 6, 9, 12\\}$ 的内四元：极大/极小/最大/最小）：在 $B$ 内部，仅存在严格整除关系 $4 \\mid 12$ 和 $6 \\mid 12$，而 $9$ 与 $4, 6, 12$ 均不可比：\n• 极大元（$B$ 中头顶无 $B$ 元素）：$9, 12$；因极大元不唯一，故**最大元：无**；\n• 极小元（$B$ 中脚下无 $B$ 元素）：$4, 6, 9$；因极小元不唯一，故**最小元：无**。",
+        "步骤 4（读取子集 $B$ 在 $A$ 中的外四元：上/下界与上/下确界）：\n• 上界：须在 $A$ 中找能同时被 $4, 6, 9, 12$ 整除的数，即 $\\operatorname{lcm}(4, 6, 9, 12) = 36$ 的倍数；但 $A$ 中最大数仅 $12 < 36$，故**上界：无**，从而**上确界：无**；\n• 下界：须在 $A$ 中找能同时整除 $4, 6, 9, 12$ 的数，即 $\\gcd(4, 6, 9, 12) = 1$ 的正约数，仅有 $1 \\in A$，故**下界：$1$**，**下确界：$1$**。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$x_3..x_7 = 4,6,3,9,12$；$B=\\{4,6,9,12\\}$：极大元 $9,12$，极小元 $4,6,9$，最大/最小/上界/上确界均无，下界与下确界均为 $1$。",
+        "oneLineReason": "算准 $x_5=3$ 得 $A=\\{1,2,3,4,6,9,12\\}$；在 $B=\\{4,6,9,12\\}$ 中 $9$ 是孤立极元，且 $\\operatorname{lcm}(B)=36\\notin A,\\ \\gcd(B)=1$。",
+        "triggers": [
+          "EKG 序列构造前若干项",
+          "画整除关系哈斯图并求子集八大特殊元素"
+        ],
+        "template": "先逐项核验 $\\gcd > 1$ 且未出现 → 按质因子个数分层画哈斯图 → 内四元只看 $B$ 内部，外四元借助 $\\operatorname{lcm}(B)$ 与 $\\gcd(B)$ 秒算！",
+        "steps": [
+          "逐项求出 $x_3=4, x_4=6, x_5=3, x_6=9, x_7=12$（切勿漏掉 $x_5=3$）",
+          "按质因子重数分 4 层画出 8 条盖住边的哈斯图",
+          "识别 $B=\\{4,6,9,12\\}$ 中 $9$ 与其余元不可比，写出八大特殊元素并用 $\\operatorname{lcm}=36,\\gcd=1$ 验算"
+        ],
+        "watchout": "两大连环陷阱：① 求 $x_5$ 时容易忘了 $3$ 还没用过而错写成 $8$，导致后面全盘皆错；② 写 $B=\\{4,6,9,12\\}$ 的极大元与极小元时，极易漏掉孤立的 $9$（$9$ 既没有比它大的 $B$ 元素，也没有比它小的 $B$ 元素，故**同时**是极大元和极小元）！"
+      },
+      "videoQuery": "离散数学 哈斯图 整除关系 极大元 极小元 上确界 下确界"
     }
   ]
 }

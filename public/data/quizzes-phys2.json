@@ -1,6 +1,6 @@
 {
   "courseId": "phys2",
-  "questionCount": 126,
+  "questionCount": 127,
   "questions": [
     {
       "id": "phys2-ch01-mcq-01",
@@ -2924,7 +2924,9 @@
         "shortAnswer": "B",
         "oneLineReason": "精准卡死两个关键词：「一切**惯性系**」+「**真空中**」光速恒为 $c$！"
       },
-      "videoQuery": "大学物理 狭义相对论 洛伦兹变换 长度收缩 时间延缓 质能关系"
+      "videoQuery": "大学物理 狭义相对论 洛伦兹变换 长度收缩 时间延缓 质能关系",
+      "paperGroup": "2022-2023 真题",
+      "paperOrder": 28
     },
     {
       "id": "phys2-ch08-mcq-02",
@@ -2948,7 +2950,9 @@
         "shortAnswer": "A",
         "oneLineReason": "划痕相对列车静止 $\\Rightarrow$ $l'$ 是本征长度（最长），站台测得收缩后长度 $l = 1\\ \\mathrm{m} < l'$！",
         "quickTrick": "相对论铁律：「静止系测得的是原长，且原长永远最大」；谁跟物体一起静止，谁测的长度就最大！"
-      }
+      },
+      "paperGroup": "2022-2023 真题",
+      "paperOrder": 29
     },
     {
       "id": "phys2-ch08-mcq-03",
@@ -2971,7 +2975,9 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "洛伦兹速度合成：$u = \\frac{0.5c + 0.5c}{1 + 0.5\\times 0.5} = 0.8c$。"
-      }
+      },
+      "paperGroup": "2022-2023 真题",
+      "paperOrder": 30
     },
     {
       "id": "phys2-ch08-mcq-04",
@@ -3058,7 +3064,9 @@
         "kind": "objective",
         "shortAnswer": "静能（静止能量）",
         "oneLineReason": "$m_0 c^2$ 为粒子的静能（静止能量）。"
-      }
+      },
+      "paperGroup": "2022-2023 真题",
+      "paperOrder": 38
     },
     {
       "id": "phys2-ch08-fill-02",
@@ -3243,7 +3251,9 @@
         "kind": "objective",
         "shortAnswer": "D",
         "oneLineReason": "联立 $E_k = h\\nu - A$ 与 $E_k' = 2h\\nu - A$，两式相减直接得 $E_k' = h\\nu + E_k$！"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 19
     },
     {
       "id": "phys2-ch09-mcq-02",
@@ -3266,7 +3276,9 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "波函数是复数，概率密度必取模的平方 $|\\psi(\\mathbf{r}, t)|^2 = \\psi^*\\psi$，切勿选 $\\psi^2$！"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 20
     },
     {
       "id": "phys2-ch09-mcq-03",
@@ -3290,7 +3302,9 @@
         "shortAnswer": "B",
         "oneLineReason": "基态到 $n=3$ 需 $12.09\\ \\mathrm{eV}$，到 $n=4$ 需 $12.75\\ \\mathrm{eV}$；电子碰撞可传部分能量，故 $12.7\\ \\mathrm{eV}$ 最高激至 $n=3$！",
         "quickTrick": "秒背氢原子跃迁门槛：$1\\to 2$ 需 $10.2\\ \\mathrm{eV}$，$1\\to 3$ 需 $12.09\\ \\mathrm{eV}$，$1\\to 4$ 需 $12.75\\ \\mathrm{eV}$；注意「电子碰撞可部分吸收，光子吸收必须精确等于能级差（或大于电离能 $13.6\\ \\mathrm{eV}$）」！"
-      }
+      },
+      "paperGroup": "2021-2022 真题",
+      "paperOrder": 19
     },
     {
       "id": "phys2-ch09-mcq-04",
@@ -3313,7 +3327,9 @@
         "kind": "objective",
         "shortAnswer": "C",
         "oneLineReason": "三个角动量公式对号入座：$L=\\sqrt{l(l+1)}\\hbar$，$L_z=m_l\\hbar=\\hbar$，$S_z=m_s\\hbar$！"
-      }
+      },
+      "paperGroup": "2021-2022 真题",
+      "paperOrder": 20
     },
     {
       "id": "phys2-ch09-mcq-05",
@@ -3400,7 +3416,9 @@
         "kind": "objective",
         "shortAnswer": "$\\pi$（或 $180^\\circ$）",
         "oneLineReason": "$\\Delta\\lambda = \\lambda_C(1-\\cos\\varphi)$ 在 $\\varphi = \\pi$（$180^\\circ$）时取最大值 $2\\lambda_C$。"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 34
     },
     {
       "id": "phys2-ch09-fill-02",
@@ -3417,7 +3435,9 @@
         "kind": "objective",
         "shortAnswer": "6",
         "oneLineReason": "巴耳末系 2 条 $\\Rightarrow$ 最高 $n=4$ $\\Rightarrow$ 总谱线数 $C_4^2 = 6$ 条（对比：若处于 $n=5$，则巴耳末系有 3 条，总谱线有 10 条）。"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 35
     },
     {
       "id": "phys2-ch09-fill-03",
@@ -3434,7 +3454,9 @@
         "kind": "objective",
         "shortAnswer": "能量",
         "oneLineReason": "能量-时间不确定关系 $\\Delta E\\cdot\\Delta t \\ge \\frac{\\hbar}{2}$。"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 36
     },
     {
       "id": "phys2-ch09-fill-04",
@@ -3451,7 +3473,9 @@
         "kind": "objective",
         "shortAnswer": "2",
         "oneLineReason": "$|m_l| \\le l \\le n - 1 \\Rightarrow 2 \\le l \\le 2 \\Rightarrow l = 2$。"
-      }
+      },
+      "paperGroup": "2020-2021 真题",
+      "paperOrder": 37
     },
     {
       "id": "phys2-ch09-fill-05",
@@ -3468,7 +3492,9 @@
         "kind": "objective",
         "shortAnswer": "$\\frac{hc}{e\\lambda} - \\frac{h\\nu_0}{e}$",
         "oneLineReason": "$eU_a = \\frac{hc}{\\lambda} - h\\nu_0 \\Rightarrow U_a = \\frac{hc}{e\\lambda} - \\frac{h\\nu_0}{e}$。"
-      }
+      },
+      "paperGroup": "2021-2022 真题",
+      "paperOrder": 33
     },
     {
       "id": "phys2-ch09-fill-06",
@@ -3477,7 +3503,7 @@
       "knowledgePoint": "非相对论德布罗意物质波波长与电子自旋角动量",
       "type": "填空",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "2019-2020 & 2021-2022 真题合编",
+      "schoolBadge": "2019-2020 真题 · 填空 37/39",
       "stem": "（1）根据德布罗意物质波假设，对于质量为 $m$、动能为 $E_k$ 的非相对论微观粒子，其物质波波长 $\\lambda =$ ____；当电子动能 $E_k = 150\\ \\mathrm{eV}$ 时，其物质波波长约为 ____ $\\mathrm{nm}$。\n（2）电子自旋角动量的大小 $S =$ ____ $\\hbar$。",
       "correctAnswer": "$\\frac{h}{\\sqrt{2mE_k}}$；0.10；$\\frac{\\sqrt{3}}{2}$",
       "analysis": "（1）由 $p = \\sqrt{2mE_k}$ 得 $\\lambda = \\frac{h}{\\sqrt{2mE_k}}$；对电子有速算式 $\\lambda \\approx \\frac{1.225}{\\sqrt{U(\\mathrm{V})}}\\ \\mathrm{nm} = \\frac{1.225}{\\sqrt{150}}\\ \\mathrm{nm} \\approx 0.10\\ \\mathrm{nm}$。\n（2）电子自旋量子数 $s = \\frac{1}{2}$，自旋角动量**大小** $S = \\sqrt{s(s+1)}\\hbar = \\sqrt{\\frac{1}{2}\\cdot\\frac{3}{2}}\\hbar = \\frac{\\sqrt{3}}{2}\\hbar$（易错：$\\pm\\frac{1}{2}\\hbar$ 是 $z$ 轴分量 $S_z$，不是大小 $S$！）。",
@@ -3486,7 +3512,9 @@
         "shortAnswer": "$\\frac{h}{\\sqrt{2mE_k}}$；0.10；$\\frac{\\sqrt{3}}{2}$",
         "oneLineReason": "$\\lambda=\\frac{h}{\\sqrt{2mE_k}}\\approx\\frac{1.225}{\\sqrt{150}}\\approx 0.10\\ \\mathrm{nm}$；自旋大小 $S=\\sqrt{s(s+1)}\\hbar=\\frac{\\sqrt{3}}{2}\\hbar$！",
         "quickTrick": "往年真题超高失分点：问「自旋角动量大小 $S$」填 $\\frac{\\sqrt{3}}{2}\\hbar$，千万别写成 $\\pm\\frac{1}{2}\\hbar$！"
-      }
+      },
+      "paperGroup": "2019-2020 真题",
+      "paperOrder": 37
     },
     {
       "id": "phys2-ch09-fill-07",
@@ -3504,6 +3532,28 @@
         "shortAnswer": "$\\frac{1}{3}$",
         "oneLineReason": "$n=3$ 有 3 个等概率全波包，区间 $[\\frac{a}{6}, \\frac{a}{2}]$ 跨 1 个完整周期宽 $\\frac{a}{3}$，概率直接为 $\\frac{1}{3}$！",
         "quickTrick": "无限深势阱算概率先看区间宽度是否正好含整数个 $\\frac{a}{2n}$ 半波包，若是则概率直接等于区间宽度占比 $\\frac{\\Delta x}{a}$！"
+      },
+      "paperGroup": "2021-2022 真题",
+      "paperOrder": 35
+    },
+    {
+      "id": "phys2-ch09-fill-08",
+      "courseId": "phys2",
+      "chapter": "第9章 量子物理基础",
+      "knowledgePoint": "氢原子能级跃迁与巴耳末系谱线条数",
+      "type": "填空",
+      "sourceTag": "往年真题专栏",
+      "schoolBadge": "2019-2020 真题 · 填空 36",
+      "paperGroup": "2019-2020 真题",
+      "paperOrder": 36,
+      "stem": "一群处于 $n = 5$ 能级的氢原子，最多能发出 ____ 条巴耳末系的谱线。",
+      "correctAnswer": "3",
+      "analysis": "巴耳末系是指氢原子从高能级跃迁回 $n = 2$ 能级时发射的可见光光谱线系。一群处于 $n = 5$ 能级的氢原子向低能级跃迁时，所有可能跃迁回 $n = 2$ 的过程为 $5 \\to 2$、$4 \\to 2$、$3 \\to 2$，因此最多能发出 $5 - 2 = 3$ 条巴耳末系谱线（易错陷阱：若问“总共能发出多少条谱线”才用组合数 $C_5^2 = 10$；若问“莱曼系”则是跃迁回 $n = 1$，为 $5 - 1 = 4$ 条）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "3",
+        "oneLineReason": "巴耳末系末态固定为 $n = 2$，高能级 $n = 5$ 跃迁到 $n = 2$ 有 $5\\to 2, 4\\to 2, 3\\to 2$ 共 $5 - 2 = 3$ 条。",
+        "quickTrick": "见到“某谱线系条数”直接用 $n_{\\max} - n_{\\text{末}}$：莱曼系减 $1$、巴耳末系减 $2$、帕邢系减 $3$！千万别误算成组合数 $C_n^2$！"
       }
     },
     {
@@ -3513,7 +3563,7 @@
       "knowledgePoint": "波函数标准条件与光电效应/康普顿效应的粒子性证据",
       "type": "简答",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "2019-2020 真题拓展 · 简答",
+      "schoolBadge": "2019-2020 真题 · 填空 35/38 拓展",
       "stem": "（1）在量子力学中，微观粒子的波函数 $\\Psi(x, t)$ 必须满足哪三个标准条件？写出一维运动波函数的归一化条件。\n（2）爱因斯坦关系式说明光具有波粒二象性，分别指出哪些实验主要体现光的波动性、哪些实验主要体现光的粒子性。",
       "correctAnswer": "（1）**波函数三标准条件**：① **单值性**（空间每一点只有一个确定的概率密度）；② **有限性**（模不能发散无穷大）；③ **连续性**（波函数及其一阶空间导数连续）。一维归一化条件为：$$\\int_{-\\infty}^{+\\infty} |\\Psi(x, t)|^2\\,\\mathrm{d}x = 1$$\n（2）**波粒二象性实验归类**：\n• 主要体现**波动性**：光的干涉（双缝、薄膜、牛顿环）、光的衍射（单缝、光栅）、光的偏振；\n• 主要体现**粒子性**：黑体辐射、光电效应、康普顿散射。",
       "analysis": "单值、有限、连续 + 归一化积分等于 1，以及波粒二象性代表实验，属于期末必考基础送分题。",
@@ -3527,7 +3577,9 @@
         ],
         "template": "(1) 标准条件：单值、有限、连续；归一化条件：$\\int_{-\\infty}^{+\\infty}|\\Psi(x,t)|^2\\mathrm{d}x=1$。\n(2) 波动性：干涉、衍射、偏振；粒子性：黑体辐射、光电效应、康普顿散射。",
         "watchout": "写归一化条件时别漏掉模的平方符号 $|\\cdot|^2$（只写 $\\Psi^2$ 会扣分）！"
-      }
+      },
+      "paperGroup": "2019-2020 真题",
+      "paperOrder": 38
     },
     {
       "id": "phys2-ch09-big-01",

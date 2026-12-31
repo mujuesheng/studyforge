@@ -471,13 +471,16 @@ function getDefaultAllGroupMode(courseId: string): AllGroupMode {
 }
 
 function extractPaperGroup(q: ExamQuestion): string | null {
+  if (q.paperGroup && q.paperGroup.trim()) {
+    return q.paperGroup.trim();
+  }
   const fields = [q.schoolBadge || '', q.chapter || '', q.knowledgePoint || ''];
   for (const raw of fields) {
     const s = raw.trim();
     if (!s) continue;
-    // Match patterns like "2023级真题", "2019-2020真题", "2022-2023 A卷", "2019 期末真题", "2023-2024 模拟卷"
+    // Match explicit year-based exam papers & named mock/past paper sets
     const m = s.match(
-      /(20\d{2}\s*[-–]\s*20\d{2}\s*(?:[ABab]\s*卷|模拟卷|样卷|真题|卷)?|20\d{2}\s*(?:级真题|期末真题|年真题|模拟卷))/
+      /(20\d{2}\s*[-–]\s*20\d{2}\s*(?:第[12一二]学期\s*)?(?:期末|期中|半期)?\s*(?:[ABab]\s*卷|检测\s*[ABab]|模拟卷|样卷|真题|考题|卷)?|20\d{2}\s*(?:级真题|期末真题|年真题|年?[春秋冬]\s*[ABab]\s*卷|年?期末|年?期中|年?回忆版|冬季押题|官方样例|模拟卷|卷)|往年期末真题\s*·\s*卷[一二三四\d]+|(?:期末)?模拟试题\s*[ABab]|复习题试题\s*\d+|毛概真题\s*\d+)/
     );
     if (m) {
       return m[1].replace(/\s+/g, ' ').replace(/\s*[-–]\s*/g, '-').trim();
@@ -488,15 +491,28 @@ function extractPaperGroup(q: ExamQuestion): string | null {
 
 function getPaperSortKey(label: string): number {
   const m = label.match(/(20\d{2})/);
-  if (!m) return -1;
-  const yr = parseInt(m[1], 10) * 10;
-  if (/[Bb]\s*卷/.test(label)) return yr + 1;
-  if (/[Aa]\s*卷/.test(label)) return yr + 2;
-  if (/模拟/.test(label)) return yr + 3;
-  return yr + 5;
+  if (!m) {
+    // Non-dated sets (e.g. 模拟试题A, 卷一, 复习题试题1) sorted below dated sets in ascending natural order
+    const numMap: Record<string, number> = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, A: 1, B: 2, C: 3, D: 4 };
+    const sub = label.match(/([一二三四五ABCD\d]+)\s*$/i);
+    const idx = sub ? (numMap[sub[1].toUpperCase()] ?? parseInt(sub[1], 10) ?? 99) : 99;
+    return -1000 - idx;
+  }
+  const yr = parseInt(m[1], 10) * 100;
+  let bonus = 50;
+  if (/第[2二]学期|春/.test(label)) bonus += 20;
+  else if (/第[1一]学期|秋/.test(label)) bonus += 10;
+  if (/期中|半期/.test(label)) bonus -= 15;
+  if (/[Bb]\s*卷|检测\s*[Bb]/.test(label)) bonus -= 2;
+  else if (/[Aa]\s*卷|检测\s*[Aa]/.test(label)) bonus += 2;
+  if (/模拟|押题|样例/.test(label)) bonus -= 5;
+  return yr + bonus;
 }
 
 function getPaperQuestionOrder(q: ExamQuestion): number {
+  if (typeof q.paperOrder === 'number' && Number.isFinite(q.paperOrder)) {
+    return q.paperOrder;
+  }
   const typeOrder: Record<QuestionType, number> = {
     判断: 1000,
     单选: 2000,
@@ -932,7 +948,7 @@ export const CleanQuizStudio: React.FC<CleanQuizStudioProps> = ({
     return (
       realPaperGroups.length >= 2 ||
       (realPaperGroups.length === 1 &&
-        (realPaperGroups[0].count >= 10 || defaultGroupMode === 'paper' || Boolean(isLocalCourse)))
+        (realPaperGroups[0].count >= 6 || defaultGroupMode === 'paper' || Boolean(isLocalCourse)))
     );
   }, [paperAllTree, defaultGroupMode, isLocalCourse]);
 

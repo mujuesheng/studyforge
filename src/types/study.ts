@@ -55,6 +55,10 @@ export interface ExamQuestion {
   type: QuestionType;
   sourceTag: '往年真题专栏' | '考点模拟练习' | '老师作业原题' | '官方考纲母题' | 'AI同源变式题' | '经典教材母题' | '智慧树习题';
   schoolBadge: string;
+  /** Explicit exam paper / set label for "按套卷" grouping (e.g. "2023-2024 第1学期 A卷") */
+  paperGroup?: string;
+  /** Original question sequence number within the exam paper */
+  paperOrder?: number;
   stem: string;
   stemImages?: QuizImageItem[];
   options?: string[];

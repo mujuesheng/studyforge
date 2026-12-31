@@ -1,6 +1,6 @@
 {
   "courseId": "arch",
-  "questionCount": 128,
+  "questionCount": 157,
   "questions": [
     {
       "id": "arch-ch01-mcq-01",
@@ -345,7 +345,7 @@
       "knowledgePoint": "性能铁三角 / CPU 执行时间",
       "type": "判断",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 铁三角",
+      "schoolBadge": "2020 期中真题卷 · 判断 #2",
       "stem": "（期中真题判断）一个程序的 CPU 执行时间公式可以写为：$\\text{CPU Time} = \\text{Instruction Count} \\times \\text{Clock Cycle Time}$。",
       "options": [
         "对",
@@ -372,7 +372,9 @@
         ]
       },
       "videoQuery": "计算机系统结构 CPU执行时间 铁三角",
-      "douyinQuery": "体系结构 CPU时间公式"
+      "douyinQuery": "体系结构 CPU时间公式",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 2
     },
     {
       "id": "arch-ch01-tf-02",
@@ -585,7 +587,7 @@
       "knowledgePoint": "加权CPI与CPU执行时间综合计算",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 加权CPI",
+      "schoolBadge": "2013 期中真题卷 · 综合 #1",
       "stem": "（期中真题）假设某典型程序的指令组成及在当前代处理器上的执行周期延迟如下：\n- Load 指令：占 $30\\%$，延迟 $2$ 周期；\n- Store 指令：占 $15\\%$，延迟 $6$ 周期；\n- Add 指令：占 $50\\%$，延迟 $1$ 周期；\n- Multiply 指令：占 $4\\%$，延迟 $14$ 周期；\n- Divide 指令：占 $1\\%$，延迟 $50$ 周期。\n\n求：\n（1）该程序在当前处理器上的平均 $\\text{CPI}$；\n（2）若处理器主频为 $2.5\\,\\text{GHz}$，程序总指令数 $\\text{IC} = 5\\times 10^8$ 条，求 CPU 执行时间（单位：$\\text{ms}$）；\n（3）若通过新硬件将 Divide 延迟从 $50$ 周期降至 $10$ 周期，求优化后的平均 $\\text{CPI}$ 与整体加速比。",
       "correctAnswer": "（1）$\\text{CPI} = 3.06$；（2）$T_{\\text{CPU}} = 612\\,\\text{ms}$；（3）$\\text{CPI}_{\\text{new}} = 2.66$，加速比 $S \\approx 1.15$。",
       "analysis": "（1）加权平均 $\\text{CPI} = 0.30\\times 2 + 0.15\\times 6 + 0.50\\times 1 + 0.04\\times 14 + 0.01\\times 50 = 0.60 + 0.90 + 0.50 + 0.56 + 0.50 = 3.06$。\n（2）$T_{\\text{CPU}} = \\dfrac{\\text{IC} \\times \\text{CPI}}{f} = \\dfrac{5\\times 10^8 \\times 3.06}{2.5\\times 10^9} = 0.612\\,\\text{s} = 612\\,\\text{ms}$。\n（3）Divide 从 $50$ 降至 $10$ 周期，每条指令平均减少 $0.01 \\times (50 - 10) = 0.40$ 周期，故 $\\text{CPI}_{\\text{new}} = 3.06 - 0.40 = 2.66$，整体加速比 $S = \\dfrac{\\text{CPI}_{\\text{old}}}{\\text{CPI}_{\\text{new}}} = \\dfrac{3.06}{2.66} \\approx 1.1504$。",
@@ -610,7 +612,9 @@
         "watchout": "注意第（3）问中 Divide 指令占比虽仅 $1\\%$，但其**执行时间占比**高达 $0.50 / 3.06 = 16.34\\%$，切勿把指令占比 $1\\%$ 直接当 $F_e$ 代入 Amdahl！"
       },
       "videoQuery": "计算机系统结构 加权CPI 执行时间 加速比",
-      "douyinQuery": "体系结构 加权CPI 计算"
+      "douyinQuery": "体系结构 加权CPI 计算",
+      "paperGroup": "2013 期中真题卷",
+      "paperOrder": 1
     },
     {
       "id": "arch-ch01-big-02",
@@ -619,7 +623,7 @@
       "knowledgePoint": "双部件Amdahl定律与优化目标可行性分析",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 双部件Amdahl",
+      "schoolBadge": "2013 期中真题卷 · 综合 #2",
       "stem": "（期中真题）某计算机执行一个科学计算程序，其中浮点乘法占总执行时间的 $50\\%$，浮点除法占总执行时间的 $20\\%$，其余 $30\\%$ 为其他指令。\n（1）管理层希望将整机性能提升至原来的 $4$ 倍。假设通过硬件升级，浮点除法最多可提速至原来的 $3$ 倍，浮点乘法最多可提速至原来的 $8$ 倍。仅实施其中**一项**改进能否达成管理层的 $4$ 倍目标？分别给出加速比；\n（2）若**同时实施**浮点乘法（$8\\times$）与浮点除法（$3\\times$）两项改进，整机加速比是多少？能否满足 $4$ 倍目标？并给出该机无论如何优化乘除法都无法突破的理论加速比上限。",
       "correctAnswer": "（1）单改除法 $S_{\\text{div}} = 15/13 \\approx 1.15$，单改乘法 $S_{\\text{mul}} = 16/9 \\approx 1.78$，均无法达标；（2）双改 $S_{\\text{both}} = 240/103 \\approx 2.33 < 4$，仍无法达标；理论极限 $1/0.30 \\approx 3.33 < 4$。",
       "analysis": "（1）由 Amdahl 定律：\n- 仅改除法（$F=20\\%, S=3$）：$S_{\\text{div}} = \\dfrac{1}{(1-0.20) + 0.20/3} = \\dfrac{1}{13/15} = \\dfrac{15}{13} \\approx 1.1538 < 4$；\n- 仅改乘法（$F=50\\%, S=8$）：$S_{\\text{mul}} = \\dfrac{1}{(1-0.50) + 0.50/8} = \\dfrac{1}{9/16} = \\dfrac{16}{9} \\approx 1.7778 < 4$。\n因此单改任意一项均无法达成目标。\n（2）同时改进两项（其余 $30\\%$ 不变）：\n$$S_{\\text{both}} = \\dfrac{1}{0.30 + 0.20/3 + 0.50/8} = \\dfrac{1}{30/100 + 20/300 + 50/800} = \\dfrac{240}{103} \\approx 2.3301 < 4$$\n即使将乘除法速度提升至无穷大，总加速比上限也仅为 $S_{\\max} = \\dfrac{1}{0.30} \\approx 3.3333 < 4$，故只优化乘除法绝对不可能实现 $4$ 倍提速！",
@@ -646,7 +650,9 @@
         "watchout": "绝对禁止把两项单独加速比相乘（$1.15\\times 1.78 = 2.05 \\ne 2.33$），两项改进共用同一总时间基准！"
       },
       "videoQuery": "计算机系统结构 广义Amdahl定律 双部件加速",
-      "douyinQuery": "体系结构 双部件 Amdahl"
+      "douyinQuery": "体系结构 双部件 Amdahl",
+      "paperGroup": "2013 期中真题卷",
+      "paperOrder": 2
     },
     {
       "id": "arch-ch01-big-03",
@@ -1059,7 +1065,7 @@
       "knowledgePoint": "Load-Store 架构 / 核心铁律",
       "type": "判断",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · Load-Store",
+      "schoolBadge": "2020 期中真题卷 · 判断 #1",
       "stem": "（期中真题判断）Load-Store 体系结构是指算术逻辑（ALU）指令可以直接从主存中加载数据运算并将结果直接写回主存。",
       "options": [
         "对",
@@ -1086,7 +1092,9 @@
         ]
       },
       "videoQuery": "计算机系统结构 Load-Store 架构 定义",
-      "douyinQuery": "体系结构 Load-Store 判断"
+      "douyinQuery": "体系结构 Load-Store 判断",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 1
     },
     {
       "id": "arch-ch02-tf-02",
@@ -1131,7 +1139,7 @@
       "knowledgePoint": "程序计数器 PC / 待取指指令地址",
       "type": "判断",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · PC作用",
+      "schoolBadge": "2020 期中真题卷 · 判断 #3",
       "stem": "（期中真题判断）程序计数器（PC）用于指向下一条待取指执行的指令在存储器中的地址。",
       "options": [
         "对",
@@ -1158,7 +1166,9 @@
         ]
       },
       "videoQuery": "计算机系统结构 程序计数器 PC 指令流",
-      "douyinQuery": "体系结构 PC作用"
+      "douyinQuery": "体系结构 PC作用",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 3
     },
     {
       "id": "arch-ch02-fb-01",
@@ -1671,7 +1681,7 @@
       "knowledgePoint": "数据相关识别 / WAW 与 WAR 辨析",
       "type": "判断",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 依赖识别",
+      "schoolBadge": "2020 期中真题卷 · 判断 #4",
       "stem": "（期中真题判断）在如下两条连续指令中：`LW R1, 0(R2)` 后紧跟 `ADD R1, R2, R3`，这两条指令之间存在 WAR（反相关）依赖。",
       "options": [
         "对",
@@ -1698,7 +1708,9 @@
         ]
       },
       "videoQuery": "计算机系统结构 RAW WAR WAW 识别 例题",
-      "douyinQuery": "体系结构 WAW WAR 判断"
+      "douyinQuery": "体系结构 WAW WAR 判断",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 4
     },
     {
       "id": "arch-ch03-tf-02",
@@ -1707,7 +1719,7 @@
       "knowledgePoint": "名相关 / 寄存器重命名消除",
       "type": "判断",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 名相关消除",
+      "schoolBadge": "2020 期中真题卷 · 判断 #5",
       "stem": "（期中真题判断）反相关（WAR）和输出相关（WAW）属于真数据相关，因此既无法通过编译器消除，也无法通过硬件机制消除。",
       "options": [
         "对",
@@ -1734,7 +1746,9 @@
         ]
       },
       "videoQuery": "计算机系统结构 寄存器重命名 名相关消除",
-      "douyinQuery": "体系结构 名相关 消除"
+      "douyinQuery": "体系结构 名相关 消除",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 5
     },
     {
       "id": "arch-ch03-tf-03",
@@ -1875,7 +1889,7 @@
       "knowledgePoint": "三大流水线冒险的定义与区别",
       "type": "简答",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 三大冒险",
+      "schoolBadge": "2020 期中真题卷 · 简答 #6",
       "stem": "（期中真题）简述流水线中结构冒险（Structural Hazard）、数据冒险（Data Hazard）和控制冒险（Control Hazard）三者的产生原因与核心区别，并各举一种典型硬件化解手段。",
       "correctAnswer": "1. **结构冒险**：由**硬件资源冲突**引起——两条或多条重叠执行的指令在同一时钟周期争抢同一个无法共享的功能部件（如统一存储器或非流水化乘法器）。化解手段：分离 I-Cache 与 D-Cache、增加硬件副本或将部件流水化。\n2. **数据冒险**：由**指令间数据依赖**引起——后续指令需要用到前置指令尚未写回的运算结果（RAW），或乱序下触发 WAR/WAW。化解手段：定向前递（Forwarding/Bypassing）、硬件互锁插气泡、寄存器重命名。\n3. **控制冒险**：由**改变 PC 控制流的分支/跳转指令**引起——在分支条件和目标地址尚未确定前无法知道下一条该取哪条指令。化解手段：分支判定前移至 ID 阶段、动态分支预测（2-bit/BTB）、分支延迟槽。",
       "analysis": "【得分要点】逐一精准界定「根因（资源冲突 / 数据依赖 / PC 控制流变化）」+「硬件解决机制」，层次分明即可拿满分。",
@@ -1898,7 +1912,9 @@
         "watchout": "不要把「相关（Dependence）」和「冒险（Hazard）」混为一谈，数据冒险是相关在具体流水线上的冲突表现。"
       },
       "videoQuery": "计算机系统结构 结构冒险 数据冒险 控制冒险 区别",
-      "douyinQuery": "体系结构 三大冒险 简答"
+      "douyinQuery": "体系结构 三大冒险 简答",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 6
     },
     {
       "id": "arch-ch03-sa-02",
@@ -1907,7 +1923,7 @@
       "knowledgePoint": "减少流水线深度对单指令延迟的影响",
       "type": "简答",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 流水深度与延迟",
+      "schoolBadge": "2022 期中真题卷 · 简答 #7",
       "stem": "（期中真题）当流水线深度降低（即把流水线切分成更少的流水段）时，处理**单条指令的端到端延迟（Latency）**通常会增大、减小还是保持不变？请从微体系结构角度简要说明原因。",
       "correctAnswer": "**通常会减小（缩短）**。\n原因有二：\n1. **段间锁存寄存器开销减少**：单条指令总延迟 $L = k \\times (t_{\\text{stage}} + t_{\\text{latch}})$；段数 $k$ 减少意味着经历的流水段寄存器个数 $(k-1)$ 减少，累积锁存建立/保持时间显著降低。\n2. **各段木桶不均衡损耗减轻**：切分越细，各逻辑块越难以完全等长切分，时钟周期被迫对齐最慢段而造成额外填充浪费；段数变少后各段合并更容易均衡，从而降低单条指令的总耗时（但代价是时钟周期变长、整机峰值吞吐率下降）。",
       "analysis": "【得分要点】结论明确（减小/缩短）+ 两大物理机理（锁存寄存器总开销减小 + 各段木桶不均衡浪费减少）。",
@@ -1932,7 +1948,9 @@
         "watchout": "切勿与「吞吐率」混淆！流水线变浅吞吐率变差，但单条指令从头走到尾更快了！"
       },
       "videoQuery": "计算机系统结构 流水线深度 单指令延迟 锁存开销",
-      "douyinQuery": "体系结构 流水线深度 延迟"
+      "douyinQuery": "体系结构 流水线深度 延迟",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 7
     },
     {
       "id": "arch-ch03-big-01",
@@ -1941,7 +1959,7 @@
       "knowledgePoint": "单周期改造为5段流水线的时钟与加速比计算",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 流水线改造",
+      "schoolBadge": "2022 期中真题卷 · 综合 #9",
       "stem": "（期中真题）某处理器最初采用单周期实现，时钟周期为 $7\\,\\text{ns}$。现将其改造为 5 段流水线处理器，实测各段组合逻辑延迟为：IF ($1\\,\\text{ns}$)、ID ($2\\,\\text{ns}$)、EX ($1\\,\\text{ns}$)、MEM ($3\\,\\text{ns}$)、WB ($2\\,\\text{ns}$)，每级流水段寄存器延迟均为 $0.1\\,\\text{ns}$，忽略其他开销。\n（1）求 5 段流水线机器的时钟周期；\n（2）若程序执行时平均每 $4$ 条指令发生 $1$ 次停顿（每次停顿 $1$ 个时钟周期），求新流水线机器的平均 $\\text{CPI}$；\n（3）在第（2）问假设下，求 5 段流水线机器相对于原单周期机器的整体加速比。",
       "correctAnswer": "（1）$3.1\\,\\text{ns}$；（2）$\\text{CPI} = 1.25$；（3）加速比 $S \\approx 1.81$。",
       "analysis": "（1）流水线最短时钟周期由最慢段加锁存开销决定：\n$$T_{\\text{pipe}} = \\max(1, 2, 1, 3, 2) + 0.1 = 3.1\\,\\text{ns}$$\n（2）理想流水线 $\\text{CPI}_{\\text{ideal}} = 1$，每 $4$ 条指令产生 $1$ 拍停顿，则每条指令平均停顿 $1/4 = 0.25$ 拍，故：\n$$\\text{CPI}_{\\text{pipe}} = 1 + \\frac{1}{4} = 1.25$$\n（3）原单周期机器 $\\text{CPI}_{\\text{single}} = 1$，$T_{\\text{single}} = 7\\,\\text{ns}$；相同指令数 $\\text{IC}$ 下，整体加速比为：\n$$S = \\dfrac{\\text{CPI}_{\\text{single}} \\times T_{\\text{single}}}{\\text{CPI}_{\\text{pipe}} \\times T_{\\text{pipe}}} = \\dfrac{1 \\times 7}{1.25 \\times 3.1} = \\dfrac{7}{3.875} = \\dfrac{56}{31} \\approx 1.8065$$",
@@ -1966,7 +1984,9 @@
         "watchout": "注意虽然各段之和是 $1+2+1+3+2=9\\,\\text{ns}$，但题干已明确给出原单周期时钟周期为 $7\\,\\text{ns}$（因并非所有指令串联全延迟），切勿擅自用 $9\\,\\text{ns}$ 替代 $7\\,\\text{ns}$！"
       },
       "videoQuery": "计算机系统结构 单周期 改 5段流水线 加速比",
-      "douyinQuery": "体系结构 流水线 加速比 真题"
+      "douyinQuery": "体系结构 流水线 加速比 真题",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 9
     },
     {
       "id": "arch-ch03-big-02",
@@ -1975,7 +1995,7 @@
       "knowledgePoint": "5段与12段深度流水线性能及分支惩罚对比",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 深度流水对比",
+      "schoolBadge": "2013 期中真题卷 · 综合 #3",
       "stem": "（期中真题）比较两台执行相同指令集的流水线处理器：\n- 机器 A（5 段流水线）：时钟周期 $1\\,\\text{ns}$，平均每 $7$ 条指令发生 $2$ 拍数据冒险停顿；\n- 机器 B（12 段深度流水线）：时钟周期 $0.6\\,\\text{ns}$，平均每 $9$ 条指令发生 $5$ 拍数据冒险停顿。\n此外，分支指令占总指令数的 $20\\%$，两台机器的分支误预测率均为 $5\\%$。\n（1）若**仅考虑数据冒险**，求 12 段流水线机器 B 相对于 5 段流水线机器 A 的加速比；\n（2）若机器 A 的分支误预测惩罚为 $2$ 周期、机器 B 的分支误预测惩罚为 $5$ 周期，综合考虑数据冒险与分支误预测后，分别求两台机器的实际 $\\text{CPI}$ 以及机器 B 相对机器 A 的最终加速比。",
       "correctAnswer": "（1）仅数据冒险加速比 $S_{\\text{data}} \\approx 1.38$；（2）$\\text{CPI}_A \\approx 1.31$，$\\text{CPI}_B \\approx 1.61$，综合加速比 $S_{\\text{total}} \\approx 1.36$。",
       "analysis": "（1）仅考虑数据冒险时：\n- $\\text{CPI}_{A,\\text{data}} = 1 + \\frac{2}{7} = \\frac{9}{7} \\approx 1.2857$；\n- $\\text{CPI}_{B,\\text{data}} = 1 + \\frac{5}{9} = \\frac{14}{9} \\approx 1.5556$。\n加速比：\n$$S_{\\text{data}} = \\dfrac{\\text{CPI}_{A,\\text{data}} \\times 1.0}{\\text{CPI}_{B,\\text{data}} \\times 0.6} = \\dfrac{(9/7)\\times 1.0}{(14/9)\\times 0.6} = \\dfrac{81}{58.8} \\approx 1.3776$$\n（2）叠加上分支误预测停顿（$\\text{Freq}_{\\text{br}} \\times P_{\\text{misp}} \\times \\text{Penalty}$）：\n- $\\text{CPI}_A = \\frac{9}{7} + 0.20 \\times 0.05 \\times 2 = 1.2857 + 0.02 = 1.3057 \\approx 1.31$；\n- $\\text{CPI}_B = \\frac{14}{9} + 0.20 \\times 0.05 \\times 5 = 1.5556 + 0.05 = 1.6056 \\approx 1.61$。\n综合加速比：\n$$S_{\\text{total}} = \\dfrac{1.3057 \\times 1.0}{1.6056 \\times 0.6} = \\dfrac{1.3057}{0.9633} \\approx 1.3554 \\approx 1.36$$",
@@ -2002,7 +2022,9 @@
         "watchout": "切勿漏乘「分支占比 $20\\%$」或把「每 7 条停 2 拍」误算成停 2 拍直接加进 CPI！"
       },
       "videoQuery": "计算机系统结构 深度流水线 5段 12段 加速比",
-      "douyinQuery": "体系结构 深度流水线 CPI 计算"
+      "douyinQuery": "体系结构 深度流水线 CPI 计算",
+      "paperGroup": "2013 期中真题卷",
+      "paperOrder": 3
     },
     {
       "id": "arch-ch03-big-03",
@@ -2011,7 +2033,7 @@
       "knowledgePoint": "4段流水线总是预测不采纳分支CPI计算",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 4段分支CPI",
+      "schoolBadge": "2021 期中真题卷 · 综合 #8",
       "stem": "（期中真题）某 4 段流水线处理器采用「总是预测不采纳（Always-Untaken）」作为分支预测策略。程序中各类控制转移指令的占比及执行特性如下：\n- 条件分支（Conditional Branches）：占总指令的 $20\\%$，其中 $50\\%$ 实际采纳、$50\\%$ 不采纳；条件分支在第 $3$ 段末尾才能确定跳转结果与目标地址；\n- 无条件跳转与过程调用（Jumps & Calls）：占总指令的 $5\\%$，全部必定跳转，在第 $2$ 段末尾即可确定目标地址。\n忽略其他类型的流水线停顿，求该流水线处理器的平均 $\\text{CPI}$。",
       "correctAnswer": "$\\text{CPI} = 1.25$。",
       "analysis": "首先确定两类控制指令的误预测停顿拍数：\n1. **无条件跳转与调用（占比 $5\\%$）**：由于采用 Always-Untaken 策略，每次必然需要冲洗已顺序取入的指令；其在第 $2$ 段末尾解析目标地址，故惩罚为 $2 - 1 = 1$ 个时钟周期；\n2. **条件分支（占比 $20\\%$）**：其中 $50\\%$ 实际不采纳（预测命中，惩罚 $0$ 拍），$50\\%$ 实际采纳（预测失败）；其在第 $3$ 段末尾解析，故每次预测失败惩罚为 $3 - 1 = 2$ 个时钟周期。\n综上，平均 $\\text{CPI}$ 为：\n$$\\text{CPI} = 1 + 0.05 \\times 1 + 0.20 \\times 0.50 \\times 2 = 1 + 0.05 + 0.20 = 1.25$$",
@@ -2036,7 +2058,9 @@
         "watchout": "最易错两处：① 忘记无条件跳转在 Always-Untaken 下也是 $100\\%$ 触发停顿；② 把第 3 段末解析错写成罚 3 拍（应为 $3-1=2$ 拍）！"
       },
       "videoQuery": "计算机系统结构 分支预测 Always-Untaken CPI 计算",
-      "douyinQuery": "体系结构 分支 CPI 真题"
+      "douyinQuery": "体系结构 分支 CPI 真题",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 8
     },
     {
       "id": "arch-ch03-big-04",
@@ -2045,10 +2069,10 @@
       "knowledgePoint": "循环体完整数据依赖排查与依赖/冒险辨析",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · 全依赖排查",
-      "stem": "（期中真题）考察如下 MIPS64 循环代码片段：\n`1: Loop: MOV   R3, R7`\n`2:       LD    R8, 0(R3)`\n`3:       DADDI R3, R3, 4`\n`4:       LD    R9, 0(R3)`\n`5:       BNE   R8, R9, Loop`\n`6: end:  halt`\n（1）简述「依赖（Dependence）」与「冒险（Hazard）」的本质区别；\n（2）列出单次循环迭代内上述指令 1～5 之间存在的**全部**寄存器数据依赖，逐条写明「源指令 vs 目的指令、涉及寄存器、依赖类型（RAW/WAR/WAW）」。",
-      "correctAnswer": "（1）依赖是程序固有属性，冒险及是否停顿是具体流水线硬件组织属性；（2）共 7 对依赖：RAW 5 对（1→2 R3、1→3 R3、2→5 R8、3→4 R3、4→5 R9）、WAW 1 对（1→3 R3）、WAR 1 对（2→3 R3）。",
-      "analysis": "（1）**依赖 vs 冒险**：依赖是程序代码本身的固有属性（反映逻辑上的读写先后关系）；而某一依赖在运行时是否会触发冒险以及是否导致流水线停顿，取决于具体的流水线微架构实现（段数、前递通路、动态调度等）。\n（2）**单次迭代内全部 7 对寄存器依赖排查**（逐条核对每条指令的写寄存器集合 `W` 与读寄存器集合 `R`：`I1: W={R3}, R={R7}`；`I2: W={R8}, R={R3}`；`I3: W={R3}, R={R3}`；`I4: W={R9}, R={R3}`；`I5: W={}, R={R8,R9}`）：\n- **RAW（真相关，5 对）**：\n  ① `1 → 2`（寄存器 `R3`）；\n  ② `1 → 3`（寄存器 `R3`）；\n  ③ `2 → 5`（寄存器 `R8`）；\n  ④ `3 → 4`（寄存器 `R3`）；\n  ⑤ `4 → 5`（寄存器 `R9`）。\n- **WAW（输出相关，1 对）**：\n  ⑥ `1 → 3`（寄存器 `R3`，I1 写 R3 后 I3 再次写 R3）。\n- **WAR（反相关，1 对）**：\n  ⑦ `2 → 3`（寄存器 `R3`，I2 读 R3 后 I3 覆盖写 R3）。",
+      "schoolBadge": "2013 期中真题卷 · 综合 #4",
+      "stem": "（2013 期中真题 · Problem 4）考察如下 MIPS64 循环代码片段：\n`1: Loop: MOV   R3, R7    ; move R7 to R3`\n`2:       LD    R8, 0(R3)`\n`3:       DADDI R3, R3, 4`\n`4:       LD    R9, 0(R3)`\n`5:       BNE   R8, R9, Loop`\n`6: end:  halt`\n（1）简述「依赖（Dependence）」与「冒险（Hazard）」的区别；\n（2）简述「名相关（Name Dependence）」与「真数据相关（True Dependence）」的区别；\n（3）在 WAW、RAW、WAR 三类相关中，哪些属于真数据相关，哪些属于名相关？\n（4）列出单次循环迭代内上述指令 1～5 之间的**全部**数据依赖，逐条标明源/目的指令对、涉及寄存器及依赖类型。",
+      "correctAnswer": "（1）依赖是程序固有属性，冒险及是否停顿是具体流水线硬件组织属性；（2）真相关存在真实数据传递（指令 $i$ 产生指令 $j$ 使用的值），名相关仅复用同一寄存器/内存名而无数据流传递；（3）RAW 为真数据相关，WAW 与 WAR 为名相关；（4）共 7 对依赖：RAW 5 对（1→2 `R3`、1→3 `R3`、2→5 `R8`、3→4 `R3`、4→5 `R9`）、WAW 1 对（1→3 `R3`）、WAR 1 对（2→3 `R3`）。",
+      "analysis": "（1）**依赖 vs 冒险**：依赖（Dependence）是程序本身的固有属性；而给定依赖在运行时是否会触发冒险（Hazard）并导致停顿，取决于具体的流水线微架构实现（流水段数、前递通路、动态调度等）。\n（2）**名相关 vs 真数据相关**：真数据相关（True Dependence）指指令 $i$ 产生的数据结果被后续指令 $j$ 使用（存在真实的数据流）；名相关（Name Dependence）指两条指令使用了相同的寄存器或内存地址名称，但彼此间不存在数据传递，可通过寄存器重命名消除。\n（3）**分类**：`RAW` 为**真数据相关**；`WAW`（输出相关）与 `WAR`（反相关）均为**名相关**。\n（4）**单次迭代内全部 7 对寄存器依赖排查**（逐条写出各指令写/读集合：`I1: W={R3}, R={R7}`；`I2: W={R8}, R={R3}`；`I3: W={R3}, R={R3}`；`I4: W={R9}, R={R3}`；`I5: W={}, R={R8,R9}`）：\n- **RAW（真相关，5 对）**：① `1 → 2`（`R3`）；② `1 → 3`（`R3`）；③ `2 → 5`（`R8`）；④ `3 → 4`（`R3`）；⑤ `4 → 5`（`R9`）。\n- **WAW（输出相关，1 对）**：⑥ `1 → 3`（`R3`，I1 写 `R3` 后 I3 再次写 `R3`）。\n- **WAR（反相关，1 对）**：⑦ `2 → 3`（`R3`，I2 读 `R3` 后 I3 改写 `R3`）。",
       "stepByStep": [
         "第（1）问：程序属性（依赖）vs 流水线硬件实现属性（冒险）。",
         "列出每条指令的读集合与写集合，避免漏项。",
@@ -2056,7 +2080,7 @@
       ],
       "examMode": {
         "kind": "big",
-        "shortAnswer": "（1）依赖是程序固有属性，冒险及是否停顿是具体流水线硬件组织属性；（2）共 7 对依赖：RAW 5 对（1→2 R3、1→3 R3、2→5 R8、3→4 R3、4→5 R9）、WAW 1 对（1→3 R3）、WAR 1 对（2→3 R3）。",
+        "shortAnswer": "（1）依赖是程序固有属性，冒险及是否停顿是具体流水线硬件组织属性；（2）真相关存在真实数据传递（指令 $i$ 产生指令 $j$ 使用的值），名相关仅复用同一寄存器/内存名而无数据流传递；（3）RAW 为真数据相关，WAW 与 WAR 为名相关；（4）共 7 对依赖：RAW 5 对（1→2 `R3`、1→3 `R3`、2→5 `R8`、3→4 `R3`、4→5 `R9`）、WAW 1 对（1→3 `R3`）、WAR 1 对（2→3 `R3`）。",
         "oneLineReason": "第（1）问：程序属性（依赖）vs 流水线硬件实现属性（冒险）。",
         "triggers": [
           "给出一段汇编循环，要求穷举全部 RAW/WAR/WAW 依赖"
@@ -2070,7 +2094,9 @@
         "watchout": "极易漏掉的 2 对：① `1 → 3` 在 `R3` 上同时构成 RAW 和 WAW；② `2 → 3` 在 `R3` 上构成 WAR！"
       },
       "videoQuery": "计算机系统结构 数据依赖 RAW WAR WAW 穷举",
-      "douyinQuery": "体系结构 依赖排查 真题"
+      "douyinQuery": "体系结构 依赖排查 真题",
+      "paperGroup": "2013 期中真题卷",
+      "paperOrder": 4
     },
     {
       "id": "arch-ch03-big-05",
@@ -2079,10 +2105,10 @@
       "knowledgePoint": "7指令循环经典5段流水线时空图手演（无前递 vs 全前递）",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中压轴 · 流水线时空图",
-      "stem": "（期中压轴真题）在经典 5 段 MIPS 流水线结构中，考虑如下 7 指令循环体（分支指令 `BNEZ` 在 **ID 阶段**完成条件判定，新 PC 在下一拍生效）：\n`I1: Loop: LD    R1, 0(R2)`\n`I2:       LD    R5, 2(R2)`\n`I3:       DADD  R5, R1, R5`\n`I4:       SD    R5, 0(R2)`\n`I5:       DADDI R2, R2, #4`\n`I6:       DSUB  R4, R3, R2`\n`I7:       BNEZ  R4, Loop`\n（1）假设流水线**无任何外部前递旁路**，但寄存器堆支持同拍前半写、后半读内部前递，分支采取冲洗处理。给出 I1～I7 第一轮完整时空节拍（各指令 IF/ID/EX/MEM/WB 所在周期）以及下一轮 I1 取指周期；\n（2）假设流水线开启**完备定向前递旁路**，分支采用「预测不采纳（ID 阶段解析）」。给出 I1～I7 第一轮完整时空节拍与下一轮 I1 取指周期，并计算开启全前递后的单轮循环加速比。",
-      "correctAnswer": "（1）无前递：I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 I1 在第 17 拍取指（16 拍/轮）；（2）全前递：I3 遇 Load-Use 停 1 拍（EX=6），I7 遇 ALU→ID 停 1 拍（ID=10，WB=13），下一轮 I1 在第 11 拍取指（10 拍/轮），加速比 $1.60\\times$。",
-      "analysis": "（1）**无外部前递（仅寄存器堆同拍 WB→ID 内部前递）**：消费指令的 `ID` 最早与生产指令 `WB` 重叠：\n- `I1 (LD R1)`：IF=1, ID=2, EX=3, MEM=4, WB=5；\n- `I2 (LD R5)`：IF=2, ID=3, EX=4, MEM=5, WB=6；\n- `I3 (DADD R5,R1,R5)`：依赖 I1(WB=5) 与 I2(WB=6)，故 IF=3，在 ID 停顿第 4、5 拍，ID=6, EX=7, MEM=8, WB=9；\n- `I4 (SD R5)`：依赖 I3(WB=9)，IF=4（受 I3 阻塞滞留 IF 至第 6 拍，第 7 拍进 ID 停顿第 7、8 拍），ID=9, EX=10, MEM=11, WB=12；\n- `I5 (DADDI R2)`：与 I4 无 RAW，IF=7（受 I4 阻塞滞留 IF 至第 9 拍），ID=10, EX=11, MEM=12, WB=13；\n- `I6 (DSUB R4,R3,R2)`：依赖 I5(WB=13)，IF=10，ID 停顿第 11、12 拍，ID=13, EX=14, MEM=15, WB=16；\n- `I7 (BNEZ R4)`：依赖 I6(WB=16)，IF=11（受 I6 阻塞滞留 IF 至第 13 拍，第 14 拍进 ID 停顿第 14、15 拍），ID=16（判定跳转）, EX=17, MEM=18, WB=19；\n- **下一轮 I1**：在第 17 拍开始 IF，单轮迭代耗时 **16 个时钟周期**。\n（2）**开启完备前递（预测不采纳，ID 判分支）**：\n- `I1 (LD R1)`：IF=1, ID=2, EX=3, MEM=4, WB=5；\n- `I2 (LD R5)`：IF=2, ID=3, EX=4, MEM=5, WB=6；\n- `I3 (DADD R5,R1,R5)`：IF=3, ID=4；因 I2(LD R5) 第 5 拍才走 MEM，触发 **1 拍 Load-Use 停顿（第 5 拍）**，随后经 MEM/WB→EX 前递，EX=6, MEM=7, WB=8；\n- `I4 (SD R5)`：IF=4（第 5 拍停等），ID=6, EX=7（I3 在 EX=6 产出 R5 经 EX/MEM 前递 0 停顿！）, MEM=8, WB=9；\n- `I5 (DADDI R2)`：IF=6, ID=7, EX=8, MEM=9, WB=10；\n- `I6 (DSUB R4,R3,R2)`：IF=7, ID=8, EX=9（I5 的 EX/MEM→EX 前递 R2，0 停顿！）, MEM=10, WB=11；\n- `I7 (BNEZ R4)`：IF=8；因分支需在 ID 阶段判 `R4`，而 I6 直到第 9 拍 EX 末才算出 `R4`，故触发 **1 拍 ALU→ID 停顿（第 9 拍）**，ID=10（经 EX/MEM→ID 前递判定跳转）, EX=11, MEM=12, WB=13；\n- **下一轮 I1**：第 10 拍按预测不采纳顺序取指会被冲洗，第 **11 拍**正式从 `Loop` 取指！单轮迭代耗时 **10 个时钟周期**，相对无前递加速比 $= 16 / 10 = 1.60\\times$。",
+      "schoolBadge": "2020 期中真题卷 · 综合 #11",
+      "stem": "（2020 期中真题压轴）在经典 5 段 MIPS 流水线结构中，考虑如下 7 指令循环体（分支指令 `BNEZ` 在 **ID 阶段**完成条件判定，新 PC 在下一拍生效）：\n`I1: Loop: LD    R1, 0(R2)      ; load R1 from address 0+R2`\n`I2:       LD    R5, 2(R2)      ; load R5 from address 2+R2`\n`I3:       DADDI R5, R1, R5     ; R5 = R1 + R5`\n`I4:       SD    R5, 0(R2)      ; store R5 at address 0+R2`\n`I5:       DADDI R2, R2, #4     ; R2 = R2 + 4`\n`I6:       DSUB  R4, R3, R2     ; R4 = R3 - R2`\n`I7:       BNEZ  R4, Loop       ; branch to Loop if R4 != 0`\n（1）列出上述循环体内的全部数据依赖（标明寄存器、源指令、目的指令及依赖类型）；\n（2）假设流水线**无任何外部前递旁路**，但寄存器堆支持同拍前半写、后半读内部前递，分支采取冲洗处理。画出该指令序列的流水线时空图（不超过 20 个时钟周期）；\n（3）假设流水线开启**完备定向前递旁路**，分支采用「预测不采纳（ID 阶段解析）」。画出该指令序列的流水线时空图（不超过 15 个时钟周期），并计算开启全前递后的单轮加速比。",
+      "correctAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)（注：2→4 因被 I3 覆写 `R5` 非直接数据流）；（2）无前递：I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 I1 在第 17 拍取指（16 拍/轮）；（3）全前递：I3 遇 Load-Use 停 1 拍（EX=6），I7 遇 ALU→ID 停 1 拍（ID=10，WB=13），下一轮 I1 在第 11 拍取指（10 拍/轮），加速比 $1.60\\times$。",
+      "analysis": "（1）**全部数据依赖排查**（各指令读写集合：`I1: W={R1}, R={R2}`；`I2: W={R5}, R={R2}`；`I3: W={R5}, R={R1,R5}`；`I4: W={}, R={R5,R2}`；`I5: W={R2}, R={R2}`；`I6: W={R4}, R={R3,R2}`；`I7: W={}, R={R4}`）：\n- `R1`：`1 → 3`（RAW）；\n- `R2`：`1 → 5`、`2 → 5`、`4 → 5`（WAR）；`5 → 6`（RAW）；\n- `R3`：无；\n- `R4`：`6 → 7`（RAW）；\n- `R5`：`2 → 3`（RAW 与 WAW）、`3 → 4`（RAW）。\n\n（2）**无外部前递（仅寄存器堆同拍 WB→ID 内部前递）**：消费指令的 `ID` 最早与生产指令 `WB` 重叠：\n- `I1 (LD R1)`：IF=1, ID=2, EX=3, MEM=4, WB=5；\n- `I2 (LD R5)`：IF=2, ID=3, EX=4, MEM=5, WB=6；\n- `I3 (DADD R5,R1,R5)`：依赖 I1(WB=5) 与 I2(WB=6)，故 IF=3，在 ID 停顿第 4、5 拍，ID=6, EX=7, MEM=8, WB=9；\n- `I4 (SD R5)`：依赖 I3(WB=9)，IF=4（受 I3 阻塞滞留 IF 至第 6 拍，第 7 拍进 ID 停顿第 7、8 拍），ID=9, EX=10, MEM=11, WB=12；\n- `I5 (DADDI R2)`：与 I4 无 RAW，IF=7（受 I4 阻塞滞留 IF 至第 9 拍），ID=10, EX=11, MEM=12, WB=13；\n- `I6 (DSUB R4,R3,R2)`：依赖 I5(WB=13)，IF=10，ID 停顿第 11、12 拍，ID=13, EX=14, MEM=15, WB=16；\n- `I7 (BNEZ R4)`：依赖 I6(WB=16)，IF=11（受 I6 阻塞滞留 IF 至第 13 拍，第 14 拍进 ID 停顿第 14、15 拍），ID=16（判定跳转）, EX=17, MEM=18, WB=19；\n- **下一轮 I1**：在第 17 拍开始 IF，单轮迭代耗时 **16 个时钟周期**。\n（3）**开启完备前递（预测不采纳，ID 判分支）**：\n- `I1 (LD R1)`：IF=1, ID=2, EX=3, MEM=4, WB=5；\n- `I2 (LD R5)`：IF=2, ID=3, EX=4, MEM=5, WB=6；\n- `I3 (DADD R5,R1,R5)`：IF=3, ID=4；因 I2(LD R5) 第 5 拍才走 MEM，触发 **1 拍 Load-Use 停顿（第 5 拍）**，随后经 MEM/WB→EX 前递，EX=6, MEM=7, WB=8；\n- `I4 (SD R5)`：IF=4（第 5 拍停等），ID=6, EX=7（I3 在 EX=6 产出 R5 经 EX/MEM 前递 0 停顿！）, MEM=8, WB=9；\n- `I5 (DADDI R2)`：IF=6, ID=7, EX=8, MEM=9, WB=10；\n- `I6 (DSUB R4,R3,R2)`：IF=7, ID=8, EX=9（I5 的 EX/MEM→EX 前递 R2，0 停顿！）, MEM=10, WB=11；\n- `I7 (BNEZ R4)`：IF=8；因分支需在 ID 阶段判 `R4`，而 I6 直到第 9 拍 EX 末才算出 `R4`，故触发 **1 拍 ALU→ID 停顿（第 9 拍）**，ID=10（经 EX/MEM→ID 前递判定跳转）, EX=11, MEM=12, WB=13；\n- **下一轮 I1**：第 10 拍按预测不采纳顺序取指会被冲洗，第 **11 拍**正式从 `Loop` 取指！单轮迭代耗时 **10 个时钟周期**，相对无前递加速比 $= 16 / 10 = 1.60\\times$。",
       "stepByStep": [
         "无前递逐行对齐：每遇 RAW 就把下游 ID 对齐上游 WB（I3→6、I4→9、I6→13、I7→16），下一轮 IF=17（16 拍/轮）。",
         "全前递识别 2 处必停气泡：I2→I3 的 Load-Use（第 5 拍停 1 拍）与 I6→I7 的 ALU→ID 分支停顿（第 9 拍停 1 拍）。",
@@ -2090,7 +2116,7 @@
       ],
       "examMode": {
         "kind": "big",
-        "shortAnswer": "（1）无前递：I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 I1 在第 17 拍取指（16 拍/轮）；（2）全前递：I3 遇 Load-Use 停 1 拍（EX=6），I7 遇 ALU→ID 停 1 拍（ID=10，WB=13），下一轮 I1 在第 11 拍取指（10 拍/轮），加速比 $1.60\\times$。",
+        "shortAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)（注：2→4 因被 I3 覆写 `R5` 非直接数据流）；（2）无前递：I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 I1 在第 17 拍取指（16 拍/轮）；（3）全前递：I3 遇 Load-Use 停 1 拍（EX=6），I7 遇 ALU→ID 停 1 拍（ID=10，WB=13），下一轮 I1 在第 11 拍取指（10 拍/轮），加速比 $1.60\\times$。",
         "oneLineReason": "无前递逐行对齐：每遇 RAW 就把下游 ID 对齐上游 WB（I3→6、I4→9、I6→13、I7→16），下一轮 IF=17（16 拍/轮）。",
         "triggers": [
           "给出循环代码，要求分别画出无前递与全前递的 5 段流水线时空图"
@@ -2110,7 +2136,9 @@
           "src": "/images/arch/arch-pipeline-forwarding.png",
           "caption": "经典 5 段流水线数据通路与定向前递旁路示意图"
         }
-      ]
+      ],
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 11
     },
     {
       "id": "arch-ch03-big-06",
@@ -2119,7 +2147,7 @@
       "knowledgePoint": "分支在ID阶段解析时的前递停顿代码构造与延迟槽优化",
       "type": "综合大题",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期中真题 · ID分支冒险",
+      "schoolBadge": "2020 期中真题卷 · 综合 #10",
       "stem": "（期中真题）假设经典 5 段 MIPS 流水线已具备完备的数据前递旁路，且所有条件分支指令均在 **ID 阶段**完成比较判定。\n（1）请写出一段仅包含 2 条指令的汇编代码，使其在开启完备前递的情况下仍然会在分支指令的 ID 阶段触发 RAW 停顿，并说明停顿拍数及原因；\n（2）若改为由一条 `LD` 指令生产分支判断寄存器，在最紧邻情况下会触发几拍停顿？\n（3）若将循环末尾代码 `DADDI R2, R2, #4; DSUB R4, R3, R2; BNEZ R4, Loop` 改为采用 1 个分支延迟槽并重排，应如何调整指令顺序以尽量减少停顿？",
       "correctAnswer": "（1）如 `ADD R1, R2, R3; BEQZ R1, Target`，停 1 拍（EX 末才出值而分支在 ID 就要用）；（2）`LD` 紧邻 ID 分支必停 2 拍；（3）将与 `R4` 判定无关的指令（如 `SD` 或已调整偏移的访存指令）调度到 `BNEZ` 延迟槽中填充。",
       "analysis": "（1）**ALU → ID 分支（停 1 拍）**：\n构造示例：\n`I1: ADD  R1, R2, R3`\n`I2: BEQZ R1, Target`\n原因：`I1` 在第 3 拍（EX 阶段末尾）才算出 `R1` 的新值，但 `I2` 在第 3 拍就进入 ID 阶段需要立刻比较 `R1` 是否为 0，时间上无法同拍拿到结果，故即使有 EX/MEM→ID 前递，`I2` 也必须在 ID 阶段停顿 **1 拍**（延至第 4 拍完成比较）。\n（2）**Load → ID 分支（停 2 拍）**：\n若 `I1` 为 `LD R1, 0(R2)`，则 `R1` 直到第 4 拍（MEM 阶段末尾）才从数据 Cache 读出，紧邻的 `BEQZ R1, Target` 必须停顿 **2 拍**（第 3、4 拍均停顿，第 5 拍才从 MEM/WB→ID 前递拿到 `R1`）。\n（3）**延迟槽调度优化**：分支延迟槽优先放入分支前与 `R4` 无关的指令（例如循环中的 `SD R5, 0(R2)` 或把 `DADDI R2, R2, #4` 放在 `SD` 之前并调整 `SD` 偏移为 `-4(R2)`，再把 `SD R5, -4(R2)` 移入 `BNEZ` 后的延迟槽），既把 `DSUB` 与 `BNEZ` 拉开间距消除 RAW 停顿，又用有用指令填满延迟槽消除控制停顿！",
@@ -2144,7 +2172,9 @@
         "watchout": "构造例子时务必保证两指令写读同一寄存器，且第二条是条件分支而非无条件 `J` 跳转！"
       },
       "videoQuery": "计算机系统结构 分支ID阶段 RAW冒险 前递 停顿",
-      "douyinQuery": "体系结构 ID分支 停顿 真题"
+      "douyinQuery": "体系结构 ID分支 停顿 真题",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 10
     },
     {
       "id": "arch-ch04-mcq-01",
@@ -2741,7 +2771,7 @@
       "knowledgePoint": "Scoreboard与Tomasulo核心机制对比",
       "type": "简答",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期末高频简答 · 动态调度对比",
+      "schoolBadge": "2020 期末回忆版 · 简答 #4",
       "stem": "从控制结构、寄存器重命名、冒险处理（WAW/WAR）、结果传递方式四个方面，对比记分牌（Scoreboard）算法与经典 Tomasulo 算法的主要异同。",
       "correctAnswer": "1. **控制结构**：记分牌采用**集中式**硬件状态表统一控制；Tomasulo 采用**分布式**保留站控制，各功能部件自带缓冲与唤醒逻辑。\n2. **寄存器重命名**：记分牌**不支持**寄存器重命名；Tomasulo 通过保留站标签（`Qj/Qk`）与寄存器状态表实现**隐式硬件寄存器重命名**。\n3. **WAW 与 WAR 处理**：记分牌遇 WAW 在发射阶段停顿、遇 WAR 在写结果阶段停顿；Tomasulo 凭借重命名**彻底消除 WAW 与 WAR 停顿**。\n4. **结果传递方式**：记分牌必须先写回寄存器堆，下游指令再从寄存器堆读取（多停 1 拍且无广播）；Tomasulo 通过 **公共数据总线（CDB）** 将结果直接广播给所有等待的保留站与寄存器堆，一步唤醒多个消费者。",
       "analysis": "【得分要点】四维度成对对比：集中 vs 分布；无重命名 vs 保留站重命名；停顿等 WAW/WAR vs 消除 WAW/WAR；经寄存器堆中转 vs CDB 直接广播。",
@@ -2764,7 +2794,9 @@
         "watchout": "千万别把「带 ROB 才能支持精确异常」错写成经典 Tomasulo 自带精确异常！"
       },
       "videoQuery": "计算机系统结构 记分牌 Tomasulo 区别 对比",
-      "douyinQuery": "体系结构 记分牌 Tomasulo 简答"
+      "douyinQuery": "体系结构 记分牌 Tomasulo 简答",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 4
     },
     {
       "id": "arch-ch04-sa-02",
@@ -3635,7 +3667,7 @@
       "knowledgePoint": "写直达与写回法优缺点全面对比",
       "type": "简答",
       "sourceTag": "往年真题专栏",
-      "schoolBadge": "期末真题 · 写策略对比",
+      "schoolBadge": "2020 期末回忆版 · 简答 #5",
       "stem": "（期末高频简答）简述 Cache 中写直达（Write-Through）和写回（Write-Back）两种写命中策略的工作原理，并从存储器带宽占用、硬件复杂度、写一致性与缺失替换开销四个维度对比其优缺点。",
       "correctAnswer": "1. **写直达（Write-Through）**：写命中时同时更新 Cache 和下一级存储（常配写缓冲）。\n   - 优点：实现简单（无需 Dirty 位）、缺失替换时不产生脏块写回延迟、主存始终保持最新副本，便于多核/DMA 一致性与纠错（可用奇偶校验直接丢弃重读）。\n   - 缺点：每次写都占用下级总线带宽，易造成写带宽瓶颈与写缓冲停顿。\n2. **写回（Write-Back）**：写命中时仅修改 Cache 并将该块 Dirty 位置 1，仅当该脏块被替换出 Cache 时才整块写回下级存储。\n   - 优点：同一块的多次写合并吸收在高速 Cache 内，大幅节省主存/总线带宽与功耗，适合现代高主频处理器。\n   - 缺点：控制逻辑复杂（需 Dirty 位与写回缓冲）、替换脏块会额外增加缺失代价、多核下需维护复杂缓存一致性协议（如 MESI）。",
       "analysis": "【得分要点】先清晰定义两种策略，再按带宽、复杂度、一致性、替换代价 4 个维度正反对比，条理清晰拿满分。",
@@ -3658,7 +3690,9 @@
         "watchout": "别漏掉「写回法能把同一块的多次写合并为 1 次写回，大幅节省带宽」这一核心优势！"
       },
       "videoQuery": "计算机系统结构 写直达 写回 优缺点 对比",
-      "douyinQuery": "体系结构 写直达 写回 简答"
+      "douyinQuery": "体系结构 写直达 写回 简答",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 5
     },
     {
       "id": "arch-ch05-sa-02",
@@ -5089,6 +5123,1064 @@
       },
       "videoQuery": "计算机系统结构 目录协议 消息流 SC TSO Dekker MFENCE",
       "douyinQuery": "体系结构 目录协议 内存一致性 大题"
+    },
+    {
+      "id": "arch-paper-2020mid-07",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "单周期改5段流水线时钟周期、CPI与加速比计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 7,
+      "schoolBadge": "2020 期中真题卷 · 综合 #7",
+      "stem": "（2020 期中真题 Q3）某计算机最初采用单周期实现，时钟周期为 $7\\,\\text{ns}$。现将其改造为 5 段流水线处理器，实测各段组合逻辑耗时为：IF（$1\\,\\text{ns}$）、ID（$1.5\\,\\text{ns}$）、EX（$1\\,\\text{ns}$）、MEM（$2\\,\\text{ns}$）、WB（$1.5\\,\\text{ns}$），每级流水段寄存器延迟为 $0.1\\,\\text{ns}$，忽略其余开销。\n（1）求该 5 段流水线处理器的时钟周期；\n（2）若平均每 $4$ 条指令产生 $1$ 个时钟周期的停顿（Stall），求新机器的平均 $\\text{CPI}$；\n（3）在第（2）问的假设下，求该流水线机器相对原单周期机器的加速比。",
+      "correctAnswer": "（1）$2.1\\,\\text{ns}$；（2）$\\text{CPI} = 1.25$；（3）加速比 $S = \\dfrac{8}{3} \\approx 2.67$。",
+      "analysis": "（1）**流水线时钟周期**：取决于最慢流水段延迟加上流水段寄存器开销：\n$$T_{\\text{clk,pipe}} = \\max(1, 1.5, 1, 2, 1.5) + 0.1 = 2 + 0.1 = 2.1\\,\\text{ns}$$\n（2）**流水线平均 $\\text{CPI}$**：理想流水线每拍完成 1 条指令（$\\text{CPI}_{\\text{ideal}} = 1$），每 4 条指令插入 1 个停顿周期，即每 4 条指令共消耗 $4 + 1 = 5$ 个周期：\n$$\\text{CPI}_{\\text{pipe}} = 1 + \\frac{1}{4} = \\frac{5}{4} = 1.25$$\n（3）**加速比计算**：单周期机器 $\\text{CPI}_{\\text{single}} = 1$、$T_{\\text{clk,single}} = 7\\,\\text{ns}$，相同程序指令数 $\\text{IC}$ 消去：\n$$\\text{Speedup} = \\frac{\\text{IC} \\times 1 \\times 7}{\\text{IC} \\times 1.25 \\times 2.1} = \\frac{7}{2.625} = \\frac{8}{3} \\approx 2.67$$",
+      "stepByStep": [
+        "取 5 段中最大延迟 MEM=$2\\,\\text{ns}$，加寄存器开销 $0.1\\,\\text{ns}$ 得 $T_{\\text{clk}} = 2.1\\,\\text{ns}$。",
+        "每 4 条指令停 1 拍 $\\Rightarrow \\text{CPI} = 1 + 1/4 = 1.25$。",
+        "代入 CPU 时间比：$S = 7 / (1.25 \\times 2.1) = 8/3 \\approx 2.67$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$2.1\\,\\text{ns}$；（2）$\\text{CPI} = 1.25$；（3）加速比 $S = \\dfrac{8}{3} \\approx 2.67$。",
+        "oneLineReason": "取 5 段中最大延迟 MEM=$2\\,\\text{ns}$，加寄存器开销 $0.1\\,\\text{ns}$ 得 $T_{\\text{clk}} = 2.1\\,\\text{ns}$。",
+        "triggers": [
+          "单周期改造为 N 段流水线，已知各段耗时、寄存器开销与停顿频率，求时钟周期/CPI/加速比"
+        ],
+        "template": "$T_{\\text{pipe}} = \\max(t_i) + t_{\\text{reg}}$；$\\text{CPI} = 1 + \\text{Stalls/Inst}$；$S = \\dfrac{T_{\\text{single}}}{\\text{CPI} \\times T_{\\text{pipe}}}$。",
+        "steps": [
+          "取 5 段中最大延迟 MEM=$2\\,\\text{ns}$，加寄存器开销 $0.1\\,\\text{ns}$ 得 $T_{\\text{clk}} = 2.1\\,\\text{ns}$。",
+          "每 4 条指令停 1 拍 $\\Rightarrow \\text{CPI} = 1 + 1/4 = 1.25$。",
+          "代入 CPU 时间比：$S = 7 / (1.25 \\times 2.1) = 8/3 \\approx 2.67$。"
+        ],
+        "watchout": "切记别把所有段相加当流水线周期，也千万别漏加流水段寄存器延迟 $0.1\\,\\text{ns}$！"
+      },
+      "videoQuery": "计算机系统结构 单周期改流水线 加速比 计算",
+      "douyinQuery": "体系结构 流水线时钟周期 CPI 加速比"
+    },
+    {
+      "id": "arch-paper-2020mid-08",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "4段流水线 Always-Untaken 分支策略 CPI 计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 8,
+      "schoolBadge": "2020 期中真题卷 · 综合 #8",
+      "stem": "（2020 期中真题 Q4）假设某处理器采用「总是预测不采纳（Always-Untaken）」作为分支预测策略，程序中控制转移指令占总指令数的比例如下：\n- 条件分支（Conditional Branches）：占 $15\\%$（其中 $60\\%$ 实际采纳、$40\\%$ 实际不采纳）；\n- 无条件跳转与过程调用（Jumps and Calls）：占 $1\\%$。\n考察一条 4 段流水线：Jumps and Calls 在第 $2$ 段末尾解析完毕，条件分支在第 $3$ 段末尾解析完毕。忽略其他流水线停顿，求该机器的 $\\text{CPI}$。",
+      "correctAnswer": "$\\text{CPI} = 1.19$。",
+      "analysis": "在采用「总是预测不采纳（Always-Untaken）」策略的 4 段流水线中：\n1. **Jumps and Calls（占比 $1\\%$）**：无条件必跳转，且在第 2 段末尾才能得到目标地址，故每条指令必然冲刷 1 条已误取的顺序指令，产生 **$2 - 1 = 1$ 个停顿周期**。\n2. **条件分支实际采纳（占比 $15\\% \\times 60\\% = 9\\%$）**：预测失败，需等到第 3 段末尾才确定跳转并冲刷 2 条已误取指令，产生 **$3 - 1 = 2$ 个停顿周期**。\n3. **条件分支实际不采纳（占比 $15\\% \\times 40\\% = 6\\%$）**：预测命中，产生 **$0$ 个停顿周期**。\n\n因此整机平均 $\\text{CPI}$ 为：\n$$\\text{CPI} = 1 + 1\\% \\times 1 + 15\\% \\times 60\\% \\times 2 + 15\\% \\times 40\\% \\times 0 = 1 + 0.01 + 0.18 = 1.19$$",
+      "stepByStep": [
+        "第 $k$ 段末解析跳转 $\\Rightarrow$ 误预测停顿拍数为 $k - 1$：Jump 第 2 段末停 1 拍，采纳条件分支第 3 段末停 2 拍。",
+        "Always-Untaken 下不采纳条件分支停顿为 0 拍。",
+        "加权求和：$\\text{CPI} = 1 + 0.01 \\times 1 + 0.15 \\times 0.60 \\times 2 = 1.19$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\text{CPI} = 1.19$。",
+        "oneLineReason": "第 $k$ 段末解析跳转 $\\Rightarrow$ 误预测停顿拍数为 $k - 1$：Jump 第 2 段末停 1 拍，采纳条件分支第 3 段末停 2 拍。",
+        "triggers": [
+          "Always-Untaken 分支策略 + 第 k 段末解析，求机器 CPI"
+        ],
+        "template": "第 $k$ 段末出结果 $\\Rightarrow$ 惩罚 $= k-1$ 拍；$\\text{CPI} = 1 + \\sum (\\text{频率} \\times \\text{误判率} \\times \\text{惩罚})$。",
+        "steps": [
+          "第 $k$ 段末解析跳转 $\\Rightarrow$ 误预测停顿拍数为 $k - 1$：Jump 第 2 段末停 1 拍，采纳条件分支第 3 段末停 2 拍。",
+          "Always-Untaken 下不采纳条件分支停顿为 0 拍。",
+          "加权求和：$\\text{CPI} = 1 + 0.01 \\times 1 + 0.15 \\times 0.60 \\times 2 = 1.19$。"
+        ],
+        "watchout": "注意区分「条件分支总占比 $15\\%$」与「条件分支中采纳比例 $60\\%$」，二者必须相乘后再乘惩罚 2 拍！"
+      },
+      "videoQuery": "计算机系统结构 分支惩罚 Always-Untaken CPI",
+      "douyinQuery": "体系结构 4段流水线 分支CPI"
+    },
+    {
+      "id": "arch-paper-2020mid-09",
+      "courseId": "arch",
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "knowledgePoint": "记分牌（Scoreboarding）化解 WAR 反相关冒险的机制",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期中真题卷",
+      "paperOrder": 9,
+      "schoolBadge": "2020 期中真题卷 · 简答 #9",
+      "stem": "（2020 期中真题 Q5）记分牌（Scoreboarding）是一种允许指令乱序执行的动态调度技术，乱序执行可能引发 WAR（反相关）冒险。请说明记分牌技术是如何检测并解决 WAR 冒险的？（注：记分牌维护的三张核心状态表如下，供参考阐述）\n| 状态表 | 核心字段 |\n| --- | --- |\n| Instruction Status（指令状态表） | `Issue`、`Read Op`、`Exe Comp.`、`Write Result` |\n| Functional Unit Status（功能部件状态表） | `Busy`、`Op`、`Fi`、`Fj`、`Fk`、`Qj`、`Qk`、`Rj`、`Rk` |\n| Register Result Status（寄存器结果状态表） | `F0, F1, F2, ... -> Func. Units` |",
+      "correctAnswer": "记分牌在第四阶段**写结果（Write Result）**通过硬件检测并停顿来解决 WAR 冒险：当功能部件 $f$ 准备将其计算结果写回目的寄存器 $F_i[f]$ 时，记分牌遍历所有其他正在使用的功能部件 $g$，检查是否存在较早发射的指令尚未读取其源寄存器（即存在 $g$ 满足 $(F_j[g] = F_i[f] \\land R_j[g] = \\text{Yes})$ 或 $(F_k[g] = F_i[f] \\land R_k[g] = \\text{Yes})$）。若条件成立，说明仍有未读操作数的旧指令需要 $F_i[f]$ 的旧值，记分牌强制暂停 $f$ 的写回操作，直到所有需要读取 $F_i[f]$ 的旧指令完成 **Read Operands** 阶段（对应 $R_j/R_k$ 清零为 `No`）后，才允许 $f$ 写回结果。",
+      "analysis": "1. **WAR 产生场景**：一条后发射的指令 $I_2$ 执行速度快于早发射的指令 $I_1$，且 $I_2$ 的目的寄存器恰好是 $I_1$ 的源寄存器，同时 $I_1$ 因等待另一源操作数尚未进入 Read Operands 阶段。如果 $I_2$ 提前写回，就会覆盖 $I_1$ 所需的旧值。\n2. **记分牌检测条件（Write Result 阶段）**：记分牌在指令完成执行准备写回 `Fi[f]` 前，扫描功能部件状态表，判定是否满足安全写回条件：\n$$\\forall g,\\quad \\neg\\big((F_j[g] = F_i[f] \\land R_j[g] = \\text{Yes}) \\lor (F_k[g] = F_i[f] \\land R_k[g] = \\text{Yes})\\big)$$\n（注：在记分牌中，`$R_j = \\text{Yes}$` 表示源操作数 `$F_j$` 已就绪但**尚未被读取**；一旦完成 Read Operands，`$R_j$` 立刻置为 `No`。）\n3. **解决方式**：若上述条件不满足，则存在 WAR 冒险，记分牌**停顿（Stall）该指令的写结果阶段**，保留结果在功能部件内不写回寄存器堆，直至冲突的旧指令完成读操作数后再放行写回。",
+      "stepByStep": [
+        "点明阶段：记分牌在 Write Result（写结果）阶段而非 Issue 阶段处理 WAR。",
+        "写出硬件检测逻辑：检查功能部件状态表中是否有其他未读操作数的部件（$F_j=F_i \\land R_j=\\text{Yes}$ 或 $F_k=F_i \\land R_k=\\text{Yes}$）。",
+        "说明动作：若存在则阻塞写回，等所有先序指令读走旧值（$R_j/R_k$ 变为 No）后再写回。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "记分牌在第四阶段**写结果（Write Result）**通过硬件检测并停顿来解决 WAR 冒险：当功能部件 $f$ 准备将其计算结果写回目的寄存器 $F_i[f]$ 时，记分牌遍历所有其他正在使用的功能部件 $g$，检查是否存在较早发射的指令尚未读取其源寄存器（即存在 $g$ 满足 $(F_j[g] = F_i[f] \\land R_j[g] = \\text{Yes})$ 或 $(F_k[g] = F_i[f] \\land R_k[g] = \\text{Yes})$）。若条件成立，说明仍有未读操作数的旧指令需要 $F_i[f]$ 的旧值，记分牌强制暂停 $f$ 的写回操作，直到所有需要读取 $F_i[f]$ 的旧指令完成 **Read Operands** 阶段（对应 $R_j/R_k$ 清零为 `No`）后，才允许 $f$ 写回结果。",
+        "oneLineReason": "点明阶段：记分牌在 Write Result（写结果）阶段而非 Issue 阶段处理 WAR。",
+        "triggers": [
+          "记分牌（Scoreboarding）如何解决 WAR 冒险"
+        ],
+        "template": "定位阶段（Write Result）→ 查表条件（其他部件 $F_j/F_k = F_i$ 且 $R_j/R_k = \\text{Yes}$）→ 阻塞写回直至旧指令 Read Op 完成。",
+        "steps": [
+          "点明阶段：记分牌在 Write Result（写结果）阶段而非 Issue 阶段处理 WAR。",
+          "写出硬件检测逻辑：检查功能部件状态表中是否有其他未读操作数的部件（$F_j=F_i \\land R_j=\\text{Yes}$ 或 $F_k=F_i \\land R_k=\\text{Yes}$）。",
+          "说明动作：若存在则阻塞写回，等所有先序指令读走旧值（$R_j/R_k$ 变为 No）后再写回。"
+        ],
+        "watchout": "切记别混淆记分牌三大冒险的检测阶段：WAW 在 Issue、RAW 在 Read Op、WAR 在 Write Result！"
+      },
+      "videoQuery": "计算机系统结构 记分牌 Scoreboard WAR冒险 解决",
+      "douyinQuery": "体系结构 记分牌 WAR 写结果停顿"
+    },
+    {
+      "id": "arch-paper-2021mid-01",
+      "courseId": "arch",
+      "chapter": "第2章 指令集架构与编码优化",
+      "knowledgePoint": "Load-Store 指令集特征",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 1,
+      "schoolBadge": "2021 期中真题卷 · 判断 #1",
+      "stem": "（2021 期中真题卷 Q1-1）判断正误：Load-Store 体系结构意味着算术逻辑（ALU）指令可以直接从主存加载数据或直接向主存写回数据。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。Load-Store（寄存器-寄存器型）架构的核心规则是：只有显式的 `Load` 和 `Store` 指令才能访问主存，所有 ALU 运算指令的操作数都必须来自通用寄存器，不能直接访存。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "Load-Store 架构中 ALU 指令只能读写寄存器，绝不能直接访存。",
+        "quickTrick": "一看到「Load-Store + ALU 直接访存」，秒判错！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：允许 ALU 直接访存的是 Register-Memory（如 x86）或 Memory-Memory 架构，而非 Load-Store。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：RISC Load-Store 架构严格隔离访存与运算，仅 Load/Store 指令可访问主存。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 Load-Store 体系结构 特点",
+      "douyinQuery": "体系结构 Load-Store 判断"
+    },
+    {
+      "id": "arch-paper-2021mid-02",
+      "courseId": "arch",
+      "chapter": "第1章 量化设计与性能评测",
+      "knowledgePoint": "CPU 性能铁三角公式",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 2,
+      "schoolBadge": "2021 期中真题卷 · 判断 #2",
+      "stem": "（2021 期中真题卷 Q1-2）判断正误：一个程序的 CPU 执行时间满足公式 $\\text{CPU Time} = \\text{Instruction Count} \\times \\text{Clock Cycle Time}$。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。完整的 CPU 性能铁三角公式为 $\\text{CPU Time} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$。题干漏掉了每条指令平均时钟周期数 $\\text{CPI}$（仅在单周期无停顿 $\\text{CPI}=1$ 时才退化为该式）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "漏掉了关键因子 $\\text{CPI}$，完整铁三角应为 $\\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$。",
+        "quickTrick": "CPU 时间三要素「指令数 × CPI × 时钟周期」，缺一不可！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：公式遗漏了平均每条指令周期数 CPI。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：标准公式必须乘上 CPI，故原命题错误。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 CPU执行时间 铁三角公式",
+      "douyinQuery": "体系结构 CPU Time 公式"
+    },
+    {
+      "id": "arch-paper-2021mid-03",
+      "courseId": "arch",
+      "chapter": "第2章 指令集架构与编码优化",
+      "knowledgePoint": "程序计数器 PC 的功能",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 3,
+      "schoolBadge": "2021 期中真题卷 · 判断 #3",
+      "stem": "（2021 期中真题卷 Q1-3）判断正误：程序计数器（PC）用于指向一条准备被取指执行的指令地址。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "对",
+      "analysis": "正确答案：对。程序计数器（Program Counter, PC）是 CPU 中保存下一条待取指/待执行指令存储器地址的专用寄存器，顺序执行时每次递增指令字节长度，遇分支跳转时更新为目标地址。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "对",
+        "oneLineReason": "PC 寄存器存放下一条待取指执行指令的地址，命题正确。",
+        "quickTrick": "PC = Next Instruction Address，送分判断题！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": true,
+            "reason": "正确：PC 始终指向即将被取指执行的指令地址。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": false,
+            "reason": "错误：这正是程序计数器（PC）的标准定义。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 程序计数器 PC 作用",
+      "douyinQuery": "体系结构 PC 寄存器"
+    },
+    {
+      "id": "arch-paper-2021mid-04",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "数据依赖类型识别（WAW vs WAR）",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 4,
+      "schoolBadge": "2021 期中真题卷 · 判断 #4",
+      "stem": "（2021 期中真题卷 Q1-4）判断正误：在指令序列 `LW R1, 0(R2)` 后紧跟 `ADD R1, R2, R3` 中，这两条指令之间存在 WAR（反相关）依赖。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。第一条指令写 `R1`、读 `R2`；第二条指令写 `R1`、读 `R2, R3`。两者对同一目的寄存器 `R1` 连续写入，属于 **WAW（输出相关）**；第二条并未改写第一条所读的 `R2`，因此不存在 WAR 依赖。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "两条指令同写 `R1` 构成 WAW（输出相关），而非 WAR。",
+        "quickTrick": "先列读写集合：`I1(W:R1, R:R2)`、`I2(W:R1, R:R2,R3)` → 仅 `W→W(R1)` 即 WAW！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：I2 未写 I1 所读的 R2，故无 WAR。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：两者共同写入 R1，存在的是 WAW 依赖而非 WAR。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 RAW WAR WAW 辨析",
+      "douyinQuery": "体系结构 WAW WAR 判断"
+    },
+    {
+      "id": "arch-paper-2021mid-05",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "名相关（WAR/WAW）与真相关（RAW）",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 5,
+      "schoolBadge": "2021 期中真题卷 · 判断 #5",
+      "stem": "（2021 期中真题卷 Q1-5）判断正误：反相关（WAR）和输出相关（WAW）属于真数据相关，因为它们既不能由编译器消除，也不能由硬件消除。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。只有 **RAW** 才是反映真实数据流动的真数据相关；**WAR** 和 **WAW** 均属于**名相关（Name Dependence）**，只是复用了相同的寄存器名，完全可以通过编译器静态寄存器重命名或硬件动态重命名（如 Tomasulo 保留站/物理寄存器堆）彻底消除。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "WAR 和 WAW 是名相关而非真相关，均可借由寄存器重命名消除。",
+        "quickTrick": "真相关只有 RAW；WAR/WAW 都是假相关（名相关），重命名即可消灭！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：WAR 和 WAW 是名相关，软硬件重命名均可消除。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：仅 RAW 是真数据相关，故原命题错误。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 名相关 寄存器重命名",
+      "douyinQuery": "体系结构 真相关 名相关"
+    },
+    {
+      "id": "arch-paper-2021mid-06",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "结构冒险、数据冒险与控制冒险的区别",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 6,
+      "schoolBadge": "2021 期中真题卷 · 简答 #6",
+      "stem": "（2021 期中真题 Q2）简述流水线中结构冒险（Structural Hazards）、数据冒险（Data Hazards）和控制冒险（Control Hazards）的区别。",
+      "correctAnswer": "1. **结构冒险（Structural Hazards）**：流水线中某条指令需要使用的硬件功能部件正被另一条指令占用（硬件资源竞争冲突）。\n2. **数据冒险（Data Hazards）**：流水线中后续指令的执行依赖于先前尚未完成指令产生的数据值（指令间数据依赖引起，分 RAW、WAR、WAW）。\n3. **控制冒险（Control Hazards）**：流水线中下一条待取指指令的地址依赖于先前分支或跳转指令的判定结果（控制流改变引起）。",
+      "analysis": "【官方答案要点对比】\n- **Structural hazards**：an instruction in the pipeline may need a resource being used by another instruction in the pipeline（典型化解：分离 I-Cache/D-Cache、功能部件流水化或增设副本）。\n- **Data hazards**：an instruction may depend on a data value produced by an earlier instruction（典型化解：定向前递 Forwarding、硬件互锁停顿、寄存器重命名）。\n- **Control hazards**：an instruction may depend on the next instruction's address produced by an earlier instruction（典型化解：分支判定前移至 ID、分支预测与 BTB、分支延迟槽）。",
+      "stepByStep": [
+        "结构冒险：多条指令争抢同一硬件资源。",
+        "数据冒险：后续指令依赖前面指令尚未就绪的数据结果。",
+        "控制冒险：后续取指地址依赖前面分支/跳转指令的决策结果。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "1. **结构冒险（Structural Hazards）**：流水线中某条指令需要使用的硬件功能部件正被另一条指令占用（硬件资源竞争冲突）。\n2. **数据冒险（Data Hazards）**：流水线中后续指令的执行依赖于先前尚未完成指令产生的数据值（指令间数据依赖引起，分 RAW、WAR、WAW）。\n3. **控制冒险（Control Hazards）**：流水线中下一条待取指指令的地址依赖于先前分支或跳转指令的判定结果（控制流改变引起）。",
+        "oneLineReason": "结构冒险：多条指令争抢同一硬件资源。",
+        "triggers": [
+          "简述三大流水线冒险（结构/数据/控制）的区别"
+        ],
+        "template": "紧扣三关键词：结构 = 硬件资源冲突；数据 = 依赖前序数据值；控制 = 依赖前序下一条指令地址。",
+        "steps": [
+          "结构冒险：多条指令争抢同一硬件资源。",
+          "数据冒险：后续指令依赖前面指令尚未就绪的数据结果。",
+          "控制冒险：后续取指地址依赖前面分支/跳转指令的决策结果。"
+        ],
+        "watchout": "答题时务必清晰区分三者的根源，最好各附带 1 句常见硬件应对手段以防扣分。"
+      },
+      "videoQuery": "计算机系统结构 三大冒险 结构 数据 控制",
+      "douyinQuery": "体系结构 流水线三大冒险 区别"
+    },
+    {
+      "id": "arch-paper-2021mid-07",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "单周期改5段流水线时钟周期、CPI与加速比计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 7,
+      "schoolBadge": "2021 期中真题卷 · 综合 #7",
+      "stem": "（2021 期中真题 Q3）某计算机最初采用单周期实现，时钟周期为 $7\\,\\text{ns}$。将其改造为 5 段流水线后，各段实测延迟分别为：IF（$1\\,\\text{ns}$）、ID（$2\\,\\text{ns}$）、EX（$1\\,\\text{ns}$）、MEM（$3\\,\\text{ns}$）、WB（$1.5\\,\\text{ns}$），每级流水段寄存器延迟为 $0.1\\,\\text{ns}$，忽略其余开销。\n（1）求 5 段流水线机器的时钟周期；\n（2）若平均每 $4$ 条指令发生 $1$ 次停顿，求新机器的 $\\text{CPI}$；\n（3）基于第（2）问的假设，求该流水线机器相对原单周期机器的加速比。",
+      "correctAnswer": "（1）$3.1\\,\\text{ns}$；（2）$\\text{CPI} = 1.25$；（3）加速比 $S = \\dfrac{56}{31} \\approx 1.81$。",
+      "analysis": "（1）**流水线时钟周期**：取最长段延迟加寄存器锁存开销：\n$$T_{\\text{clk,pipe}} = \\max(1, 2, 1, 3, 1.5) + 0.1 = 3 + 0.1 = 3.1\\,\\text{ns}$$\n（2）**平均 $\\text{CPI}$**：每 4 条指令产生 1 个停顿周期，共需 5 个周期完成 4 条指令：\n$$\\text{CPI}_{\\text{pipe}} = \\frac{5}{4} = 1.25$$\n（3）**整机加速比**：由 $\\text{Execution Time} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$ 得：\n$$\\text{Speedup} = \\frac{\\text{IC} \\times 1 \\times 7}{\\text{IC} \\times 1.25 \\times 3.1} = \\frac{7}{3.875} = \\frac{56}{31} \\approx 1.81$$",
+      "stepByStep": [
+        "最长段为 MEM=$3\\,\\text{ns}$，加上 $0.1\\,\\text{ns}$ 寄存器开销得 $3.1\\,\\text{ns}$。",
+        "每 4 条指令停 1 拍 $\\Rightarrow \\text{CPI} = 5/4 = 1.25$。",
+        "加速比 $7 / (1.25 \\times 3.1) = 56/31 \\approx 1.81$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$3.1\\,\\text{ns}$；（2）$\\text{CPI} = 1.25$；（3）加速比 $S = \\dfrac{56}{31} \\approx 1.81$。",
+        "oneLineReason": "最长段为 MEM=$3\\,\\text{ns}$，加上 $0.1\\,\\text{ns}$ 寄存器开销得 $3.1\\,\\text{ns}$。",
+        "triggers": [
+          "单周期改 5 段流水线，已知各段耗时与停顿率求时钟周期、CPI、加速比"
+        ],
+        "template": "最长段 $+\\ t_{\\text{reg}}$ 求周期；$1 + \\text{stall/inst}$ 求 CPI；执行时间比求加速比。",
+        "steps": [
+          "最长段为 MEM=$3\\,\\text{ns}$，加上 $0.1\\,\\text{ns}$ 寄存器开销得 $3.1\\,\\text{ns}$。",
+          "每 4 条指令停 1 拍 $\\Rightarrow \\text{CPI} = 5/4 = 1.25$。",
+          "加速比 $7 / (1.25 \\times 3.1) = 56/31 \\approx 1.81$。"
+        ],
+        "watchout": "注意 2021 卷中 WB=$1.5\\,\\text{ns}$、MEM=$3\\,\\text{ns}$，瓶颈仍是 MEM 段（$3.1\\,\\text{ns}$）。"
+      },
+      "videoQuery": "计算机系统结构 流水线改造 加速比",
+      "douyinQuery": "体系结构 5段流水线 加速比 计算"
+    },
+    {
+      "id": "arch-paper-2021mid-09",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "ID 阶段解析分支引发的不可避免 RAW 停顿",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 9,
+      "schoolBadge": "2021 期中真题卷 · 简答 #9",
+      "stem": "（2021 期中真题 Q5）假设在经典 5 段 MIPS 流水线中，所有分支指令均在 **ID 阶段**完成条件判定。请编写一段不超过 5 条指令的汇编代码，使得即便硬件配备了完备的数据前递（Forwarding），分支指令在 ID 阶段依然会触发 RAW 冒险并产生停顿，并说明停顿周期数。",
+      "correctAnswer": "示例 1（Load 后紧跟分支，停顿 2 拍）：\n`Loop: DADDI R2, R2, #4`\n`      LD    R4, 0(R2)`\n`      BNEZ  R4, Loop`\n示例 2（ALU 运算后紧跟分支，停顿 1 拍）：\n`DADDI R4, R1, R2`\n`BNEZ  R4, Loop`",
+      "analysis": "由于条件分支 `BNEZ` 在 **ID 阶段**就需要读取寄存器 `R4` 并比较是否为 0，而前置指令直到 EX 末（ALU 指令）或 MEM 末（Load 指令）才能产出 `R4` 的新值，因此即便开启全前递也必然发生 RAW 停顿：\n1. **Load → ID 分支（停顿 2 拍）**：\n   - `LD R4, 0(R2)`：IF(1) ID(2) EX(3) **MEM(4)** WB(5)（第 4 拍 MEM 末才拿到数据）；\n   - `BNEZ R4, Loop`：IF(2) **Stall(3) Stall(4)** ID(5) EX(6) MEM(7) WB(8)（第 5 拍经 MEM/WB→ID 前递读取 `R4`）。\n2. **ALU → ID 分支（停顿 1 拍）**：\n   - `DADDI R4, R1, R2`：IF(1) ID(2) **EX(3)** MEM(4) WB(5)（第 3 拍 EX 末产出结果）；\n   - `BNEZ R4, Loop`：IF(2) **Stall(3)** ID(4) EX(5) MEM(6) WB(7)（第 4 拍经 EX/MEM→ID 前递读取 `R4`）。",
+      "stepByStep": [
+        "明确根因：分支指令提前至 ID 阶段读取并比较寄存器，比常规指令在 EX 阶段用数提前了 1 个周期。",
+        "构造紧邻写后读（RAW）代码：紧邻 `LD` 停 2 拍，紧邻 ALU 指令停 1 拍。",
+        "给出对应流水节拍图验证停顿位置。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "示例 1（Load 后紧跟分支，停顿 2 拍）：\n`Loop: DADDI R2, R2, #4`\n`      LD    R4, 0(R2)`\n`      BNEZ  R4, Loop`\n示例 2（ALU 运算后紧跟分支，停顿 1 拍）：\n`DADDI R4, R1, R2`\n`BNEZ  R4, Loop`",
+        "oneLineReason": "明确根因：分支指令提前至 ID 阶段读取并比较寄存器，比常规指令在 EX 阶段用数提前了 1 个周期。",
+        "triggers": [
+          "要求构造一段代码，使 ID 阶段解析的分支在有前递时仍触发 RAW 停顿"
+        ],
+        "template": "生产指令紧贴 `BNEZ`：`LD → BNEZ` 必停 2 拍，`ADD/DADDI → BNEZ` 必停 1 拍。",
+        "steps": [
+          "明确根因：分支指令提前至 ID 阶段读取并比较寄存器，比常规指令在 EX 阶段用数提前了 1 个周期。",
+          "构造紧邻写后读（RAW）代码：紧邻 `LD` 停 2 拍，紧邻 ALU 指令停 1 拍。",
+          "给出对应流水节拍图验证停顿位置。"
+        ],
+        "watchout": "千万不要把生产指令和分支指令隔开超过 2 条指令，否则前递或寄存器堆内写后读就能完全消除停顿！"
+      },
+      "videoQuery": "计算机系统结构 ID阶段分支 RAW冒险 前递停顿",
+      "douyinQuery": "体系结构 分支提前到ID RAW停顿"
+    },
+    {
+      "id": "arch-paper-2021mid-10",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "7 指令循环依赖分析与无前递/全前递 5 段流水线时空图",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2021 期中真题卷",
+      "paperOrder": 10,
+      "schoolBadge": "2021 期中真题卷 · 综合 #10",
+      "stem": "（2021 期中真题 Q6 · 压轴）在经典 5 段 MIPS 流水线中执行如下循环体（假设分支指令在 ID 阶段完成判定，新 PC 在下一周期生效）：\n`I1: Loop: LD    R1, 0(R2)      ; load R1 from address 0+R2`\n`I2:       LD    R5, 2(R2)      ; load R5 from address 2+R2`\n`I3:       DADDI R5, R1, R5     ; R5 = R1 + R5`\n`I4:       SD    R5, 0(R2)      ; store R5 at address 0+R2`\n`I5:       DADDI R2, R2, #4     ; R2 = R2 + 4`\n`I6:       DSUB  R4, R3, R2     ; R4 = R3 - R2`\n`I7:       BNEZ  R4, Loop       ; branch to Loop if R4 != 0`\n（1）列出上述代码中所有数据依赖（指明寄存器、源指令与目的指令）；\n（2）在**无外部前递**、但寄存器堆支持同拍前半写后半读内部前递且分支采用冲洗处理的条件下，画出该序列的流水线时空图（不超过 20 周期）；\n（3）在**完备数据前递**且分支采用预测不采纳（Predict Not-Taken）的条件下，画出该序列的流水线时空图（不超过 15 周期）。",
+      "correctAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)；（2）无前递：第 1 轮 I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 `LD R1` 在第 17 拍开始 IF（16 拍/轮）；（3）全前递：I3 在第 5 拍停 1 拍（Load-Use），I7 在第 9 拍停 1 拍（ALU→ID 分支），第 10 拍 I7 完成 ID 并冲刷第 9 拍误取的顺序指令，下一轮 `LD R1` 在第 11 拍开始 IF（10 拍/轮）。",
+      "analysis": "（1）**全部数据依赖清单**：\n- `R1`：`1 → 3`（RAW）；\n- `R2`：`1 → 5`、`2 → 5`、`4 → 5`（WAR）；`5 → 6`（RAW）；\n- `R3`：无；\n- `R4`：`6 → 7`（RAW）；\n- `R5`：`2 → 3`（RAW 与 WAW）、`3 → 4`（RAW）。\n\n（2）**无外部前递（寄存器堆同拍 WB→ID 内部前递，分支冲洗，共 19 拍完成首轮、第 17 拍启动下轮）**：\n- `I1 (LD R1)`：F(1) D(2) X(3) M(4) W(5)\n- `I2 (LD R5)`：F(2) D(3) X(4) M(5) W(6)\n- `I3 (DADDI R5)`：F(3) s(4) s(5) D(6) X(7) M(8) W(9)（等 I2 第 6 拍 W）\n- `I4 (SD R5)`：F(6) s(7) s(8) D(9) X(10) M(11) W(12)（等 I3 第 9 拍 W）\n- `I5 (DADDI R2)`：F(9) D(10) X(11) M(12) W(13)\n- `I6 (DSUB R4)`：F(10) s(11) s(12) D(13) X(14) M(15) W(16)（等 I5 第 13 拍 W）\n- `I7 (BNEZ R4)`：F(13) s(14) s(15) D(16) X(17) M(18) W(19)（等 I6 第 16 拍 W）\n- `下一轮 I1 (LD R1)`：F(17) D(18) X(19) M(20) ...\n\n（3）**开启完备前递（预测不采纳，共 13 拍完成首轮、第 11 拍启动下轮）**：\n- `I1 (LD R1)`：F(1) D(2) X(3) M(4) W(5)\n- `I2 (LD R5)`：F(2) D(3) X(4) M(5) W(6)\n- `I3 (DADDI R5)`：F(3) D(4) s(5) X(6) M(7) W(8)（I2→I3 Load-Use 停 1 拍）\n- `I4 (SD R5)`：F(4) s(5) D(6) X(7) M(8) W(9)（EX/MEM→EX 前递 R5，0 额外停顿）\n- `I5 (DADDI R2)`：F(6) D(7) X(8) M(9) W(10)\n- `I6 (DSUB R4)`：F(7) D(8) X(9) M(10) W(11)（EX/MEM→EX 前递 R2）\n- `I7 (BNEZ R4)`：F(8) s(9) D(10) X(11) M(12) W(13)（I6→I7 ALU→ID 停 1 拍）\n- `顺序误取指令（被冲洗）`：F(9) s(10) s(11) s(12) s(13)（因预测不采纳在第 9 拍误取，第 10 拍确认跳转后作废）\n- `下一轮 I1 (LD R1)`：F(11) D(12) X(13) M(14) W(15)",
+      "stepByStep": [
+        "第（1）问按寄存器 R1~R5 逐一扫描写/读集合，确保 RAW、WAR、WAW 不遗漏。",
+        "第（2）问无前递遵循「下游 D 对齐上游 W」：I3(D=6)、I4(D=9)、I6(D=13)、I7(D=16)，下轮 I1(F=17)。",
+        "第（3）问全前递紧盯 2 处必停：I2→I3 Load-Use（第 5 拍）与 I6→I7 ALU→ID（第 9 拍），下轮 I1(F=11)。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)；（2）无前递：第 1 轮 I7 在第 16 拍完成 ID、第 19 拍写回，下一轮 `LD R1` 在第 17 拍开始 IF（16 拍/轮）；（3）全前递：I3 在第 5 拍停 1 拍（Load-Use），I7 在第 9 拍停 1 拍（ALU→ID 分支），第 10 拍 I7 完成 ID 并冲刷第 9 拍误取的顺序指令，下一轮 `LD R1` 在第 11 拍开始 IF（10 拍/轮）。",
+        "oneLineReason": "第（1）问按寄存器 R1~R5 逐一扫描写/读集合，确保 RAW、WAR、WAW 不遗漏。",
+        "triggers": [
+          "经典 7 指令循环流水线依赖排查 + 无前递/全前递时空图"
+        ],
+        "template": "无前递：D 对齐 W（16 拍/轮）；全前递：仅 Load-Use 与 ALU→ID 各停 1 拍（10 拍/轮）。",
+        "steps": [
+          "第（1）问按寄存器 R1~R5 逐一扫描写/读集合，确保 RAW、WAR、WAW 不遗漏。",
+          "第（2）问无前递遵循「下游 D 对齐上游 W」：I3(D=6)、I4(D=9)、I6(D=13)、I7(D=16)，下轮 I1(F=17)。",
+          "第（3）问全前递紧盯 2 处必停：I2→I3 Load-Use（第 5 拍）与 I6→I7 ALU→ID（第 9 拍），下轮 I1(F=11)。"
+        ],
+        "watchout": "官方答案中无前递图里第 4/6/7 条指令因上游滞留而在上游进入 D 的同拍才开始 F；无论把停顿画在 F 后还是延迟 F，每条指令的 D/X/M/W 周期均完全一致！"
+      },
+      "videoQuery": "计算机系统结构 流水线时空图 2021期中真题",
+      "douyinQuery": "体系结构 7指令 流水线 时空图"
+    },
+    {
+      "id": "arch-paper-2022mid-01",
+      "courseId": "arch",
+      "chapter": "第2章 指令集架构与编码优化",
+      "knowledgePoint": "Load-Store 指令集特征",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 1,
+      "schoolBadge": "2022 期中真题卷 · 判断 #1",
+      "stem": "（2022 期中真题卷 Q1-1）判断正误：Load-Store 体系结构意味着算术逻辑（ALU）指令可以直接从主存加载数据或直接向主存写回数据。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。Load-Store（寄存器-寄存器型）架构的核心规则是：只有显式的 `Load` 和 `Store` 指令才能访问主存，所有 ALU 运算指令的操作数都必须来自通用寄存器，不能直接访存。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "Load-Store 架构中 ALU 指令只能读写寄存器，绝不能直接访存。",
+        "quickTrick": "一看到「Load-Store + ALU 直接访存」，秒判错！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：允许 ALU 直接访存的是 Register-Memory（如 x86）或 Memory-Memory 架构，而非 Load-Store。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：RISC Load-Store 架构严格隔离访存与运算，仅 Load/Store 指令可访问主存。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 Load-Store 体系结构 特点",
+      "douyinQuery": "体系结构 Load-Store 判断"
+    },
+    {
+      "id": "arch-paper-2022mid-02",
+      "courseId": "arch",
+      "chapter": "第1章 量化设计与性能评测",
+      "knowledgePoint": "CPU 性能铁三角公式",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 2,
+      "schoolBadge": "2022 期中真题卷 · 判断 #2",
+      "stem": "（2022 期中真题卷 Q1-2）判断正误：一个程序的 CPU 执行时间满足公式 $\\text{CPU Time} = \\text{Instruction Count} \\times \\text{Clock Cycle Time}$。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。完整的 CPU 性能铁三角公式为 $\\text{CPU Time} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$。题干漏掉了每条指令平均时钟周期数 $\\text{CPI}$（仅在单周期无停顿 $\\text{CPI}=1$ 时才退化为该式）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "漏掉了关键因子 $\\text{CPI}$，完整铁三角应为 $\\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$。",
+        "quickTrick": "CPU 时间三要素「指令数 × CPI × 时钟周期」，缺一不可！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：公式遗漏了平均每条指令周期数 CPI。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：标准公式必须乘上 CPI，故原命题错误。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 CPU执行时间 铁三角公式",
+      "douyinQuery": "体系结构 CPU Time 公式"
+    },
+    {
+      "id": "arch-paper-2022mid-03",
+      "courseId": "arch",
+      "chapter": "第2章 指令集架构与编码优化",
+      "knowledgePoint": "程序计数器 PC 的功能",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 3,
+      "schoolBadge": "2022 期中真题卷 · 判断 #3",
+      "stem": "（2022 期中真题卷 Q1-3）判断正误：程序计数器（PC）用于指向一条准备被取指执行的指令地址。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "对",
+      "analysis": "正确答案：对。程序计数器（Program Counter, PC）是 CPU 中保存下一条待取指/待执行指令存储器地址的专用寄存器，顺序执行时每次递增指令字节长度，遇分支跳转时更新为目标地址。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "对",
+        "oneLineReason": "PC 寄存器存放下一条待取指执行指令的地址，命题正确。",
+        "quickTrick": "PC = Next Instruction Address，送分判断题！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": true,
+            "reason": "正确：PC 始终指向即将被取指执行的指令地址。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": false,
+            "reason": "错误：这正是程序计数器（PC）的标准定义。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 程序计数器 PC 作用",
+      "douyinQuery": "体系结构 PC 寄存器"
+    },
+    {
+      "id": "arch-paper-2022mid-04",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "数据依赖类型识别（WAW vs WAR）",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 4,
+      "schoolBadge": "2022 期中真题卷 · 判断 #4",
+      "stem": "（2022 期中真题卷 Q1-4）判断正误：在指令序列 `LW R1, 0(R2)` 后紧跟 `ADD R1, R2, R3` 中，这两条指令之间存在 WAR（反相关）依赖。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。第一条指令写 `R1`、读 `R2`；第二条指令写 `R1`、读 `R2, R3`。两者对同一目的寄存器 `R1` 连续写入，属于 **WAW（输出相关）**；第二条并未改写第一条所读的 `R2`，因此不存在 WAR 依赖。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "两条指令同写 `R1` 构成 WAW（输出相关），而非 WAR。",
+        "quickTrick": "先列读写集合：`I1(W:R1, R:R2)`、`I2(W:R1, R:R2,R3)` → 仅 `W→W(R1)` 即 WAW！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：I2 未写 I1 所读的 R2，故无 WAR。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：两者共同写入 R1，存在的是 WAW 依赖而非 WAR。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 RAW WAR WAW 辨析",
+      "douyinQuery": "体系结构 WAW WAR 判断"
+    },
+    {
+      "id": "arch-paper-2022mid-05",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "名相关（WAR/WAW）与真相关（RAW）",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 5,
+      "schoolBadge": "2022 期中真题卷 · 判断 #5",
+      "stem": "（2022 期中真题卷 Q1-5）判断正误：反相关（WAR）和输出相关（WAW）属于真数据相关，因为它们既不能由编译器消除，也不能由硬件消除。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。只有 **RAW** 才是反映真实数据流动的真数据相关；**WAR** 和 **WAW** 均属于**名相关（Name Dependence）**，只是复用了相同的寄存器名，完全可以通过编译器静态寄存器重命名或硬件动态重命名（如 Tomasulo 保留站/物理寄存器堆）彻底消除。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "WAR 和 WAW 是名相关而非真相关，均可借由寄存器重命名消除。",
+        "quickTrick": "真相关只有 RAW；WAR/WAW 都是假相关（名相关），重命名即可消灭！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：WAR 和 WAW 是名相关，软硬件重命名均可消除。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：仅 RAW 是真数据相关，故原命题错误。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 名相关 寄存器重命名",
+      "douyinQuery": "体系结构 真相关 名相关"
+    },
+    {
+      "id": "arch-paper-2022mid-06",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "结构冒险、数据冒险与控制冒险的区别",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 6,
+      "schoolBadge": "2022 期中真题卷 · 简答 #6",
+      "stem": "（2022 期中真题 Q2）简述流水线中结构冒险（Structural Hazards）、数据冒险（Data Hazards）和控制冒险（Control Hazards）三者的区别。",
+      "correctAnswer": "1. **结构冒险**：硬件资源冲突——多条处于不同流水段的指令在同一周期争用同一个硬件部件（如统一存储器、单端口寄存器堆）。\n2. **数据冒险**：指令间数据依赖——后续指令需要读写与前序未完成指令相同的寄存器/内存数据（含 RAW、WAR、WAW）。\n3. **控制冒险**：控制流不确定——分支或跳转指令在确定跳转方向和目标地址之前，流水线无法确定下一条应取指的指令地址。",
+      "analysis": "【得分要点】分别围绕三大冒险的本质根因作答，并顺带点明各自典型化解手段：\n- **结构冒险**：本质是硬件电路层面的资源竞争（化解：分离指令 Cache 与数据 Cache、部件流水化或增设硬件副本）；\n- **数据冒险**：本质是指令间数据依赖未满足导致的读写错序（化解：定向前递、硬件互锁、寄存器重命名）；\n- **控制冒险**：本质是下一条取指 PC 依赖于前置分支/跳转指令的执行结果（化解：判定前移至 ID、动态分支预测与 BTB、分支延迟槽）。",
+      "stepByStep": [
+        "从「硬件资源竞争 / 数据依赖 / 下一条取指地址（PC）依赖」三方面明确区分。",
+        "补充各自典型化解手段：分离 Cache、数据前递、动态分支预测。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "1. **结构冒险**：硬件资源冲突——多条处于不同流水段的指令在同一周期争用同一个硬件部件（如统一存储器、单端口寄存器堆）。\n2. **数据冒险**：指令间数据依赖——后续指令需要读写与前序未完成指令相同的寄存器/内存数据（含 RAW、WAR、WAW）。\n3. **控制冒险**：控制流不确定——分支或跳转指令在确定跳转方向和目标地址之前，流水线无法确定下一条应取指的指令地址。",
+        "oneLineReason": "从「硬件资源竞争 / 数据依赖 / 下一条取指地址（PC）依赖」三方面明确区分。",
+        "triggers": [
+          "问结构冒险、数据冒险、控制冒险的区别"
+        ],
+        "template": "结构 = 抢硬件；数据 = 等/覆数据；控制 = 猜分支地址。",
+        "steps": [
+          "从「硬件资源竞争 / 数据依赖 / 下一条取指地址（PC）依赖」三方面明确区分。",
+          "补充各自典型化解手段：分离 Cache、数据前递、动态分支预测。"
+        ],
+        "watchout": "避免只举例子不下定义，先给核心定义再补充 1 个例子最稳妥。"
+      },
+      "videoQuery": "计算机系统结构 三大流水线冒险 区别",
+      "douyinQuery": "体系结构 结构数据控制冒险"
+    },
+    {
+      "id": "arch-paper-2022mid-08",
+      "courseId": "arch",
+      "chapter": "第1章 量化设计与性能评测",
+      "knowledgePoint": "Amdahl 定律：单部件加速与带负面拖累的综合加速比",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 8,
+      "schoolBadge": "2022 期中真题卷 · 综合 #8",
+      "stem": "（2022 期中真题 Q4）某新型浮点运算部件将浮点运算速度提高到原来的 $2$ 倍。在某应用程序中，有 $\\dfrac{1}{5}$（即 $20\\%$）的指令执行时间属于浮点运算。\n（1）若忽略对其他指令的负面影响，系统的整体加速比是多少？\n（2）假设上述浮点部件的加速改造导致 Load 与 Store 访存操作变慢，产生了 $1.2\\times$（耗时变为原来的 $1.2$ 倍）的减速。已知 Load 指令占总执行时间的 $15\\%$、Store 指令占总执行时间的 $10\\%$，求此时系统的有效整体加速比。",
+      "correctAnswer": "（1）$S_1 = \\dfrac{10}{9} \\approx 1.111$；（2）$S_2 = \\dfrac{20}{19} \\approx 1.0526$。",
+      "analysis": "设原始程序总执行时间为 $T_{\\text{old}} = 1$：\n（1）**仅加速浮点运算（$F_{\\text{FP}} = \\frac{1}{5} = 0.20$，$S_{\\text{FP}} = 2$）**：\n$$T_{\\text{new},1} = (1 - 0.20) + \\frac{0.20}{2} = 0.80 + 0.10 = 0.90$$\n$$S_1 = \\frac{1}{0.90} = \\frac{10}{9} \\approx 1.111$$\n（2）**同时计入 Load/Store 减速（$F_{\\text{LS}} = 15\\% + 10\\% = 25\\%$，耗时变为 $1.2$ 倍即等效加速比 $1/1.2$）**：\n未受影响的其他指令占比为 $F_{\\text{other}} = 1 - 20\\% - 25\\% = 55\\%$，故新总执行时间为：\n$$T_{\\text{new},2} = 0.55 + \\frac{0.20}{2} + 0.25 \\times 1.2 = 0.55 + 0.10 + 0.30 = 0.95$$\n$$S_2 = \\frac{1}{0.95} = \\frac{20}{19} \\approx 1.0526$$",
+      "stepByStep": [
+        "第（1）问直接代入标准 Amdahl 定律：$1 / (0.8 + 0.2/2) = 10/9 \\approx 1.111$。",
+        "第（2）问将总时间拆为三段：未受影响 $55\\%$ + 浮点 $20\\%$（除 2）+ Load/Store $25\\%$（乘 1.2）。",
+        "求新时间 $0.55 + 0.10 + 0.30 = 0.95$，取倒数得 $20/19 \\approx 1.0526$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）$S_1 = \\dfrac{10}{9} \\approx 1.111$；（2）$S_2 = \\dfrac{20}{19} \\approx 1.0526$。",
+        "oneLineReason": "第（1）问直接代入标准 Amdahl 定律：$1 / (0.8 + 0.2/2) = 10/9 \\approx 1.111$。",
+        "triggers": [
+          "某部件加速导致另一类指令（Load/Store）减速，求有效整体加速比"
+        ],
+        "template": "分段算新耗时：$T_{\\text{new}} = F_{\\text{不变}} + \\dfrac{F_{\\text{快}}}{S_{\\text{快}}} + F_{\\text{慢}} \\times D_{\\text{慢}}$，再取 $1/T_{\\text{new}}$。",
+        "steps": [
+          "第（1）问直接代入标准 Amdahl 定律：$1 / (0.8 + 0.2/2) = 10/9 \\approx 1.111$。",
+          "第（2）问将总时间拆为三段：未受影响 $55\\%$ + 浮点 $20\\%$（除 2）+ Load/Store $25\\%$（乘 1.2）。",
+          "求新时间 $0.55 + 0.10 + 0.30 = 0.95$，取倒数得 $20/19 \\approx 1.0526$。"
+        ],
+        "watchout": "千万别把「1.2x slowdown」错除 1.2！减速 1.2 倍意味着耗时**乘以** $1.2$（等效加速比为 $1/1.2$）！"
+      },
+      "videoQuery": "计算机系统结构 Amdahl定律 减速 折中加速比",
+      "douyinQuery": "体系结构 Amdahl 浮点加速 访存减速"
+    },
+    {
+      "id": "arch-paper-2022mid-10",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "4段流水线 Always-Untaken 分支策略 CPI 计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 10,
+      "schoolBadge": "2022 期中真题卷 · 综合 #10",
+      "stem": "（2022 期中真题 Q6）假设某处理器采用「总是预测不采纳（Always-Untaken）」作为分支预测技术，程序中各类分支占比如下：\n- 条件分支（Conditional Branches）：占 $20\\%$（其中 $50\\%$ 采纳、$50\\%$ 不采纳）；\n- 无条件跳转与过程调用（Jumps and Calls）：占 $5\\%$。\n考察一条 4 段流水线：Jumps and Calls 在第 $2$ 段末尾解析完毕，条件分支在第 $3$ 段末尾解析完毕。忽略其他流水线停顿，求该机器的平均 $\\text{CPI}$。",
+      "correctAnswer": "$\\text{CPI} = 1.25$。",
+      "analysis": "按 Always-Untaken 预测策略分析每类指令引入的额外停顿周期：\n1. **Jumps and Calls（占比 $5\\%$）**：无条件跳转，第 2 段末尾解析，每次必定产生 **$2 - 1 = 1$ 个停顿周期**；\n2. **实际采纳的条件分支（占比 $20\\% \\times 50\\% = 10\\%$）**：预测失败，第 3 段末尾解析，产生 **$3 - 1 = 2$ 个停顿周期**；\n3. **实际不采纳的条件分支（占比 $20\\% \\times 50\\% = 10\\%$）**：预测成功，产生 **$0$ 个停顿周期**。\n\n综上，该 4 段流水线的平均 $\\text{CPI}$ 为：\n$$\\text{CPI} = 1 + 5\\% \\times 1 + 20\\% \\times 50\\% \\times 2 + 20\\% \\times 50\\% \\times 0 = 1 + 0.05 + 0.20 = 1.25$$",
+      "stepByStep": [
+        "确定惩罚：Jump 第 2 段末解析 $\\Rightarrow$ 1 拍停顿；采纳条件分支第 3 段末解析 $\\Rightarrow$ 2 拍停顿；不采纳 $\\Rightarrow$ 0 拍。",
+        "按指令频率加权：$\\text{CPI} = 1 + 0.05 \\times 1 + 0.20 \\times 0.50 \\times 2 = 1.25$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "$\\text{CPI} = 1.25$。",
+        "oneLineReason": "确定惩罚：Jump 第 2 段末解析 $\\Rightarrow$ 1 拍停顿；采纳条件分支第 3 段末解析 $\\Rightarrow$ 2 拍停顿；不采纳 $\\Rightarrow$ 0 拍。",
+        "triggers": [
+          "4 段流水线 Always-Untaken 分支策略求 CPI"
+        ],
+        "template": "$\\text{CPI} = 1 + f_{\\text{jump}}(k_1 - 1) + f_{\\text{cond}} \\cdot P_{\\text{taken}}(k_2 - 1)$。",
+        "steps": [
+          "确定惩罚：Jump 第 2 段末解析 $\\Rightarrow$ 1 拍停顿；采纳条件分支第 3 段末解析 $\\Rightarrow$ 2 拍停顿；不采纳 $\\Rightarrow$ 0 拍。",
+          "按指令频率加权：$\\text{CPI} = 1 + 0.05 \\times 1 + 0.20 \\times 0.50 \\times 2 = 1.25$。"
+        ],
+        "watchout": "切记无条件跳转 Jump 无论怎么预测不采纳都会跳，一定会吃满 $(k_1 - 1)$ 拍惩罚！"
+      },
+      "videoQuery": "计算机系统结构 4段流水线 Always-Untaken CPI",
+      "douyinQuery": "体系结构 分支预测 CPI 计算"
+    },
+    {
+      "id": "arch-paper-2022mid-11",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "ID 阶段分支指令在全前递下的 RAW 冒险代码构造",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 11,
+      "schoolBadge": "2022 期中真题卷 · 简答 #11",
+      "stem": "（2022 期中真题 Q7）假设在经典 5 段 MIPS 流水线中，所有分支指令都在 **ID 阶段**完成解析。请写出一小段汇编代码，使得即便存在完备的数据前递（Data Forwarding），分支指令在 ID 阶段仍然会导致 RAW 数据冒险。",
+      "correctAnswer": "示例（Load 后紧跟分支，停顿 2 拍）：\n`Loop: DADDI R1, R1, #4`\n`      LD    R2, 0(R1)`\n`      BNEZ  R2, Loop`\n（或任意写寄存器 `R2` 的 ALU 指令如 `DADDI R2, R3, #1` 紧接 `BNEZ R2, Loop`，停顿 1 拍）",
+      "analysis": "因为 `BNEZ` 在 **ID 阶段**就需要比较源寄存器 `R2` 的值以决定是否跳转，比普通运算指令（在 EX 阶段用数）提前了 1 个周期：\n- 若紧邻前一条是 `LD R2, 0(R1)`，`R2` 直到第 4 拍 MEM 末才从数据存储器读出，因此 `BNEZ` 必须在 ID 前**停顿 2 拍**（第 5 拍经 MEM/WB→ID 前递）；\n- 若紧邻前一条是 `DADDI R2, R3, #1` 等 ALU 指令，`R2` 直到第 3 拍 EX 末才算出，因此 `BNEZ` 必须在 ID 前**停顿 1 拍**（第 4 拍经 EX/MEM→ID 前递）。",
+      "stepByStep": [
+        "核心思路：让一条修改寄存器 `Rx` 的指令紧贴在读取 `Rx` 的条件分支指令（如 `BNEZ Rx, Loop`）之前。",
+        "点明为何前递无法完全消除：分支在 ID 就要用值，而 ALU 结果在 EX 末产出（停 1 拍）、LD 结果在 MEM 末产出（停 2 拍）。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "示例（Load 后紧跟分支，停顿 2 拍）：\n`Loop: DADDI R1, R1, #4`\n`      LD    R2, 0(R1)`\n`      BNEZ  R2, Loop`\n（或任意写寄存器 `R2` 的 ALU 指令如 `DADDI R2, R3, #1` 紧接 `BNEZ R2, Loop`，停顿 1 拍）",
+        "oneLineReason": "核心思路：让一条修改寄存器 `Rx` 的指令紧贴在读取 `Rx` 的条件分支指令（如 `BNEZ Rx, Loop`）之前。",
+        "triggers": [
+          "要求手写代码展示 ID 阶段分支在有前递时仍触发 RAW 冒险"
+        ],
+        "template": "两行必杀：`LD R2, 0(R1)` + `BNEZ R2, Loop`（停 2 拍），或 `ADD R2, R1, R3` + `BNEZ R2, Loop`（停 1 拍）。",
+        "steps": [
+          "核心思路：让一条修改寄存器 `Rx` 的指令紧贴在读取 `Rx` 的条件分支指令（如 `BNEZ Rx, Loop`）之前。",
+          "点明为何前递无法完全消除：分支在 ID 就要用值，而 ALU 结果在 EX 末产出（停 1 拍）、LD 结果在 MEM 末产出（停 2 拍）。"
+        ],
+        "watchout": "确保前后两条指令的寄存器号严格对应（前写后读同一个寄存器）！"
+      },
+      "videoQuery": "计算机系统结构 ID分支 RAW冒险 前递",
+      "douyinQuery": "体系结构 分支 RAW 停顿 代码"
+    },
+    {
+      "id": "arch-paper-2022mid-12",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "7 指令循环依赖分析与无前递/全前递 5 段流水线时空图",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2022 期中真题卷",
+      "paperOrder": 12,
+      "schoolBadge": "2022 期中真题卷 · 综合 #12",
+      "stem": "（2022 期中真题 Q8 · 压轴）考察如下经典 5 段 MIPS 流水线循环代码（假设分支指令在 ID 阶段完成判定，新 PC 在下一周期生效）：\n`I1: Loop: LD    R1, 0(R2)      ; load R1 from address 0+R2`\n`I2:       LD    R5, 2(R2)      ; load R5 from address 2+R2`\n`I3:       DADDI R5, R1, R5     ; R5 = R1 + R5`\n`I4:       SD    R5, 0(R2)      ; store R5 at address 0+R2`\n`I5:       DADDI R2, R2, #4     ; R2 = R2 + 4`\n`I6:       DSUB  R4, R3, R2     ; R4 = R3 - R2`\n`I7:       BNEZ  R4, Loop       ; branch to Loop if R4 != 0`\n（1）列出上述代码中的所有数据依赖（写明寄存器、源指令与目的指令）；\n（2）在无外部前递旁路、但寄存器堆支持同拍写后读内部前递且分支采用冲洗处理的条件下，画出流水线时空图（不超过 20 周期）；\n（3）在配备完备数据前递旁路且分支采用预测不采纳策略的条件下，画出流水线时空图（不超过 15 周期）。",
+      "correctAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)；（2）无前递：首轮 I7 于第 16 拍 ID、第 19 拍 WB，下一轮 I1 于第 17 拍取指（16 拍/轮）；（3）全前递：I3 于第 5 拍停 1 拍（Load-Use），I7 于第 9 拍停 1 拍（ALU→ID），首轮 I7 于第 10 拍 ID、第 13 拍 WB，下一轮 I1 于第 11 拍取指（10 拍/轮）。",
+      "analysis": "（1）**全部数据依赖排查**：\n- `R1`：`1 → 3`（RAW）；\n- `R2`：`1 → 5`、`2 → 5`、`4 → 5`（WAR）；`5 → 6`（RAW）；\n- `R3`：无；\n- `R4`：`6 → 7`（RAW）；\n- `R5`：`2 → 3`（RAW 与 WAW）、`3 → 4`（RAW）。\n\n（2）**无外部前递时空图（同拍寄存器堆前半写后半读，16 拍/轮）**：\n- `I1 (LD R1)`：F(1) D(2) X(3) M(4) W(5)\n- `I2 (LD R5)`：F(2) D(3) X(4) M(5) W(6)\n- `I3 (DADDI R5)`：F(3) s(4) s(5) D(6) X(7) M(8) W(9)\n- `I4 (SD R5)`：F(6) s(7) s(8) D(9) X(10) M(11) W(12)\n- `I5 (DADDI R2)`：F(9) D(10) X(11) M(12) W(13)\n- `I6 (DSUB R4)`：F(10) s(11) s(12) D(13) X(14) M(15) W(16)\n- `I7 (BNEZ R4)`：F(13) s(14) s(15) D(16) X(17) M(18) W(19)\n- `下轮 I1`：F(17) D(18) X(19) M(20)\n\n（3）**全前递时空图（预测不采纳，10 拍/轮）**：\n- `I1 (LD R1)`：F(1) D(2) X(3) M(4) W(5)\n- `I2 (LD R5)`：F(2) D(3) X(4) M(5) W(6)\n- `I3 (DADDI R5)`：F(3) D(4) s(5) X(6) M(7) W(8)（I2→I3 Load-Use 停 1 拍）\n- `I4 (SD R5)`：F(4) s(5) D(6) X(7) M(8) W(9)\n- `I5 (DADDI R2)`：F(6) D(7) X(8) M(9) W(10)\n- `I6 (DSUB R4)`：F(7) D(8) X(9) M(10) W(11)\n- `I7 (BNEZ R4)`：F(8) s(9) D(10) X(11) M(12) W(13)（I6→I7 ALU→ID 停 1 拍）\n- `误取顺序指令`：F(9) s(10)（被冲刷作废）\n- `下轮 I1`：F(11) D(12) X(13) M(14) W(15)",
+      "stepByStep": [
+        "逐寄存器排查全部 RAW、WAR、WAW，切忌漏掉 `R2` 上的 `1→5, 2→5` WAR 以及 `R5` 上的 `2→3` WAW。",
+        "无前递按「下游 D 对齐上游 W」排布，下轮 I1 在第 17 拍取指。",
+        "全前递识别 2 个必停周期（第 5 拍与第 9 拍），下轮 I1 在第 11 拍取指。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）数据依赖：`R1`：1→3(RAW)；`R2`：1→5、2→5、4→5(WAR)，5→6(RAW)；`R3`：无；`R4`：6→7(RAW)；`R5`：2→3(RAW、WAW)，3→4(RAW)；（2）无前递：首轮 I7 于第 16 拍 ID、第 19 拍 WB，下一轮 I1 于第 17 拍取指（16 拍/轮）；（3）全前递：I3 于第 5 拍停 1 拍（Load-Use），I7 于第 9 拍停 1 拍（ALU→ID），首轮 I7 于第 10 拍 ID、第 13 拍 WB，下一轮 I1 于第 11 拍取指（10 拍/轮）。",
+        "oneLineReason": "逐寄存器排查全部 RAW、WAR、WAW，切忌漏掉 `R2` 上的 `1→5, 2→5` WAR 以及 `R5` 上的 `2→3` WAW。",
+        "triggers": [
+          "7 指令循环数据依赖排查 + 无前递/全前递 5 段流水线时空图"
+        ],
+        "template": "无前递 16 拍/轮（4 处双拍停顿）；全前递 10 拍/轮（仅 2 处单拍停顿 + 1 拍分支冲刷）。",
+        "steps": [
+          "逐寄存器排查全部 RAW、WAR、WAW，切忌漏掉 `R2` 上的 `1→5, 2→5` WAR 以及 `R5` 上的 `2→3` WAW。",
+          "无前递按「下游 D 对齐上游 W」排布，下轮 I1 在第 17 拍取指。",
+          "全前递识别 2 个必停周期（第 5 拍与第 9 拍），下轮 I1 在第 11 拍取指。"
+        ],
+        "watchout": "最常见的丢分点：① 第（1）问漏写 WAR（`1→5, 2→5, 4→5`）和 WAW（`2→3`）；② 第（3）问漏画 `DSUB → BNEZ` 的 1 拍 ID 前停顿！"
+      },
+      "videoQuery": "计算机系统结构 2022期中真题 流水线时空图",
+      "douyinQuery": "体系结构 流水线时空图 压轴"
+    },
+    {
+      "id": "arch-paper-2020fin-01",
+      "courseId": "arch",
+      "chapter": "第2章 指令集架构与编码优化",
+      "knowledgePoint": "MIPS 访存指令寻址方式（基址寻址 vs PC 相对寻址）",
+      "type": "判断",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 1,
+      "schoolBadge": "2020 期末回忆版 · 判断 #1",
+      "stem": "（2020 期末回忆版 · 判断代表题）判断正误：MIPS 中的 `LW`（Load Word）指令采用的是 PC 相对寻址（PC-relative addressing）。",
+      "options": [
+        "对",
+        "错"
+      ],
+      "correctAnswer": "错",
+      "analysis": "正确答案：错。`LW Rt, offset(Rs)` 计算有效地址的方式为 $\\text{EA} = \\text{Regs}[R_s] + \\text{SignExt}(\\text{offset})$，属于**基址/偏移量寻址（Base / Displacement Addressing）**；而采用 **PC 相对寻址（PC-relative addressing）** 的是条件分支指令（如 `BEQ`、`BNE`）。",
+      "examMode": {
+        "kind": "objective",
+        "shortAnswer": "错",
+        "oneLineReason": "`LW` 采用基址偏移寻址（Base/Displacement），PC 相对寻址属于条件分支指令（BEQ/BNE）。",
+        "quickTrick": "LW/SW = 基址寻址（Base）；BEQ/BNE = PC 相对寻址（PC-relative），别搞混！",
+        "optionReasons": [
+          {
+            "letter": "对",
+            "isCorrect": false,
+            "reason": "错误：PC 相对寻址用于条件分支指令目标地址计算，不用于 LW 访存。"
+          },
+          {
+            "letter": "错",
+            "isCorrect": true,
+            "reason": "正确：LW 使用基址寄存器加 16 位有符号立即数偏移，即基址（偏移量）寻址。"
+          }
+        ]
+      },
+      "videoQuery": "计算机系统结构 MIPS 寻址方式 LW 基址寻址 PC相对寻址",
+      "douyinQuery": "体系结构 LW 寻址方式 判断"
+    },
+    {
+      "id": "arch-paper-2020fin-02",
+      "courseId": "arch",
+      "chapter": "第5章 存储器层次结构优化",
+      "knowledgePoint": "局部性原理与时间局部性、空间局部性",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 2,
+      "schoolBadge": "2020 期末回忆版 · 简答 #2",
+      "stem": "（2020 期末回忆版 · 简答 #1）简述局部性原理（Principle of Locality），并说明它如何导出时间局部性（Temporal Locality）和空间局部性（Spatial Locality）。",
+      "correctAnswer": "1. **局部性原理（Principle of Locality）**：程序在执行过程中并不会均匀随机地访问整个地址空间，而是倾向于在任意给定时间段内集中访问指令和数据中相对较小的一部分（经验规律：程序约 $90\\%$ 的执行时间花在约 $10\\%$ 的代码上）。\n2. **时间局部性（Temporal Locality）**：由局部性原理在「时间维度」导出——近期刚被访问过的数据或指令，在不久的将来很可能再次被访问（例如循环体指令、循环计数器、累加变量）。硬件据此将最近访问的项保留在离 CPU 最近的 Cache 中。\n3. **空间局部性（Spatial Locality）**：由局部性原理在「空间维度」导出——地址上与近期被访问项相邻的数据或指令，在不久的将来很可能被访问（例如顺序取指、按行遍历数组）。硬件据此以「块（Cache Line）」为单位将相邻字节一并调入 Cache。",
+      "analysis": "局部性原理是整个**存储器层次结构（Memory Hierarchy）**得以以接近主存的价格提供接近 SRAM 速度的理论基石：\n- **核心规律（90/10 法则）**：程序执行具有高度集中的工作集特征，访问呈现强可预测性。\n- **导出时间局部性** $\\rightarrow$ 驱动 Cache 的「保留最近访问数据」与 LRU 替换策略；\n- **导出空间局部性** $\\rightarrow$ 驱动 Cache 的「按块（Block/Line）传输」与硬件预取策略。",
+      "stepByStep": [
+        "定义局部性原理：程序倾向于反复访问局部小范围地址（90/10 经验法则）。",
+        "阐述时间局部性（刚访问过的很快再访问，如循环代码/变量）及对应的 Cache 保留机制。",
+        "阐述空间局部性（相邻地址很快被访问，如顺序指令/数组）及对应的按块调入机制。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "1. **局部性原理（Principle of Locality）**：程序在执行过程中并不会均匀随机地访问整个地址空间，而是倾向于在任意给定时间段内集中访问指令和数据中相对较小的一部分（经验规律：程序约 $90\\%$ 的执行时间花在约 $10\\%$ 的代码上）。\n2. **时间局部性（Temporal Locality）**：由局部性原理在「时间维度」导出——近期刚被访问过的数据或指令，在不久的将来很可能再次被访问（例如循环体指令、循环计数器、累加变量）。硬件据此将最近访问的项保留在离 CPU 最近的 Cache 中。\n3. **空间局部性（Spatial Locality）**：由局部性原理在「空间维度」导出——地址上与近期被访问项相邻的数据或指令，在不久的将来很可能被访问（例如顺序取指、按行遍历数组）。硬件据此以「块（Cache Line）」为单位将相邻字节一并调入 Cache。",
+        "oneLineReason": "定义局部性原理：程序倾向于反复访问局部小范围地址（90/10 经验法则）。",
+        "triggers": [
+          "简述局部性原理及其如何导出时间局部性与空间局部性"
+        ],
+        "template": "总述 90/10 集中访问规律 → 时间维度（刚用过再用，保留在顶层）→ 空间维度（邻居马上用，按块调入）。",
+        "steps": [
+          "定义局部性原理：程序倾向于反复访问局部小范围地址（90/10 经验法则）。",
+          "阐述时间局部性（刚访问过的很快再访问，如循环代码/变量）及对应的 Cache 保留机制。",
+          "阐述空间局部性（相邻地址很快被访问，如顺序指令/数组）及对应的按块调入机制。"
+        ],
+        "watchout": "题目明确问「how it leads to temporal & spatial locality」，务必既写定义又各举 1 个程序例子并联系存储层次设计！"
+      },
+      "videoQuery": "计算机系统结构 局部性原理 时间局部性 空间局部性",
+      "douyinQuery": "体系结构 局部性原理 简答"
+    },
+    {
+      "id": "arch-paper-2020fin-03",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "控制冒险的定义与经典化解技术",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 3,
+      "schoolBadge": "2020 期末回忆版 · 简答 #3",
+      "stem": "（2020 期末回忆版 · 简答 #2）简述什么是控制冒险（Control Hazard），并给出至少 $3$ 种处理控制冒险的技术。",
+      "correctAnswer": "1. **控制冒险定义**：由分支（Branch）、跳转（Jump）或异常等改变程序计数器（PC）控制流的指令引起；在分支条件是否成立以及目标地址尚未计算出来之前，流水线无法确定下一条应该取哪条指令，从而引发取指停顿或错误路径冲刷。\n2. **典型处理技术（任选至少 3 种展开）**：\n   - **① 冻结/冲刷流水线（Freeze / Flush / Stall）**：遇到分支即停顿取指直到分支解析完成，硬件最简单但惩罚最高。\n   - **② 缩短分支延迟（提前解析）**：增加专用比较器与地址加法器，将分支判定与目标计算前移至 ID 阶段，减少停顿拍数。\n   - **③ 静态分支预测（Predict Not-Taken / Taken）**：先假定分支不采纳（顺序继续取指），若实际采纳再冲刷误取指令并从目标地址重取。\n   - **④ 动态分支预测（1-bit / 2-bit 饱和计数器 + BTB）**：利用分支历史表（BHT）预测方向，并配合分支目标缓存（BTB）在 IF 阶段直接预测目标 PC，将正确预测的跳转惩罚降至 0 拍。\n   - **⑤ 分支延迟槽（Delayed Branch）**：由编译器将一条与分支结果无关的有效指令调度到分支之后的延迟槽中执行，隐藏分支延迟。",
+      "analysis": "【高分作答结构】先用一句话精准界定控制冒险的成因（PC 控制流依赖导致取指不确定），再从「硬件前移判定」「静态/动态预测（BHT+BTB）」「编译器调度（延迟槽）」「最简停顿冲刷」中条理清晰地写出 3～5 种技术及各自作用。",
+      "stepByStep": [
+        "精准定义控制冒险：分支/跳转改变 PC 控制流，判定前无法确定下条取指地址。",
+        "至少列举 3 种技术并简述机理（推荐：静态预测不采纳、动态分支预测/BTB、分支延迟槽、判定前移至 ID）。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "1. **控制冒险定义**：由分支（Branch）、跳转（Jump）或异常等改变程序计数器（PC）控制流的指令引起；在分支条件是否成立以及目标地址尚未计算出来之前，流水线无法确定下一条应该取哪条指令，从而引发取指停顿或错误路径冲刷。\n2. **典型处理技术（任选至少 3 种展开）**：\n   - **① 冻结/冲刷流水线（Freeze / Flush / Stall）**：遇到分支即停顿取指直到分支解析完成，硬件最简单但惩罚最高。\n   - **② 缩短分支延迟（提前解析）**：增加专用比较器与地址加法器，将分支判定与目标计算前移至 ID 阶段，减少停顿拍数。\n   - **③ 静态分支预测（Predict Not-Taken / Taken）**：先假定分支不采纳（顺序继续取指），若实际采纳再冲刷误取指令并从目标地址重取。\n   - **④ 动态分支预测（1-bit / 2-bit 饱和计数器 + BTB）**：利用分支历史表（BHT）预测方向，并配合分支目标缓存（BTB）在 IF 阶段直接预测目标 PC，将正确预测的跳转惩罚降至 0 拍。\n   - **⑤ 分支延迟槽（Delayed Branch）**：由编译器将一条与分支结果无关的有效指令调度到分支之后的延迟槽中执行，隐藏分支延迟。",
+        "oneLineReason": "精准定义控制冒险：分支/跳转改变 PC 控制流，判定前无法确定下条取指地址。",
+        "triggers": [
+          "简述控制冒险并列出至少 3 种解决技术"
+        ],
+        "template": "定义（PC 控制流不确定）+ 四大法宝（前移 ID、预测不采纳、动态预测+BTB、分支延迟槽）。",
+        "steps": [
+          "精准定义控制冒险：分支/跳转改变 PC 控制流，判定前无法确定下条取指地址。",
+          "至少列举 3 种技术并简述机理（推荐：静态预测不采纳、动态分支预测/BTB、分支延迟槽、判定前移至 ID）。"
+        ],
+        "watchout": "注意别把数据冒险的化解手段（如 Forwarding、寄存器重命名）混写到控制冒险里！"
+      },
+      "videoQuery": "计算机系统结构 控制冒险 解决方法 简答",
+      "douyinQuery": "体系结构 控制冒险 技术"
+    },
+    {
+      "id": "arch-paper-2020fin-06",
+      "courseId": "arch",
+      "chapter": "第5章 存储器层次结构优化",
+      "knowledgePoint": "Cache 地址划分（Block Offset / Index / Tag 位宽计算）",
+      "type": "简答",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 6,
+      "schoolBadge": "2020 期末回忆版 · 简答 #6",
+      "stem": "（2020 期末回忆版 · 简答 #5）某计算机采用 $64$ 位按字节编址的物理地址，配备容量为 $16\\,\\text{KB}$ 的 Cache，每个 Cache 行（块）大小为 $32\\,\\text{Byte}$。分别求下列两种映射方式下，块内偏移（Block Offset）、组索引（Index）与标记（Tag）各占多少位（bit）？\n（1）两路组相联（2-way Set Associative）；\n（2）全相联（Fully Associative）。",
+      "correctAnswer": "（1）两路组相联：Block Offset = $5$ 位，Index = $8$ 位，Tag = $51$ 位；\n（2）全相联：Block Offset = $5$ 位，Index = $0$ 位，Tag = $59$ 位。",
+      "analysis": "首先计算与映射方式无关的基础参数：\n- 块大小 $B = 32\\,\\text{B} = 2^5\\,\\text{B} \\Rightarrow \\text{Block Offset} = \\log_2(32) = 5\\,\\text{bit}$；\n- Cache 总块数 $N_{\\text{blocks}} = \\dfrac{16\\,\\text{KB}}{32\\,\\text{B}} = \\dfrac{2^{14}}{2^5} = 2^9 = 512$ 块。\n\n（1）**两路组相联（相联度 $E = 2$）**：\n- 组数 $S = \\dfrac{512}{2} = 256 = 2^8 \\Rightarrow \\text{Index} = \\log_2(256) = 8\\,\\text{bit}$；\n- 标记位 $\\text{Tag} = 64 - 8 - 5 = 51\\,\\text{bit}$。\n\n（2）**全相联（所有 512 块同属 1 组，$S = 1$）**：\n- 组索引 $\\text{Index} = \\log_2(1) = 0\\,\\text{bit}$；\n- 标记位 $\\text{Tag} = 64 - 0 - 5 = 59\\,\\text{bit}$。",
+      "stepByStep": [
+        "由块大小 $32\\,\\text{B} = 2^5\\,\\text{B}$ 直接得 Block Offset = $5$ 位；总块数 $= 16\\,\\text{KB}/32\\,\\text{B} = 512$ 块。",
+        "2 路组相联：组数 $= 512/2 = 256 = 2^8 \\Rightarrow \\text{Index} = 8$ 位，$\\text{Tag} = 64 - 8 - 5 = 51$ 位。",
+        "全相联：仅 1 组 $\\Rightarrow \\text{Index} = 0$ 位，$\\text{Tag} = 64 - 0 - 5 = 59$ 位。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）两路组相联：Block Offset = $5$ 位，Index = $8$ 位，Tag = $51$ 位；\n（2）全相联：Block Offset = $5$ 位，Index = $0$ 位，Tag = $59$ 位。",
+        "oneLineReason": "由块大小 $32\\,\\text{B} = 2^5\\,\\text{B}$ 直接得 Block Offset = $5$ 位；总块数 $= 16\\,\\text{KB}/32\\,\\text{B} = 512$ 块。",
+        "triggers": [
+          "给定地址位宽、Cache 容量、块大小，求组相联/全相联的 Offset/Index/Tag 位数"
+        ],
+        "template": "$\\text{Offset} = \\log_2 B$；$\\text{Index} = \\log_2(\\text{Cap}/(B \\cdot E))$；$\\text{Tag} = W - \\text{Index} - \\text{Offset}$。",
+        "steps": [
+          "由块大小 $32\\,\\text{B} = 2^5\\,\\text{B}$ 直接得 Block Offset = $5$ 位；总块数 $= 16\\,\\text{KB}/32\\,\\text{B} = 512$ 块。",
+          "2 路组相联：组数 $= 512/2 = 256 = 2^8 \\Rightarrow \\text{Index} = 8$ 位，$\\text{Tag} = 64 - 8 - 5 = 51$ 位。",
+          "全相联：仅 1 组 $\\Rightarrow \\text{Index} = 0$ 位，$\\text{Tag} = 64 - 0 - 5 = 59$ 位。"
+        ],
+        "watchout": "做完立刻验算三者之和是否严格等于地址总位宽 $64$：$5+8+51=64$，$5+0+59=64$！"
+      },
+      "videoQuery": "计算机系统结构 Cache 地址划分 Tag Index Offset",
+      "douyinQuery": "体系结构 Cache 位划分 计算"
+    },
+    {
+      "id": "arch-paper-2020fin-07",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "深度流水线权衡（H&P 附录 C.7）：数据冒险与控制冒险 CPI 及加速比",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 7,
+      "schoolBadge": "2020 期末回忆版 · 综合 #7",
+      "stem": "（2020 期末回忆版 · 综合 #1，教材附录 C.7 改编）考察流水线加深对时钟周期与冒险停顿的双重影响：原机器为 5 段流水线，时钟周期 $1\\,\\text{ns}$，平均每 $5$ 条指令发生 $1$ 拍数据冒险停顿；新机器为 12 段流水线，时钟周期 $0.6\\,\\text{ns}$，平均每 $8$ 条指令发生 $3$ 拍数据冒险停顿。此外，程序中分支指令占 $20\\%$，两台机器的分支误预测率均为 $5\\%$，且 5 段流水线的分支误预测惩罚为 $2$ 周期、12 段流水线的分支误预测惩罚为 $5$ 周期。\n（1）仅考虑数据冒险时，分别求 5 段与 12 段流水线的 $\\text{CPI}$；\n（2）仅考虑数据冒险时，求 12 段流水线相对 5 段流水线的加速比；\n（3）同时考虑数据冒险与控制冒险（分支误预测）时，分别求两台机器的 $\\text{CPI}$，以及 12 段流水线相对 5 段流水线的加速比。",
+      "correctAnswer": "（1）仅数据冒险：$\\text{CPI}_5 = 1.2$，$\\text{CPI}_{12} = 1.375$；（2）仅数据冒险加速比：$S_{\\text{data}} = \\dfrac{16}{11} \\approx 1.45$；（3）综合数据与控制冒险：$\\text{CPI}_5 = 1.22$，$\\text{CPI}_{12} = 1.425$，综合加速比 $S_{\\text{total}} = \\dfrac{244}{171} \\approx 1.43$。",
+      "analysis": "（1）**仅考虑数据冒险时的 $\\text{CPI}$**：\n- 5 段流水线：$\\text{CPI}_{5,\\text{data}} = 1 + \\dfrac{1}{5} = 1.2$\n- 12 段流水线：$\\text{CPI}_{12,\\text{data}} = 1 + \\dfrac{3}{8} = 1.375$\n\n（2）**仅考虑数据冒险时的加速比**：\n$$S_{\\text{data}} = \\frac{\\text{IC} \\times \\text{CPI}_{5,\\text{data}} \\times T_5}{\\text{IC} \\times \\text{CPI}_{12,\\text{data}} \\times T_{12}} = \\frac{1.2 \\times 1}{1.375 \\times 0.6} = \\frac{1.2}{0.825} = \\frac{16}{11} \\approx 1.45$$\n\n（3）**计入分支误预测（控制冒险）后的 $\\text{CPI}$ 与加速比**：\n分支误预测频率为 $20\\% \\times 5\\% = 0.01$，故：\n- 5 段流水线：$\\text{CPI}_{5,\\text{total}} = 1.2 + 0.20 \\times 0.05 \\times 2 = 1.2 + 0.02 = 1.22$\n- 12 段流水线：$\\text{CPI}_{12,\\text{total}} = 1.375 + 0.20 \\times 0.05 \\times 5 = 1.375 + 0.05 = 1.425$\n- 综合加速比：\n$$S_{\\text{total}} = \\frac{1.22 \\times 1}{1.425 \\times 0.6} = \\frac{1.22}{0.855} = \\frac{244}{171} \\approx 1.43$$",
+      "stepByStep": [
+        "第（1）问：$\\text{CPI}_5 = 1 + 1/5 = 1.2$，$\\text{CPI}_{12} = 1 + 3/8 = 1.375$。",
+        "第（2）问：代入 $T_5=1\\,\\text{ns}, T_{12}=0.6\\,\\text{ns}$ 得 $1.2 / (1.375 \\times 0.6) = 16/11 \\approx 1.45$。",
+        "第（3）问：分别加上 $0.20 \\times 0.05 \\times 2 = 0.02$ 与 $0.20 \\times 0.05 \\times 5 = 0.05$ 得 $1.22$ 与 $1.425$，新加速比 $1.22 / (1.425 \\times 0.6) \\approx 1.43$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）仅数据冒险：$\\text{CPI}_5 = 1.2$，$\\text{CPI}_{12} = 1.375$；（2）仅数据冒险加速比：$S_{\\text{data}} = \\dfrac{16}{11} \\approx 1.45$；（3）综合数据与控制冒险：$\\text{CPI}_5 = 1.22$，$\\text{CPI}_{12} = 1.425$，综合加速比 $S_{\\text{total}} = \\dfrac{244}{171} \\approx 1.43$。",
+        "oneLineReason": "第（1）问：$\\text{CPI}_5 = 1 + 1/5 = 1.2$，$\\text{CPI}_{12} = 1 + 3/8 = 1.375$。",
+        "triggers": [
+          "5 段与 12 段流水线对比数据冒险与控制冒险 CPI 及加速比（H&P C.7）"
+        ],
+        "template": "逐项累加停顿：$\\text{CPI} = 1 + \\text{DataStall} + f_{\\text{br}} \\cdot r_{\\text{miss}} \\cdot \\text{Penalty}$，再比 $\\text{CPI} \\times T_{\\text{clk}}$。",
+        "steps": [
+          "第（1）问：$\\text{CPI}_5 = 1 + 1/5 = 1.2$，$\\text{CPI}_{12} = 1 + 3/8 = 1.375$。",
+          "第（2）问：代入 $T_5=1\\,\\text{ns}, T_{12}=0.6\\,\\text{ns}$ 得 $1.2 / (1.375 \\times 0.6) = 16/11 \\approx 1.45$。",
+          "第（3）问：分别加上 $0.20 \\times 0.05 \\times 2 = 0.02$ 与 $0.20 \\times 0.05 \\times 5 = 0.05$ 得 $1.22$ 与 $1.425$，新加速比 $1.22 / (1.425 \\times 0.6) \\approx 1.43$。"
+        ],
+        "watchout": "千万别忘记分子分母都要乘上各自的时钟周期（$1\\,\\text{ns}$ vs $0.6\\,\\text{ns}$），只比 CPI 会完全算反！"
+      },
+      "videoQuery": "计算机系统结构 附录C.7 5段 12段 流水线加速比",
+      "douyinQuery": "体系结构 深度流水线 加速比 C.7"
+    },
+    {
+      "id": "arch-paper-2020fin-08",
+      "courseId": "arch",
+      "chapter": "第4章 指令级并行ILP与动态调度",
+      "knowledgePoint": "1-bit 与 2-bit 动态分支预测器状态转移填表与准确率计算",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 8,
+      "schoolBadge": "2020 期末回忆版 · 综合 #8",
+      "stem": "（2020 期末回忆版 · 综合 #2）给定经典的 1-bit 动态分支预测器（状态 `T`/`N`，预测方向即当前状态，遇实际结果直接翻转）和 2-bit 饱和计数器分支预测器（状态 `00` 强不采纳、`01` 弱不采纳、`10` 弱采纳、`11` 强采纳；高位为 `1` 预测 `T`，高位为 `0` 预测 `N`；实际 `T` 加 1 饱和于 `11`，实际 `N` 减 1 饱和于 `00`）。\n考察一条分支指令的 $17$ 次实际跳转结果序列（回忆代表序列）：`T, T, T, T, T, T, T, N, N, T, N, N, T, T, N, N, T`（假设 1-bit 初始状态为 `N`，2-bit 初始状态为 `00`）。\n（1）分别按表头「序号 / 当前状态 `state` / 预测方向 `predict(T/N)` / 实际结果 `action(T/N)` / 是否命中 `correct(T/F)`」完成 1-bit 与 2-bit 预测器的状态演进表；\n（2）分别计算上述序列**最后 $10$ 次分支**（第 8～17 次：`N, N, T, N, N, T, T, N, N, T`）的预测准确率，并说明为何该最后 10 次准确率与初始状态无关。",
+      "correctAnswer": "（1）完整状态演进见解析表（1-bit 总命中 $10/17 \\approx 58.82\\%$，2-bit 总命中 $7/17 \\approx 41.18\\%$）；（2）最后 $10$ 次分支预测准确率：1-bit 预测器命中 **$4/10 = 40\\%$**；2-bit 预测器命中 **$2/10 = 20\\%$**（因为前 7 个连续 `T` 必然把 1-bit 推至 `T`、把 2-bit 推至饱和 `11`，完全消除初始状态影响）。",
+      "analysis": "（1）**1-bit 分支预测器（初始状态 `N`）演进表**：\n| 序号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** | **16** | **17** |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `state` | N | T | T | T | T | T | T | T | N | N | T | N | N | T | T | N | N |\n| `predict` | N | T | T | T | T | T | T | T | N | N | T | N | N | T | T | N | N |\n| `action` | T | T | T | T | T | T | T | N | N | T | N | N | T | T | N | N | T |\n| `correct` | F | T | T | T | T | T | T | F | **T** | F | F | **T** | F | **T** | F | **T** | F |\n- 1-bit 总命中 $10/17$；**最后 10 次（第 8～17 次）命中第 9、12、14、16 次，共 $4/10 = 40\\%$**。\n\n**2-bit 饱和计数器（初始状态 `00`）演进表**：\n| 序号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | **8** | **9** | **10** | **11** | **12** | **13** | **14** | **15** | **16** | **17** |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `state` | 00 | 01 | 10 | 11 | 11 | 11 | 11 | 11 | 10 | 01 | 10 | 01 | 00 | 01 | 10 | 01 | 00 |\n| `predict` | N | N | T | T | T | T | T | T | T | N | T | N | N | N | T | N | N |\n| `action` | T | T | T | T | T | T | T | N | N | T | N | N | T | T | N | N | T |\n| `correct` | F | F | T | T | T | T | T | F | F | F | F | **T** | F | F | F | **T** | F |\n- 2-bit 总命中 $7/17$；**最后 10 次（第 8～17 次）仅命中第 12、16 次，共 $2/10 = 20\\%$**。\n\n（2）**与初始状态无关的原因**：序列前 7 次连续为 `T`，无论 1-bit 初始是 `T/N` 还是 2-bit 初始是 `00/01/10/11`，经过 7 次连续 `T` 预热后，进入第 8 次时 1-bit 必定处于 `T`、2-bit 必定饱和于 `11`，因此最后 10 次的预测轨迹与准确率完全唯一！此外，后 10 次呈现高频短周期交替（`NN-T-NN-TT-NN-T`），2-bit 计数器的迟滞惯性反而使其总慢半拍，表现低于 1-bit。",
+      "stepByStep": [
+        "先填 1-bit 表：每次先按当前状态输出预测，再把下拍状态直接更新为本次 `action`。",
+        "再填 2-bit 表：高位 `1` 判 `T`、高位 `0` 判 `N`；`action=T` 则状态 $+1$（顶在 `11`），`action=N` 则状态 $-1$（底在 `00`）。",
+        "截取第 8～17 次统计命中数：1-bit 为 $4/10 = 40\\%$，2-bit 为 $2/10 = 20\\%$。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（1）完整状态演进见解析表（1-bit 总命中 $10/17 \\approx 58.82\\%$，2-bit 总命中 $7/17 \\approx 41.18\\%$）；（2）最后 $10$ 次分支预测准确率：1-bit 预测器命中 **$4/10 = 40\\%$**；2-bit 预测器命中 **$2/10 = 20\\%$**（因为前 7 个连续 `T` 必然把 1-bit 推至 `T`、把 2-bit 推至饱和 `11`，完全消除初始状态影响）。",
+        "oneLineReason": "先填 1-bit 表：每次先按当前状态输出预测，再把下拍状态直接更新为本次 `action`。",
+        "triggers": [
+          "给定分支跳转序列，要求填写 1-bit 和 2-bit 预测器状态表并求最后 10 次准确率"
+        ],
+        "template": "先预测后更新！每步严格按「读旧 state → 输出 predict → 比对 action 标 T/F → 推算下一格 state」推进。",
+        "steps": [
+          "先填 1-bit 表：每次先按当前状态输出预测，再把下拍状态直接更新为本次 `action`。",
+          "再填 2-bit 表：高位 `1` 判 `T`、高位 `0` 判 `N`；`action=T` 则状态 $+1$（顶在 `11`），`action=N` 则状态 $-1$（底在 `00`）。",
+          "截取第 8～17 次统计命中数：1-bit 为 $4/10 = 40\\%$，2-bit 为 $2/10 = 20\\%$。"
+        ],
+        "watchout": "切忌把更新后的新状态错当成当前次的状态拿去预测！另外 2-bit 计数器是「饱和加减」而非循环翻转（`11+1` 仍为 `11`，`00-1` 仍为 `00`）。"
+      },
+      "videoQuery": "计算机系统结构 1位 2位 分支预测器 填表 准确率",
+      "douyinQuery": "体系结构 分支预测器 状态机 填表"
+    },
+    {
+      "id": "arch-paper-2020fin-09",
+      "courseId": "arch",
+      "chapter": "第3章 流水线技术与冒险处理",
+      "knowledgePoint": "4 条 ALU 指令链在有/无数据前推下的 5 段流水线时空图",
+      "type": "综合大题",
+      "sourceTag": "往年真题专栏",
+      "paperGroup": "2020 期末回忆版",
+      "paperOrder": 9,
+      "schoolBadge": "2020 期末回忆版 · 综合 #9",
+      "stem": "（2020 期末回忆版 · 综合 #3）给定如下 $4$ 条经典 5 段 MIPS 流水线指令序列：\n`I1: ADD R1, R2, R3`\n`I2: SUB R4, R1, R5`\n`I3: ADD R6, R1, R7`\n`I4: OR  R8, R1, R9`\n假设寄存器堆支持在同一时钟周期内前半周期写、后半周期读（内部前递）。请分别画出下列两种情形下这 $4$ 条指令执行的流水线时空图（Timing Chart），并给出总执行周期数：\n（a）有完备数据前推（With Forwarding）；\n（b）无外部数据前推（Without Forwarding）。",
+      "correctAnswer": "（a）**有数据前推**：**0 停顿**，共需 **$8$ 个时钟周期**（`I1` 1～5、`I2` 2～6、`I3` 3～7、`I4` 4～8）；\n（b）**无外部数据前推**（寄存器堆同拍前半写后半读）：`I2` 停顿 **2 拍**（第 3、4 拍），第 5 拍 ID 读到 `I1` 写回的 `R1`，此后 `I3`、`I4` 均无停顿，总计 **$10$ 个时钟周期**（注：若不假设寄存器堆同拍写后读，则 `I2` 需停 3 拍至第 6 拍 ID，总计 $11$ 周期）。",
+      "analysis": "先分析依赖关系：`I1` 写 `R1`，而 `I2`、`I3`、`I4` 均读取 `R1`，存在三条 RAW 真相关：`I1→I2`、`I1→I3`、`I1→I4`。\n\n（a）**有完备数据前推（0 停顿，共 $8$ 周期）**：\n| 指令 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `I1: ADD R1, R2, R3` | IF | ID | EX | MEM | WB | | | |\n| `I2: SUB R4, R1, R5` | | IF | ID | **EX** | MEM | WB | | |\n| `I3: ADD R6, R1, R7` | | | IF | ID | **EX** | MEM | WB | |\n| `I4: OR  R8, R1, R9` | | | | IF | **ID** | EX | MEM | WB |\n- `I1→I2`：第 3 拍 EX 末结果经 **EX/MEM → EX** 前递给 `I2` 第 4 拍 EX；\n- `I1→I3`：第 4 拍 MEM 末结果经 **MEM/WB → EX** 前递给 `I3` 第 5 拍 EX；\n- `I1→I4`：第 5 拍 `I1` 前半拍 WB 写 `R1`，`I4` 后半拍 ID 直接从寄存器堆读出新 `R1`。\n\n（b）**无外部数据前推（寄存器堆同拍前半写后半读，`I2` 停 2 拍，共 $10$ 周期）**：\n| 指令 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `I1: ADD R1, R2, R3` | IF | ID | EX | MEM | **WB** | | | | | |\n| `I2: SUB R4, R1, R5` | | IF | stall | stall | **ID** | EX | MEM | WB | | |\n| `I3: ADD R6, R1, R7` | | | | | IF | ID | EX | MEM | WB | |\n| `I4: OR  R8, R1, R9` | | | | | | IF | ID | EX | MEM | WB |\n- `I2` 必须等待 `I1` 第 5 拍 WB 写回 `R1`，故在第 3、4 拍停顿 2 拍，第 5 拍进入 ID 读到新 `R1`；\n- 因 `I2` 占住译码口，`I3` 顺延至第 5 拍取指、第 6 拍进入 ID（此时 `I1` 已于第 5 拍写完 `R1`，不再停顿）；`I4` 第 7 拍 ID 亦无停顿。总耗时 **$10$ 周期**。（若不采用寄存器堆半周期写后读，则 `I2` 需停 3 拍至第 6 拍 ID，总耗时 $11$ 周期。）",
+      "stepByStep": [
+        "识别三条 RAW 依赖：`I1` 写 `R1`，后续 `I2/I3/I4` 均读 `R1`。",
+        "有前递：`I1` 为 ALU 指令，EX 末即产值，`I2` 走 EX/MEM→EX、`I3` 走 MEM/WB→EX、`I4` 走同拍 WB→ID，全程 0 停顿共 8 拍。",
+        "无前递：`I2` 的 ID 必须等到 `I1` 的 WB（第 5 拍），插 2 拍停顿，顺推 `I3/I4` 均已避开冲突，共 10 拍。"
+      ],
+      "examMode": {
+        "kind": "big",
+        "shortAnswer": "（a）**有数据前推**：**0 停顿**，共需 **$8$ 个时钟周期**（`I1` 1～5、`I2` 2～6、`I3` 3～7、`I4` 4～8）；\n（b）**无外部数据前推**（寄存器堆同拍前半写后半读）：`I2` 停顿 **2 拍**（第 3、4 拍），第 5 拍 ID 读到 `I1` 写回的 `R1`，此后 `I3`、`I4` 均无停顿，总计 **$10$ 个时钟周期**（注：若不假设寄存器堆同拍写后读，则 `I2` 需停 3 拍至第 6 拍 ID，总计 $11$ 周期）。",
+        "oneLineReason": "识别三条 RAW 依赖：`I1` 写 `R1`，后续 `I2/I3/I4` 均读 `R1`。",
+        "triggers": [
+          "连续 4 条 ALU 指令共用同一源寄存器 R1，画有/无前递时空图"
+        ],
+        "template": "全 ALU 链有前递必为 0 停顿（$n+4 = 8$ 拍）；无前递仅第一对紧邻停 2 拍（$8+2 = 10$ 拍）。",
+        "steps": [
+          "识别三条 RAW 依赖：`I1` 写 `R1`，后续 `I2/I3/I4` 均读 `R1`。",
+          "有前递：`I1` 为 ALU 指令，EX 末即产值，`I2` 走 EX/MEM→EX、`I3` 走 MEM/WB→EX、`I4` 走同拍 WB→ID，全程 0 停顿共 8 拍。",
+          "无前递：`I2` 的 ID 必须等到 `I1` 的 WB（第 5 拍），插 2 拍停顿，顺推 `I3/I4` 均已避开冲突，共 10 拍。"
+        ],
+        "watchout": "注意这 4 条全是 ALU 指令没有 `LD`，所以有前递时是 **0 停顿**；不要条件反射地去插 Load-Use 停顿！"
+      },
+      "videoQuery": "计算机系统结构 4条指令 流水线时空图 有无前推",
+      "douyinQuery": "体系结构 流水线 有无前推 时空图"
     }
   ]
 }
